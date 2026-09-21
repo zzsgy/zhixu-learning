@@ -6,11 +6,22 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import test from "node:test";
+import { createPdfFidelityFixture } from "./helpers/pdf-fidelity-fixture.mjs";
 
 /** integrationPort 是集成测试独占的本地端口。 */
 const integrationPort = 47829;
 /** integrationBaseUrl 是集成测试服务地址。 */
 const integrationBaseUrl = `http://127.0.0.1:${integrationPort}`;
+
+test("侧栏品牌由方块知字与右侧序字组成且不重复显示知字", () => {
+  const projectDirectory = path.resolve(import.meta.dirname, "..");
+  const pageSource = fs.readFileSync(path.join(projectDirectory, "public", "index.html"), "utf8");
+  assert.match(
+    pageSource,
+    /<span class="brand-mark">知<\/span>\s*<span><strong>序<\/strong><small>LOCAL KNOWLEDGE<\/small><\/span>/,
+  );
+  assert.doesNotMatch(pageSource, /<span class="brand-mark">知<\/span>\s*<span><strong>知序<\/strong>/);
+});
 
 /**
  * 学习统计是默认首页，资料库统计使用目录层级而非导入时间柱图。
@@ -187,7 +198,8 @@ test("本地 PDF 文档连续阅读且在新标签页打开原版", () => {
   assert.match(applicationSource, /function createStructuredPdfPage\(pageNumber, pageData\)/);
   assert.match(applicationSource, /pdfStructuredPages/);
   assert.match(applicationSource, /pageData\.presentationMode === "facsimile"/);
-  assert.match(applicationSource, /const displayFigureRegions = wasFacsimile \? \[\] : \(pageData\.figureRegions \|\| \[\]\)/);
+  assert.match(applicationSource, /const displayFigureRegions = wasFacsimile[\s\S]{0,180}!isStructuredPdfCodeRegion\(region, pageData\)/);
+  assert.match(applicationSource, /function isStructuredPdfCodeRegion\(region, pageData\)/);
   assert.doesNotMatch(applicationSource, /pageRegion[\s\S]{0,200}createStructuredPdfFigure\(pageNumber, pageRegion/);
   assert.match(applicationSource, /className = "readable-structured-columns"/);
   assert.match(applicationSource, /\/page-figure-region\?page=\$\{pageNumber\}&region=\$\{figureInfo\.regionIndex\}/);
@@ -312,6 +324,30 @@ test("上传、分类、搜索、修改分类与下载原件", async () => {
     );
     assert.ok(workRecordFolder);
     assert.ok(learningFolder);
+    // The same POST used by file, folder and drag/drop uploads must default to fidelity.
+    const pdfBytes = createPdfFidelityFixture();
+    const pdfUpload = await fetch(`${integrationBaseUrl}/api/documents`, {
+      method: "POST",
+      headers: { "Content-Type": "application/pdf", "X-File-Name": "fidelity-default.pdf", "X-Target-Folder-Id": learningFolder.id },
+      body: pdfBytes,
+    });
+    assert.equal(pdfUpload.status, 201);
+    const pdfPayload = await pdfUpload.json();
+    assert.equal(pdfPayload.document.pdfFidelity.status, "checked");
+    assert.equal(pdfPayload.document.pdfFidelity.policyVersion, "pdf-reading-fidelity/1");
+    assert.equal(pdfPayload.importJob, null);
+    const pdfId = pdfPayload.document.id;
+    const pdfDetail = await fetch(`${integrationBaseUrl}/api/documents/${pdfId}`).then(response => response.json());
+    assert.equal(pdfDetail.document.pdfFidelity.status, "checked");
+    assert.ok(pdfDetail.document.pdfStructuredPages[1].sourceBlocks.length);
+    const pdfDownload = await fetch(`${integrationBaseUrl}/api/documents/${pdfId}/download`);
+    assert.deepEqual(Buffer.from(await pdfDownload.arrayBuffer()), pdfBytes);
+    const duplicatePdf = await fetch(`${integrationBaseUrl}/api/documents`, {
+      method: "POST", headers: { "X-File-Name": "fidelity-copy.pdf" }, body: pdfBytes,
+    });
+    assert.equal(duplicatePdf.status, 409);
+    // Remove only this isolated test fixture, preserving existing list/count assertions.
+    assert.equal((await fetch(`${integrationBaseUrl}/api/documents/${pdfId}`, { method: "DELETE" })).status, 200);
     const rejectedWorkRecord = await fetch(`${integrationBaseUrl}/api/documents`, {
       method: "POST",
       headers: {

@@ -12,7 +12,10 @@ import { parseHTML } from "linkedom";
 import { normalizePaperReadingLayout } from "./public/paper-layout.js";
 import { parsePaperAssetUrl } from "./public/paper-assets.js";
 import { resolvePaperAsset } from "./lib/paper-assets.mjs";
-import { createPdfFigureRegions } from "./lib/pdf-reading-layout.mjs";
+import {
+  createPdfFigureRegions,
+  createPdfUncaptionedGridRegions,
+} from "./lib/pdf-reading-layout.mjs";
 import {
   articleImageDirectory,
   attachmentDirectory,
@@ -144,6 +147,7 @@ import {
   extractWordHtml,
   isPdfTextLayerCorrupted,
 } from "./lib/extractor.mjs";
+import { createPdfFidelityReport, extractImportWithPdfFidelity } from "./lib/pdf-import-fidelity.mjs";
 import {
   createPdfPageFacsimileRegion,
   shouldUsePdfPageFacsimile,
@@ -275,6 +279,15 @@ function createPdfStructuredPages(pageLayouts, figuresByPage) {
   for (const [pageNumber, layout] of Object.entries(pageLayouts || {})) {
     const figures = figuresByPage?.[pageNumber] || [];
     const reasons = [];
+    if (layout.structuredText?.body?.some(line => line.sourceStyle)) reasons.push("source-layout");
+    if ((layout.structuredText?.body || []).some(line => line.monospace || line.runs?.some(run => run.bold))) {
+      reasons.push("source-typography");
+    }
+    // Code-only pages also need coordinates: plain extraction discards indentation.
+    const codeRows = (layout.structuredText?.body || []).filter((line) =>
+      /^(?:from\s+[\w.]+\s+import\s|(?:def|class|if|elif|for|while)\s+.+:\s*$|[A-Za-z_][\w.]*\s*=(?!=)|["'][^"']+["']\s*:)/.test(String(line.text || "").trim())
+    );
+    if (codeRows.length >= 3) reasons.push("code-layout");
     if (layout.multiColumn) reasons.push("multi-column");
     if (Number(layout.numberedCalloutCount) >= 3 && figures.length >= 1) {
       reasons.push("numbered-callouts");
@@ -282,9 +295,23 @@ function createPdfStructuredPages(pageLayouts, figuresByPage) {
     if (figures.length >= 2 && Number(layout.textRowCount) >= 8) {
       reasons.push("multi-figure");
     }
-    const figureRegions = createPdfFigureRegions(layout);
+    const tableRegions = layout.tableRegions || [];
+    const overlapsTable = region => tableRegions.some(table => region.y < table.y + table.height && region.y + region.height > table.y);
+    const figureRegions = createPdfFigureRegions(layout).filter(region => !overlapsTable(region));
+    const gridRegions = createPdfUncaptionedGridRegions(layout, [...figureRegions, ...tableRegions]).filter(region => !overlapsTable(region));
+    const mathRegions = (layout.multiColumn ? [] : layout.mathRegions || []).filter(math =>
+      ![...figureRegions, ...gridRegions, ...tableRegions].some(region => math.y < region.y + region.height && math.y + math.height > region.y)
+    );
+    if (mathRegions.length) reasons.push("formula-regions");
+    if (tableRegions.length) reasons.push("table-regions");
+    const visualRegions = [...figureRegions, ...gridRegions, ...mathRegions, ...tableRegions]
+      .sort((left, right) => Number(left.y) - Number(right.y))
+      .map((region, regionIndex) => ({ ...region, regionIndex }));
     if (figureRegions.length > 0) reasons.push("figure-regions");
-    const useFacsimile = shouldUsePdfPageFacsimile(layout, figures, figureRegions);
+    if (gridRegions.length > 0) reasons.push("layout-grid-regions");
+    const footnotes = layout.structuredText?.footnotes || [];
+    if (footnotes.length > 0) reasons.push("footnotes");
+    const useFacsimile = shouldUsePdfPageFacsimile(layout, figures, visualRegions);
     if (useFacsimile) reasons.push("low-confidence-facsimile");
     if (reasons.length === 0) continue;
     const leftCaptionCount = (layout.structuredText?.columns?.left || [])
@@ -299,9 +326,12 @@ function createPdfStructuredPages(pageLayouts, figuresByPage) {
       pageHeight: Number(layout.pageHeight) || 0,
       header: layout.structuredText?.header || [],
       body: layout.structuredText?.body || [],
+      sourceBlocks: layout.sourceBlocks || [],
+      sourceLayoutWarning: layout.sourceLayoutWarning || "",
       columns: layout.structuredText?.columns || { left: [], right: [] },
+      footnotes,
       footer: layout.structuredText?.footer || [],
-      figureRegions: useFacsimile ? createPdfPageFacsimileRegion(layout) : figureRegions,
+      figureRegions: useFacsimile ? createPdfPageFacsimileRegion(layout) : visualRegions,
       figures: useFacsimile ? [] : figures.map((figure, figureIndex) => ({
         ...figure,
         column: leftCaptionCount + rightCaptionCount >= figures.length
@@ -320,12 +350,12 @@ function createPdfStructuredPages(pageLayouts, figuresByPage) {
  * @param {string} filePath PDF 原始文件路径。
  * @returns {Promise<{ markedText: string, figuresByPage: Record<string, Array<Record<string, number>>>, tablesByPage: Record<string, Array<Record<string, unknown>>>, structuredPages: Record<string, Record<string, unknown>>, outline: Array<Record<string, unknown>> }>} 阅读资源。
  */
-async function getPdfReadingAssets(document, filePath) {
+async function getPdfReadingAssets(document, filePath, preparedStructure) {
   const fileStats = fs.statSync(filePath);
   const cacheKey = `${document.storedName}:${fileStats.size}:${fileStats.mtimeMs}`;
   if (pdfReadingTextCache.has(cacheKey)) return pdfReadingTextCache.get(cacheKey);
   const [readingStructure, figuresByPage] = await Promise.all([
-    extractPdfReadingStructure(fs.readFileSync(filePath)),
+    preparedStructure || extractPdfReadingStructure(new Uint8Array(fs.readFileSync(filePath))).catch(() => null),
     listPdfEmbeddedFigures(filePath).catch((error) => {
       // pdimages 只用于获得更清晰的原始插图，不应阻断 PDF 正文阅读。
       // 精简版 Poppler 通常仅包含 pdftoppm，此时仍可用页面区域渲染图表。
@@ -334,14 +364,15 @@ async function getPdfReadingAssets(document, filePath) {
     }),
   ]);
   const readingAssets = {
-    markedText: readingStructure.markedText,
+    markedText: readingStructure?.markedText || document.extractedText || "",
     figuresByPage,
-    tablesByPage: readingStructure.tablesByPage,
+    tablesByPage: readingStructure?.tablesByPage || {},
     structuredPages: createPdfStructuredPages(
-      readingStructure.pageLayouts,
+      readingStructure?.pageLayouts || {},
       figuresByPage,
     ),
-    outline: readingStructure.outline,
+    outline: readingStructure?.outline || [],
+    fidelity: createPdfFidelityReport(readingStructure, { text: document.extractedText || "", extractionStatus: document.extractionStatus || "complete" }),
   };
   pdfReadingTextCache.set(cacheKey, readingAssets);
   while (pdfReadingTextCache.size > 6) {
@@ -2384,7 +2415,7 @@ async function handleApiRequest(request, response, url) {
       return true;
     }
     /** extractionResult 是文档解析后的正文和状态。 */
-    const extractionResult = await extractDocumentText({
+    const extractionResult = await extractImportWithPdfFidelity({
       buffer: fileBuffer,
       originalName,
       mimeType,
@@ -2432,6 +2463,18 @@ async function handleApiRequest(request, response, url) {
       throw error;
     }
     const warnings = [];
+    if (extractionResult.pdfFidelity) {
+      document.pdfFidelity = extractionResult.pdfFidelity;
+      if (document.pdfFidelity.status !== "checked") warnings.push(document.pdfFidelity.message);
+      if (extractionResult.pdfReadingStructure) {
+        try {
+          // Reuse upload structure in the reading cache, rather than reparsing on open.
+          await getPdfReadingAssets(document, storedPath, extractionResult.pdfReadingStructure);
+        } catch {
+          warnings.push("PDF 原件已保存，阅读资源预加载未完成；打开文档时将重试。");
+        }
+      }
+    }
     const needsOcr = isOcrSupportedExtension(extension)
       && (extension !== ".pdf" || usableExtractionText.trim().length < 80 || corruptedPdfText);
     let importJob = null;
@@ -2458,6 +2501,8 @@ async function handleApiRequest(request, response, url) {
       warnings.push(`资料已保存，备份未完成：${error.message}`);
       console.error(warnings.at(-1));
     }
+    // OCR queueing returns a new database record; preserve the transient report.
+    if (extractionResult.pdfFidelity) document.pdfFidelity = extractionResult.pdfFidelity;
     sendJson(response, 201, { document, importJob, warnings });
     return true;
   }
@@ -2553,6 +2598,7 @@ async function handleApiRequest(request, response, url) {
         const readingAssets = await getPdfReadingAssets(document, filePath);
         document.pdfFigures = readingAssets.figuresByPage;
         document.pdfOutline = readingAssets.outline;
+        document.pdfFidelity = readingAssets.fidelity;
         /** OCR 完成后必须优先使用数据库分页结果，不能再被原 PDF 的坏文字层覆盖。 */
         const ocrPages = document.ocrStatus === "completed"
           ? listDocumentPages(document.id)

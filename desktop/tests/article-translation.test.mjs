@@ -104,7 +104,7 @@ test("英文文章经用户请求后进入 Codex 队列并保留双语内容", a
     assert.equal(databaseModule.resetInterruptedArticleTranslations(), 1);
     assert.equal(databaseModule.claimNextPendingArticleTranslation().translationStatus, "processing");
     /** translatedHtml 是仅使用安全语义标签的完整模拟中文译文。 */
-    const translatedHtml = `<h2>简介</h2><p>${"混合专家模型会将每个令牌路由到专门的神经网络专家。".repeat(20)}<br>${"换行后的完整译文。".repeat(20)}</p><p><img referrerpolicy="no-referrer" loading="lazy" alt="专家路由图" src="https://example.test/moe.png"></p>`;
+    const translatedHtml = `<h2>简介</h2><p>${"混合专家模型会将每个令牌路由到专门的神经网络专家。".repeat(20)}<br>${"换行后的完整译文。".repeat(20)}</p><p><img data-zhixu-display-width="640" referrerpolicy="no-referrer" loading="lazy" alt="专家路由图" src="https://example.test/moe.png"><img data-zhixu-relative-width-percent="24" referrerpolicy="no-referrer" loading="lazy" alt="专家路由小图" src="https://example.test/moe-small.png"></p>`;
     /** translatedArticle 是 Codex 中文译文写回后的双语文章。 */
     const translatedArticle = databaseModule.updateArticleTranslation(
       savedArticle.id,
@@ -121,6 +121,8 @@ test("英文文章经用户请求后进入 Codex 队列并保留双语内容", a
     assert.match(translatedArticle.translatedText, /混合专家模型/);
     assert.match(translatedArticle.translatedHtml, /<br>/);
     assert.match(translatedArticle.translatedHtml, /<img\b[^>]+https:\/\/example\.test\/moe\.png/);
+    assert.match(translatedArticle.translatedHtml, /data-zhixu-display-width="640"/);
+    assert.match(translatedArticle.translatedHtml, /data-zhixu-relative-width-percent="24"/);
     assert.equal(databaseModule.listPendingArticleTranslations().length, 0);
     /** chineseSearch 是只使用中文译文关键词执行的全文搜索。 */
     const chineseSearch = databaseModule.listArticles({ query: "混合专家模型" });
@@ -151,6 +153,15 @@ test("英文文章经用户请求后进入 Codex 队列并保留双语内容", a
           translatedHtml: `<p>${"中文译文。".repeat(20)}</p><img loading="lazy" referrerpolicy="no-referrer" src="javascript:alert(1)">`,
         }),
       /图片地址不安全/,
+    );
+    assert.throws(
+      () =>
+        databaseModule.updateArticleTranslation(savedArticle.id, {
+          translatedTitle: "非法图片宽度",
+          translatedSummary: "验证图片显示宽度不能携带 CSS 或表达式。",
+          translatedHtml: `<p>${"中文译文。".repeat(20)}</p><img data-zhixu-display-width="calc(100% - 1px)" loading="lazy" referrerpolicy="no-referrer" src="https://example.test/moe.png">`,
+        }),
+      /图片显示宽度属性无效/,
     );
   } finally {
     databaseModule.closeDatabase();

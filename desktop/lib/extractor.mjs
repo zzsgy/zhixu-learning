@@ -4,6 +4,9 @@
  * 支持 PDF、Word、Excel、PowerPoint、纯文本、Markdown、HTML、JSON 和 CSV。
  */
 import path from "node:path";
+import "./pdf-unicode-compat.mjs";
+import { preparePdfMathItems, detectPdfMathRegions } from "./pdf-math.mjs";
+import { inspectPdfSourceRegions, assignPdfSourceBlocks } from "./pdf-source-regions.mjs";
 import { createRequire } from "node:module";
 import JSZip from "jszip";
 import mammoth from "mammoth";
@@ -183,12 +186,17 @@ export function joinPdfTextItems(items) {
       ? currentX - previousRight
       : 0;
     const hasExistingSpace = /\s$/.test(text) || /^\s/.test(itemText);
-    const punctuationBoundary = /[,;:!?)]$/.test(previousText)
-      && /^[A-Za-z0-9([]/.test(itemText);
+    const punctuationBoundary = /[,.;:!?)]$/.test(previousText)
+      && /^[A-Za-z0-9([“"‘']/.test(itemText);
     const wordGap = /[A-Za-z0-9]$/.test(previousText)
       && /^[A-Za-z0-9]/.test(itemText)
       && horizontalGap >= Math.max(0.7, fontSize * 0.1);
-    if (!hasExistingSpace && (punctuationBoundary || wordGap)) text += " ";
+    const mathGap = (item.pdfMath && /[A-Za-z0-9]$/.test(previousText)
+      || previousItem.pdfMath && /^[A-Za-z0-9]/.test(itemText))
+      && horizontalGap >= Math.max(0.7, fontSize * 0.1);
+    const codeGap = previousItem.pdfStyle?.monospace && item.pdfStyle?.monospace && horizontalGap >= fontSize * .3;
+    if (!hasExistingSpace && codeGap) text += " ".repeat(Math.min(12, Math.max(1, Math.round(horizontalGap / (fontSize * .6)))));
+    else if (!hasExistingSpace && (punctuationBoundary || wordGap || mathGap)) text += " ";
     text += itemText;
     previousItem = item;
   }
@@ -210,6 +218,45 @@ export function isPdfRunningMarginRow(rowY, pageHeight) {
 }
 
 /**
+ * 判断位于页面顶部、但略低于传统 5% 页眉边界的运行页眉。
+ *
+ * 该规则同时供扁平正文和坐标重建正文使用，防止同一页在两条渲染路径中
+ * 得到不同结果。仅接纳高位、短且窄的章节名或“目录”标签。
+ *
+ * @param {{ row?: Record<string, unknown>, pageWidth?: number, pageHeight?: number }} input 页面行。
+ * @returns {boolean} 是否为运行页眉。
+ */
+export function isPdfTextRunningHeaderRow({ row, pageWidth, pageHeight }) {
+  const safePageWidth = Math.max(1, Number(pageWidth) || 1);
+  const safePageHeight = Math.max(1, Number(pageHeight) || 1);
+  const rowY = Number(row?.y);
+  if (!Number.isFinite(rowY)) return false;
+  const normalizedText = String(row?.text || "").replace(/\s+/g, " ").trim();
+  if (
+    rowY >= safePageHeight * 0.925
+    && /^(?:目录|contents)$/i.test(normalizedText.replace(/\s+/g, ""))
+  ) {
+    return true;
+  }
+  const items = Array.isArray(row?.items) ? row.items : [];
+  const leftCoordinates = items
+    .map((item) => Number(item.transform?.[4]))
+    .filter(Number.isFinite);
+  const rightCoordinates = items
+    .map((item) => Number(item.transform?.[4]) + (Number(item.width) || 0))
+    .filter(Number.isFinite);
+  const visualWidth = leftCoordinates.length > 0 && rightCoordinates.length > 0
+    ? Math.max(...rightCoordinates) - Math.min(...leftCoordinates)
+    : 0;
+  return rowY >= safePageHeight * 0.92
+    && normalizedText.length >= 2
+    && normalizedText.length <= 72
+    && visualWidth > 0
+    && visualWidth <= safePageWidth * 0.48
+    && /^(?:\d+(?:\.\d+)+|第[一二三四五六七八九十百\d]+章)\s*\S/.test(normalizedText);
+}
+
+/**
  * 将 PDF.js 文字项按视觉行归组，供复杂表格区域识别使用。
  *
  * @param {Array<Record<string, unknown>>} items PDF.js 文字项。
@@ -217,7 +264,7 @@ export function isPdfRunningMarginRow(rowY, pageHeight) {
  */
 function groupPdfTextRows(items) {
   const rows = new Map();
-  for (const item of items) {
+  for (const item of preparePdfMathItems(items)) {
     const text = String(item.str || "");
     const x = Number(item.transform?.[4]);
     const y = Number(item.transform?.[5]);
@@ -300,7 +347,9 @@ export function detectPdfPageLayoutComplexity({ pageWidth, pageHeight, rows, pag
     }
   }
   const textLines = String(pageText || "").replace(/\r\n?/g, "\n").split("\n");
-  const numberedCalloutCount = textLines.filter((line) => /^\s*\d{1,2}[.、)]\s*\S/.test(line)).length;
+  const numberedCalloutCount = textLines.filter(
+    (line) => /^\s*\d{1,2}(?:[、)]|\.(?!\d))\s*\S/.test(line),
+  ).length;
   const isolatedNumberCount = textLines.filter((line) => /^\s*\d{1,2}\s*$/.test(line)).length;
   /**
    * 真双栏需要两侧都有足够宽的连续阅读流。单栏正文横跨页面、宽表格的短单元格
@@ -331,7 +380,7 @@ export function detectPdfPageLayoutComplexity({ pageWidth, pageHeight, rows, pag
  * 这里只保留文字及相对顺序；插图仍由服务端从 PDF 内嵌资源中提取，不把整页栅格化。
  *
  * @param {{ pageWidth: number, pageHeight: number, rows: Array<Record<string, unknown>> }} input 页面结构。
- * @returns {{ header: Array<Record<string, unknown>>, columns: { left: Array<Record<string, unknown>>, right: Array<Record<string, unknown>> }, footer: Array<Record<string, unknown>> }} 结构化文字栏。
+ * @returns {{ header: Array<Record<string, unknown>>, body: Array<Record<string, unknown>>, columns: { left: Array<Record<string, unknown>>, right: Array<Record<string, unknown>> }, footnotes: Array<Record<string, unknown>>, footer: Array<Record<string, unknown>> }} 结构化文字栏。
  */
 export function createPdfStructuredTextColumns({ pageWidth, pageHeight, rows }) {
   const safePageWidth = Math.max(1, Number(pageWidth) || 1);
@@ -341,7 +390,13 @@ export function createPdfStructuredTextColumns({ pageWidth, pageHeight, rows }) 
    * body 保留整行文字，供“单栏正文 + 跨栏插图”按原始纵向位置重排。
    * columns 仍为真正的双栏文档保留左右阅读顺序。
    */
-  const result = { header: [], body: [], columns: { left: [], right: [] }, footer: [] };
+  const result = {
+    header: [],
+    body: [],
+    columns: { left: [], right: [] },
+    footnotes: [],
+    footer: [],
+  };
 
   function createLine(items) {
     const sortedItems = [...items].sort(
@@ -349,6 +404,27 @@ export function createPdfStructuredTextColumns({ pageWidth, pageHeight, rows }) 
     );
     const text = joinPdfTextItems(sortedItems);
     if (!text) return null;
+    const styled = sortedItems.every(item => item.pdfStyle);
+    const runs = styled ? sortedItems.map((item, index) => {
+      const end = joinPdfTextItems(sortedItems.slice(0, index + 1)).length;
+      return { start: end - String(item.str || "").replace(/\s+/g, " ").trim().length,
+        end, bold: item.pdfStyle.bold, italic: item.pdfStyle.italic,
+        monospace: item.pdfStyle.monospace, fontSize: Math.abs(Number(item.transform?.[0]) || 0) };
+    }) : undefined;
+    const clusterStarts = [];
+    let previousRight = -Infinity;
+    for (const item of sortedItems) {
+      const itemX = Number(item.transform?.[4]) || 0;
+      const itemWidth = Math.max(0, Number(item.width) || 0);
+      const itemFontSize = Math.max(
+        1,
+        Math.abs(Number(item.transform?.[3]) || Number(item.height) || 0),
+      );
+      if (itemX > previousRight + Math.max(12, itemFontSize * 1.15)) {
+        clusterStarts.push(Number(itemX.toFixed(2)));
+      }
+      previousRight = Math.max(previousRight, itemX + itemWidth);
+    }
     return {
       text,
       x: Number((Number(sortedItems[0].transform?.[4]) || 0).toFixed(2)),
@@ -357,16 +433,74 @@ export function createPdfStructuredTextColumns({ pageWidth, pageHeight, rows }) 
         1,
         ...sortedItems.map((item) => Math.abs(Number(item.transform?.[3]) || Number(item.height) || 0)),
       ).toFixed(2)),
+      ...(styled ? { runs, sourceStyle: true,
+        // Standalone code-font evidence must dominate the line. Mixed CJK code
+        // belongs to its source-drawn panel; inline paths must not classify prose.
+        monospace: sortedItems.some(item => item.pdfStyle.monospace && /[A-Za-z0-9_{}\[\]#]/.test(item.str || ""))
+          && sortedItems.filter(item => item.pdfStyle.monospace).reduce((sum,item)=>sum+String(item.str || "").replace(/\s/g, "").length,0)
+            >= sortedItems.reduce((sum,item)=>sum+String(item.str || "").replace(/\s/g, "").length,0) * 0.85
+          && sortedItems.every(item => item.pdfStyle.monospace
+            || !/[\x21-\x7e]/.test(item.str || "")) } : {}),
+      clusterCount: clusterStarts.length,
+      clusterStarts,
     };
   }
 
-  for (const row of Array.isArray(rows) ? rows : []) {
+  const safeRows = Array.isArray(rows) ? rows : [];
+  const bodyFontSizes = safeRows
+    .filter((row) => {
+      const rowY = Number(row?.y);
+      return Number.isFinite(rowY)
+        && rowY >= safePageHeight * 0.2
+        && rowY <= safePageHeight * 0.9;
+    })
+    .flatMap((row) => row.items || [])
+    .map((item) => Math.abs(Number(item.transform?.[3]) || Number(item.height) || 0))
+    .filter((fontSize) => Number.isFinite(fontSize) && fontSize >= 6 && fontSize <= 18)
+    .sort((left, right) => left - right);
+  const bodyFontSize = bodyFontSizes.length > 0
+    ? bodyFontSizes[Math.floor(bodyFontSizes.length / 2)]
+    : 10;
+  /**
+   * 脚注序号通常位于页底左侧，字号显著小于正文；其下一行才是脚注内容。
+   * 只凭“页底小字”会误伤图注和表格，因此同时要求孤立序号、左边距、字号和
+   * 紧邻的较小文字行四个信号成立。
+   */
+  const footnoteStarts = [];
+  for (const [rowIndex, row] of safeRows.entries()) {
+    const line = createLine(row.items || []);
+    if (!line || !/^(?:\d{1,3}|[*†‡])$/.test(line.text)) continue;
+    if (
+      line.y < safePageHeight * 0.055
+      || line.y > safePageHeight * 0.22
+      || line.x > safePageWidth * 0.14
+      || line.fontSize > bodyFontSize * 0.82
+    ) continue;
+    const nextLine = safeRows.slice(rowIndex + 1, rowIndex + 4)
+      .map((candidate) => createLine(candidate.items || []))
+      .find((candidate) => (
+        candidate
+        && line.y - candidate.y >= 0
+        && line.y - candidate.y <= Math.max(10, bodyFontSize)
+        && candidate.y > safePageHeight * 0.055
+        && candidate.x <= safePageWidth * 0.18
+        && candidate.fontSize <= bodyFontSize * 0.92
+        && candidate.text.length >= 12
+      ));
+    if (nextLine) footnoteStarts.push({ marker: line.text, y: line.y });
+  }
+  const footnoteTop = footnoteStarts.length > 0
+    ? Math.max(...footnoteStarts.map((footnote) => footnote.y))
+    : null;
+  const footnoteMarkers = new Set(footnoteStarts.map((footnote) => footnote.marker));
+
+  for (const row of safeRows) {
     const rowY = Number(row.y) || 0;
     const rowItems = Array.isArray(row.items) ? row.items : [];
-    /** 某些书籍把“目录 / Contents”运行页眉放在约 93% 高度。 */
-    const isNamedRunningHeader = rowY >= safePageHeight * 0.925
-      && /^(?:目录|contents)$/i.test(String(row.text || "").replace(/\s+/g, "").trim());
-    if (rowY >= safePageHeight * 0.955 || isNamedRunningHeader) {
+    if (
+      rowY >= safePageHeight * 0.955
+      || isPdfTextRunningHeaderRow({ row, pageWidth: safePageWidth, pageHeight: safePageHeight })
+    ) {
       const line = createLine(rowItems);
       if (line) result.header.push(line);
       continue;
@@ -376,9 +510,32 @@ export function createPdfStructuredTextColumns({ pageWidth, pageHeight, rows }) 
       if (line) result.footer.push(line);
       continue;
     }
-    const bodyLine = createLine(rowItems);
+    if (
+      Number.isFinite(footnoteTop)
+      && rowY <= footnoteTop + 1
+      && rowY > safePageHeight * 0.055
+    ) {
+      const line = createLine(rowItems);
+      if (line) result.footnotes.push(line);
+      continue;
+    }
+    /**
+     * PDF 常把正文中的上标引用号拆成独立坐标字形。页底存在同号脚注时，
+     * 从正文流中删除该漂浮字形，避免出现“领域2 Sutton”一类串行错误。
+     */
+    const bodyRowItems = rowItems.filter((item) => {
+      const itemText = String(item.str || "").trim();
+      const itemX = Number(item.transform?.[4]) || 0;
+      const itemFontSize = Math.abs(Number(item.transform?.[3]) || Number(item.height) || 0);
+      return !(
+        footnoteMarkers.has(itemText)
+        && itemX > safePageWidth * 0.14
+        && itemFontSize <= bodyFontSize * 0.82
+      );
+    });
+    const bodyLine = createLine(bodyRowItems);
     if (bodyLine) result.body.push(bodyLine);
-    const leftItems = rowItems.filter((item) => {
+    const leftItems = bodyRowItems.filter((item) => {
       const x = Number(item.transform?.[4]) || 0;
       return x + (Number(item.width) || 0) / 2 < middleX;
     }).filter((item) => {
@@ -391,7 +548,7 @@ export function createPdfStructuredTextColumns({ pageWidth, pageHeight, rows }) 
         && rowY > safePageHeight * 0.65
       );
     });
-    const rightItems = rowItems.filter((item) => {
+    const rightItems = bodyRowItems.filter((item) => {
       const x = Number(item.transform?.[4]) || 0;
       return x + (Number(item.width) || 0) / 2 >= middleX;
     });
@@ -436,7 +593,7 @@ function detectPdfTableRegions(pageData, items) {
         if (x > previousRight + 14) clusterCount += 1;
         previousRight = Math.max(previousRight, x + width);
       }
-      return clusterCount >= 3;
+      return clusterCount >= 2;
     });
     if (tableRows.length < 5 || !hasColumnHeader) continue;
     const tableItems = tableRows.flatMap((row) => row.items);
@@ -483,14 +640,27 @@ async function renderPdfPageReadingData(pageData, pageNumber) {
     disableCombineTextItems: false,
   });
   const tables = detectPdfTableRegions(pageData, textContent.items);
+  for (const item of textContent.items) {
+    const style = textContent.styles[item.fontName] || {};
+    item.pdfStyle = {
+      bold: Boolean(item.sourceBold) || /bold|black|heavy|demi|semibold/i.test(style.sourceFontName || ""),
+      italic: /italic|oblique/i.test(style.sourceFontName || ""),
+      monospace: Boolean(style.monospace) || /mono|courier|consolas|typewriter/i.test(style.sourceFontName || ""),
+    };
+  }
   const viewport = pageData.getViewport(1);
   const textRows = groupPdfTextRows(textContent.items);
   const insertedTables = new Set();
   const outputLines = [];
   for (const row of textRows) {
-    const isNamedRunningHeader = Number(row.y) >= viewport.height * 0.925
-      && /^(?:目录|contents)$/i.test(String(row.text || "").replace(/\s+/g, "").trim());
-    if (isPdfRunningMarginRow(row.y, viewport.height) || isNamedRunningHeader) continue;
+    if (
+      isPdfRunningMarginRow(row.y, viewport.height)
+      || isPdfTextRunningHeaderRow({
+        row,
+        pageWidth: viewport.width,
+        pageHeight: viewport.height,
+      })
+    ) continue;
     const rowItems = [];
     for (const item of row.items || []) {
       const itemX = Number(item.transform?.[4]);
@@ -521,11 +691,21 @@ async function renderPdfPageReadingData(pageData, pageNumber) {
     rows: textRows,
     pageText: text,
   });
+  layout.tableRegions = tables.map(({sourceTop, sourceBottom, ...region}) => ({...region, kind: "table", column: "both"}));
+  layout.mathRegions = detectPdfMathRegions(textContent.items, viewport.width, viewport.height);
   layout.structuredText = createPdfStructuredTextColumns({
     pageWidth: viewport.width,
     pageHeight: viewport.height,
     rows: textRows,
   });
+  try {
+    const operators=await pageData.getOperatorList();
+    layout.sourceRegions=inspectPdfSourceRegions(operators,pdfJs.OPS,viewport.width,viewport.height);
+    layout.sourceBlocks=assignPdfSourceBlocks(layout.structuredText.body,layout.sourceRegions,viewport.height);
+  } catch (error) {
+    // Extraction can continue without source boxes, but expose degraded evidence.
+    layout.sourceLayoutWarning=String(error?.message || error);
+  }
   return {
     text,
     tables: tables.map(({ sourceTop, sourceBottom, ...table }) => table),

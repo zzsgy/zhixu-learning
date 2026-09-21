@@ -4,6 +4,13 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const initialization=fs.readFileSync(new URL('../public/theme-init.js',import.meta.url),'utf8');
 const styles=fs.readFileSync(new URL('../public/styles.css',import.meta.url),'utf8');
+test('PDF 正文不单独覆盖共享阅读主题字体',()=>{
+  for(const [,selector,body] of styles.matchAll(/([^{}]+)\{([^{}]*)\}/g)){
+    if(/\.reader\.is-pdf-reader\s+\.readable-content\s*$/.test(selector.trim())){
+      assert.doesNotMatch(body,/font-family\s*:/,'PDF 正文应沿用普通文档字体，不另设宋体覆盖');
+    }
+  }
+});
 function initialize(theme,reading,blocked=false) {
   const document={documentElement:{dataset:{}}};
   vm.runInNewContext(initialization,{document,window:{localStorage:{getItem(key){if(blocked)throw Error('blocked');return key==='zhixu-theme'?theme:reading;}},matchMedia:()=>({matches:true})}});

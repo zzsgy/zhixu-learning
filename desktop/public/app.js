@@ -16,9 +16,20 @@ import { mountNotesCenter } from "./notes-center.js";
 import {
   classifyReadableBlock,
   createDocumentChapterTocEntries,
+  isGroupedReadableListItem,
+  isReadableListGroupHeading,
+  isReadableShellCommandLine,
+  isStructuredPdfHeading,
   joinReadableTextLines,
   matchesReadableChapterHeading,
   normalizeReadableLines,
+  parseReadableChapterSummary,
+  parseReadableDefinition,
+  parseReadableInferredListItem,
+  parseReadableNumberedHeading,
+  parseReadableResourceLine,
+  parsePdfFigureCaption,
+  shouldMergePdfPageContinuation,
 } from "./reading-semantics.js";
 import { buildSingleColumnPdfFlow } from "./pdf-reading-flow.js";
 
@@ -528,6 +539,55 @@ function createTextElement(tagName, className, textContent) {
 }
 
 /**
+ * 安全地把正文 URL 转成可点击链接，其余内容仍使用文本节点。
+ *
+ * @param {HTMLElement} target 目标元素。
+ * @param {string} value 待添加文本。
+ * @returns {void}
+ */
+function appendReadableTextWithLinks(target, value) {
+  const text = String(value || "");
+  const urlPattern = /https?:\/\/[^\s<>“”]+/gi;
+  let previousIndex = 0;
+  for (const match of text.matchAll(urlPattern)) {
+    const matchIndex = match.index ?? 0;
+    target.append(document.createTextNode(text.slice(previousIndex, matchIndex)));
+    const rawUrl = match[0];
+    const url = rawUrl.replace(/[，。；！？、）)\]}]+$/, "");
+    const trailingText = rawUrl.slice(url.length);
+    const link = createTextElement("a", "readable-external-link", url);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    target.append(link);
+    if (trailingText) target.append(document.createTextNode(trailingText));
+    previousIndex = matchIndex + rawUrl.length;
+  }
+  target.append(document.createTextNode(text.slice(previousIndex)));
+}
+
+/** 把恢复出的隐式列表项添加到语义列表，并保留原稿的加粗标签。 */
+function appendReadableInferredListItem(list, item) {
+  const listItem = document.createElement("li");
+  listItem.append(createTextElement("strong", "", item.label));
+  appendReadableTextWithLinks(listItem, item.body);
+  list.append(listItem);
+}
+
+/** 创建可点击、可换行且与正文分离的资源提示块。 */
+function createReadableResourceBlock(resource) {
+  const block = document.createElement("aside");
+  block.className = "readable-resource-block";
+  block.append(createTextElement("strong", "", resource.label));
+  const link = createTextElement("a", "readable-external-link", resource.url);
+  link.href = resource.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  block.append(link);
+  return block;
+}
+
+/**
  * 判断一行文本是否适合渲染为章节标题。
  *
  * @param {string} line 当前行。
@@ -538,12 +598,26 @@ function createTextElement(tagName, className, textContent) {
 function isReadableHeading(line, separatedBefore, separatedAfter) {
   if (/\.{4,}\s*(?:\d+|[IVXLCDM]+)$/i.test(line)) return false;
   if (/^\d+\s*(?:字节|位|个|项|条|行|列|秒|毫秒|%|℃|°C)/i.test(line)) return false;
+  const numberedHeading = parseReadableNumberedHeading(line);
+  const startsSingleLevelNumber = /^\d{1,3}(?:[、.]\s*|\s+)\S/.test(line)
+    && !/^\d{1,3}\.\d/.test(line);
+  /**
+   * 单级编号也常用于正文中的步骤和结论。只有它前后都与正文分离时才允许
+   * 升级为标题；多级章节号仍可直接识别。
+   */
+  if (startsSingleLevelNumber && !numberedHeading) return false;
+  if (numberedHeading?.level === 1 && (!separatedBefore || !separatedAfter)) return false;
   if (
     /^(第[一二三四五六七八九十百\d]+[章节部分]|chapter\s+\d+|part\s*\d+|\d+(?:\.\d+){0,3}[\s、.])/i.test(
       line,
     )
+    || numberedHeading
   ) {
-    return true;
+    /** 章节引用常以“第一章（标题）讨论……”开头，它仍是正文而非标题。 */
+    const chapterReference = line.match(/^第[一二三四五六七八九十百\d]+[章节部分]\s*[（(][^）)]{1,80}[）)]\s*(\S.*)$/);
+    return line.length <= 100
+      && !/[。！？；.!?;]$/.test(line)
+      && !chapterReference;
   }
   /** endsLikeSentence 表示当前行以完整句子的常见标点结束。 */
   const endsLikeSentence = /[。！？；，、.!?;,：:]$/.test(line);
@@ -683,6 +757,7 @@ function createStructuredPdfFigure(pageNumber, figureInfo, captionText, figureIn
   figure.className = "readable-structured-figure";
   const isRegion = Number.isInteger(Number(figureInfo.regionIndex));
   if (isRegion) figure.classList.add("is-region");
+  if (figureInfo.kind === "formula") figure.classList.add("is-formula");
   if (figureInfo.column === "both") figure.classList.add("is-spanning");
   const image = document.createElement("img");
   image.loading = "lazy";
@@ -698,6 +773,14 @@ function createStructuredPdfFigure(pageNumber, figureInfo, captionText, figureIn
     ? `/api/documents/${encodeURIComponent(applicationState.selectedDocument.id)}/page-figure-region?page=${pageNumber}&region=${figureInfo.regionIndex}&v=${encodeURIComponent(regionVersion)}`
     : `/api/documents/${encodeURIComponent(applicationState.selectedDocument.id)}/page-figure?page=${pageNumber}&asset=${figureInfo.assetIndex}`;
   image.alt = captionText || `${applicationState.selectedDocument.title} 第 ${pageNumber} 页插图 ${figureIndex + 1}`;
+  if (figureInfo.kind === "table") {
+    figure.classList.add("is-table");
+    image.alt = `${figureInfo.caption || "原版表格"}（保留行列与单元格换行）`;
+  }
+  if (figureInfo.kind === "formula") {
+    image.alt = `第 ${pageNumber} 页原版公式（保留分式和上下标）`;
+    image.style.width = `min(100%, ${Math.ceil(Number(figureInfo.width) * 2)}px)`;
+  }
   figure.append(image);
   /** 局部裁剪已包含 PDF 原始图注，只有独立内嵌图片才补 HTML 图注。 */
   if (captionText && !isRegion) figure.append(createTextElement("figcaption", "", captionText));
@@ -709,7 +792,7 @@ function parseStructuredPdfColumn(lines, options = {}) {
   const sortedLines = [...(Array.isArray(lines) ? lines : [])]
     .filter((line) => String(line?.text || "").trim())
     .sort((left, right) => Number(right.y) - Number(left.y))
-    .map((line) => ({ ...line, text: normalizeStructuredPdfText(line.text) }))
+    .map((line) => ({ ...line, text: line.sourceStyle ? String(line.text) : normalizeStructuredPdfText(line.text) }))
     /** 工艺图编号已保留在局部原图中，不把散落的 2 3 4、5、6 等再次排成正文。 */
     .filter((line) => !(
       options.removeDiagramLabels
@@ -720,20 +803,31 @@ function parseStructuredPdfColumn(lines, options = {}) {
   const bodyLines = [];
   let previousCalloutLine = null;
   for (const line of sortedLines) {
-    const captionMatch = line.text.match(/^图\s*(\d+(?:\.\d+)?)\s*(.*)$/);
-    if (captionMatch) {
-      captions.push(`图 ${captionMatch[1]}${captionMatch[2] ? ` ${captionMatch[2]}` : ""}`);
+    /**
+     * 真正图注在图号后有排版空白；“图1-1同时给出了……”是正文引用，不能吞掉。
+     * 图号同时兼容 1-1、1.1 和全角连接号。
+     */
+    const caption = parsePdfFigureCaption(line.text);
+    if (caption) {
+      captions.push(caption.text);
       previousCalloutLine = null;
       continue;
     }
-    const calloutMatch = line.text.match(/^(\d{1,2})[.、)]\s*(\S.*)$/);
+    /** “1. 条目”可以是编号清单；“1.1.1 小节”必须留在原位作为标题。 */
+    const calloutMatch = line.text.match(/^(\d{1,2})(?:[、)]|\.(?!\d))\s*(\S.*)$/);
     if (calloutMatch) {
       const currentGroup = calloutGroups.at(-1);
       const currentIndex = Number(calloutMatch[1]);
       if (!currentGroup || currentIndex <= Number(currentGroup.at(-1)?.index || 0)) {
         calloutGroups.push([]);
       }
-      calloutGroups.at(-1).push({ index: calloutMatch[1], text: calloutMatch[2] });
+      calloutGroups.at(-1).push({
+        index: calloutMatch[1],
+        text: calloutMatch[2],
+        lines: [{ ...line, contentOffset: line.text.length - calloutMatch[2].length }],
+        /** 保留原始纵坐标，编号列表必须与前后正文按 PDF 顺序交错渲染。 */
+        y: Number(line.y),
+      });
       previousCalloutLine = line;
       continue;
     }
@@ -742,8 +836,11 @@ function parseStructuredPdfColumn(lines, options = {}) {
       previousCalloutLine
       && calloutGroups.length > 0
       && calloutGap <= Math.max(9, Number(previousCalloutLine.fontSize) * 1.7)
+      /** 真续行保持悬挂缩进；退回正文左边距的下一段不能被吞进最后一项。 */
+      && Number(line.x) >= Number(previousCalloutLine.x) - 2
     ) {
       calloutGroups.at(-1).at(-1).text += line.text;
+      calloutGroups.at(-1).at(-1).lines.push(line);
       previousCalloutLine = line;
       continue;
     }
@@ -755,55 +852,483 @@ function parseStructuredPdfColumn(lines, options = {}) {
   for (const line of bodyLines) {
     const previousLine = paragraphs.at(-1)?.lines.at(-1);
     const gap = previousLine ? Number(previousLine.y) - Number(line.y) : Infinity;
-    const startsDefinition = /^[^：]{1,28}：/.test(line.text);
+    const startsDefinition = !line.sourceStyle && Boolean(parseReadableDefinition(line.text));
+    const startsChapterSummary = !line.sourceStyle && Boolean(parseReadableChapterSummary(line.text));
+    const startsIndentedParagraph = line.sourceStyle && previousLine?.sourceStyle
+      && Number(line.x) - Number(previousLine.x) >= Number(line.fontSize) * 1.5
+      && /[。！？：:]$/.test(previousLine.text || "");
+    const startsEmphasizedParagraph = line.sourceStyle && line.runs?.[0]?.bold
+      && line.runs[0].start === 0 && line.runs[0].end >= 3
+      && /[。！？]$/.test(previousLine?.text || "");
+    const sourceTitle = candidate => candidate?.sourceStyle && candidate.text.length < 100
+      && (/^(?:第\s*\d+\s*章|\d+(?:\.\d+)+\s*\D|实验\s*\d+[-－—]\d+)/.test(candidate.text))
+      && candidate.runs?.some(run => run.bold);
     if (
       !previousLine
-      || gap > Math.max(15, Number(previousLine.fontSize) * 1.65)
+      || gap > Math.max(15, Number(previousLine.fontSize) * 1.65, Number(options.bodyFontSize || 0) * 1.65)
+      || startsIndentedParagraph
+      || startsEmphasizedParagraph || line.sourceBullet
+      || sourceTitle(line) || sourceTitle(previousLine)
       || (startsDefinition && paragraphs.at(-1).lines.length > 1)
+      || (startsChapterSummary && paragraphs.at(-1).lines.length > 0)
     ) {
       paragraphs.push({ lines: [line] });
     } else {
       paragraphs.at(-1).lines.push(line);
     }
   }
+  const paragraphDetails = paragraphs.map((paragraph) => ({
+    lines: paragraph.lines,
+    text: paragraph.lines.reduce((combinedText, line) => {
+      const needsSpace = /[A-Za-z0-9]$/.test(combinedText) && /^[A-Za-z0-9]/.test(line.text);
+      return `${combinedText}${combinedText && needsSpace ? " " : ""}${line.text}`;
+    }, ""),
+  }));
   return {
     captions,
     calloutGroups,
-    paragraphs: paragraphs.map((paragraph) => paragraph.lines.reduce((combinedText, line) => {
-      const needsSpace = /[A-Za-z0-9]$/.test(combinedText) && /^[A-Za-z0-9]/.test(line.text);
-      return `${combinedText}${combinedText && needsSpace ? " " : ""}${line.text}`;
-    }, "")),
+    paragraphs: paragraphDetails.map((paragraph) => paragraph.text),
+    paragraphDetails,
+  };
+}
+
+/** 把章节摘要恢复成带圆点、悬挂缩进和加粗章名的语义列表项。 */
+function appendReadableChapterSummaryItem(list, summary) {
+  const item = document.createElement("li");
+  item.append(createTextElement("strong", "", summary.label), summary.body);
+  list.append(item);
+}
+
+/** 用代码自身的语法信号识别坐标文本行，避免依赖特定页码或示例内容。 */
+function isStructuredPdfCodeLine(line) {
+  if (line?.sourceBlock) return true;
+  if (line?.monospace) return true;
+  const text = normalizeStructuredPdfText(line?.text);
+  if (!text) return false;
+  // Source prose can begin with N=10 or avgdl=250. Inline assignments do not
+  // turn a Chinese explanatory paragraph into a program or output panel.
+  if (line?.sourceStyle && !line.monospace && (text.match(/[\u3400-\u9fff]/g) || []).length >= 8) return false;
+  if (/^(?:break|continue|pass)(?:\s*;?\s*(?:#.*|\/\/.*)?)?$/.test(text)) return true;
+  if (/^[A-Za-z_][\w.]*\([^\r\n]*\)\s*;?$/.test(text)) return true;
+  if (/^[\]})]+[,;]?$/.test(text)) return true;
+  if (/^(?:#|\/\/)/.test(text)) return true;
+  /** import/from 是独立且高置信的代码起始行，必须从代码第一行开始归组。 */
+  if (/^from\s+[A-Za-z_][\w.]*\s+import\s+(?:[A-Za-z_*]|\()/i.test(text)) return true;
+  if (
+    /^import\s+(?:[A-Za-z_][\w.]*(?:\s+as\s+[A-Za-z_]\w*)?(?:\s*,\s*[A-Za-z_][\w.]*(?:\s+as\s+[A-Za-z_]\w*)?)*|(?:[\w*{},\s]+\s+from\s+)?["'][^"']+["'];?)$/i.test(text)
+  ) return true;
+  /** 独占一行的 XML/类 XML 标签是结构化示例，不把正文中的行内标签误判为代码。 */
+  if (/^<\/?[A-Za-z][\w.-]*(?:\s+[^<>]*)?\s*\/?>$/.test(text)) return true;
+  // JSON / JSON-like examples in PDFs usually quote every key. Treat the
+  // key-value syntax itself as the signal instead of maintaining field names.
+  // The optional backslash also covers escaped JSON strings such as {\"city\": ...}.
+  if (/^(?:(?:\{|\[)\s*)?\\?["'][^"'\\\r\n]{1,120}\\?["']\s*:/.test(text)) return true;
+  if (/^(?:\{|\[)\s*[A-Za-z_][\w.]*\s*:/.test(text)) return true;
+  if (/^(?:if|elif|else|for|while|repeat|return|try|except|finally|def|class|with)\b/i.test(text)) return true;
+  if (/^(?:trajectory|context|decision|validated_call|observation|tools?|assistant|parameters|function|arguments|tool_call_id|content|role)\s*[:=]/i.test(text)) return true;
+  if (/^轨迹\s*=\s*\[/.test(text)) return true;
+  if (/^[A-Za-z_][\w.]*\s*=\s*[\w[{("'`]/.test(text)) return true;
+  if (/^[A-Za-z_][\w.]*\s*:\s*(?:["'[{]|[A-Za-z_]\w*\s*\()/.test(text)) return true;
+  if (/[A-Za-z_][\w.]*\.(?:append|validate|execute)\s*\(/.test(text)) return true;
+  return false;
+}
+
+/** 识别代码块内部因 PDF 换行而失去语法前缀的续行；该信号不能单独创建代码块。 */
+function isStructuredPdfCodeContinuationLine(line) {
+  const text = normalizeStructuredPdfText(line?.text);
+  if (line?.sourceStyle && !line.monospace && (text.match(/[\u3400-\u9fff]/g) || []).length >= 8) return false;
+  if (!text || /[。！？；]$/.test(text)) return false;
+  /** 多行函数调用中的裸参数行没有赋值符号，但结尾逗号和相邻代码足以确认其身份。 */
+  if (/^[A-Za-z_][\w.]*\s*,$/.test(text)) return true;
+  /** PDF 常丢失代码示例中 Markdown 条目标记后的空格；仅在相邻代码块内吸收。 */
+  if (/^[-*+]\S/.test(text)) return true;
+  if (/^(?:↪|…|\.\.\.)\s*\S/.test(text)) return true;
+  if (/^(?:\{|\[|\()+$/.test(text)) return true;
+  if (/^(?:\\?["'`]|\{|\[|\()\s*\S/.test(text)) return true;
+  return /(?:[,;]|[\]})])$/.test(text) && /[:={}[\]()`"']/.test(text);
+}
+
+/** 判断一行坐标文字是否落在已确认的局部版面区域内。 */
+function structuredPdfLineFallsInsideRegion(line, region, pageHeight) {
+  const lineX = Number(line?.x);
+  const lineTop = Number(pageHeight) - Number(line?.y) - Math.max(0, Number(line?.fontSize) || 0);
+  const regionX = Number(region?.x);
+  const regionY = Number(region?.y);
+  const regionRight = regionX + Number(region?.width);
+  const regionBottom = regionY + Number(region?.height);
+  return [lineX, lineTop, regionX, regionY, regionRight, regionBottom].every(Number.isFinite)
+    && lineX >= regionX - 6
+    && lineX <= regionRight + 6
+    && lineTop >= regionY - 6
+    && lineTop <= regionBottom + 6;
+}
+
+/** 只有局部网格内部确实包含多行代码语法时，才把它从图片裁剪改回可复制代码。 */
+function isStructuredPdfCodeRegion(region, pageData) {
+  if (String(region?.kind || "") !== "layout-grid") return false;
+  const pageHeight = Number(pageData?.pageHeight);
+  const regionX = Number(region?.x);
+  const regionY = Number(region?.y);
+  const regionWidth = Number(region?.width);
+  const regionHeight = Number(region?.height);
+  if (![pageHeight, regionX, regionY, regionWidth, regionHeight].every(Number.isFinite)) return false;
+  const regionRight = regionX + regionWidth;
+  const regionBottom = regionY + regionHeight;
+  const lines = [
+    ...(pageData?.body || []),
+    ...(pageData?.columns?.left || []),
+    ...(pageData?.columns?.right || []),
+  ];
+  const codeLineCount = lines.filter((line) => {
+    if (!isStructuredPdfCodeLine(line)) return false;
+    return structuredPdfLineFallsInsideRegion(line, region, pageHeight);
+  }).length;
+  return codeLineCount >= 4;
+}
+
+/** 按语义把连续坐标行切成正文块和代码块，并保留它们在页面上的先后顺序。 */
+function splitStructuredPdfSemanticBlocks(lines, options = {}) {
+  const sortedLines = [...(Array.isArray(lines) ? lines : [])]
+    .filter((line) => normalizeStructuredPdfText(line?.text))
+    .sort((left, right) => Number(right.y) - Number(left.y));
+  const pageHeight = Number(options.pageHeight);
+  const codeRegions = Array.isArray(options.codeRegions) ? options.codeRegions : [];
+  const codeFlags = sortedLines.map((line) => (
+    isStructuredPdfCodeLine(line)
+    || codeRegions.some((region) => structuredPdfLineFallsInsideRegion(line, region, pageHeight))
+  ));
+  /**
+   * 只把紧邻已确认代码的结构续行吸收到同一块中。迭代传播允许两三行换行字符串
+   * 连续归组，同时不会把带句号的普通解释段落夹进前后两个代码示例。
+   */
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [lineIndex, line] of sortedLines.entries()) {
+      if (codeFlags[lineIndex] || !isStructuredPdfCodeContinuationLine(line)) continue;
+      const previousLine = sortedLines[lineIndex - 1];
+      const nextLine = sortedLines[lineIndex + 1];
+      const followsCode = Boolean(
+        previousLine
+        && !previousLine.sourceBlock
+        && codeFlags[lineIndex - 1]
+        && Number(previousLine.y) - Number(line.y) <= 42
+      );
+      const precedesCode = Boolean(
+        nextLine
+        && !nextLine.sourceBlock
+        && codeFlags[lineIndex + 1]
+        && Number(line.y) - Number(nextLine.y) <= 42
+      );
+      if (followsCode || precedesCode) {
+        codeFlags[lineIndex] = true;
+        changed = true;
+      }
+    }
+  }
+  const blocks = [];
+  for (const [lineIndex, line] of sortedLines.entries()) {
+    const type = codeFlags[lineIndex] ? "code" : "text";
+    const previousBlock = blocks.at(-1);
+    const previousLine = previousBlock?.lines.at(-1);
+    const verticalGap = previousLine ? Number(previousLine.y) - Number(line.y) : Infinity;
+    if (!previousBlock || previousBlock.type !== type || verticalGap > 42
+      || (previousLine.sourceBlock || line.sourceBlock) && previousLine.sourceBlock !== line.sourceBlock) {
+      blocks.push({ type, lines: [line] });
+    } else {
+      previousBlock.lines.push(line);
+    }
+  }
+  return blocks;
+}
+
+/** 用 PDF 横坐标恢复代码缩进，并用纵向空隙恢复代码中的空行。 */
+function formatStructuredPdfCodeLines(lines) {
+  const sortedLines = [...(Array.isArray(lines) ? lines : [])]
+    .filter((line) => normalizeStructuredPdfText(line?.text))
+    .sort((left, right) => Number(right.y) - Number(left.y));
+  const leftCoordinates = sortedLines.map((line) => Number(line.x)).filter(Number.isFinite);
+  const baseX = leftCoordinates.length > 0 ? Math.min(...leftCoordinates) : 0;
+  const fontSizes = sortedLines
+    .map((line) => Number(line.fontSize))
+    .filter((fontSize) => Number.isFinite(fontSize) && fontSize > 0)
+    .sort((left, right) => left - right);
+  const fontSize = fontSizes.length > 0 ? fontSizes[Math.floor(fontSizes.length / 2)] : 9;
+  const characterWidth = Math.max(4, fontSize * 0.6);
+  const formattedLines = [];
+  for (const [lineIndex, line] of sortedLines.entries()) {
+    const previousLine = sortedLines[lineIndex - 1];
+    const verticalGap = previousLine ? Number(previousLine.y) - Number(line.y) : 0;
+    if (previousLine && verticalGap > Math.max(20, fontSize * 2.5)) formattedLines.push("");
+    const indentation = Number.isFinite(Number(line.x))
+      ? Math.min(24, Math.max(0, Math.round((Number(line.x) - baseX) / characterWidth)))
+      : 0;
+    const sourceLine = normalizeStructuredPdfText(line.text).replace(/:(?=#)/g, ": ");
+    formattedLines.push(`${" ".repeat(indentation)}${sourceLine}`);
+  }
+  return formattedLines.join("\n");
+}
+
+/** 识别原 PDF 中明确的实验/提示类文本框标题。 */
+function isReadableStructuredTextBlockTitle(value) {
+  const text = normalizeStructuredPdfText(value);
+  return /^(?:实验\s*\d+(?:\.\d+)?\s*[-－—]\s*\d+\s*[★☆]{0,3}\s*[：:]\s*\S.{0,60}|(?:阅读提示|提示|注意|说明|案例|结论)\s*[：:]\s*\S.{0,30})$/.test(text);
+}
+
+/** 识别普通提取文本中由空行包围的实验/提示文本框。 */
+function parseReadableStructuredTextBlock(lines) {
+  const sourceLines = (Array.isArray(lines) ? lines : [])
+    .map((line) => normalizeStructuredPdfText(line))
+    .filter(Boolean);
+  if (sourceLines.length < 2 || !isReadableStructuredTextBlockTitle(sourceLines[0])) return null;
+  return {
+    title: sourceLines[0],
+    body: joinReadableTextLines(sourceLines.slice(1)),
+  };
+}
+
+/** 识别原 PDF 中带标题的实验/提示文本框；要求标题模式和统一左边界同时成立。 */
+function parseStructuredPdfTextBlock(paragraphDetail) {
+  const lines = Array.isArray(paragraphDetail?.lines) ? paragraphDetail.lines : [];
+  if (lines.length < 2) return null;
+  const title = normalizeStructuredPdfText(lines[0]?.text);
+  if (!isReadableStructuredTextBlockTitle(title)) return null;
+  const leftCoordinates = lines.map((line) => Number(line.x)).filter(Number.isFinite);
+  if (leftCoordinates.length !== lines.length || Math.max(...leftCoordinates) - Math.min(...leftCoordinates) > 4) {
+    return null;
+  }
+  return {
+    title,
+    body: joinReadableTextLines(lines.slice(1).map((line) => normalizeStructuredPdfText(line.text))),
   };
 }
 
 /** 把一段坐标文字添加为连续正文，同时恢复短标题和定义项强调。 */
-function appendStructuredPdfText(target, lines, options = {}) {
+function appendPdfSourceRuns(target, lines) {
+  for (const [index, line] of lines.entries()) {
+    if (index && /[A-Za-z0-9]$/.test(lines[index - 1].text) && /^[A-Za-z0-9]/.test(line.text)) target.append(document.createTextNode(" "));
+    let offset = Number(line.contentOffset) || 0;
+    const appendStyledRange = end => {
+      for (const run of line.runs || []) {
+        if (run.end <= offset || run.start >= end) continue;
+        if (run.start > offset) appendReadableTextWithLinks(target, line.text.slice(offset, run.start));
+        const next = Math.min(end, run.end);
+        const content = line.text.slice(Math.max(offset, run.start), next);
+        if (run.bold || run.italic) target.append(createTextElement(run.bold ? "strong" : "em", "", content));
+        else appendReadableTextWithLinks(target, content);
+        offset = next;
+      }
+      appendReadableTextWithLinks(target, line.text.slice(offset, end));offset=end;
+    };
+    // Keep complete math in one node, without losing emphasis outside math.
+    for (const match of line.text.matchAll(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g)) {
+      if (match.index < offset) continue;
+      appendStyledRange(match.index);
+      target.append(document.createTextNode(match[0]));offset=match.index+match[0].length;
+    }
+    appendStyledRange(line.text.length);
+  }
+}
+
+function appendStructuredPdfProse(target, lines, options = {}) {
   const parsed = parseStructuredPdfColumn(lines, options);
-  for (const calloutGroup of parsed.calloutGroups) {
+  const sortedFontSizes = parsed.paragraphDetails
+    .flatMap((paragraph) => paragraph.lines)
+    .map((line) => Number(line.fontSize))
+    .filter((fontSize) => Number.isFinite(fontSize) && fontSize >= 6 && fontSize <= 20)
+    .sort((left, right) => left - right);
+  const bodyFontSize = options.bodyFontSize || (sortedFontSizes.length > 0
+    ? sortedFontSizes[Math.floor(sortedFontSizes.length / 2)]
+    : 0);
+  const chapterSummaryFlags = parsed.paragraphs
+    .map((paragraphText) => Boolean(parseReadableChapterSummary(paragraphText)));
+  let chapterSummaryList = null;
+  let inferredList = null;
+  let inferredListKind = "";
+  let codeLines = [];
+  const closeStructuredLists = () => {
+    chapterSummaryList = null;
+    inferredList = null;
+    inferredListKind = "";
+  };
+  const flushStructuredCode = () => {
+    if (codeLines.length === 0) return;
+    closeStructuredLists();
+    const pre = document.createElement("pre");
+    pre.className = "readable-inferred-code";
+    pre.append(createTextElement("code", "", codeLines.join("\n")));
+    target.append(pre);
+    codeLines = [];
+  };
+  const pendingCalloutGroups = options.suppressCallouts
+    ? []
+    : [...parsed.calloutGroups].sort(
+      (left, right) => Number(right[0]?.y) - Number(left[0]?.y),
+    );
+  const appendNextCalloutGroup = () => {
+    const calloutGroup = pendingCalloutGroups.shift();
+    if (!calloutGroup) return;
+    flushStructuredCode();
+    closeStructuredLists();
     const calloutList = document.createElement("ol");
     calloutList.className = "readable-structured-callouts";
     for (const callout of calloutGroup) {
       const item = document.createElement("li");
       item.value = Number(callout.index);
-      item.textContent = callout.text;
+      if (callout.lines?.every(line => line.sourceStyle)) appendPdfSourceRuns(item, callout.lines);
+      else item.textContent = callout.text;
       calloutList.append(item);
     }
     target.append(calloutList);
-  }
-  for (const paragraphText of parsed.paragraphs) {
-    if (options.allowHeadings && isReadableHeading(paragraphText, true, true)) {
-      target.append(createTextElement("h3", "readable-structured-heading", paragraphText));
+  };
+  for (const [paragraphIndex, paragraphText] of parsed.paragraphs.entries()) {
+    const hasSourceStyle = parsed.paragraphDetails[paragraphIndex]?.lines?.every(line => line.sourceStyle);
+    const paragraphY = Number(parsed.paragraphDetails[paragraphIndex]?.lines?.[0]?.y);
+    while (
+      pendingCalloutGroups.length > 0
+      && Number(pendingCalloutGroups[0][0]?.y) > paragraphY
+    ) {
+      appendNextCalloutGroup();
+    }
+    if (!hasSourceStyle && isReadableShellCommandLine(paragraphText)) {
+      codeLines.push(paragraphText);
       continue;
     }
+    flushStructuredCode();
+    if (
+      options.allowHeadings
+      && isStructuredPdfHeading(parsed.paragraphDetails[paragraphIndex], bodyFontSize)
+    ) {
+      closeStructuredLists();
+      const depth = /^第\s*\d+\s*章/.test(paragraphText) ? 1 : (parseReadableNumberedHeading(paragraphText)?.level || 2);
+      const heading = createTextElement(`h${Math.min(6, depth + 1)}`, "readable-structured-heading", paragraphText);
+      heading.dataset.headingDepth = String(depth);
+      target.append(heading);
+      continue;
+    }
+    const resource = !hasSourceStyle && parseReadableResourceLine(paragraphText);
+    if (resource) {
+      closeStructuredLists();
+      target.append(createReadableResourceBlock(resource));
+      continue;
+    }
+    if (!hasSourceStyle && isReadableListGroupHeading(paragraphText)) {
+      closeStructuredLists();
+      target.append(createTextElement("h3", "readable-list-group-heading", paragraphText));
+      continue;
+    }
+    const chapterSummary = !hasSourceStyle && parseReadableChapterSummary(paragraphText);
+    const isChapterSummaryListItem = chapterSummary && (
+      chapterSummaryFlags[paragraphIndex - 1]
+      || chapterSummaryFlags[paragraphIndex + 1]
+    );
+    if (isChapterSummaryListItem) {
+      inferredList = null;
+      inferredListKind = "";
+      if (!chapterSummaryList) {
+        chapterSummaryList = document.createElement("ul");
+        chapterSummaryList.className = "readable-chapter-summary-list";
+        target.append(chapterSummaryList);
+      }
+      appendReadableChapterSummaryItem(chapterSummaryList, chapterSummary);
+      continue;
+    }
+    const inferredItem = !hasSourceStyle && parseReadableInferredListItem(paragraphText);
+    if (inferredItem && isGroupedReadableListItem(parsed.paragraphs, paragraphIndex)) {
+      chapterSummaryList = null;
+      if (!inferredList || inferredListKind !== inferredItem.kind) {
+        inferredList = document.createElement("ul");
+        inferredList.className = `readable-inferred-list is-${inferredItem.kind}`;
+        inferredListKind = inferredItem.kind;
+        target.append(inferredList);
+      }
+      appendReadableInferredListItem(inferredList, inferredItem);
+      continue;
+    }
+    closeStructuredLists();
     const paragraph = document.createElement("p");
-    const definitionMatch = paragraphText.match(/^([^：]{1,28}：)(.*)$/);
-    if (definitionMatch) {
-      paragraph.append(createTextElement("strong", "", definitionMatch[1]), definitionMatch[2]);
+    if (options.markFirstParagraphContinuation && paragraphIndex === 0) {
+      paragraph.classList.add("is-pdf-page-continuation");
+    }
+    const sourceLines = parsed.paragraphDetails[paragraphIndex]?.lines || [];
+    if (sourceLines.length && sourceLines.every(line => line.sourceStyle)) {
+      if (sourceLines[0].sourceBullet) {
+        let list = target.lastElementChild;
+        if (!list?.classList.contains("readable-source-bullets")) {
+          list = document.createElement("ul");list.className="readable-source-bullets";target.append(list);
+        }
+        const item=document.createElement("li");appendPdfSourceRuns(item,sourceLines);list.append(item);
+        continue;
+      }
+      appendPdfSourceRuns(paragraph, sourceLines);
+      target.append(paragraph);
+      continue;
+    }
+    const definition = parseReadableDefinition(paragraphText);
+    if (definition) {
+      paragraph.append(createTextElement("strong", "", definition.label));
+      appendReadableTextWithLinks(paragraph, definition.body);
     } else {
-      paragraph.textContent = paragraphText;
+      appendReadableTextWithLinks(paragraph, paragraphText);
     }
     target.append(paragraph);
   }
+  flushStructuredCode();
+  while (pendingCalloutGroups.length > 0) appendNextCalloutGroup();
+}
+
+/** 在正文解析前先恢复坐标 PDF 中的代码块，避免代码被拼成普通段落。 */
+function appendStructuredPdfText(target, lines, options = {}) {
+  const sizes = lines.filter(line => !line.sourceBlock).map(line => Number(line.fontSize)).filter(size => size >= 6 && size <= 20).sort((a,b)=>a-b);
+  options = { ...options, bodyFontSize: options.bodyFontSize || sizes[Math.floor(sizes.length / 2)] || 10 };
+  const semanticBlocks = splitStructuredPdfSemanticBlocks(lines, options);
+  for (const [blockIndex, block] of semanticBlocks.entries()) {
+    if (block.type === "code") {
+      const pre = document.createElement("pre");
+      pre.className = "readable-inferred-code readable-structured-code";
+      if (block.lines.every(line => line.monospace || line.sourceBlock) && !block.lines.some(line => isStructuredPdfCodeLine({ ...line, monospace: false, sourceBlock: null }))) {
+        pre.dataset.plainText = "true";
+      }
+      pre.append(createTextElement("code", "", formatStructuredPdfCodeLines(block.lines)));
+      target.append(pre);
+      continue;
+    }
+    appendStructuredPdfProse(target, block.lines, {
+      ...options,
+      markFirstParagraphContinuation: Boolean(options.markFirstParagraphContinuation && blockIndex === 0),
+    });
+  }
+}
+
+/** 把页底脚注与正文分离显示，并保留可点击的来源链接。 */
+function appendStructuredPdfFootnotes(target, lines) {
+  const sortedLines = [...(Array.isArray(lines) ? lines : [])]
+    .filter((line) => String(line?.text || "").trim())
+    .sort((left, right) => Number(right.y) - Number(left.y))
+    .map((line) => normalizeStructuredPdfText(line.text));
+  if (sortedLines.length === 0) return;
+  const groups = [];
+  for (const line of sortedLines) {
+    const marker = line.match(/^(\d{1,3}|[*†‡])$/)?.[1] || "";
+    if (marker) {
+      groups.push({ marker, lines: [] });
+      continue;
+    }
+    if (groups.length === 0) groups.push({ marker: "", lines: [] });
+    groups.at(-1).lines.push(line);
+  }
+  const footnotes = document.createElement("aside");
+  footnotes.className = "readable-structured-footnotes";
+  footnotes.setAttribute("aria-label", "原文脚注");
+  for (const group of groups) {
+    const text = joinReadableTextLines(group.lines);
+    if (!text) continue;
+    const paragraph = document.createElement("p");
+    if (group.marker) paragraph.append(createTextElement("sup", "", group.marker));
+    appendReadableTextWithLinks(paragraph, text);
+    footnotes.append(paragraph);
+  }
+  if (footnotes.childElementCount > 0) target.append(footnotes);
 }
 
 /** 将复杂 PDF 页显示为可复制双栏 HTML，并把原始插图放回相应栏。 */
@@ -814,8 +1339,16 @@ function createStructuredPdfPage(pageNumber, pageData) {
   /** wasFacsimile 只保留低置信标记；HTML 阅读不再插入整页栅格图。 */
   const wasFacsimile = pageData.presentationMode === "facsimile";
   if (wasFacsimile) page.classList.add("is-text-fallback");
-  /** displayFigureRegions 排除后端为整页保真生成的全页区域，只留下真实局部图框。 */
-  const displayFigureRegions = wasFacsimile ? [] : (pageData.figureRegions || []);
+  /** codeRegions 是版面和语法同时确认的代码面板；面板内所有行必须整体重排。 */
+  const codeRegions = wasFacsimile
+    ? []
+    : (pageData.figureRegions || []).filter((region) => isStructuredPdfCodeRegion(region, pageData));
+  /** displayFigureRegions 保留真实局部图框，但代码语法明确的布局网格改回可复制代码。 */
+  const displayFigureRegions = wasFacsimile
+    ? []
+    : (pageData.figureRegions || []).filter(
+      (region) => !isStructuredPdfCodeRegion(region, pageData),
+    );
   const displayFigures = wasFacsimile ? [] : (pageData.figures || []);
   const headerText = (pageData.header || []).map((line) => normalizeStructuredPdfText(line.text)).join(" · ");
   if (headerText) page.append(createTextElement("div", "readable-structured-header", headerText));
@@ -830,8 +1363,16 @@ function createStructuredPdfPage(pageNumber, pageData) {
    * 单栏页不能套用双栏容器，否则同一行会被拆成先左后右的两个半句。
    * 按 PDF 纵坐标将正文和跨栏图交错放回原位，图内文字由原始裁剪保留。
    */
-  if (!pageData.multiColumn && displayFigureRegions.length > 0) {
+  if (!pageData.multiColumn) {
     const readingFlow = buildSingleColumnPdfFlow(pageData, displayFigureRegions);
+    const visibleTextLines = readingFlow
+      .filter((block) => block.type === "text")
+      .flatMap((block) => block.lines || []);
+    const leftCoordinates = visibleTextLines
+      .map((line) => Number(line.x))
+      .filter((value) => Number.isFinite(value));
+    const bodyLeft = leftCoordinates.length > 0 ? Math.min(...leftCoordinates) : 0;
+    let handledFirstTextBlock = false;
     for (const block of readingFlow) {
       if (block.type === "figure") {
         page.append(createStructuredPdfFigure(
@@ -842,8 +1383,21 @@ function createStructuredPdfPage(pageNumber, pageData) {
         ));
         continue;
       }
-      appendStructuredPdfText(page, block.lines, { allowHeadings: true });
+      const firstLineX = Number(block.lines?.[0]?.x);
+      const markFirstParagraphContinuation = !handledFirstTextBlock
+        && Number.isFinite(firstLineX)
+        && firstLineX <= bodyLeft + 6;
+      appendStructuredPdfText(page, block.lines, {
+        allowHeadings: true,
+        markFirstParagraphContinuation,
+        codeRegions,
+        pageHeight: pageData.pageHeight,
+      });
+      handledFirstTextBlock = true;
     }
+    const endsWithChapterSummaryList = page.lastElementChild?.classList
+      .contains("readable-chapter-summary-list");
+    appendStructuredPdfFootnotes(page, pageData.footnotes || []);
     const footerText = (pageData.footer || [])
       .map((line) => normalizeStructuredPdfText(line.text))
       .join(" ");
@@ -852,6 +1406,9 @@ function createStructuredPdfPage(pageNumber, pageData) {
       "readable-structured-footer",
       footerText || `原文第 ${pageNumber} 页`,
     ));
+    if (endsWithChapterSummaryList) {
+      page.classList.add("ends-with-chapter-summary-list");
+    }
     return page;
   }
   const columns = document.createElement("div");
@@ -901,16 +1458,16 @@ function createStructuredPdfPage(pageNumber, pageData) {
         column.append(appendCalloutList(calloutGroup));
       }
     }
-    for (const paragraphText of parsed.paragraphs) {
-      const paragraph = document.createElement("p");
-      const definitionMatch = paragraphText.match(/^([^：]{1,28}：)(.*)$/);
-      if (definitionMatch) {
-        paragraph.append(createTextElement("strong", "", definitionMatch[1]), definitionMatch[2]);
-      } else {
-        paragraph.textContent = paragraphText;
-      }
-      column.append(paragraph);
-    }
+    appendStructuredPdfText(
+      column,
+      parsed.paragraphDetails.flatMap((paragraph) => paragraph.lines),
+      {
+        allowHeadings: true,
+        suppressCallouts: true,
+        codeRegions,
+        pageHeight: pageData.pageHeight,
+      },
+    );
     columns.append(column);
   }
   page.append(columns);
@@ -923,6 +1480,7 @@ function createStructuredPdfPage(pageNumber, pageData) {
       regionIndex,
     ));
   }
+  appendStructuredPdfFootnotes(page, pageData.footnotes || []);
   const footerText = (pageData.footer || []).map((line) => normalizeStructuredPdfText(line.text)).join(" ");
   page.append(createTextElement(
     "div",
@@ -932,11 +1490,120 @@ function createStructuredPdfPage(pageNumber, pageData) {
   return page;
 }
 
+/** 把复杂页的页首续句移动到上一自然段，消除 PDF 物理分页造成的假空白。 */
+function mergePdfPageContinuation(previousParagraph, structuredPageElement) {
+  if (!previousParagraph?.matches?.("p") || !structuredPageElement) return false;
+  const continuationParagraph = structuredPageElement.querySelector(
+    ":scope > p.is-pdf-page-continuation",
+  );
+  if (
+    !continuationParagraph
+    || !shouldMergePdfPageContinuation(
+      previousParagraph.textContent,
+      continuationParagraph.textContent,
+    )
+  ) {
+    return false;
+  }
+  const previousText = previousParagraph.textContent.trim();
+  const continuationText = continuationParagraph.textContent.trim();
+  const joinedText = joinReadableTextLines([previousText, continuationText]);
+  const separator = joinedText.slice(previousText.length, joinedText.length - continuationText.length);
+  previousParagraph.append(document.createTextNode(separator), ...continuationParagraph.childNodes);
+  continuationParagraph.remove();
+  return true;
+}
+
+/** 判断代码块在物理页末是否仍有未闭合的对象、数组或函数调用。 */
+function hasUnclosedStructuredCodeDelimiter(value) {
+  const rawSource = String(value || "");
+  const source = rawSource.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, "");
+  const balance = { "{": 0, "[": 0, "(": 0 };
+  const closingDelimiter = { "}": "{", "]": "[", ")": "(" };
+  for (const character of source) {
+    if (Object.hasOwn(balance, character)) balance[character] += 1;
+    const opening = closingDelimiter[character];
+    if (opening) balance[opening] -= 1;
+  }
+  const openXmlTags = [];
+  for (const match of rawSource.matchAll(/<\s*(\/?)\s*([A-Za-z][\w.-]*)(?:\s+[^<>]*)?\s*(\/?)>/g)) {
+    const [, closing, rawName, selfClosing] = match;
+    const name = rawName.toLowerCase();
+    if (selfClosing) continue;
+    if (!closing) {
+      openXmlTags.push(name);
+      continue;
+    }
+    const openingIndex = openXmlTags.lastIndexOf(name);
+    if (openingIndex >= 0) openXmlTags.splice(openingIndex, 1);
+  }
+  return Object.values(balance).some((count) => count > 0) || openXmlTags.length > 0;
+}
+
+/** 恢复 PDF 在 Markdown/XML 提示词示例中吞掉的标题与条目空格。 */
+function formatReadableInferredCodeLines(lines) {
+  const sourceLines = (Array.isArray(lines) ? lines : []).map((line) => String(line || ""));
+  const containsStandaloneXml = sourceLines.some((line) => (
+    /^<\/?[A-Za-z][\w.-]*(?:\s+[^<>]*)?\s*\/?>$/.test(line.trim())
+  ));
+  if (!containsStandaloneXml) return sourceLines.join("\n");
+  return sourceLines.map((line) => (
+    line
+      .replace(/^(#{1,6})(?=[^\s#!])/, "$1 ")
+      .replace(/^([-*+])(?=\S)/, "$1 ")
+  )).join("\n");
+}
+
+/** 获取容器里的首个或末个代码块，兼容结构化页面与普通正文。 */
+function findPdfCodeBlock(container, edge) {
+  if (!container) return null;
+  if (container.matches?.("pre.readable-inferred-code")) return container;
+  const blocks = Array.from(container.querySelectorAll?.("pre.readable-inferred-code") || []);
+  return edge === "first" ? blocks[0] || null : blocks.at(-1) || null;
+}
+
+/** 判断代码块是否位于结构化页面可见正文的首端或末端。 */
+function isEdgePdfCodeBlock(container, codeBlock, edge) {
+  if (!container || !codeBlock) return false;
+  if (container === codeBlock) return true;
+  const meaningfulChildren = Array.from(container.children || []).filter((child) => (
+    !child.classList.contains("readable-structured-header")
+    && !child.classList.contains("readable-structured-footer")
+    && !child.classList.contains("readable-structured-footnotes")
+  ));
+  const edgeChild = edge === "first" ? meaningfulChildren[0] : meaningfulChildren.at(-1);
+  return Boolean(edgeChild && (edgeChild === codeBlock || edgeChild.contains(codeBlock)));
+}
+
+/**
+ * 合并被 PDF 物理分页切开的同一个代码面板。只有上一块存在未闭合数组/对象，
+ * 且两块分别位于相邻页面边缘时才合并，避免把相邻但独立的示例串在一起。
+ */
+function mergePdfPageCodeContinuation(previousContainer, nextContainer) {
+  const previousCode = findPdfCodeBlock(previousContainer, "last");
+  const nextCode = findPdfCodeBlock(nextContainer, "first");
+  if (
+    !previousCode
+    || !nextCode
+    || !isEdgePdfCodeBlock(previousContainer, previousCode, "last")
+    || !isEdgePdfCodeBlock(nextContainer, nextCode, "first")
+    || !hasUnclosedStructuredCodeDelimiter(previousCode.textContent)
+  ) {
+    return false;
+  }
+  const previousCodeText = previousCode.querySelector("code");
+  const nextCodeText = nextCode.querySelector("code");
+  if (!previousCodeText || !nextCodeText) return false;
+  previousCodeText.textContent = `${previousCodeText.textContent.replace(/\s+$/, "")}\n${nextCodeText.textContent.replace(/^\s+/, "")}`;
+  nextCode.remove();
+  return true;
+}
+
 /**
  * 把 PDF/文本提取结果重新组织为安全的语义化阅读结构。
  *
  * @param {string} text 文档提取正文。
- * @param {{ chapterTitle?: string }} options 权威章节标题，用于恢复页首标题语义。
+ * @param {{ chapterTitle?: string, renderedPdfPages?: Set<number> }} options 权威章节标题和连续阅读中已重建的 PDF 页。
  * @returns {DocumentFragment} 只包含安全文本节点的阅读内容。
  */
 function createReadableDocument(text, options = {}) {
@@ -946,8 +1613,38 @@ function createReadableDocument(text, options = {}) {
   const normalizedLines = normalizeReadableLines(text);
   /** paragraphLines 暂存属于同一自然段的连续行。 */
   let paragraphLines = [];
+  /** paragraphIsChapterSummary 标记当前段是被 PDF 漏掉圆点的章节摘要条目。 */
+  let paragraphIsChapterSummary = false;
+  /** activeChapterSummaryList 将相邻章节摘要收进同一个语义列表。 */
+  let activeChapterSummaryList = null;
+  /** paragraphInferredListKind 标记当前段属于哪类被 PDF 漏掉圆点的普通列表。 */
+  let paragraphInferredListKind = "";
+  /** activeInferredList 将相邻同类普通条目收进同一个语义列表。 */
+  let activeInferredList = null;
+  /** activeInferredListKind 防止两类列表被误并到同一个 ul。 */
+  let activeInferredListKind = "";
+  /** codeLines 暂存相邻的高置信 Shell 命令行。 */
+  let codeLines = [];
   /** skipPdfPageText 表示当前复杂页已由坐标文字重建，后续扁平副本不再重复显示。 */
   let skipPdfPageText = false;
+
+  /** 关闭当前列表上下文；结构块和普通段落之后的新条目必须另起列表。 */
+  function closeActiveLists() {
+    activeChapterSummaryList = null;
+    activeInferredList = null;
+    activeInferredListKind = "";
+  }
+
+  /** 把相邻 Shell 命令输出为原生 pre/code，后续统一增强复制与语法样式。 */
+  function flushCodeBlock() {
+    if (codeLines.length === 0) return;
+    closeActiveLists();
+    const pre = document.createElement("pre");
+    pre.className = "readable-inferred-code";
+    pre.append(createTextElement("code", "", formatReadableInferredCodeLines(codeLines)));
+    if (!mergePdfPageCodeContinuation(fragment.lastElementChild, pre)) fragment.append(pre);
+    codeLines = [];
+  }
 
   /**
    * 把暂存行合并为一个自然段。
@@ -958,6 +1655,40 @@ function createReadableDocument(text, options = {}) {
     if (paragraphLines.length === 0) return;
     /** paragraphText 是修复 PDF 强制换行后的自然段正文。 */
     const paragraphText = joinReadableTextLines(paragraphLines);
+    if (paragraphInferredListKind) {
+      const inferredItem = parseReadableInferredListItem(paragraphText);
+      if (inferredItem) {
+        activeChapterSummaryList = null;
+        if (!activeInferredList || activeInferredListKind !== inferredItem.kind) {
+          activeInferredList = document.createElement("ul");
+          activeInferredList.className = `readable-inferred-list is-${inferredItem.kind}`;
+          activeInferredListKind = inferredItem.kind;
+          fragment.append(activeInferredList);
+        }
+        appendReadableInferredListItem(activeInferredList, inferredItem);
+        paragraphLines = [];
+        paragraphInferredListKind = "";
+        return;
+      }
+    }
+    if (paragraphIsChapterSummary) {
+      const chapterSummary = parseReadableChapterSummary(paragraphText);
+      if (chapterSummary) {
+        activeInferredList = null;
+        activeInferredListKind = "";
+        if (!activeChapterSummaryList) {
+          activeChapterSummaryList = document.createElement("ul");
+          activeChapterSummaryList.className = "readable-chapter-summary-list";
+          fragment.append(activeChapterSummaryList);
+        }
+        appendReadableChapterSummaryItem(activeChapterSummaryList, chapterSummary);
+        paragraphLines = [];
+        paragraphIsChapterSummary = false;
+        paragraphInferredListKind = "";
+        return;
+      }
+    }
+    closeActiveLists();
     if (paragraphText) {
       /** readableBlocks 是从可能很长的 PDF 行中恢复出的短段落。 */
       const readableBlocks = splitDenseText(paragraphText);
@@ -967,7 +1698,8 @@ function createReadableDocument(text, options = {}) {
           options.chapterTitle,
         );
         const blockKind = classifyReadableBlock(block, {
-          heading: matchesChapterHeading || isReadableHeading(block, true, true),
+          /** 已进入自然段的短尾句不能再凭长度升级为标题。 */
+          heading: matchesChapterHeading || /^(?:#{1,4})\s+\S/.test(block),
         });
         if (blockKind === "heading") {
           /** markdownHeading 是当前标题可能携带的 Markdown 层级标记。 */
@@ -980,19 +1712,29 @@ function createReadableDocument(text, options = {}) {
           const headingText = markdownHeading?.[2]?.trim() || block;
           fragment.append(createTextElement(`h${headingLevel}`, "", headingText));
         } else if (blockKind === "list") {
-          fragment.append(createTextElement(
-            "div",
-            "readable-list-item",
-            block.replace(/^[•●▪◦]\s*/, ""),
-          ));
+          const listItem = document.createElement("div");
+          listItem.className = "readable-list-item";
+          appendReadableTextWithLinks(listItem, block.replace(/^[•●▪◦]\s*/, ""));
+          fragment.append(listItem);
         } else if (blockKind === "data") {
           fragment.append(createTextElement("div", "readable-data-block", block));
         } else {
-          fragment.append(createTextElement("p", "", block));
+          const paragraph = document.createElement("p");
+          /** PDF 扁平正文没有字体片段信息时，只恢复高置信的段首定义加粗。 */
+          const definition = parseReadableDefinition(block);
+          if (definition) {
+            paragraph.append(createTextElement("strong", "", definition.label));
+            appendReadableTextWithLinks(paragraph, definition.body);
+          } else {
+            appendReadableTextWithLinks(paragraph, block);
+          }
+          fragment.append(paragraph);
         }
       }
     }
     paragraphLines = [];
+    paragraphIsChapterSummary = false;
+    paragraphInferredListKind = "";
   }
 
   for (const [index, line] of normalizedLines.entries()) {
@@ -1001,21 +1743,42 @@ function createReadableDocument(text, options = {}) {
     /** nextLine 是判断章节间距使用的下一行。 */
     const nextLine = normalizedLines[index + 1] ?? "";
     if (!line) {
-      flushParagraph();
+      /** 物理页码前的空行不是自然段边界；普通页面应在连续阅读中无缝衔接。 */
+      const codeBlockIsUnclosed = codeLines.length > 0
+        && hasUnclosedStructuredCodeDelimiter(codeLines.join("\n"));
+      if (
+        !/^\[\[ZHIXU_PDF_PAGE:\d{1,4}\]\]$/.test(nextLine)
+        && !codeBlockIsUnclosed
+      ) {
+        flushCodeBlock();
+        flushParagraph();
+      }
       continue;
     }
     /** pdfPageMatch 只在原文位置插入本页真正的内嵌插图，不重复展示整张 PDF 页面。 */
     const pdfPageMatch = line.match(/^\[\[ZHIXU_PDF_PAGE:(\d{1,4})\]\]$/);
     if (pdfPageMatch && applicationState.selectedDocument?.id) {
-      flushParagraph();
       const pageNumber = Number(pdfPageMatch[1]);
       const structuredPage = applicationState.selectedDocument.pdfStructuredPages?.[pageNumber];
       skipPdfPageText = Boolean(structuredPage);
       if (structuredPage) {
-        fragment.append(createStructuredPdfPage(pageNumber, structuredPage));
+        flushCodeBlock();
+        flushParagraph();
+        closeActiveLists();
+        /** 同一物理页可能横跨两个性能分块；后一个分块只跳过扁平副本，不再重复插页。 */
+        if (options.renderedPdfPages?.has(pageNumber)) continue;
+        options.renderedPdfPages?.add(pageNumber);
+        const structuredPageElement = createStructuredPdfPage(pageNumber, structuredPage);
+        mergePdfPageContinuation(fragment.lastElementChild, structuredPageElement);
+        mergePdfPageCodeContinuation(fragment.lastElementChild, structuredPageElement);
+        fragment.append(structuredPageElement);
         continue;
       }
       const pageFigures = applicationState.selectedDocument.pdfFigures?.[pageNumber] || [];
+      if (pageFigures.length === 0) continue;
+      flushCodeBlock();
+      flushParagraph();
+      closeActiveLists();
       pageFigures.forEach((figureInfo, figureIndex) => {
         const figure = document.createElement("figure");
         figure.className = "readable-document-figure";
@@ -1035,10 +1798,66 @@ function createReadableDocument(text, options = {}) {
       continue;
     }
     if (skipPdfPageText) continue;
+    const markdownHeadingLine = /^#{1,4}\s+\S/.test(line);
+    const structuredCodeLine = isStructuredPdfCodeLine({ text: line })
+      && (!markdownHeadingLine || codeLines.length > 0);
+    /**
+     * PDF 提取有时会在 JSON 数组、对象或多行字符串内部插入空行。只要前文
+     * 的结构分隔符仍未闭合，就继续接收非中文句末行；遇到正常说明段即退出。
+     */
+    const continuesUnclosedCodeBlock = codeLines.length > 0
+      && hasUnclosedStructuredCodeDelimiter(codeLines.join("\n"))
+      && !/[。！？；]$/.test(line);
+    if (
+      isReadableShellCommandLine(line)
+      || structuredCodeLine
+      || (codeLines.length > 0 && isStructuredPdfCodeContinuationLine({ text: line }))
+      || continuesUnclosedCodeBlock
+    ) {
+      flushParagraph();
+      closeActiveLists();
+      codeLines.push(line);
+      continue;
+    }
+    flushCodeBlock();
+    const resource = parseReadableResourceLine(line);
+    if (resource) {
+      flushParagraph();
+      closeActiveLists();
+      fragment.append(createReadableResourceBlock(resource));
+      continue;
+    }
+    const chapterSummary = parseReadableChapterSummary(line);
+    const hasNearbyChapterSummary = normalizedLines
+      .slice(index + 1, index + 9)
+      .some((candidate) => Boolean(parseReadableChapterSummary(candidate)));
+    if (
+      chapterSummary
+      && (paragraphIsChapterSummary || activeChapterSummaryList || hasNearbyChapterSummary)
+    ) {
+      flushParagraph();
+      paragraphLines = [line];
+      paragraphIsChapterSummary = true;
+      continue;
+    }
+    const inferredItem = parseReadableInferredListItem(line);
+    if (inferredItem && isGroupedReadableListItem(normalizedLines, index)) {
+      flushParagraph();
+      paragraphLines = [line];
+      paragraphInferredListKind = inferredItem.kind;
+      continue;
+    }
+    if (isReadableListGroupHeading(line)) {
+      flushParagraph();
+      closeActiveLists();
+      fragment.append(createTextElement("h3", "readable-list-group-heading", line));
+      continue;
+    }
     /** pdfTableMatch 用原表局部裁剪替换会丢失合并单元格的扁平文字。 */
     const pdfTableMatch = line.match(/^\[\[ZHIXU_PDF_TABLE:(\d{1,4}):(\d{1,3})\]\]$/);
     if (pdfTableMatch && applicationState.selectedDocument?.id) {
       flushParagraph();
+      closeActiveLists();
       const pageNumber = Number(pdfTableMatch[1]);
       const tableIndex = Number(pdfTableMatch[2]);
       const tableInfo = (applicationState.selectedDocument.pdfTables?.[pageNumber] || [])
@@ -1065,6 +1884,7 @@ function createReadableDocument(text, options = {}) {
     const tocItem = parseReadableTocLine(line);
     if (tocItem) {
       flushParagraph();
+      closeActiveLists();
       /** tocRow 使用两列布局替代会撑破页面的连续点号。 */
       const tocRow = document.createElement("div");
       tocRow.className = `readable-toc-item is-level-${tocItem.level}`;
@@ -1077,16 +1897,18 @@ function createReadableDocument(text, options = {}) {
     }
     if (/^\d+\s*\/\s*\d+$/.test(line)) {
       flushParagraph();
+      closeActiveLists();
       fragment.append(createTextElement("div", "page-divider", `第 ${line} 页`));
       continue;
     }
     if (/^[•●▪◦]\s*\S/.test(line) && paragraphLines.length > 0) flushParagraph();
     /** 连续数字部件标注属于图例清单，不应被误排成章节大标题。 */
-    const numberedCalloutMatch = line.match(/^(\d{1,2})[.、)]\s*(\S.*)$/);
-    const previousIsNumberedCallout = /^\d{1,2}[.、)]\s*\S/.test(previousLine);
-    const nextIsNumberedCallout = /^\d{1,2}[.、)]\s*\S/.test(nextLine);
+    const numberedCalloutMatch = line.match(/^(\d{1,2})(?:[、)]|\.(?!\d))\s*(\S.*)$/);
+    const previousIsNumberedCallout = /^\d{1,2}(?:[、)]|\.(?!\d))\s*\S/.test(previousLine);
+    const nextIsNumberedCallout = /^\d{1,2}(?:[、)]|\.(?!\d))\s*\S/.test(nextLine);
     if (numberedCalloutMatch && (previousIsNumberedCallout || nextIsNumberedCallout)) {
       flushParagraph();
+      closeActiveLists();
       const listItem = document.createElement("div");
       listItem.className = "readable-numbered-callout";
       listItem.append(
@@ -1101,6 +1923,7 @@ function createReadableDocument(text, options = {}) {
       || isReadableHeading(line, !previousLine, !nextLine)
     ) {
       flushParagraph();
+      closeActiveLists();
       /** markdownHeading 是当前标题可能携带的 Markdown 层级标记。 */
       const markdownHeading = line.match(/^(#{1,4})\s+(.+)$/);
       /** headingLevel 是在阅读页主标题之下使用的安全标题层级。 */
@@ -1120,19 +1943,25 @@ function createReadableDocument(text, options = {}) {
     }
     if (/^\d+(?:\.\d+)?%$/.test(line)) {
       flushParagraph();
+      closeActiveLists();
       fragment.append(createTextElement("strong", "readable-stat", line));
       continue;
     }
     paragraphLines.push(line);
+    const isOpenStructuredTextBlock = isReadableStructuredTextBlockTitle(paragraphLines[0]);
     if (
-      /[。！？；.!?;]$/.test(line) ||
-      paragraphLines.join("").length >= 180
+      !isOpenStructuredTextBlock
+      && (
+        /[。！？；.!?;]$/.test(line)
+        || paragraphLines.join("").length >= 180
+      )
     ) {
       flushParagraph();
     }
   }
+  flushCodeBlock();
   flushParagraph();
-  if (!fragment.childNodes.length) {
+  if (!fragment.childNodes.length && !skipPdfPageText) {
     fragment.append(
       createTextElement(
         "p",
@@ -1146,6 +1975,8 @@ function createReadableDocument(text, options = {}) {
 
 /** progressiveReadableChunkSize 是无章节结构时单页正文的最大字数。 */
 const progressiveReadableChunkSize = 4000;
+/** progressiveReadableChunkHardLimit 防止异常未闭合文本让单批次无限增长。 */
+const progressiveReadableChunkHardLimit = progressiveReadableChunkSize * 3;
 
 /**
  * 计算排除 PDF 内部页码标记后的实际正文长度。
@@ -1194,7 +2025,18 @@ function splitReadableTextIntoChunks(text) {
       ? 0
       : remainingLine.length + 1;
     if (currentLines.length > 0 && currentLength + addedLength > progressiveReadableChunkSize) {
-      flushCurrentChunk();
+      /**
+       * 性能分块不能从尚未闭合的 JSON / 数组 / 对象 / 函数调用中间切开，否则后一批只剩
+       * 续行和闭合符号，渲染时就会退化成“正文 + 孤立代码块”。正常代码延后到
+       * 闭合后再切；只有异常内容超过硬上限时才强制切分以保护响应性。
+       */
+      const continuesOpenCodeStructure = hasUnclosedStructuredCodeDelimiter(currentLines.join("\n"));
+      if (
+        !continuesOpenCodeStructure
+        || currentLength + addedLength > progressiveReadableChunkHardLimit
+      ) {
+        flushCurrentChunk();
+      }
     }
     currentLines.push(remainingLine);
     currentLength += addedLength;
@@ -1205,7 +2047,12 @@ function splitReadableTextIntoChunks(text) {
   let activePageMarker = "";
   return chunks.map((chunk) => {
     const pageMarkers = chunk.match(/\[\[ZHIXU_PDF_PAGE:\d{1,4}\]\]/g) || [];
-    const enrichedChunk = activePageMarker && pageMarkers.length === 0
+    /**
+     * 即使本块后半段含有下一页标记，开头仍可能是上一物理页的续文；因此判断
+     * “是否以页标记开头”，不能只判断块内是否出现过任意页标记。
+     */
+    const startsWithPageMarker = /^\s*\[\[ZHIXU_PDF_PAGE:\d{1,4}\]\]/.test(chunk);
+    const enrichedChunk = activePageMarker && !startsWithPageMarker
       ? `${activePageMarker}\n${chunk}`
       : chunk;
     if (pageMarkers.length > 0) activePageMarker = pageMarkers.at(-1);
@@ -1250,18 +2097,12 @@ function parseDocumentChapterHeading(sourceLine) {
     return { title: line, level: 1, numberPath: englishHeading[1] };
   }
   /** numberedHeading 是 1、1.1、1.1.1 形式的技术手册标题。 */
-  const numberedHeading = line.match(/^(\d{1,3}(?:\.\d{1,3}){0,3})\s+(.{1,80})$/);
+  const numberedHeading = parseReadableNumberedHeading(line);
   if (!numberedHeading) return null;
-  /** headingBody 用于排除“4 字节”“2 个”等正文枚举。 */
-  const headingBody = numberedHeading[2].trim();
-  if (/^(?:字节|个|次|种|条|页|年|月|日|KB|MB|GB)/i.test(headingBody)) return null;
-  if (/^[<>=≤≥]/.test(headingBody)) return null;
-  if (/^[\d.,+\-×÷%°℃\s]+$/.test(headingBody)) return null;
-  if (/^(?:bar|psi|kpa|mpa|pa|mm|cm|m|kg|g|s|ms|hz|rpm)(?:\s|$)/i.test(headingBody)) return null;
   return {
-    title: `${numberedHeading[1]} ${headingBody}`,
-    level: numberedHeading[1].split(".").length,
-    numberPath: numberedHeading[1],
+    title: `${numberedHeading.numberPath} ${numberedHeading.title}`,
+    level: numberedHeading.level,
+    numberPath: numberedHeading.numberPath,
   };
 }
 
@@ -1997,7 +2838,7 @@ function enhanceReadingSemantics(readingSurface) {
     const codeElement = preElement.querySelector("code") || preElement;
     const sourceCode = codeElement.textContent || "";
     if (!sourceCode.trim()) continue;
-    const language = inferReadingCodeLanguage(sourceCode);
+    const language = preElement.dataset.plainText === "true" ? "TEXT" : inferReadingCodeLanguage(sourceCode);
     const shell = document.createElement("section");
     shell.className = "reading-code-shell";
     shell.dataset.language = language.toLowerCase();
@@ -2015,7 +2856,7 @@ function enhanceReadingSemantics(readingSurface) {
     });
     preElement.before(shell);
     shell.append(preElement, copyButton);
-    if (codeElement !== preElement) highlightReadingCode(codeElement, sourceCode);
+    if (codeElement !== preElement && language !== "TEXT") highlightReadingCode(codeElement, sourceCode);
   }
 
   /** calloutRules 按优先级识别中英文提示字段。 */
@@ -2072,6 +2913,8 @@ async function renderContinuousPdfDocument(options = {}) {
   if (renderSequence !== applicationState.documentRenderSequence) return false;
   dom.readerContent.replaceChildren();
   const sections = [];
+  /** renderedPdfPages 跨章节共享，防止同一物理页在相邻性能分块中被重建两次。 */
+  const renderedPdfPages = new Set();
   for (let index = 0; index < chapters.length; index += 1) {
     const chapter = chapters[index];
     const section = document.createElement("section");
@@ -2084,7 +2927,10 @@ async function renderContinuousPdfDocument(options = {}) {
     try {
       const fragment = chapter.kind === "word"
         ? createWordDocument(chapter.content)
-        : createReadableDocument(chapter.content, { chapterTitle: chapter.title });
+        : createReadableDocument(chapter.content, {
+          chapterTitle: chapter.title,
+          renderedPdfPages,
+        });
       section.append(fragment);
     } catch (error) {
       console.error("文档章节排版失败，已改用纯文本显示。", error);
@@ -2096,7 +2942,24 @@ async function renderContinuousPdfDocument(options = {}) {
         createTextElement("pre", "readable-plain-fallback", fallbackText || "本节没有可显示的正文。"),
       );
     }
+    const previousSection = sections.at(-1);
+    const firstStructuredPage = section.firstElementChild?.matches?.(".readable-structured-page")
+      ? section.firstElementChild
+      : null;
+    const firstSectionElement = section.firstElementChild;
+    const mergedPageContinuation = Boolean(
+      previousSection
+      && mergePdfPageContinuation(previousSection.lastElementChild, firstStructuredPage)
+    );
+    const mergedCodeContinuation = Boolean(
+      previousSection
+      && mergePdfPageCodeContinuation(previousSection.lastElementChild, firstSectionElement)
+    );
+    if (mergedPageContinuation || mergedCodeContinuation) {
+      section.classList.add("continues-previous-page");
+    }
     enhanceReadingSemantics(section);
+    renderReadingMath(section);
     sections.push(section);
     dom.readerContent.append(section);
     if ((index + 1) % 6 === 0) {
@@ -2162,6 +3025,7 @@ async function renderDocumentChapter(requestedIndex, options = {}) {
   const sectionOverview = createDocumentSectionOverview(chapterIndex);
   if (sectionOverview) dom.readerContent.append(sectionOverview);
   enhanceReadingSemantics(dom.readerContent);
+  renderReadingMath(dom.readerContent);
   await yieldDocumentRendering();
   if (renderSequence !== applicationState.documentRenderSequence) return false;
   applicationState.activeReadingSurface = dom.readerContent;
@@ -7379,7 +8243,12 @@ async function openDocument(documentId, options = {}) {
     );
     dom.readerFileName.textContent = documentItem.originalName;
     dom.readerFileSize.textContent = formatFileSize(documentItem.sizeBytes);
-    dom.readerStatus.textContent = documentItem.extractionStatus;
+    dom.readerStatus.textContent = documentItem.pdfFidelity
+      ? `${documentItem.extractionStatus} · ${documentItem.pdfFidelity.message}`
+      : documentItem.extractionStatus;
+    dom.readerStatus.title = documentItem.pdfFidelity
+      ? "源结构自动检查，不代表逐页视觉验收。复杂公式/表格可能使用原区域图像，不代表可编辑 LaTeX 或单元格。"
+      : "";
     renderDocumentOcrState(documentItem);
     dom.readerSource.textContent =
       documentItem.categorySource === "deepseek"
@@ -7461,7 +8330,9 @@ async function uploadFile(file, options = {}) {
   const queueItem = createQueueItem(file);
   /** statusElement 是状态行右侧文字。 */
   const statusElement = queueItem.querySelector(":scope > span");
-  statusElement.textContent = "正在提取正文并分类…";
+  statusElement.textContent = /\.pdf$/i.test(file.name)
+    ? "正在提取正文、执行 PDF 保真结构检查并分类…"
+    : "正在提取正文并分类…";
   try {
     /** payload 是上传完成后的文档对象。 */
     /** relativePath 是文件夹选择器提供的根目录内相对路径。 */
@@ -7494,6 +8365,9 @@ async function uploadFile(file, options = {}) {
       : payload.importJob
         ? `已保存 · OCR 后台处理中 · 自动分类：${payload.document.category}`
         : `已保存 · 自动分类：${payload.document.category}`;
+    if (payload.document.pdfFidelity) {
+      statusElement.textContent += ` · ${payload.document.pdfFidelity.message}`;
+    }
     if (!options.quietSuccess) {
       showToast(
         targetFolderLabel

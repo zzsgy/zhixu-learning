@@ -76,7 +76,7 @@ setTimeout(() => {
     /** sourceBlocks 创建至少三个可独立处理的正文分段。 */
     const sourceBlocks = Array.from(
       { length: 4 },
-      (_, index) => `<h2>Section ${index + 1}</h2><p>${index === 0 ? "FORCE_READ_ERROR_ONCE " : ""}${index === 1 ? "DROP_MEDIA_ONCE " : ""}${"Transformer attention explanation. ".repeat(190)} $\\mathbf{X}_${index + 1} \\in \\mathbb{R}^{L \\times d}$</p><figure><img referrerpolicy="no-referrer" loading="lazy" alt="Diagram ${index + 1}" src="https://example.test/diagram-${index + 1}.png"><figcaption>Architecture diagram ${index + 1}.</figcaption></figure>`,
+      (_, index) => `<h2>Section ${index + 1}</h2><p>${index === 0 ? "FORCE_READ_ERROR_ONCE " : ""}${index === 1 ? "DROP_MEDIA_ONCE " : ""}${"Transformer attention explanation. ".repeat(190)} $\\mathbf{X}_${index + 1} \\in \\mathbb{R}^{L \\times d}$</p><figure><img ${index === 0 ? 'data-zhixu-display-width="640" ' : index === 1 ? 'data-zhixu-relative-width-percent="24" ' : ""}referrerpolicy="no-referrer" loading="lazy" alt="Diagram ${index + 1}" src="https://example.test/diagram-${index + 1}.png"><figcaption>Architecture diagram ${index + 1}.</figcaption></figure>`,
     ).join("\n");
     /** article 是用户主动请求翻译的英文文章。 */
     const article = databaseModule.saveArticle({
@@ -127,6 +127,8 @@ setTimeout(() => {
     assert.match(translatedArticle.translatedHtml, /分段译文/);
     assert.equal((translatedArticle.translatedHtml.match(/<img\b/gi) || []).length, 4);
     assert.match(translatedArticle.translatedHtml, /https:\/\/example\.test\/diagram-1\.png/);
+    assert.match(translatedArticle.translatedHtml, /data-zhixu-display-width="640"/);
+    assert.match(translatedArticle.translatedHtml, /data-zhixu-relative-width-percent="24"/);
     assert.doesNotMatch(translatedArticle.translatedHtml, /ZHIXU_MEDIA_/);
     assert.match(
       translatedArticle.translatedHtml,

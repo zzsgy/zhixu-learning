@@ -250,7 +250,7 @@ export async function renderPdfTableRegion(pdfPath, pageNumber, crop) {
     || safePageNumber > 5000
     || values.some((value) => !Number.isFinite(value) || value < 0)
     || values[2] < 40
-    || values[3] < 30
+    || values[3] < 8
     || values[2] > 2000
     || values[3] > 2000
   ) {

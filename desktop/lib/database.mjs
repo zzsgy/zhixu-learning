@@ -1372,6 +1372,21 @@ const articleTranslationTags = new Set([
   "table", "thead", "tbody", "tr", "th", "td", "strong", "em", "sub", "sup", "br", "img",
 ]);
 
+/** articleTranslationImageAttributes 是文章解析器可能生成的受控图片属性。 */
+const articleTranslationImageAttributes = new Set([
+  "src", "alt", "loading", "referrerpolicy",
+  "data-zhixu-display-width",
+  "data-zhixu-relative-width-percent",
+  "data-zhixu-display-width-percent",
+]);
+
+/** articleTranslationImageWidthLimits 为显示宽度提示保留与导入清洗器一致的数值上限。 */
+const articleTranslationImageWidthLimits = new Map([
+  ["data-zhixu-display-width", 1600],
+  ["data-zhixu-relative-width-percent", 100],
+  ["data-zhixu-display-width-percent", 100],
+]);
+
 /**
  * 校验 Codex 文章译文只包含安全语义 HTML；图片仅允许解析器生成的受控属性。
  *
@@ -1395,8 +1410,20 @@ function validateArticleTranslationHtml(translatedHtml) {
     if (tagName === "img") {
       /** attributeNames 只允许文章解析器生成的静态图片属性。 */
       const attributeNames = Array.from(element.attributes, (attribute) => attribute.name);
-      if (attributeNames.some((name) => !["src", "alt", "loading", "referrerpolicy"].includes(name))) {
+      if (attributeNames.some((name) => !articleTranslationImageAttributes.has(name))) {
         throw new TypeError("文章译文图片包含不允许的属性。");
+      }
+      for (const [attributeName, maximum] of articleTranslationImageWidthLimits) {
+        /** attributeValue 只能是导入清洗器生成的正数，不接受 CSS、表达式或科学计数法。 */
+        const attributeValue = element.getAttribute(attributeName);
+        if (attributeValue === null) continue;
+        const numericValue = Number(attributeValue);
+        if (!/^\d+(?:\.\d+)?$/.test(attributeValue)
+          || !Number.isFinite(numericValue)
+          || numericValue <= 0
+          || numericValue > maximum) {
+          throw new TypeError("文章译文图片显示宽度属性无效。");
+        }
       }
       /** source 必须是文章解析阶段已经规范化的 HTTPS 图片地址。 */
       const source = element.getAttribute("src") || "";

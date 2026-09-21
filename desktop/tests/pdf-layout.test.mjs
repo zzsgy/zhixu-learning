@@ -4,6 +4,7 @@ import {
   createPdfStructuredTextColumns,
   detectPdfPageLayoutComplexity,
   isPdfRunningMarginRow,
+  isPdfTextRunningHeaderRow,
   joinPdfTextItems,
 } from "../lib/extractor.mjs";
 
@@ -120,6 +121,10 @@ test("PDF 同行英文恢复词间和标点后空格", () => {
     textItem(124, 42, "failures", 300, 9),
   ];
   assert.equal(joinPdfTextItems(items), "actions, while failures");
+  assert.equal(joinPdfTextItems([
+    textItem(40, 58, "Sutton, Rich.", 300, 8),
+    textItem(99, 96, "“The Bitter Lesson”", 300, 8),
+  ]), "Sutton, Rich. “The Bitter Lesson”");
 });
 
 test("页边距行从阅读正文排除但正文标题保留", () => {
@@ -127,4 +132,111 @@ test("页边距行从阅读正文排除但正文标题保留", () => {
   assert.equal(isPdfRunningMarginRow(38.89, 792), true);
   assert.equal(isPdfRunningMarginRow(743, 792), false);
   assert.equal(isPdfRunningMarginRow(400, 792), false);
+});
+
+test("上页边距内的紧凑小节名归入页眉而不是正文", () => {
+  const structured = createPdfStructuredTextColumns({
+    pageWidth: 595.28,
+    pageHeight: 841.89,
+    rows: [
+      {
+        y: 785.21,
+        text: "1.1 现代 Agent = LLM + 上下文 + 工具",
+        items: [textItem(359.4, 188, "1.1 现代 Agent = LLM + 上下文 + 工具", 785.21, 9.96)],
+      },
+      {
+        y: 728.3,
+        text: "Agent（智能体）",
+        items: [textItem(83.47, 82, "Agent（智能体）", 728.3, 10.71)],
+      },
+    ],
+  });
+  assert.deepEqual(structured.header.map((line) => line.text), [
+    "1.1 现代 Agent = LLM + 上下文 + 工具",
+  ]);
+  assert.deepEqual(structured.body.map((line) => line.text), ["Agent（智能体）"]);
+});
+
+test("上页边距内的普通短正文不会仅凭位置被误判为页眉", () => {
+  const structured = createPdfStructuredTextColumns({
+    pageWidth: 595.28,
+    pageHeight: 841.89,
+    rows: [{
+      y: 780,
+      text: "本章导读",
+      items: [textItem(76.62, 60, "本章导读", 780, 11.96)],
+    }],
+  });
+  assert.deepEqual(structured.header, []);
+  assert.deepEqual(structured.body.map((line) => line.text), ["本章导读"]);
+});
+
+test("扁平正文与坐标正文共用紧凑运行页眉规则", () => {
+  const runningHeader = {
+    y: 785.21,
+    text: "1.1现代Agent = LLM +上下文+工具",
+    items: [textItem(359.4, 188, "1.1现代Agent = LLM +上下文+工具", 785.21, 9.96)],
+  };
+  assert.equal(isPdfTextRunningHeaderRow({
+    row: runningHeader,
+    pageWidth: 595.28,
+    pageHeight: 841.89,
+  }), true);
+  assert.equal(isPdfTextRunningHeaderRow({
+    row: {
+      y: 486.23,
+      text: runningHeader.text,
+      items: [textItem(60.01, 250, runningHeader.text, 486.23, 14.35)],
+    },
+    pageWidth: 595.28,
+    pageHeight: 841.89,
+  }), false);
+});
+
+test("页底脚注与正文引用上标分离，不再串入连续正文", () => {
+  const structured = createPdfStructuredTextColumns({
+    pageWidth: 595.28,
+    pageHeight: 841.89,
+    rows: [
+      {
+        y: 121.61,
+        text: "但这里悬着一个更深的问题：Rich Sutton",
+        items: [textItem(56.69, 360, "但这里悬着一个更深的问题：Rich Sutton", 121.61, 9.96)],
+      },
+      {
+        y: 109.68,
+        text: "2",
+        items: [textItem(408.84, 4, "2", 109.68, 6.97)],
+      },
+      {
+        y: 106.07,
+        text: "在《苦涩的教训》中回顾了 AI 研究七十年。",
+        items: [textItem(56.69, 390, "在《苦涩的教训》中回顾了 AI 研究七十年。", 106.07, 9.96)],
+      },
+      {
+        y: 86.32,
+        text: "2",
+        items: [textItem(52.54, 4, "2", 86.32, 5.98)],
+      },
+      {
+        y: 83.43,
+        text: "Sutton, Rich. “The Bitter Lesson”, 2019. http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+        items: [textItem(56.69, 470, "Sutton, Rich. “The Bitter Lesson”, 2019. http://www.incompleteideas.net/IncIdeas/BitterLesson.html", 83.43, 7.97)],
+      },
+      {
+        y: 38,
+        text: "11",
+        items: [textItem(294, 8, "11", 38, 8)],
+      },
+    ],
+  });
+  assert.deepEqual(structured.body.map((line) => line.text), [
+    "但这里悬着一个更深的问题：Rich Sutton",
+    "在《苦涩的教训》中回顾了 AI 研究七十年。",
+  ]);
+  assert.deepEqual(structured.footnotes.map((line) => line.text), [
+    "2",
+    "Sutton, Rich. “The Bitter Lesson”, 2019. http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+  ]);
+  assert.deepEqual(structured.footer.map((line) => line.text), ["11"]);
 });
