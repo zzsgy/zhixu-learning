@@ -10,6 +10,19 @@ const databaseNamePattern = /^zhixu-(?:\d{4}-\d{2}-\d{2}|manual-[\dT-]+-[a-f0-9]
 const fullNamePattern = /^zhixu-full-[\dT-]+-[a-f0-9]+$/;
 const stamp = () => new Date().toISOString().replace(/[:.Z]/g, "-").replace(/-$/, "");
 const nonce = () => crypto.randomBytes(5).toString("hex");
+const retryableRenameErrors = new Set(["EACCES", "EBUSY", "EPERM"]);
+
+async function renameWithRetries(source, target) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await fs.promises.rename(source, target);
+      return;
+    } catch (error) {
+      if (!retryableRenameErrors.has(error?.code) || attempt >= 7) throw error;
+      await new Promise((resolve) => setTimeout(resolve, Math.min(1000, 50 * (2 ** attempt))));
+    }
+  }
+}
 
 function directories(options) {
   if (!options?.dataDirectory) throw new Error("必须明确提供知识库数据目录。");
@@ -298,7 +311,8 @@ export async function createFullBackup(database, options) {
     const verified = await verifyFullBackup(temporary);
     manifest.verifiedAt = verified.verifiedAt;
     await fs.promises.writeFile(path.join(temporary, "manifest.json"), JSON.stringify(manifest, null, 2));
-    await fs.promises.rename(temporary, target);
+    // Windows 防病毒或索引器可能在校验结束后短暂持有新目录句柄；只对可恢复错误有界重试。
+    await renameWithRetries(temporary, target);
     pruneFullBackups(backupDirectory, target);
     recordOperation(backupDirectory, "full");
     return { path: target, name, createdAt, fileCount: verified.fileCount, totalBytes: verified.totalBytes, verifiedAt: verified.verifiedAt };
