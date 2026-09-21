@@ -3884,14 +3884,14 @@ function escapeSqlLiteral(value) {
 }
 
 /**
- * 每天最多创建一次 SQLite 完整备份，并清理超期备份。
+ * 每天最多创建一次 SQLite 完整备份，并只保留最新一个有效数据库快照。
  *
- * @returns {string | null} 新建备份路径；当天已有备份时返回空值。
+ * @returns {string | null} 最新有效备份路径；失败且未要求抛错时返回空值。
  */
 export function createDailyBackup({ throwOnError = false } = {}) {
   try {
     return createDatabaseSnapshot(database, {
-      dataDirectory, backupDirectory, kind: "daily", retentionDays: serverConfig.backupRetentionDays,
+      dataDirectory, backupDirectory, kind: "daily",
     });
   } catch (error) {
     console.error(`每日备份未完成，资料仍保留：${error.message}`);

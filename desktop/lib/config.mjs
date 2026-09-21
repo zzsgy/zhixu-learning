@@ -140,13 +140,6 @@ export const serverConfig = Object.freeze({
     readBoundedInteger(process.env.ZHIXU_MAX_UPLOAD_MB, 200, 1, 1024) *
     1024 *
     1024,
-  /** backupRetentionDays 是自动备份的保留天数。 */
-  backupRetentionDays: readBoundedInteger(
-    process.env.ZHIXU_BACKUP_DAYS,
-    30,
-    1,
-    3650,
-  ),
   /** deepSeekApiKey 是仅在本机服务端读取的 DeepSeek 密钥。 */
   deepSeekApiKey: process.env.DEEPSEEK_API_KEY?.trim() || "",
   /** deepSeekModel 是有出处问答使用的模型名称，可在本机环境文件中覆盖。 */

@@ -20,7 +20,7 @@ function fixture(t) {
   const database = new DatabaseSync(path.join(dataDirectory, "zhixu.db"));
   database.exec("PRAGMA journal_mode = WAL; CREATE TABLE documents (id TEXT PRIMARY KEY, stored_name TEXT, sha256 TEXT, size_bytes INTEGER); CREATE TABLE notes(id INTEGER PRIMARY KEY, text TEXT);");
   database.prepare("INSERT INTO notes(text) VALUES (?)").run("first committed note");
-  const options = { dataDirectory, backupDirectory, retentionDays: 30 };
+  const options = { dataDirectory, backupDirectory };
   t.after(() => {
     database.close();
     assert.equal(path.dirname(root), path.resolve(os.tmpdir()));
@@ -46,7 +46,7 @@ function noteCount(snapshotPath) {
   } finally { snapshot.close(); }
 }
 
-test("每日快照通过校验后复用，手动快照立即包含当天新增数据", (t) => {
+test("每日快照通过校验后复用，并且数据库备份只保留最新一个有效快照", (t) => {
   const app = fixture(t);
   const daily = createDatabaseSnapshot(app.database, app.options);
   assert.equal(noteCount(daily), 1);
@@ -54,16 +54,26 @@ test("每日快照通过校验后复用，手动快照立即包含当天新增�
   assert.equal(createDatabaseSnapshot(app.database, app.options), daily);
   assert.equal(noteCount(daily), 1);
   const manual = createDatabaseSnapshot(app.database, { ...app.options, kind: "manual" });
+  assert.equal(fs.existsSync(daily), false);
   const another = createDatabaseSnapshot(app.database, { ...app.options, kind: "manual" });
   assert.notEqual(manual, daily);
   assert.notEqual(another, manual);
-  assert.equal(noteCount(manual), 2);
+  assert.equal(fs.existsSync(manual), false);
+  assert.equal(noteCount(another), 2);
+  assert.deepEqual(
+    fs.readdirSync(app.backupDirectory).filter((name) => databaseBackupName(name)),
+    [path.basename(another)],
+  );
   const status = getStorageStatus(app.options);
   assert.equal(status.dataDirectory, app.dataDirectory);
   assert.equal(status.databasePath, path.join(app.dataDirectory, "zhixu.db"));
   assert.equal(status.latestDatabaseBackup.kind, "manual");
   assert.equal(status.lastError, null);
 });
+
+function databaseBackupName(name) {
+  return /^zhixu-(?:\d{4}-\d{2}-\d{2}|manual-[\dT-]+-[a-f0-9]+)\.db$/.test(name);
+}
 
 test("损坏的当天备份被保留供检查，并重新生成可用快照", (t) => {
   const app = fixture(t);
@@ -132,6 +142,32 @@ test("完整备份包含快照与原始资产，可在独立目录校验恢复�
   await assert.rejects(verifyFullBackup(backup.path), /校验失败/);
   await assert.rejects(restoreFullBackup(backup.path, path.join(app.root, "reject-corrupt"), app.options), /校验失败/);
   assert.equal(fs.existsSync(path.join(app.root, "reject-corrupt")), false);
+});
+
+test("新完整备份发布并校验成功后只保留最新一个", async (t) => {
+  const app = fixture(t);
+  app.addAttachment();
+  const first = await createFullBackup(app.database, app.options);
+  app.database.prepare("INSERT INTO notes(text) VALUES (?)").run("newer note");
+  const second = await createFullBackup(app.database, app.options);
+  assert.equal(fs.existsSync(first.path), false);
+  assert.equal(fs.existsSync(second.path), true);
+  assert.equal(noteCount(path.join(second.path, "zhixu.db")), 2);
+  assert.equal((await verifyFullBackup(second.path)).valid, true);
+  assert.deepEqual(
+    fs.readdirSync(app.backupDirectory).filter((name) => name.startsWith("zhixu-full-")),
+    [second.name],
+  );
+});
+
+test("新完整备份失败时保留上一份已验证备份", async (t) => {
+  const app = fixture(t);
+  app.addAttachment();
+  const first = await createFullBackup(app.database, app.options);
+  fs.writeFileSync(path.join(app.dataDirectory, "attachments", "document.txt"), "changed during backup");
+  await assert.rejects(createFullBackup(app.database, app.options), /与数据库快照不一致/);
+  assert.equal(fs.existsSync(first.path), true);
+  assert.equal((await verifyFullBackup(first.path)).valid, true);
 });
 
 test("原始附件丢失或与快照不一致时拒绝发布完整备份", async (t) => {

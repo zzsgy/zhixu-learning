@@ -81,17 +81,37 @@ function vacuumInto(database, target) {
   checkDatabase(target);
 }
 
-function pruneDatabaseSnapshots(backupDirectory, retentionDays, preservedPath) {
-  const parsedDays = Number(retentionDays);
-  const days = Number.isFinite(parsedDays) ? Math.min(3650, Math.max(1, parsedDays)) : 30;
-  const cutoff = Date.now() - days * 86400000;
+function pruneDatabaseSnapshots(backupDirectory, preferredPath) {
+  const snapshots = fs.readdirSync(backupDirectory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && databaseNamePattern.test(entry.name))
+    .map((entry) => {
+      const candidate = path.join(backupDirectory, entry.name);
+      return { path: candidate, mtimeMs: fs.statSync(candidate).mtimeMs };
+    })
+    .sort((left, right) => right.mtimeMs - left.mtimeMs
+      || Number(right.path === preferredPath) - Number(left.path === preferredPath));
+  let preservedPath = null;
+  for (const snapshot of snapshots) {
+    if (preservedPath) break;
+    try {
+      checkDatabase(snapshot.path, true);
+      preservedPath = snapshot.path;
+    } catch {}
+  }
+  if (!preservedPath) throw new Error("没有可保留的有效数据库备份。");
+  for (const snapshot of snapshots) {
+    if (snapshot.path === preservedPath) continue;
+    fs.rmSync(snapshot.path);
+    verifiedSnapshots.delete(snapshot.path);
+  }
+  return preservedPath;
+}
+
+function pruneFullBackups(backupDirectory, preservedPath) {
   for (const entry of fs.readdirSync(backupDirectory, { withFileTypes: true })) {
-    if (!entry.isFile() || !databaseNamePattern.test(entry.name)) continue;
+    if (!entry.isDirectory() || !fullNamePattern.test(entry.name)) continue;
     const candidate = path.join(backupDirectory, entry.name);
-    if (candidate !== preservedPath && fs.statSync(candidate).mtimeMs < cutoff) {
-      fs.rmSync(candidate);
-      verifiedSnapshots.delete(candidate);
-    }
+    if (candidate !== preservedPath) fs.rmSync(candidate, { recursive: true });
   }
 }
 
@@ -109,8 +129,9 @@ export function createDatabaseSnapshot(database, options) {
     if (kind === "daily" && fs.existsSync(target)) {
       try {
         checkDatabase(target, true);
+        const preservedPath = pruneDatabaseSnapshots(backupDirectory, target);
         recordOperation(backupDirectory, "database");
-        return target;
+        return preservedPath;
       } catch {
         // 保留异常旧文件供检查，只有新快照通过校验后才替换正式名称。
       }
@@ -120,16 +141,17 @@ export function createDatabaseSnapshot(database, options) {
     if (kind === "daily" && fs.existsSync(target)) {
       try {
         checkDatabase(target, true);
+        const preservedPath = pruneDatabaseSnapshots(backupDirectory, target);
         recordOperation(backupDirectory, "database");
-        return target;
+        return preservedPath;
       } catch {}
     }
     if (fs.existsSync(target)) fs.renameSync(target, `${target}.invalid-${stamp()}-${nonce()}`);
     fs.renameSync(temporary, target);
     checkDatabase(target, true);
-    pruneDatabaseSnapshots(backupDirectory, options.retentionDays, target);
+    const preservedPath = pruneDatabaseSnapshots(backupDirectory, target);
     recordOperation(backupDirectory, "database");
-    return target;
+    return preservedPath;
   } catch (error) {
     recordOperation(backupDirectory, "database", error);
     throw error;
@@ -277,6 +299,7 @@ export async function createFullBackup(database, options) {
     manifest.verifiedAt = verified.verifiedAt;
     await fs.promises.writeFile(path.join(temporary, "manifest.json"), JSON.stringify(manifest, null, 2));
     await fs.promises.rename(temporary, target);
+    pruneFullBackups(backupDirectory, target);
     recordOperation(backupDirectory, "full");
     return { path: target, name, createdAt, fileCount: verified.fileCount, totalBytes: verified.totalBytes, verifiedAt: verified.verifiedAt };
   } catch (error) {
