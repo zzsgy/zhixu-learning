@@ -36,7 +36,7 @@ export function renderStorageDashboard(storage, cleanup, root = document, errors
   text(root, "storage-snapshot-overview", snapshot ? dateText(snapshot.createdAt) : storage ? "尚未创建" : "读取失败");
   text(root, "storage-full-overview", !storage ? "读取失败" : verified ? "已校验" : full ? "待核验" : "尚未创建");
   text(root, "storage-full-volume", volume);
-  text(root, "storage-backup-status", !storage ? "未能获取快照状态，请稍后刷新。" : snapshot ? "每日自动快照默认保留 30 天。" : "建议先创建一份数据库快照。");
+  text(root, "storage-backup-status", !storage ? "未能获取快照状态，请稍后刷新。" : snapshot ? "数据库快照仅保留最新一份。" : "建议先创建一份数据库快照。");
   text(root, "storage-full-backup-status", !storage ? "未能获取完整备份状态，请稍后刷新。" : verified ? "上次备份已通过完整性校验。" : full ? "这份备份尚无有效校验记录，请核验后再用于恢复。" : "尚无完整副本，数据库快照不能替代它。");
   text(root, "storage-cleanup-overview", count === null ? "读取失败" : count ? `${count} 个待处理` : "无需处理");
   state(root, "storage-cleanup-state", count === null ? "状态未知" : count ? "待清理" : "无待清理项", count === null || count ? "warning" : "success");

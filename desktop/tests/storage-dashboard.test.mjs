@@ -16,6 +16,7 @@ test('存储页面完整记录按字段展示，路径以纯文本保存且操�
   assert.equal(doc.querySelector('#storage-full-path').textContent,storage.latestFullBackup.path);
   assert.equal(doc.querySelector('#storage-full-state').textContent,'已校验');
   assert.match(doc.querySelector('#storage-full-size').textContent,/1,936 个文件 · 1.2 GiB/);
+  assert.equal(doc.querySelector('#storage-backup-status').textContent,'数据库快照仅保留最新一份。');
   assert.equal(doc.querySelector('#storage-cleanup-retry').disabled,true);
   assert.equal(doc.querySelector('#storage-last-error').hidden,true);
   for(const id of ['backup-button','full-backup-button','browser-pairing-button','refresh-import-jobs','import-job-filter','show-import-job-history','storage-cleanup-retry']) assert.equal(doc.querySelectorAll('#'+id).length,1);

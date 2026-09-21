@@ -11,7 +11,8 @@ import { normalizePaperMath } from "./paper-math.js";
 import { normalizePaperReadingLayout } from "./paper-layout.js";
 import { parsePaperAssetUrl } from "./paper-assets.js";
 import { createPaperLibrary } from "./paper-library.js";
-import { renderStorageDashboard, renderStorageJobOverview, renderStorageBrowserOverview } from "./storage-dashboard.js";
+import { mountStorageCenter } from "./storage-center.js";
+import { renderStorageJobOverview } from "./storage-dashboard.js";
 import { mountNotesCenter } from "./notes-center.js";
 import {
   classifyReadableBlock,
@@ -37,6 +38,7 @@ let paperLibrary;
 let activityDashboard;
 let aiCenter;
 let githubProjects;
+let storageCenter;
 import { mountReadingNotes } from "./reading-notes.js";
 let readingNotesEditor;
 let notesCenter;
@@ -246,17 +248,6 @@ const dom = {
   uploadDuplicateLabel: document.querySelector("#upload-duplicate-label"),
   uploadDuplicateList: document.querySelector("#upload-duplicate-list"),
   uploadQueue: document.querySelector("#upload-queue"),
-  backupButton: document.querySelector("#backup-button"),
-  fullBackupButton: document.querySelector("#full-backup-button"),
-  storageDataPath: document.querySelector("#storage-data-path"),
-  storageBackupStatus: document.querySelector("#storage-backup-status"),
-  storageFullBackupStatus: document.querySelector("#storage-full-backup-status"),
-  storageCleanupStatus: document.querySelector("#storage-cleanup-status"),
-  storageCleanupRetry: document.querySelector("#storage-cleanup-retry"),
-  browserPairingButton: document.querySelector("#browser-pairing-button"),
-  browserPairingCode: document.querySelector("#browser-pairing-code"),
-  browserClientList: document.querySelector("#browser-client-list"),
-  refreshImportJobs: document.querySelector("#refresh-import-jobs"),
   importJobFilter: document.querySelector("#import-job-filter"),
   showImportJobHistory: document.querySelector("#show-import-job-history"),
   importJobSummary: document.querySelector("#import-job-summary"),
@@ -4589,112 +4580,6 @@ async function loadImportJobs() {
   }
 }
 
-/**
- * 渲染已经配对或撤销的浏览器扩展客户端。
- *
- * @param {Array<Record<string, unknown>>} clients 浏览器客户端。
- * @returns {void}
- */
-function renderBrowserClients(clients) {
-  renderStorageBrowserOverview(clients);
-  dom.browserClientList.replaceChildren();
-  if (clients.length === 0) {
-    dom.browserClientList.append(
-      createTextElement("small", "browser-client-empty", "尚未配对浏览器扩展。"),
-    );
-    return;
-  }
-  for (const client of clients) {
-    /** item 是单个浏览器客户端及撤销操作。 */
-    const item = document.createElement("div");
-    item.className = `browser-client-item ${client.active ? "is-active" : "is-revoked"}`;
-    /** label 显示名称和最近使用状态。 */
-    const label = document.createElement("div");
-    label.append(
-      createTextElement("strong", "", client.name),
-      createTextElement(
-        "small",
-        "",
-        client.active
-          ? client.lastUsedAt ? `最近使用：${formatDate(client.lastUsedAt)}` : "已配对，尚未使用"
-          : "权限已撤销",
-      ),
-    );
-    item.append(label);
-    if (client.active) {
-      /** revokeButton 使泄露或停用的扩展令牌立即失效。 */
-      const revokeButton = createTextElement("button", "text-button", "撤销");
-      revokeButton.type = "button";
-      revokeButton.addEventListener("click", async () => {
-        revokeButton.disabled = true;
-        try {
-          await requestJson(`/api/browser/clients/${encodeURIComponent(client.id)}`, {
-            method: "DELETE",
-          });
-          await loadBrowserClients();
-          showToast("已撤销这个浏览器扩展的权限。");
-        } catch (error) {
-          showToast(error.message);
-        } finally {
-          revokeButton.disabled = false;
-        }
-      });
-      item.append(revokeButton);
-    }
-    dom.browserClientList.append(item);
-  }
-}
-
-/**
- * 读取本机已配对浏览器客户端。
- *
- * @returns {Promise<void>}
- */
-async function loadBrowserClients() {
-  /** payload 包含全部有效和已撤销客户端。 */
-  const payload = await requestJson("/api/browser/clients");
-  renderBrowserClients(payload.clients || []);
-}
-
-/**
- * 创建并显示十分钟内有效的一次性浏览器扩展配对码。
- *
- * @returns {Promise<void>}
- */
-async function generateBrowserPairingCode() {
-  dom.browserPairingButton.disabled = true;
-  try {
-    /** payload 是本机服务生成的一次性配对码。 */
-    const payload = await requestJson("/api/browser/pairing/start", { method: "POST" });
-    dom.browserPairingCode.querySelector("strong").textContent = payload.code;
-    dom.browserPairingCode.hidden = false;
-    showToast("配对码已生成，请在十分钟内输入浏览器扩展。");
-  } catch (error) {
-    showToast(error.message);
-  } finally {
-    dom.browserPairingButton.disabled = false;
-  }
-}
-
-/**
- * 加载“本地数据”页面的浏览器客户端与后台任务状态。
- *
- * @returns {Promise<void>}
- */
-async function loadStorageOperations() {
-  await Promise.all([loadBrowserClients(), loadImportJobs(), loadStorageStatus()]);
-}
-
-async function loadStorageStatus() {
-  const results = await Promise.allSettled([requestJson("/api/storage"), requestJson("/api/storage/cleanup")]);
-  renderStorageDashboard(
-    results[0].status === "fulfilled" ? results[0].value.storage : null,
-    results[1].status === "fulfilled" ? results[1].value : null,
-    document,
-    results.flatMap((result, index) => result.status === "rejected" ? [`${index ? "文件维护" : "存储备份"}状态读取失败：${result.reason.message}`] : []),
-  );
-}
-
 /** 从文档库进入导入页时，将当前目录同步为两种内容的默认保存位置。 */
 function openUploadFromCurrentLocation() {
   const folder = applicationState.activeView === "library"
@@ -4781,7 +4666,7 @@ function showView(viewName) {
     void aiCenter?.load().catch((error) => showToast(error.message));
   }
   if (viewName === "storage") {
-    void loadStorageOperations().catch((error) => showToast(error.message));
+    void storageCenter?.load().catch((error) => showToast(error.message));
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -5600,7 +5485,7 @@ async function importVideoUrl() {
     });
     dom.videoUrlInput.value = "";
     showView("storage");
-    await loadStorageOperations();
+    await storageCenter.load();
     showToast(payload.duplicate ? "相同视频已经在导入队列中。" : "正在整理图文 PDF，完成后会自动进入文档库。");
   } catch (error) {
     showToast(error.message);
@@ -8875,6 +8760,13 @@ async function initializeApplication() {
     setReadingWorkbenchExpanded,
     setReadingWorkbenchTab,
   });
+  storageCenter = mountStorageCenter({
+    document,
+    request: requestJson,
+    notify: showToast,
+    formatDate,
+    loadImportJobs,
+  });
   setupThemeToggle();
   setupViewMode();
   setupPaperViewMode();
@@ -9074,57 +8966,8 @@ async function initializeApplication() {
       showToast(error.message);
     }
   });
-  dom.backupButton.addEventListener("click", async () => {
-    dom.backupButton.disabled = true;
-    dom.fullBackupButton.disabled = true;
-    dom.backupButton.textContent = "正在创建快照…";
-    dom.storageBackupStatus.textContent = "正在保存并校验数据库快照…";
-    try {
-      /** payload 是手动确认备份响应。 */
-      const payload = await requestJson("/api/backups", { method: "POST" });
-      showToast(`${payload.message} ${payload.backupName}`);
-    } catch (error) {
-      showToast(error.message);
-    } finally {
-      dom.backupButton.disabled = false;
-      dom.fullBackupButton.disabled = false;
-      dom.backupButton.textContent = "创建数据库快照";
-      await loadStorageStatus().catch(error => showToast(error.message));
-    }
-  });
   dom.searchLoadMore.addEventListener("click", () => {
     void loadLibrary({ append: true }).catch((error) => showToast(error.message));
-  });
-  dom.storageCleanupRetry.addEventListener("click", async () => {
-    dom.storageCleanupRetry.disabled = true;
-    try {
-      const result = await requestJson("/api/storage/cleanup/retry", { method: "POST" });
-      showToast(result.pendingFileCount ? `仍有 ${result.pendingFileCount} 个文件待清理，请解除占用后重试。` : "文件清理已完成。");
-    } catch (error) { showToast(error.message); }
-    finally { await loadStorageStatus().catch(error => showToast(error.message)); }
-  });
-  dom.fullBackupButton.addEventListener("click", async () => {
-    dom.fullBackupButton.disabled = true;
-    dom.backupButton.disabled = true;
-    dom.fullBackupButton.textContent = "正在备份并校验…";
-    dom.storageFullBackupStatus.textContent = "正在复制资料并校验完整备份…";
-    try {
-      const payload = await requestJson("/api/backups/full", { method: "POST" });
-      showToast(payload.message);
-    } catch (error) {
-      showToast(error.message);
-    } finally {
-      dom.fullBackupButton.disabled = false;
-      dom.backupButton.disabled = false;
-      dom.fullBackupButton.textContent = "创建完整备份并校验";
-      await loadStorageStatus().catch((error) => { dom.storageFullBackupStatus.textContent = error.message; });
-    }
-  });
-  dom.browserPairingButton.addEventListener("click", () => {
-    void generateBrowserPairingCode();
-  });
-  dom.refreshImportJobs.addEventListener("click", () => {
-    void loadStorageOperations().catch((error) => showToast(error.message));
   });
   dom.importJobFilter.addEventListener("change", () => {
     applicationState.importJobFilter = dom.importJobFilter.value;
