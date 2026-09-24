@@ -29,7 +29,7 @@ const workerEnabled = process.env.ZHIXU_DISABLE_CODEX_WORKER !== "1";
 /** configuredModel 是可选 Codex 模型覆盖项。 */
 const configuredModel = String(process.env.ZHIXU_CODEX_MODEL || "").trim();
 /** translationFormatVersion 使旧断点结果不会绕过新增的图片和公式保留规则。 */
-const translationFormatVersion = 8;
+const translationFormatVersion = 9;
 /** activeWorkerPromise 保证文章队列始终由一个循环顺序处理。 */
 let activeWorkerPromise = null;
 
@@ -163,9 +163,17 @@ export function prepareArticleTranslationMedia(sourceHtml) {
   if (!root) return { html: "", media: [], formulas: [] };
   /** media 按原文顺序保存文章解析器已经清洗过的图片标签。 */
   const media = [];
-  for (const image of Array.from(root.querySelectorAll("img"))) {
+  for (const image of Array.from(root.querySelectorAll("img,pre"))) {
     /** imageHtml 是经过文章解析器清洗的原图片标签。 */
-    const imageHtml = image.outerHTML;
+    // Code and Mermaid definitions are source assets, not prose to be rewritten by a model.
+    const imageHtml = image.tagName === "PRE"
+      ? (() => {
+          const pre = parsedDocument.createElement("pre");
+          if (image.getAttribute("data-zhixu-diagram") === "mermaid") pre.setAttribute("data-zhixu-diagram", "mermaid");
+          pre.textContent = image.textContent;
+          return pre.outerHTML;
+        })()
+      : image.outerHTML;
     const marker = `ZHIXU_MEDIA_${String(media.length + 1).padStart(6, "0")}`;
     media.push({ marker, html: imageHtml });
     /** markerElement 使用允许模型保留的 code 标签承载稳定锚点。 */
@@ -273,6 +281,9 @@ export function prepareArticleTranslationMedia(sourceHtml) {
 export function restoreArticleTranslationMedia(translatedHtml, media, formulas = []) {
   let restoredHtml = String(translatedHtml || "");
   for (const item of media) {
+    if (item.html.startsWith("<pre")) {
+      restoredHtml = restoredHtml.replace(new RegExp(`<p>\\s*(<code>\\s*${item.marker}\\s*</code>)\\s*</p>`, "g"), "$1");
+    }
     /** wrappedPattern 优先替换模型按要求保留的完整 code 锚点。 */
     const wrappedPattern = new RegExp(`<code>\\s*${item.marker}\\s*</code>`, "g");
     const wrappedMatches = restoredHtml.match(wrappedPattern) || [];

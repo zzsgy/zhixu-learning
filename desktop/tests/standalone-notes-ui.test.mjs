@@ -26,6 +26,48 @@ test("Markdown 编辑器提供可操作工具栏且不再提供思维导图", ()
   assert.match(noteRouteSource, /sendJson\(response, 400, \{ message: "不支持这种笔记类型。" \}\)/);
 });
 
+test("独立笔记冲突不关闭编辑器、不丢草稿，用户可以另存且不覆盖服务器原笔记", async () => {
+  const html = fs.readFileSync(path.resolve(import.meta.dirname, "../public/index.html"), "utf8");
+  const { document, window } = parseHTML(html);
+  const original = { id: "original", noteType: "text", title: "测试", contentText: "原文", updatedAt: "old" };
+  const requests = [];
+  const notifications = [];
+  const center = mountNotesCenter({ document, notify: (message) => notifications.push(message), openSource() {},
+    request: async (url, options = {}) => {
+      requests.push({ url, options });
+      if (url === "/api/notes/original" && !options.method) return { note: original };
+      if (url === "/api/notes/original" && options.method === "PATCH") {
+        assert.equal(JSON.parse(options.body).expectedUpdatedAt, "old");
+        throw Object.assign(new Error("另一端已修改"), { status: 409, payload: { current: { ...original, contentText: "服务器新内容", updatedAt: "new" } } });
+      }
+      if (url === "/api/notes" && options.method === "POST") return { note: { ...original, id: "copy", updatedAt: "copy-0" } };
+      if (url === "/api/notes/copy" && options.method === "PATCH") {
+        const payload = JSON.parse(options.body);
+        assert.equal(payload.expectedUpdatedAt, "copy-0");
+        return { note: { ...original, ...payload, id: "copy", updatedAt: "copy-1" } };
+      }
+      throw new Error(`unexpected ${url}`);
+    } });
+  await center.openStandalone("original");
+  const editor = document.querySelector("#notes-plain-editor");
+  editor.value = "电脑 B 的未保存草稿";
+  editor.dispatchEvent(new window.Event("input"));
+  document.querySelector("#notes-save").click();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(document.querySelector("#notes-editor").hidden, false);
+  assert.equal(editor.value, "电脑 B 的未保存草稿");
+  assert.match(document.querySelector("#notes-save-status").textContent, /冲突/);
+  assert.match(document.querySelector("#notes-conflict-server").textContent, /服务器新内容/);
+  assert.equal(document.querySelector("#notes-conflict-actions").hidden, false);
+  editor.value += "，继续修改"; editor.dispatchEvent(new window.Event("input"));
+  document.querySelector("#notes-conflict-copy").click();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(document.querySelector("#notes-conflict-actions").hidden, true);
+  assert.match(editor.value, /继续修改/);
+  assert.equal(requests.filter((item) => item.url === "/api/notes/original" && item.options.method === "PATCH").length, 1);
+  assert.match(notifications.at(-1), /另存/);
+});
+
 test("Markdown 工具动作包裹选区并把空光标放在继续输入的位置", () => {
   const bold = applyMarkdownAction("前后", 1, 1, "bold");
   assert.equal(bold.value, "前****后");
@@ -107,7 +149,7 @@ test("笔记列表提供独立只读查看页，并可从预览进入编辑或�
   assert.equal(previewButtons.length, 2);
   assert.equal(previewButtons.every((button) => button.classList.contains("notes-card-action")), true);
   assert.equal([...document.querySelectorAll(".notes-open-source")].every((button) => button.classList.contains("notes-card-action")), true);
-  assert.equal(document.querySelectorAll(".notes-card-actions")[0].textContent, "查看编辑");
+  assert.match(document.querySelectorAll(".notes-card-actions")[0].textContent, /未归档.*查看.*编辑/);
 
   previewButtons[1].click();
   assert.equal(document.querySelector("#notes-reader").hidden, false);
@@ -179,4 +221,53 @@ test("笔记页可选择 Markdown、新建、编辑并在保存成功后关闭�
   assert.equal(calls.some((call) => call.options.method === "PATCH"), true);
   assert.equal(document.querySelector("#notes-editor").hidden, true);
   assert.deepEqual(notifications, ["笔记已保存。"]);
+});
+
+test("笔记文件夹可筛选、新建并移动独立笔记或伴读笔记", async () => {
+  const html = fs.readFileSync(path.resolve(import.meta.dirname, "../public/index.html"), "utf8");
+  const { document, window } = parseHTML(html);
+  const calls = [];
+  const payload = {
+    notes: [{
+      id: "note-folder", targetType: "standalone", targetId: "note-folder", noteType: "markdown",
+      title: "课程笔记", category: "独立笔记", noteText: "第一章", contentText: "第一章",
+      contentData: {}, folderId: "folder-learning", updatedAt: "2026-09-21T12:00:00Z",
+    }],
+    total: 1,
+    summary: { noteCount: 2, unfiledCount: 1 },
+    folders: [{ id: "folder-learning", name: "学习", noteCount: 1 }],
+    settings: { enabled: false, frequency: "weekly", weekday: 0, time: "21:00" },
+    digests: [],
+  };
+  const request = async (url, options = {}) => {
+    calls.push({ url, options });
+    if (url === "/api/note-folder-items") return { assignment: { folderId: null } };
+    if (url === "/api/note-folders") return { folder: { id: "folder-work", name: "工作", noteCount: 0 } };
+    return payload;
+  };
+  const notices = [];
+  window.prompt = () => "工作";
+  const center = mountNotesCenter({ document, request, notify: (message) => notices.push(message), openSource: () => {} });
+  await center.load();
+
+  assert.equal(document.querySelectorAll(".notes-folder-filter").length, 3);
+  assert.match(document.querySelector("#notes-folder-list").textContent, /全部笔记2.*未归档1.*学习1/);
+  const learning = [...document.querySelectorAll(".notes-folder-filter")]
+    .find((button) => button.textContent.includes("学习"));
+  learning.click();
+  await new Promise((resolve) => window.setTimeout(resolve, 0));
+  assert.equal(calls.some((call) => call.url.includes("folderId=folder-learning")), true);
+
+  const select = document.querySelector(".notes-folder-select");
+  select.querySelector('option[value="folder-learning"]')?.removeAttribute("selected");
+  select.querySelector('option[value=""]')?.setAttribute("selected", "selected");
+  select.dispatchEvent(new window.Event("change"));
+  await new Promise((resolve) => window.setTimeout(resolve, 0));
+  const move = calls.find((call) => call.url === "/api/note-folder-items");
+  assert.deepEqual(JSON.parse(move.options.body), { targetType: "standalone", targetId: "note-folder", folderId: null });
+
+  document.querySelector("#notes-folder-create").click();
+  await new Promise((resolve) => window.setTimeout(resolve, 0));
+  assert.equal(calls.some((call) => call.url === "/api/note-folders" && call.options.method === "POST"), true);
+  assert.equal(notices.includes("笔记文件夹已创建。"), true);
 });

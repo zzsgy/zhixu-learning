@@ -116,6 +116,24 @@ test("阅读状态仓储保持默认值、局部更新、富文本清洗和输�
   }
 });
 
+test("两端阅读版本冲突不会回退进度或覆盖伴读笔记", () => {
+  const database = createReadingDatabase();
+  try {
+    const store = createReadingStore(database, { currentTimestamp: () => "2026-09-22T01:00:00.000Z" });
+    const a = store.getReadingWorkspace("document", "document-1").state;
+    const b = store.getReadingWorkspace("document", "document-1").state;
+    const savedA = store.updateReadingState("document", "document-1", { expectedUpdatedAt: a.updatedAt, noteText: "A 的新笔记", progressPercent: 70 });
+    assert.throws(() => store.updateReadingState("document", "document-1", { expectedUpdatedAt: b.updatedAt, progressPercent: 10 }), { status: 409 });
+    assert.throws(() => store.updateReadingState("document", "document-1", { expectedUpdatedAt: b.updatedAt, noteText: "B 的旧笔记" }), { status: 409 });
+    const latest = store.getReadingWorkspace("document", "document-1").state;
+    assert.equal(latest.noteText, "A 的新笔记"); assert.equal(latest.progressPercent, 70);
+    const reread = store.updateReadingState("document", "document-1", { expectedUpdatedAt: savedA.updatedAt, progressPercent: 20 });
+    assert.equal(reread.progressPercent, 20, "合法回看不是只取最高进度");
+    assert.notEqual(reread.updatedAt, savedA.updatedAt);
+    assert.equal(reread.noteText, latest.noteText, "仅改进度不改正文");
+  } finally { database.close(); }
+});
+
 test("阅读批注仓储保持位置排序、字段校验、修改和幂等删除", () => {
   const database = createReadingDatabase();
   try {

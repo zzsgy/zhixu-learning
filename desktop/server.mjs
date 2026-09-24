@@ -9,6 +9,7 @@ import http from "node:http";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { parseHTML } from "linkedom";
+import { isRestoreDrillRequestAllowed } from "./lib/restore-drill-mode.mjs";
 import { normalizePaperReadingLayout } from "./public/paper-layout.js";
 import { parsePaperAssetUrl } from "./public/paper-assets.js";
 import { resolvePaperAsset } from "./lib/paper-assets.mjs";
@@ -22,6 +23,9 @@ import {
   paperChinesePdfDirectory,
   paperDirectory,
   publicDirectory,
+  restoreDrillMode,
+  restoreDrillId,
+  privateAccessConfig,
   serverConfig,
   videoReportDirectory,
 } from "./lib/config.mjs";
@@ -90,8 +94,8 @@ import {
   listPendingFullPaperTranslations,
   listPendingArticleTranslations,
   listPapers,
-  listAllNotes,
-  listNoteDigests,
+  listNoteFolders,
+  listPendingNoteOrganizations,
   listContentTags,
   listTags,
   listTopicItems,
@@ -124,7 +128,8 @@ import {
   updateReadingSession,
   updateReadingState,
   updateNoteOrganizationSettings,
-  createNoteDigest,
+  createNoteOrganizationHash,
+  saveNoteOrganizations,
   upsertGitHubProject,
   removeContentTag,
   removeTopicItem,
@@ -171,6 +176,7 @@ import {
 } from "./lib/paper-fulltext.mjs";
 import { refreshMliPaperLibrary } from "./lib/mli-paper-service.mjs";
 import { answerFromSources } from "./lib/ai-service.mjs";
+import { organizeNotesWithCodex } from "./lib/note-semantic-organizer.mjs";
 import { analyzeGitHubRepository } from "./lib/github-project-service.mjs";
 import {
   getCodexPaperTranslationWorkerStatus,
@@ -190,11 +196,12 @@ import { createImportJobRunner } from "./lib/import-job-runner.mjs";
 import { createPaperImportHandler } from "./lib/paper-import-service.mjs";
 import { createArticleImageCache } from "./lib/article-image-cache.mjs";
 import { checkLocalApiRequest } from "./lib/local-request-security.mjs";
+import { checkPrivateRequest } from "./lib/private-access.mjs";
 import { createFileDeletionRunner } from "./lib/file-deletion-runner.mjs";
 import {
   listPendingFileDeletions, completePendingFileDeletion, failPendingFileDeletion, isPendingFileStillReferenced,
 } from "./lib/database.mjs";
-import { calculateNextNoteRun, createLocalNoteDigest } from "./lib/note-organizer.mjs";
+import { calculateNextNoteRun } from "./lib/note-organizer.mjs";
 import { createActivityDashboardRouteHandler } from "./lib/http/routes/activity-dashboard-routes.mjs";
 import { createAiHistoryRouteHandler } from "./lib/http/routes/ai-history-routes.mjs";
 import { createAiQuestionRouteHandler } from "./lib/http/routes/ai-question-routes.mjs";
@@ -249,7 +256,7 @@ function runPendingFileCleanup() {
 /** paperScheduleIntervalMilliseconds 是后台检查新自然周的间隔。 */
 const paperScheduleIntervalMilliseconds = 6 * 60 * 60 * 1000;
 /** backfilledArticleCount 是本次启动补齐语言状态的历史文章数量。 */
-const backfilledArticleCount = backfillArticleLanguages(detectArticleLanguage);
+const backfilledArticleCount = restoreDrillMode ? 0 : backfillArticleLanguages(detectArticleLanguage);
 if (backfilledArticleCount > 0) {
   console.log(`已识别 ${backfilledArticleCount} 篇历史文章的原文语言。`);
 }
@@ -1117,6 +1124,7 @@ const handleActivityDashboardRoute = createActivityDashboardRouteHandler({
   sendJson,
 });
 const handleReadingRoute = createReadingRouteHandler({
+  requireEditVersion: privateAccessConfig.enabled,
   createAnnotation: createReadingAnnotation,
   createBackup: createDailyBackup,
   deleteAnnotation: deleteReadingAnnotation,
@@ -1233,6 +1241,10 @@ async function handleApiRequest(request, response, url) {
       storage: "SQLite 本地数据库",
       deepSeekConfigured: Boolean(serverConfig.deepSeekApiKey),
       githubTokenConfigured: Boolean(serverConfig.githubToken),
+      restoreDrill: restoreDrillMode,
+      restoreDrillId,
+      privateAccessEnabled: privateAccessConfig.enabled,
+      editVersionRequired: privateAccessConfig.enabled,
     });
     return true;
   }
@@ -2875,11 +2887,13 @@ function serveStaticFile(request, response, url) {
   }
   /** isKatexResource 表示请求命中只读的本地 KaTeX 发布目录。 */
   const isKatexResource = url.pathname.startsWith("/vendor/katex/");
+  const isMermaidResource = url.pathname.startsWith("/vendor/mermaid/");
   /** staticRoot 是当前请求被允许读取的唯一静态根目录。 */
-  const staticRoot = isKatexResource ? katexDistributionDirectory : publicDirectory;
+  const staticRoot = isKatexResource ? katexDistributionDirectory : isMermaidResource ? path.resolve(publicDirectory, "../node_modules/mermaid/dist") : publicDirectory;
   /** requestedPath 是相对于选定静态根目录的资源路径。 */
   const requestedPath = isKatexResource
     ? decodeURIComponent(url.pathname.slice("/vendor/katex/".length))
+    : isMermaidResource ? decodeURIComponent(url.pathname.slice("/vendor/mermaid/".length))
     : url.pathname === "/"
       ? "index.html"
       : decodeURIComponent(url.pathname.slice(1));
@@ -2890,8 +2904,8 @@ function serveStaticFile(request, response, url) {
     return;
   }
   if (!fs.existsSync(resolvedPath) || !fs.statSync(resolvedPath).isFile()) {
-    if (isKatexResource) {
-      sendJson(response, 404, { message: "公式渲染资源不存在。" });
+    if (isKatexResource || isMermaidResource) {
+      sendJson(response, 404, { message: "本地渲染资源不存在。" });
       return;
     }
     resolvedPath = path.join(publicDirectory, "index.html");
@@ -2934,10 +2948,17 @@ async function handleRequest(request, response) {
     `http://${serverConfig.host}:${serverConfig.port}`,
   );
   try {
-    if (url.pathname.startsWith("/api/")) {
-      const rejection = checkLocalApiRequest(request, url, serverConfig.port);
+    // 私有模式校验覆盖 HTML、脚本、附件及 API，不留静态入口绕过身份认证。
+    if (privateAccessConfig.enabled || url.pathname.startsWith("/api/")) {
+      const rejection = checkPrivateRequest(request, url, serverConfig.port, privateAccessConfig, checkLocalApiRequest);
       if (rejection) {
         sendJson(response, 403, { message: rejection });
+        return;
+      }
+    }
+    if (url.pathname.startsWith("/api/")) {
+      if (restoreDrillMode && !isRestoreDrillRequestAllowed(request.method, url.pathname)) {
+        sendJson(response, 403, { message: "恢复演练模式禁止写入、联网任务及非白名单接口。" });
         return;
       }
       /** handled 表示请求是否命中已知 API。 */
@@ -2950,7 +2971,8 @@ async function handleRequest(request, response) {
     /** message 是向本地用户展示的错误说明。 */
     const message =
       error instanceof Error ? error.message : "本地服务发生未知错误。";
-    if (!response.headersSent) sendJson(response, 500, { message });
+    if (!response.headersSent) sendJson(response, [409, 428].includes(error?.status) ? error.status : 500,
+      { message, ...([409, 428].includes(error?.status) ? { code: error.code, current: error.current } : {}) });
     else response.destroy(error instanceof Error ? error : undefined);
   }
 }
@@ -2962,7 +2984,7 @@ async function handleRequest(request, response) {
  * @returns {void}
  */
 function openDefaultBrowser(url) {
-  if (process.platform !== "win32" || process.env.ZHIXU_NO_BROWSER === "1") return;
+  if (restoreDrillMode || process.platform !== "win32" || process.env.ZHIXU_NO_BROWSER === "1") return;
   /** escapedUrl 是适合放入 PowerShell 单引号字符串的本地地址。 */
   const escapedUrl = url.replaceAll("'", "''");
   /** browserProcess 是隐藏运行且不阻塞本地服务的浏览器启动进程。 */
@@ -2984,7 +3006,7 @@ function openDefaultBrowser(url) {
   browserProcess.unref();
 }
 
-createDailyBackup();
+if (!restoreDrillMode) createDailyBackup();
 
 /**
  * 在本地服务运行期间预先准备当天的经典论文。
@@ -3006,40 +3028,64 @@ async function runPaperSchedule() {
 /** 确保首次打开笔记库时生成未来的本地整理时间。 */
 function ensureNoteOrganizationSchedule() {
   const settings = getNoteOrganizationSettings();
-  if (!settings.enabled || settings.nextRunAt) return settings;
+  if (restoreDrillMode || !settings.enabled || settings.nextRunAt) return settings;
   return updateNoteOrganizationSettings({ nextRunAt: calculateNextNoteRun(settings) });
 }
 
-/** 整理上次成功检查后新增或修改的笔记；原始笔记不作任何改写。 */
-function runNoteOrganization({ manual = false } = {}) {
+/** 对标题或正文真正变化的笔记执行语义归档；原始笔记不作任何改写。 */
+async function runNoteOrganization({ manual = false } = {}) {
   const settings = ensureNoteOrganizationSchedule();
+  if (!settings.semanticEnabled) throw new Error("请先勾选“允许 Codex 智能归档”，再开始整理笔记。");
   const now = new Date();
   const periodEnd = now.toISOString();
-  const notes = listAllNotes({ updatedAfter: settings.lastRunAt || "", limit: 5000 })
-    .items.filter((note) => String(note.noteText || "").trim());
-  const digest = notes.length
-    ? createNoteDigest({
-        periodStart: settings.lastRunAt || null,
-        periodEnd,
-        notes,
-        digest: createLocalNoteDigest(notes, now),
-      })
-    : null;
+  const notes = listPendingNoteOrganizations(200);
+  const organized = [];
+  const knownFolders = listNoteFolders().map((folder) => ({ id: folder.id, name: folder.name }));
+  for (let index = 0; index < notes.length; index += 20) {
+    const batch = notes.slice(index, index + 20).map((note) => ({
+      ...note,
+      currentFolderName: knownFolders.find((folder) => folder.id === note.folderId)?.name || "",
+    }));
+    const results = await organizeNotesWithCodex({
+      notes: batch,
+      folders: knownFolders,
+    });
+    for (const result of results) {
+      const source = batch.find((note) => note.targetType === result.targetType && note.targetId === result.targetId);
+      organized.push({ ...result, contentHash: createNoteOrganizationHash(source) });
+      if (!knownFolders.some((folder) => folder.name.toLocaleLowerCase("zh-CN") === result.folderName.toLocaleLowerCase("zh-CN"))) {
+        knownFolders.push({ id: "", name: result.folderName });
+      }
+    }
+  }
+  const saved = organized.length ? saveNoteOrganizations(organized, "codex") : [];
   const nextSettings = updateNoteOrganizationSettings({
     lastRunAt: periodEnd,
     nextRunAt: settings.enabled ? calculateNextNoteRun(settings, now) : null,
   });
-  if (digest && !manual) createDailyBackup();
-  return { digest, settings: nextSettings, summary: getNoteLibrarySummary(), digests: listNoteDigests(12) };
+  if (saved.length && !manual) createDailyBackup();
+  return {
+    organizedCount: saved.length,
+    remainingCount: listPendingNoteOrganizations(5000).length,
+    results: saved,
+    settings: nextSettings,
+    summary: getNoteLibrarySummary(),
+  };
 }
 
-/** 每分钟只检查时间，不联网；到期且有新笔记时生成一份派生整理。 */
+/** 每分钟检查时间；仅在用户显式允许后联网整理发生变化的笔记。 */
 function runScheduledNoteOrganization() {
   const settings = ensureNoteOrganizationSchedule();
-  if (!settings.enabled || !settings.nextRunAt) return;
-  if (Date.now() >= Date.parse(settings.nextRunAt)) runNoteOrganization();
+  if (!settings.enabled || !settings.semanticEnabled || !settings.nextRunAt) return;
+  if (Date.now() >= Date.parse(settings.nextRunAt)) {
+    void runNoteOrganization().catch((error) => {
+      console.warn(`笔记智能整理失败：${error instanceof Error ? error.message : "未知错误"}`);
+    });
+  }
 }
 
+// 所有启动恢复、模型工作器、清理任务和定时器统一在演练时禁用。
+if (!restoreDrillMode) {
 /** paperScheduleTimer 是服务运行期间每六小时执行一次的周任务。 */
 const paperScheduleTimer = setInterval(
   () => void runPaperSchedule(),
@@ -3069,6 +3115,7 @@ const fileCleanupTimer = setInterval(runPendingFileCleanup, 60 * 1000);
 fileCleanupTimer.unref();
 recoverPendingPaperImports();
 importJobRunner.start();
+}
 
 /** server 是只监听本机回环地址的 HTTP 服务。 */
 const server = http.createServer((request, response) => {

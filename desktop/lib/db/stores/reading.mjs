@@ -2,6 +2,7 @@
 import crypto from "node:crypto";
 import { readingNotePlainText, sanitizeReadingNoteHtml } from "../../note-content.mjs";
 import { localReadingDay, recordReadingDayIncrement } from "../../reading-session-days.mjs";
+import { assertEditVersion, nextEditTimestamp } from "../../edit-conflict.mjs";
 
 /** 使用进程内共享 SQLite 连接创建阅读仓储。 */
 export function createReadingStore(database, {
@@ -98,6 +99,7 @@ export function createReadingStore(database, {
       `)
       .get(targetType, targetId);
     const existingState = mapReadingStateRow(existingRow);
+    assertEditVersion(changes, existingState);
     const requestedStatus = String(changes.status ?? existingState.status);
     if (!readingStatuses.has(requestedStatus)) throw new Error("阅读状态无效。");
     const requestedProgress = Math.min(
@@ -112,7 +114,7 @@ export function createReadingStore(database, {
     const requestedNoteText = hasRichNote
       ? readingNotePlainText(requestedNoteHtml)
       : String(changes.noteText ?? existingState.noteText).slice(0, 100000);
-    const updatedAt = currentTimestamp();
+    const updatedAt = nextEditTimestamp(existingState.updatedAt, currentTimestamp());
     database
       .prepare(`
         INSERT INTO reading_states(

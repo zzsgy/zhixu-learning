@@ -38,7 +38,7 @@ test("英文文章经用户请求后进入 Codex 队列并保留双语内容", a
       author: "Example Author",
       publishedAt: "2026-08-18",
       coverImageUrl: null,
-      contentHtml: `<h2>Introduction</h2><p>${sourceText}</p>`,
+      contentHtml: `<h2>Introduction</h2><p>${sourceText}</p><img src="https://example.test/moe.png"><img src="https://example.test/moe-small.png">`,
       contentText: sourceText,
       videos: [{ platform: 'youtube', id: 'JWMF5EpP0KE', anchor: 'Introduction' }],
       sourceLanguage: "en",

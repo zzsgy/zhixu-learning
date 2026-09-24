@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import { resolveDesktopConnection } from "./connection.mjs";
 import {
   app,
   BrowserWindow,
@@ -23,7 +24,8 @@ const projectDirectory = path.resolve(import.meta.dirname, "..");
 /** desktopDirectory 是桌面外壳自身资源目录。 */
 const desktopDirectory = import.meta.dirname;
 /** serverUrl 是桌面窗口加载的知序本机地址。 */
-const serverUrl = process.env.ZHIXU_DESKTOP_URL?.trim() || "http://127.0.0.1:47821";
+const connection = resolveDesktopConnection(process.env.ZHIXU_DESKTOP_URL?.trim() || "http://127.0.0.1:47821");
+const serverUrl = connection.url;
 /** healthUrl 用于确认端口上运行的是健康的知序服务。 */
 const healthUrl = new URL("/api/health", serverUrl).toString();
 /** serverOrigin 是主窗口唯一允许停留的应用来源。 */
@@ -137,6 +139,9 @@ async function waitForZhixu(timeoutMilliseconds) {
  */
 async function ensureZhixuService() {
   if (await isZhixuHealthy()) return false;
+  if (!connection.canStartLocalService) {
+    throw new Error("无法连接知序主机。请检查主机是否开机、两台电脑的 Tailscale 是否在线，以及私有入口授权。远程模式不会启动本地服务或创建空白知识库。");
+  }
   /** workDirectory 保存桌面启动的本地服务日志。 */
   const workDirectory = getWorkDirectory();
   /** desktopLogPath 是桌面启动服务的标准输出日志。 */

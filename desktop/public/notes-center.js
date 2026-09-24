@@ -189,11 +189,13 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
   const dom = {
     total: doc.querySelector("#notes-total"), pending: doc.querySelector("#notes-pending"),
     latest: doc.querySelector("#notes-latest"), organized: doc.querySelector("#notes-organized"),
-    resultStatus: doc.querySelector("#notes-result-status"), search: doc.querySelector("#notes-search"),
+    libraryHeading: doc.querySelector("#notes-library-heading"), resultStatus: doc.querySelector("#notes-result-status"), search: doc.querySelector("#notes-search"),
     typeFilter: doc.querySelector("#notes-type-filter"), list: doc.querySelector("#notes-list"),
-    empty: doc.querySelector("#notes-empty"), create: doc.querySelector("#notes-create"),
+    empty: doc.querySelector("#notes-empty"), create: doc.querySelector("#notes-create"), folderList: doc.querySelector("#notes-folder-list"),
+    folderCreate: doc.querySelector("#notes-folder-create"),
     organizeNow: doc.querySelector("#notes-organize-now"), scheduleForm: doc.querySelector("#notes-schedule-form"),
-    scheduleEnabled: doc.querySelector("#notes-schedule-enabled"), scheduleFrequency: doc.querySelector("#notes-schedule-frequency"),
+    semanticEnabled: doc.querySelector("#notes-semantic-enabled"), scheduleEnabled: doc.querySelector("#notes-schedule-enabled"),
+    scheduleFrequency: doc.querySelector("#notes-schedule-frequency"),
     scheduleWeekday: doc.querySelector("#notes-schedule-weekday"), scheduleWeekdayField: doc.querySelector("#notes-schedule-weekday-field"),
     scheduleTime: doc.querySelector("#notes-schedule-time"), nextRun: doc.querySelector("#notes-next-run"),
     digests: doc.querySelector("#notes-digests"), digestCount: doc.querySelector("#notes-digest-count"),
@@ -205,6 +207,8 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
     readerExport: doc.querySelector("#notes-reader-export"), readerOpen: doc.querySelector("#notes-reader-open"),
     editorClose: doc.querySelector("#notes-editor-close"), editorType: doc.querySelector("#notes-editor-type"),
     editorTitle: doc.querySelector("#notes-editor-title"), saveStatus: doc.querySelector("#notes-save-status"),
+    conflictActions: doc.querySelector("#notes-conflict-actions"), conflictCopy: doc.querySelector("#notes-conflict-copy"),
+    conflictReload: doc.querySelector("#notes-conflict-reload"), conflictServer: doc.querySelector("#notes-conflict-server"),
     save: doc.querySelector("#notes-save"), export: doc.querySelector("#notes-export"), delete: doc.querySelector("#notes-delete"),
     plainWorkspace: doc.querySelector("#notes-plain-workspace"), plainEditor: doc.querySelector("#notes-plain-editor"),
     markdownToolbar: doc.querySelector("#notes-markdown-toolbar"), markdownCommands: [...doc.querySelectorAll("[data-markdown-action]")],
@@ -218,9 +222,15 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
   let saveTimer = 0;
   let currentNote = null;
   let previewNote = null;
+  let activeFolderId = "";
+  let folders = [];
   let editRevision = 0;
   let savedRevision = 0;
   let activeSave = Promise.resolve();
+  let editConflict = null;
+  let savedSemanticEnabled = false;
+  let semanticConsentQueue = Promise.resolve();
+  let semanticConsentVersion = 0;
 
   function updateScheduleControls() {
     const enabled = dom.scheduleEnabled.checked;
@@ -239,6 +249,96 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
     else openSource(item.targetType, item.targetId);
   }
 
+  /** 授权开关属于立即生效的隐私设置，不依赖“保存整理计划”按钮。 */
+  function persistSemanticConsent(enabled) {
+    const desired = Boolean(enabled);
+    const version = ++semanticConsentVersion;
+    if (dom.semanticEnabled) dom.semanticEnabled.disabled = true;
+    const operation = semanticConsentQueue
+      .then(() => request("/api/notes/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ semanticEnabled: desired }),
+      }))
+      .then((payload) => {
+        const confirmed = Boolean(payload.settings?.semanticEnabled);
+        savedSemanticEnabled = confirmed;
+        if (dom.semanticEnabled) dom.semanticEnabled.checked = confirmed;
+        if (confirmed !== desired) throw new Error("Codex 智能归档授权状态未能保存。");
+        return confirmed;
+      })
+      .catch((error) => {
+        if (dom.semanticEnabled) dom.semanticEnabled.checked = savedSemanticEnabled;
+        throw error;
+      })
+      .finally(() => {
+        if (dom.semanticEnabled && version === semanticConsentVersion) dom.semanticEnabled.disabled = false;
+      });
+    semanticConsentQueue = operation.catch(() => {});
+    return operation;
+  }
+
+  function folderLabel(folderId) {
+    return folders.find((folder) => folder.id === folderId)?.name || "未归档";
+  }
+
+  function renderFolders(items, summary) {
+    folders = Array.isArray(items) ? items : [];
+    if (!dom.folderList) return;
+    dom.folderList.replaceChildren();
+    const appendFilter = (value, label, count, className = "") => {
+      const button = createElement(doc, "button", `notes-folder-filter${className ? ` ${className}` : ""}`);
+      button.type = "button";
+      button.classList.toggle("is-active", activeFolderId === value);
+      button.append(createElement(doc, "span", "", label), createElement(doc, "small", "", String(count || 0)));
+      button.addEventListener("click", () => {
+        if (activeFolderId === value) return;
+        activeFolderId = value;
+        void load().catch((error) => notify(error.message));
+      });
+      dom.folderList.append(button);
+    };
+    appendFilter("", "全部笔记", summary.noteCount, "is-virtual");
+    appendFilter("unfiled", "未归档", summary.unfiledCount, "is-virtual");
+    for (const folder of folders) {
+      const row = createElement(doc, "div", "notes-folder-row");
+      const button = createElement(doc, "button", "notes-folder-filter");
+      button.type = "button";
+      button.classList.toggle("is-active", activeFolderId === folder.id);
+      button.append(createElement(doc, "span", "", folder.name), createElement(doc, "small", "", String(folder.noteCount || 0)));
+      button.addEventListener("click", () => {
+        activeFolderId = folder.id;
+        void load().catch((error) => notify(error.message));
+      });
+      const actions = createElement(doc, "span", "notes-folder-actions");
+      const rename = createElement(doc, "button", "", "改");
+      rename.type = "button"; rename.title = `重命名“${folder.name}”`;
+      rename.addEventListener("click", () => {
+        const name = view.prompt?.("新的文件夹名称", folder.name);
+        if (name === null || name === undefined || !String(name).trim()) return;
+        void request(`/api/note-folders/${encodeURIComponent(folder.id)}`, {
+          method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }),
+        }).then(() => load()).then(() => notify("笔记文件夹已重命名。"))
+          .catch((error) => notify(error.message));
+      });
+      const remove = createElement(doc, "button", "", "删");
+      remove.type = "button"; remove.title = `删除“${folder.name}”`;
+      remove.addEventListener("click", () => {
+        if (!view.confirm?.(`删除文件夹“${folder.name}”？里面的笔记会回到未归档，笔记内容不会删除。`)) return;
+        void request(`/api/note-folders/${encodeURIComponent(folder.id)}`, { method: "DELETE" })
+          .then(() => { if (activeFolderId === folder.id) activeFolderId = "unfiled"; return load(); })
+          .then(() => notify("文件夹已删除，原有笔记已移回未归档。"))
+          .catch((error) => notify(error.message));
+      });
+      actions.append(rename, remove); row.append(button, actions); dom.folderList.append(row);
+    }
+    if (dom.libraryHeading) {
+      dom.libraryHeading.textContent = activeFolderId === ""
+        ? "我的全部笔记"
+        : activeFolderId === "unfiled" ? "未归档笔记" : folderLabel(activeFolderId);
+    }
+  }
+
   function renderNotes(notes, total) {
     dom.list.replaceChildren(); dom.empty.hidden = notes.length > 0; dom.resultStatus.textContent = `找到 ${total} 条笔记`;
     for (const note of notes) {
@@ -251,50 +351,67 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
         createElement(doc, "span", "", note.category || "未分类"), createElement(doc, "span", "", `更新于 ${formatDateTime(note.updatedAt)}`),
       );
       if (note.annotationCount) meta.append(createElement(doc, "span", "", `${note.annotationCount} 条高亮/批注`));
+      meta.append(createElement(doc, "span", "notes-folder-name", folderLabel(note.folderId)));
+      if (note.organizationPending) meta.append(createElement(doc, "span", "notes-organization-pending", "待智能整理"));
       main.append(meta, createElement(doc, "h4", "", note.title || "未命名笔记"));
+      if (note.organizationSummary) {
+        main.append(createElement(doc, "p", "notes-card-summary", `内容说明：${note.organizationSummary}`));
+      }
+      if (Array.isArray(note.tags) && note.tags.length) {
+        const tags = createElement(doc, "div", "notes-card-tags");
+        for (const tag of note.tags) tags.append(createElement(doc, "span", "", tag));
+        main.append(tags);
+      }
       main.append(createElement(doc, "p", "notes-card-excerpt", compactNote(note.noteText) || (standalone ? "这条笔记还没有正文。" : "")));
       const actions = createElement(doc, "div", "notes-card-actions");
+      const folderSelect = createElement(doc, "select", "notes-folder-select");
+      folderSelect.setAttribute("aria-label", `移动“${note.title || "未命名笔记"}”到文件夹`);
+      const unfiledOption = createElement(doc, "option", "", "未归档");
+      unfiledOption.value = ""; folderSelect.append(unfiledOption);
+      for (const folder of folders) {
+        const option = createElement(doc, "option", "", folder.name);
+        option.value = folder.id; folderSelect.append(option);
+      }
+      setControlValue(folderSelect, note.folderId || "");
+      folderSelect.addEventListener("change", () => {
+        const previous = note.folderId || "";
+        folderSelect.disabled = true;
+        void request("/api/note-folder-items", {
+          method: "PATCH", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targetType: note.targetType, targetId: note.targetId, folderId: folderSelect.value || null }),
+        }).then(() => load()).then(() => notify("笔记文件夹已更新。"))
+          .catch((error) => { setControlValue(folderSelect, previous); notify(error.message); })
+          .finally(() => { folderSelect.disabled = false; });
+      });
       const previewButton = createElement(doc, "button", "notes-card-action notes-preview-button", "查看");
       previewButton.type = "button"; previewButton.addEventListener("click", () => void openPreview(note).catch((error) => notify(error.message)));
       const openButton = createElement(doc, "button", "notes-card-action notes-open-source", standalone ? "编辑" : "继续阅读");
       openButton.type = "button"; openButton.addEventListener("click", () => openTarget(note));
-      actions.append(previewButton, openButton); card.append(main, actions); dom.list.append(card);
+      actions.append(folderSelect, previewButton, openButton); card.append(main, actions); dom.list.append(card);
     }
   }
 
-  function appendDigestGroup(parent, title, points) {
-    if (!Array.isArray(points) || !points.length) return;
-    const group = createElement(doc, "section", "notes-digest-group"); group.append(createElement(doc, "h5", "", title));
-    const list = doc.createElement("ul");
-    for (const point of points.slice(0, 8)) {
-      const item = doc.createElement("li"); const button = createElement(doc, "button", "", point.text || "");
-      button.type = "button"; button.title = `来自：${point.title || "未命名笔记"}`;
-      button.addEventListener("click", () => openTarget(point)); item.append(button); list.append(item);
+  function renderOrganizations(items) {
+    dom.digests.replaceChildren(); dom.digestCount.textContent = `${items.length} 条`;
+    if (!items.length) {
+      dom.digests.append(createElement(doc, "p", "notes-digest-empty", "还没有智能整理结果。允许语义整理后，可以点击“立即智能整理”。")); return;
     }
-    group.append(list); parent.append(group);
-  }
-
-  function renderDigests(digests) {
-    dom.digests.replaceChildren(); dom.digestCount.textContent = `${digests.length} 份`;
-    if (!digests.length) {
-      dom.digests.append(createElement(doc, "p", "notes-digest-empty", "还没有整理记录。可以点击“立即整理新笔记”，或等待计划时间自动生成。")); return;
+    for (const item of items) {
+      const card = createElement(doc, "article", "notes-organization-result");
+      const button = createElement(doc, "button", "notes-organization-title", item.title || "未命名笔记");
+      button.type = "button"; button.addEventListener("click", () => openTarget(item));
+      card.append(button, createElement(doc, "small", "", `${folderLabel(item.folderId)} · ${formatDateTime(item.organizedAt)}`));
+      card.append(createElement(doc, "p", "", item.organizationSummary || ""));
+      const tags = createElement(doc, "div", "notes-theme-list");
+      for (const tag of Array.isArray(item.tags) ? item.tags : []) tags.append(createElement(doc, "span", "", tag));
+      if (tags.children.length) card.append(tags);
+      dom.digests.append(card);
     }
-    digests.forEach((entry, index) => {
-      const details = createElement(doc, "details", "notes-digest"); details.open = index === 0;
-      const summary = doc.createElement("summary");
-      summary.append(createElement(doc, "strong", "", entry.digest?.title || "笔记整理"), createElement(doc, "small", "", `${entry.noteCount} 条笔记 · ${formatDateTime(entry.createdAt)}`));
-      const body = createElement(doc, "div", "notes-digest-body"); body.append(createElement(doc, "p", "notes-digest-overview", entry.digest?.overview || ""));
-      if (entry.digest?.themes?.length) {
-        const themes = createElement(doc, "div", "notes-theme-list");
-        for (const theme of entry.digest.themes) themes.append(createElement(doc, "span", "", `${theme.name} ${theme.count}`));
-        body.append(themes);
-      }
-      appendDigestGroup(body, "重点", entry.digest?.keyPoints); appendDigestGroup(body, "待澄清的问题", entry.digest?.questions); appendDigestGroup(body, "下一步行动", entry.digest?.actions);
-      details.append(summary, body); dom.digests.append(details);
-    });
   }
 
   function renderSettings(settings) {
+    savedSemanticEnabled = Boolean(settings.semanticEnabled);
+    if (dom.semanticEnabled) dom.semanticEnabled.checked = savedSemanticEnabled;
     dom.scheduleEnabled.checked = Boolean(settings.enabled);
     setControlValue(dom.scheduleFrequency, settings.frequency === "daily" ? "daily" : "weekly");
     setControlValue(dom.scheduleWeekday, String(Number(settings.weekday) || 0)); setControlValue(dom.scheduleTime, settings.time || "21:00");
@@ -307,10 +424,12 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
     const query = new URLSearchParams();
     if (dom.search.value.trim()) query.set("query", dom.search.value.trim());
     if (dom.typeFilter.value) query.set("targetType", dom.typeFilter.value);
+    if (activeFolderId) query.set("folderId", activeFolderId);
     const payload = await request(`/api/notes?${query.toString()}`);
     if (sequence !== requestSequence) return;
-    renderSummary(payload.summary || {}); renderNotes(payload.notes || [], Number(payload.total) || 0);
-    renderSettings(payload.settings || {}); renderDigests(payload.digests || []);
+    renderSummary(payload.summary || {}); renderFolders(payload.folders || [], payload.summary || {});
+    renderNotes(payload.notes || [], Number(payload.total) || 0);
+    renderSettings(payload.settings || {}); renderOrganizations(payload.recentOrganizations || []);
   }
 
   function collectEditorPayload() {
@@ -322,21 +441,50 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
 
   function markDirty() {
     if (!currentNote) return;
+    if (editConflict) {
+      editRevision += 1; dom.saveStatus.textContent = "存在版本冲突，请另存或导出当前草稿";
+      return;
+    }
     editRevision += 1; dom.saveStatus.textContent = "有未保存修改"; dom.saveStatus.classList.add("is-dirty");
     view.clearTimeout(saveTimer); saveTimer = view.setTimeout(() => void saveCurrent().catch((error) => notify(error.message)), 800);
   }
 
   async function saveCurrent() {
     if (!currentNote || savedRevision === editRevision) return activeSave;
-    const noteId = currentNote.id; const revision = editRevision; const payload = collectEditorPayload(); dom.saveStatus.textContent = "保存中…";
-    activeSave = activeSave.catch(() => {}).then(() => request(`/api/notes/${encodeURIComponent(noteId)}`, {
-      method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
-    })).then((result) => {
-      if (currentNote?.id === noteId) currentNote = result.note;
+    if (editConflict) throw editConflict;
+    const noteId = currentNote.id; const revision = editRevision; const payload = collectEditorPayload();
+    const editingNote = currentNote;
+    dom.saveStatus.textContent = "保存中…";
+    activeSave = activeSave.catch(() => {}).then(async () => {
+      if (editConflict) throw editConflict;
+      // 排队后才读取服务端版本，防止本页面连续输入与自己的上一笔保存冲突。
+      const expectedUpdatedAt = currentNote?.id === noteId ? currentNote.updatedAt : editingNote.updatedAt;
+      return request(`/api/notes/${encodeURIComponent(noteId)}`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, expectedUpdatedAt }),
+      });
+    }).then((result) => {
+      if (currentNote?.id !== noteId) return result.note;
+      currentNote = result.note;
       savedRevision = Math.max(savedRevision, revision);
       if (savedRevision === editRevision) { dom.saveStatus.textContent = "已保存"; dom.saveStatus.classList.remove("is-dirty"); }
       else dom.saveStatus.textContent = "有未保存修改";
       return result.note;
+    }).catch((error) => {
+      if (currentNote?.id === noteId) {
+        if ([409, 428].includes(error.status)) editConflict = error;
+        if (editConflict && dom.conflictActions) {
+          dom.conflictActions.hidden = false;
+          const serverNote = error.payload?.current || error.current;
+          dom.conflictServer.textContent = serverNote
+            ? `${serverNote.title || ""}\n\n${serverNote.contentText || ""}` : "请重新打开以读取最新版本。";
+        }
+        dom.saveStatus.textContent = editConflict
+          ? "存在版本冲突，草稿未丢失；可导出草稿后重新打开最新版本。"
+          : "保存失败，草稿仍在编辑框中；请重试。";
+        dom.saveStatus.classList.add("is-dirty");
+      }
+      throw error;
     });
     return activeSave;
   }
@@ -383,7 +531,9 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
   }
 
   function showEditor(note) {
-    currentNote = note; editRevision = 0; savedRevision = 0;
+    currentNote = note; editRevision = 0; savedRevision = 0; editConflict = null;
+    activeSave = Promise.resolve();
+    if (dom.conflictActions) dom.conflictActions.hidden = true;
     dom.editorType.textContent = noteTypeLabels[note.noteType] || "笔记"; dom.editorTitle.value = note.title || "";
     dom.plainWorkspace.hidden = !["markdown", "text"].includes(note.noteType); dom.wordWorkspace.hidden = note.noteType !== "word";
     dom.plainWorkspace.classList.toggle("is-text-only", note.noteType === "text");
@@ -455,6 +605,17 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
 
   function exportCurrent() {
     if (!currentNote) return;
+    // 冲突时导出的是尚未保存的本机草稿，不能误下载服务器旧版本。
+    if (editConflict) {
+      const payload = collectEditorPayload();
+      const body = currentNote.noteType === "word" ? JSON.stringify(payload, null, 2) : payload.contentText;
+      const blobUrl = view.URL.createObjectURL(new view.Blob([body], { type: "text/plain;charset=utf-8" }));
+      const link = doc.createElement("a");
+      link.href = blobUrl;
+      link.download = `${(payload.title || "笔记").replace(/[\\/:*?"<>|]/g, "_")}-冲突草稿.${currentNote.noteType === "word" ? "json" : currentNote.noteType === "markdown" ? "md" : "txt"}`;
+      link.click(); view.setTimeout(() => view.URL.revokeObjectURL(blobUrl), 1000);
+      return;
+    }
     void saveCurrent()
       .then(() => triggerDownload(doc, `/api/notes/${encodeURIComponent(currentNote.id)}/export`))
       .catch((error) => notify(error.message));
@@ -464,22 +625,44 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
     view.clearTimeout(searchTimer); searchTimer = view.setTimeout(() => void load().catch((error) => notify(error.message)), 250);
   });
   dom.typeFilter.addEventListener("change", () => void load().catch((error) => notify(error.message)));
+  dom.semanticEnabled?.addEventListener("change", () => {
+    const desired = dom.semanticEnabled.checked;
+    void persistSemanticConsent(desired)
+      .then(() => notify(desired ? "已允许 Codex 智能归档。" : "已关闭 Codex 智能归档。"))
+      .catch((error) => notify(error.message));
+  });
   dom.scheduleEnabled.addEventListener("change", updateScheduleControls); dom.scheduleFrequency.addEventListener("change", updateScheduleControls);
   dom.scheduleForm.addEventListener("submit", (event) => {
     event.preventDefault(); const submit = dom.scheduleForm.querySelector("button[type='submit']"); submit.disabled = true;
-    void request("/api/notes/settings", {
+    void semanticConsentQueue.then(() => request("/api/notes/settings", {
       method: "PATCH", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ enabled: dom.scheduleEnabled.checked, frequency: dom.scheduleFrequency.value, weekday: Number(dom.scheduleWeekday.value), time: dom.scheduleTime.value }),
-    }).then((payload) => { renderSettings(payload.settings || {}); notify("笔记整理计划已保存。"); })
+    })).then((payload) => { renderSettings(payload.settings || {}); notify("笔记整理计划已保存。"); })
       .catch((error) => notify(error.message)).finally(() => { submit.disabled = false; });
   });
   dom.organizeNow.addEventListener("click", () => {
     dom.organizeNow.disabled = true; dom.organizeNow.textContent = "正在整理…";
-    void request("/api/notes/organize", { method: "POST" })
+    void semanticConsentQueue
+      .then(() => {
+        if (!dom.semanticEnabled?.checked) throw new Error("请先勾选“允许 Codex 智能归档”，再开始整理笔记。");
+        return savedSemanticEnabled ? true : persistSemanticConsent(true);
+      })
+      .then(() => request("/api/notes/organize", { method: "POST" }))
       .then((payload) => { notify(payload.message || "整理完成。"); return load(); })
-      .catch((error) => notify(error.message)).finally(() => { dom.organizeNow.disabled = false; dom.organizeNow.textContent = "立即整理新笔记"; });
+      .catch((error) => notify(error.message)).finally(() => { dom.organizeNow.disabled = false; dom.organizeNow.textContent = "立即智能整理"; });
   });
   dom.create?.addEventListener("click", () => { dom.typeDialog.hidden = false; }); dom.typeClose?.addEventListener("click", () => { dom.typeDialog.hidden = true; });
+  dom.folderCreate?.addEventListener("click", () => {
+    const name = view.prompt?.("新建笔记文件夹");
+    if (name === null || name === undefined || !String(name).trim()) return;
+    dom.folderCreate.disabled = true;
+    void request("/api/note-folders", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }),
+    }).then((payload) => { activeFolderId = payload.folder.id; return load(); })
+      .then(() => notify("笔记文件夹已创建。"))
+      .catch((error) => notify(error.message))
+      .finally(() => { dom.folderCreate.disabled = false; });
+  });
   dom.typeDialog?.addEventListener("click", (event) => { if (event.target === dom.typeDialog) dom.typeDialog.hidden = true; });
   dom.readerClose?.addEventListener("click", closePreview);
   dom.reader?.addEventListener("click", (event) => { if (event.target === dom.reader) closePreview(); });
@@ -495,7 +678,8 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
   });
   for (const button of dom.typeButtons) button.addEventListener("click", () => {
     button.disabled = true;
-    void request("/api/notes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ noteType: button.dataset.createNote }) })
+    const folderId = activeFolderId && activeFolderId !== "unfiled" ? activeFolderId : null;
+    void request("/api/notes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ noteType: button.dataset.createNote, folderId }) })
       .then((payload) => { dom.typeDialog.hidden = true; showEditor(payload.note); })
       .catch((error) => notify(error.message)).finally(() => { button.disabled = false; });
   });
@@ -514,10 +698,34 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
       .finally(() => { dom.save.disabled = false; });
   });
   dom.editorClose?.addEventListener("click", () => void closeEditor().catch((error) => notify(error.message))); dom.export?.addEventListener("click", exportCurrent);
+  dom.conflictCopy?.addEventListener("click", () => {
+    if (!currentNote || !editConflict) return;
+    const payload = collectEditorPayload();
+    const type = currentNote.noteType;
+    const draftRevision = editRevision;
+    const originalId = currentNote.id;
+    dom.conflictCopy.disabled = true;
+    void request("/api/notes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ noteType: type }) })
+      .then(({ note }) => request(`/api/notes/${encodeURIComponent(note.id)}`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, title: `${payload.title || "笔记"}（冲突草稿）`, expectedUpdatedAt: note.updatedAt }),
+      }))
+      .then(({ note }) => {
+        if (currentNote?.id === originalId && editRevision === draftRevision) showEditor(note);
+        notify("草稿快照已另存为新笔记，原笔记未改动；期间继续输入的内容仍保留在当前编辑框。");
+      })
+      .catch((error) => notify(error.message)).finally(() => { dom.conflictCopy.disabled = false; });
+  });
+  dom.conflictReload?.addEventListener("click", () => {
+    if (!currentNote || !view.confirm?.("当前编辑框将替换成服务器版本。请确认已另存或导出草稿，再继续。")) return;
+    void openStandalone(currentNote.id).catch((error) => notify(error.message));
+  });
   dom.delete?.addEventListener("click", () => {
     if (!currentNote || !view.confirm?.("确认删除这条独立笔记？此操作不会删除任何原始资料。")) return;
     const id = currentNote.id;
-    void request(`/api/notes/${encodeURIComponent(id)}`, { method: "DELETE" })
+    void activeSave.catch(() => {}).then(() => request(`/api/notes/${encodeURIComponent(id)}`, {
+      method: "DELETE", headers: { "X-Zhixu-Expected-Updated-At": currentNote.updatedAt },
+    }))
       .then(() => { dom.editor.hidden = true; currentNote = null; notify("独立笔记已删除。"); return load(); }).catch((error) => notify(error.message));
   });
   for (const button of dom.richCommands) {
@@ -531,5 +739,8 @@ export function mountNotesCenter({ document: doc, request, notify, openSource })
   }
 
   updateScheduleControls();
+  view.addEventListener("beforeunload", (event) => {
+    if (currentNote && savedRevision !== editRevision) { event.preventDefault(); event.returnValue = ""; }
+  });
   return { load, openStandalone, openPreview };
 }

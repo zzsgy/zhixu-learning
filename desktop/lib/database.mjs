@@ -5,6 +5,7 @@
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
+import { assertArticleTranslationStructure } from "./article-structure.mjs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { parseHTML } from "linkedom";
@@ -20,7 +21,7 @@ import { createGitHubProjectStore } from "./db/stores/github-projects.mjs";
 import { createImportJobStore } from "./db/stores/import-jobs.mjs";
 import { createKnowledgeCardStore } from "./db/stores/knowledge-cards.mjs";
 import { createKnowledgeSearchStore } from "./db/stores/knowledge-search.mjs";
-import { createNoteStore } from "./db/stores/notes.mjs";
+import { createNoteOrganizationHash, createNoteStore } from "./db/stores/notes.mjs";
 import { createReadingStore } from "./db/stores/reading.mjs";
 import { createTopicStore } from "./db/stores/topics.mjs";
 import {
@@ -312,6 +313,47 @@ database.exec(`
 
   CREATE INDEX IF NOT EXISTS standalone_notes_updated_idx
     ON standalone_notes(updated_at DESC);
+
+  CREATE TABLE IF NOT EXISTS note_folders (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL COLLATE NOCASE UNIQUE,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
+  CREATE INDEX IF NOT EXISTS note_folders_sort_idx
+    ON note_folders(sort_order, name);
+
+  CREATE TABLE IF NOT EXISTS note_folder_items (
+    target_type TEXT NOT NULL
+      CHECK(target_type IN ('document', 'article', 'paper', 'standalone')),
+    target_id TEXT NOT NULL,
+    folder_id TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY(target_type, target_id),
+    FOREIGN KEY(folder_id) REFERENCES note_folders(id) ON DELETE CASCADE
+  );
+
+  CREATE INDEX IF NOT EXISTS note_folder_items_folder_idx
+    ON note_folder_items(folder_id, target_type, updated_at DESC);
+
+  CREATE TABLE IF NOT EXISTS note_organizations (
+    target_type TEXT NOT NULL
+      CHECK(target_type IN ('document', 'article', 'paper', 'standalone')),
+    target_id TEXT NOT NULL,
+    content_hash TEXT NOT NULL,
+    summary TEXT NOT NULL DEFAULT '',
+    tags_json TEXT NOT NULL DEFAULT '[]',
+    source TEXT NOT NULL DEFAULT 'deepseek',
+    organized_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY(target_type, target_id)
+  );
+
+  CREATE INDEX IF NOT EXISTS note_organizations_organized_idx
+    ON note_organizations(organized_at DESC);
 
   CREATE TABLE IF NOT EXISTS note_digests (
     id TEXT PRIMARY KEY,
@@ -1436,6 +1478,8 @@ function validateArticleTranslationHtml(translatedHtml) {
       }
       continue;
     }
+    if (tagName === "pre" && element.attributes.length === 1 && element.getAttribute("data-zhixu-diagram") === "mermaid") continue;
+    if (["th", "td"].includes(tagName) && [...element.attributes].every((attribute) => ["colspan", "rowspan"].includes(attribute.name) && /^(?:[1-9]|1\d|20)$/.test(attribute.value))) continue;
     if (element.attributes.length > 0) {
       throw new TypeError("文章译文标签不能包含 HTML 属性。");
     }
@@ -1708,6 +1752,7 @@ export function updateArticleTranslation(articleId, translation) {
   if (!translatedSummary) throw new TypeError("文章中文简介不能为空。");
   /** translated 是通过安全标签和最低完整性检查的中文全文。 */
   const translated = validateArticleTranslationHtml(translation.translatedHtml);
+  assertArticleTranslationStructure(article.contentHtml, translated.html);
   /** translatedAt 是 Codex 完成翻译的本机时间。 */
   const translatedAt = new Date().toISOString();
   database.exec("BEGIN IMMEDIATE;");
@@ -3533,17 +3578,26 @@ export function dismissPaperReminder(weekKey) {
 
 /** 笔记数据访问已经迁移到独立仓储；旧导入路径继续由本文件兼容导出。 */
 const noteStore = createNoteStore(database);
+export { createNoteOrganizationHash };
 export const {
+  assignNoteToFolder,
+  createNoteFolder,
   createNoteDigest,
   createStandaloneNote,
+  deleteNoteFolder,
   deleteStandaloneNote,
   getNoteLibrarySummary,
   getNoteOrganizationSettings,
   getStandaloneNote,
   listAllNotes,
+  listNoteFolders,
   listNoteDigests,
+  listPendingNoteOrganizations,
+  listRecentNoteOrganizations,
   listReadingNotes,
   listStandaloneNotes,
+  renameNoteFolder,
+  saveNoteOrganizations,
   updateNoteOrganizationSettings,
   updateStandaloneNote,
 } = noteStore;

@@ -4,6 +4,7 @@
  * 页面只请求当前电脑上的本地服务，不连接任何第三方前端接口。
  */
 import renderMathInElement from "/vendor/katex/contrib/auto-render.mjs";
+import { renderArticleDiagrams } from "./article-diagrams.js";
 import { mountActivityDashboard } from "./activity-dashboard.js";
 import { mountAiCenter } from "./ai-center.js";
 import { mountGitHubProjects } from "./github-projects.js";
@@ -14,6 +15,7 @@ import { createPaperLibrary } from "./paper-library.js";
 import { mountStorageCenter } from "./storage-center.js";
 import { renderStorageJobOverview } from "./storage-dashboard.js";
 import { mountNotesCenter } from "./notes-center.js";
+import { createReadingSaveQueue } from "./reading-save-queue.js";
 import {
   classifyReadableBlock,
   createDocumentChapterTocEntries,
@@ -2819,9 +2821,11 @@ function normalizeReadingPreformattedLines(preElement) {
  */
 function enhanceReadingSemantics(readingSurface) {
   if (!readingSurface) return;
+  void renderArticleDiagrams(readingSurface);
   for (const preElement of readingSurface.querySelectorAll("pre")) {
     if (
       preElement.closest(".reading-code-shell")
+      || preElement.getAttribute("data-zhixu-diagram") === "mermaid"
       || preElement.classList.contains("readable-plain-fallback")
       || preElement.classList.contains("paper-transcript-pre")
     ) continue;
@@ -3686,36 +3690,48 @@ function calculateReadingProgress() {
  * @param {Record<string, unknown>} changes 本次需要保存的字段。
  * @returns {Promise<void>}
  */
-async function saveReadingState(changes) {
-  /** workspace 是调用发生时对应的阅读上下文快照。 */
-  const workspace = applicationState.readingWorkspace;
-  if (!workspace) return;
+function readingDraftKey(workspace) {
+  return `zhixu-reading-draft:${workspace.targetType}:${workspace.targetId}`;
+}
+
+function preserveReadingDraft(workspace, changes) {
+  if (!workspace || changes.noteHtml === undefined) return;
   try {
-    /** payload 是服务端返回的最新阅读状态。 */
-    const payload = await requestJson("/api/reading-workspace", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        targetType: workspace.targetType,
-        targetId: workspace.targetId,
-        ...changes,
-      }),
-    });
-    /** currentWorkspace 是网络响应返回时仍然打开的阅读上下文。 */
-    const currentWorkspace = applicationState.readingWorkspace;
-    if (
-      currentWorkspace?.targetType === workspace.targetType &&
-      currentWorkspace?.targetId === workspace.targetId
-    ) {
-      currentWorkspace.state = payload.state;
-      dom.readingStatusSelect.value = payload.state.status;
-      renderReadingProgress(payload.state.progressPercent);
-    }
-    return true;
-  } catch (error) {
-    showToast(error.message);
-    return false;
+    window.sessionStorage.setItem(readingDraftKey(workspace), JSON.stringify({
+      noteHtml: changes.noteHtml, noteText: changes.noteText || "", baseUpdatedAt: workspace.state.updatedAt,
+    }));
+  } catch {
+    showToast("浏览器无法暂存草稿，请复制未保存的笔记后再关闭页面。");
   }
+}
+
+const queuedReadingSave = createReadingSaveQueue({
+  request: requestJson,
+  onSaved(workspace, changes) {
+    if (changes.noteHtml !== undefined) {
+      try {
+        const draft = JSON.parse(window.sessionStorage.getItem(readingDraftKey(workspace)) || "null");
+        if (draft?.noteHtml === changes.noteHtml) window.sessionStorage.removeItem(readingDraftKey(workspace));
+      } catch {}
+    }
+    if (applicationState.readingWorkspace === workspace) {
+      dom.readingStatusSelect.value = workspace.state.status;
+      renderReadingProgress(workspace.state.progressPercent);
+    }
+  },
+  onError(workspace, changes, error) {
+    if (applicationState.readingWorkspace === workspace && workspace.saveConflict) {
+      dom.readingNoteStatus.textContent = "另一端已更新，已停止本页保存；请保留草稿后重新打开资料。";
+    }
+    showToast(error.message);
+  },
+});
+
+async function saveReadingState(changes) {
+  const workspace = applicationState.readingWorkspace;
+  if (!workspace) return false;
+  preserveReadingDraft(workspace, changes);
+  return queuedReadingSave(workspace, changes);
 }
 
 /**
@@ -3725,11 +3741,14 @@ async function saveReadingState(changes) {
  */
 function scheduleReadingProgressSave() {
   if (!applicationState.readingWorkspace) return;
+  const workspace = applicationState.readingWorkspace;
+  if (workspace.saveConflict) return;
   /** progressPercent 是当前滚动位置对应的阅读进度。 */
   const progressPercent = calculateReadingProgress();
   renderReadingProgress(progressPercent);
   window.clearTimeout(applicationState.readingProgressTimer);
   applicationState.readingProgressTimer = window.setTimeout(() => {
+    if (applicationState.readingWorkspace !== workspace || workspace.saveConflict) return;
     /** currentState 是保存前的阅读状态。 */
     const currentState = applicationState.readingWorkspace?.state;
     if (!currentState) return;
@@ -4122,6 +4141,16 @@ async function initializeReadingWorkspace(targetType, targetId, readingSurface) 
     );
     readingNotesEditor?.refresh();
     dom.readingNoteStatus.textContent = "自动保存到本地";
+    try {
+      const draft = JSON.parse(window.sessionStorage.getItem(readingDraftKey(payload.workspace)) || "null");
+      if (draft && draft.noteHtml !== (payload.workspace.state.noteHtml || "")) {
+        readingNotesEditor?.setContent(draft.noteHtml, draft.noteText);
+        payload.workspace.saveConflict = draft.baseUpdatedAt !== payload.workspace.state.updatedAt;
+        dom.readingNoteStatus.textContent = payload.workspace.saveConflict
+          ? "已恢复本标签页草稿，但服务器也有更新；请复制草稿另存笔记，暂不自动覆盖。"
+          : "已恢复本标签页未保存草稿，继续编辑可保存。";
+      }
+    } catch {}
     dom.readingSelectionHint.textContent =
       "在正文中选中文字，然后选择一种高亮颜色。";
     setReadingWorkbenchTab("tools");
@@ -7560,6 +7589,7 @@ function createSafePaperTranslation(translatedHtml) {
       ? document.createElement(sourceElement.tagName.toLowerCase())
       : targetNode;
     if (safeParent !== targetNode) {
+      if (sourceElement.tagName === "PRE" && sourceElement.getAttribute("data-zhixu-diagram") === "mermaid") safeParent.setAttribute("data-zhixu-diagram", "mermaid");
       if (["TD", "TH"].includes(sourceElement.tagName)) {
         for (const attributeName of ["colspan", "rowspan"]) {
           const span = Number(sourceElement.getAttribute(attributeName));
@@ -8711,6 +8741,12 @@ function setupPaperViewMode() {
 }
 
 async function initializeApplication() {
+  void requestJson("/api/health").then((health) => {
+    const label = document.querySelector("#access-mode-label");
+    if (label && health.privateAccessEnabled) label.textContent = "私有访问已保护";
+    const status = document.querySelector(".database-state");
+    if (status && health.privateAccessEnabled) status.textContent = "主服务数据库已连接";
+  }).catch(() => {});
   readingNotesEditor = mountReadingNotes({ document, getTitle: getCurrentReadingTitle });
   notesCenter = mountNotesCenter({
     document,
@@ -9070,6 +9106,7 @@ async function initializeApplication() {
   });
   dom.readingNoteInput.addEventListener("input", () => {
     dom.readingNoteStatus.textContent = "正在输入…";
+    preserveReadingDraft(applicationState.readingWorkspace, readingNotesEditor.getContent());
     window.clearTimeout(applicationState.readingNoteTimer);
     applicationState.readingNoteTimer = window.setTimeout(async () => {
       dom.readingNoteStatus.textContent = "正在保存…";
@@ -9078,7 +9115,9 @@ async function initializeApplication() {
       const saved = await saveReadingState(noteContent);
       const currentContent = readingNotesEditor.getContent();
       if (applicationState.readingWorkspace === workspace && currentContent.noteHtml === noteContent.noteHtml) {
-        dom.readingNoteStatus.textContent = saved ? "已保存到本地" : "保存失败，内容仍保留在编辑框；继续编辑可重试。";
+        dom.readingNoteStatus.textContent = saved ? "已保存到主服务" : workspace?.saveConflict
+          ? "存在版本冲突，草稿保留在本标签页；请复制另存后再打开服务器内容。"
+          : "保存失败，内容仍保留在编辑框；继续编辑可重试。";
       }
     }, 700);
   });

@@ -4,7 +4,10 @@
  * 数据库函数和 HTTP 帮助函数均由服务入口注入，方便在不连接正式数据库的情况下
  * 独立验证路由契约。
  */
+import { assertEditVersion } from "../../edit-conflict.mjs";
+
 export function createReadingRouteHandler({
+  requireEditVersion = false,
   createAnnotation,
   createBackup,
   deleteAnnotation,
@@ -32,6 +35,10 @@ export function createReadingRouteHandler({
     if (request.method === "PATCH" && url.pathname === "/api/reading-workspace") {
       const requestBuffer = await readRequestBuffer(request, 8_500_000);
       const payload = JSON.parse(requestBuffer.toString("utf8") || "{}");
+      if (requireEditVersion) {
+        const workspace = getWorkspace(String(payload.targetType ?? ""), String(payload.targetId ?? ""));
+        if (workspace) assertEditVersion(payload, workspace.state, true);
+      }
       const state = updateState(
         String(payload.targetType ?? ""),
         String(payload.targetId ?? ""),

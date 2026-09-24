@@ -750,36 +750,73 @@ test("上传、分类、搜索、修改分类与下载原件", async () => {
     const noteSettingsResponse = await fetch(`${integrationBaseUrl}/api/notes/settings`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ enabled: true, frequency: "daily", weekday: 0, time: "20:30" }),
+      body: JSON.stringify({ semanticEnabled: false, enabled: true, frequency: "daily", weekday: 0, time: "20:30" }),
     });
     assert.equal(noteSettingsResponse.status, 200);
     const noteSettingsPayload = await noteSettingsResponse.json();
     assert.equal(noteSettingsPayload.settings.frequency, "daily");
     assert.equal(noteSettingsPayload.settings.time, "20:30");
+    assert.equal(noteSettingsPayload.settings.semanticEnabled, false);
     assert.ok(Date.parse(noteSettingsPayload.settings.nextRunAt) > Date.now());
 
-    /** organizeNotesResponse 本地生成派生摘要，不改写原始伴读笔记。 */
+    /** 未经显式授权时不会把笔记发送给 Codex。 */
     const organizeNotesResponse = await fetch(`${integrationBaseUrl}/api/notes/organize`, { method: "POST" });
-    assert.equal(organizeNotesResponse.status, 201);
+    assert.equal(organizeNotesResponse.status, 400);
     const organizeNotesPayload = await organizeNotesResponse.json();
-    assert.equal(organizeNotesPayload.organized, true);
-    assert.match(organizeNotesPayload.digest.digest.overview, /1 条笔记/);
+    assert.match(organizeNotesPayload.message, /允许 Codex 智能归档/);
     const notesAfterOrganizeResponse = await fetch(`${integrationBaseUrl}/api/notes`);
     const notesAfterOrganizePayload = await notesAfterOrganizeResponse.json();
-    assert.equal(notesAfterOrganizePayload.summary.pendingCount, 0);
-    assert.equal(notesAfterOrganizePayload.digests.length, 1);
+    assert.equal(notesAfterOrganizePayload.summary.pendingCount, 1);
+    assert.equal(notesAfterOrganizePayload.recentOrganizations.length, 0);
     assert.equal(notesAfterOrganizePayload.notes[0].noteText, "重点理解 MVCC 的快照可见性规则。");
+
+    /** noteFolderResponse 验证笔记文件夹独立于资料目录并可接收新笔记。 */
+    const noteFolderResponse = await fetch(`${integrationBaseUrl}/api/note-folders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "接口测试" }),
+    });
+    assert.equal(noteFolderResponse.status, 201);
+    const noteFolderPayload = await noteFolderResponse.json();
+    const noteFolderId = noteFolderPayload.folder.id;
 
     /** standaloneNoteResponse 验证独立笔记路由拆分后仍保留原 API 契约。 */
     const standaloneNoteResponse = await fetch(`${integrationBaseUrl}/api/notes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ noteType: "markdown" }),
+      body: JSON.stringify({ noteType: "markdown", folderId: noteFolderId }),
     });
     assert.equal(standaloneNoteResponse.status, 201);
     const standaloneNotePayload = await standaloneNoteResponse.json();
     const standaloneNoteId = standaloneNotePayload.note.id;
     assert.equal(standaloneNotePayload.note.noteType, "markdown");
+    assert.equal(standaloneNotePayload.note.folderId, noteFolderId);
+
+    const assignReadingNoteResponse = await fetch(`${integrationBaseUrl}/api/note-folder-items`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ targetType: "document", targetId: documentId, folderId: noteFolderId }),
+    });
+    assert.equal(assignReadingNoteResponse.status, 200);
+
+    const folderNotesResponse = await fetch(
+      `${integrationBaseUrl}/api/notes?folderId=${encodeURIComponent(noteFolderId)}`,
+    );
+    assert.equal(folderNotesResponse.status, 200);
+    const folderNotesPayload = await folderNotesResponse.json();
+    assert.equal(folderNotesPayload.total, 2);
+    assert.equal(folderNotesPayload.folders.find((folder) => folder.id === noteFolderId).noteCount, 2);
+
+    const renameNoteFolderResponse = await fetch(
+      `${integrationBaseUrl}/api/note-folders/${encodeURIComponent(noteFolderId)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "接口测试已改名" }),
+      },
+    );
+    assert.equal(renameNoteFolderResponse.status, 200);
+    assert.equal((await renameNoteFolderResponse.json()).folder.name, "接口测试已改名");
 
     const updateStandaloneNoteResponse = await fetch(
       `${integrationBaseUrl}/api/notes/${encodeURIComponent(standaloneNoteId)}`,
@@ -798,6 +835,17 @@ test("上传、分类、搜索、修改分类与下载原件", async () => {
     );
     assert.equal(standaloneNoteDetailResponse.status, 200);
     assert.match((await standaloneNoteDetailResponse.json()).note.contentText, /正文保持不变/);
+
+    const deleteNoteFolderResponse = await fetch(
+      `${integrationBaseUrl}/api/note-folders/${encodeURIComponent(noteFolderId)}`,
+      { method: "DELETE" },
+    );
+    assert.equal(deleteNoteFolderResponse.status, 200);
+    const unfiledNoteResponse = await fetch(
+      `${integrationBaseUrl}/api/notes?folderId=unfiled&query=${encodeURIComponent("接口契约笔记")}`,
+    );
+    assert.equal(unfiledNoteResponse.status, 200);
+    assert.equal((await unfiledNoteResponse.json()).notes[0].folderId, null);
 
     const standaloneNoteExportResponse = await fetch(
       `${integrationBaseUrl}/api/notes/${encodeURIComponent(standaloneNoteId)}/export`,

@@ -51,7 +51,7 @@ if (process.env.ZHIXU_LOCAL_SAFETY_FIXTURE === "1") {
       assert.ok(path.basename(directory).startsWith("zhixu-local-safety-"));
       fs.rmSync(directory, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
     });
-    async function start(blockDeletion = false) {
+    async function start(blockDeletion = false, extraEnvironment = {}) {
       const port = await freePort();
       const base = `http://127.0.0.1:${port}`;
       const child = spawn(process.execPath, ["--disable-warning=ExperimentalWarning", "--experimental-test-module-mocks", import.meta.filename], {
@@ -59,7 +59,7 @@ if (process.env.ZHIXU_LOCAL_SAFETY_FIXTURE === "1") {
         env: { ...process.env, ZHIXU_LOCAL_SAFETY_FIXTURE: "1", ZHIXU_BLOCK_FILE_DELETION: blockDeletion ? "1" : "0",
           ZHIXU_HOST: "127.0.0.1", ZHIXU_PORT: String(port), ZHIXU_DATA_DIR: directory,
           ZHIXU_ENV_FILE: path.join(directory, "absent.env"), ZHIXU_DISABLE_CODEX_WORKER: "1",
-          ZHIXU_NO_BROWSER: "1", DEEPSEEK_API_KEY: "", GITHUB_TOKEN: "" },
+          ZHIXU_NO_BROWSER: "1", DEEPSEEK_API_KEY: "", GITHUB_TOKEN: "", ...extraEnvironment },
         stdio: ["ignore", "pipe", "pipe"],
       });
       children.push(child);
@@ -105,6 +105,51 @@ if (process.env.ZHIXU_LOCAL_SAFETY_FIXTURE === "1") {
     }
     return { directory, start, inspect };
   }
+
+  test("隔离私有入口：全路由身份校验、两端版本冲突和原文下载", { timeout: 30000 }, async (t) => {
+    const app = fixture(t);
+    const origin = "https://host.tail-test.ts.net";
+    const server = await app.start(false, { ZHIXU_PRIVATE_ORIGIN: origin, ZHIXU_TAILSCALE_USER: "owner@example.test" });
+    const headers = { Host: "host.tail-test.ts.net", "Tailscale-User-Login": "owner@example.test",
+      "X-Forwarded-Host": "host.tail-test.ts.net", "X-Forwarded-Proto": "https", Origin: origin };
+    const health = await server.request("/api/health", { headers });
+    assert.equal(health.privateAccessEnabled, true);
+    assert.equal(health.editVersionRequired, true);
+    for (const route of ["/", "/app.js", "/api/health", "/api/notes"]) {
+      assert.equal((await server.request(route, { headers })).status, 200);
+      assert.equal((await server.request(route, { headers: { ...headers, "Tailscale-User-Login": "unknown@example.test" } })).status, 403);
+    }
+    assert.equal((await server.request("/api/health", { headers: { ...headers, Host: `127.0.0.1:${server.port}` } })).status, 403);
+    const created = await server.request("/api/notes", { method: "POST", headers, body: { noteType: "text" } });
+    assert.equal(created.status, 201);
+    const route = `/api/notes/${created.note.id}`;
+    const version = created.note.updatedAt;
+    const first = await server.request(route, { method: "PATCH", headers, body: { expectedUpdatedAt: version, contentText: "电脑 A 的内容" } });
+    assert.equal(first.status, 200);
+    const second = await server.request(route, { method: "PATCH", headers, body: { expectedUpdatedAt: version, contentText: "电脑 B 的旧内容" } });
+    assert.equal(second.status, 409); assert.equal(second.code, "EDIT_CONFLICT");
+    assert.equal(second.current.contentText, "电脑 A 的内容");
+    assert.equal((await server.request(route, { method: "PATCH", body: { contentText: "旧本机客户端" } })).status, 428);
+    assert.equal((await server.request(route, { method: "DELETE", headers: { ...headers, "X-Zhixu-Expected-Updated-At": version } })).status, 409);
+    assert.equal((await server.request(route, { headers })).note.contentText, "电脑 A 的内容");
+    assert.equal((await server.request(`${route}/export`, { headers })).status, 200);
+    assert.equal((await server.request(`${route}/export`, { headers: { ...headers, "Tailscale-User-Login": "bad" } })).status, 403);
+
+    const uploaded = await server.upload("two-client.txt");
+    assert.equal(uploaded.status, 201);
+    const id = app.inspect((database) => database.prepare("SELECT id FROM documents LIMIT 1").get().id);
+    const query = `/api/reading-workspace?targetType=document&targetId=${id}`;
+    const initial = (await server.request(query, { headers })).workspace.state;
+    const body = { targetType: "document", targetId: id, expectedUpdatedAt: initial.updatedAt, noteText: "阅读笔记", progressPercent: 65 };
+    const reading = await server.request("/api/reading-workspace", { method: "PATCH", headers, body });
+    assert.equal(reading.status, 200);
+    assert.equal((await server.request("/api/reading-workspace", { method: "PATCH", headers, body: { ...body, progressPercent: 5 } })).status, 409);
+    assert.equal((await server.request("/api/reading-workspace", { method: "PATCH", headers, body: { targetType: "document", targetId: id } })).status, 428);
+    assert.equal((await server.request(query, { headers })).workspace.state.progressPercent, 65);
+    assert.equal((await server.request(`/api/documents/${id}/download`, { headers })).status, 200);
+    assert.equal((await server.request(`/api/documents/${id}/download`, { headers: { ...headers, "Tailscale-User-Login": "bad" } })).status, 403);
+    assert.equal(app.inspect((database) => database.prepare("PRAGMA quick_check").get().quick_check), "ok");
+  });
 
   test("普通 API 拒绝异常 Host、外站 Origin 和跨站修改，保留本地 CLI 与扩展鉴权", { timeout: 30000 }, async (t) => {
     const app = fixture(t);

@@ -14,6 +14,7 @@ import { parseHTML } from "linkedom";
 import { EnvHttpProxyAgent, fetch as undiciFetch } from "undici";
 import { classifyDocument } from "./classifier.mjs";
 import { articleImageDirectory } from "./config.mjs";
+import { cleanArticleContentRoot, findArticleContentRoot, hasAllArticleStructures, isTechnicalArticleRoot, restoreArticleDiagrams } from "./article-structure.mjs";
 
 /**
  * ordinarySourceLimit 是普通网页解压后的最大字节数。
@@ -984,6 +985,9 @@ export function sanitizeArticleHtml(rawHtml, baseUrl) {
     }
     /** 安全展示语义在来源属性清空后重新生成，不会把任意 CSS 带入阅读页。 */
     applySafeArticlePresentation(element, originalAttributes);
+    if (tagName === "pre" && originalAttributes.some((attribute) => attribute.name === "data-zhixu-diagram" && attribute.value === "mermaid")) {
+      element.setAttribute("data-zhixu-diagram", "mermaid");
+    }
     if (tagName === "a") {
       /** safeHref 是经过协议白名单处理的链接。 */
       const safeHref = resolveSafeUrl(
@@ -1491,15 +1495,18 @@ export function persistEmbeddedArticleImages(
  * @param {string} inputUrl 用户输入链接。
  * @returns {Promise<Record<string, unknown>>} 已整理文章。
  */
-async function parseAndClassifyArticleSource(source) {
+export async function parseAndClassifyArticleSource(source, { classify = true, fetchSource = fetchPublicSource } = {}) {
   /** originalDocument 保留页面元数据和公众号专用节点。 */
   const { document: originalDocument } = parseHTML(source.text);
+  await restoreArticleDiagrams(originalDocument, source.finalUrl, fetchSource);
   /** 旧博客可能误用 <image>；先规范化，避免 Readability 在入库前丢图。 */
   normalizeLegacyHtmlImages(originalDocument);
   /** 网页公式先转换为阅读页可渲染的 LaTeX，避免清洗器丢弃 MathML。 */
   normalizeArticleMath(originalDocument);
   /** Notebook 导出的 data URL 图片先写入本地缓存，避免清洗时丢失或膨胀 SQLite。 */
   persistEmbeddedArticleImages(originalDocument);
+  const contentRoot = findArticleContentRoot(originalDocument);
+  const scopedContent = contentRoot ? cleanArticleContentRoot(contentRoot).innerHTML : "";
   /** sourceType 用于区分微信公众号和普通网页。 */
   const sourceType =
     source.finalUrl.hostname.toLowerCase() === "mp.weixin.qq.com"
@@ -1516,7 +1523,7 @@ async function parseAndClassifyArticleSource(source) {
   /** readableDocument 是 Readability 可以安全修改的文档副本。 */
   const readableDocument = originalDocument.cloneNode(true);
   /** readable 是普通网页正文抽取结果。 */
-  const readable = wechatContent
+  const readable = wechatContent || isTechnicalArticleRoot(contentRoot)
     ? null
     : new Readability(readableDocument, {
         charThreshold: minimumArticleLength,
@@ -1524,7 +1531,7 @@ async function parseAndClassifyArticleSource(source) {
       }).parse();
   /** rawContentHtml 优先使用公众号正文，其次使用 Readability 正文。 */
   const extractedContentHtml =
-    wechatContent?.innerHTML?.trim() ?? readable?.content?.trim() ?? "";
+    wechatContent?.innerHTML?.trim() ?? (isTechnicalArticleRoot(contentRoot) ? scopedContent : readable?.content?.trim()) ?? "";
   /** 部分出版商页面会被 Readability 保留图注但删除主图，此处按图注精确补回。 */
   const figureRestoredHtml = wechatContent
     ? extractedContentHtml
@@ -1540,7 +1547,16 @@ async function parseAndClassifyArticleSource(source) {
     ? sectionRestoredHtml
     : restoreMarkedArticleImages(sectionRestoredHtml, standaloneImages);
   /** sanitized 是移除危险内容后的正文。 */
-  const sanitized = sanitizeArticleHtml(rawContentHtml, source.finalUrl);
+  let sanitized = sanitizeArticleHtml(rawContentHtml, source.finalUrl);
+  // A unique body container gives us a safe fallback when readability drops code/media/tables.
+  // Compare after the same security cleaning, so rejected unsafe media cannot force a fallback.
+  if (!wechatContent && scopedContent) {
+    const expected = sanitizeArticleHtml(scopedContent, source.finalUrl);
+    if (!hasAllArticleStructures(expected.html, sanitized.html)) sanitized = expected;
+    if (!hasAllArticleStructures(expected.html, sanitized.html)) {
+      throw new Error("正文的代码、图片或表格未通过完整性检查，已停止导入。");
+    }
+  }
   if (!sanitized.html || sanitized.text.length < minimumArticleLength) {
     throw new Error(
       "未能提取足够正文。文章可能需要登录、存在付费墙或启用了反抓取保护。",
@@ -1586,10 +1602,10 @@ async function parseAndClassifyArticleSource(source) {
     true,
   );
   /** classification 是与本地文档共用的分类结果。 */
-  const classification = await classifyDocument({
+  const classification = classify ? await classifyDocument({
     fileName: title,
     text: sanitized.text,
-  });
+  }) : { category: "其它", source: "structure-check", confidence: 0 };
   /** summarySource 是压缩空白后的正文开头。 */
   const summarySource = sanitized.text.replace(/\s+/g, " ").trim();
   /** sourceLanguage 是决定是否提供 Codex 中文翻译入口的原文语言。 */

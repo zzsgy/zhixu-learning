@@ -6,6 +6,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readRestoreDrillMode } from "./restore-drill-mode.mjs";
+import { readPrivateAccessConfig } from "./private-access.mjs";
+
+const restoreDrill = readRestoreDrillMode();
+export const restoreDrillMode = restoreDrill.enabled;
+export const restoreDrillId = restoreDrill.runId;
 
 /** 当前模块文件的绝对路径。 */
 const moduleFilePath = fileURLToPath(import.meta.url);
@@ -83,7 +89,9 @@ function readBoundedInteger(
   return Math.min(Math.max(parsedValue, minimumValue), maximumValue);
 }
 
-loadLocalEnvironment();
+// 演练不读取正式 .env.local；启动器还会剔除继承的密钥与模型环境变量。
+if (!restoreDrillMode) loadLocalEnvironment();
+export const privateAccessConfig = readPrivateAccessConfig();
 
 /** dataDirectory 是本地数据根目录；测试时允许通过环境变量隔离到临时目录。 */
 export const dataDirectory = process.env.ZHIXU_DATA_DIR
