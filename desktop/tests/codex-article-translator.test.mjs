@@ -39,6 +39,7 @@ const sourceHtml = promptAndSource.match(/<ZHIXU_SOURCE_HTML>\\n([\\s\\S]*?)\\n<
 const metadata = JSON.parse(promptAndSource.match(/<ZHIXU_METADATA_JSON>\\n([\\s\\S]*?)\\n<\\/ZHIXU_METADATA_JSON>/)?.[1] || "{}");
 const mediaMarkers = sourceHtml.match(/ZHIXU_MEDIA_\\d{6}/g) || [];
 const formulaMarkers = sourceHtml.match(/ZHIXU_MATH_\\d{6}/g) || [];
+const linkMarkers = sourceHtml.match(/ZHIXU_LINK_\\d{6}_(?:OPEN|CLOSE)/g) || [];
 if (sourceHtml.includes("FORCE_READ_ERROR_ONCE") && !fs.existsSync("read-error-attempted.flag")) {
   fs.writeFileSync("read-error-attempted.flag", "1", "utf8");
   const output = { translatedHtml: "<p>无法读取当前目录中的 source.html，文件访问被策略拒绝。</p>" };
@@ -56,6 +57,7 @@ setTimeout(() => {
     translatedHtml: "<h2>分段译文</h2>"
       + mediaMarkers.map((marker) => "<p><code>" + marker + "</code></p>").join("")
       + formulaMarkers.map((marker) => "<p><code>" + marker + "</code></p>").join("")
+      + Array.from({ length: linkMarkers.length / 2 }, (_, index) => "<p><code>" + linkMarkers[index * 2] + "</code>中文链接文字<code>" + linkMarkers[index * 2 + 1] + "</code></p>").join("")
       + "<p>" + "这是模拟的文章中文译文。".repeat(60) + "<br>" + "这是换行后的译文。".repeat(60) + "</p>"
   };
   if (schema.properties.translatedTitle) output.translatedTitle = metadata.title ? "图解 Transformer" : "";
@@ -73,10 +75,23 @@ setTimeout(() => {
   /** workerModule 是待验证的文章翻译工作器。 */
   const workerModule = await import("../lib/codex-article-translator.mjs");
   try {
+    const link = {
+      openMarker: "ZHIXU_LINK_000001_OPEN",
+      closeMarker: "ZHIXU_LINK_000001_CLOSE",
+      href: "https://example.test/guide#step",
+    };
+    assert.match(
+      workerModule.restoreArticleTranslationLinks(
+        `<p>${link.openMarker}中文<strong>指南</strong>${link.closeMarker}</p>`,
+        [link],
+      ),
+      /<a[^>]*href="https:\/\/example\.test\/guide#step"[^>]*>中文<strong>指南<\/strong><\/a>/,
+    );
+    assert.throws(() => workerModule.restoreArticleTranslationLinks("<p>只有文字</p>", [link]), /链接锚点不完整/);
     /** sourceBlocks 创建至少三个可独立处理的正文分段。 */
     const sourceBlocks = Array.from(
       { length: 4 },
-      (_, index) => `<h2>Section ${index + 1}</h2><p>${index === 0 ? "FORCE_READ_ERROR_ONCE " : ""}${index === 1 ? "DROP_MEDIA_ONCE " : ""}${"Transformer attention explanation. ".repeat(190)} $\\mathbf{X}_${index + 1} \\in \\mathbb{R}^{L \\times d}$</p><figure><img ${index === 0 ? 'data-zhixu-display-width="640" ' : index === 1 ? 'data-zhixu-relative-width-percent="24" ' : ""}referrerpolicy="no-referrer" loading="lazy" alt="Diagram ${index + 1}" src="https://example.test/diagram-${index + 1}.png"><figcaption>Architecture diagram ${index + 1}.</figcaption></figure>`,
+      (_, index) => `<h2>Section ${index + 1}</h2><p>${index === 0 ? "FORCE_READ_ERROR_ONCE " : ""}${index === 1 ? "DROP_MEDIA_ONCE " : ""}${"Transformer attention explanation. ".repeat(190)} <a href="https://example.test/reference-${index + 1}#part" target="_blank" rel="noopener noreferrer nofollow">source reference ${index + 1}</a> $\\mathbf{X}_${index + 1} \\in \\mathbb{R}^{L \\times d}$</p><figure><img ${index === 0 ? 'data-zhixu-display-width="640" ' : index === 1 ? 'data-zhixu-relative-width-percent="24" ' : ""}referrerpolicy="no-referrer" loading="lazy" alt="Diagram ${index + 1}" src="https://example.test/diagram-${index + 1}.png"><figcaption>Architecture diagram ${index + 1}.</figcaption></figure>`,
     ).join("\n");
     /** article 是用户主动请求翻译的英文文章。 */
     const article = databaseModule.saveArticle({
@@ -135,6 +150,9 @@ setTimeout(() => {
       /\$\\mathbf\{X\}_1 \\in \\mathbb\{R\}\^\{L \\times d\}\$/,
     );
     assert.doesNotMatch(translatedArticle.translatedHtml, /ZHIXU_MATH_/);
+    assert.equal((translatedArticle.translatedHtml.match(/<a\b/gi) || []).length, 4);
+    assert.match(translatedArticle.translatedHtml, /href="https:\/\/example\.test\/reference-2#part"[^>]*>中文链接文字<\/a>/);
+    assert.doesNotMatch(translatedArticle.translatedHtml, /ZHIXU_LINK_/);
     assert.equal(translatedArticle.translatedTitle, "图解 Transformer");
     assert.equal(workerModule.getCodexArticleTranslationWorkerStatus().status, "idle");
     /** workEntries 验证成功后不会在数据盘留下文章中间文件。 */

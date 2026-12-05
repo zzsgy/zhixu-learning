@@ -2278,6 +2278,7 @@ async function handleApiRequest(request, response, url) {
     /** article 是进入等待状态后的完整文章。 */
     const article = requestArticleTranslation(articleId, {
       force: url.searchParams.get("force") === "1",
+      preserveExisting: url.searchParams.get("preserve") === "1",
     });
     if (!article) {
       sendJson(response, 404, { message: "找不到这篇文章。" });

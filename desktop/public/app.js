@@ -4961,6 +4961,51 @@ function isArticleTranslationEligible(article) {
   return latinLetterCount >= 500 && latinLetterCount > hanCount * 1.35;
 }
 
+/** 旧格式译文没有保留行内链接时，返回可从原文安全取回的链接。 */
+function getArticleLegacyTranslationLinks(article) {
+  if (!article?.translatedHtml || !article.contentHtml) return [];
+  const source = new DOMParser().parseFromString(`<main>${article.contentHtml}</main>`, "text/html");
+  const translated = new DOMParser().parseFromString(`<main>${article.translatedHtml}</main>`, "text/html");
+  const sourceLinks = [...source.querySelectorAll("main a[href]")];
+  const translatedLinks = [...translated.querySelectorAll("main a[href]")];
+  if (sourceLinks.length === translatedLinks.length
+    && sourceLinks.every((node, index) => node.getAttribute("href") === translatedLinks[index].getAttribute("href"))) {
+    return [];
+  }
+  return sourceLinks.flatMap((node) => {
+    const href = node.getAttribute("href") || "";
+    try {
+      if (!["http:", "https:"].includes(new URL(href).protocol)) return [];
+    } catch { return []; }
+    return [{ href, label: node.textContent.trim().slice(0, 160) || href }];
+  });
+}
+
+/** 旧译文只显示原文链接目录，不猜测中文词句与地址的对应关系。 */
+function createArticleLegacyLinksPanel(links) {
+  const panel = document.createElement("details");
+  panel.className = "article-legacy-links";
+  const summary = document.createElement("summary");
+  summary.textContent = `旧译文未保留行内链接 · 查看原文链接（${links.length}）`;
+  panel.append(summary);
+  panel.addEventListener("toggle", () => {
+    if (!panel.open || panel.querySelector("ol")) return;
+    const list = document.createElement("ol");
+    for (const item of links) {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = item.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer nofollow";
+      link.textContent = item.label;
+      row.append(link);
+      list.append(row);
+    }
+    panel.append(list);
+  });
+  return panel;
+}
+
 /**
  * 根据文章语言和翻译状态更新 Codex 翻译入口。
  *
@@ -4973,18 +5018,20 @@ function renderArticleTranslationControls(article) {
   /** translationReady 表示数据库已有 Codex 中文全文。 */
   const translationReady =
     article.translationStatus === "ready" && Boolean(article.translatedHtml);
+  const hasExistingTranslation = Boolean(article.translatedHtml);
+  const legacyLinks = translationReady ? getArticleLegacyTranslationLinks(article) : [];
   /** translationActive 表示文章已经排队或正在分段翻译。 */
   const translationActive = ["pending", "processing"].includes(article.translationStatus);
   /** translationFailed 表示后台工作器已保存可重试错误。 */
   const translationFailed = article.translationStatus === "failed";
   dom.articleTranslationTools.hidden = !canTranslate;
-  dom.articleLanguageSwitch.hidden = !translationReady;
+  dom.articleLanguageSwitch.hidden = !hasExistingTranslation;
   dom.articleTranslationRequest.hidden =
-    !canTranslate || translationActive || translationReady;
+    !canTranslate || translationActive || (translationReady && legacyLinks.length === 0);
   dom.articleTranslationRequest.disabled = translationActive;
-  dom.articleTranslationRequest.textContent = translationFailed
-    ? "重新翻译"
-    : "加入 Codex 翻译";
+  dom.articleTranslationRequest.textContent = translationReady && legacyLinks.length
+    ? "重译补回链接"
+    : translationFailed ? "重新翻译" : "加入 Codex 翻译";
   /** progressPercent 是页面进度条使用的受限整数。 */
   const progressPercent = Math.min(
     Math.max(Math.round(Number(article.translationProgressPercent) || 0), 0),
@@ -4996,7 +5043,9 @@ function renderArticleTranslationControls(article) {
   if (!canTranslate) {
     dom.articleTranslationStatus.textContent = "";
   } else if (translationReady) {
-    dom.articleTranslationStatus.textContent = "Codex 中文译文已完成";
+    dom.articleTranslationStatus.textContent = legacyLinks.length
+      ? `旧译文缺少 ${legacyLinks.length} 个行内链接`
+      : "Codex 中文译文已完成";
   } else if (article.translationStatus === "pending") {
     /** queuePosition 是后台状态接口返回的真实队列位置。 */
     const queuePosition = Number(article.queuePosition) || 0;
@@ -5051,8 +5100,8 @@ function renderArticleReadingMode() {
   /** translationReady 表示中文模式已经具有完整译文。 */
   const translationReady =
     isArticleTranslationEligible(article) &&
-    article.translationStatus === "ready" &&
     Boolean(article.translatedHtml);
+  const legacyLinks = translationReady ? getArticleLegacyTranslationLinks(article) : [];
   /** requestedMode 是对未完成译文状态进行回退后的实际模式。 */
   const requestedMode = translationReady
     ? applicationState.articleLanguageMode
@@ -5078,6 +5127,7 @@ function renderArticleReadingMode() {
   );
   if (requestedMode === "translation") {
     dom.articleReaderContent.replaceChildren(
+      ...(legacyLinks.length ? [createArticleLegacyLinksPanel(legacyLinks)] : []),
       createSafePaperTranslation(article.translatedHtml),
     );
   } else if (requestedMode === "bilingual") {
@@ -5095,6 +5145,7 @@ function renderArticleReadingMode() {
     translationColumn.className = "article-language-column is-translation";
     translationColumn.lang = "zh-CN";
     translationColumn.append(createTextElement("h2", "article-language-heading", "中文译文"));
+    if (legacyLinks.length) translationColumn.append(createArticleLegacyLinksPanel(legacyLinks));
     translationColumn.append(createSafePaperTranslation(article.translatedHtml));
     bilingualGrid.append(originalColumn, translationColumn);
     dom.articleReaderContent.replaceChildren(bilingualGrid);
@@ -5181,12 +5232,15 @@ async function requestCurrentArticleTranslation() {
   /** article 是用户当前阅读的英文或双语文章。 */
   const article = applicationState.selectedArticle;
   if (!article) return;
+  const replaceLegacy = article.translationStatus === "ready"
+    && getArticleLegacyTranslationLinks(article).length > 0;
+  if (replaceLegacy && !window.confirm("新译文通过完整校验后才会替换当前中文译文；失败时旧译文仍可阅读。确认重新翻译并恢复行内链接吗？")) return;
   dom.articleTranslationRequest.disabled = true;
   dom.articleTranslationRequest.textContent = "正在加入…";
   try {
     /** payload 是进入等待状态后的完整文章。 */
     const payload = await requestJson(
-      `/api/articles/${encodeURIComponent(article.id)}/translation-request`,
+      `/api/articles/${encodeURIComponent(article.id)}/translation-request${replaceLegacy ? "?force=1&preserve=1" : ""}`,
       { method: "POST" },
     );
     applicationState.selectedArticle = {
@@ -7545,6 +7599,7 @@ function createSafePaperTranslation(translatedHtml) {
     "SUP",
     "BR",
     "IMG",
+    "A",
   ]);
   /** parsedDocument 是隔离解析后的全文译文文档。 */
   const parsedDocument = new DOMParser().parseFromString(
@@ -7582,6 +7637,20 @@ function createSafePaperTranslation(translatedHtml) {
       safeImage.loading = "eager";
       safeImage.decoding = "async";
       targetNode.append(safeImage);
+      return;
+    }
+    if (sourceElement.tagName === "A") {
+      const href = sourceElement.getAttribute("href") || "";
+      let validUrl = false;
+      try { validUrl = ["http:", "https:"].includes(new URL(href).protocol); } catch { /* 非法地址仅显示文字 */ }
+      const safeLink = validUrl ? document.createElement("a") : targetNode;
+      if (validUrl) {
+        safeLink.setAttribute("href", href);
+        safeLink.setAttribute("target", "_blank");
+        safeLink.setAttribute("rel", "noopener noreferrer nofollow");
+        targetNode.append(safeLink);
+      }
+      for (const childNode of sourceElement.childNodes) copySafeNode(childNode, safeLink);
       return;
     }
     /** safeParent 是允许标签时新建的无属性元素，否则沿用上级节点。 */

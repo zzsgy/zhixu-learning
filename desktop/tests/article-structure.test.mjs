@@ -4,7 +4,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { parseHTML } from "linkedom";
-import { assertArticleTranslationStructure, hasAllArticleStructures, readMarkdownDiagrams, restoreArticleDiagrams } from "../lib/article-structure.mjs";
+import {
+  assertArticleTranslationStructure,
+  hasAllArticleStructures,
+  readMarkdownDiagrams,
+  restoreArticleDiagrams,
+  restoreArticleTranslationTableSpans,
+} from "../lib/article-structure.mjs";
 import { safeDiagramSource } from "../public/article-diagrams.js";
 
 const testDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "zhixu-structure-test-"));
@@ -70,6 +76,22 @@ test("missing or mismatched dynamic diagrams fail clearly, not silently", async 
   }), /非预期/);
 });
 
+test("external page title supplies only the introductory diagram context", async () => {
+  const placeholder = '<template data-dgst="BAILOUT_TO_CLIENT_SIDE_RENDERING"></template>';
+  const body = `<div class="mdx-content"><p>${prose}</p>${placeholder}<h2>Forked subagents</h2>${placeholder}</div>`;
+  const markdown = '# Subagents\n```mermaid\ngraph LR\nA-->B\n```\n## Forked subagents\n```mermaid\ngraph LR\nC-->D\n```';
+  const page = (before, after = "") => `<html><head><link rel="alternate" type="text/markdown" href="/docs.md"></head><body><main>${before}${body}${after}</main></body></html>`;
+  const options = { fetchSource: async () => ({ finalUrl: url, contentType: "text/markdown", text: markdown }) };
+  const result = await parse(page('<nav><h1>Navigation</h1></nav><header><h1>Subagents</h1></header>'), options);
+  const diagrams = [...parseHTML(result.contentHtml).document.querySelectorAll('[data-zhixu-diagram="mermaid"]')];
+  assert.deepEqual(diagrams.map((node) => node.textContent), ['graph LR\nA-->B', 'graph LR\nC-->D']);
+  for (const html of [page(''), page('<h1>Wrong title</h1>'), page('<h1>Subagents</h1><h1>Other article</h1>'), page('', '<h1>Subagents</h1>'), page('<nav><h1>Subagents</h1></nav>')]) {
+    await assert.rejects(parse(html, options), /章节位置/);
+  }
+  await assert.rejects(parse(page('<h1>Subagents</h1>').replace('<h2>Forked subagents</h2>', '<h2>Wrong section</h2>'), options), /章节位置/);
+  await assert.rejects(parse(page('<h1>Subagents</h1>').replace(placeholder, ''), options), /数量或章节位置/);
+});
+
 test("fenced-code examples do not become diagrams; repeated structures cannot mask omissions", () => {
   assert.equal(readMarkdownDiagrams("````text\n```mermaid\ngraph LR\n```\n````").length, 0);
   assert.throws(() => readMarkdownDiagrams("```mermaid\ngraph LR"), /不完整/);
@@ -105,4 +127,17 @@ test("translation gate rejects missing code, changed indentation and truncated t
   assert.throws(() => assertArticleTranslationStructure('<pre>x()</pre>', '<p>省略</p>'), /pre/);
   assert.throws(() => assertArticleTranslationStructure('<table><tr><td>A</td><td>B</td></tr></table>', '<table><tr><td>甲</td></tr></table>'), /table/);
   assert.doesNotThrow(() => assertArticleTranslationStructure('<table><tr><td>A</td></tr></table>', '<table><tr><td>甲</td></tr></table>'));
+});
+
+test("translation restores source table spans only when rows and cells still match", () => {
+  const source = '<table><thead><tr><th colspan="2">Result</th></tr></thead><tbody><tr><td>A</td><td rowspan="2">(2)</td></tr><tr><td>B</td></tr></tbody></table>';
+  const translated = '<table><thead><tr><th colspan="3">结果</th></tr></thead><tbody><tr><td>甲</td><td>(2)</td></tr><tr><td>乙</td></tr></tbody></table>';
+  const restored = restoreArticleTranslationTableSpans(source, translated);
+  assert.match(restored, /<th colspan="2">结果<\/th>/);
+  assert.match(restored, /<td rowspan="2">\(2\)<\/td>/);
+  assert.doesNotThrow(() => assertArticleTranslationStructure(source, restored));
+  assert.throws(
+    () => restoreArticleTranslationTableSpans(source, '<table><tr><td>只有一个单元格</td></tr></table>'),
+    /table 结构/,
+  );
 });

@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import vm from "node:vm";
+import { parseHTML } from "linkedom";
 
 /**
  * 验证英文原文不会被译文覆盖，并且只有用户请求后才进入队列。
@@ -155,6 +157,22 @@ test("英文文章经用户请求后进入 Codex 队列并保留双语内容", a
       /图片地址不安全/,
     );
     assert.throws(
+      () => databaseModule.updateArticleTranslation(savedArticle.id, {
+        translatedTitle: "伪造链接",
+        translatedSummary: "不允许译文凭空增加原文没有的链接。",
+        translatedHtml: `${translatedHtml}<p><a href="https://example.test/forged" target="_blank" rel="noopener noreferrer nofollow">伪造</a></p>`,
+      }),
+      /链接地址与原文不一致/,
+    );
+    assert.throws(
+      () => databaseModule.updateArticleTranslation(savedArticle.id, {
+        translatedTitle: "危险链接",
+        translatedSummary: "拒绝带危险协议的译文链接。",
+        translatedHtml: `${translatedHtml}<p><a href="javascript:alert(1)" target="_blank" rel="noopener noreferrer nofollow">危险</a></p>`,
+      }),
+      /链接地址或属性不安全/,
+    );
+    assert.throws(
       () =>
         databaseModule.updateArticleTranslation(savedArticle.id, {
           translatedTitle: "非法图片宽度",
@@ -163,6 +181,25 @@ test("英文文章经用户请求后进入 Codex 队列并保留双语内容", a
         }),
       /图片显示宽度属性无效/,
     );
+    const preserved = databaseModule.requestArticleTranslation(savedArticle.id, {
+      force: true,
+      preserveExisting: true,
+    });
+    assert.equal(preserved.translationStatus, "pending");
+    assert.equal(preserved.translatedHtml, translatedHtml);
+    assert.equal(databaseModule.claimNextPendingArticleTranslation()?.id, savedArticle.id);
+    const preservedAfterFailure = databaseModule.markArticleTranslationFailed(savedArticle.id, "模拟重译失败");
+    assert.equal(preservedAfterFailure.translatedHtml, translatedHtml);
+    assert.equal(preservedAfterFailure.translationStatus, "failed");
+    databaseModule.requestArticleTranslation(savedArticle.id);
+    assert.equal(databaseModule.claimNextPendingArticleTranslation()?.id, savedArticle.id);
+    const replaced = databaseModule.updateArticleTranslation(savedArticle.id, {
+      translatedTitle: "校验通过的新译文",
+      translatedSummary: "保留旧译文直到新译文完整写入。",
+      translatedHtml: `${translatedHtml}<p>更新完成。</p>`,
+    });
+    assert.equal(replaced.translationStatus, "ready");
+    assert.match(replaced.translatedHtml, /更新完成/);
   } finally {
     databaseModule.closeDatabase();
     fs.rmSync(temporaryDirectory, { recursive: true, force: true });
@@ -213,4 +250,60 @@ test("文章阅读页提供中文、英文和双语模式", () => {
   assert.match(applicationScript, /addEventListener\("error"/);
   assert.match(styleSheet, /\.article-bilingual-grid/);
   assert.match(styleSheet, /\.article-translation-progress/);
+});
+
+test("中文阅读和双语阅读的译文列保留安全文本链接", () => {
+  const applicationScript = fs.readFileSync(path.resolve(import.meta.dirname, "..", "public", "app.js"), "utf8");
+  const start = applicationScript.indexOf("function createSafePaperTranslation(translatedHtml) {");
+  const end = applicationScript.indexOf("async function renderPaperTranslationStatus", start);
+  assert.ok(start >= 0 && end > start);
+  const document = parseHTML("<html><body></body></html>").document;
+  const context = {
+    document,
+    URL,
+    Node: { TEXT_NODE: 3, ELEMENT_NODE: 1 },
+    DOMParser: class { parseFromString(html) { return parseHTML(html).document; } },
+  };
+  vm.createContext(context);
+  vm.runInContext(applicationScript.slice(start, end) + "\nthis.render = createSafePaperTranslation;", context);
+  const fragment = context.render('<p>查看<a href="https://example.test/docs#section" onclick="alert(1)">中文参考资料</a>。</p>');
+  const link = fragment.querySelector("a");
+  assert.equal(link?.getAttribute("href"), "https://example.test/docs#section");
+  assert.equal(link?.textContent, "中文参考资料");
+  assert.equal(link?.getAttribute("target"), "_blank");
+  assert.equal(link?.getAttribute("rel"), "noopener noreferrer nofollow");
+  assert.equal(link?.getAttribute("onclick"), null);
+  const unsafe = context.render('<p><a href="javascript:alert(1)">危险链接</a></p>');
+  assert.equal(unsafe.querySelector("a"), null);
+  assert.match(unsafe.querySelector("p")?.textContent || "", /危险链接/);
+});
+
+test("旧译文缺失链接时提供安全原文链接目录，不凭位置猜测中文链接", () => {
+  const script = fs.readFileSync(path.resolve(import.meta.dirname, "..", "public", "app.js"), "utf8");
+  const start = script.indexOf("function getArticleLegacyTranslationLinks(article) {");
+  const end = script.indexOf("function renderArticleTranslationControls(article) {", start);
+  assert.ok(start >= 0 && end > start);
+  const document = parseHTML("<html><body></body></html>").document;
+  const context = {
+    document,
+    URL,
+    DOMParser: class { parseFromString(html) { return parseHTML(html).document; } },
+  };
+  vm.createContext(context);
+  vm.runInContext(script.slice(start, end) + "\nthis.getGap = getArticleLegacyTranslationLinks; this.makePanel = createArticleLegacyLinksPanel;", context);
+  const article = {
+    contentHtml: '<p>See <a href="https://example.test/guide" onclick="alert(1)">the guide</a> and <a href="javascript:alert(1)">unsafe</a>.</p>',
+    translatedHtml: "<p>查看指南。</p>",
+  };
+  const links = context.getGap(article);
+  assert.equal(links.length, 1);
+  assert.equal(links[0].href, "https://example.test/guide");
+  const panel = context.makePanel(links);
+  assert.match(panel.querySelector("summary")?.textContent || "", /原文链接（1）/);
+  panel.open = true;
+  panel.dispatchEvent(new document.defaultView.Event("toggle"));
+  assert.equal(panel.querySelector("a")?.getAttribute("href"), "https://example.test/guide");
+  assert.equal(panel.querySelector("a")?.getAttribute("rel"), "noopener noreferrer nofollow");
+  assert.equal(panel.querySelectorAll("a").length, 1);
+  assert.equal(context.getGap({ ...article, translatedHtml: '<p><a href="https://example.test/guide">指南</a><a href="javascript:alert(1)">unsafe</a></p>' }).length, 0);
 });

@@ -67,6 +67,18 @@ export function readMarkdownDiagrams(markdown) {
   return diagrams;
 }
 
+// Some documentation themes render the page title next to, not inside, the
+// Markdown body. Only inherit an unambiguous preceding title in its main scope.
+function precedingArticleTitle(root) {
+  const scope = root.closest('article,main,[role="main"]') || root.ownerDocument.body;
+  if (!scope) return "";
+  const titles = [...scope.querySelectorAll("h1")].filter((node) =>
+    !node.closest('nav,aside,footer,[role="navigation"],[hidden],[aria-hidden="true"]'));
+  if (titles.length !== 1 || root.contains(titles[0])) return "";
+  const order = [...scope.querySelectorAll("*")];
+  return order.indexOf(titles[0]) < order.indexOf(root) ? headingKey(titles[0].textContent) : "";
+}
+
 export async function restoreArticleDiagrams(document, sourceUrl, fetchSource) {
   const root = findArticleContentRoot(document);
   if (!root) return;
@@ -89,7 +101,7 @@ export async function restoreArticleDiagrams(document, sourceUrl, fetchSource) {
   }
   const diagrams = readMarkdownDiagrams(markdown.text);
   const headings = new Map();
-  let heading = "";
+  let heading = precedingArticleTitle(root);
   for (const node of root.querySelectorAll('h1,h2,h3,h4,h5,h6,template[data-dgst],.mermaid')) {
     if (/^H[1-6]$/.test(node.tagName)) heading = headingKey(node.textContent);
     else headings.set(node, heading);
@@ -131,6 +143,46 @@ export function hasAllArticleStructures(expectedHtml, actualHtml) {
   });
 }
 
+/**
+ * Restore table span attributes from the cleaned source without rewriting translated text.
+ *
+ * Codex translates cell contents but may omit colspan/rowspan because most translated tags
+ * are intentionally attribute-free. Only restore spans when every table, row and cell still
+ * has a one-to-one positional match; real truncation must continue to fail closed.
+ */
+export function restoreArticleTranslationTableSpans(sourceHtml, translatedHtml) {
+  const read = (html) => parseHTML(`<main>${html}</main>`).document.querySelector("main");
+  const source = read(sourceHtml);
+  const translated = read(translatedHtml);
+  const sourceTables = [...source.querySelectorAll("table")];
+  const translatedTables = [...translated.querySelectorAll("table")];
+  const mismatch = () => {
+    throw new Error("文章译文的 table 结构与原文不一致，拒绝保存残缺译文。");
+  };
+  if (sourceTables.length !== translatedTables.length) mismatch();
+  for (let tableIndex = 0; tableIndex < sourceTables.length; tableIndex += 1) {
+    const sourceRows = [...sourceTables[tableIndex].querySelectorAll("tr")];
+    const translatedRows = [...translatedTables[tableIndex].querySelectorAll("tr")];
+    if (sourceRows.length !== translatedRows.length) mismatch();
+    for (let rowIndex = 0; rowIndex < sourceRows.length; rowIndex += 1) {
+      const cells = (row) => [...row.children].filter((cell) => ["TH", "TD"].includes(cell.tagName));
+      const sourceCells = cells(sourceRows[rowIndex]);
+      const translatedCells = cells(translatedRows[rowIndex]);
+      if (sourceCells.length !== translatedCells.length) mismatch();
+      for (let cellIndex = 0; cellIndex < sourceCells.length; cellIndex += 1) {
+        for (const attribute of ["colspan", "rowspan"]) {
+          const sourceValue = sourceCells[cellIndex].getAttribute(attribute);
+          translatedCells[cellIndex].removeAttribute(attribute);
+          if (sourceValue && sourceValue !== "1") {
+            translatedCells[cellIndex].setAttribute(attribute, sourceValue);
+          }
+        }
+      }
+    }
+  }
+  return translated.innerHTML;
+}
+
 export function assertArticleTranslationStructure(sourceHtml, translatedHtml) {
   const read = (html) => parseHTML(`<main>${html}</main>`).document.querySelector("main");
   const source = read(sourceHtml);
@@ -144,5 +196,11 @@ export function assertArticleTranslationStructure(sourceHtml, translatedHtml) {
     if (originals.length !== copies.length || originals.some((node, index) => signature(node) !== signature(copies[index]))) {
       throw new Error(`文章译文的 ${selector} 结构与原文不一致，拒绝保存残缺译文。`);
     }
+  }
+  const sourceLinks = [...source.querySelectorAll("a[href]")].map((node) => node.getAttribute("href"));
+  const translatedLinks = [...translated.querySelectorAll("a[href]")].map((node) => node.getAttribute("href"));
+  if (sourceLinks.length !== translatedLinks.length
+    || sourceLinks.some((href, index) => href !== translatedLinks[index])) {
+    throw new Error("文章译文链接地址与原文不一致，拒绝保存残缺译文。");
   }
 }

@@ -5,7 +5,10 @@
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
-import { assertArticleTranslationStructure } from "./article-structure.mjs";
+import {
+  assertArticleTranslationStructure,
+  restoreArticleTranslationTableSpans,
+} from "./article-structure.mjs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { parseHTML } from "linkedom";
@@ -1411,7 +1414,7 @@ export function backfillArticleLanguages(detectLanguage) {
 /** articleTranslationTags 是文章译文允许使用的安全语义标签。 */
 const articleTranslationTags = new Set([
   "h2", "h3", "h4", "p", "ul", "ol", "li", "blockquote", "pre", "code",
-  "table", "thead", "tbody", "tr", "th", "td", "strong", "em", "sub", "sup", "br", "img",
+  "table", "thead", "tbody", "tr", "th", "td", "strong", "em", "sub", "sup", "br", "img", "a",
 ]);
 
 /** articleTranslationImageAttributes 是文章解析器可能生成的受控图片属性。 */
@@ -1478,6 +1481,18 @@ function validateArticleTranslationHtml(translatedHtml) {
       }
       continue;
     }
+    if (tagName === "a") {
+      const href = element.getAttribute("href") || "";
+      let validUrl = false;
+      try { validUrl = ["http:", "https:"].includes(new URL(href).protocol); } catch { /* 非法地址 */ }
+      const attributes = [...element.attributes].map((attribute) => attribute.name);
+      if (!validUrl || attributes.length !== 3 || attributes.some((name) => !["href", "target", "rel"].includes(name))
+        || element.getAttribute("target") !== "_blank"
+        || element.getAttribute("rel") !== "noopener noreferrer nofollow") {
+        throw new TypeError("文章译文链接地址或属性不安全。");
+      }
+      continue;
+    }
     if (tagName === "pre" && element.attributes.length === 1 && element.getAttribute("data-zhixu-diagram") === "mermaid") continue;
     if (["th", "td"].includes(tagName) && [...element.attributes].every((attribute) => ["colspan", "rowspan"].includes(attribute.name) && /^(?:[1-9]|1\d|20)$/.test(attribute.value))) continue;
     if (element.attributes.length > 0) {
@@ -1494,7 +1509,7 @@ function validateArticleTranslationHtml(translatedHtml) {
  * 将英文或中英混合文章加入 Codex 翻译队列。
  *
  * @param {string} articleId 文章稳定本地 ID。
- * @param {{ force?: boolean }} options 是否强制重新生成已有译文。
+ * @param {{ force?: boolean, preserveExisting?: boolean }} options 是否重新生成，以及完成前是否保留旧译文。
  * @returns {Record<string, unknown> | null} 更新后的文章。
  */
 export function requestArticleTranslation(articleId, options = {}) {
@@ -1505,6 +1520,8 @@ export function requestArticleTranslation(articleId, options = {}) {
     throw new TypeError("当前文章不是英文或中英混合内容，无需加入翻译队列。");
   }
   if (article.translationStatus === "ready" && article.translatedHtml && !options.force) return article;
+  /** preserveExisting 保证旧译文在新结果通过完整校验前仍可阅读。 */
+  const clearExisting = options.force && !options.preserveExisting;
   /** requestedAt 是排队顺序、等待时间和恢复信息使用的本机时间。 */
   const requestedAt = new Date().toISOString();
   database.prepare(`
@@ -1522,12 +1539,12 @@ export function requestArticleTranslation(articleId, options = {}) {
         updated_at = ?
     WHERE id = ?
   `).run(
-    options.force ? 1 : 0,
-    options.force ? 1 : 0,
-    options.force ? 1 : 0,
-    options.force ? 1 : 0,
-    options.force ? 1 : 0,
-    options.force ? 1 : 0,
+    clearExisting ? 1 : 0,
+    clearExisting ? 1 : 0,
+    clearExisting ? 1 : 0,
+    clearExisting ? 1 : 0,
+    clearExisting ? 1 : 0,
+    clearExisting ? 1 : 0,
     requestedAt,
     requestedAt,
     articleId,
@@ -1546,7 +1563,6 @@ export function claimNextPendingArticleTranslation() {
     SELECT id FROM articles
     WHERE translation_status = 'pending'
       AND source_language IN ('en', 'mixed')
-      AND COALESCE(TRIM(translated_html), '') = ''
     ORDER BY COALESCE(translation_requested_at, updated_at) ASC, id ASC
     LIMIT 1
   `).get();
@@ -1750,8 +1766,13 @@ export function updateArticleTranslation(articleId, translation) {
   const translatedSummary = String(translation.translatedSummary || "").trim();
   if (!translatedTitle) throw new TypeError("文章中文标题不能为空。");
   if (!translatedSummary) throw new TypeError("文章中文简介不能为空。");
+  /** normalizedTranslationHtml 只在表格行列一一对应时恢复原文的跨行、跨列属性。 */
+  const normalizedTranslationHtml = restoreArticleTranslationTableSpans(
+    article.contentHtml,
+    translation.translatedHtml,
+  );
   /** translated 是通过安全标签和最低完整性检查的中文全文。 */
-  const translated = validateArticleTranslationHtml(translation.translatedHtml);
+  const translated = validateArticleTranslationHtml(normalizedTranslationHtml);
   assertArticleTranslationStructure(article.contentHtml, translated.html);
   /** translatedAt 是 Codex 完成翻译的本机时间。 */
   const translatedAt = new Date().toISOString();
