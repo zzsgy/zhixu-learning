@@ -1,0 +1,76 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                            813
+
+   A step-by-step sequence showing the operation and status of this simple program illustrates how
+the seal-in contact functions, through a start-up and shut-down cycle of the motor:
+
+                                 Status of program before "Start" switch pressed
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+                    Step 1
+                             OUT_contactor
+
+
+
+
+                               Operator pushes "Start" switch
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+                    Step 2
+                             OUT_contactor
+                                                                Coil immediately activates
+
+
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+                    Step 3
+                             OUT_contactor
+
+
+
+                                               Seal-in contact closes on next scan
+                               Operator releases "Start" switch
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+                    Step 4
+                             OUT_contactor
+                                                                 Motor continues to run
+
+
+
+                                                  Operator presses "Stop" switch
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+                    Step 5
+                             OUT_contactor
+                                                                Coil immediately de-activates
+
+
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+                    Step 6
+                             OUT_contactor
+
+
+
+                                               Seal-in contact releases on next scan
+
+
+  This sequence helps illustrate the order of evaluation or scan order of a Ladder Diagram program.
+The PLC reads a Ladder Diagram from left to right, top to bottom, in the same general order as

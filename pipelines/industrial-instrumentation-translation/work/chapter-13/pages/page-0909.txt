@@ -1,0 +1,25 @@
+882                                  CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+    This type of scaling calculation is so common in PLC applications that Allen-Bradley has
+provided a special SCL (“scale”) instruction just for this purpose. Instead of “slope” (m) and
+“intercept” (b), the instruction prompts the human programmer to enter “rate” and “offset” values,
+respectively. Furthermore, the rate in Allen-Bradley’s SCL instruction is expressed as the numerator
+of a fraction where the denominator is fixed at 10000, allowing fractional (less than one) slope values
+to be specified using integer numbers. Aside from these details, the concept is exactly the same.
+                              700
+    Expressing our slope of 13107  as a fraction with 10000 as the denominator is a simple matter of
+solving for the numerator using cross-multiplication and division:
+                                                  700      r
+                                                       =
+                                                 13107   10000
+
+                                                     r = 534
+      Thus, the SCL instruction would be configured as follows5
+
+
+
+
+   5 The “Source” and “Dest” parameters shown in this instruction box refer to special addresses in the PLC’s memory
+
+where the input (ADC count) and output (scaled flowrate) values will be found. You need not concern yourself with
+the meanings of I:4.2 and N7:15, because these addresses are unimportant to the task of deriving a scaling formula.

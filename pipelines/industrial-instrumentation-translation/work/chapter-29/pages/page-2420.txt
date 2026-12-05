@@ -1,0 +1,36 @@
+29.15. DIGITAL PID ALGORITHMS                                                                        2393
+
+Assigning values
+For another example of pseudocode, consider the following program. This code causes a variable (x)
+in the computer’s memory to alternate between two values of 0 and 2 indefinitely:
+
+   Pseudocode listing
+DECLARE x t o be an i n t e g e r v a r i a b l e
+SET x = 2 // I n i t i a l i z i n g t h e v a l u e o f x
+
+LOOP
+  // This SET command a l t e r n a t e s t h e v a l u e o f x w i t h each p a s s
+  SET x = 2 − x
+ENDLOOP
+
+
+    The first instruction in this listing declares the type of variable x will be. In this case, x will be
+an integer variable, which means it may only represent whole-number quantities and their negative
+counterparts – no other values (e.g. fractions, decimals) are possible. If we wished to limit the scope
+of x even further to represent just 0 or 1 (i.e. a single bit), we would have to declare it as a Boolean
+variable. If we required x to be able to represent fractional values as well, we would have to declare it
+as a floating-point variable. Variable declarations are important in computer programming because
+it instructs the computer how much space in its random-access memory to allocate to each variable,
+which necessarily limits the range of numbers each variable may represent.
+    The next instruction initializes x to a value of two. Like the declaration, this instruction need only
+happen once at the beginning of the program’s execution, and never again so long as the program
+continues to run. The single SET statement located between the LOOP and ENDLOOP markers, however,
+repeatedly executes as fast as the computer’s processor allows, causing x to rapidly alternate between
+the values of two and zero.
+    It should be noted that the “equals” sign (=) in computer programming often has a different
+meaning from that commonly implied in ordinary mathematics. When used in conjunction with the
+SET command, an “equals” sign assigns the value of the right-hand quantity to the left-hand variable.
+For example, the command SET x = 2 − x tells the computer to first calculate the quantity 2 − x
+and then set the variable x to this new value. It definitely does not mean to imply x is actually
+equal in value to 2 − x, which would be a mathematical contradiction. Thus, you should interpret
+the SET command to mean “set equal to . . .”

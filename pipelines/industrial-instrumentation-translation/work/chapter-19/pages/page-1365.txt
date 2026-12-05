@@ -1,0 +1,54 @@
+1338                                      CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+19.3.3       Resonant element sensors
+As any guitarist, violinist, or other stringed-instrument musician can tell you, the natural frequency
+of a tensed string increases with tension. This, in fact, is how stringed instruments are tuned: the
+tension on each string is precisely adjusted to achieve the desired resonant frequency.
+    Mathematically, the resonant frequency of a string may be described by the following formula:
+                                                      s
+                                                    1   FT
+                                              f=
+                                                   2L    µ
+Where,
+  f = Fundamental resonant frequency of string (Hertz)
+  L = String length (meters)
+  FT = String tension (newtons)
+  µ = Unit mass of string (kilograms per meter)
+
+    It stands to reason, then, that a string may serve as a force sensor. All that is needed to complete
+the sensor is an oscillator circuit to keep the string vibrating at its resonant frequency, and that
+frequency becomes an indication of tension (force). If the force originates from pressure applied to
+some sensing element such as a bellows or diaphragm, the string’s resonant frequency will indicate
+fluid pressure. A proof-of-concept device based on this principle might look like this:
+
+
+
+
+                                                                 Oscillator/     Magnet and coil serve to
+                   Diaphragm                                     detector      "pluck" the string as well as
+                                      Magnet
+                                                                  circuit      sense its resonant vibration
+
+
+
+
+                                                                     Applied pressure
+                                        String
+
+
+
+
+   It should be noted that this principle of force measurement is nonlinear7 , as indicated by the
+equation for resonant frequency (tension force F lies inside the radicand). This means the pressure
+transmitter must be designed with an electronic characterizing function to “linearize” the frequency
+measurement into a pressure measurement.
+
+
+
+   7 For example, a doubling of force results in a frequency increase of 1.414 (precisely equal to
+                                                                                                        √
+                                                                                                          2). A four -fold
+increase in pressure would be necessary to double the string’s resonant frequency. This particular form of nonlinearity,
+where diminishing returns are realized as the applied stimulus increases, yields excellent rangeability. In other words,
+the instrument is inherently more sensitive to changes in pressure at the low end of its sensing range, and “de-sensitizes”
+itself toward the high end of its sensing range.

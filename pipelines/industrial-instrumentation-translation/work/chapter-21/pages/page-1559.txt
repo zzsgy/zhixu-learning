@@ -1,0 +1,46 @@
+1532                             CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+    Better solutions for the 3-wire RTD and 4-wire cable scenario include configuring the transmitter
+for 4-wire RTD input and actually using all four terminals (shown on left), or keeping the transmitter
+configured for 3-wire RTD input and not using the fourth wire in the cable at all (shown on right):
+
+              Correct way to use a 4-wire                  Correct way to use a 3-wire
+              transmitter on a 3-wire RTD                  transmitter on a 3-wire RTD
+
+
+                            Loop pwr                                     Loop pwr
+
+                   1                                            1
+
+                   2                                            2
+
+                       3                                            3
+                             4                                            4
+
+
+
+                           4-wire cable                                 4-wire cable
+
+
+
+
+21.3.6     Self-heating error
+One problem inherent to both thermistors and RTDs is self-heating. In order to measure the
+resistance of either device, we must pass an electric current through it. Unfortunately, this results
+in the generation of heat at the resistance according to Joule’s Law:
+
+                                              P = I 2R
+    This dissipated power causes the thermistor or RTD to increase in temperature beyond its
+surrounding environment, introducing a positive measurement error. The effect may be minimized
+by limiting excitation current to a bare minimum, but this results in less voltage dropped across
+the device. The smaller the developed voltage, the more sensitive the voltage-measuring instrument
+must be to accurately sense the condition of the resistive element. Furthermore, a decreased signal
+voltage means we will have a decreased signal-to-noise ratio, for any given amount of noise induced
+in the circuit from external sources.
+    One clever way to circumvent the self-heating problem without diminishing excitation current
+to the point of uselessness is to pulse current through the resistive sensor and digitally sample the
+voltage only during those brief time periods while the thermistor or RTD is powered. This technique
+works well when we are able to tolerate slow sample rates from our temperature instrument, which
+is often the case because most temperature measurement applications are slow-changing by nature.
+The pulsed-current technique enjoys the further advantage of reducing power consumption for the
+instrument, an important factor in battery-powered temperature measurement applications.

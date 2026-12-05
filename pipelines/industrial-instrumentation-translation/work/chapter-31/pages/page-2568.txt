@@ -1,0 +1,46 @@
+31.5. FEEDFORWARD CONTROL                                                                       2541
+
+   Some control systems provide convenient methods of incorporating feedforward action. The
+standard FOUNDATION Fieldbus PID function block, for example, has its own dedicated signal
+input for feedforward, with feedforward gain as an existing parameter. The following illustration
+shows Fieldbus function blocks used to implement normal feedback (PID) control, and also PID
+with feedforward control:
+
+
+                Standard PID control algorithm with FF function blocks
+
+
+             OUT_D             BKCAL_IN              BKCAL_OUT        CAS_IN              BKCAL_OUT
+                                 CAS_IN
+     AI      OUT                                                                 AO       OUT
+                                 FF_VAL              OUT
+                                      IN    PID
+                               TRK_IN_D
+
+                                TRK_VAL
+
+
+
+
+             OUT_D
+                     (New)             PID with Feedforward
+     AI      OUT
+
+
+
+             OUT_D             BKCAL_IN              BKCAL_OUT        CAS_IN              BKCAL_OUT
+
+                                 CAS_IN
+     AI      OUT                                                                 AO       OUT
+                                 FF_VAL              OUT
+
+                                      IN    PID
+                               TRK_IN_D
+                                TRK_VAL
+
+
+
+
+    As you can see, all that is required to augment a FOUNDATION Fieldbus control system with
+feedforward control action is the addition of one more analog input (AI) function block for the load
+transmitter, and one connecting line between that block and the PID block’s “FF Val” input.

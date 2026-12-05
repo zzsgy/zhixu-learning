@@ -1,0 +1,40 @@
+31.8. TECHNIQUES FOR ANALYZING CONTROL STRATEGIES                                               2593
+
+   Let us return to our example of the steam-heated reactor to apply this technique, labeling the
+reverse-acting controller’s process variable input with a “−” symbol and its setpoint input with a
+“+” symbol:
+
+                               Feed in
+
+                            ATO
+         Steam
+
+                       TV
+
+                                                 Reactor
+           Reverse-acting
+                            TIC
+                 Setpoint
+
+
+
+
+                                                                             Condensate
+
+                                    TT
+                                                                   Product out
+
+    With these labels in place we can see clearly how an increase in temperature going into the “−”
+(inverting) input of the temperature controller will drive the valve signal down, counter-acting the
+change in temperature and thereby stabilizing it. Likewise, we can see clearly how an increase in
+setpoint going into the “+” (noninverting) input of the temperature controller will drive the valve
+signal up, sending more steam to the reactor to achieve a greater temperature.
+
+   While this technique of labeling the PV and SP inputs of a loop controller as though it were
+an operational amplifier is helpful in single-loop controller systems, it is incredibly valuable when
+analyzing more complex control strategies where the setpoint to a controller is a live signal rather
+than a static value set by a human operator. In fact, it is for this very reason that many students
+do not begin to have trouble with this concept until they begin to study cascade control, where one
+controller provides a live (“remote”) setpoint value to another controller. Up until that point in
+their study, they never rarely had to consider the effects of a setpoint change on a control system
+because the setpoint value for a single-loop controller is usually static.

@@ -1,0 +1,445 @@
+{
+  "formulas": [
+    {
+      "value": "\\(x\\)",
+      "context": "/master/examples/rag/ 获取。RAG 模型的交互式演示可在 https://huggingface.co/rag/ 查看。</p><p>图 1：我们的方法概览。我们将预训练的检索器（<em>查询编码器</em> + <em>文档索引</em>）与预训练的 seq2seq 模型（<em>生成器</em>）相结合，并进行端到端微调。对于查询 \\(x\\)，我们使用最大内积搜索（Maximum Inner Product Search，MIPS）找到 top-K 篇文档 \\(z_{i}\\)。对于最终预测 \\(y\\)，我们将 \\(z\\) 视为潜变量，并对以不同文档为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索"
+    },
+    {
+      "value": "\\(z_{i}\\)",
+      "context": "ag/ 查看。</p><p>图 1：我们的方法概览。我们将预训练的检索器（<em>查询编码器</em> + <em>文档索引</em>）与预训练的 seq2seq 模型（<em>生成器</em>）相结合，并进行端到端微调。对于查询 \\(x\\)，我们使用最大内积搜索（Maximum Inner Product Search，MIPS）找到 top-K 篇文档 \\(z_{i}\\)。对于最终预测 \\(y\\)，我们将 \\(z\\) 视为潜变量，并对以不同文档为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\("
+    },
+    {
+      "value": "\\(y\\)",
+      "context": "：我们的方法概览。我们将预训练的检索器（<em>查询编码器</em> + <em>文档索引</em>）与预训练的 seq2seq 模型（<em>生成器</em>）相结合，并进行端到端微调。对于查询 \\(x\\)，我们使用最大内积搜索（Maximum Inner Product Search，MIPS）找到 top-K 篇文档 \\(z_{i}\\)。对于最终预测 \\(y\\)，我们将 \\(z\\) 视为潜变量，并对以不同文档为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "们将预训练的检索器（<em>查询编码器</em> + <em>文档索引</em>）与预训练的 seq2seq 模型（<em>生成器</em>）相结合，并进行端到端微调。对于查询 \\(x\\)，我们使用最大内积搜索（Maximum Inner Product Search，MIPS）找到 top-K 篇文档 \\(z_{i}\\)。对于最终预测 \\(y\\)，我们将 \\(z\\) 视为潜变量，并对以不同文档为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}("
+    },
+    {
+      "value": "\\(x\\)",
+      "context": "查询 \\(x\\)，我们使用最大内积搜索（Maximum Inner Product Search，MIPS）找到 top-K 篇文档 \\(z_{i}\\)。对于最终预测 \\(y\\)，我们将 \\(z\\) 视为潜变量，并对以不同文档为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "最大内积搜索（Maximum Inner Product Search，MIPS）找到 top-K 篇文档 \\(z_{i}\\)。对于最终预测 \\(y\\)，我们将 \\(z\\) 视为潜变量，并对以不同文档为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1"
+    },
+    {
+      "value": "\\(y\\)",
+      "context": "Inner Product Search，MIPS）找到 top-K 篇文档 \\(z_{i}\\)。对于最终预测 \\(y\\)，我们将 \\(z\\) 视为潜变量，并对以不同文档为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 "
+    },
+    {
+      "value": "\\(\\eta\\)",
+      "context": "\\)。对于最终预测 \\(y\\)，我们将 \\(z\\) 视为潜变量，并对以不同文档为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 \\(i-1\\) 个词元 \\(y_{1:i-1}\\) 构成的上下文、原始输入 \\(x\\) 和检索到的"
+    },
+    {
+      "value": "\\(p_{\\eta}(z|x)\\)",
+      "context": ")，我们将 \\(z\\) 视为潜变量，并对以不同文档为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 \\(i-1\\) 个词元 \\(y_{1:i-1}\\) 构成的上下文、原始输入 \\(x\\) 和检索到的段落 \\(z\\) 生成当前词元。</p><p>"
+    },
+    {
+      "value": "\\(x\\)",
+      "context": "为条件得到的 seq2seq 预测进行边缘化。</p><h2>2 方法</h2>\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 \\(i-1\\) 个词元 \\(y_{1:i-1}\\) 构成的上下文、原始输入 \\(x\\) 和检索到的段落 \\(z\\) 生成当前词元。</p><p>为了以端到端方式训练检索器"
+    },
+    {
+      "value": "\\(\\theta\\)",
+      "context": ">\n<p>我们研究了 RAG 模型。该模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 \\(i-1\\) 个词元 \\(y_{1:i-1}\\) 构成的上下文、原始输入 \\(x\\) 和检索到的段落 \\(z\\) 生成当前词元。</p><p>为了以端到端方式训练检索器和生成器，我们将检索到的文档视为潜变量。我们提出了两种模型，它们以不同方式对潜在文档进行"
+    },
+    {
+      "value": "\\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)",
+      "context": "模型使用输入序列 \\(x\\) 检索文本文档 \\(z\\)，并在生成目标序列 \\(y\\) 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 \\(i-1\\) 个词元 \\(y_{1:i-1}\\) 构成的上下文、原始输入 \\(x\\) 和检索到的段落 \\(z\\) 生成当前词元。</p><p>为了以端到端方式训练检索器和生成器，我们将检索到的文档视为潜变量。我们提出了两种模型，它们以不同方式对潜在文档进行边缘化，从而产生生成文本上的分布。在第一种方法 <em>RAG-Sequence</em"
+    },
+    {
+      "value": "\\(i-1\\)",
+      "context": " 时将它们用作额外上下文。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 \\(i-1\\) 个词元 \\(y_{1:i-1}\\) 构成的上下文、原始输入 \\(x\\) 和检索到的段落 \\(z\\) 生成当前词元。</p><p>为了以端到端方式训练检索器和生成器，我们将检索到的文档视为潜变量。我们提出了两种模型，它们以不同方式对潜在文档进行边缘化，从而产生生成文本上的分布。在第一种方法 <em>RAG-Sequence</em> 中，模型使用同一篇文档预"
+    },
+    {
+      "value": "\\(y_{1:i-1}\\)",
+      "context": "。如图 1 所示，我们的模型利用两个组件：(i) 参数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 \\(i-1\\) 个词元 \\(y_{1:i-1}\\) 构成的上下文、原始输入 \\(x\\) 和检索到的段落 \\(z\\) 生成当前词元。</p><p>为了以端到端方式训练检索器和生成器，我们将检索到的文档视为潜变量。我们提出了两种模型，它们以不同方式对潜在文档进行边缘化，从而产生生成文本上的分布。在第一种方法 <em>RAG-Sequence</em> 中，模型使用同一篇文档预测每个目标词元。第二种方法 <em>"
+    },
+    {
+      "value": "\\(x\\)",
+      "context": "数为 \\(\\eta\\) 的检索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 \\(i-1\\) 个词元 \\(y_{1:i-1}\\) 构成的上下文、原始输入 \\(x\\) 和检索到的段落 \\(z\\) 生成当前词元。</p><p>为了以端到端方式训练检索器和生成器，我们将检索到的文档视为潜变量。我们提出了两种模型，它们以不同方式对潜在文档进行边缘化，从而产生生成文本上的分布。在第一种方法 <em>RAG-Sequence</em> 中，模型使用同一篇文档预测每个目标词元。第二种方法 <em>RAG-Token</em> 则可以"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "索器 \\(p_{\\eta}(z|x)\\)，它在给定查询 \\(x\\) 时返回文本段落上的分布（截断至 top-K）；以及 (ii) 由 \\(\\theta\\) 参数化的生成器 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)，它根据前面 \\(i-1\\) 个词元 \\(y_{1:i-1}\\) 构成的上下文、原始输入 \\(x\\) 和检索到的段落 \\(z\\) 生成当前词元。</p><p>为了以端到端方式训练检索器和生成器，我们将检索到的文档视为潜变量。我们提出了两种模型，它们以不同方式对潜在文档进行边缘化，从而产生生成文本上的分布。在第一种方法 <em>RAG-Sequence</em> 中，模型使用同一篇文档预测每个目标词元。第二种方法 <em>RAG-Token</em> 则可以基于不同文档预测各个目标词元"
+    },
+    {
+      "value": "\\(p_{\\eta}\\)",
+      "context": "式训练检索器和生成器，我们将检索到的文档视为潜变量。我们提出了两种模型，它们以不同方式对潜在文档进行边缘化，从而产生生成文本上的分布。在第一种方法 <em>RAG-Sequence</em> 中，模型使用同一篇文档预测每个目标词元。第二种方法 <em>RAG-Token</em> 则可以基于不同文档预测各个目标词元。下面，我们将正式介绍这两种模型，随后描述 \\(p_{\\eta}\\) 和 \\(p_{\\theta}\\) 组件，以及训练与解码过程。</p><h3>2.1 模型</h3><h4>RAG-Sequence 模型</h4><p>RAG-Sequence 模型使用同一篇检索到的文档生成完整的<em>序列</em>。从技术上讲，它将检索到的文档视为单个潜变量，并通过 top-K 近似对其进行边缘化，从而得到 seq2seq 概率 \\("
+    },
+    {
+      "value": "\\(p_{\\theta}\\)",
+      "context": "索到的文档视为潜变量。我们提出了两种模型，它们以不同方式对潜在文档进行边缘化，从而产生生成文本上的分布。在第一种方法 <em>RAG-Sequence</em> 中，模型使用同一篇文档预测每个目标词元。第二种方法 <em>RAG-Token</em> 则可以基于不同文档预测各个目标词元。下面，我们将正式介绍这两种模型，随后描述 \\(p_{\\eta}\\) 和 \\(p_{\\theta}\\) 组件，以及训练与解码过程。</p><h3>2.1 模型</h3><h4>RAG-Sequence 模型</h4><p>RAG-Sequence 模型使用同一篇检索到的文档生成完整的<em>序列</em>。从技术上讲，它将检索到的文档视为单个潜变量，并通过 top-K 近似对其进行边缘化，从而得到 seq2seq 概率 \\(p(y|x)\\)。具体而言，使用检"
+    },
+    {
+      "value": "\\(p(y|x)\\)",
+      "context": "\\) 和 \\(p_{\\theta}\\) 组件，以及训练与解码过程。</p><h3>2.1 模型</h3><h4>RAG-Sequence 模型</h4><p>RAG-Sequence 模型使用同一篇检索到的文档生成完整的<em>序列</em>。从技术上讲，它将检索到的文档视为单个潜变量，并通过 top-K 近似对其进行边缘化，从而得到 seq2seq 概率 \\(p(y|x)\\)。具体而言，使用检索器检索排名前 K 的文档，生成器针对每篇文档生成输出序列概率，随后对这些概率进行边缘化：</p><table><tbody><tr><td></td><td>\\[p_{\\text{\\tiny{RAG-Sequence}}}(y|x)\\;\\approx\\;\\sum_{\\mathclap{z\\in\\text{top-}k(p(\\cdot|x)"
+    },
+    {
+      "value": "\\[p_{\\text{\\tiny{RAG-Sequence}}}(y|x)\\;\\approx\\;\\sum_{\\mathclap{z\\in\\text{top-}k(p(\\cdot|x))}}p_{\\eta}(z|x)p_{\\theta}(y|x,z)\\;=\\;\\sum_{\\mathclap{z\\in\\text{top-}k(p(\\cdot|x))}}p_{\\eta}(z|x)\\prod_{i}^{N}p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\]",
+      "context": "检索到的文档生成完整的<em>序列</em>。从技术上讲，它将检索到的文档视为单个潜变量，并通过 top-K 近似对其进行边缘化，从而得到 seq2seq 概率 \\(p(y|x)\\)。具体而言，使用检索器检索排名前 K 的文档，生成器针对每篇文档生成输出序列概率，随后对这些概率进行边缘化：</p><table><tbody><tr><td></td><td>\\[p_{\\text{\\tiny{RAG-Sequence}}}(y|x)\\;\\approx\\;\\sum_{\\mathclap{z\\in\\text{top-}k(p(\\cdot|x))}}p_{\\eta}(z|x)p_{\\theta}(y|x,z)\\;=\\;\\sum_{\\mathclap{z\\in\\text{top-}k(p(\\cdot|x))}}p_{\\eta}(z|x)\\prod_{i}^{N}p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\]</td><td></td></tr></tbody></table><h4>RAG-Token 模型</h4><p>在 RAG-Token 模型中，我们可以为每个目标<em>词元</em>抽取不同的潜在文档，并相应地进行边缘化。这使生成器在生成答案时能够从多篇文档中选择内容。具体而言，首先使用检索器检索排名前 K 的文档，随后生成器针对每篇文档生成下一个输"
+    },
+    {
+      "value": "\\[p_{\\text{\\tiny{RAG-Token}}}(y|x)\\;\\approx\\;\\prod_{i}^{N}\\;\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z|x)p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\]",
+      "context": "们可以为每个目标<em>词元</em>抽取不同的潜在文档，并相应地进行边缘化。这使生成器在生成答案时能够从多篇文档中选择内容。具体而言，首先使用检索器检索排名前 K 的文档，随后生成器针对每篇文档生成下一个输出词元的分布，再对其进行边缘化，并对后续输出词元重复这一过程。形式化地，我们定义：</p><table><tbody><tr><td></td><td>\\[p_{\\text{\\tiny{RAG-Token}}}(y|x)\\;\\approx\\;\\prod_{i}^{N}\\;\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z|x)p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\]</td><td></td></tr></tbody></table><p>最后需要指出，通过将目标类别视为长度为 1 的目标序列，RAG 也可用于序列分类任务；在这种情况下，RAG-Sequence 与 RAG-Token 等价。</p><h3>2.2 检索器：DPR</h3><p>检索组件 \\(p_{\\eta}(z|x)\\) 基于 DPR [26]。DP"
+    },
+    {
+      "value": "\\(p_{\\eta}(z|x)\\)",
+      "context": "_{\\theta}(y_{i}|x,z,y_{1:i-1})\\]</td><td></td></tr></tbody></table><p>最后需要指出，通过将目标类别视为长度为 1 的目标序列，RAG 也可用于序列分类任务；在这种情况下，RAG-Sequence 与 RAG-Token 等价。</p><h3>2.2 检索器：DPR</h3><p>检索组件 \\(p_{\\eta}(z|x)\\) 基于 DPR [26]。DPR 采用双编码器架构：</p><table><tbody><tr><td></td><td>\\[p_{\\eta}(z|x)\\propto\\exp\\left(\\mathbf{d}(z)^{\\top}\\mathbf{q}(x)\\right)\\;\\;\\;\\;\\;\\;\\;\\;\\;\\mathbf{d}(z)=\\text{BERT}_{d}"
+    },
+    {
+      "value": "\\[p_{\\eta}(z|x)\\propto\\exp\\left(\\mathbf{d}(z)^{\\top}\\mathbf{q}(x)\\right)\\;\\;\\;\\;\\;\\;\\;\\;\\;\\mathbf{d}(z)=\\text{BERT}_{d}(z),\\;\\;\\mathbf{q}(x)=\\text{BERT}_{q}(x)\\]",
+      "context": "过将目标类别视为长度为 1 的目标序列，RAG 也可用于序列分类任务；在这种情况下，RAG-Sequence 与 RAG-Token 等价。</p><h3>2.2 检索器：DPR</h3><p>检索组件 \\(p_{\\eta}(z|x)\\) 基于 DPR [26]。DPR 采用双编码器架构：</p><table><tbody><tr><td></td><td>\\[p_{\\eta}(z|x)\\propto\\exp\\left(\\mathbf{d}(z)^{\\top}\\mathbf{q}(x)\\right)\\;\\;\\;\\;\\;\\;\\;\\;\\;\\mathbf{d}(z)=\\text{BERT}_{d}(z),\\;\\;\\mathbf{q}(x)=\\text{BERT}_{q}(x)\\]</td><td></td></tr></tbody></table><p>其中，\\(\\mathbf{d}(z)\\) 是由基于 BERT<sub>BASE</sub> 的<em>文档编码器</em> [8] 生成的文档稠密表示，而 \\(\\mathbf{q}(x)\\) 是由同样基于 BERT<sub>BASE</sub> 的<em>查询编码器</em>生成的查"
+    },
+    {
+      "value": "\\(\\mathbf{d}(z)\\)",
+      "context": "\\exp\\left(\\mathbf{d}(z)^{\\top}\\mathbf{q}(x)\\right)\\;\\;\\;\\;\\;\\;\\;\\;\\;\\mathbf{d}(z)=\\text{BERT}_{d}(z),\\;\\;\\mathbf{q}(x)=\\text{BERT}_{q}(x)\\]</td><td></td></tr></tbody></table><p>其中，\\(\\mathbf{d}(z)\\) 是由基于 BERT<sub>BASE</sub> 的<em>文档编码器</em> [8] 生成的文档稠密表示，而 \\(\\mathbf{q}(x)\\) 是由同样基于 BERT<sub>BASE</sub> 的<em>查询编码器</em>生成的查询表示。计算 \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)，即先验概率 \\(p_{\\eta"
+    },
+    {
+      "value": "\\(\\mathbf{q}(x)\\)",
+      "context": "{d}(z)=\\text{BERT}_{d}(z),\\;\\;\\mathbf{q}(x)=\\text{BERT}_{q}(x)\\]</td><td></td></tr></tbody></table><p>其中，\\(\\mathbf{d}(z)\\) 是由基于 BERT<sub>BASE</sub> 的<em>文档编码器</em> [8] 生成的文档稠密表示，而 \\(\\mathbf{q}(x)\\) 是由同样基于 BERT<sub>BASE</sub> 的<em>查询编码器</em>生成的查询表示。计算 \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)，即先验概率 \\(p_{\\eta}(z|x)\\) 最高的 \\(k\\) 篇文档 \\(z\\) 的列表，是一个最大内积搜索（Maximum Inner Product Search，MIP"
+    },
+    {
+      "value": "\\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)",
+      "context": "d></td></tr></tbody></table><p>其中，\\(\\mathbf{d}(z)\\) 是由基于 BERT<sub>BASE</sub> 的<em>文档编码器</em> [8] 生成的文档稠密表示，而 \\(\\mathbf{q}(x)\\) 是由同样基于 BERT<sub>BASE</sub> 的<em>查询编码器</em>生成的查询表示。计算 \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)，即先验概率 \\(p_{\\eta}(z|x)\\) 最高的 \\(k\\) 篇文档 \\(z\\) 的列表，是一个最大内积搜索（Maximum Inner Product Search，MIPS）问题，可以在次线性时间内近似求解 [23]。我们使用 DPR 中的预训练双编码器初始化检索器并构建文档索引。该检索器经过训练，能够检索包含 TriviaQA [24] 问题和"
+    },
+    {
+      "value": "\\(p_{\\eta}(z|x)\\)",
+      "context": "f{d}(z)\\) 是由基于 BERT<sub>BASE</sub> 的<em>文档编码器</em> [8] 生成的文档稠密表示，而 \\(\\mathbf{q}(x)\\) 是由同样基于 BERT<sub>BASE</sub> 的<em>查询编码器</em>生成的查询表示。计算 \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)，即先验概率 \\(p_{\\eta}(z|x)\\) 最高的 \\(k\\) 篇文档 \\(z\\) 的列表，是一个最大内积搜索（Maximum Inner Product Search，MIPS）问题，可以在次线性时间内近似求解 [23]。我们使用 DPR 中的预训练双编码器初始化检索器并构建文档索引。该检索器经过训练，能够检索包含 TriviaQA [24] 问题和 Natural Questions [29] "
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "b>BASE</sub> 的<em>文档编码器</em> [8] 生成的文档稠密表示，而 \\(\\mathbf{q}(x)\\) 是由同样基于 BERT<sub>BASE</sub> 的<em>查询编码器</em>生成的查询表示。计算 \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)，即先验概率 \\(p_{\\eta}(z|x)\\) 最高的 \\(k\\) 篇文档 \\(z\\) 的列表，是一个最大内积搜索（Maximum Inner Product Search，MIPS）问题，可以在次线性时间内近似求解 [23]。我们使用 DPR 中的预训练双编码器初始化检索器并构建文档索引。该检索器经过训练，能够检索包含 TriviaQA [24] 问题和 Natural Questions [29] 问题答案的文档。我们"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "b> 的<em>文档编码器</em> [8] 生成的文档稠密表示，而 \\(\\mathbf{q}(x)\\) 是由同样基于 BERT<sub>BASE</sub> 的<em>查询编码器</em>生成的查询表示。计算 \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)，即先验概率 \\(p_{\\eta}(z|x)\\) 最高的 \\(k\\) 篇文档 \\(z\\) 的列表，是一个最大内积搜索（Maximum Inner Product Search，MIPS）问题，可以在次线性时间内近似求解 [23]。我们使用 DPR 中的预训练双编码器初始化检索器并构建文档索引。该检索器经过训练，能够检索包含 TriviaQA [24] 问题和 Natural Questions [29] 问题答案的文档。我们将该文档索引称为<e"
+    },
+    {
+      "value": "\\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)",
+      "context": "S）问题，可以在次线性时间内近似求解 [23]。我们使用 DPR 中的预训练双编码器初始化检索器并构建文档索引。该检索器经过训练，能够检索包含 TriviaQA [24] 问题和 Natural Questions [29] 问题答案的文档。我们将该文档索引称为<em>非参数记忆</em>。</p><h3>2.3 生成器：BART</h3><p>生成器组件 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 可以使用任意编码器—解码器建模。我们采用 BART-large [32]，这是一种具有 4 亿个参数的预训练 seq2seq Transformer [58]。为了在使用 BART 生成内容时将输入 \\(x\\) 与检索到的内容 \\(z\\) 相结合，我们只需将二者拼接起来。BART 使用去噪目标和多种不同的加噪函数进行预训练。它在多种生成任务上取得了当时最先"
+    },
+    {
+      "value": "\\(x\\)",
+      "context": "参数记忆</em>。</p><h3>2.3 生成器：BART</h3><p>生成器组件 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 可以使用任意编码器—解码器建模。我们采用 BART-large [32]，这是一种具有 4 亿个参数的预训练 seq2seq Transformer [58]。为了在使用 BART 生成内容时将输入 \\(x\\) 与检索到的内容 \\(z\\) 相结合，我们只需将二者拼接起来。BART 使用去噪目标和多种不同的加噪函数进行预训练。它在多种生成任务上取得了当时最先进的结果，并优于参数规模相当的 T5 模型 [32]。下文中，我们将 BART 生成器参数 \\(\\theta\\) 称为<em>参数化记忆</em>。</p><h3>2.4 训练</h3>\n<p>我们在不对应该检索"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "<h3>2.3 生成器：BART</h3><p>生成器组件 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 可以使用任意编码器—解码器建模。我们采用 BART-large [32]，这是一种具有 4 亿个参数的预训练 seq2seq Transformer [58]。为了在使用 BART 生成内容时将输入 \\(x\\) 与检索到的内容 \\(z\\) 相结合，我们只需将二者拼接起来。BART 使用去噪目标和多种不同的加噪函数进行预训练。它在多种生成任务上取得了当时最先进的结果，并优于参数规模相当的 T5 模型 [32]。下文中，我们将 BART 生成器参数 \\(\\theta\\) 称为<em>参数化记忆</em>。</p><h3>2.4 训练</h3>\n<p>我们在不对应该检索哪个文档进行任何直接监督的情"
+    },
+    {
+      "value": "\\(\\theta\\)",
+      "context": " 亿个参数的预训练 seq2seq Transformer [58]。为了在使用 BART 生成内容时将输入 \\(x\\) 与检索到的内容 \\(z\\) 相结合，我们只需将二者拼接起来。BART 使用去噪目标和多种不同的加噪函数进行预训练。它在多种生成任务上取得了当时最先进的结果，并优于参数规模相当的 T5 模型 [32]。下文中，我们将 BART 生成器参数 \\(\\theta\\) 称为<em>参数化记忆</em>。</p><h3>2.4 训练</h3>\n<p>我们在不对应该检索哪个文档进行任何直接监督的情况下，联合训练检索器和生成器组件。给定由输入/输出对 \\((x_{j},y_{j})\\) 构成的微调训练语料库，我们使用采用 Adam 的随机梯度下降法最小化每个目标 \\(\\sum_{j}-\\log p(y_{j}|x_{j})\\)"
+    },
+    {
+      "value": "\\((x_{j},y_{j})\\)",
+      "context": "标和多种不同的加噪函数进行预训练。它在多种生成任务上取得了当时最先进的结果，并优于参数规模相当的 T5 模型 [32]。下文中，我们将 BART 生成器参数 \\(\\theta\\) 称为<em>参数化记忆</em>。</p><h3>2.4 训练</h3>\n<p>我们在不对应该检索哪个文档进行任何直接监督的情况下，联合训练检索器和生成器组件。给定由输入/输出对 \\((x_{j},y_{j})\\) 构成的微调训练语料库，我们使用采用 Adam 的随机梯度下降法最小化每个目标 \\(\\sum_{j}-\\log p(y_{j}|x_{j})\\) 的负边际对数似然 [28]。在训练期间更新文档编码器 \\(\\text{BERT}_{d}\\) 的成本很高，因为这要求像 REALM 在预训练期间所做的那样定期更新文档索引 [20]。我们发现，要获得良好性能并不需要"
+    },
+    {
+      "value": "\\(\\sum_{j}-\\log p(y_{j}|x_{j})\\)",
+      "context": "2]。下文中，我们将 BART 生成器参数 \\(\\theta\\) 称为<em>参数化记忆</em>。</p><h3>2.4 训练</h3>\n<p>我们在不对应该检索哪个文档进行任何直接监督的情况下，联合训练检索器和生成器组件。给定由输入/输出对 \\((x_{j},y_{j})\\) 构成的微调训练语料库，我们使用采用 Adam 的随机梯度下降法最小化每个目标 \\(\\sum_{j}-\\log p(y_{j}|x_{j})\\) 的负边际对数似然 [28]。在训练期间更新文档编码器 \\(\\text{BERT}_{d}\\) 的成本很高，因为这要求像 REALM 在预训练期间所做的那样定期更新文档索引 [20]。我们发现，要获得良好性能并不需要这一步，因此将文档编码器（以及索引）保持固定，仅微调查询编码器 \\(\\text{BERT}_{q}\\) 和 BART 生成器。</p><h3>2"
+    },
+    {
+      "value": "\\(\\text{BERT}_{d}\\)",
+      "context": "4 训练</h3>\n<p>我们在不对应该检索哪个文档进行任何直接监督的情况下，联合训练检索器和生成器组件。给定由输入/输出对 \\((x_{j},y_{j})\\) 构成的微调训练语料库，我们使用采用 Adam 的随机梯度下降法最小化每个目标 \\(\\sum_{j}-\\log p(y_{j}|x_{j})\\) 的负边际对数似然 [28]。在训练期间更新文档编码器 \\(\\text{BERT}_{d}\\) 的成本很高，因为这要求像 REALM 在预训练期间所做的那样定期更新文档索引 [20]。我们发现，要获得良好性能并不需要这一步，因此将文档编码器（以及索引）保持固定，仅微调查询编码器 \\(\\text{BERT}_{q}\\) 和 BART 生成器。</p><h3>2.5 解码</h3><p>在测试时，RAG-Sequence 和 RAG-Token 需要采用"
+    },
+    {
+      "value": "\\(\\text{BERT}_{q}\\)",
+      "context": "最小化每个目标 \\(\\sum_{j}-\\log p(y_{j}|x_{j})\\) 的负边际对数似然 [28]。在训练期间更新文档编码器 \\(\\text{BERT}_{d}\\) 的成本很高，因为这要求像 REALM 在预训练期间所做的那样定期更新文档索引 [20]。我们发现，要获得良好性能并不需要这一步，因此将文档编码器（以及索引）保持固定，仅微调查询编码器 \\(\\text{BERT}_{q}\\) 和 BART 生成器。</p><h3>2.5 解码</h3><p>在测试时，RAG-Sequence 和 RAG-Token 需要采用不同的方法来近似 \\(\\argmax_{y}p(y|x)\\)。</p><h4>RAG-Token</h4><p>RAG-Token 模型可被视为具有如下转移概率的标准自回归 seq2seq 生成器：\\(p^{\\prime}_"
+    },
+    {
+      "value": "\\(\\argmax_{y}p(y|x)\\)",
+      "context": "这要求像 REALM 在预训练期间所做的那样定期更新文档索引 [20]。我们发现，要获得良好性能并不需要这一步，因此将文档编码器（以及索引）保持固定，仅微调查询编码器 \\(\\text{BERT}_{q}\\) 和 BART 生成器。</p><h3>2.5 解码</h3><p>在测试时，RAG-Sequence 和 RAG-Token 需要采用不同的方法来近似 \\(\\argmax_{y}p(y|x)\\)。</p><h4>RAG-Token</h4><p>RAG-Token 模型可被视为具有如下转移概率的标准自回归 seq2seq 生成器：\\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})=\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z_{i}|x)p_{\\theta}(y_{i}|x"
+    },
+    {
+      "value": "\\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})=\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z_{i}|x)p_{\\theta}(y_{i}|x,z_{i},y_{1:i-1})\\)",
+      "context": "t{BERT}_{q}\\) 和 BART 生成器。</p><h3>2.5 解码</h3><p>在测试时，RAG-Sequence 和 RAG-Token 需要采用不同的方法来近似 \\(\\argmax_{y}p(y|x)\\)。</p><h4>RAG-Token</h4><p>RAG-Token 模型可被视为具有如下转移概率的标准自回归 seq2seq 生成器：\\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})=\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z_{i}|x)p_{\\theta}(y_{i}|x,z_{i},y_{1:i-1})\\)。为进行解码，我们可以将 \\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\) 代入标准束搜索解码器。</p><h4>RAG-Sequence</h4><p>对于 RAG-Sequence，似然 \\(p(y|x)\\) 无法分解为传统的逐词元似然，因此不能使用一次束搜索来求解。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并"
+    },
+    {
+      "value": "\\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\)",
+      "context": "ken 模型可被视为具有如下转移概率的标准自回归 seq2seq 生成器：\\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})=\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z_{i}|x)p_{\\theta}(y_{i}|x,z_{i},y_{1:i-1})\\)。为进行解码，我们可以将 \\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\) 代入标准束搜索解码器。</p><h4>RAG-Sequence</h4><p>对于 RAG-Sequence，似然 \\(p(y|x)\\) 无法分解为传统的逐词元似然，因此不能使用一次束搜索来求解。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并使用 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 为每个假设评分。由此得到一组假设"
+    },
+    {
+      "value": "\\(p(y|x)\\)",
+      "context": "p(\\cdot|x))}p_{\\eta}(z_{i}|x)p_{\\theta}(y_{i}|x,z_{i},y_{1:i-1})\\)。为进行解码，我们可以将 \\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\) 代入标准束搜索解码器。</p><h4>RAG-Sequence</h4><p>对于 RAG-Sequence，似然 \\(p(y|x)\\) 无法分解为传统的逐词元似然，因此不能使用一次束搜索来求解。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并使用 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 为每个假设评分。由此得到一组假设 \\(Y\\)，其中一些假设可能并未出现在所有文档的搜索束中。为了估计假设 \\(y\\) 的概率，对于 \\(y\\) 未出现在其搜索束中的每个文"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "i},y_{1:i-1})\\)。为进行解码，我们可以将 \\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\) 代入标准束搜索解码器。</p><h4>RAG-Sequence</h4><p>对于 RAG-Sequence，似然 \\(p(y|x)\\) 无法分解为传统的逐词元似然，因此不能使用一次束搜索来求解。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并使用 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 为每个假设评分。由此得到一组假设 \\(Y\\)，其中一些假设可能并未出现在所有文档的搜索束中。为了估计假设 \\(y\\) 的概率，对于 \\(y\\) 未出现在其搜索束中的每个文档 \\(z\\)，我们额外执行一次前向传播，将生成器概率与 \\(p_{\\eta}(z|x)\\)"
+    },
+    {
+      "value": "\\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)",
+      "context": "行解码，我们可以将 \\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\) 代入标准束搜索解码器。</p><h4>RAG-Sequence</h4><p>对于 RAG-Sequence，似然 \\(p(y|x)\\) 无法分解为传统的逐词元似然，因此不能使用一次束搜索来求解。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并使用 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 为每个假设评分。由此得到一组假设 \\(Y\\)，其中一些假设可能并未出现在所有文档的搜索束中。为了估计假设 \\(y\\) 的概率，对于 \\(y\\) 未出现在其搜索束中的每个文档 \\(z\\)，我们额外执行一次前向传播，将生成器概率与 \\(p_{\\eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thoro"
+    },
+    {
+      "value": "\\(Y\\)",
+      "context": "代入标准束搜索解码器。</p><h4>RAG-Sequence</h4><p>对于 RAG-Sequence，似然 \\(p(y|x)\\) 无法分解为传统的逐词元似然，因此不能使用一次束搜索来求解。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并使用 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 为每个假设评分。由此得到一组假设 \\(Y\\)，其中一些假设可能并未出现在所有文档的搜索束中。为了估计假设 \\(y\\) 的概率，对于 \\(y\\) 未出现在其搜索束中的每个文档 \\(z\\)，我们额外执行一次前向传播，将生成器概率与 \\(p_{\\eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列"
+    },
+    {
+      "value": "\\(y\\)",
+      "context": "<p>对于 RAG-Sequence，似然 \\(p(y|x)\\) 无法分解为传统的逐词元似然，因此不能使用一次束搜索来求解。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并使用 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 为每个假设评分。由此得到一组假设 \\(Y\\)，其中一些假设可能并未出现在所有文档的搜索束中。为了估计假设 \\(y\\) 的概率，对于 \\(y\\) 未出现在其搜索束中的每个文档 \\(z\\)，我们额外执行一次前向传播，将生成器概率与 \\(p_{\\eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列，\\(|Y|\\) 可能会变得很大，从而需要执行多次前向传播。为提高解码效"
+    },
+    {
+      "value": "\\(y\\)",
+      "context": "uence，似然 \\(p(y|x)\\) 无法分解为传统的逐词元似然，因此不能使用一次束搜索来求解。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并使用 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 为每个假设评分。由此得到一组假设 \\(Y\\)，其中一些假设可能并未出现在所有文档的搜索束中。为了估计假设 \\(y\\) 的概率，对于 \\(y\\) 未出现在其搜索束中的每个文档 \\(z\\)，我们额外执行一次前向传播，将生成器概率与 \\(p_{\\eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列，\\(|Y|\\) 可能会变得很大，从而需要执行多次前向传播。为提高解码效率，我们可以进一步作出近似"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "法分解为传统的逐词元似然，因此不能使用一次束搜索来求解。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并使用 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 为每个假设评分。由此得到一组假设 \\(Y\\)，其中一些假设可能并未出现在所有文档的搜索束中。为了估计假设 \\(y\\) 的概率，对于 \\(y\\) 未出现在其搜索束中的每个文档 \\(z\\)，我们额外执行一次前向传播，将生成器概率与 \\(p_{\\eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列，\\(|Y|\\) 可能会变得很大，从而需要执行多次前向传播。为提高解码效率，我们可以进一步作出近似：\\(p_{\\theta}(y|x,z_{"
+    },
+    {
+      "value": "\\(p_{\\eta}(z|x)\\)",
+      "context": "。相反，我们对每个文档 \\(z\\) 分别运行束搜索，并使用 \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) 为每个假设评分。由此得到一组假设 \\(Y\\)，其中一些假设可能并未出现在所有文档的搜索束中。为了估计假设 \\(y\\) 的概率，对于 \\(y\\) 未出现在其搜索束中的每个文档 \\(z\\)，我们额外执行一次前向传播，将生成器概率与 \\(p_{\\eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列，\\(|Y|\\) 可能会变得很大，从而需要执行多次前向传播。为提高解码效率，我们可以进一步作出近似：\\(p_{\\theta}(y|x,z_{i})\\approx 0\\)，其中 \\(y\\) 未在从 \\(x,z_{i}\\)"
+    },
+    {
+      "value": "\\(|Y|\\)",
+      "context": "其中一些假设可能并未出现在所有文档的搜索束中。为了估计假设 \\(y\\) 的概率，对于 \\(y\\) 未出现在其搜索束中的每个文档 \\(z\\)，我们额外执行一次前向传播，将生成器概率与 \\(p_{\\eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列，\\(|Y|\\) 可能会变得很大，从而需要执行多次前向传播。为提高解码效率，我们可以进一步作出近似：\\(p_{\\theta}(y|x,z_{i})\\approx 0\\)，其中 \\(y\\) 未在从 \\(x,z_{i}\\) 开始的束搜索期间生成。这样，在生成候选集 \\(Y\\) 后，就无需再执行额外的前向传播。我们将这一解码过程称为“快速解码”（Fast Decoding）。</"
+    },
+    {
+      "value": "\\(p_{\\theta}(y|x,z_{i})\\approx 0\\)",
+      "context": "未出现在其搜索束中的每个文档 \\(z\\)，我们额外执行一次前向传播，将生成器概率与 \\(p_{\\eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列，\\(|Y|\\) 可能会变得很大，从而需要执行多次前向传播。为提高解码效率，我们可以进一步作出近似：\\(p_{\\theta}(y|x,z_{i})\\approx 0\\)，其中 \\(y\\) 未在从 \\(x,z_{i}\\) 开始的束搜索期间生成。这样，在生成候选集 \\(Y\\) 后，就无需再执行额外的前向传播。我们将这一解码过程称为“快速解码”（Fast Decoding）。</p><h2>3 实验</h2><p>我们在广泛的知识密集型任务上对 RAG 进行了实验。在所有实验中，我们都使用同一个维基百科转储作为非参数化知识源。遵"
+    },
+    {
+      "value": "\\(y\\)",
+      "context": "概率与 \\(p_{\\eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列，\\(|Y|\\) 可能会变得很大，从而需要执行多次前向传播。为提高解码效率，我们可以进一步作出近似：\\(p_{\\theta}(y|x,z_{i})\\approx 0\\)，其中 \\(y\\) 未在从 \\(x,z_{i}\\) 开始的束搜索期间生成。这样，在生成候选集 \\(Y\\) 后，就无需再执行额外的前向传播。我们将这一解码过程称为“快速解码”（Fast Decoding）。</p><h2>3 实验</h2><p>我们在广泛的知识密集型任务上对 RAG 进行了实验。在所有实验中，我们都使用同一个维基百科转储作为非参数化知识源。遵循 Lee 等人 "
+    },
+    {
+      "value": "\\(x,z_{i}\\)",
+      "context": "eta}(z|x)\\) 相乘，然后对各搜索束中的概率求和以计算边际概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列，\\(|Y|\\) 可能会变得很大，从而需要执行多次前向传播。为提高解码效率，我们可以进一步作出近似：\\(p_{\\theta}(y|x,z_{i})\\approx 0\\)，其中 \\(y\\) 未在从 \\(x,z_{i}\\) 开始的束搜索期间生成。这样，在生成候选集 \\(Y\\) 后，就无需再执行额外的前向传播。我们将这一解码过程称为“快速解码”（Fast Decoding）。</p><h2>3 实验</h2><p>我们在广泛的知识密集型任务上对 RAG 进行了实验。在所有实验中，我们都使用同一个维基百科转储作为非参数化知识源。遵循 Lee 等人 [31] 和 Karpukhin"
+    },
+    {
+      "value": "\\(Y\\)",
+      "context": "概率。我们将这一解码过程称为“彻底解码”（Thorough Decoding）。对于较长的输出序列，\\(|Y|\\) 可能会变得很大，从而需要执行多次前向传播。为提高解码效率，我们可以进一步作出近似：\\(p_{\\theta}(y|x,z_{i})\\approx 0\\)，其中 \\(y\\) 未在从 \\(x,z_{i}\\) 开始的束搜索期间生成。这样，在生成候选集 \\(Y\\) 后，就无需再执行额外的前向传播。我们将这一解码过程称为“快速解码”（Fast Decoding）。</p><h2>3 实验</h2><p>我们在广泛的知识密集型任务上对 RAG 进行了实验。在所有实验中，我们都使用同一个维基百科转储作为非参数化知识源。遵循 Lee 等人 [31] 和 Karpukhin 等人 [26] 的做法，我们使用 2018 年 12"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "年 12 月的转储。每篇维基百科文章都被切分为互不重叠的 100 词文本块，共得到 2100 万个文档。我们使用文档编码器计算每个文档的嵌入，并使用 FAISS [23] 构建单个 MIPS 索引，同时采用分层可导航小世界（Hierarchical Navigable Small World）近似来实现快速检索 [37]。训练期间，我们为每个查询检索排名前 \\(k\\) 的文档。训练时我们考虑 \\(k\\in\\{5,10\\}\\)，并使用开发集数据将测试时的参数设为 \\(k\\)。下面讨论每项任务的实验细节。</p><h3>3.1 开放域问答</h3>\n<p>开放域问答（QA）是一项重要的现实应用，也是知识密集型任务的常用测试平台 [20]。我们将问题和答案视为输入—输出文本对 \\((x,y)\\)，并通过直接最小化答案的负对数似"
+    },
+    {
+      "value": "\\(k\\in\\{5,10\\}\\)",
+      "context": "都被切分为互不重叠的 100 词文本块，共得到 2100 万个文档。我们使用文档编码器计算每个文档的嵌入，并使用 FAISS [23] 构建单个 MIPS 索引，同时采用分层可导航小世界（Hierarchical Navigable Small World）近似来实现快速检索 [37]。训练期间，我们为每个查询检索排名前 \\(k\\) 的文档。训练时我们考虑 \\(k\\in\\{5,10\\}\\)，并使用开发集数据将测试时的参数设为 \\(k\\)。下面讨论每项任务的实验细节。</p><h3>3.1 开放域问答</h3>\n<p>开放域问答（QA）是一项重要的现实应用，也是知识密集型任务的常用测试平台 [20]。我们将问题和答案视为输入—输出文本对 \\((x,y)\\)，并通过直接最小化答案的负对数似然来训练 RAG。我们将 RAG 与流行的抽取式问答范式进"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "们使用文档编码器计算每个文档的嵌入，并使用 FAISS [23] 构建单个 MIPS 索引，同时采用分层可导航小世界（Hierarchical Navigable Small World）近似来实现快速检索 [37]。训练期间，我们为每个查询检索排名前 \\(k\\) 的文档。训练时我们考虑 \\(k\\in\\{5,10\\}\\)，并使用开发集数据将测试时的参数设为 \\(k\\)。下面讨论每项任务的实验细节。</p><h3>3.1 开放域问答</h3>\n<p>开放域问答（QA）是一项重要的现实应用，也是知识密集型任务的常用测试平台 [20]。我们将问题和答案视为输入—输出文本对 \\((x,y)\\)，并通过直接最小化答案的负对数似然来训练 RAG。我们将 RAG 与流行的抽取式问答范式进行比较 [5, 7, 31, 26]；在该范式中"
+    },
+    {
+      "value": "\\((x,y)\\)",
+      "context": "]。训练期间，我们为每个查询检索排名前 \\(k\\) 的文档。训练时我们考虑 \\(k\\in\\{5,10\\}\\)，并使用开发集数据将测试时的参数设为 \\(k\\)。下面讨论每项任务的实验细节。</p><h3>3.1 开放域问答</h3>\n<p>开放域问答（QA）是一项重要的现实应用，也是知识密集型任务的常用测试平台 [20]。我们将问题和答案视为输入—输出文本对 \\((x,y)\\)，并通过直接最小化答案的负对数似然来训练 RAG。我们将 RAG 与流行的抽取式问答范式进行比较 [5, 7, 31, 26]；在该范式中，答案是从检索到的文档中抽取的文本片段，主要依赖非参数化知识。我们还将其与“闭卷问答”（Closed-Book QA）方法 [52] 进行比较；这类方法与 RAG 一样生成答案，但不利用检索，而是完全依赖参数化知识。我们考"
+    },
+    {
+      "value": "\\(p(z_{i}|x,y_{i},y_{-i})\\)",
+      "context": "loading=\"lazy\" alt=\"Refer to caption\" src=\"https://arxiv.org/html/2005.11401v4/posterior_plot.png\"></p><p>图 2：在使用 5 篇检索文档、以“Hemingway”为输入进行 Jeopardy 生成时，每个生成词元对应的 RAG-Token 文档后验概率 \\(p(z_{i}|x,y_{i},y_{-i})\\)。生成“A Farewell to Arms”时，文档 1 的后验概率较高；生成“The Sun Also Rises”时，文档 2 的后验概率较高。</p><p>表 3：生成任务示例。RAG 模型生成的回答更加具体，且事实准确性更高。“?”表示回答在事实上不正确，* 表示回答部分正确。</p><p>表 4：Jeopardy 问题生成任务的人工评估结果。</"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "我们与 Thorne and Vlachos [57] 的方法进行比较；他们训练 RoBERTa [35]，在给定金标准证据句子的情况下，将声明分类为真或假。尽管 RAG 仅获得声明并自行检索证据，其准确率与该模型的差距仍在 2.7% 以内。我们还分析了 RAG 检索到的文档是否与 FEVER 中标注为金标准证据的文档相对应。我们计算了 RAG 检索到的前 \\(k\\) 篇文档与金标准证据标注之间的文章标题重合度。我们发现，在 71% 的样例中，排名第一的检索文档来自金标准文章；在 90% 的样例中，检索结果的前 10 篇文章中包含一篇金标准文章。</p><h3>4.5 其他结果</h3><h4>生成多样性</h4><p>第 4.3 节表明，在 Jeopardy 问题生成任务中，RAG 模型比 BART 更符合事实且更具体"
+    },
+    {
+      "value": "\\(p(z|x)\\)",
+      "context": "</h4><p>RAG 的一个关键特征是学习检索与任务相关的信息。为了评估检索机制的有效性，我们进行了在训练期间冻结检索器的消融实验。如表 6 所示，学习得到的检索机制改善了所有任务的结果。</p><p>我们将 RAG 的稠密检索器与基于词语重合的 BM25 检索器 [53] 进行了比较。在这里，我们用固定的 BM25 系统替换 RAG 的检索器，并在计算 \\(p(z|x)\\) 时将 BM25 检索分数用作 logits。表 6 展示了实验结果。对于 FEVER，BM25 的表现最佳，这可能是因为 FEVER 的声明高度以实体为中心，因而非常适合基于词语重合的检索。可微分检索改善了所有其他任务的结果，尤其是在开放域问答任务中，这一点至关重要。</p><h4>索引热切换</h4><p>RAG 等非参数记忆模型的一个优势是，可以在测试"
+    },
+    {
+      "value": "\\({}^{\\mbox{3}}\\)",
+      "context": "RL https://arxiv.org/abs/1905.00537.</li><li>[62] Shuohang Wang, Mo Yu, Xiaoxiao Guo, Zhiguo Wang, Tim Klinger, Wei Zhang, Shiyu Chang, Gerry Tesauro, Bowen Zhou, and Jing Jiang. R\\({}^{\\mbox{3}}\\): Reinforced ranker-reader for open-domain question answering. In Sheila A. McIlraith and Kilian Q. Weinberger, editors, <em>Proceedings of the Thirty-Second AAAI Conference on Art"
+    },
+    {
+      "value": "\\(\\sim 100\\)",
+      "context": "点运算 [40] 进行训练，并将训练分布到 8 块各配备 32GB 显存的 NVIDIA V100 GPU 上，不过训练和推理也可以在单块 GPU 上运行。<br>我们发现，在 CPU 上使用 FAISS 执行最大内积搜索（Maximum Inner Product Search）已经足够快，因此将文档索引向量存储在 CPU 上；存储整个维基百科的索引需要 \\(\\sim 100\\) GB 的 CPU 内存。<br>论文投稿后，我们将代码移植到了 HuggingFace Transformers [66]。<sup>3</sup><sup>3</sup> 3 https://github.com/huggingface/transformers。该实现的性能与此前版本相当，但代码更加简洁且更易于使用。这一版本也已开源。我们还使用 FAI"
+    },
+    {
+      "value": "\\((q,a)\\)",
+      "context": "ce.co/rag/ 查看。</p><h2>附录 D 开放域问答的更多细节</h2><p>对于开放域问答，一个给定问题通常有多个答案标注。抽取式模型在训练期间会利用这些答案标注：在准备训练数据时，通常会使用全部答案标注在文档中寻找匹配项。对于 RAG，我们也利用 Natural Questions 和 WebQuestions 的多个标注样例，分别使用每个 \\((q,a)\\) 对训练模型，从而小幅提高了准确率。对于 TriviaQA，一个给定问题通常存在许多有效答案，其中一些并不适合作为训练目标，例如表情符号或不同拼写形式。对于 TriviaQA，如果候选答案未出现在该查询排名前 1000 的文档中，我们便将其过滤掉。</p><h4>CuratedTrec 预处理</h4><p>CuratedTrec 的答案以正则表达式形式给出"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "由于 FEVER 使用的 Wikipedia 数据转储版本与我们不同，因此直接处理该任务并不容易。我们希望在未来的工作中解决这一问题。</p><h2>附录 F 空文档概率</h2><p>我们曾尝试为 RAG 添加类似于 REALM [20] 的“空文档”（Null document）机制，以便对给定输入无法检索到有用信息的情况进行建模。具体而言，如果检索到 \\(k\\) 个文档，我们还会额外“检索”一个空文档，并预测该空文档的 logit，然后对 \\(k+1\\) 个预测进行边缘化。我们探索了三种为空文档 logit 建模的方法：学习（i）空文档的文档嵌入；（ii）一个静态的可学习偏置项；或（iii）一个用于预测该 logit 的神经网络。我们没有发现这些方法能够提升性能，因此为保持简洁而将其省略。对于 Open MS-MA"
+    },
+    {
+      "value": "\\(k+1\\)",
+      "context": "不容易。我们希望在未来的工作中解决这一问题。</p><h2>附录 F 空文档概率</h2><p>我们曾尝试为 RAG 添加类似于 REALM [20] 的“空文档”（Null document）机制，以便对给定输入无法检索到有用信息的情况进行建模。具体而言，如果检索到 \\(k\\) 个文档，我们还会额外“检索”一个空文档，并预测该空文档的 logit，然后对 \\(k+1\\) 个预测进行边缘化。我们探索了三种为空文档 logit 建模的方法：学习（i）空文档的文档嵌入；（ii）一个静态的可学习偏置项；或（iii）一个用于预测该 logit 的神经网络。我们没有发现这些方法能够提升性能，因此为保持简洁而将其省略。对于 Open MS-MARCO，由于并非总能检索到有用文档，我们观察到，对于那些不太可能从检索中获益的问题，模型会学会"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "⋆",
+      "html": "<sup>⋆</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "‡",
+      "html": "<sup>‡</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "⋆",
+      "html": "<sup>⋆</sup>",
+      "context": "<p>  Ethan Perez<sup>⋆</sup>\n\n  Aleksandra Piktus<sup>†</sup>、Fabio Petroni<sup>†</sup>、Vladimir Karpukhin<sup>†</sup>、Naman Goyal<sup>†</sup>、Heinrich Küttler<sup>†</sup>\n\n  Mike Lewis<sup>†</sup>\n\n  Wen-tau Yih<sup>†</sup>\n\n  Tim Rocktäschel\n\n  Sebastian Riedel\n\n  Douwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research；<sup>‡</sup>伦敦大学学院；<sup>⋆</sup>纽约大学</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>我们的结果凸显了在<em>知识密集型任务</em>中将参数化记忆、非参数化记忆与生成相结合的优势——对于这类任务，如果无法访问外部知识源，就不能合理地期待人类完成它们。我们的 RAG 模型在开放域 Natural Questions [29]、WebQuestions [3] 和 CuratedTrec [2] 上取得了最先进的结果，并且在 TriviaQA [24] 上显著优于采用专门预训练目标的近期方法。尽管这些都是抽取式任务，我们发现无约束生成仍优于以往的抽取式方法。对于知识密集型生成，我们在 MS-MARCO [1] 和 Jeopardy 问题生成任务上进行了实验，发现与 BART 基线相比，我们的模型生成的回答在事实性、具体性和多样性方面均更出色。在 FEVER [56] 事实核验任务上，我们取得的结果与采用强检索监督的最先进流水线模型相差不超过 4.3%。最后，我们证明，可以替换非参数化记忆，以便随着世界的变化更新模型的知识。<sup>1</sup><sup>1</sup> 1 用于运行 RAG 实验的代码已作为 HuggingFace Transformers Library [66] 的一部分开源，可在 https://github.com/huggingface/transformers/blob/master/examples/rag/ 获取。RAG 模型的交互式演示可在 https://huggingface.co/rag/ 查看。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>我们的结果凸显了在<em>知识密集型任务</em>中将参数化记忆、非参数化记忆与生成相结合的优势——对于这类任务，如果无法访问外部知识源，就不能合理地期待人类完成它们。我们的 RAG 模型在开放域 Natural Questions [29]、WebQuestions [3] 和 CuratedTrec [2] 上取得了最先进的结果，并且在 TriviaQA [24] 上显著优于采用专门预训练目标的近期方法。尽管这些都是抽取式任务，我们发现无约束生成仍优于以往的抽取式方法。对于知识密集型生成，我们在 MS-MARCO [1] 和 Jeopardy 问题生成任务上进行了实验，发现与 BART 基线相比，我们的模型生成的回答在事实性、具体性和多样性方面均更出色。在 FEVER [56] 事实核验任务上，我们取得的结果与采用强检索监督的最先进流水线模型相差不超过 4.3%。最后，我们证明，可以替换非参数化记忆，以便随着世界的变化更新模型的知识。<sup>1</sup><sup>1</sup> 1 用于运行 RAG 实验的代码已作为 HuggingFace Transformers Library [66] 的一部分开源，可在 https://github.com/huggingface/transformers/blob/master/examples/rag/ 获取。RAG 模型的交互式演示可在 https://huggingface.co/rag/ 查看。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "BASE",
+      "html": "<sub>BASE</sub>",
+      "context": "<p>其中，\\(\\mathbf{d}(z)\\) 是由基于 BERT<sub>BASE</sub> 的<em>文档编码器</em> [8] 生成的文档稠密表示，而 \\(\\mathbf{q}(x)\\) 是由同样基于 BERT<sub>BASE</sub> 的<em>查询编码器</em>生成的查询表示。计算 \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)，即先验概率 \\(p_{\\eta}(z|x)\\) 最高的 \\(k\\) 篇文档 \\(z\\) 的列表，是一个最大内积搜索（Maximum Inner Product Search，MIPS）问题，可以在次线性时间内近似求解 [23]。我们使用 DPR 中的预训练双编码器初始化检索器并构建文档索引。该检索器经过训练，能够检索包含 TriviaQA [24] 问题和 Natural Questions [29] 问题答案的文档。我们将该文档索引称为<em>非参数记忆</em>。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "BASE",
+      "html": "<sub>BASE</sub>",
+      "context": "<p>其中，\\(\\mathbf{d}(z)\\) 是由基于 BERT<sub>BASE</sub> 的<em>文档编码器</em> [8] 生成的文档稠密表示，而 \\(\\mathbf{q}(x)\\) 是由同样基于 BERT<sub>BASE</sub> 的<em>查询编码器</em>生成的查询表示。计算 \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)，即先验概率 \\(p_{\\eta}(z|x)\\) 最高的 \\(k\\) 篇文档 \\(z\\) 的列表，是一个最大内积搜索（Maximum Inner Product Search，MIPS）问题，可以在次线性时间内近似求解 [23]。我们使用 DPR 中的预训练双编码器初始化检索器并构建文档索引。该检索器经过训练，能够检索包含 TriviaQA [24] 问题和 Natural Questions [29] 问题答案的文档。我们将该文档索引称为<em>非参数记忆</em>。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>我们使用 Fairseq [45] 训练所有 RAG 模型和 BART 基线。<sup>2</sup><sup>2</sup> 2 https://github.com/pytorch/fairseq<br>我们采用混合精度浮点运算 [40] 进行训练，并将训练分布到 8 块各配备 32GB 显存的 NVIDIA V100 GPU 上，不过训练和推理也可以在单块 GPU 上运行。<br>我们发现，在 CPU 上使用 FAISS 执行最大内积搜索（Maximum Inner Product Search）已经足够快，因此将文档索引向量存储在 CPU 上；存储整个维基百科的索引需要 \\(\\sim 100\\) GB 的 CPU 内存。<br>论文投稿后，我们将代码移植到了 HuggingFace Transformers [66]。<sup>3</sup><sup>3</sup> 3 https://github.com/huggingface/transformers。该实现的性能与此前版本相当，但代码更加简洁且更易于使用。这一版本也已开源。我们还使用 FAISS 的压缩工具压缩文档索引，将 CPU 内存需求降至 36GB。运行 RAG 实验的脚本可在 https://github.com/huggingface/transformers/blob/master/examples/rag/README.md 获取，RAG 模型的交互式演示可在 https://huggingface.co/rag/ 查看。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>我们使用 Fairseq [45] 训练所有 RAG 模型和 BART 基线。<sup>2</sup><sup>2</sup> 2 https://github.com/pytorch/fairseq<br>我们采用混合精度浮点运算 [40] 进行训练，并将训练分布到 8 块各配备 32GB 显存的 NVIDIA V100 GPU 上，不过训练和推理也可以在单块 GPU 上运行。<br>我们发现，在 CPU 上使用 FAISS 执行最大内积搜索（Maximum Inner Product Search）已经足够快，因此将文档索引向量存储在 CPU 上；存储整个维基百科的索引需要 \\(\\sim 100\\) GB 的 CPU 内存。<br>论文投稿后，我们将代码移植到了 HuggingFace Transformers [66]。<sup>3</sup><sup>3</sup> 3 https://github.com/huggingface/transformers。该实现的性能与此前版本相当，但代码更加简洁且更易于使用。这一版本也已开源。我们还使用 FAISS 的压缩工具压缩文档索引，将 CPU 内存需求降至 36GB。运行 RAG 实验的脚本可在 https://github.com/huggingface/transformers/blob/master/examples/rag/README.md 获取，RAG 模型的交互式演示可在 https://huggingface.co/rag/ 查看。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>我们使用 Fairseq [45] 训练所有 RAG 模型和 BART 基线。<sup>2</sup><sup>2</sup> 2 https://github.com/pytorch/fairseq<br>我们采用混合精度浮点运算 [40] 进行训练，并将训练分布到 8 块各配备 32GB 显存的 NVIDIA V100 GPU 上，不过训练和推理也可以在单块 GPU 上运行。<br>我们发现，在 CPU 上使用 FAISS 执行最大内积搜索（Maximum Inner Product Search）已经足够快，因此将文档索引向量存储在 CPU 上；存储整个维基百科的索引需要 \\(\\sim 100\\) GB 的 CPU 内存。<br>论文投稿后，我们将代码移植到了 HuggingFace Transformers [66]。<sup>3</sup><sup>3</sup> 3 https://github.com/huggingface/transformers。该实现的性能与此前版本相当，但代码更加简洁且更易于使用。这一版本也已开源。我们还使用 FAISS 的压缩工具压缩文档索引，将 CPU 内存需求降至 36GB。运行 RAG 实验的脚本可在 https://github.com/huggingface/transformers/blob/master/examples/rag/README.md 获取，RAG 模型的交互式演示可在 https://huggingface.co/rag/ 查看。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>我们使用 Fairseq [45] 训练所有 RAG 模型和 BART 基线。<sup>2</sup><sup>2</sup> 2 https://github.com/pytorch/fairseq<br>我们采用混合精度浮点运算 [40] 进行训练，并将训练分布到 8 块各配备 32GB 显存的 NVIDIA V100 GPU 上，不过训练和推理也可以在单块 GPU 上运行。<br>我们发现，在 CPU 上使用 FAISS 执行最大内积搜索（Maximum Inner Product Search）已经足够快，因此将文档索引向量存储在 CPU 上；存储整个维基百科的索引需要 \\(\\sim 100\\) GB 的 CPU 内存。<br>论文投稿后，我们将代码移植到了 HuggingFace Transformers [66]。<sup>3</sup><sup>3</sup> 3 https://github.com/huggingface/transformers。该实现的性能与此前版本相当，但代码更加简洁且更易于使用。这一版本也已开源。我们还使用 FAISS 的压缩工具压缩文档索引，将 CPU 内存需求降至 36GB。运行 RAG 实验的脚本可在 https://github.com/huggingface/transformers/blob/master/examples/rag/README.md 获取，RAG 模型的交互式演示可在 https://huggingface.co/rag/ 查看。</p>"
+    }
+  ],
+  "headings": [
+    "1 引言",
+    "2 方法",
+    "2.1 模型",
+    "RAG-Sequence 模型",
+    "RAG-Token 模型",
+    "2.2 检索器：DPR",
+    "2.3 生成器：BART",
+    "2.4 训练",
+    "2.5 解码",
+    "RAG-Token",
+    "RAG-Sequence",
+    "3 实验",
+    "3.1 开放域问答",
+    "3.2 生成式问答",
+    "3.3 Jeopardy 问题生成",
+    "3.4 事实验证",
+    "4 结果",
+    "4.1 开放域问答",
+    "4.2 抽象式问答",
+    "4.3 Jeopardy 问题生成",
+    "4.4 事实核验",
+    "4.5 其他结果",
+    "生成多样性",
+    "检索消融实验",
+    "索引热切换",
+    "检索更多文档的影响",
+    "5 相关工作",
+    "单任务检索",
+    "用于自然语言处理的通用架构",
+    "学习式检索",
+    "基于记忆的架构",
+    "检索并编辑方法",
+    "6 讨论",
+    "更广泛的影响",
+    "致谢",
+    "参考文献",
+    "附录 A 实现细节",
+    "附录 B 人工评估",
+    "附录 C 训练设置细节",
+    "附录 D 开放域问答的更多细节",
+    "CuratedTrec 预处理",
+    "TriviaQA 评估设置",
+    "附录 E FEVER 的更多细节",
+    "附录 F 空文档概率",
+    "附录 G 参数",
+    "附录 H 检索崩塌",
+    "附录 I 每个数据集的实例数量"
+  ],
+  "images": [
+    {
+      "src": "https://arxiv.org/html/2005.11401v4/posterior_plot.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.11401v4/images/annotation_interface.png",
+      "alt": "Refer to caption"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                                        2571
+
+   This same control strategy could have been implemented using a low select function block rather
+than a high limit:
+
+
+                       PV
+    LSP        TIC
+
+
+                                 <          PV
+
+
+
+
+                                                                                           Exhaust stack
+                            TY            TIC                         Blower
+                                     SP
+                                            Output
+              HIC
+                                                Valve
+                                                        Air flow
+
+
+                                                             Refractory brick                              TT
+
+                            Burner
+
+
+
+
+                                                     Molten metal                                          TT
+                 Fuel gas
+                   inlet
+
+    Here, the low-select function selects whichever signal value is lesser: the setpoint value sent by
+the master temperature controller, or the maximum air temperature limit value sent by the hand
+indicating controller (HIC – sometimes referred to as a manual loading station).
+    An advantage of this latter approach over the former might be ease of limit value changes.
+With a pre-configured limit value residing in a high-limit function, it might be that only qualified
+maintenance people have access to changing that value. If the decision of the operations department
+is to have the air temperature limit value easily adjusted by anyone, the latter control strategy’s use
+of a manual loading station would be better suited26 .
+
+    Another detail to note in this system is the possibility of integral windup in the master controller
+in the event that the high setpoint limit takes effect. Once the high-limit (or low-select) function
+secures the slave controller’s remote setpoint at a fixed value, the master controller’s output is no
+  26 I generally suggest keeping such limit values inaccessible to low-level operations personnel. This is especially true
+
+in cases such as this where the presence of a high temperature setpoint limit is intended for the longevity of the
+equipment. There is a strong tendency in manufacturing environments to “push the limits” of production beyond
+values considered safe or expedient by the engineers who designed the equipment. Limits are there for a reason, and
+should not be altered except by people with full understanding of and full responsibility over the consequences!

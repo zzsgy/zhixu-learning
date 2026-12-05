@@ -1,0 +1,45 @@
+2532                                         CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    For these reasons, feedforward control is most often found in conjunction with feedback control.
+To show how this would work in the liquid level control system, we will incorporate a level transmitter
+and level controller back into the system, the output of that level controller being summed with the
+feedforward flow signal (by the LY summing relay) before going to the cascaded setpoint input of
+the discharge flow controller:
+
+
+       Feedforward control
+       with feedback "trim"                                                  FT
+
+                                         WA                                                     A
+                                   Σ
+                          Qtotal               WB
+                                        FY                                   FT
+
+                                         WC                                                    B
+
+                             SP
+                                                                             FT
+                         Output                     Moto
+                                        LC           r                                         C
+                 Σ
+                                         PV
+                        LY
+
+                                        LT
+                   SP
+                                   PV
+                        FC
+                                                           Mixing agitator
+                         Output
+
+
+                                         FT
+
+
+
+
+    This hybrid control strategy is sometimes called feedforward with trim. In this context, “trim”
+refers to the level controller’s (LC) output signal contributing to the discharge flow setpoint, helping
+to compensate for any unaccounted loads (evaporation, leaks) and provide for level setpoint changes.
+This “trim” signal should do very little of the control work in this system, the bulk of the liquid
+level stability coming from the feedforward signals provided by the incoming flow transmitters.

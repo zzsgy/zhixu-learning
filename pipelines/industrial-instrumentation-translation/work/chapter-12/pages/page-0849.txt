@@ -1,0 +1,50 @@
+822                                    CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+for negative transitions. The following example shows a wiring diagram, Ladder Diagram program,
+and a timing diagram demonstrating how each type of transition-sensing contact functions when
+stimulated by a real (electrical) input signal to a discrete channel:
+
+
+         Real-world I/O wiring
+                              Discrete input                         Discrete output
+                                  card                                   card Test lamp 1
+             "Test" pushbutton                                  OUT_test1
+
+                                          IN_test                                Test lamp 2
+
+                                                                OUT_test2
+
+
+
+
+         PLC program
+
+                    IN_test                                                 OUT_test1
+
+                       P
+
+                    IN_test                                                 OUT_test2
+
+                       N
+
+
+
+
+         Timing diagram
+
+      IN_test
+
+                                     Duration of one program scan
+
+  OUT_test1
+
+                                 Duration of one program scan
+
+ OUT_test2
+
+    When the pushbutton switch is pressed and the discrete input energized, the first test lamp will
+blink “on” for exactly one scan of the PLC’s program, then return to its off state. The positive-
+transition contact (with the letter “P” inside) activates the coil OUT test1 only during the scan it
+sees the status of IN test transition from “false” to “true,” even though the input remains energized
+for many scans after that transition. Conversely, when the pushbutton switch is released and the
+discrete input de-energizes, the second test lamp will blink “on” for exactly one scan of the PLC’s

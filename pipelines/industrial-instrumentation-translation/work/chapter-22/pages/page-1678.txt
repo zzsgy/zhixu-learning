@@ -1,0 +1,37 @@
+22.1. PRESSURE-BASED FLOWMETERS                                                                   1651
+
+    When computing the volumetric flow of a gas in standard volume units (e.g. SCFM), the
+equation becomes much more complex than the simple (flowing) volumetric rate equation. Any
+equation computing flow in standard units must predict the effective expansion of the gas if it were
+to transition from flowing conditions (the actual pressure and temperature it experiences flowing
+through the pipe) to standard conditions (one atmosphere pressure at 60 degrees Fahrenheit). The
+compensated gas flow measurement equation published by the American Gas Association (AGA
+Report #3) in 1992 for orifice plates with flange taps calculates this expansion to standard conditions
+with a series of factors accounting for flowing and standard (“base”) conditions, in addition to the
+more common factors such as velocity of approach and gas expansion. Most of these factors are
+represented in the AGA3 equation by different variables beginning with the letter F :
+                                                                     p
+                           Q = Fn (Fc + Fsl )Y Fpb Ftb Ftf Fgr Fpv       hW Pf 1
+Where,
+   Q = Volumetric flow rate (standard cubic feet per hour – SCFH)
+   Fn = Numeric conversion factor (accounts for certain numeric constants, unit-conversion
+coefficients, and the velocity of approach factor Ev )
+   Fc = Orifice calculation factor (a polynomial function of the orifice plate’s β ratio and Reynolds
+number), appropriate for flange taps
+   Fsl = Slope factor (another polynomial function of the orifice plate’s β ratio and Reynolds
+number), appropriate for flange taps
+   Fc + Fsl = Cd = Discharge coefficient, appropriate for flange taps
+   Y = Gas expansion factor (a function of β, differential pressure, static pressure, and specific
+heats)
+   Fpb = Base pressure factor = 14.73PbPSI , with pressure in PSIA (absolute)
+                                       Tb
+   Ftb = Base temperature factor = 519.67  , with temperature in degrees Rankine
+                                         q
+   Ftf = Flowing temperature factor = 519.67 Tf , with temperature in degrees Rankine
+                                             q
+   Fgr = Real gas relative density factor = G1r
+                                         q
+   Fpv = Supercompressibility factor = ZZfb1
+
+   hW = Differential pressure produced by orifice plate (inches water column)
+   Pf 1 = Flowing pressure of gas at the upstream tap (PSI absolute)

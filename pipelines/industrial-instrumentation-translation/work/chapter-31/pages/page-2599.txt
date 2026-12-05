@@ -1,0 +1,36 @@
+2572                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+longer controlling anything: it has become decoupled from the process. If, when in this state of
+affairs, the metal temperature is still below setpoint, the master controller’s integral action will
+“wind up” the output value over time with absolutely no effect, since the slave controller is no
+longer following its output signal. If and when the metal temperature reaches setpoint, the master
+controller’s output will likely be saturated at 100% due to the time it spent winding up. This will
+cause the metal temperature to overshoot setpoint, as a positive error will be required for the master
+controller’s integral action to wind back down from saturation.
+    A relatively easy solution to this problem is to configure the master controller to stop integral
+action when the high limit relay engages. This is easiest to do if the master PID and high limit
+functions both reside in the same physical controller. Many digital limit function blocks generate
+a bit representing the state of that block (whether it is passing the input signal to the output or
+limiting the signal at the pre-configured value), and some PID function blocks have a boolean input
+used to disable integral action. If this is the case with the function blocks comprising the high-limit
+control strategy, it may be implemented like this:
+
+                                       One technique for mitigating
+                                     master controller integral wind-up
+                          LSP
+
+             Integral
+              control           PV
+                bit      TIC                                      From metal temp. transmitter
+
+                                                                  From air temp. transmitter
+
+
+                                                  PV
+
+                                     TY         TIC
+                                           SP
+                                                  Output
+
+                                                      Valve
+                                                              Air flow

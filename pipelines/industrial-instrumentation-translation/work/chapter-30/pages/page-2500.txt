@@ -1,0 +1,52 @@
+30.4. HEURISTIC PID TUNING PROCEDURES                                                                         2473
+
+30.4.2      Tuning recommendations based on process dynamics
+Knowing which control actions to focus on first is a matter of characterizing the process (identifying
+whether it is self-regulating, integrating, runaway, noisy, has lag or dead time, or any combination
+of these traits based on an open-loop response test34 ) and then selecting the best actions to fit those
+characteristics. The following table shows some general recommendations for fitting PID tuning to
+different process characteristics
+
+
+
+                             Pure self-        May be controlled with aggressive integral action,
+                             regulating        and perhaps with a bit of proportional action.
+                                               Use absolutely no derivative action!
+
+                            Self-reg w/        Responds well to aggressive proportional action,
+                            pure 1st order     with integral action needed only for recovery from
+                            lag                load changes.
+                                                Proportional action needed for quick response to setpoint
+                            Self-reg w/         changes, integral action needed for recovery from load changes,
+                            multiple lags       and derivative needed to prevent overshoot. Proportional and
+                                                integral actions are limited by tendency to oscillate.
+
+
+                             Integrating        Proportional action should be aggressive as possible without
+                                                generating oscillations. Integral action needed only for recovery
+                             w/ lag(s)          from load changes.
+
+
+                             Pure              Responds well to aggressive proportional action,
+                             integrating       with integral action needed only for recovery from
+                                               load changes.
+
+
+General rules:
+
+   • Use no derivative action if the process signal is “noisy”
+
+   • Use proportional action sparingly if the process signal is “noisy”
+
+   • The slower the time lag(s), the less integral action to use (a good approximation is to set the
+     integration time τi equal to the measured lag time of the process)
+
+   • The higher-order the time lag(s), the less proportional action (gain) to use
+
+   • Self-regulating processes need integral action
+
+   • Integrating processes need proportional action
+  34 Recall that an open-loop response test consists of placing the loop controller in manual mode, introducing a
+
+step-change to the controller output (manipulated variable), and analyzing the time-domain response of the process
+variable as it reacts to that perturbation.

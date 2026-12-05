@@ -1,0 +1,47 @@
+22.9. CHANGE-OF-QUANTITY FLOW MEASUREMENT                                                                           1739
+
+   We need not dream of hypothetical computers capable of infinite calculations per second in order
+to derive a flow measurement from a mass (or volume) measurement. Analog electronic circuitry
+exploits the natural properties of resistors and capacitors to essentially do this very thing in real
+time79 :
+
+
+                                                 Differentiator circuit
+
+                                             C                   R
+       Voltage signal
+       in from mass                                         −
+         transmitter
+              m                                                                            Voltage signal
+                                                            +                              out representing
+                                                                                           mass flow rate
+                                                                                                  dm
+                                                                                                  dt
+
+    In the vast majority of applications you will see digital computers used to calculate average
+flow rates rather than analog electronic circuits calculating instantaneous flow rates. The
+broad capabilities of digital computers virtually ensures they will be used somewhere in the
+measurement/control system, so the rationale is to use the existing digital computer to calculate
+flow rates (albeit imperfectly) rather than complicate the system design with additional (analog)
+circuitry. As fast as modern digital computers are able to process simple calculations such as these
+anyway, there is little practical reason to prefer analog signal differentiation except in specialized
+applications where high speed performance is paramount.
+
+    Perhaps the single greatest disadvantage to inferring flow rate by differentiating mass or volume
+measurements over time is the requirement that the storage vessel have only one flow path in and
+out. If the vessel has multiple paths for liquid to move in and out (simultaneously), any flow rate
+calculated on change-in-quantity will be a net flow rate only. It is impossible to use this flow
+measurement technique to measure one flow out of multiple flows common to one liquid storage
+vessel.
+    A simple “thought experiment” confirms this fact. Imagine a water storage vessel receiving a flow
+rate in at 200 gallons per minute. Next, imagine that same vessel emptying water out of a second
+pipe at the exact same flow rate: 200 gallons per minute. With the exact same flow rate both entering
+and exiting the vessel, the water level in the vessel will remain constant. Any change-of-quantity
+flow measurement system would register zero change in mass or volume over time, consequently
+calculating a flow rate of absolutely zero. Truly, the net flow rate for this vessel is zero, but this
+tells us nothing about the flow in each pipe, except that those flow rates are equal in magnitude and
+opposite in direction.
+  79 To be precise, the equation describing the function of this analog differentiator circuit is: V            dVin
+                                                                                                    out = −RC dt . The
+negative sign is an artifact of the circuit design – being essentially an inverting amplifier with negative gain – and not
+an essential element of the math.

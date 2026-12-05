@@ -1,0 +1,13 @@
+31.5. FEEDFORWARD CONTROL                                                                         2537
+
+    If all flowmeters are calibrated in pounds per minute, then the feedforward signal will likewise
+be scaled in pounds per minute, and so will the setpoint be for flow control loop. In a digital control
+system, it is quite customary to scale each and every analog input signal with some real “engineering
+unit” of measurement, so that the signal will be treated as a physical quantity throughout as opposed
+to being treated as some anonymous percentage value. Not only is this consistent scaling a standard
+feature in digital control systems, but it also helps the implementation of this feedforward control
+strategy, because we desire the out-going mass flow rate to precisely match the (total) in-coming
+flow rate. So long as all flowmeters and their associated scaling factors are accurate, the feedforward
+control’s action must be exactly right: an increase of +5 pounds per minute in incoming flow rate
+will prompt an immediate increase of +5 pounds per minute in outgoing flow rate, simply by virtue
+of all these measured flows having been scaled in the same unit of measurement.

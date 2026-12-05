@@ -1,0 +1,41 @@
+2590                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    Let us apply this concept to a realistic application, in this case the control of temperature in a
+steam-heated chemical reactor vessel:
+
+                                 Feed in
+
+                              ATO
+         Steam
+
+                        TV
+
+                                                    Reactor
+            Reverse-acting
+                              TIC
+                  Setpoint
+
+
+
+
+                                                                                  Condensate
+
+                                      TT
+                                                                       Product out
+
+    As the reactor vessel’s temperature increases, we need the temperature controller (TIC) to reduce
+the amount of hot steam entering the jacket in order to stabilize that temperature. Since the
+steam control valve is air-to-open (ATO), this means we need the controller to output a decreasing
+signal as the process variable (temperature) signal increases. This, by definition, is a reverse-acting
+controller. This example also showcases the utility of the problem-solving technique known as a
+“thought experiment,” whereby we imagine a certain condition changing (in this case, the reactor
+temperature increasing) and then we mentally model the desired response of the system (in this
+case, closing the steam valve) in order to determine the necessary controller action.
+    So far, this example poses no confusion. But suppose we were to perform another thought
+experiment, this time supposing the setpoint signal increases rather than the reactor temperature
+increases. How will the controller respond now?
+    Many students will conclude that the controller’s output signal will once again decrease, because
+we have determined this controller’s action to be reverse, and “reverse” implies the output will go
+the opposite direction as the input. However, this is not the case: the controller output will actually
+increase if its setpoint signal is increased. This, in fact, is precisely how any reverse-acting controller
+should respond to an increase in setpoint.

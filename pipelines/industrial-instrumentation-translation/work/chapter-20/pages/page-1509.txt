@@ -1,0 +1,52 @@
+1482                                         CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+    The ratio of reflected power to incident (transmitted) power at any interface of materials is called
+the power reflection factor (R). This may be expressed as a unitless ratio, or more often as a decibel
+figure. The relationship between dielectric permittivity and reflection factor is as follows:
+                                                     √  √ 2
+                                                         ǫr2 −
+                                                         ǫr1
+                                              R= √      √ 2
+                                                   ǫr2 + ǫr1
+Where,
+  R = Power reflection factor at interface, as a unitless ratio
+  ǫr1 = Relative permittivity (dielectric constant) of the first medium
+  ǫr2 = Relative permittivity (dielectric constant) of the second medium
+                                                                                     P
+   The fraction of incident power transmitted through the interface ( Pfincident
+                                                                             orward
+                                                                                    ) is, of course, the
+mathematical complement of the power reflection factor: 1 − R.
+   For situations where the first medium is air or some other low-permittivity gas, the formula
+simplifies to the following form (with ǫr being the relative permittivity of the reflecting substance):
+                                                    √      2
+                                                     ǫr − 1
+                                                 R= √      2
+                                                     ǫr + 1
+
+    In the previous illustration, the two media were air (ǫr ≈ 1) and water (ǫr ≈ 80) – a nearly ideal
+scenario for strong signal reflection. Given these relative permittivity values, the power reflection
+factor has a value of 0.638 (63.8%), or −1.95 dB. This means well over half the incident power
+reflects off the air/water interface to form a strong echo signal, with the remaining 0.362 (36.2%)
+of the wave’s power traveling through the air-water interface and propagating into water. If the
+liquid in question is gasoline rather than water (having a rather low relative permittivity value of
+approximately 2), the power reflection ratio will only be 0.0294 (2.94%) or −15.3 dB, with the vast
+majority of the wave’s power successfully penetrating the air-gasoline interface.
+
+    The longer version of the power reflection factor formula suggests liquid-liquid interfaces should
+be detectable using radar, and indeed they are. All that is needed is a sufficiently large difference in
+permittivity between the two liquids to create a strong enough echo to reliably detect. Liquid-liquid
+interface level measurement with radar works best when the upper liquid has a substantially lesser
+permittivity value than the lower liquid29 . A layer of hydrocarbon oil on top of water (or any aqueous
+solution such as an acid or a caustic) is a good candidate for guided-wave radar level measurement.
+An example of a liquid-liquid interface that would be very difficult for a radar instrument to detect
+is water (ǫr ≈ 80) above glycerin (ǫr ≈ 42).
+    If the radar instrument uses a digital network protocol to communicate information with a host
+system (such as HART or any number of “fieldbus” standards), it may perform as a multi-variable
+transmitter, transmitting both the interface level measurement and the total liquid level measurement
+simultaneously. This capability is rather unique to guided-wave radar transmitters, and is very useful
+in some processes because it eliminates the need for multiple instruments measuring multiple levels.
+
+  29 Rosemount’s “Replacing Displacers with Guided Wave Radar” technical note states that the difference in dielectric
+
+constant between the upper and lower liquids must be at least 10.

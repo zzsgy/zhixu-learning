@@ -1,0 +1,25 @@
+30.5. TUNING TECHNIQUES COMPARED                                                                   2479
+
+30.5      Tuning techniques compared
+In this section I will show screenshots from a process loop simulation program illustrating the
+effectiveness of Ziegler-Nichols open-loop (“Reaction Rate”) and closed-loop (“Ultimate”) PID
+tuning methods, and then contrast them against the results of my own heuristic tuning. As you
+will see in some of these cases, the results obtained by either Ziegler-Nichols method tends toward
+instability (excessive oscillation of the process variable following a setpoint change). This is not
+necessarily an indictment of Ziegler’s and Nichols’ recommendations as much as it is a demonstration
+of the power of understanding. Ziegler and Nichols presented a simple step-by-step procedure for
+obtaining approximate PID tuning constant values based on closed-loop and open-loop process
+responses, which could be applied by anyone regardless of their level of understanding PID control
+theory. If I were tasked with drafting a procedure to instruct anyone to quantitatively determine PID
+constant values without an understanding of process dynamics or process control theory, I doubt my
+effort would be an improvement. Ultimately, robust PID control is attainable only at the hands of
+someone who understands how PID works, what each mode does (and why), and is able to distinguish
+between intrinsic process characteristics and instrument limitations. The purpose of this section is to
+clearly demonstrate the limitations of ignorantly-followed procedures, and contrast this “mindless”
+approach against the results of simple experimentation directed by qualitative understanding.
+
+    Each of the examples illustrated in this section were simulations run on a computer program
+called PC-ControLab developed by Wade Associates, Inc. Although these are simulated processes,
+in general I have found similar results using both Ziegler-Nichols and heuristic tuning methods on
+real processes. The control criteria I used for heuristic tuning were fast response to setpoint changes,
+with minimal overshoot or oscillation.

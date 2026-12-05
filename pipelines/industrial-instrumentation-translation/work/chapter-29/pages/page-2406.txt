@@ -1,0 +1,41 @@
+29.13. DIGITAL PID CONTROLLERS                                                                                2379
+
+    One of the very first distributed control systems in the world was the Honeywell TDC2000
+system37 , introduced in 1975. By today’s standards, the technology was crude38 , but the concept
+was revolutionary.
+    Each rack (called a “box” by Honeywell) consisted of an aluminum frame holding several large
+printed circuit boards with card-edge connectors. A “basic controller” box appears in the left-hand
+photograph. The right-hand photograph shows the termination board where the field wiring (4-
+20 mA) connections were made. A thick cable connected each termination board to its respective
+controller box:
+
+
+
+
+    Controller redundancy in the TDC2000 DCS took the form of a “spare” controller box serving
+as a backup for up to eight other controller boxes. Thick cables routed all analog signals to this
+spare controller, so that it would have access to them in the event it needed to take over for a failed
+controller. The spare controller would become active on the event of any fault in any of the other
+controllers, including failures in the I/O cards. Thus, this redundancy system provided for processor
+failures as well as I/O failures. All TDC2000 controllers communicated digitally by means of a dual
+coaxial cable network known as the “Data Hiway.” The dual cables provided redundancy in network
+communications.
+
+
+
+
+  37 To be fair, the Yokogawa Electric Corporation of Japan introduced their CENTUM distributed control system
+
+the same year as Honeywell. Unfortunately, while I have personal experience maintaining and using the Honeywell
+TDC2000 system, I have zero personal experience with the Yokogawa CENTUM system, and neither have I been
+able to obtain technical documentation for the original incarnation of this DCS (Yokogawa’s latest DCS offering goes
+by the same name). Consequently, I can do little in this chapter but mention its existence, despite the fact that it
+deserves just as much recognition as the Honeywell TDC2000 system.
+  38 Just to give some perspective, the original TDC2000 system used whole-board processors rather than
+
+microprocessor chips, and magnetic core memory rather than static or dynamic RAM circuits! Communication
+between controller nodes and operator stations occurred over thick coaxial cables, implementing master/slave
+arbitration with a separate device (a “Hiway Traffic Director” or HTD) coordinating all communications between
+nodes. Like Bob Metcalfe’s original version of Ethernet, these coaxial cables were terminated at their end-points by
+termination resistors, with coaxial “tee” connectors providing branch points for multiple nodes to connect along the
+network.

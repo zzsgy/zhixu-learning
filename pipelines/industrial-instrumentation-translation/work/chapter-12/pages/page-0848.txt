@@ -1,0 +1,49 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                               821
+
+respective contact is energized. So long as only one of the pushbutton switches is actuated at a time,
+there is no conflict between the identically-named coils.
+   This raises the question: what would happen if both pushbutton switches were simultaneously
+pressed? What would happen if both “Set” and “Reset” coils were “energized” at the same time?
+The result is that the OUT contactor bit would first be “set” (written to a value of 1) then “reset”
+(written to a value of 0) in that order as the two rungs of the program were scanned from top
+to bottom. PLCs typically do not typically update their discrete I/O registers while scanning the
+Ladder Diagram program (this operation takes place either before or after each program scan), so
+the real discrete output channel status will be whatever the last write operation told it to be, in this
+case “reset” (0, or off).
+   Even if the discrete output is not “confused” due to the conflicting write operations of the “Set”
+and “Reset” coils, other rungs of the program written between the “Set” and “Reset” rungs might
+be. Consider for example a case where there were other program rungs following the “Set” and
+“Reset” rungs reading the status of the OUT contactor bit for some purpose. Those other rungs
+would indeed become “confused” because they would see the OUT contactor bit in the “set” state
+while the actual discrete output of the PLC (and any rungs following the “Reset” rung) would see
+the OUT contactor bit in the “reset” state:
+
+                 "Start" and "Stop" pushbuttons simultaneously pressed!
+
+                 IN_switch_Start                                       OUT_contactor
+
+                                                                             S
+
+                 OUT_contactor
+
+                                    ...this rung sees OUT_contactor set!
+
+                 IN_switch_Stop                                        OUT_contactor
+
+                                                                            R
+
+                 OUT_contactor
+
+                                    ...this rung sees OUT_contactor reset!
+
+
+   Multiple (non-retentive) output coils with the same memory address are almost always a
+programming faux pax for this reason, but even retentive coils which are designed to be used in
+matched pairs can cause trouble if the implications of simultaneous energization are not anticipated.
+Multiple contacts with identical addresses are no problem whatsoever, because multiple “read”
+operations to the same bit in memory will never cause a conflict.
+
+    The IEC 61131-3 PLC programming standard specifies transition-sensing contacts as well as the
+more customary “static” contacts. A transition-sensing contact will “actuate” only for a duration
+of one program scan, even if its corresponding bit remains active. Two types of transition-sensing
+Ladder Diagram contacts are defined in the IEC standard: one for positive transitions and another

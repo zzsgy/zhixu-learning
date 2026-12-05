@@ -1,0 +1,59 @@
+2680                                              CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+   A simplified example of a continuous transmitter used as a discrete alarm and trip device is
+shown here, where analog comparators generate discrete “trip” and “alarm” signals based on the
+measured value of liquid in a vessel. Note the necessity of two level switches on the other side of the
+vessel to perform the same dual alarm and trip functions:
+
+
+                    +V   High-high level switch
+
+                                                                            +V
+                              LSHH                                                    High trip limit
+
+
+   Trip
+  relay
+                              LSH                                                +V
+                                                             Level transmitter
+                                                                                                        −
+            Alarm         High level switch
+                                                                  LT
+            relay                                                                                       +            Trip
+                                                                                                                    relay
+                                                                                                        +
+
+                                                                                                        −
+                                                                            +V                              Alarm
+                                                                                                            relay
+
+
+                                                                                 High alarm limit
+
+
+
+
+    Benefits to using a continuous transmitter instead of discrete switches include the ability to
+easily change the alarm or trip value, and better diagnostic capability. The latter point is not as
+obvious as the former, and deserves more explanation. A transmitter continuously measuring liquid
+level will produce an output signal that varies over time with the measured process variable. A
+“healthy” transmitter should therefore exhibit a continuously changing output signal, proportional
+to the degree of change in the process. Discrete process switches, in contrast to transmitters, provide
+no indication of “healthy” operation. The only time a process switch should ever change states is
+when its trip limit is reached, which in the case of a safety shutdown sensor indicates a dangerous
+(rare) condition. A process switch showing a “normal” process variable may indeed be functional
+and indicating properly, but it might also be failed and incapable of registering a dangerous condition
+should one arise – there is no way to tell by monitoring its un-changing status. The continuously
+varying output of a process transmitter therefore serves as an indicator41 of proper function.
+
+
+
+
+  41 Of course, the presence of some variation in a transmitter’s output over time is no guarantee of proper operation.
+
+Some failures may cause a transmitter to output a randomly “walking” signal when in fact it is not registering the
+process at all. However, being able to measure the continuous output of a process transmitter provides the instrument
+technician with far more data than is available with a discrete process switch. A safety transmitter’s output signal
+may be correlated against the output signal of another transmitter measuring the same process variable, perhaps even
+the transmitter used in the regulatory control loop. If two transmitters measuring the same process variable agree
+closely with one another over time, chances are extremely good are both functioning properly.

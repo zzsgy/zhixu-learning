@@ -1,0 +1,46 @@
+2530                                        CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+this control system every time the combined flow rate of the three ingredients increases or decreases.
+
+   Let us now change the control system strategy from feedback to feedforward. It is clear what
+the loads are in this process: the three ingredient flows entering the vessel. If we measure and sum
+these three flow rates13 , then use the total incoming flow signal as a setpoint for the discharge flow
+controller, the outlet flow should (ideally) match the inlet flow, resulting in a constant liquid level.
+Being a purely feedforward control system, there is no level transmitter (LT) any more, just flow
+transmitters measuring the three loads:
+
+
+               Pure feedforward control
+                                                                           FT
+
+                                       WA                                                           A
+                                 Σ
+                        Qtotal               WB
+                                      FY                                   FT
+
+                                       WC                                                           B
+
+                                                                           FT
+                                                  Moto
+                                                   r                                                C
+
+
+
+
+                  SP
+                                 PV
+                       FC
+                                                         Mixing agitator
+                        Output
+
+
+                                       FT
+
+
+
+    If all flow transmitter calibrations are perfect, the summing of flow rates flawless, and the
+flow controller’s tuning robust, this level control system should control liquid level in the vessel
+by proactive effort (“thinking ahead”) rather than reactive effort (“after the fact”). Any change
+  13 The device or computer function performing the summation is shown in the P&ID as a bubble with “FY” as the
+
+label. The letter “F” denotes Flow, while the letter “Y” denotes a signal relay or transducer.

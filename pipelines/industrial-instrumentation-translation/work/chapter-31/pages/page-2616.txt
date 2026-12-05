@@ -1,0 +1,33 @@
+31.8. TECHNIQUES FOR ANALYZING CONTROL STRATEGIES                                                 2589
+
+31.8        Techniques for analyzing control strategies
+Control strategies such as cascade, ratio, feedforward, and those containing limit and selector
+functions can be quite daunting to analyze, especially for students new to the subject. As a teacher,
+I have seen first-hand where students tend to get confused on these topics, and have seen how certain
+problem-solving techniques work well to overcome these conceptual barriers. This section explores
+some of these techniques and the reasons why they work.
+
+31.8.1      Explicitly denoting controller actions
+The direction of action for a loop controller – either direct or reverse – at first seems like a very
+simple concept. It certainly is fundamental to the comprehension of any control strategy containing
+PID loop controllers, but this seemingly simple concept harbors an easy-to-overlook fact causing
+much confusion for students as they begin to analyze any control strategy where a loop controller
+receives a remote setpoint signal from some other device, most notably in cascade and ratio control
+strategies.
+    A direct-acting loop controller is defined as one where the output signal increases as the process
+variable signal increases. A reverse-acting controller is defined as one where the output signal
+decreases as the process variable signal increases. Both types of action are shown here:
+
+
+
+              Direct-acting controller                          Reverse-acting controller
+
+       PV                                Output           PV                             Output
+                    Proportional                                       Proportional
+                     controller                                         controller
+
+
+
+
+                        SP                                                 SP
+          Output = Gain(PV - SP) + Bias                      Output = Gain (SP - PV) + Bias

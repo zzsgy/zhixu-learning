@@ -1,0 +1,53 @@
+2474                      CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+     • Dead time requires a reduction of all PID constants below what would normally work
+
+    Once you have determined the basic character of the process, and understand from that
+characterization what the needs of the process will be regarding P, I, and/or D control actions,
+you may “experiment” with different tuning values of P, I, and D until you find a combination
+yielding robust control.
+
+30.4.3          Recognizing an over-tuned controller by phase shift
+When performing heuristic tuning of a PID controller, it is important to be able to identify a
+condition where one or more of the “actions” (P, I, or D) is configured too aggressively for the
+process. The characteristic indication of over-tuning is the presence of sinusoidal oscillations. At
+best, this means damped oscillations following a sudden setpoint or load change. At worst, this
+means oscillations that never decay:
+
+
+                        Damped oscillations                           Undamped oscillations
+     100                                                 100
+     95                                                  95
+     90                                                  90
+     85                                                  85
+     80                                                  80
+     75
+                   PV                                    75
+                                                                     PV
+     70                                                  70
+     65    SP                                            65    SP
+     60                                                  60
+     55                                                  55
+ %   50                                              %   50
+     45                                                  45
+     40                                                  40
+     35                                                  35
+     30                                                  30
+     25                                                  25
+     20                                                  20
+     15                                                  15
+     10                                                  10
+      5                                                   5
+      0                                                   0
+
+                              Time                                          Time
+
+
+    At this point, the question is: which action of the controller is causing this oscillation? We know
+all three actions (P, I, and D) are fully capable of causing process oscillation if set too aggressive,
+so in the lack of clarifying information it could be any of them (or some combination!).
+    One clue is the trend of the controller’s output compared with the trend of the process variable
+(PV). Modern digital control systems all have the ability to trend manipulated variables as well as
+process variables, allowing personnel to monitor exactly how a loop controller is managing a process.
+If we compare the two trends, we may examine the phase shift between PV and output of a loop
+controller to discern what it’s dominant action is.

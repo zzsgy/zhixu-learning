@@ -1,0 +1,49 @@
+22.4. VELOCITY-BASED FLOWMETERS                                                                   1669
+
+totalizer. This design is often used when the purpose of the flowmeter is to track total fuel gas
+consumption (e.g. natural gas used by a commercial or industrial facility) for billing.
+    In an electronic turbine flowmeter, volumetric flow is directly and linearly proportional to pickup
+coil output frequency. We may express this relationship in the form of an equation:
+
+                                                 f = kQ
+Where,
+  f = Frequency of output signal (Hz, equivalent to pulses per second)
+  Q = Volumetric flow rate (e.g. gallons per second)
+  k = “K” factor of the turbine element (e.g. pulses per gallon)
+
+   Dimensional analysis confirms the validity of this equation. Using units of GPS (gallons per
+second) and pulses per gallon, we see that the product of these two quantities is indeed pulses per
+second (equivalent to cycles per second, or Hz):
+                                                         
+                                      Pulses     Pulses gal
+                                              =
+                                        s         gal      s
+    Using algebra to solve for flow (Q), we see that it is the quotient of frequency and k factor that
+yields a volumetric flow rate for a turbine flowmeter:
+                                                  f
+                                                 Q=
+                                                  k
+   The inherent linearity of a turbine flowmeter is a tremendous advantage over nonlinear flow
+elements such as venturi tubes and orifice plates because this linearity results in a much greater
+turndown ratio for accurate flow measurement. Contrasted against common orifice-type meters
+which are usually limited to turndown ratios of 4:1 at best, turbine meters commonly exceed
+turndown ratios of 10:1.
+
+   If pickup signal frequency directly represents volumetric flow rate, then the total number of pulses
+accumulated in any given time span will represent the amount of fluid volume (V ) passed through
+the turbine meter over that same time span. We may express this algebraically as the product of
+average flow rate (Q), average frequency (f ), k factor, and time:
+
+                                                     ft
+                                               V = Qt =
+                                                      k
+    A more sophisticated way of calculating total volume passed through a turbine meter requires
+calculus, representing change in volume as the time-integral of instantaneous signal frequency and
+k factor over a period of time from t = 0 to t = T :
+                                  Z T                              Z T
+                                                                         f
+                           ∆V =         Q dt       or       ∆V =           dt
+                                   0                                0    k
+   We may achieve approximately the same result simply by using a digital counter circuit to
+totalize pulses output by the pickup coil and a microprocessor to calculate volume in whatever unit
+of measurement we deem appropriate.

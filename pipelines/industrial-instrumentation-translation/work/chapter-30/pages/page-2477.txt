@@ -1,0 +1,23 @@
+2450                   CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+because it effectively blinds22 the controller from “seeing” the time delays inherent to the process.
+
+    All digital instruments exhibit dead time due to the nature of their operation: processing signals
+over discrete time periods. Usually, the amount of dead time seen in a modern digital instrument is
+too short to be of any consequence, but there are some special cases meriting attention. Perhaps the
+most serious case is the example of wireless transmitters, using radio waves to communicate process
+information back to a host system. In order to maximize battery life, a wireless transmitter must
+transmit its data sparingly. Update times (i.e. dead time) measured in minutes are not uncommon
+for battery-powered wireless process transmitters.
+
+
+
+
+  22 An interesting analogy is that of a narcoleptic human operator manually controlling a process with a lot of dead
+
+time. If we imagine this person helplessly falling asleep at periodic intervals, then waking up to re-check the process
+variable and make another valve adjustment before falling asleep again, we see that the dead time of the process
+disappears from the perspective of the operator. The operator never realizes the process even has dead time, because
+they don’t remain awake long enough to notice. So long as the poor operator’s narcolepsy occurs at just the right
+intervals (i.e. not too short so as to notice dead time, and not too long so as to miss important changes in setpoint
+or load), good control of the process is possible.

@@ -1,0 +1,35 @@
+2424                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+with a lag time: it races away from the horizontal, while a self-regulating process variable draws
+closer and closer to the horizontal over time.
+    The “SegwayT M ” personal transport device is a practical example of an inverted pendulum,
+with wheel motion controlled by a computer attempting to maintain the body of the vehicle in a
+vertical position. As the human rider leans forward, it causes the controller to spin the wheels with
+just the right amount of acceleration to maintain balance. There are many examples of runaway
+processes in motion-control applications, especially automated controls for vertical-flight vehicles
+such as helicopters and vectored-thrust aircraft such as the Harrier military fighter jet.
+    Some chemical reaction processes are runaway as well, especially exothermic (heat-releasing)
+reactions. Most chemical reactions increase in rate as temperature rises, and so exothermic reactions
+tend to accelerate with time (either becoming hotter or becoming colder) unless checked by some
+external influence. This poses a significant challenge to process control, as many exothermic reactions
+used to manufacture products must be temperature-controlled to ensure efficient production of the
+desired product. Off-temperature chemical reactions may not “favor” production of the desired
+products, producing unwanted byproducts and/or failing to efficiently consume the reactants.
+Furthermore, safety concerns usually surround exothermic chemical reactions, as no one wants their
+process to melt down or explode.
+    What makes a runaway process behave as it does is internal positive feedback. In the case
+of the inverted pendulum, gravity works to pull an off-center pendulum even farther off center,
+accelerating it until it falls down completely. In the case of exothermic chemical reactions, the direct
+relationship between temperature and reaction rate forms a positive feedback loop: the hotter the
+reaction, the faster it proceeds, releasing even more heat, making it even hotter. It should be noted
+that endothermic chemical reactions (absorbing heat rather than releasing heat) tend to be self-
+regulating for the exact same reason exothermic reactions tend to be runaway: reaction rate usually
+has a positive correlation with reaction temperature.
+    It is easy to demonstrate for yourself how challenging a runaway process can be to control.
+Simply try to balance a long stick vertically in the palm of your hand. You will find that the only
+way to maintain stability is to react swiftly to any changes in the stick’s angle – essentially applying
+a healthy dose of derivative control action to counteract any motion from vertical.
+    Fortunately, runaway processes are less common in the process industries. I say “fortunately”
+because these processes are notoriously difficult to control and usually pose more danger than
+inherently self-regulating processes. Many runaway processes are also nonlinear, making their
+behavior less intuitive to human operators.

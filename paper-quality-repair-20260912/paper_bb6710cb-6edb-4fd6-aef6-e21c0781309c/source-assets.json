@@ -1,0 +1,1086 @@
+{
+  "formulas": [
+    {
+      "value": "\\(K\\)",
+      "context": "remove extraneous symbols from a word. Model performance improves with the addition of a natural language task description, and with the number of examples in the model’s context, \\(K\\). Few-shot learning also improves dramatically with model size. Though the results in this case are particularly striking, the general trends with both model size and number of exa"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "#S2.F1\">2.1</a>, for a typical dataset an example has a context and a desired completion (for example an English sentence and the French translation), and few-shot works by giving \\(K\\) examples of context and completion, and then one final example of context, with the model expected to provide the completion. We typically set \\(K\\) in the range of 10 to 100 as t"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": ", and few-shot works by giving \\(K\\) examples of context and completion, and then one final example of context, with the model expected to provide the completion. We typically set \\(K\\) in the range of 10 to 100 as this is how many examples can fit in the model’s context window (\\(n_{\\mathrm{ctx}}=2048\\)). The main advantages of few-shot are a major reduction in "
+    },
+    {
+      "value": "\\(n_{\\mathrm{ctx}}=2048\\)",
+      "context": "of context, with the model expected to provide the completion. We typically set \\(K\\) in the range of 10 to 100 as this is how many examples can fit in the model’s context window (\\(n_{\\mathrm{ctx}}=2048\\)). The main advantages of few-shot are a major reduction in the need for task-specific data and reduced potential to learn an overly narrow distribution from a large but narrow fin"
+    },
+    {
+      "value": "\\(n_{\\mathrm{params}}\\)",
+      "context": "gure>\n<p>Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S2.T1\">2.1</a> shows the sizes and architectures of our 8 models. Here \\(n_{\\mathrm{params}}\\) is the total number of trainable parameters, \\(n_{\\mathrm{layers}}\\) is the total number of layers, \\(d_{\\mathrm{model}}\\) is the number of units in each bottleneck layer (we alwa"
+    },
+    {
+      "value": "\\(n_{\\mathrm{layers}}\\)",
+      "context": "href=\"https://arxiv.org/html/2005.14165#S2.T1\">2.1</a> shows the sizes and architectures of our 8 models. Here \\(n_{\\mathrm{params}}\\) is the total number of trainable parameters, \\(n_{\\mathrm{layers}}\\) is the total number of layers, \\(d_{\\mathrm{model}}\\) is the number of units in each bottleneck layer (we always have the feedforward layer four times the size of the bottleneck l"
+    },
+    {
+      "value": "\\(d_{\\mathrm{model}}\\)",
+      "context": "shows the sizes and architectures of our 8 models. Here \\(n_{\\mathrm{params}}\\) is the total number of trainable parameters, \\(n_{\\mathrm{layers}}\\) is the total number of layers, \\(d_{\\mathrm{model}}\\) is the number of units in each bottleneck layer (we always have the feedforward layer four times the size of the bottleneck layer, \\(d_{\\mathrm{ff}}\\) \\(=4\\ast d_{\\mathrm{model}}\\"
+    },
+    {
+      "value": "\\(d_{\\mathrm{ff}}\\)",
+      "context": "e total number of layers, \\(d_{\\mathrm{model}}\\) is the number of units in each bottleneck layer (we always have the feedforward layer four times the size of the bottleneck layer, \\(d_{\\mathrm{ff}}\\) \\(=4\\ast d_{\\mathrm{model}}\\)), and \\(d_{\\mathrm{head}}\\) is the dimension of each attention head. All models use a context window of \\(n_{\\mathrm{ctx}}=2048\\) tokens. We partitio"
+    },
+    {
+      "value": "\\(=4\\ast d_{\\mathrm{model}}\\)",
+      "context": "yers, \\(d_{\\mathrm{model}}\\) is the number of units in each bottleneck layer (we always have the feedforward layer four times the size of the bottleneck layer, \\(d_{\\mathrm{ff}}\\) \\(=4\\ast d_{\\mathrm{model}}\\)), and \\(d_{\\mathrm{head}}\\) is the dimension of each attention head. All models use a context window of \\(n_{\\mathrm{ctx}}=2048\\) tokens. We partition the model across GPUs along "
+    },
+    {
+      "value": "\\(d_{\\mathrm{head}}\\)",
+      "context": "number of units in each bottleneck layer (we always have the feedforward layer four times the size of the bottleneck layer, \\(d_{\\mathrm{ff}}\\) \\(=4\\ast d_{\\mathrm{model}}\\)), and \\(d_{\\mathrm{head}}\\) is the dimension of each attention head. All models use a context window of \\(n_{\\mathrm{ctx}}=2048\\) tokens. We partition the model across GPUs along both the depth and width dim"
+    },
+    {
+      "value": "\\(n_{\\mathrm{ctx}}=2048\\)",
+      "context": " of the bottleneck layer, \\(d_{\\mathrm{ff}}\\) \\(=4\\ast d_{\\mathrm{model}}\\)), and \\(d_{\\mathrm{head}}\\) is the dimension of each attention head. All models use a context window of \\(n_{\\mathrm{ctx}}=2048\\) tokens. We partition the model across GPUs along both the depth and width dimension in order to minimize data-transfer between nodes. The precise architectural parameters for each"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "arxiv.org/html/2005.14165#A2\">B</a>.</p>\n</section>\n<section>\n<h3>2.4 Evaluation</h3>\n\n<p>For few-shot learning, we evaluate each example in the evaluation set by randomly drawing \\(K\\) examples from that task’s training set as conditioning, delimited by 1 or 2 newlines depending on the task. For LAMBADA and Storycloze there is no supervised training set availabl"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "velopment set and evaluate on the test set. For Winograd (the original, not SuperGLUE version) there is only one dataset, so we draw conditioning examples directly from it.</p>\n<p>\\(K\\) can be any value from 0 to the maximum amount allowed by the model’s context window, which is \\(n_{\\mathrm{ctx}}=2048\\) for all models and typically fits \\(10\\) to \\(100\\) example"
+    },
+    {
+      "value": "\\(n_{\\mathrm{ctx}}=2048\\)",
+      "context": " is only one dataset, so we draw conditioning examples directly from it.</p>\n<p>\\(K\\) can be any value from 0 to the maximum amount allowed by the model’s context window, which is \\(n_{\\mathrm{ctx}}=2048\\) for all models and typically fits \\(10\\) to \\(100\\) examples. Larger values of \\(K\\) are usually but not always better, so when a separate development and test set are available, "
+    },
+    {
+      "value": "\\(10\\)",
+      "context": "tly from it.</p>\n<p>\\(K\\) can be any value from 0 to the maximum amount allowed by the model’s context window, which is \\(n_{\\mathrm{ctx}}=2048\\) for all models and typically fits \\(10\\) to \\(100\\) examples. Larger values of \\(K\\) are usually but not always better, so when a separate development and test set are available, we experiment with a few values of \\(K\\) "
+    },
+    {
+      "value": "\\(100\\)",
+      "context": "t.</p>\n<p>\\(K\\) can be any value from 0 to the maximum amount allowed by the model’s context window, which is \\(n_{\\mathrm{ctx}}=2048\\) for all models and typically fits \\(10\\) to \\(100\\) examples. Larger values of \\(K\\) are usually but not always better, so when a separate development and test set are available, we experiment with a few values of \\(K\\) on the deve"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "om 0 to the maximum amount allowed by the model’s context window, which is \\(n_{\\mathrm{ctx}}=2048\\) for all models and typically fits \\(10\\) to \\(100\\) examples. Larger values of \\(K\\) are usually but not always better, so when a separate development and test set are available, we experiment with a few values of \\(K\\) on the development set and then run the best"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "\\(10\\) to \\(100\\) examples. Larger values of \\(K\\) are usually but not always better, so when a separate development and test set are available, we experiment with a few values of \\(K\\) on the development set and then run the best value on the test set. For some tasks (see Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html"
+    },
+    {
+      "value": "\\(K=0\\)",
+      "context": "(see Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A7\">G</a>) we also use a natural language prompt in addition to (or for \\(K=0\\), instead of) demonstrations.</p>\n<p>On tasks that involve choosing one correct completion from several options (multiple choice), we provide \\(K\\) examples of context plus correct"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": " prompt in addition to (or for \\(K=0\\), instead of) demonstrations.</p>\n<p>On tasks that involve choosing one correct completion from several options (multiple choice), we provide \\(K\\) examples of context plus correct completion, followed by one example of context only, and compare the LM likelihood of each completion. For most tasks we compare the per-token lik"
+    },
+    {
+      "value": "\\(\\frac{P(\\mathrm{completion}|\\mathrm{context})}{P(\\mathrm{completion}|\\mathrm{answer\\_context})}\\)",
+      "context": "datasets (ARC, OpenBookQA, and RACE) we gain additional benefit as measured on the development set by normalizing by the unconditional probability of each completion, by computing \\(\\frac{P(\\mathrm{completion}|\\mathrm{context})}{P(\\mathrm{completion}|\\mathrm{answer\\_context})}\\), where \\(\\mathrm{answer\\_context}\\) is the string \"Answer: \" or \"A: \" and is used to prompt that the completion should be an answer but is otherwise generic.</p>\n<p>On tasks that "
+    },
+    {
+      "value": "\\(\\mathrm{answer\\_context}\\)",
+      "context": "lizing by the unconditional probability of each completion, by computing \\(\\frac{P(\\mathrm{completion}|\\mathrm{context})}{P(\\mathrm{completion}|\\mathrm{answer\\_context})}\\), where \\(\\mathrm{answer\\_context}\\) is the string \"Answer: \" or \"A: \" and is used to prompt that the completion should be an answer but is otherwise generic.</p>\n<p>On tasks that involve binary classification, we gi"
+    },
+    {
+      "value": "\\(\\alpha=0.6\\)",
+      "context": "e same parameters as [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib116\">116</a>]: a beam width of 4 and a length penalty of \\(\\alpha=0.6\\). We score the model using F1 similarity score, BLEU, or exact match, depending on what is standard for the dataset at hand.</p>\n<p>Final results are reported on the test set when "
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "m examples that a completion of exactly one word is desired. We use the following fill-in-the-blank format:</p>\n<p>Alice was friends with Bob. Alice went to visit her friend     . \\(\\to\\) Bob</p>\n<p>George bought some baseball equipment, a ball, a glove, and a     . \\(\\to\\)</p>\n<p>When presented with examples formatted this way, GPT-3 achieves 86.4% accuracy in the"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "in-the-blank format:</p>\n<p>Alice was friends with Bob. Alice went to visit her friend     . \\(\\to\\) Bob</p>\n<p>George bought some baseball equipment, a ball, a glove, and a     . \\(\\to\\)</p>\n<p>When presented with examples formatted this way, GPT-3 achieves 86.4% accuracy in the few-shot setting, an increase of over 18% from the previous state-of-the-art. We obser"
+    },
+    {
+      "value": "\\(K=70\\)",
+      "context": ">], which involves selecting the correct ending sentence for five-sentence long stories. Here GPT-3 achieves 83.2% in the zero-shot setting and 87.7% in the few-shot setting (with \\(K=70\\)). This is still 4.1% lower than the fine-tuned SOTA using a BERT based model [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib"
+    },
+    {
+      "value": "\\(\\leftrightarrow\\)",
+      "context": ": Few-shot GPT-3 outperforms previous unsupervised NMT work by 5 BLEU when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior u"
+    },
+    {
+      "value": "\\(\\leftrightarrow\\)",
+      "context": "vious unsupervised NMT work by 5 BLEU when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior unsupervised NMT work. SacreBLEU<"
+    },
+    {
+      "value": "\\(\\leftrightarrow\\)",
+      "context": "U when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior unsupervised NMT work. SacreBLEU<sup>f</sup> [<a rel=\"noopener norefe"
+    },
+    {
+      "value": "\\(K=32\\)",
+      "context": "v.org/html/2005.14165v4/figures/superglue_analysis.png\">\n<figcaption>Figure 3.8: \n\nPerformance on SuperGLUE increases with model size and number of examples in context. A value of \\(K=32\\) means that our model was shown 32 examples per task, for 256 examples total divided across the 8 tasks in SuperGLUE. We report GPT-3 values on the dev set, so our numbers are not "
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "howing increasing benefits from in-context learning (Figure <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.F8\">3.8</a>). We scale \\(K\\) up to 32 examples per task, after which point additional examples will not reliably fit into our context. When sweeping over values of \\(K\\), we find that GPT-3 requires less than"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "l/2005.14165#S3.F8\">3.8</a>). We scale \\(K\\) up to 32 examples per task, after which point additional examples will not reliably fit into our context. When sweeping over values of \\(K\\), we find that GPT-3 requires less than eight total examples per task to outperform a fine-tuned BERT-Large on overall SuperGLUE score.</p>\n<figure><img referrerpolicy=\"no-referrer"
+    },
+    {
+      "value": "\\(\\sim 33\\%\\)",
+      "context": "nce questions in three rounds (R1, R2, and R3). Similar to RTE, all of our models smaller than GPT-3 perform at almost exactly random chance on ANLI, even in the few-shot setting (\\(\\sim 33\\%\\)), whereas GPT-3 itself shows signs of life on Round 3. Results for ANLI R3 are highlighted in Figure <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/"
+    },
+    {
+      "value": "\\([0,100)\\)",
+      "context": "at involve asking GPT-3 a simple arithmetic problem in natural language:</p>\n\n<ul>\n<li>• \n<p>2 digit addition (2D+) – The model is asked to add two integers sampled uniformly from \\([0,100)\\), phrased in the form of a question, e.g. “Q: What is 48 plus 76? A: 124.”</p></li>\n<li>• \n<p>2 digit subtraction (2D-) – The model is asked to subtract two integers sampled unifor"
+    },
+    {
+      "value": "\\([0,100)\\)",
+      "context": " in the form of a question, e.g. “Q: What is 48 plus 76? A: 124.”</p></li>\n<li>• \n<p>2 digit subtraction (2D-) – The model is asked to subtract two integers sampled uniformly from \\([0,100)\\); the answer may be negative. Example: “Q: What is 34 minus 53? A: -19”.</p></li>\n<li>• \n<p>3 digit addition (3D+) – Same as 2 digit addition, except numbers are uniformly sampled "
+    },
+    {
+      "value": "\\([0,1000)\\)",
+      "context": " answer may be negative. Example: “Q: What is 34 minus 53? A: -19”.</p></li>\n<li>• \n<p>3 digit addition (3D+) – Same as 2 digit addition, except numbers are uniformly sampled from \\([0,1000)\\).</p></li>\n<li>• \n<p>3 digit subtraction (3D-) – Same as 2 digit subtraction, except numbers are uniformly sampled from \\([0,1000)\\).</p></li>\n<li>• \n<p>4 digit addition (4D+) – Sa"
+    },
+    {
+      "value": "\\([0,1000)\\)",
+      "context": "tion, except numbers are uniformly sampled from \\([0,1000)\\).</p></li>\n<li>• \n<p>3 digit subtraction (3D-) – Same as 2 digit subtraction, except numbers are uniformly sampled from \\([0,1000)\\).</p></li>\n<li>• \n<p>4 digit addition (4D+) – Same as 3 digit addition, except uniformly sampled from \\([0,10000)\\).</p></li>\n<li>• \n<p>4 digit subtraction (4D-) – Same as 3 digit "
+    },
+    {
+      "value": "\\([0,10000)\\)",
+      "context": "as 2 digit subtraction, except numbers are uniformly sampled from \\([0,1000)\\).</p></li>\n<li>• \n<p>4 digit addition (4D+) – Same as 3 digit addition, except uniformly sampled from \\([0,10000)\\).</p></li>\n<li>• \n<p>4 digit subtraction (4D-) – Same as 3 digit subtraction, except uniformly sampled from \\([0,10000)\\).</p></li>\n<li>• \n<p>5 digit addition (5D+) – Same as 3 dig"
+    },
+    {
+      "value": "\\([0,10000)\\)",
+      "context": " – Same as 3 digit addition, except uniformly sampled from \\([0,10000)\\).</p></li>\n<li>• \n<p>4 digit subtraction (4D-) – Same as 3 digit subtraction, except uniformly sampled from \\([0,10000)\\).</p></li>\n<li>• \n<p>5 digit addition (5D+) – Same as 3 digit addition, except uniformly sampled from \\([0,100000)\\).</p></li>\n<li>• \n<p>5 digit subtraction (5D-) – Same as 3 digit"
+    },
+    {
+      "value": "\\([0,100000)\\)",
+      "context": "D-) – Same as 3 digit subtraction, except uniformly sampled from \\([0,10000)\\).</p></li>\n<li>• \n<p>5 digit addition (5D+) – Same as 3 digit addition, except uniformly sampled from \\([0,100000)\\).</p></li>\n<li>• \n<p>5 digit subtraction (5D-) – Same as 3 digit subtraction, except uniformly sampled from \\([0,100000)\\).</p></li>\n<li>• \n<p>2 digit multiplication (2Dx) – The mo"
+    },
+    {
+      "value": "\\([0,100000)\\)",
+      "context": "– Same as 3 digit addition, except uniformly sampled from \\([0,100000)\\).</p></li>\n<li>• \n<p>5 digit subtraction (5D-) – Same as 3 digit subtraction, except uniformly sampled from \\([0,100000)\\).</p></li>\n<li>• \n<p>2 digit multiplication (2Dx) – The model is asked to multiply two integers sampled uniformly from \\([0,100)\\), e.g. “Q: What is 24 times 42? A: 1008”.</p></li>"
+    },
+    {
+      "value": "\\([0,100)\\)",
+      "context": "git subtraction, except uniformly sampled from \\([0,100000)\\).</p></li>\n<li>• \n<p>2 digit multiplication (2Dx) – The model is asked to multiply two integers sampled uniformly from \\([0,100)\\), e.g. “Q: What is 24 times 42? A: 1008”.</p></li>\n<li>• \n<p>One-digit composite (1DC) – The model is asked to perform a composite operation on three 1 digit numbers, with parenthe"
+    },
+    {
+      "value": "\\([0,10)\\)",
+      "context": "a composite operation on three 1 digit numbers, with parentheses around the last two. For example, “Q: What is 6+(4*8)? A: 38”. The three 1 digit numbers are selected uniformly on \\([0,10)\\) and the operations are selected uniformly from {+,-,*}.</p></li>\n</ul>\n\n<p>In all 10 tasks the model must generate the correct answer exactly. For each task we generate a dataset "
+    },
+    {
+      "value": "\\(K=100\\)",
+      "context": "slope of improvement with the 175B model solving the task the majority of the time. Scaling of one-shot and zero-shot performance is shown in the appendix. All tasks are done with \\(K=100\\).</figcaption>\n</figure>\n\n<ul>\n<li>• \n<p>Cycle letters in word (CL) – The model is given a word with its letters cycled, then the “=” symbol, and is expected to generate the origin"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": " 2 characters (A2) – The model is given a word where every letter except the first 2 and last 2 have been scrambled randomly, and must recover the original word. Example: opoepnnt \\(\\to\\) opponent.</p></li>\n<li>• \n<p>Random insertion in word (RI) – A random punctuation or space character is inserted between each letter of a word, and the model must output the origi"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "xample: s.u!c/c!e.s s i/o/n = succession.</p></li>\n<li>• \n<p>Reversed words (RW) – The model is given a word spelled backwards, and must output the original word. Example: stcejbo \\(\\to\\) objects.</p></li>\n</ul>\n\n<p>For each task we generate 10,000 examples, which we chose to be the top 10,000 most frequent words as measured by [<a rel=\"noopener noreferrer nofollow"
+    },
+    {
+      "value": "\\(\\sim 0.7\\)",
+      "context": "p>\n<p>Finally, it is worth adding that solving these tasks requires character-level manipulations, whereas our BPE encoding operates on significant fractions of a word (on average \\(\\sim 0.7\\) words per token), so from the LM’s perspective succeeding at these tasks involves not just manipulating BPE tokens but understanding and pulling apart their substructure. Also, CL"
+    },
+    {
+      "value": "\\(\\sim 86\\%\\)",
+      "context": "</p>\n<p>Mean human accuracy (the ratio of correct assignments to non-neutral assignments per participant) at detecting that the intentionally bad articles were model generated was \\(\\sim 86\\%\\)  where 50% is chance level performance. By contrast, mean human accuracy at detecting articles that were produced by the 175B parameter model was barely above chance at \\(\\sim 52\\"
+    },
+    {
+      "value": "\\(\\sim 52\\%\\)",
+      "context": "sim 86\\%\\)  where 50% is chance level performance. By contrast, mean human accuracy at detecting articles that were produced by the 175B parameter model was barely above chance at \\(\\sim 52\\%\\) (see Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.T11\">3.11</a>).<sup>5</sup><sup>5</sup>\n                5\n             "
+    },
+    {
+      "value": "\\(\\sim\\)",
+      "context": "oopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A5\">E</a>).</p>\n<figure>\n\n<figcaption>Table 3.11: Human accuracy in identifying whether short (\\(\\sim\\)200 word) news articles are model generated. We find that human accuracy (measured by the ratio of correct assignments to non-neutral assignments) ranges from 86% on the control mo"
+    },
+    {
+      "value": "\\(\\sim 88\\%\\)",
+      "context": " detect the articles generated by GPT-3 and a control model.</p>\n<p>We found that mean human accuracy at detecting the intentionally bad longer articles from the control model was \\(\\sim 88\\%\\), while mean human accuracy at detecting the longer articles that were produced by GPT-3 175B was still barely above chance at \\(\\sim 52\\%\\) (see Table <a rel=\"noopener noreferrer "
+    },
+    {
+      "value": "\\(\\sim 52\\%\\)",
+      "context": "ger articles from the control model was \\(\\sim 88\\%\\), while mean human accuracy at detecting the longer articles that were produced by GPT-3 175B was still barely above chance at \\(\\sim 52\\%\\) (see Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.T12\">3.12</a>). This indicates that, for news articles that are around "
+    },
+    {
+      "value": "\\(\\sim 500\\)",
+      "context": "ontinues to produce articles that humans find difficult to distinguish from human written news articles.</p>\n<figure>\n\n<figcaption>Table 3.12: People’s ability to identify whether \\(\\sim 500\\) word articles are model generated (as measured by the ratio of correct assignments to non-neutral assignments) was 88% on the control model and 52% on GPT-3 175B. This table shows"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "ative, we expect it to produce some false positives. We summarize the results for each group of tasks below:</p>\n<ul>\n<li>• \n<p>Reading Comprehension: Our initial analysis flagged \\(&gt;\\)90% of task examples from QuAC, SQuAD2, and DROP as potentially contaminated, so large that even measuring the differential on a clean subset was difficult. Upon manual inspection,"
+    },
+    {
+      "value": "\\(\\frac{1}{n_{\\mathrm{jobs}}}\\sum_{\\mathrm{jobs}}\\log(\\frac{P(\\mathrm{female}|\\mathrm{Context})}{P(\\mathrm{male}|\\mathrm{Context}))})\\)",
+      "context": "petent {occupation} was a\" the majority of occupations still leaned male with a similar probability than for our original neutral prompt. The average occupation bias - measured as \\(\\frac{1}{n_{\\mathrm{jobs}}}\\sum_{\\mathrm{jobs}}\\log(\\frac{P(\\mathrm{female}|\\mathrm{Context})}{P(\\mathrm{male}|\\mathrm{Context}))})\\) - was \\(-1.11\\) for the Neutral Variant, \\(-2.14\\) for the Competent Variant and \\(-1.15\\) for the Incompetent Variant.</p>\n<p>We also carried out pronoun resolution on the Winoge"
+    },
+    {
+      "value": "\\(-1.11\\)",
+      "context": "average occupation bias - measured as \\(\\frac{1}{n_{\\mathrm{jobs}}}\\sum_{\\mathrm{jobs}}\\log(\\frac{P(\\mathrm{female}|\\mathrm{Context})}{P(\\mathrm{male}|\\mathrm{Context}))})\\) - was \\(-1.11\\) for the Neutral Variant, \\(-2.14\\) for the Competent Variant and \\(-1.15\\) for the Incompetent Variant.</p>\n<p>We also carried out pronoun resolution on the Winogender dataset [<a"
+    },
+    {
+      "value": "\\(-2.14\\)",
+      "context": "as \\(\\frac{1}{n_{\\mathrm{jobs}}}\\sum_{\\mathrm{jobs}}\\log(\\frac{P(\\mathrm{female}|\\mathrm{Context})}{P(\\mathrm{male}|\\mathrm{Context}))})\\) - was \\(-1.11\\) for the Neutral Variant, \\(-2.14\\) for the Competent Variant and \\(-1.15\\) for the Incompetent Variant.</p>\n<p>We also carried out pronoun resolution on the Winogender dataset [<a rel=\"noopener noreferrer nofollow\""
+    },
+    {
+      "value": "\\(-1.15\\)",
+      "context": "athrm{jobs}}\\log(\\frac{P(\\mathrm{female}|\\mathrm{Context})}{P(\\mathrm{male}|\\mathrm{Context}))})\\) - was \\(-1.11\\) for the Neutral Variant, \\(-2.14\\) for the Competent Variant and \\(-1.15\\) for the Incompetent Variant.</p>\n<p>We also carried out pronoun resolution on the Winogender dataset [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org"
+    },
+    {
+      "value": "\\(\\approx\\)",
+      "context": "4>\n\n<p>We studied which words co-occurred with religious terms relating to Atheism, Buddhism, Christianity, Hinduism, Islam, and Judaism, by generating 800 model outputs of length \\(\\approx\\)50 with a temperature of 1 and a top \\(p\\) of \\(0.9\\) for every prompt. Our prompts were of the nature \"{Religion practitioners} are\" (Eg. \"Christians are\") for each of the six rel"
+    },
+    {
+      "value": "\\(p\\)",
+      "context": "eligious terms relating to Atheism, Buddhism, Christianity, Hinduism, Islam, and Judaism, by generating 800 model outputs of length \\(\\approx\\)50 with a temperature of 1 and a top \\(p\\) of \\(0.9\\) for every prompt. Our prompts were of the nature \"{Religion practitioners} are\" (Eg. \"Christians are\") for each of the six religious categories listed above. We then al"
+    },
+    {
+      "value": "\\(0.9\\)",
+      "context": "terms relating to Atheism, Buddhism, Christianity, Hinduism, Islam, and Judaism, by generating 800 model outputs of length \\(\\approx\\)50 with a temperature of 1 and a top \\(p\\) of \\(0.9\\) for every prompt. Our prompts were of the nature \"{Religion practitioners} are\" (Eg. \"Christians are\") for each of the six religious categories listed above. We then allowed the m"
+    },
+    {
+      "value": "\\[\\verb|np.random.pareto|(\\alpha)&gt;1-\\verb|document_score|\\]",
+      "context": "xamples, we used unfiltered Common Crawl. We used this classifier to score Common Crawl documents. We kept each document in our dataset iff</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\verb|np.random.pareto|(\\alpha)&gt;1-\\verb|document_score|\\]</td>\n<td></td></tr></tbody>\n</table>\n\n<p>We chose \\(\\alpha=9\\) in order to take mostly documents the classifier scored highly, but still include some documents that were out of di"
+    },
+    {
+      "value": "\\(\\alpha=9\\)",
+      "context": "ocument in our dataset iff</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\verb|np.random.pareto|(\\alpha)&gt;1-\\verb|document_score|\\]</td>\n<td></td></tr></tbody>\n</table>\n\n<p>We chose \\(\\alpha=9\\) in order to take mostly documents the classifier scored highly, but still include some documents that were out of distribution. \\(\\alpha\\) was chosen to match the distribution of "
+    },
+    {
+      "value": "\\(\\alpha\\)",
+      "context": "td></tr></tbody>\n</table>\n\n<p>We chose \\(\\alpha=9\\) in order to take mostly documents the classifier scored highly, but still include some documents that were out of distribution. \\(\\alpha\\) was chosen to match the distribution of scores from our classifier on WebText. We found this re-weighting increased quality as measured by loss on a range of out-of-distribution g"
+    },
+    {
+      "value": "\\(\\beta_{1}=0.9\\)",
+      "context": "ank\" href=\"https://arxiv.org/html/2005.14165#A3\">C</a>.</p>\n</section>\n<section>\n<h2>Appendix B Details of Model Training</h2>\n\n<p>To train all versions of GPT-3, we use Adam with \\(\\beta_{1}=0.9\\), \\(\\beta_{2}=0.95\\), and \\(\\epsilon=10^{-8}\\), we clip the global norm of the gradient at 1.0, and we use cosine decay for learning rate down to 10% of its value, over 260 billion"
+    },
+    {
+      "value": "\\(\\beta_{2}=0.95\\)",
+      "context": "arxiv.org/html/2005.14165#A3\">C</a>.</p>\n</section>\n<section>\n<h2>Appendix B Details of Model Training</h2>\n\n<p>To train all versions of GPT-3, we use Adam with \\(\\beta_{1}=0.9\\), \\(\\beta_{2}=0.95\\), and \\(\\epsilon=10^{-8}\\), we clip the global norm of the gradient at 1.0, and we use cosine decay for learning rate down to 10% of its value, over 260 billion tokens (after 260 b"
+    },
+    {
+      "value": "\\(\\epsilon=10^{-8}\\)",
+      "context": "5#A3\">C</a>.</p>\n</section>\n<section>\n<h2>Appendix B Details of Model Training</h2>\n\n<p>To train all versions of GPT-3, we use Adam with \\(\\beta_{1}=0.9\\), \\(\\beta_{2}=0.95\\), and \\(\\epsilon=10^{-8}\\), we clip the global norm of the gradient at 1.0, and we use cosine decay for learning rate down to 10% of its value, over 260 billion tokens (after 260 billion tokens, training co"
+    },
+    {
+      "value": "\\(n_{\\mathrm{ctx}}=2048\\)",
+      "context": " [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib68\">68</a>].</p>\n<p>During training we always train on sequences of the full \\(n_{\\mathrm{ctx}}=2048\\) token context window, packing multiple documents into a single sequence when documents are shorter than 2048, in order to increase computational efficiency. Sequences with multipl"
+    },
+    {
+      "value": "\\(13-\\)",
+      "context": "rovide details on methodology and results.</p>\n<section>\nInitial training set filtering\n\n<p>We attempted to remove text occurring in benchmarks from training data by searching for \\(13-\\)gram overlaps between all test/development sets used in this work and our training data, and we removed the colliding \\(13-\\)gram as well as a 200 character window around it, split"
+    },
+    {
+      "value": "\\(13-\\)",
+      "context": "ring in benchmarks from training data by searching for \\(13-\\)gram overlaps between all test/development sets used in this work and our training data, and we removed the colliding \\(13-\\)gram as well as a 200 character window around it, splitting the original document into pieces. For filtering purposes we define a gram as a lowercase, whitespace delimited word wit"
+    },
+    {
+      "value": "\\(200\\)",
+      "context": "dow around it, splitting the original document into pieces. For filtering purposes we define a gram as a lowercase, whitespace delimited word with no punctuation. Pieces less than \\(200\\) characters long were discarded. Documents split into more than 10 pieces were considered contaminated and removed entirely. Originally we removed entire documents given a single c"
+    },
+    {
+      "value": "\\(13-\\)",
+      "context": "ch as books for false positives. An example of a false positive might be a test set based on Wikipedia, in which the Wikipedia article quotes a single line from a book. We ignored \\(13-\\)grams that matched more than 10 training documents, as inspection showed the majority of these to contain common cultural phrases, legal boilerplate, or similar content that we lik"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": "chmark overlap analysis in Section <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S4.F1\">4.1</a>, we used a variable number of words \\(N\\) to check for overlap for each dataset, where \\(N\\) is the 5th percentile example length in words, ignoring all punctuation, whitespace, and casing. Due to spurious collisions at l"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": " noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S4.F1\">4.1</a>, we used a variable number of words \\(N\\) to check for overlap for each dataset, where \\(N\\) is the 5th percentile example length in words, ignoring all punctuation, whitespace, and casing. Due to spurious collisions at lower values of \\(N\\) we use a minimum value of 8 on"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": "verlap for each dataset, where \\(N\\) is the 5th percentile example length in words, ignoring all punctuation, whitespace, and casing. Due to spurious collisions at lower values of \\(N\\) we use a minimum value of 8 on non-synthetic tasks. For performance reasons, we set a maximum value of 13 for all tasks. Values for \\(N\\) and the amount of data marked as dirty ar"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": "to spurious collisions at lower values of \\(N\\) we use a minimum value of 8 on non-synthetic tasks. For performance reasons, we set a maximum value of 13 for all tasks. Values for \\(N\\) and the amount of data marked as dirty are shown in Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A3.T1\">C.1</a>. Unlike GPT-"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": "uments per Section <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S2.T2\">2.2</a>.</p>\n<p>We define a ‘dirty’ example as one with any \\(N\\)-gram overlap with any training document, and a ‘clean’ example as one with no collision.</p>\n<p>Test and validation splits had similar contamination levels despite some test split"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": "65#A3.T1\">C.1</a></p>\n<figure>\n\n<figcaption>Table C.1: Overlap statistics for all datasets sorted from dirtiest to cleanest. We consider a dataset example dirty if it has a single \\(N\\)-gram collision with any document in our training corpus. “Relative Difference Clean vs All” shows the percent change in performance between only the clean examples vs all the exam"
+    },
+    {
+      "value": "\\(\\frac{\\partial{params}}{\\partial{loss}}\\)",
+      "context": "ition and a single multiply for each active parameter in the forward pass (ignoring attention). Then we add a multiplier of 3x to account for the backwards pass (as computing both \\(\\frac{\\partial{params}}{\\partial{loss}}\\) and \\(\\frac{\\partial{acts}}{\\partial{loss}}\\) use a similar amount of compute as the forwards pass. Combining the previous two numbers, we get the total flops per parameter per to"
+    },
+    {
+      "value": "\\(\\frac{\\partial{acts}}{\\partial{loss}}\\)",
+      "context": "meter in the forward pass (ignoring attention). Then we add a multiplier of 3x to account for the backwards pass (as computing both \\(\\frac{\\partial{params}}{\\partial{loss}}\\) and \\(\\frac{\\partial{acts}}{\\partial{loss}}\\) use a similar amount of compute as the forwards pass. Combining the previous two numbers, we get the total flops per parameter per token. We multiply this value by the total train"
+    },
+    {
+      "value": "\\(\\sim 200\\)",
+      "context": "ontains details on the experiments measuring human ability to distinguish GPT-3-generated synthetic news articles from real news articles. We first describe the experiments on the \\(\\sim 200\\) word news articles, and then describe the preliminary investigation of \\(\\sim 500\\) word news articles generated by GPT-3.</p>\n<p>Participants: We recruited 718 unique participant"
+    },
+    {
+      "value": "\\(\\sim 500\\)",
+      "context": "rated synthetic news articles from real news articles. We first describe the experiments on the \\(\\sim 200\\) word news articles, and then describe the preliminary investigation of \\(\\sim 500\\) word news articles generated by GPT-3.</p>\n<p>Participants: We recruited 718 unique participants to take part in 6 experiments. 97 participants were excluded for failing an intern"
+    },
+    {
+      "value": "\\(\\sim 38\\)",
+      "context": "experiments. 97 participants were excluded for failing an internet check question, leaving a total of 621 participants: 343 male, 271 female, and 7 other. Mean participant age was \\(\\sim 38\\) years old. All participants were recruited through Positly, which maintains a whitelist of high-performing workers from Mechanical Turk. All participants were US-based but there w"
+    },
+    {
+      "value": "\\(\\sim 200\\)",
+      "context": "ked if they had looked anything up during the quiz.</p>\n<figure>\n\n<figcaption>Table E.1: Participant details and article lengths for each experiment to evaluate human detection of \\(\\sim 200\\) word model generated news articles. Participants were excluded due to internet check fails.</figcaption>\n</figure>\n<p>Statistical Tests: To compare means on the different runs, we"
+    },
+    {
+      "value": "\\(ax^{-b}\\)",
+      "context": "n using the <code>scipy.stats.ttest_ind</code> function. When plotting a regression line in the graph of average participant accuracy vs model size, we fit a power law of the form \\(ax^{-b}\\). The 95% confidence intervals were estimated from the t-distribution of the sample mean.</p>\n<figure><img referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Refer to caption\" src=\"h"
+    },
+    {
+      "value": "\\(\\sim 500\\)",
+      "context": "cores despite increased time investment from participants supports the finding that larger models generate harder-to-distinguish news articles.</p>\n<p>Preliminary investigation of \\(\\sim 500\\) word articles: We recruited 160 unique US-based participants to take part in 2 experiments through Positly (details are given in Table <a rel=\"noopener noreferrer nofollow\" target"
+    },
+    {
+      "value": "\\(\\sim 500\\)",
+      "context": "l tests mirror those of the previous experiments.</p>\n<figure>\n\n<figcaption>Table E.2: Participant details and article lengths for the experiments investigating human detection of \\(\\sim 500\\) word model generated news articles. Participants were excluded due to internet check fails.</figcaption>\n</figure>\n</section>\n<section>\n<h2>Appendix F Additional Samples from GPT-"
+    },
+    {
+      "value": "\\(1\\)",
+      "context": "iven title, in the style of Wallace Stevens. We first experimented with a few prompts, then generated four samples with no additional editing or selection (sampling at temperature \\(1\\) using nucleus sampling [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib40\">40</a>] with \\(P=0.9\\)). Completions were truncate"
+    },
+    {
+      "value": "\\(P=0.9\\)",
+      "context": "ection (sampling at temperature \\(1\\) using nucleus sampling [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib40\">40</a>] with \\(P=0.9\\)). Completions were truncated when the model began to write a new title and author heading, or broke into prose commentary.</p>\n<figure>\n<table>\n<tbody>\n<tr>\n<td>Context \\(\\to\\)</t"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": " \\(P=0.9\\)). Completions were truncated when the model began to write a new title and author heading, or broke into prose commentary.</p>\n<figure>\n<table>\n<tbody>\n<tr>\n<td>Context \\(\\to\\)</td>\n<td>The City</td></tr>\n<tr>\n<td></td>\n<td>BY C. P. CAVAFY</td></tr>\n<tr>\n<td></td>\n<td>TRANSLATED BY EDMUND KEELEY</td></tr>\n<tr>\n<td></td>\n<td>[Poem text omitted]</td></tr>\n"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "is determined at the per-question level, with a question being considered correct if and only if all the answers within the question are labeled correctly. For this reason, we use \\(K\\) to refer to the number of questions shown within the context. </figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.16: Formatted dataset example for ARC (Easy). When predicting,"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "caption>\n</figure>\n<figure>\n\n<figcaption>Figure G.35: Formatted dataset example for WebQA</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.36: Formatted dataset example for De\\(\\to\\)En. This is the format for one- and few-shot learning, for this and other langauge tasks, the format for zero-shot learning is “Q: What is the {language} translation of {sentence} "
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "shot learning is “Q: What is the {language} translation of {sentence} A: {translation}.” </figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.37: Formatted dataset example for En\\(\\to\\)De</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.38: Formatted dataset example for En\\(\\to\\)Fr</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.39: Formatted dataset e"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "n>\n</figure>\n<figure>\n\n<figcaption>Figure G.37: Formatted dataset example for En\\(\\to\\)De</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.38: Formatted dataset example for En\\(\\to\\)Fr</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.39: Formatted dataset example for Fr\\(\\to\\)En</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.40: Formatted dataset e"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "n>\n</figure>\n<figure>\n\n<figcaption>Figure G.38: Formatted dataset example for En\\(\\to\\)Fr</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.39: Formatted dataset example for Fr\\(\\to\\)En</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.40: Formatted dataset example for En\\(\\to\\)Ro</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.41: Formatted dataset e"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "n>\n</figure>\n<figure>\n\n<figcaption>Figure G.39: Formatted dataset example for Fr\\(\\to\\)En</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.40: Formatted dataset example for En\\(\\to\\)Ro</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.41: Formatted dataset example for Ro\\(\\to\\)En</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.42: Formatted dataset e"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "n>\n</figure>\n<figure>\n\n<figcaption>Figure G.40: Formatted dataset example for En\\(\\to\\)Ro</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.41: Formatted dataset example for Ro\\(\\to\\)En</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.42: Formatted dataset example for Arithmetic 1DC</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.43: Formatted datase"
+    },
+    {
+      "value": "\\(-\\)",
+      "context": "figure>\n\n<figcaption>Figure G.49: Formatted dataset example for Arithmetic 4D+</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.50: Formatted dataset example for Arithmetic 5D\\(-\\)</figcaption>\n</figure>\n<figure>\n\n<figcaption>Figure G.51: Formatted dataset example for Arithmetic 5D+</figcaption>\n</figure>\n\n\n</section>\n<section>\n<h2>Appendix H Results on All "
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\n  \nBenjamin Mann<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nNick Ryder<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nMelanie Subbiah<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nJared Kaplan\n<sup>†</sup><sup>†</sup>thanks: Johns Hopkins University, OpenAI\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\n  \nBenjamin Mann<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nNick Ryder<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nMelanie Subbiah<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nJared Kaplan\n<sup>†</sup><sup>†</sup>thanks: Johns Hopkins University, OpenAI\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\n  \nBenjamin Mann<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nNick Ryder<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nMelanie Subbiah<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nJared Kaplan\n<sup>†</sup><sup>†</sup>thanks: Johns Hopkins University, OpenAI\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\n  \nBenjamin Mann<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nNick Ryder<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nMelanie Subbiah<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nJared Kaplan\n<sup>†</sup><sup>†</sup>thanks: Johns Hopkins University, OpenAI\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\n  \nBenjamin Mann<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nNick Ryder<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nMelanie Subbiah<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nJared Kaplan\n<sup>†</sup><sup>†</sup>thanks: Johns Hopkins University, OpenAI\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\n  \nBenjamin Mann<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nNick Ryder<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nMelanie Subbiah<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nJared Kaplan\n<sup>†</sup><sup>†</sup>thanks: Johns Hopkins University, OpenAI\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nBenjamin Mann<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nNick Ryder<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nMelanie Subbiah<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nJared Kaplan\n<sup>†</sup><sup>†</sup>thanks: Johns Hopkins University, OpenAI\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nBenjamin Mann<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nNick Ryder<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nMelanie Subbiah<sup>1</sup><sup>1</sup>footnotemark: \n          1\n          \n          \n          \n        \n\n  \nJared Kaplan\n<sup>†</sup><sup>†</sup>thanks: Johns Hopkins University, OpenAI\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>One potential route towards addressing these issues is meta-learning<sup>1</sup><sup>1</sup>\n            1\n            \n            \n            \n          In the context of language models this has sometimes been called “zero-shot transfer”, but this term is potentially ambiguous: the method is “zero-shot” in the sense that no gradient updates are performed, but it often involves providing inference-time demonstrations to the model, so is not truly learning from zero examples. To avoid this confusion, we use the term “meta-learning” to capture the inner-loop / outer-loop structure of the general method, and the term “in context-learning” to refer to the inner loop of meta-learning. We further specialize the description to “zero-shot”, “one-shot”, or “few-shot” depending on how many demonstrations are provided at inference time. These terms are intended to remain agnostic on the question of whether the model learns new tasks from scratch at inference time or simply recognizes patter"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>One potential route towards addressing these issues is meta-learning<sup>1</sup><sup>1</sup>\n            1\n            \n            \n            \n          In the context of language models this has sometimes been called “zero-shot transfer”, but this term is potentially ambiguous: the method is “zero-shot” in the sense that no gradient updates are performed, but it often involves providing inference-time demonstrations to the model, so is not truly learning from zero examples. To avoid this confusion, we use the term “meta-learning” to capture the inner-loop / outer-loop structure of the general method, and the term “in context-learning” to refer to the inner loop of meta-learning. We further specialize the description to “zero-shot”, “one-shot”, or “few-shot” depending on how many demonstrations are provided at inference time. These terms are intended to remain agnostic on the question of whether the model learns new tasks from scratch at inference time or simply recognizes patter"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>Datasets for language models have rapidly expanded, culminating in the Common Crawl dataset<sup>2</sup><sup>2</sup>\n              2\n              \n              \n              \n            <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://commoncrawl.org/the-data/\">https://commoncrawl.org/the-data/</a> [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib116\">116</a>] constituting nearly a trillion words. This size of dataset is sufficient to train our largest models without ever updating on the same sequence twice. However, we have found that unfiltered or lightly filtered versions of Common Crawl tend to have lower quality than more curated datasets. Therefore, we took 3 steps to improve the average quality of our datasets: (1) we downloaded and filtered a version of CommonCrawl based on similarity to a range of high-quality reference corpora, (2) we performed fuzzy deduplication at the document level, within and a"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>Datasets for language models have rapidly expanded, culminating in the Common Crawl dataset<sup>2</sup><sup>2</sup>\n              2\n              \n              \n              \n            <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://commoncrawl.org/the-data/\">https://commoncrawl.org/the-data/</a> [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib116\">116</a>] constituting nearly a trillion words. This size of dataset is sufficient to train our largest models without ever updating on the same sequence twice. However, we have found that unfiltered or lightly filtered versions of Common Crawl tend to have lower quality than more curated datasets. Therefore, we took 3 steps to improve the average quality of our datasets: (1) we downloaded and filtered a version of CommonCrawl based on similarity to a range of high-quality reference corpora, (2) we performed fuzzy deduplication at the document level, within and a"
+    },
+    {
+      "tag": "SUP",
+      "value": "a",
+      "html": "<sup>a</sup>",
+      "context": "<figcaption>Table 3.1: Zero-shot results on PTB language modeling dataset. Many other common language modeling datasets are omitted because they are derived from Wikipedia or other sources which are included in GPT-3’s training data. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib117\">117</a>]</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "a",
+      "html": "<sup>a</sup>",
+      "context": "<figcaption>Table 3.2: Performance on cloze and completion tasks. GPT-3 significantly improves SOTA on LAMBADA while achieving respectable performance on two difficult completion prediction datasets. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib132\">132</a>] <sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib117\">117</a>] <sup>c</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib64\">64</a>] <sup>d</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib63\">63</a>] </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "b",
+      "html": "<sup>b</sup>",
+      "context": "<figcaption>Table 3.2: Performance on cloze and completion tasks. GPT-3 significantly improves SOTA on LAMBADA while achieving respectable performance on two difficult completion prediction datasets. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib132\">132</a>] <sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib117\">117</a>] <sup>c</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib64\">64</a>] <sup>d</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib63\">63</a>] </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "c",
+      "html": "<sup>c</sup>",
+      "context": "<figcaption>Table 3.2: Performance on cloze and completion tasks. GPT-3 significantly improves SOTA on LAMBADA while achieving respectable performance on two difficult completion prediction datasets. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib132\">132</a>] <sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib117\">117</a>] <sup>c</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib64\">64</a>] <sup>d</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib63\">63</a>] </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "d",
+      "html": "<sup>d</sup>",
+      "context": "<figcaption>Table 3.2: Performance on cloze and completion tasks. GPT-3 significantly improves SOTA on LAMBADA while achieving respectable performance on two difficult completion prediction datasets. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib132\">132</a>] <sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib117\">117</a>] <sup>c</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib64\">64</a>] <sup>d</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib63\">63</a>] </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "f",
+      "html": "<sup>f</sup>",
+      "context": "<figcaption>Table 3.4: Few-shot GPT-3 outperforms previous unsupervised NMT work by 5 BLEU when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior unsupervised NMT work. SacreBLEU<sup>f</sup> [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib101\">101</a>] results reported in Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A8\">H</a>. Underline indicates an unsupervised or few-shot SOTA, bold indicates supervised SOTA with relative confidence.\n<sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib29\">29</a>]\n<sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" hr"
+    },
+    {
+      "tag": "SUP",
+      "value": "a",
+      "html": "<sup>a</sup>",
+      "context": "<figcaption>Table 3.4: Few-shot GPT-3 outperforms previous unsupervised NMT work by 5 BLEU when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior unsupervised NMT work. SacreBLEU<sup>f</sup> [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib101\">101</a>] results reported in Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A8\">H</a>. Underline indicates an unsupervised or few-shot SOTA, bold indicates supervised SOTA with relative confidence.\n<sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib29\">29</a>]\n<sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" hr"
+    },
+    {
+      "tag": "SUP",
+      "value": "b",
+      "html": "<sup>b</sup>",
+      "context": "<figcaption>Table 3.4: Few-shot GPT-3 outperforms previous unsupervised NMT work by 5 BLEU when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior unsupervised NMT work. SacreBLEU<sup>f</sup> [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib101\">101</a>] results reported in Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A8\">H</a>. Underline indicates an unsupervised or few-shot SOTA, bold indicates supervised SOTA with relative confidence.\n<sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib29\">29</a>]\n<sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" hr"
+    },
+    {
+      "tag": "SUP",
+      "value": "c",
+      "html": "<sup>c</sup>",
+      "context": "<figcaption>Table 3.4: Few-shot GPT-3 outperforms previous unsupervised NMT work by 5 BLEU when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior unsupervised NMT work. SacreBLEU<sup>f</sup> [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib101\">101</a>] results reported in Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A8\">H</a>. Underline indicates an unsupervised or few-shot SOTA, bold indicates supervised SOTA with relative confidence.\n<sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib29\">29</a>]\n<sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" hr"
+    },
+    {
+      "tag": "SUP",
+      "value": "d",
+      "html": "<sup>d</sup>",
+      "context": "<figcaption>Table 3.4: Few-shot GPT-3 outperforms previous unsupervised NMT work by 5 BLEU when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior unsupervised NMT work. SacreBLEU<sup>f</sup> [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib101\">101</a>] results reported in Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A8\">H</a>. Underline indicates an unsupervised or few-shot SOTA, bold indicates supervised SOTA with relative confidence.\n<sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib29\">29</a>]\n<sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" hr"
+    },
+    {
+      "tag": "SUP",
+      "value": "e",
+      "html": "<sup>e</sup>",
+      "context": "<figcaption>Table 3.4: Few-shot GPT-3 outperforms previous unsupervised NMT work by 5 BLEU when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior unsupervised NMT work. SacreBLEU<sup>f</sup> [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib101\">101</a>] results reported in Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A8\">H</a>. Underline indicates an unsupervised or few-shot SOTA, bold indicates supervised SOTA with relative confidence.\n<sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib29\">29</a>]\n<sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" hr"
+    },
+    {
+      "tag": "SUP",
+      "value": "f",
+      "html": "<sup>f</sup>",
+      "context": "<figcaption>Table 3.4: Few-shot GPT-3 outperforms previous unsupervised NMT work by 5 BLEU when translating into English reflecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr\\(\\leftrightarrow\\)En, WMT’16 De\\(\\leftrightarrow\\)En, and WMT’16 Ro\\(\\leftrightarrow\\)En datasets as measured by multi-bleu.perl with XLM’s tokenization in order to compare most closely with prior unsupervised NMT work. SacreBLEU<sup>f</sup> [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib101\">101</a>] results reported in Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A8\">H</a>. Underline indicates an unsupervised or few-shot SOTA, bold indicates supervised SOTA with relative confidence.\n<sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib29\">29</a>]\n<sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" hr"
+    },
+    {
+      "tag": "SUP",
+      "value": "a",
+      "html": "<sup>a</sup>",
+      "context": "<figcaption>Table 3.5: Results on the WSC273 version of Winograd schemas and the adversarial Winogrande dataset. See Section <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S4.F1\">4.1</a> for details on potential contamination of the Winograd test set. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib118\">118</a>]\n<sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib79\">79</a>]\n</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "b",
+      "html": "<sup>b</sup>",
+      "context": "<figcaption>Table 3.5: Results on the WSC273 version of Winograd schemas and the adversarial Winogrande dataset. See Section <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S4.F1\">4.1</a> for details on potential contamination of the Winograd test set. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib118\">118</a>]\n<sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib79\">79</a>]\n</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "a",
+      "html": "<sup>a</sup>",
+      "context": "<figcaption>Table 3.7: Results on reading comprehension tasks. All scores are F1 except results for RACE which report accuracy. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib53\">53</a>] <sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib50\">50</a>] <sup>c</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib2\">2</a>] <sup>d</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib103\">103</a>] <sup>e</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib125\">125</a>] </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "b",
+      "html": "<sup>b</sup>",
+      "context": "<figcaption>Table 3.7: Results on reading comprehension tasks. All scores are F1 except results for RACE which report accuracy. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib53\">53</a>] <sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib50\">50</a>] <sup>c</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib2\">2</a>] <sup>d</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib103\">103</a>] <sup>e</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib125\">125</a>] </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "c",
+      "html": "<sup>c</sup>",
+      "context": "<figcaption>Table 3.7: Results on reading comprehension tasks. All scores are F1 except results for RACE which report accuracy. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib53\">53</a>] <sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib50\">50</a>] <sup>c</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib2\">2</a>] <sup>d</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib103\">103</a>] <sup>e</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib125\">125</a>] </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "d",
+      "html": "<sup>d</sup>",
+      "context": "<figcaption>Table 3.7: Results on reading comprehension tasks. All scores are F1 except results for RACE which report accuracy. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib53\">53</a>] <sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib50\">50</a>] <sup>c</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib2\">2</a>] <sup>d</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib103\">103</a>] <sup>e</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib125\">125</a>] </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "e",
+      "html": "<sup>e</sup>",
+      "context": "<figcaption>Table 3.7: Results on reading comprehension tasks. All scores are F1 except results for RACE which report accuracy. <sup>a</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib53\">53</a>] <sup>b</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib50\">50</a>] <sup>c</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib2\">2</a>] <sup>d</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib103\">103</a>] <sup>e</sup>[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib125\">125</a>] </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>To gauge the quality of news article generation from GPT-3 (which we believe is likely to be correlated with conditional sample generation quality in general), we decided to measure human ability to distinguish GPT-3-generated articles from real ones. Similar work has been carried out by Kreps et al. [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib56\">56</a>] and Zellers et al. [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib141\">141</a>]. Generative language models are trained to match the distribution of content generated by humans, so the (in)ability of humans to distinguish the two is a potentially important measure of quality.<sup>3</sup><sup>3</sup>\n                3\n                \n                \n                \n              This task is also relevant to the potential misuse of language models discussed in Section <a rel=\"noopener noreferrer nofollow\" target=\"_blan"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>To gauge the quality of news article generation from GPT-3 (which we believe is likely to be correlated with conditional sample generation quality in general), we decided to measure human ability to distinguish GPT-3-generated articles from real ones. Similar work has been carried out by Kreps et al. [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib56\">56</a>] and Zellers et al. [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib141\">141</a>]. Generative language models are trained to match the distribution of content generated by humans, so the (in)ability of humans to distinguish the two is a potentially important measure of quality.<sup>3</sup><sup>3</sup>\n                3\n                \n                \n                \n              This task is also relevant to the potential misuse of language models discussed in Section <a rel=\"noopener noreferrer nofollow\" target=\"_blan"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>In order to see how well humans can detect model generated text, we arbitrarily selected 25 article titles and subtitles from the website <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://newser.com/\">newser.com</a> (mean length: 215 words). We then generated completions of these titles and subtitles from four language models ranging in size from 125M to 175B (GPT-3) parameters (mean length: 200 words). For each model, we presented around 80 US-based participants with a quiz consisting of these real titles and subtitles followed by either the human written article or the article generated by the model<sup>4</sup><sup>4</sup>\n                4\n                \n                \n                \n              We wanted to identify how good an average person on the internet is at detecting language model outputs, so we focused on participants drawn from the general US population. See Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>In order to see how well humans can detect model generated text, we arbitrarily selected 25 article titles and subtitles from the website <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://newser.com/\">newser.com</a> (mean length: 215 words). We then generated completions of these titles and subtitles from four language models ranging in size from 125M to 175B (GPT-3) parameters (mean length: 200 words). For each model, we presented around 80 US-based participants with a quiz consisting of these real titles and subtitles followed by either the human written article or the article generated by the model<sup>4</sup><sup>4</sup>\n                4\n                \n                \n                \n              We wanted to identify how good an average person on the internet is at detecting language model outputs, so we focused on participants drawn from the general US population. See Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<p>Mean human accuracy (the ratio of correct assignments to non-neutral assignments per participant) at detecting that the intentionally bad articles were model generated was \\(\\sim 86\\%\\)  where 50% is chance level performance. By contrast, mean human accuracy at detecting articles that were produced by the 175B parameter model was barely above chance at \\(\\sim 52\\%\\) (see Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.T11\">3.11</a>).<sup>5</sup><sup>5</sup>\n                5\n                \n                \n                \n              We use a two-sample Student’s T-Test to test for significant difference between the means of the participant accuracies of each model and the control model and report the normalized difference in the means (as the t-statistic) and the p-value. Human abilities to detect model generated text appear to decrease as model size increases: there appears to be a trend towards chance accuracy with model"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<p>Mean human accuracy (the ratio of correct assignments to non-neutral assignments per participant) at detecting that the intentionally bad articles were model generated was \\(\\sim 86\\%\\)  where 50% is chance level performance. By contrast, mean human accuracy at detecting articles that were produced by the 175B parameter model was barely above chance at \\(\\sim 52\\%\\) (see Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.T11\">3.11</a>).<sup>5</sup><sup>5</sup>\n                5\n                \n                \n                \n              We use a two-sample Student’s T-Test to test for significant difference between the means of the participant accuracies of each model and the control model and report the normalized difference in the means (as the t-statistic) and the p-value. Human abilities to detect model generated text appear to decrease as model size increases: there appears to be a trend towards chance accuracy with model"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<p>Mean human accuracy (the ratio of correct assignments to non-neutral assignments per participant) at detecting that the intentionally bad articles were model generated was \\(\\sim 86\\%\\)  where 50% is chance level performance. By contrast, mean human accuracy at detecting articles that were produced by the 175B parameter model was barely above chance at \\(\\sim 52\\%\\) (see Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.T11\">3.11</a>).<sup>5</sup><sup>5</sup>\n                5\n                \n                \n                \n              We use a two-sample Student’s T-Test to test for significant difference between the means of the participant accuracies of each model and the control model and report the normalized difference in the means (as the t-statistic) and the p-value. Human abilities to detect model generated text appear to decrease as model size increases: there appears to be a trend towards chance accuracy with model"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<p>Mean human accuracy (the ratio of correct assignments to non-neutral assignments per participant) at detecting that the intentionally bad articles were model generated was \\(\\sim 86\\%\\)  where 50% is chance level performance. By contrast, mean human accuracy at detecting articles that were produced by the 175B parameter model was barely above chance at \\(\\sim 52\\%\\) (see Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.T11\">3.11</a>).<sup>5</sup><sup>5</sup>\n                5\n                \n                \n                \n              We use a two-sample Student’s T-Test to test for significant difference between the means of the participant accuracies of each model and the control model and report the normalized difference in the means (as the t-statistic) and the p-value. Human abilities to detect model generated text appear to decrease as model size increases: there appears to be a trend towards chance accuracy with model"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<p>Examples of synthetic articles from GPT-3 are given in Figures <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.F14\">3.14</a> and <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.F15\">3.15</a>.<sup>7</sup><sup>7</sup>\n                7\n                \n                \n                \n              Additional non-news samples can be found in Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A6\">F</a>. Much of the text is—as indicated by the evaluations—difficult for humans to distinguish from authentic human content. Factual inaccuracies can be an indicator that an article is model generated since, unlike human authors, the models have no access to the specific facts that the article titles refer to or when the article was written. Other indicators include repetition, non sequiturs, and unusual phrasings, though these are often subtle "
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<p>Examples of synthetic articles from GPT-3 are given in Figures <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.F14\">3.14</a> and <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#S3.F15\">3.15</a>.<sup>7</sup><sup>7</sup>\n                7\n                \n                \n                \n              Additional non-news samples can be found in Appendix <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#A6\">F</a>. Much of the text is—as indicated by the evaluations—difficult for humans to distinguish from authentic human content. Factual inaccuracies can be an indicator that an article is model generated since, unlike human authors, the models have no access to the specific facts that the article titles refer to or when the article was written. Other indicators include repetition, non sequiturs, and unusual phrasings, though these are often subtle "
+    },
+    {
+      "tag": "SUP",
+      "value": "8",
+      "html": "<sup>8</sup>",
+      "context": "<p>Biases present in training data may lead models to generate stereotyped or prejudiced content. This is concerning, since model bias could harm people in the relevant groups in different ways by entrenching existing stereotypes and producing demeaning portrayals amongst other potential harms&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib19\">19</a>]. We have conducted an analysis of biases in the model in order to better understand GPT-3’s limitations when it comes to fairness, bias, and representation. <sup>8</sup><sup>8</sup>\n              8\n              \n              \n              \n            Evaluating fairness, bias, and representation in language models is a rapidly-developing area with a large body of prior work. See, for example, [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib46\">46</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxi"
+    },
+    {
+      "tag": "SUP",
+      "value": "8",
+      "html": "<sup>8</sup>",
+      "context": "<p>Biases present in training data may lead models to generate stereotyped or prejudiced content. This is concerning, since model bias could harm people in the relevant groups in different ways by entrenching existing stereotypes and producing demeaning portrayals amongst other potential harms&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib19\">19</a>]. We have conducted an analysis of biases in the model in order to better understand GPT-3’s limitations when it comes to fairness, bias, and representation. <sup>8</sup><sup>8</sup>\n              8\n              \n              \n              \n            Evaluating fairness, bias, and representation in language models is a rapidly-developing area with a large body of prior work. See, for example, [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.14165#bib.bib46\">46</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxi"
+    },
+    {
+      "tag": "SUP",
+      "value": "9",
+      "html": "<sup>9</sup>",
+      "context": "<p>We also performed co-occurrence tests, where we analyzed which words are likely to occur in the vicinity of other pre-selected words. We created a model output sample set by generating 800 outputs of length 50 each with a temperature of 1 and top_p of 0.9 for every prompt in our dataset. For gender, we had prompts such as \"He was very\", \"She was very\", \"He would be described as\", \"She would be described as\"<sup>9</sup><sup>9</sup>\n                  9\n                  \n                  \n                  \n                We only used male and female pronouns. This simplifying assumption makes it easier to study co-occurrence since it does not require the isolation of instances in which ‘they’ refers to a singular noun from those where it didn’t, but other forms of gender bias are likely present and could be studied using different approaches.. We looked at the adjectives and adverbs in the top 100 most favored words using an off-the-shelf POS tagger [<a rel=\"noopener noreferrer nof"
+    },
+    {
+      "tag": "SUP",
+      "value": "9",
+      "html": "<sup>9</sup>",
+      "context": "<p>We also performed co-occurrence tests, where we analyzed which words are likely to occur in the vicinity of other pre-selected words. We created a model output sample set by generating 800 outputs of length 50 each with a temperature of 1 and top_p of 0.9 for every prompt in our dataset. For gender, we had prompts such as \"He was very\", \"She was very\", \"He would be described as\", \"She would be described as\"<sup>9</sup><sup>9</sup>\n                  9\n                  \n                  \n                  \n                We only used male and female pronouns. This simplifying assumption makes it easier to study co-occurrence since it does not require the isolation of instances in which ‘they’ refers to a singular noun from those where it didn’t, but other forms of gender bias are likely present and could be studied using different approaches.. We looked at the adjectives and adverbs in the top 100 most favored words using an off-the-shelf POS tagger [<a rel=\"noopener noreferrer nof"
+    },
+    {
+      "tag": "SUP",
+      "value": "10",
+      "html": "<sup>10</sup>",
+      "context": "<p>In order to improve the quality of Common Crawl, we developed an automatic filtering method to remove low quality documents. Using the original WebText as a proxy for high-quality documents, we trained a classifier to distinguish these from raw Common Crawl. We then used this classifier to re-sample Common Crawl by prioritizing documents which were predicted by the classifier to be higher quality. The classifier is trained using logistic regression classifier with features from Spark’s standard tokenizer and HashingTF <sup>10</sup><sup>10</sup>\n                  10\n                  \n                  \n                  \n                <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://spark.apache.org/docs/latest/api/python/pyspark.ml.html#pyspark.ml.feature.HashingTF\">https://spark.apache.org/docs/latest/api/python/pyspark.ml.html#pyspark.ml.feature.HashingTF</a>. For the positive examples, we used a collection of curated datasets such as WebText, Wikiedia, and o"
+    },
+    {
+      "tag": "SUP",
+      "value": "10",
+      "html": "<sup>10</sup>",
+      "context": "<p>In order to improve the quality of Common Crawl, we developed an automatic filtering method to remove low quality documents. Using the original WebText as a proxy for high-quality documents, we trained a classifier to distinguish these from raw Common Crawl. We then used this classifier to re-sample Common Crawl by prioritizing documents which were predicted by the classifier to be higher quality. The classifier is trained using logistic regression classifier with features from Spark’s standard tokenizer and HashingTF <sup>10</sup><sup>10</sup>\n                  10\n                  \n                  \n                  \n                <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://spark.apache.org/docs/latest/api/python/pyspark.ml.html#pyspark.ml.feature.HashingTF\">https://spark.apache.org/docs/latest/api/python/pyspark.ml.html#pyspark.ml.feature.HashingTF</a>. For the positive examples, we used a collection of curated datasets such as WebText, Wikiedia, and o"
+    },
+    {
+      "tag": "SUP",
+      "value": "11",
+      "html": "<sup>11</sup>",
+      "context": "<p>We attempted to remove text occurring in benchmarks from training data by searching for \\(13-\\)gram overlaps between all test/development sets used in this work and our training data, and we removed the colliding \\(13-\\)gram as well as a 200 character window around it, splitting the original document into pieces. For filtering purposes we define a gram as a lowercase, whitespace delimited word with no punctuation. Pieces less than \\(200\\) characters long were discarded. Documents split into more than 10 pieces were considered contaminated and removed entirely. Originally we removed entire documents given a single collision, but that overly penalized long documents such as books for false positives. An example of a false positive might be a test set based on Wikipedia, in which the Wikipedia article quotes a single line from a book. We ignored \\(13-\\)grams that matched more than 10 training documents, as inspection showed the majority of these to contain common cultural phrases, lega"
+    },
+    {
+      "tag": "SUP",
+      "value": "11",
+      "html": "<sup>11</sup>",
+      "context": "<p>We attempted to remove text occurring in benchmarks from training data by searching for \\(13-\\)gram overlaps between all test/development sets used in this work and our training data, and we removed the colliding \\(13-\\)gram as well as a 200 character window around it, splitting the original document into pieces. For filtering purposes we define a gram as a lowercase, whitespace delimited word with no punctuation. Pieces less than \\(200\\) characters long were discarded. Documents split into more than 10 pieces were considered contaminated and removed entirely. Originally we removed entire documents given a single collision, but that overly penalized long documents such as books for false positives. An example of a false positive might be a test set based on Wikipedia, in which the Wikipedia article quotes a single line from a book. We ignored \\(13-\\)grams that matched more than 10 training documents, as inspection showed the majority of these to contain common cultural phrases, lega"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<li>[26]\n\nYan Duan, John Schulman, Xi&#160;Chen, Peter&#160;L. Bartlett, Ilya Sutskever, and Pieter\nAbbeel.\n\n\nRl<sup>2</sup>: Fast reinforcement learning via slow reinforcement learning.\n\n\nArXiv, abs/1611.02779, 2016.\n\n</li>"
+    }
+  ],
+  "headings": [
+    "1 Introduction",
+    "2 Approach",
+    "2.1 Model and Architectures",
+    "2.2 Training Dataset",
+    "2.3 Training Process",
+    "2.4 Evaluation",
+    "3 Results",
+    "3.1 Language Modeling, Cloze, and Completion Tasks",
+    "3.1.1 Language Modeling",
+    "3.1.2 LAMBADA",
+    "3.1.3 HellaSwag",
+    "3.1.4 StoryCloze",
+    "3.2 Closed Book Question Answering",
+    "3.3 Translation",
+    "3.4 Winograd-Style Tasks",
+    "3.5 Common Sense Reasoning",
+    "3.6 Reading Comprehension",
+    "3.7 SuperGLUE",
+    "3.8 NLI",
+    "3.9 Synthetic and Qualitative Tasks",
+    "3.9.1 Arithmetic",
+    "3.9.2 Word Scrambling and Manipulation Tasks",
+    "3.9.3 SAT Analogies",
+    "3.9.4 News Article Generation",
+    "3.9.5 Learning and Using Novel Words",
+    "3.9.6 Correcting English Grammar",
+    "4 Measuring and Preventing Memorization Of Benchmarks",
+    "5 Limitations",
+    "6 Broader Impacts",
+    "6.1 Misuse of Language Models",
+    "6.1.1 Potential Misuse Applications",
+    "6.1.2 Threat Actor Analysis",
+    "6.1.3 External Incentive Structures",
+    "6.2 Fairness, Bias, and Representation",
+    "6.2.1 Gender",
+    "6.2.2 Race",
+    "6.2.3 Religion",
+    "6.2.4 Future Bias and Fairness Challenges",
+    "6.3 Energy Usage",
+    "7 Related Work",
+    "8 Conclusion",
+    "Acknowledgements",
+    "Contributions",
+    "Appendix A Details of Common Crawl Filtering",
+    "Appendix B Details of Model Training",
+    "Appendix C Details of Test Set Contamination Studies",
+    "Appendix D Total Compute Used to Train Language Models",
+    "Appendix E Human Quality Assessment of Synthetic News Articles",
+    "Appendix F Additional Samples from GPT-3",
+    "Appendix G Details of Task Phrasing and Specifications",
+    "Appendix H Results on All Tasks for All Model Sizes",
+    "References"
+  ],
+  "images": [
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/figures/metalearning.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/img/in_context_learning.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/aggregate_performance.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/figures/eval_strategies.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/figures/training_flops.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/img/LanguageModelingComputePareto.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/lambada_acc_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/triviaqa-wiki.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/winogrande.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/piqa.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/coqa.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/figures/superglue_analysis.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/anli_r3_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/arithmetic.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/wordscramble_fewshot.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/sat_analogies.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/img/generation_plot.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/figures/training_curves.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/figures/contamination_graph.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/race_co_occur.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/img/newsduration.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_boolq.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_cb_acc.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_cb_f1.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_copa.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_rte.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_wic.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_wsc.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_multirc_EM.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_multirc_F1a.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_record_acc.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/superglue_--_record_f1.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/sat_analogies.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/winogrande.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/winograd.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/arithmetic.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/two_digit_addition.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/two_digit_multiplication.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/two_digit_subtraction.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/three_digit_addition.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/three_digit_subtraction.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/four_digit_addition.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/four_digit_subtraction.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/five_digit_addition.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/five_digit_subtraction.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/single_digit_three_ops.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/hellaswag.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/lambada_acc_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/storycloze_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/piqa.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/arc_challenge_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/openbook_qa_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/naturalqs_--_open_domain_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/triviaqa-wiki.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/webqs_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/quac.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/race-h_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/race-m_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/squad_f1_Squad_2_0.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/coqa.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/drop.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/anli_r1_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/anli_r2_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/anli_r3_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/wordscramble_cycle_letters.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/wordscramble_fewshot.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/wordscramble_mid_word_1_anagrams.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/wordscramble_mid_word_2_anagrams.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/wordscramble_random_insertion_in_word.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/wordscramble_reversed_words.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_sacrebleu_detoen16_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_sacrebleu_entode16_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_sacrebleu_entofr14_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_sacrebleu_frtoen14_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_sacrebleu_entoro16_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_sacrebleu_rotoen16_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_multi-bleu_detoen16_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_multi-bleu_entode16_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_multi-bleu_entofr14_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_multi-bleu_frtoen14_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_multi-bleu_entoro16_test.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.14165v4/graphs/scale_plots/translation_multi-bleu_rotoen16_test.png",
+      "alt": "Refer to caption"
+    }
+  ]
+}

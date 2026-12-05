@@ -1,0 +1,22 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                           819
+
+   We may modify the PLC program to recognize this status by assigning a new tag name to this
+input (IN contactor aux) and using a normally-open virtual contact of this name as the seal-in
+contact instead of the OUT contactor bit:
+
+
+                IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+
+               IN_contactor_aux
+
+
+
+
+    Now, if the contactor fails to energize for any reason when the operator presses the “Start”
+switch, the PLC’s output will fail to latch when the “Start” switch is released. When the open fault
+in the contactor’s coil circuit is cleared, the motor will not immediately start up, but rather wait
+until the operator presses the “Start” switch again, which is a much safer operating characteristic
+than before.

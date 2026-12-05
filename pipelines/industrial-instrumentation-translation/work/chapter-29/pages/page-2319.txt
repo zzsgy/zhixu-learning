@@ -1,0 +1,51 @@
+2292                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+variable”) were to ever achieve equality with Vref (the “setpoint”), the operational amplifier would
+experience absolutely no differential input voltage to amplify, and its output signal driving the power
+transistor would fall to zero. Therefore, there must always exist some offset between Vload and Vref
+(between process variable and setpoint) in order to give the amplifier some input voltage to amplify.
+   The amount of offset is ridiculously small in such a circuit, owing to the enormous gain of the
+operational amplifier. If we take the opamp’s transfer function to be Vout = AV (V(+) − V(−) ), then
+we may set up an equation predicting the load voltage as a function of reference voltage (assuming
+a constant 0.7 volt drop between the base and emitter terminals of the transistor):
+
+                                       Vout = AV (V(+) − V(−) )
+
+
+                                       Vout = AV (Vref − Vload )
+
+
+                                   Vload + 0.7 = AV (Vref − Vload )
+
+
+                                   Vload + 0.7 = AV Vref − AV Vload
+
+
+                                   Vload + AV Vload = AV Vref − 0.7
+
+
+                                    (AV + 1)Vload = AV Vref − 0.7
+
+                                                  AV Vref − 0.7
+                                        Vload =
+                                                    AV + 1
+     If, for example, our zener diode produced a reference voltage of 5.00000 volts and the operational
+amplifier had an open-loop voltage gain of 250000, the load voltage would settle at a theoretical
+value of 4.9999772 volts: just barely below the reference voltage value. If the opamp’s open-loop
+voltage gain were much less – say only 100 – the load voltage would only be 4.94356 volts. This
+still is quite close to the reference voltage, but definitely not as close as it would be with a greater
+opamp gain!
+
+    Clearly, then, we can minimize proportional-only offset by increasing the gain of the process
+controller gain (i.e. decreasing its proportional band). This makes the controller more “aggressive”
+so it will move the control valve further for any given change in PV or SP. Thus, not as much
+error needs to develop between PV and SP to move the valve to any new position it needs to go.
+However, too much controller gain makes the control system unstable: at best it will exhibit residual
+oscillations after setpoint and load changes, and at worst it will oscillate out of control altogether.
+Extremely high gains work well to minimize offset in operational amplifier circuits, only because
+time delays are negligible between output and input. In applications where large physical processes
+are being controlled (e.g. furnace temperatures, tank levels, gas pressures, etc.) rather than voltages
+across small electronic loads, such high controller gains would be met with debilitating oscillations.
+    If we are limited in how much gain we can program in to the controller, how do we minimize this
+offset? One way is for a human operator to periodically place the controller in manual mode and move
+the control valve just a little bit more so the PV once again reaches SP, then place the controller back

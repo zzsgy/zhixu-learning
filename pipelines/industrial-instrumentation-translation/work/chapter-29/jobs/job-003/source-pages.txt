@@ -1,0 +1,2424 @@
+=== SOURCE_PDF_PAGE 2351 ===
+2324                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+from the fulcrum point). Moving the fulcrum left or right is also an option for gain control, and in
+
+fact is usually the most convenient to engineer.
+
+    In this illustration the fulcrum is shown moved to two different positions, to effect a change in
+
+gain:
+
+
+
+
+
+                                                   SP                                                     SP
+
+
+
+
+
+                              High gain                                              Low gain
+
+                       (small proportional band)                              (large proportional band)
+
+
+
+
+
+
+
+
+
+ Output                                                 Output
+
+
+
+
+
+                                                   PV                                                     PV
+
+
+
+
+
+          Air supply                                             Air supply
+
+
+
+
+
+    Moving the fulcrum closer to the output bellows places that bellows at a mechanical disadvantage
+
+for generating torque (leverage) on the beam. This means any given change in input (PV or SP)
+
+force is more difficult for the output bellows to counterbalance. The output pressure, therefore, must
+
+change to a greater degree in order for this force-balance mechanism to achieve balance. A greater
+
+change in output pressure for a given change in input pressure is the definition of a gain increase.
+
+    Conversely, moving the fulcrum farther away from the output bellows increases that bellows’
+
+mechanical advantage. This additional leverage makes it easier for the output bellows to counter-
+
+act changes in input force, resulting in less output pressure change required to balance any given
+
+input pressure change. A lesser change in output pressure for a given change in input pressure is
+
+characteristic of a gain decrease.
+
+=== SOURCE_PDF_PAGE 2352 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                                         2325
+
+
+
+   Some pneumatic controllers employ the motion-balance principle instead of the force-balance
+
+principle in their operation. In contrast to a force-balance system where opposing forces cancel
+
+each other to restrain motion of the mechanism, a motion-balance system freely moves as the signal
+
+pressures traverse their working ranges. A simple motion-balance proportional controller design
+
+appears here:
+
+
+
+
+
+                                                                                Setpoint signal
+
+                                                                                 (3-15 PSI)
+
+                                         Pneumatic proportional
+
+                                          controller (motion-balance)
+
+
+
+
+
+
+
+
+
+                                                                        Lever
+
+
+
+
+
+
+
+
+
+             Output
+
+        (to control valve)
+
+                                              Orifice                      Process variable signal
+
+                                                                                (3-15 PSI)
+
+
+
+
+
+                                                        Air supply
+
+
+
+    As the process variable signal increases, the right-hand end of the lever is forced up. This motion
+
+draws the lever away from the nozzle, resulting in decreased nozzle backpressure. The decreased
+
+backpressure causes the output bellows to collapse17 , moving the left-hand end of the lever down
+
+and returning the nozzle/lever gap to (approximately) where it was before the PV signal change.
+
+This behavior identifies this controller as reverse-acting. If direct action were desired, all we would
+
+need to do is swap the process variable and setpoint input pressure connections.
+
+    Unlike the force-balance controller mechanism where the lever is maintained in an essentially
+
+stationary position by equal and opposite forces, the lever in this motion-balance system is free
+
+to tilt. In fact, tilting is precisely how a (nearly) constant nozzle gap is maintained: as one end
+
+of the lever moves (either up or down), the other end moves in the opposite direction to keep the
+
+nozzle/lever gap constant in the middle.
+
+  17 Being a motion-balance mechanism, these bellows must act as spring elements in order to produce consistent
+
+
+
+pressure/motion behavior. Some pneumatic controllers employ coil springs inside the brass bellows assembly to
+
+provide the necessary “stiffness” and repeatability.
+
+=== SOURCE_PDF_PAGE 2353 ===
+2326                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    The gain of such a mechanism may be changed by moving the position of the nozzle along the
+
+lever’s length. However, it must be understood that this position change will have the opposite effect
+
+on gain compared with the fulcrum position change described for the force-balance mechanism. Here
+
+in the motion-balance system, it is the relative travel of each bellows that matters for gain, not the
+
+relative leverage (torque):
+
+
+
+
+
+                                              SP                                                    SP
+
+
+
+
+
+
+
+                         Low gain                                          High gain
+
+                  (large proportional band)                         (small proportional band)
+
+
+
+
+
+
+
+                                      Lever                                            Lever
+
+
+
+
+
+
+
+
+
+       Output                                          Output
+
+
+
+                                              PV                                                    PV
+
+
+
+
+
+
+
+                     Air supply                                                        Air supply
+
+
+
+
+
+    With the nozzle positioned closer to the output bellows, that bellows need not stretch or collapse
+
+as much in order to maintain the nozzle gap constant even with a large motion at the input (right-
+
+hand) end of the lever. The output pressure in this case will change only slightly for large changes
+
+in PV or SP pressures: characteristic of a low gain.
+
+    Moving the nozzle closer to the input (PV and SP) bellows gives those bellows more influence
+
+over the nozzle/lever gap. The output bellows must expand and contract quite a bit more than the
+
+input bellows in order to maintain a constant nozzle gap for any motion at the input side. This
+
+requires a greater change in output pressure for a given change in input pressure: the definition of
+
+increased gain.
+
+=== SOURCE_PDF_PAGE 2354 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                                     2327
+
+
+
+29.11.2     Automatic and manual modes
+
+A more practical pneumatic proportional controller mechanism is shown in the next illustration,
+
+complete with setpoint and bias adjustments, and a manual control mode:
+
+
+
+
+
+                                           Pneumatic proportional
+
+                                               controller
+
+
+
+
+
+
+
+                                  Baffle
+
+
+
+                     Nozzle
+
+                                                                        Lever
+
+
+
+                                                                        Fulcrum
+
+
+
+                                                              Spring
+
+                                                          (pulls down on lever)
+
+
+
+
+
+                         Output
+
+                         adjust                                Setpoint adjust
+
+                                                Bias adjust
+
+                                                                                  Process variable
+
+    Balance                                                                           signal
+
+    indicator                                                                       (3-15 PSI)
+
+
+
+
+
+
+
+
+
+                              Air supply
+
+             Auto   Manual
+
+
+
+
+
+                             Transfer valve
+
+
+
+                Output
+
+
+
+    “Bumpless” transfer between automatic and manual modes is a very important feature for any
+
+loop controller because it allows human operators to change the mode of the controller without
+
+introducing an unnecessary disturbance to the process being controlled. Without provision for
+
+bumpless transfer, the output signal of the controller may suddenly change whenever the mode is
+
+switched between automatic and manual. This sudden signal change will cause the final control
+
+element to suddenly “step” to some new level of effect on the process.
+
+    In this particular pneumatic controller, bumpless auto/manual transfer is accomplished by the
+
+operator paying attention to the balance indicator revealing any air pressure difference between
+
+the output bellows and the output adjust pressure regulator. When in automatic mode, a switch
+
+to manual mode involves adjusting the output regulator until the balance indicator registers zero
+
+pressure difference, then switching the transfer valve to the “manual” position. The controller
+
+output is then at the direct command of the output adjust pressure regulator, and will not respond
+
+=== SOURCE_PDF_PAGE 2355 ===
+2328                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+to changes in either PV or SP. “Bumplessly” switching back to automatic mode requires that the
+
+setpoint pressure regulator be adjusted until the balance indicator once again registers zero pressure
+
+difference, then switching the transfer valve to the “auto” position. The controller output will once
+
+again respond to changes in PV and SP.
+
+    A photograph showing a Foxboro model 43AP pneumatic controller manual/auto transfer switch
+
+and balance indicator appears here:
+
+
+
+
+
+
+
+
+
+   The metal ball within the curved plastic tube indicates equal pressures between automatic and
+
+manual modes when centered in the tube. To achieve bumpless transfer between automatic and
+
+manual modes, one must never switch the auto/manual valve unless that ball is centered. To center
+
+the ball while in automatic mode, the manual output pressure must be adjusted to achieve balance
+
+with the automatic-mode output pressure. To center the ball while in manual mode, the automatic-
+
+mode output pressure must be adjusted to achieve balance with the manual-mode output pressure
+
+– a condition attained by adjusting the setpoint knob.
+
+=== SOURCE_PDF_PAGE 2356 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                                        2329
+
+
+
+29.11.3      Derivative control action
+
+Derivative (rate) control action is relatively easy to add to this pneumatic controller mechanism. All
+
+we need to do is place a restrictor valve between the nozzle tube and the output feedback bellows,
+
+causing the bellows to delay filling or emptying its air pressure over time:
+
+
+
+
+
+                                             Pneumatic proportional
+
+                                                 controller
+
+
+
+
+
+                                   Baffle
+
+
+
+                       Nozzle
+
+                                                                           Lever
+
+
+
+                                                                           Fulcrum
+
+
+
+                                                                 Spring
+
+                                                             (pulls down on lever)
+
+
+
+
+
+                         Output
+
+                         adjust                                   Setpoint adjust
+
+                                                   Bias adjust
+
+                                                                                     Process variable
+
+    Balance                                                                              signal
+
+                                            Derivative                                 (3-15 PSI)
+
+    indicator                                adjust
+
+
+
+
+
+
+
+                                Air supply
+
+             Auto    Manual
+
+
+
+
+
+                              Transfer valve
+
+
+
+                Output
+
+
+
+    If any sudden change occurs in PV or SP, the output pressure will saturate before the output
+
+bellows has the opportunity to equalize in pressure with the output signal tube. Thus, the output
+
+pressure “spikes” with any sudden “step change” in input: exactly what we would expect with
+
+derivative control action.
+
+    If either the PV or the SP ramps over time, the output signal will ramp in direct proportion
+
+(proportional action), but there will also be an added offset of pressure at the output signal in order
+
+to keep air flowing either in or out of the output bellows at a constant rate to generate the force
+
+necessary to balance the changing input signal. Thus, derivative action causes the output pressure
+
+to shift either up or down (depending on the direction of input change) more than it would with
+
+just proportional action alone in response to a ramping input: exactly what we would expect from
+
+a controller with both proportional and derivative control actions.
+
+=== SOURCE_PDF_PAGE 2357 ===
+2330                                                           CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.11.4        Integral control action
+
+Adding integral action to our hypothetical pneumatic controller mechanism requires the placement
+
+of a second bellows (a “reset” bellows) opposite the output feedback bellows, and another restrictor
+
+valve to the mechanism18 :
+
+
+
+
+
+                                  Integral adjust          Pneumatic proportional
+
+                                                               controller
+
+
+
+                                                                   Integral
+
+                                                                  (or reset)
+
+                                                                   bellows
+
+
+
+
+
+                                                                                Lever
+
+
+
+                                                                                Fulcrum
+
+
+
+
+
+
+
+                             Output
+
+                             adjust                                       Setpoint adjust
+
+                                                                                         Process variable
+
+     Balance                                                                                 signal
+
+     indicator                                                                             (3-15 PSI)
+
+
+
+
+
+
+
+
+
+                                      Air supply
+
+               Auto      Manual
+
+
+
+
+
+                                    Transfer valve
+
+
+
+                  Output
+
+
+
+    This second bellows takes air pressure from the output line and translates it into force that
+
+opposes the original feedback bellows. At first, this may seem counter-productive, for it nullifies the
+
+ability of this mechanism to continuously balance the force generated by the PV and SP bellows.
+
+Indeed, it would render the force-balance system completely ineffectual if this new “reset” bellows
+
+were allowed to inflate and deflate with no time lag. However, with a time lag provided by the
+
+  18 Practical integral action also requires the elimination of the bias spring and adjustment, which formerly provided
+
+
+
+a constant downward force on the left-hand side of the beam to give the output signal the positive offset necessary to
+
+avoid saturation at 0 PSI. Not only is a bias adjustment completely unnecessary with the addition of integral action,
+
+but it would actually cause problems by making the integral action “think” an error existed between PV and SP when
+
+there was none.
+
+=== SOURCE_PDF_PAGE 2358 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                                      2331
+
+
+
+restriction of the integral adjustment valve and the volume of the bellows (a sort of pneumatic “RC
+
+time constant”), the nullifying force of this bellows becomes delayed over time. As this bellows
+
+slowly fills (or empties) with pressurized air from the nozzle, the change in force on the beam causes
+
+the regular output bellows to have to “stay ahead” of the reset bellows action by constantly filling
+
+(or emptying) at some rate over time.
+
+    To better understand this integrating action, let us perform a “thought experiment” on a
+
+simplified version of the controller. The following mechanism has been stripped of all unnecessary
+
+complexity so that we may focus on just the proportional and integral actions. Here, we envision the
+
+PV and SP air pressure signals differing by 3 PSI, causing the force-balance mechanism to instantly
+
+respond with a 3 PSI output pressure to the feedback bellows (assuming a central fulcrum location,
+
+giving a controller gain of 1). The reset (integral) valve has been completely shut off at the start of
+
+this thought experiment:
+
+
+
+                                                                                  4 PSI
+
+                              Reset valve shut off
+
+
+
+
+
+
+
+
+
+                                               0 PSI
+
+
+
+
+
+
+
+
+
+                                                                       Lever
+
+
+
+
+
+
+
+
+
+                                               3 PSI
+
+
+
+
+
+               3 PSI
+
+
+
+
+
+
+
+                                                                                   7 PSI
+
+
+
+
+
+                                Air supply
+
+
+
+    With 0 PSI of air pressure in the reset bellows, it is as though the reset bellows does not exist
+
+at all. The mechanism is a simple proportional-only pneumatic controller.
+
+    Now, imagine opening up the reset valve just a little bit, so that the output air pressure of 3 PSI
+
+begins to slowly fill the reset bellows. As the reset bellows fills with pressurized air, it begins to push
+
+down on the left-hand end of the force beam. This forces the baffle closer to the nozzle, causing the
+
+output pressure to rise. The regular output bellows has no restrictor valve to impede its filling, and
+
+so it immediately applies more upward force on the beam with the rising output pressure. With this
+
+greater output pressure, the reset bellows has an even greater “final” pressure to achieve, and so its
+
+rate of filling continues.
+
+=== SOURCE_PDF_PAGE 2359 ===
+2332                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    The result of these two bellows’ opposing forces (one instantaneous, one time-delayed) is that
+
+the lower bellows’ pressure must always lead 3 PSI ahead of the upper bellows’ pressure in order
+
+to maintain a pressure difference of 3 PSI necessary to balance force with the PV and SP bellows
+
+(whose pressures differ by 3 PSI). This creates a constant 3 PSI differential pressure across the reset
+
+restriction valve, resulting in a constant flow of air into the reset bellows at a rate determined by
+
+that pressure drop and the opening of the restrictor valve. Eventually this will cause the output
+
+pressure to saturate at maximum, but until then the practical importance of this rising pressure
+
+action is that the mechanism now exhibits integral control response to the constant error between
+
+PV and SP:
+
+
+
+                                                                                              4 PSI
+
+                                       Slightly open
+
+
+
+                                                          Bellows pressure
+
+                                                           rises over time
+
+                                         3 PSI              0.3 PSI
+
+                                                            0.2 PSI
+
+                                         diff.              0.1 PSI
+
+                                                            0 PSI
+
+
+
+
+
+                                                                                 Lever
+
+                Output pressure
+
+                rises over time
+
+                                                            3.3 PSI
+
+                   3.3 PSI                                  3.2 PSI
+
+                   3.2 PSI                                  3.1 PSI
+
+                   3.1 PSI                                  3 PSI
+
+                                                            Bellows pressure
+
+                   3 PSI                                     rises over time
+
+
+
+
+
+
+
+
+
+                                                                                                7 PSI
+
+
+
+
+
+                                     Air supply
+
+
+
+    The greater the difference in pressures between PV and SP (i.e. the greater the error ), the
+
+more pressure drop will develop across the reset restriction valve, causing the reset bellows to fill
+
+(or empty, depending on the sign of the error) with compressed air at a faster rate19 , causing the
+
+output pressure to change at a faster rate. Thus, we see in this mechanism the defining nature of
+
+integral control action: that the magnitude of the error determines the velocity of the output signal
+
+(its rate of change over time, or dmdt ). The rate of integration may be finely adjusted by changing
+
+the opening of the restrictor valve, or adjusted in large steps by connecting capacity tanks to the
+
+reset bellows to greatly increase its effective volume.
+
+   19 These restrictor valves are designed to encourage laminar air flow, making the relationship between volumetric
+
+
+
+flow rate and differential pressure drop linear rather than quadratic as it is for large control valves. Thus, a doubling
+
+of pressure drop across the restrictor valve results in a doubling of flow rate into (or out of) the reset bellows, and a
+
+consequent doubling of integration rate. This is precisely what we desire and expect from a controller with integral
+
+action.
+
+=== SOURCE_PDF_PAGE 2360 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                                2333
+
+
+
+29.11.5     Fisher MultiTrol
+
+Front (left) and rear (right) photographs of a real pneumatic controller (a Fisher “MultiTrol” unit)
+
+appear here:
+
+
+
+
+
+
+
+
+
+    The mechanism is remarkably similar to the one used throughout the explanatory discussion,
+
+with the important distinction of being motion-balance instead of force balance. Proportional and
+
+integral control modes are implemented through the actions of four brass bellows pushing as opposing
+
+pairs at either end of a beam:
+
+
+
+
+
+
+
+
+
+    The nozzle may be seen facing down at the middle of the beam, with the center of the beam
+
+acting as a baffle. Setpoint control is achieved by moving the position of the nozzle up and down
+
+with respect to the beam. A setpoint dial (labeled “Increase Output Pressure”) turns a cam which
+
+moves the nozzle closer to or farther away from the beam. This being a motion-balance system, an
+
+offset in nozzle position equates to a biasing of the output signal, causing the controller to seek a
+
+new process variable value.
+
+=== SOURCE_PDF_PAGE 2361 ===
+2334                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   Instead of altering the position of a fulcrum to alter the gain (proportional band) of this controller,
+
+gain control is effected through the use of a “pressure divider” valve proportioning the amount of
+
+output air pressure sent to the feedback bellows. Integral rate control is implemented exactly the
+
+same way as in the hypothetical controller mechanism illustrated in the discussion: by adjusting a
+
+valve restricting air flow to and from the reset bellows. Both valves are actuated by rotary knobs
+
+with calibrated scales. The reset knob is actually calibrated in units of minutes per repeat, while
+
+the proportional band knob is labeled with a scale of arbitrary numbers:
+
+
+
+
+
+
+
+
+
+    Selection of direct versus reverse action is accomplished in the same way as selection between
+
+proportional and snap-action (on-off) control: by movable manifolds re-directing air pressure signals
+
+to different bellows in the mechanism. The direct/reverse manifold appears in the left-hand
+
+photograph (the letter “D” stands for direct action) while the proportional/snap manifold appears
+
+in the right-hand photograph (the letter “P” stands for proportional control):
+
+=== SOURCE_PDF_PAGE 2362 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                               2335
+
+
+
+   Either setting is made by removing the screw holding the manifold plate to the controller body,
+
+rotating the plate one-quarter turn, and re-attaching. The following photograph shows one of the
+
+manifold plates removed and turned upside-down for inspection of the air passages:
+
+
+
+
+
+
+
+
+
+   The two quarter-circumference slots seen in the manifold plate connect adjacent air ports
+
+together. Rotating the plate 90 degrees connects the four air ports together as two different pairs.
+
+=== SOURCE_PDF_PAGE 2363 ===
+2336                                                 CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.11.6     Foxboro model 43AP
+
+The Fisher MultiTrol pneumatic controller is a very simple device, intended for field-mounting near
+
+the pneumatic transmitter and control valve to form a control loop for non-precision applications. A
+
+more sophisticated field-mounted pneumatic controller is the Foxboro model 43AP, sporting actual
+
+PV and SP indicating pointers, plus more precise tuning controls. The following photographs show
+
+one of these controllers, with the access door closed (left) and open (right):
+
+
+
+
+
+
+
+
+
+    At the heart of this controller is a motion-balance “pneumatic control unit” mechanism. A dial
+
+for setting proportional band (and direct/reverse action) appears on the front of the mechanism:
+
+=== SOURCE_PDF_PAGE 2364 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                           2337
+
+
+
+   Note the simple way in which direct and reverse actions are described on this dial: either
+
+increasing measurement, decreasing output (reverse action) or increasing measurement, increasing
+
+output (direct action).
+
+=== SOURCE_PDF_PAGE 2365 ===
+2338                                                CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.11.7     Foxboro model 130
+
+Foxboro also manufactured panel-mounted pneumatic controllers, the model 130 series, for larger-
+
+scale applications where multiple controllers needed to be located in one compact space. A bank of
+
+four Foxboro model 130 pneumatic controllers appears in the next photograph:
+
+
+
+
+
+
+
+
+
+    Each controller may be partially removed (slid out) from its slot in the rack, the P, I, and D
+
+settings adjustable on the left side panel with a screwdriver:
+
+=== SOURCE_PDF_PAGE 2366 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                             2339
+
+
+
+   With the side panel removed, the entire mechanism is open to viewing:
+
+
+
+
+
+
+
+
+
+    The heart of the model 130 controller is a four-bellows force-balance mechanism, identical
+
+in principle to the hypothetical force-balance PID controller mechanism used throughout the
+
+explanatory discussion. Instead of the four bellows acting against a straight beam, however, these
+
+bellows push against a circular disk:
+
+=== SOURCE_PDF_PAGE 2367 ===
+2340                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   A nozzle (shown in the next photograph) detects if the disk is out of position (unbalanced),
+
+sending a back-pressure signal to an amplifying relay which then drives the feedback bellows:
+
+
+
+
+
+
+
+
+
+    The disk rocks along an axis established by a movable bar. As this bar is rotated at different
+
+angles relative to the face of the disk, the fulcrum shifts with respect to the four bellows, providing
+
+a simple and effective gain adjustment:
+
+
+
+
+
+       Gain is equal to 1 (PB = 100%)                       Gain exceeds 1 (PB < 100%)
+
+
+
+
+
+                                 Feed-                                                  Feed-
+
+          PV                     back                           PV                      back
+
+                                                                  PV m           Feed
+
+             PV moment    Feedback moment                              om            back
+
+                arm            arm                                   arm ent          arm moment
+
+       Nozzle                                              Nozzle
+
+
+
+                         SP moment
+
+                            arm
+
+
+
+                                                                               SP m
+
+                                  SP                                                om
+
+                                                                                  arm ent
+
+                                                                                          SP
+
+
+
+
+
+
+
+    If the moment arms (lever lengths) between the input (PV and SP) bellows and the feedback
+
+bellows are equal, both sets of bellows will have equal leverage, and the gain will be one (a
+
+proportional band setting of 100%). However, if the fulcrum bar is rotated to give the input bellows
+
+more leverage and the feedback bellows less leverage, the feedback bellows will have to “work harder”
+
+(exert more force) to counteract any imbalance of force created by the input (PV and SP) bellows,
+
+thus creating a greater gain: more output pressure for the same amount of input pressure.
+
+    The fourth (lower-left) bellows acting on the disk provides an optional reset (integral) function.
+
+Its moment arm (lever length) of course is always equal to that of the feedback bellows, just as the
+
+PV and SP bellows’ moment arm lengths are always equal, being positioned opposite the fulcrum
+
+line.
+
+=== SOURCE_PDF_PAGE 2368 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                                 2341
+
+
+
+   Selection between direct and reverse action works on the exact same principle as in the Fisher
+
+MultiTrol controller – by connecting four air ports in one of two paired configurations. A selector
+
+(movable with a hex wrench) turns an air signal port “switch” on the bottom of the four-bellows
+
+unit, effectively switching the PV and SP bellows:
+
+
+
+
+
+
+
+
+
+   An interesting characteristic of most pneumatic controllers is modularity of function: it is
+
+possible to order a pneumatic controller that is proportional-only (P), proportional plus integral
+
+(P+I), or full PID. Since each control mode requires additional components to implement, a P-only
+
+pneumatic controller costs less than a P+I pneumatic controller, which in turn costs less than a full
+
+PID pneumatic controller. This explains the relative scarcity of full PID pneumatic controllers in
+
+industry: why pay for additional functionality if less will suffice for the task at hand?
+
+
+
+29.11.8     External reset (integral) feedback
+
+Some pneumatic controllers come equipped with an option for external reset: a feature useful in
+
+control systems to avoid integral windup if and when the process stops responding to changes in
+
+controller output. Instead of receiving a pneumatic signal directly from the output line of the
+
+controller, the reset bellows receives its signal through another pneumatic line, connected to a
+
+location in the control system where the final effect of the output signal (m) is seen. If for some
+
+reason the final control element cannot achieve the state called for by the controller, the controller
+
+will sense this through the external reset signal, and will cease integration to avoid “wind-up.”
+
+=== SOURCE_PDF_PAGE 2369 ===
+2342                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    In the following illustration20 , the external reset signal comes from a pneumatic position
+
+transmitter (ZT) mounted to the sliding stem of the control valve, sending back a 3-15 PSI signal
+
+representing valve stem position:
+
+
+
+                                                                        Process variable signal
+
+                                                                             (3-15 PSI)
+
+                 Reset adjust                          Controller
+
+
+
+
+
+
+
+                                                       Gain adjust
+
+                            Baffle
+
+
+
+                                                                    Lever
+
+
+
+
+
+                 Nozzle
+
+
+
+
+
+
+
+
+
+                                                          Setpoint adjust
+
+                                                                                       Setpoint signal
+
+                                                                                       (3-15 PSI)
+
+
+
+
+
+
+
+
+
+                        Air supply
+
+
+
+                                                                Control valve
+
+                             Position transmitter
+
+                                                  ZT
+
+               External reset line
+
+
+
+
+
+
+
+
+
+                                     Air supply
+
+
+
+    If something happens to the control valve causing it to freeze position when the controller
+
+commands it to move – suppose the stem encounters a mechanical “stop” limiting travel, or a
+
+piece of solid material jams the valve trim so it cannot close further – the pneumatic pressure signal
+
+sent from the position transmitter to the controller’s reset bellows will similarly freeze. After the
+
+  20 In case you are wondering, this controller happens to be reverse-acting instead of direct. This is of no consequence
+
+
+
+to the feature of external reset.
+
+=== SOURCE_PDF_PAGE 2370 ===
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                                              2343
+
+
+
+pneumatic lag caused by the reset restrictor valve and bellows passes, the reset bellows force will
+
+remain fixed. This halts the controller’s integral action, which was formerly based on a “race”
+
+between the output feedback bellows and the reset bellows, causing the feedback bellows to “lead”
+
+the reset bellows pressure by an amount proportional to the error between PV and SP. This “race”
+
+caused the output pressure to wind either up or down depending on the sign of the error. Now that
+
+the reset bellows pressure is frozen due to the control valve stem position being frozen, however,
+
+the “race” comes to an end and the controller exhibits only proportional action. Thus, the dreaded
+
+effect of integral windup – where the integral action of a controller continues to act even though the
+
+change in output is of no effect on the process – is averted.
+
+
+
+
+
+29.12          Analog electronic PID controllers
+
+Although analog electronic process controllers are considered a newer technology than pneumatic
+
+process controllers, they are actually “more obsolete” than pneumatic controllers. Panel-mounted
+
+(inside a control room environment) analog electronic controllers were a great improvement over
+
+panel-mounted pneumatic controllers when they were first introduced to industry, but they were
+
+superseded by digital controller technology later on. Field-mounted pneumatic controllers were either
+
+replaced by panel-mounted electronic controllers (either analog or digital) or left alone. Applications
+
+still exist for field-mounted pneumatic controllers, even now at the beginning of the 21st century,
+
+but very few applications exist for analog electronic controllers in any location.
+
+     Analog electronic controllers enjoy two inherent advantages over digital electronic controllers:
+
+greater reliability21 and faster response. However, these advantages have been diminishing as digital
+
+control technology has advanced. Today’s digital electronic technology is far more reliable than the
+
+digital technology available during the heyday of analog electronic controllers. Now that digital
+
+controls have achieved very high levels of reliability, the first advantage of analog control is largely
+
+academic22 , leaving only the second advantage for practical consideration. The advantage of faster
+
+speed may be fruitful in applications such as motion control, but for most industrial processes
+
+even the slowest digital controller is fast enough23 . Furthermore, the numerous advantages offered
+
+by digital technology (data recording, networking capability, self-diagnostics, flexible configuration,
+
+function blocks for implementing different control strategies) severely weaken the relative importance
+
+of reliability and speed.
+
+     Most analog electronic PID controllers utilize operational amplifiers in their designs. It is
+
+relatively easy to construct circuits performing amplification (gain), integration, differentiation,
+
+summation, and other useful control functions with just a few opamps, resistors, and capacitors.
+
+  21 The reason for this is the low component count compared to a comparable digital control circuit. For any given
+
+
+
+technology, a simpler device will tend to be more reliable than a complex device if only due to there being fewer
+
+components to fail. This also suggests a third advantage of analog controllers over digital controllers, and that is the
+
+possibility of easily designing and constructing your own for some custom application such as a hobby project. A
+
+digital controller is not outside the reach of a serious hobbyist to design and build, but it is definitely more challenging
+
+due to the requirement of programming expertise in addition to electronic hardware expertise.
+
+  22 It is noteworthy that analog control systems are completely immune from “cyber-attacks” (malicious attempts
+
+
+
+to foil the integrity of a control system by remote access), due to the simple fact that their algorithms are fixed by
+
+physical laws and properties of electronic components rather than by code which may be edited. This new threat
+
+constitutes an inherent weakness of digital technology, and has spurred some thinkers in the field to reconsider analog
+
+controls for the most critical applications.
+
+  23 The real problem with digital controller speed is that the time delay between successive “scans” translates into
+
+
+
+dead time for the control loop. Dead time is the single greatest impediment to feedback control.
+
+=== SOURCE_PDF_PAGE 2371 ===
+2344                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.12.1      Proportional control action
+
+The basic proportional-only control algorithm follows this formula:
+
+
+
+                                              m = Kp e + b
+
+Where,
+
+  m = Controller output
+
+  e = Error (difference between PV and SP)
+
+  Kp = Proportional gain
+
+  b = Bias
+
+
+
+   The “error” variable (e) is the mathematical difference between process variable and setpoint. If
+
+the controller is direct-acting, e = PV − SP. If the controller is reverse-acting, e = SP − PV. Thus,
+
+
+
+                              m = Kp (PV − SP) + b           Direct-acting
+
+
+
+
+
+                             m = Kp (SP − PV) + b            Reverse-acting
+
+    Mathematical operations such as subtraction, multiplication by a constant, and addition are
+
+quite easy to perform using analog electronic (operational amplifier) circuitry. Prior to the advent
+
+of reliable digital electronics for industrial applications, it was natural to use analog electronic
+
+circuitry to perform proportional control for process control loops.
+
+    For example, the subtraction function necessary to calculate error (e) from process variable and
+
+setpoint signals may be performed with a three-amplifier “subtractor” circuit:
+
+
+
+                        +
+
+           PV                             R             R
+
+                        −
+
+                                                    −
+
+                                                                       Output = SP - PV
+
+                                                    +
+
+                        −                 R             R
+
+
+
+           SP           +
+
+
+
+    This particular subtractor circuit calculates error for a reverse-acting controller. As the PV signal
+
+increases, the error signal decreases (becomes more negative). It could be modified for direct action
+
+simply by swapping the two inputs: SP on top and PV on bottom such that the Output becomes
+
+PV − SP.
+
+=== SOURCE_PDF_PAGE 2372 ===
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                                            2345
+
+
+
+    Gain is really nothing more than multiplication by a constant, in this case the constant being
+
+Kp . A very simple one-amplifier analog circuit for performing this multiplication is the inverting24
+
+amplifier circuit:
+
+
+
+                                                       Kp
+
+                       Error signal (e)
+
+
+
+                                                            −
+
+                                                                               Output = -Kpe
+
+                                                            +
+
+
+
+
+
+
+
+    With the potentiometer’s wiper in mid-position, the voltage gain of this circuit will be 1 (with an
+
+inverted polarity which we shall ignore for now). Moving the wiper toward the left-hand side of the
+
+potentiometer increases the circuit’s gain past unity, while moving the wiper toward the right-hand
+
+side of the potentiometer decreases the gain toward zero.
+
+    In order to add the bias (b) term in the proportional control equation, we need an analog circuit
+
+capable of summing two voltage signals. This need is nicely met in the inverting summer circuit,
+
+shown here:
+
+
+
+                                           R
+
+                             A
+
+                                           R                    R
+
+                             B                                                     -(A+B)
+
+
+
+                                                            −
+
+
+
+                                                            +
+
+
+
+
+
+
+
+
+
+  24 This circuit configuration is called “inverting” because the mathematical sign of the output is always opposite
+
+
+
+that of the input. This sign inversion is not an intentional circuit feature, but rather a consequence of the input signal
+
+facing the opamp’s inverting input. Non-inverting multiplier circuits also exist, but are more complicated when built
+
+to achieve multiplication factors less than one.
+
+=== SOURCE_PDF_PAGE 2373 ===
+2346                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    Combining all these analog functions together into one circuit, and adding a few extra features
+
+such as direct/reverse action selection, bias adjustment, and manual control with a null voltmeter to
+
+facilitate bumpless mode transfer, gives us this complete analog electronic proportional controller:
+
+
+
+
+
+                                                      -V
+
+                                                                     −                          +V   Manual output adjust
+
+                                                     R1    Bias
+
+                                                                     +
+
+                                                                                           R5                   Manual
+
+                                                                                                                         Output
+
+                       +
+
+                                   10 kΩ   10 kΩ                                                                 Auto
+
+
+
+                       −                              error
+
+                                                                                                         Null
+
+                                           −               R2
+
+                                                                                   10 kΩ
+
+                                           +                        Kp
+
+                       −           10 kΩ    10 kΩ               −              10 kΩ                 10 kΩ
+
+                       +                                        +                                    Summer
+
+                                                                    Proportional (gain)              −
+
+Reverse       Direct
+
+
+
+                                                                                                     +
+
+                       +V
+
+
+
+                            Setpoint
+
+                             adjust
+
+  PV signal
+
+    input
+
+
+
+
+
+
+
+
+
+29.12.2        Derivative and integral control actions
+
+Differentiating and integrating live voltage signals with respect to time is quite simple using
+
+operational amplifier circuits. Instead of using all resistors in the negative feedback network, we may
+
+implement these calculus functions by using a combination of capacitors and resistors, exploiting
+
+the capacitor’s natural derivative relationship between voltage and current:
+
+                                                           dV
+
+                                                    I=C
+
+                                                           dt
+
+Where,
+
+  I = Current through the capacitor (amperes)
+
+  C = Capacitance of capacitor (farads)
+
+  V = Voltage across the capacitor (volts)
+
+  dV
+
+   dt = Rate-of-change of voltage across the capacitor (volts per second)
+
+=== SOURCE_PDF_PAGE 2374 ===
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                           2347
+
+
+
+    If we build an operational amplifier with a resistor providing negative feedback current through
+
+a capacitor, we create a differentiator circuit where the output voltage is proportional to the rate-
+
+of-change of the input voltage:
+
+
+
+                                    C                 R                                  dA
+
+                        A                                                      -RC
+
+                                                                                         dt
+
+                                                  −
+
+
+
+                                                  +
+
+
+
+
+
+
+
+    Since the inverting input of the operational amplifier is held to ground potential by feedback
+
+(a “virtual ground”), the capacitor experiences the full input voltage of signal A. So, as A varies
+
+over time, the current through that capacitor will directly represent the signal A’s rate of change
+
+over time (I = C dA dt ). This current passes through the feedback resistor, creating a voltage drop
+
+at the output of the amplifier directly proportional to signal A’s rate of change over time. Thus,
+
+the output voltage of this circuit reflects the input voltage’s instantaneous rate of change, albeit
+
+with an inverted polarity. The mathematical term RC is the time constant of this circuit. For a
+
+differentiator circuit such as this, we typically symbolize its time constant as τd (the “derivative”
+
+time constant).
+
+    For example, if the input voltage to this differentiator circuit were to ramp at a constant rate of
+
++4.3 volts per second (rising) with a resistor value of 10 kΩ and a capacitor value of 33 µF (i.e. τd
+
+= 0.33 seconds), the output voltage would be a constant −1.419 volts:
+
+                                                           dVin
+
+                                            Vout = −RC
+
+                                                            dt
+
+                                                                                    
+
+                                                               −6            4.3 V
+
+                             Vout = −(10000 Ω)(33 × 10              F)
+
+                                                                               s
+
+                                                                        
+
+                                                               4.3 V
+
+                                        Vout = −(0.33 s)
+
+                                                                 s
+
+
+
+                                            Vout = −1.419 V
+
+    Recall that the purpose of derivative action in a PID controller is to react to sudden changes in
+
+either the error (e) or the process variable (PV). This circuit fulfills that function, by generating an
+
+output proportional to the input voltage’s rate of change.
+
+=== SOURCE_PDF_PAGE 2375 ===
+2348                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    If we simply swap25 the locations of the resistor and capacitor in the feedback network of this
+
+operational amplifier circuit, we create an integrator circuit where the output voltage rate-of-change
+
+is proportional to the input voltage:
+
+
+
+                                       R                   C
+
+                                                                                 1
+
+                          A                                                  -      ∫Α dt
+
+                                                                                 RC
+
+                                                       −
+
+
+
+                                                       +
+
+
+
+
+
+
+
+    This integrator circuit provides the exact inverse function of the differentiator. Rather than a
+
+changing input signal generating an output signal proportional to the input’s rate of change, an
+
+input signal in this circuit controls the rate at which the output signal changes.
+
+    The way it works is by acting as a current source, pumping current into the capacitor at a value
+
+determined by the input voltage and the resistor value. Just as in the previous (differentiator) circuit
+
+where the inverting terminal of the amplifier was a “virtual ground” point, the input voltage in this
+
+circuit is impressed across the resistor R. This creates a current which must go through capacitor
+
+C on its way either to or from the amplifier’s output terminal. As we have seen in the capacitor’s
+
+equation (I = C dVdt ), a current forced through a capacitor causes the capacitor’s voltage to change
+
+over time. This changing voltage becomes the output signal of the integrator circuit. As in the case
+
+of the differentiator circuit, the mathematical term RC is the time constant of this circuit as well.
+
+Being an integrator, we customarily represent this “integral” time constant as τi .
+
+    Any amount of change in output voltage (∆Vout ) occurring between some initial time (t0 ) and a
+
+finishing time (tf ) may be calculated by the following integral:
+
+                                                       Z tf
+
+                                                    1
+
+                                       ∆Vout = −            Vin dt
+
+                                                   RC t0
+
+    If we wish to know the absolute output voltage at the end of that time interval, all we need to
+
+do is add the circuit’s initial output voltage (V0 , i.e. the voltage stored in the capacitor at the initial
+
+time t0 ) to the calculated change:
+
+                                                      Z tf
+
+                                                 1
+
+                                      Vout = −             Vin dt + V0
+
+                                                RC t0
+
+  25 This inversion of function caused by the swapping of input and feedback components in an operational amplifier
+
+
+
+circuit points to a fundamental principle of negative feedback networks: namely, that placing a mathematical element
+
+within the feedback loop causes the amplifier to exhibit the inverse of that element’s intrinsic function. This is
+
+why voltage dividers placed within the feedback loop cause an opamp to have a multiplicative gain (division →
+
+multiplication). A circuit element exhibiting a logarithmic response, when placed within a negative feedback loop,
+
+will cause the amplifier to exhibit an exponential response (logarithm → exponent). Here, an element having a time-
+
+differentiating response, when placed inside the feedback loop, causes the amplifier to time-integrate (differentiation →
+
+integration). Since the opamp’s output voltage must assume any value possible to maintain (nearly) zero differential
+
+voltage at the input terminals, placing a mathematical function in the feedback loop forces the output to assume the
+
+inverse of that function in order to “cancel out” its effects and achieve balance at the input terminals.
+
+=== SOURCE_PDF_PAGE 2376 ===
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                                        2349
+
+
+
+    For example, if we were to input a constant DC voltage of +1.7 volts to this circuit with a resistor
+
+value of 81 kΩ and a capacitor value of 47 µF (i.e. τi = 3.807 seconds), the output voltage would
+
+ramp at a constant rate of −0.447 volts per second26 . If the output voltage were to begin at −3.0
+
+volts and be allowed to ramp for exactly 12 seconds at this rate, it would reach a value of −8.359
+
+volts at the conclusion of that time interval:
+
+                                                   Z tf
+
+                                                1
+
+                                     Vout = −           Vin dt + V0
+
+                                               RC t0
+
+                                                          Z 12          
+
+                                            1
+
+                     Vout = −                                      1.7 V dt − 3 V
+
+                                 (81000 Ω)(47 × 10−6 F)        0
+
+                                                   
+
+                                               1
+
+                                Vout = −              (20.4 V · s) − 3 V
+
+                                            3.807 s
+
+
+
+                                             Vout = −5.359 V − 3 V
+
+
+
+                                                 Vout = −8.359 V
+
+    If, after ramping for some amount of time, the input voltage of this integrator circuit is brought
+
+to zero, the integrating action will cease. The circuit’s output will simply hold at its last value until
+
+another non-zero input signal voltage appears.
+
+    Recall that the purpose of integral action in a PID controller is to eliminate offset between process
+
+variable and setpoint by calculating the error-time product (how far PV deviates from SP, and for
+
+how long). This circuit will fulfills that function if the input voltage is the error signal, and the
+
+output voltage contributes to the output signal of the controller.
+
+
+
+
+
+
+
+
+
+  26 If this is not apparent, imagine a scenario where the +1.7 volt input existed for precisely one second’s worth of
+
+
+
+time. However much the output voltage ramps in that amount of time must therefore be its rate of change in volts per
+
+second (assuming a linear ramp). Since we know the area accumulated under a constant value of 1.7 (high) over a time
+
+of 1 second (wide) must be 1.7 volt-seconds, and τi is equal to 3.807 seconds, the integrator circuit’s output voltage
+
+must ramp 0.447 volts during that interval of time. If the input voltage is positive and we know this is an inverting
+
+opamp circuit, the direction of the output voltage’s ramping must be negative, thus a ramping rate of −0.447 volts
+
+per second.
+
+=== SOURCE_PDF_PAGE 2377 ===
+2350                                                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.12.3          Full-PID circuit design
+
+The following schematic diagram shows a full PID controller implemented using eight operational
+
+amplifiers, designed to input and output voltage signals representing PV, SP, and Output27 :
+
+
+
+
+
+            R1                      R2                  R3                            R4
+
+
+
+           100k                   100k                  100k                        100k                        D1
+
+                              −                                                 −
+
+                              1
+
+                              /4 TL084                                          1
+
+                                                                                /4 TL084                                          +V
+
+                                                                                                                R15
+
+                              +                                                 +                      15 V     1k
+
+                                                                                                                           C1
+
+                                                                                                                          33µ
+
+                                                                                                                                  Gnd
+
+                  Input(+)                                     Input(-)                                         R16        C2
+
+                                          R5 10k                                                                1k        33µ
+
+                                                                                                                                  -V
+
+         Rprop                                  R6                         R7
+
+
+
+    100k                                      100k                      100k                            Jprop
+
+                  −                                             −                               R9
+
+                   1                                             1
+
+                   /4 TL084                                      /4 TL084
+
+
+
+                  +                                             +                               100k
+
+
+
+                                                                       Rbias
+
+                                           +V                                              -V
+
+                                                       R13      100k                R14
+
+                                                Cder                 Rder
+
+                                                                                    1M
+
+                                                 10µ                                                    Jder
+
+                                                                −                               R10                       R12
+
+                                                                 1
+
+                                                                 /4 TL084
+
+
+
+                                                                +                               100k
+
+                                                                                                                      −
+
+                                                                                                                          100k
+
+                                  R8     100k                                                                         1
+
+                                                                                                                      /4 TL084
+
+                                                                                            Integral                  +
+
+                                                 Rint                      Cint              clear                               Vout
+
+                                         2M
+
+                                                                                10µ                     Jint
+
+                                                                −                               R11
+
+                                                                 1
+
+                                                                     /4 TL084
+
+
+
+                                                                +                               100k
+
+
+
+
+
+
+
+
+
+   It is somewhat stunning to realize that such a controller, fully capable of controlling many
+
+industrial process types, may be constructed using only two integrated circuit “chips” (two “quad”
+
+operational amplifiers) and a handful of passive electronic components. The only significant
+
+engineering challenge in this simple circuit design is achieving slow enough time constants (in the
+
+  27 The two input terminals shown, Input
+
+                                          (+) and Input(−) are used as PV and SP signal inputs, the correlation of
+
+each depending on whether one desires direct or reverse controller action.
+
+=== SOURCE_PDF_PAGE 2378 ===
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                                     2351
+
+
+
+range of minutes rather than seconds) in the integrator and differentiator functions using non-
+
+polarized capacitors28 .
+
+    This controller implements the so-called ideal PID algorithm, with the proportional (gain) value
+
+distributing to the integral and derivative terms:
+
+                                                 
+
+                                1              de
+
+                                   Z
+
+                 m = Kp e +          e dt + τd                Ideal PID equation
+
+                                τi             dt
+
+   We may determine this from the schematic diagram by noting that the I and D functions each
+
+receive their input signals from the output of the proportional amplifier (the one with the Rprop
+
+potentiometer). Adjusting Rprop affects not only the controller’s proportional gain, but also the
+
+sensitivity of τi and τd .
+
+
+
+   An actual implementation of this PID controller in printed circuit board form appears here:
+
+
+
+
+
+
+
+
+
+  28 This particular design has integral and derivative time value limits of 10 seconds, maximum. These relatively
+
+
+
+“quick” tuning values are the result of having to use non-polarized capacitors in the integrator and differentiator
+
+stages. The practical limits of cost and size restrict the maximum value of on-board capacitance to around 10 µF
+
+each.
+
+=== SOURCE_PDF_PAGE 2379 ===
+2352                                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   It is possible to construct an analog PID controller with fewer components. An example is shown
+
+here:
+
+
+
+
+
+          R1                    R2          R3                     R4           Cder
+
+
+
+        100k                  100k         100k                  100k
+
+                          −                                  −                            Rder        Cint
+
+                          1                                  1
+
+                          /4 TL084                           /4 TL084
+
+
+
+                          +                                  +                   Rint
+
+                                                                                          −
+
+               Input(+)                           Input(-)
+
+                                                                                          1
+
+                                                                                           /4 TL084                  Vout
+
+                                                                                          +
+
+                                                                                                             Rprop
+
+
+
+
+
+
+
+    As you can see, a single operational amplifier does all the work of calculating proportional,
+
+integral, and derivative responses. The first two amplifiers do nothing but buffer the input signals
+
+and calculate error (PV − SP, or SP − PV, depending on the direction of action).
+
+    One of the consequences of consolidating all three control terms in a single amplifier is that those
+
+control terms interact with each other. The mathematical expression of this control action is shown
+
+here, called the series or interacting PID equation:
+
+
+
+                                               
+
+                       τd       1              de
+
+                                   Z
+
+       m = Kp             +1 e+      e dt + τd                          Series or Interacting PID equation
+
+                       τi       τi             dt
+
+
+
+    Not only does a change in gain (Kp ) alter the relative responses of integral and derivative in the
+
+series equation (as it also does in the ideal equation), but changes in either integral or derivative
+
+time constants also have an effect on proportional response! This is especially noticeable when the
+
+integral time constant is set to some very small value, which is typically the case on fast-responding,
+
+self-regulating processes such as liquid flow or liquid pressure control.
+
+    It should be apparent that an analog controller implementing the series equation is simpler in
+
+construction than one implementing either the parallel or ideal PID equation. This also happens
+
+to be true for pneumatic PID controller mechanisms: the simplest analog controller designs all
+
+implement the series PID equation29 .
+
+
+
+
+
+
+
+  29 An interesting example of engineering tradition is found in electronic PID controller designs. While it is not too
+
+
+
+terribly difficult to build an analog electronic controller implementing either the parallel or ideal PID equation (just a
+
+few more parts are needed), it is quite challenging to do the same in a pneumatic mechanism. When analog electronic
+
+controllers were first introduced to industry, they were often destined to replace old pneumatic controllers. In order
+
+to ease the transition from pneumatic to electronic control, manufacturers built their new electronic controllers to
+
+behave exactly the same as the old pneumatic controllers they would be replacing. The same legacy followed the
+
+advent of digital electronic controllers: many digital controllers were programmed to behave in the same manner as
+
+the old pneumatic controllers, for the sake of operational familiarity, not because it was easier to design a digital
+
+controller that way.
+
+=== SOURCE_PDF_PAGE 2380 ===
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                        2353
+
+
+
+29.12.4     Single-loop analog controllers
+
+One popular analog electronic controller was the Foxboro model 62H, shown in the following
+
+photographs. Like the model 130 pneumatic controller, this electronic controller was designed to
+
+fit into a rack next to several other controllers. Tuning parameters were adjustable by moving
+
+potentiometer knobs under a side-panel accessible by partially removing the controller from its rack:
+
+
+
+
+
+
+
+
+
+    The Fisher corporation manufactured a series of analog electronic controllers called the AC2 ,
+
+which were similar in construction to the Foxboro model 62H, but very narrow in width so that
+
+many could be fit into a compact panel space. Here we see a pair of Fisher AC2 controllers mounted
+
+side-by-side in the same rack, used to control liquid level in a pulping process:
+
+
+
+
+
+
+
+
+
+   Like the pneumatic panel-mounted controllers preceding, and digital panel-mount controllers
+
+to follow, the tuning parameters for a panel-mounted analog electronic controller were typically
+
+=== SOURCE_PDF_PAGE 2381 ===
+2354                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+accessed on the controller’s side. The controller could be slid partially out of the panel to reveal
+
+the P, I, and D adjustment knobs (as well as direct/reverse action switches and other configuration
+
+controls).
+
+    Indicators on the front of an analog electronic controller served to display the process variable
+
+(PV), setpoint (SP), and manipulated variable (MV, or output) for operator information. Many
+
+analog electronic controllers did not have separate meter indications for PV and SP, but rather
+
+used a single meter movement to display the error signal, or difference between PV and SP. On the
+
+Foxboro model 62H, a hand-adjustable knob provided both indication and control over SP, while a
+
+small edge-reading meter movement displayed the error. A negative meter indication showed that
+
+the PV was below setpoint, and a positive meter indication showed that the PV was above setpoint.
+
+    The Fisher AC2 analog electronic controller used the same basic technique, cleverly applied in
+
+such a way that the PV was displayed in real engineering units. The setpoint adjustment was a large
+
+wheel, mounted so the edge faced the operator. Along the circumference of this wheel was a scale
+
+showing the process variable range, from the LRV at one extreme of the wheel’s travel to the URV
+
+at the other extreme of the wheel’s travel. The actual setpoint value was the middle of the wheel
+
+from the operator’s view of the wheel edge. A single meter movement needle traced an arc along
+
+the circumference of the wheel along this same viewable range. If the error was zero (PV = SP), the
+
+needle would be positioned in the middle of this viewing range, pointed at the same value along the
+
+scale as the setpoint. If the error was positive, the needle would rise up to point to a larger (higher)
+
+value on the scale, and if the error was negative the needle would point to a smaller (lower) value
+
+on the scale. For any fixed value of PV, this error needle would therefore move in exact step with
+
+the wheel as it was rotated by the operator’s hand. Thus, a single adjustment and a single meter
+
+movement displayed both SP and PV in very clear and unambiguous form.
+
+    Taylor manufactured a line of analog panel-mounted controllers that worked much the same way,
+
+with the SP adjustment being a graduated tape reeled to and fro by the SP adjustment knob. The
+
+middle of the viewable section of tape (as seen through a plastic window) was the setpoint value,
+
+and a single meter movement needle pointed to the PV value as a function of error. If the error
+
+happened to be zero (PV = SP), the needle would point to the middle of this viewable section of
+
+tape, which was the SP value.
+
+    Another popular panel-mounted analog electronic controller was the Moore Syncro, which
+
+featured plug-in modules for implementing different control algorithms (different PID equations,
+
+nonlinear signal conditioning, etc.). These plug-in function modules were a hardware precursor to
+
+the software “function blocks” appearing in later generations of digital controllers: a simple way of
+
+organizing controller functionality so that technicians unfamiliar with computer programming could
+
+easily configure a controller to do different types of control functions. Later models of the Syncro
+
+featured fluorescent bargraph displays of PV and SP for easy viewing in low-light conditions.
+
+=== SOURCE_PDF_PAGE 2382 ===
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                         2355
+
+
+
+   Analog single-loop controllers are largely a thing of the past, with the exception of some low-cost
+
+or specialty applications. An example of the former is shown here, a simple analog temperature
+
+controller small enough to fit in the palm of my hand:
+
+
+
+
+
+
+
+
+
+    This particular controller happened to be part of a sulfur dioxide analyzer system, controlling
+
+the internal temperature of a gas regulator panel to prevent vapors in the sample stream from
+
+condensing in low spots of the tubing and regulator system. The accuracy of such a temperature
+
+control application was not critical – if temperature was regulated to ± 5 degrees Fahrenheit it would
+
+be more than adequate. This is an application where an analog controller makes perfect sense:
+
+it is very compact, simple, extremely reliable, and inexpensive. None of the features associated
+
+with digital PID controllers (programmability, networking, precision) would have any merit in this
+
+application.
+
+=== SOURCE_PDF_PAGE 2383 ===
+2356                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.12.5        Multi-loop analog control systems
+
+In contrast to single-loop analog controllers, multi-loop systems control dozens or even hundreds of
+
+process loops at a time. Prior to the advent of reliable digital technology, the only electronic process
+
+control systems capable of handling the numerous loops within large industrial installations such
+
+as power generating plants, oil refineries, and chemical processing facilities were analog systems,
+
+and several manufacturers produced multi-loop analog systems just for these large-scale control
+
+applications.
+
+    One of the most technologically advanced analog electronic products manufactured for industrial
+
+control applications was the Foxboro SPEC 200 system30 . Although the SPEC 200 system used
+
+panel-mounted indicators, recorders, and other interface components resembling panel-mounted
+
+control systems, the actual control functions were implemented in a separate equipment rack which
+
+Foxboro called a nest 31 . Printed circuit boards plugged into each “nest” provided all the control
+
+functions (PID controllers, alarm units, integrators, signal selectors, etc.) necessary, with analog
+
+signal wires connecting the various functions together with panel-mounted displays and with field
+
+instruments to form a working system.
+
+    Analog field instrument signals (4-20 mA, or in some cases 10-50 mA) were all converted to a
+
+0-10 VDC range for signal processing within the SPEC 200 nest. Operational amplifiers (mostly
+
+the model LM301) formed the “building blocks” of the control functions, with a ± 15 VDC power
+
+supply providing DC power for everything to operate.
+
+
+
+
+
+
+
+
+
+  30 Although the SPEC 200 system – like most analog electronic control systems – is considered “mature” (Foxboro
+
+
+
+officially declared the SPEC 200 and SPEC 200 Micro systems as such in March 2007), working installations may
+
+still be found at the time of this writing (2010). A report published by the Electric Power Research Institute (see
+
+References at the end of this chapter) in 2001 documents a SPEC 200 analog control system installed in a nuclear
+
+power plant in the United States as recently as 1992, and another as recently as 2001 in a Korean nuclear power plant.
+
+  31 Foxboro provided the option of a self-contained, panel-mounted SPEC 200 controller unit with all electronics
+
+
+
+contained in a single module, but the split architecture of the display/nest areas was preferred for large installations
+
+where many dozens of loops (especially cascade, feedforward, ratio, and other multi-component control strategies)
+
+would be serviced by the same system.

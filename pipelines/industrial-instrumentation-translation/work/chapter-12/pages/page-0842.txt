@@ -1,0 +1,63 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                             815
+
+   In order to build a “fail-stop” motor control system with our PLC, we must first re-wire the
+pushbutton switch to use its normally-closed (NC) contact:
+
+
+
+
+                                             Processor   Input       Output
+                               Power                     0       4    0       4
+
+                               supply                    1
+                                                         2
+                                                         3
+                                                                 5
+                                                                 6
+                                                                 7
+                                                                      1
+                                                                      2
+                                                                      3
+                                                                              5
+                                                                              6
+                                                                              7
+
+
+
+                                                         IN0         VAC 1
+                                                         IN1         OUT0
+                                                         IN2         OUT1
+                                                         IN3         OUT2
+                                                         IN4         OUT3
+                                                         IN5         VAC 2
+                                L1                       IN6         OUT4
+     To 120 VAC                 L2/N
+                                                         IN7         OUT5
+     power source                                        COM         OUT6
+                                Gnd                      COM         OUT7
+
+
+
+                                          "Start"
+                                                                              Three-phase
+                                                                             motor contactor
+
+
+
+
+                                          "Stop"
+
+
+
+
+                          Using the NC contact!
+                                                                                          Reset
+
+
+
+
+   This keeps discrete input channel 7 activated when the pushbutton is unpressed. When the
+operator presses the “Stop” pushbutton, the switch’s contact will be forced open, and input channel
+7 will de-energize. If a wire happens to fall off a screw terminal in the “Stop” switch circuit, input
+channel 7 will de-energize just the same as if someone pressed the “Stop” pushbutton, which will
+automatically shut off the motor.

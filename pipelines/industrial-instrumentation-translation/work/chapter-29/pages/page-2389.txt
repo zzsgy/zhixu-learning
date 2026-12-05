@@ -1,0 +1,26 @@
+2362                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+    In order to specify links between function blocks, each of the used lettered block inputs is mapped
+to the output channel of another block. In the case of the time-proportioned function block program,
+for example, the “P” (process variable) input of the PID function block is set to get its signal from
+the “01” output channel of the AIN1 (analog input 1) function block. The “TV” (tracking value)
+input of the SETPT (setpoint) function block is also set to the “01” output channel of the AIN1
+function block, so that the setpoint value generator has access to the process variable value in order to
+implement setpoint tracking. Any function block output may drive an unlimited number of function
+block inputs (fan-out), but each function block input may receive a signal from only one function
+block output. This is a rule followed within all function block languages to prevent multiple block
+output signals from conflicting (attempting to insert different signal values into the same input).
+    In the Siemens controllers, function block programming may be done by entering configuration
+data using the front-panel keypad, or by using graphical software running on a personal computer
+networked with the controller.
+
+   For applications not requiring so much capability, and/or requiring a smaller form factor, other
+panel-mounted digital controllers exist. The Honeywell model UDC3000 is a popular example of a
+1/4 DIN (96 mm × 96 mm) size digital controller:
+
+
+
+
+   Even smaller panel-mounted controllers are produced by a wide array of manufacturers for
+applications requiring minimum functionality: 1/8 DIN (96 mm × 48 mm), 1/16 DIN (48 mm
+× 48 mm), and even 1/32 DIN (48 mm × 24 mm) sizes are available.

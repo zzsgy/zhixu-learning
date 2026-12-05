@@ -1,0 +1,32 @@
+21.6. TEMPERATURE SENSOR ACCESSORIES                                                                             1581
+
+   Another photo shows an RTD installed in a thermowell on the side of a commercial freezer, using
+a Rosemount model 3044C temperature transmitter to output a 4-20 mA signal to an operator
+display:
+
+
+
+
+    As useful as thermowells are, they are not without their caveats. All thermowells, no matter how
+well they may be installed, increase the first-order time lag of the temperature sensor by virtue of
+their mass and specific heat value. It should be intuitively obvious that a few pounds of metal will
+not heat up and cool down as fast as a few ounces’ worth of RTD or thermocouple, and therefore the
+addition of a thermowell to the sensing element will decrease the responsiveness of any temperature-
+sensing element. What is not so obvious is that such time lags, if severe enough, may compromise
+the stability of feedback control. A control system receiving a “delayed” temperature measurement
+will not see the live temperature of the process in real time due to this lag.
+    A potential problem with thermowells is incorrect installation of the temperature-sensing element.
+The element must be inserted with full contact at the bottom of the thermowell’s blind hole. If any
+air gap is allowed to exist between the end of the temperature element and the bottom of the
+thermowell’s hole, this will add a second time lag to the measurement system28 . Some thermowells
+include a spring clip in the bottom of the blind hole to help maintain constant metal-to-metal contact
+between the sensing element and the thermowell wall.
+
+
+
+  28 The air gap acts as a thermal resistance while the mass of the element itself acts as a thermal capacitance. Thus,
+
+the inclusion of an air gap forms a thermal “RC time constant” delay network secondary to the thermal delay incurred
+by the thermowell. This adds another “order” of lag to the system, not just an increase in its thermal time constant.
+Generally speaking, multiple orders of lag are detrimental to process control because they increase phase shift in a
+feedback loop and may lead to oscillation.

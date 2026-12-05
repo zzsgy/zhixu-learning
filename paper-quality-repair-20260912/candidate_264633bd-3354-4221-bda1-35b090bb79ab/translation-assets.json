@@ -1,0 +1,1248 @@
+{
+  "formulas": [
+    {
+      "value": "\\({}_{\\textsc{32b}}\\)",
+      "context": "调；（ii）先进行指令微调，再通过上下文少样本或零样本学习泛化至下游任务；以及（iii）先进行指令微调，再在各个下游任务上进一步微调。在第一种情形下，MoE 模型的整体表现不及计算容量相同的稠密模型。然而，引入指令微调后（第二种和第三种情形），无论是单独使用指令微调，还是将其与特定任务微调结合使用，这一局面都发生了巨大变化。我们最强大的模型 Flan-MoE\\({}_{\\textsc{32b}}\\) 在四项基准任务上的表现超过 Flan-PaLM\\({}_{\\textsc{62b}}\\)，而所使用的 FLOPs 仅为后者的三分之一。Flan-MoE 所体现的进展促使我们在任务无关学习框架下重新审视大规模高性能语言模型的设计原则。</p><p><sup>†</sup><sup>†</sup>脚注文本：* 此项工作完成于 Google</p><h2>1 引"
+    },
+    {
+      "value": "\\({}_{\\textsc{62b}}\\)",
+      "context": "进行指令微调，再在各个下游任务上进一步微调。在第一种情形下，MoE 模型的整体表现不及计算容量相同的稠密模型。然而，引入指令微调后（第二种和第三种情形），无论是单独使用指令微调，还是将其与特定任务微调结合使用，这一局面都发生了巨大变化。我们最强大的模型 Flan-MoE\\({}_{\\textsc{32b}}\\) 在四项基准任务上的表现超过 Flan-PaLM\\({}_{\\textsc{62b}}\\)，而所使用的 FLOPs 仅为后者的三分之一。Flan-MoE 所体现的进展促使我们在任务无关学习框架下重新审视大规模高性能语言模型的设计原则。</p><p><sup>†</sup><sup>†</sup>脚注文本：* 此项工作完成于 Google</p><h2>1 引言</h2><p>近年来，自然语言处理（NLP）领域取得了显著进展，其推动力来自规模日益庞"
+    },
+    {
+      "value": "\\(E\\)",
+      "context": "但其中的专家以稀疏方式激活。这意味着，对于给定的输入词元，仅使用有限的专家子集，从而在限制计算量的同时提高模型容量。在我们的架构中，专家子集的大小取决于路由策略，为一个或两个。每个 MoE 层中可学习的门控网络接受其输入并进行训练，以便为输入序列中的每个词元激活最合适的两个专家。在推理期间，学习得到的门控网络会动态地为每个词元选择最合适的两个专家。对于拥有 \\(E\\) 个专家的 MoE 层，这实质上提供了 \\(O(E^{2})\\) 种不同的前馈网络组合，而非经典 Transformer 架构中的单个前馈网络，从而带来更大的计算灵活性。一个词元最终学习到的表示是所选专家输出的加权组合。</p><p>图 1：对于基础规模模型，指令微调对 MoE 模型及其对应稠密模型的影响（本图中所有模型的 FLOPs 均相同）。我们在各个留"
+    },
+    {
+      "value": "\\(O(E^{2})\\)",
+      "context": "入词元，仅使用有限的专家子集，从而在限制计算量的同时提高模型容量。在我们的架构中，专家子集的大小取决于路由策略，为一个或两个。每个 MoE 层中可学习的门控网络接受其输入并进行训练，以便为输入序列中的每个词元激活最合适的两个专家。在推理期间，学习得到的门控网络会动态地为每个词元选择最合适的两个专家。对于拥有 \\(E\\) 个专家的 MoE 层，这实质上提供了 \\(O(E^{2})\\) 种不同的前馈网络组合，而非经典 Transformer 架构中的单个前馈网络，从而带来更大的计算灵活性。一个词元最终学习到的表示是所选专家输出的加权组合。</p><p>图 1：对于基础规模模型，指令微调对 MoE 模型及其对应稠密模型的影响（本图中所有模型的 FLOPs 均相同）。我们在各个留出基准上分别对每个模型进行单任务微调。与稠密模型相比，MoE 模"
+    },
+    {
+      "value": "\\(2,048\\)",
+      "context": "oE 模型的性能随任务数量增加而表现出更好的扩展性。</p><h3>2.2 指令微调方案</h3>\n<p>我们使用前缀语言模型目标，在 FLAN 集合数据集 [4, 28] 上对 Flan-MoE 进行微调。每个 Flan-MoE 都会沿用预训练期间的辅助损失设置。所有模型参数都将被更新。基于相对位置嵌入，我们将每个 Flan-MoE 的输入序列长度调整为 \\(2,048\\)，输出序列长度调整为 \\(512\\)。dropout 率为 \\(0.05\\)，专家 dropout 率为 \\(0.2\\)。学习率为 \\(1e^{-4}\\)。优化器设置遵循文献 [4]。</p><h2>3 实验</h2><p></p>\n<table><thead><tr><th>模型</th><th>FLOPs</th><th>总计</th><th>MMLU<"
+    },
+    {
+      "value": "\\(512\\)",
+      "context": "好的扩展性。</p><h3>2.2 指令微调方案</h3>\n<p>我们使用前缀语言模型目标，在 FLAN 集合数据集 [4, 28] 上对 Flan-MoE 进行微调。每个 Flan-MoE 都会沿用预训练期间的辅助损失设置。所有模型参数都将被更新。基于相对位置嵌入，我们将每个 Flan-MoE 的输入序列长度调整为 \\(2,048\\)，输出序列长度调整为 \\(512\\)。dropout 率为 \\(0.05\\)，专家 dropout 率为 \\(0.2\\)。学习率为 \\(1e^{-4}\\)。优化器设置遵循文献 [4]。</p><h2>3 实验</h2><p></p>\n<table><thead><tr><th>模型</th><th>FLOPs</th><th>总计</th><th>MMLU</th><th>MMLU</th><"
+    },
+    {
+      "value": "\\(0.05\\)",
+      "context": "令微调方案</h3>\n<p>我们使用前缀语言模型目标，在 FLAN 集合数据集 [4, 28] 上对 Flan-MoE 进行微调。每个 Flan-MoE 都会沿用预训练期间的辅助损失设置。所有模型参数都将被更新。基于相对位置嵌入，我们将每个 Flan-MoE 的输入序列长度调整为 \\(2,048\\)，输出序列长度调整为 \\(512\\)。dropout 率为 \\(0.05\\)，专家 dropout 率为 \\(0.2\\)。学习率为 \\(1e^{-4}\\)。优化器设置遵循文献 [4]。</p><h2>3 实验</h2><p></p>\n<table><thead><tr><th>模型</th><th>FLOPs</th><th>总计</th><th>MMLU</th><th>MMLU</th><th>BBH</th><th>BBH</"
+    },
+    {
+      "value": "\\(0.2\\)",
+      "context": "型目标，在 FLAN 集合数据集 [4, 28] 上对 Flan-MoE 进行微调。每个 Flan-MoE 都会沿用预训练期间的辅助损失设置。所有模型参数都将被更新。基于相对位置嵌入，我们将每个 Flan-MoE 的输入序列长度调整为 \\(2,048\\)，输出序列长度调整为 \\(512\\)。dropout 率为 \\(0.05\\)，专家 dropout 率为 \\(0.2\\)。学习率为 \\(1e^{-4}\\)。优化器设置遵循文献 [4]。</p><h2>3 实验</h2><p></p>\n<table><thead><tr><th>模型</th><th>FLOPs</th><th>总计</th><th>MMLU</th><th>MMLU</th><th>BBH</th><th>BBH</th><th>推理</th><th>问答</"
+    },
+    {
+      "value": "\\(1e^{-4}\\)",
+      "context": "数据集 [4, 28] 上对 Flan-MoE 进行微调。每个 Flan-MoE 都会沿用预训练期间的辅助损失设置。所有模型参数都将被更新。基于相对位置嵌入，我们将每个 Flan-MoE 的输入序列长度调整为 \\(2,048\\)，输出序列长度调整为 \\(512\\)。dropout 率为 \\(0.05\\)，专家 dropout 率为 \\(0.2\\)。学习率为 \\(1e^{-4}\\)。优化器设置遵循文献 [4]。</p><h2>3 实验</h2><p></p>\n<table><thead><tr><th>模型</th><th>FLOPs</th><th>总计</th><th>MMLU</th><th>MMLU</th><th>BBH</th><th>BBH</th><th>推理</th><th>问答</th><th>归一化平均值</th"
+    },
+    {
+      "value": "\\(5_{\\textsc{small}}\\)",
+      "context": "值</th></tr><tr><th></th><th>每 token</th><th>参数量</th><th>直接回答</th><th>思维链（CoT）</th><th>直接回答</th><th>思维链（CoT）</th><th>思维链（CoT）</th><th>直接回答</th><th></th></tr></thead><tbody><tr><td>T\\(5_{\\textsc{small}}\\)</td><td>0.06G</td><td>80M</td><td>26.7</td><td>7.2</td><td>26.7</td><td>5.6</td><td>10.3</td><td>33.8</td><td>26.3</td></tr><tr><td>Flan-T\\(5_{\\textsc{small}}\\)</td><td>0.06G</td>"
+    },
+    {
+      "value": "\\(5_{\\textsc{small}}\\)",
+      "context": "ad><tbody><tr><td>T\\(5_{\\textsc{small}}\\)</td><td>0.06G</td><td>80M</td><td>26.7</td><td>7.2</td><td>26.7</td><td>5.6</td><td>10.3</td><td>33.8</td><td>26.3</td></tr><tr><td>Flan-T\\(5_{\\textsc{small}}\\)</td><td>0.06G</td><td>80M</td><td>28.7</td><td>12.1</td><td>29.1</td><td>19.2</td><td>15.0</td><td>40.9</td><td>28.7 (+2.4)</td></tr><tr><td>T\\(5_{\\textsc{base}}\\)</td><td>0.3G</t"
+    },
+    {
+      "value": "\\(5_{\\textsc{base}}\\)",
+      "context": "><tr><td>Flan-T\\(5_{\\textsc{small}}\\)</td><td>0.06G</td><td>80M</td><td>28.7</td><td>12.1</td><td>29.1</td><td>19.2</td><td>15.0</td><td>40.9</td><td>28.7 (+2.4)</td></tr><tr><td>T\\(5_{\\textsc{base}}\\)</td><td>0.3G</td><td>250M</td><td>25.7</td><td>14.1</td><td>27.7</td><td>14.6</td><td>14.7</td><td>35.3</td><td>26.2</td></tr><tr><td>Flan-T\\(5_{\\textsc{base}}\\)</td><td>0.3G</td>"
+    },
+    {
+      "value": "\\(5_{\\textsc{base}}\\)",
+      "context": "/td></tr><tr><td>T\\(5_{\\textsc{base}}\\)</td><td>0.3G</td><td>250M</td><td>25.7</td><td>14.1</td><td>27.7</td><td>14.6</td><td>14.7</td><td>35.3</td><td>26.2</td></tr><tr><td>Flan-T\\(5_{\\textsc{base}}\\)</td><td>0.3G</td><td>250M</td><td>35.6</td><td>33.3</td><td>30.3</td><td>26.8</td><td>16.4</td><td>48.8</td><td>33.9 (+7.7)</td></tr><tr><td>T\\(5_{\\textsc{large}}\\)</td><td>1.0G</"
+    },
+    {
+      "value": "\\(5_{\\textsc{large}}\\)",
+      "context": "r><tr><td>Flan-T\\(5_{\\textsc{base}}\\)</td><td>0.3G</td><td>250M</td><td>35.6</td><td>33.3</td><td>30.3</td><td>26.8</td><td>16.4</td><td>48.8</td><td>33.9 (+7.7)</td></tr><tr><td>T\\(5_{\\textsc{large}}\\)</td><td>1.0G</td><td>780M</td><td>25.1</td><td>15.3</td><td>27.7</td><td>16.2</td><td>11.9</td><td>36.4</td><td>25.7</td></tr><tr><td>Flan-T\\(5_{\\textsc{large}}\\)</td><td>1.0G</td"
+    },
+    {
+      "value": "\\(5_{\\textsc{large}}\\)",
+      "context": "td></tr><tr><td>T\\(5_{\\textsc{large}}\\)</td><td>1.0G</td><td>780M</td><td>25.1</td><td>15.3</td><td>27.7</td><td>16.2</td><td>11.9</td><td>36.4</td><td>25.7</td></tr><tr><td>Flan-T\\(5_{\\textsc{large}}\\)</td><td>1.0G</td><td>780M</td><td>44.7</td><td>38.9</td><td>34.7</td><td>28.5</td><td>22.2</td><td>64.6</td><td>42.0 (+16.3)</td></tr><tr><td>T\\(5_{\\textsc{xl}}\\)</td><td>3.6G</td"
+    },
+    {
+      "value": "\\(5_{\\textsc{xl}}\\)",
+      "context": "<tr><td>Flan-T\\(5_{\\textsc{large}}\\)</td><td>1.0G</td><td>780M</td><td>44.7</td><td>38.9</td><td>34.7</td><td>28.5</td><td>22.2</td><td>64.6</td><td>42.0 (+16.3)</td></tr><tr><td>T\\(5_{\\textsc{xl}}\\)</td><td>3.6G</td><td>3B</td><td>25.3</td><td>14.1</td><td>27.4</td><td>19.3</td><td>14.2</td><td>38.2</td><td>25.9</td></tr><tr><td>Flan-T\\(5_{\\textsc{xl}}\\)</td><td>3.6G</td><td>"
+    },
+    {
+      "value": "\\(5_{\\textsc{xl}}\\)",
+      "context": ".3)</td></tr><tr><td>T\\(5_{\\textsc{xl}}\\)</td><td>3.6G</td><td>3B</td><td>25.3</td><td>14.1</td><td>27.4</td><td>19.3</td><td>14.2</td><td>38.2</td><td>25.9</td></tr><tr><td>Flan-T\\(5_{\\textsc{xl}}\\)</td><td>3.6G</td><td>3B</td><td>50.3</td><td>46.1</td><td>40.2</td><td>35.9</td><td>33.9</td><td>74.1</td><td>48.0 (+22.1)</td></tr><tr><td>T\\(5_{\\textsc{xxl}}\\)</td><td>13.9G</td"
+    },
+    {
+      "value": "\\(5_{\\textsc{xxl}}\\)",
+      "context": "</tr><tr><td>Flan-T\\(5_{\\textsc{xl}}\\)</td><td>3.6G</td><td>3B</td><td>50.3</td><td>46.1</td><td>40.2</td><td>35.9</td><td>33.9</td><td>74.1</td><td>48.0 (+22.1)</td></tr><tr><td>T\\(5_{\\textsc{xxl}}\\)</td><td>13.9G</td><td>11B</td><td>26.1</td><td>19.1</td><td>29.5</td><td>19.3</td><td>21.4</td><td>47.4</td><td>27.7</td></tr><tr><td>Flan-T\\(5_{\\textsc{xxl}}\\)</td><td>13.9G</td>"
+    },
+    {
+      "value": "\\(5_{\\textsc{xxl}}\\)",
+      "context": "</td></tr><tr><td>T\\(5_{\\textsc{xxl}}\\)</td><td>13.9G</td><td>11B</td><td>26.1</td><td>19.1</td><td>29.5</td><td>19.3</td><td>21.4</td><td>47.4</td><td>27.7</td></tr><tr><td>Flan-T\\(5_{\\textsc{xxl}}\\)</td><td>13.9G</td><td>11B</td><td>52.6</td><td>47.9</td><td>45.6</td><td>41.6</td><td>46.3</td><td>80.4</td><td>51.7 (+24.0)</td></tr><tr><td>PaLM</td><td>12.6G</td><td>8B</td><td"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">66.2</td></tr><tr><td>Flan-PaLM</td><td>847G</td><td>540B</td><td>73.5</td><td>70.9</td><td>57.9</td><td>66.3</td><td>76.5</td><td>89.9</td><td>70.3 (+4.1)</td></tr><tr><td>Switch\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>3.5B</td><td>28.3</td><td>13.6</td><td>0.1</td><td>1.4</td><td>5.2</td><td>35.8</td><td>20.2</td></tr><tr><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>0.3G</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "><tr><td>Switch\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>3.5B</td><td>28.3</td><td>13.6</td><td>0.1</td><td>1.4</td><td>5.2</td><td>35.8</td><td>20.2</td></tr><tr><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>3.5B</td><td>38.0</td><td>34.2</td><td>33.2</td><td>29.4</td><td>18.6</td><td>58.0</td><td>36.8 (+16.6)</td></tr><tr><td>Switch\\({}_{\\textsc{large}}\\)</td><td"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "an-Switch\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>3.5B</td><td>38.0</td><td>34.2</td><td>33.2</td><td>29.4</td><td>18.6</td><td>58.0</td><td>36.8 (+16.6)</td></tr><tr><td>Switch\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>26B</td><td>24.0</td><td>23.1</td><td>0.2</td><td>7.2</td><td>12.4</td><td>33.7</td><td>17.7</td></tr><tr><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>1.0G<"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "<tr><td>Switch\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>26B</td><td>24.0</td><td>23.1</td><td>0.2</td><td>7.2</td><td>12.4</td><td>33.7</td><td>17.7</td></tr><tr><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>26B</td><td>46.1</td><td>40.3</td><td>36.3</td><td>28.0</td><td>25.3</td><td>66.5</td><td>43.5 (+25.8)</td></tr><tr><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>13"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "an-Switch\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>26B</td><td>46.1</td><td>40.3</td><td>36.3</td><td>28.0</td><td>25.3</td><td>66.5</td><td>43.5 (+25.8)</td></tr><tr><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>13.9G</td><td>395B</td><td>24.6</td><td>15.1</td><td>0.0</td><td>6.7</td><td>9.2</td><td>32.5</td><td>17.8</td></tr><tr><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>13.9G<"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "><tr><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>13.9G</td><td>395B</td><td>24.6</td><td>15.1</td><td>0.0</td><td>6.7</td><td>9.2</td><td>32.5</td><td>17.8</td></tr><tr><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>13.9G</td><td>395B</td><td>55.6</td><td>50.1</td><td>47.9</td><td>43.5</td><td>46.6</td><td>78.8</td><td>54.2 (+36.4)</td></tr><tr><td>GS\\({}_{\\textsc{small}}\\)</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "d>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>13.9G</td><td>395B</td><td>55.6</td><td>50.1</td><td>47.9</td><td>43.5</td><td>46.6</td><td>78.8</td><td>54.2 (+36.4)</td></tr><tr><td>GS\\({}_{\\textsc{small}}\\)</td><td>0.06G</td><td>0.3B</td><td>23.9</td><td>0.0</td><td>0.2</td><td>0.8</td><td>0.8</td><td>24.1</td><td>16.7</td></tr><tr><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>0.06G</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "td></tr><tr><td>GS\\({}_{\\textsc{small}}\\)</td><td>0.06G</td><td>0.3B</td><td>23.9</td><td>0.0</td><td>0.2</td><td>0.8</td><td>0.8</td><td>24.1</td><td>16.7</td></tr><tr><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>0.06G</td><td>0.3B</td><td>32.6</td><td>26.9</td><td>29.6</td><td>20.9</td><td>16.1</td><td>48.9</td><td>31.8 (+15.1)</td></tr><tr><td>GS\\({}_{\\textsc{base}}\\)</td><td>0.3"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "<td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>0.06G</td><td>0.3B</td><td>32.6</td><td>26.9</td><td>29.6</td><td>20.9</td><td>16.1</td><td>48.9</td><td>31.8 (+15.1)</td></tr><tr><td>GS\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>25.0</td><td>15.9</td><td>0.0</td><td>4.8</td><td>3.8</td><td>26.8</td><td>17.6</td></tr><tr><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td></tr><tr><td>GS\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>25.0</td><td>15.9</td><td>0.0</td><td>4.8</td><td>3.8</td><td>26.8</td><td>17.6</td></tr><tr><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>39.9</td><td>33.6</td><td>33.7</td><td>25.1</td><td>22.0</td><td>57.9</td><td>38.3 (+20.7)</td></tr><tr><td>GS\\({}_{\\textsc{large}}\\)</td><td>1.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "r><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>39.9</td><td>33.6</td><td>33.7</td><td>25.1</td><td>22.0</td><td>57.9</td><td>38.3 (+20.7)</td></tr><tr><td>GS\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>9.2B</td><td>26.4</td><td>12.8</td><td>0.2</td><td>14.3</td><td>13.0</td><td>31.9</td><td>19.2</td></tr><tr><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>1.0G</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "></tr><tr><td>GS\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>9.2B</td><td>26.4</td><td>12.8</td><td>0.2</td><td>14.3</td><td>13.0</td><td>31.9</td><td>19.2</td></tr><tr><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>9.2B</td><td>47.8</td><td>40.8</td><td>35.0</td><td>29.2</td><td>27.6</td><td>69.5</td><td>44.5 (+25.3)</td></tr><tr><td>GS\\({}_{\\textsc{xl}}\\)</td><td>03.6G<"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>9.2B</td><td>47.8</td><td>40.8</td><td>35.0</td><td>29.2</td><td>27.6</td><td>69.5</td><td>44.5 (+25.3)</td></tr><tr><td>GS\\({}_{\\textsc{xl}}\\)</td><td>03.6G</td><td>17.4B</td><td>25.7</td><td>10.0</td><td>0.0</td><td>0.0</td><td>10.4</td><td>35.0</td><td>18.7</td></tr><tr><td>Flan-GS\\({}_{\\textsc{xl}}\\)</td><td>3.6G</td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "td></tr><tr><td>GS\\({}_{\\textsc{xl}}\\)</td><td>03.6G</td><td>17.4B</td><td>25.7</td><td>10.0</td><td>0.0</td><td>0.0</td><td>10.4</td><td>35.0</td><td>18.7</td></tr><tr><td>Flan-GS\\({}_{\\textsc{xl}}\\)</td><td>3.6G</td><td>17.4B</td><td>51.1</td><td>42.3</td><td>40.1</td><td>31.4</td><td>34.3</td><td>73.9</td><td>48.7 (+30.0)</td></tr><tr><td>EC\\({}_{\\textsc{small}}\\)</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "tr><td>Flan-GS\\({}_{\\textsc{xl}}\\)</td><td>3.6G</td><td>17.4B</td><td>51.1</td><td>42.3</td><td>40.1</td><td>31.4</td><td>34.3</td><td>73.9</td><td>48.7 (+30.0)</td></tr><tr><td>EC\\({}_{\\textsc{small}}\\)</td><td>0.06G</td><td>0.3B</td><td>25.3</td><td>1.2</td><td>0.1</td><td>2.3</td><td>0.8</td><td>36.0</td><td>18.1</td></tr><tr><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>0.06G</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "td></tr><tr><td>EC\\({}_{\\textsc{small}}\\)</td><td>0.06G</td><td>0.3B</td><td>25.3</td><td>1.2</td><td>0.1</td><td>2.3</td><td>0.8</td><td>36.0</td><td>18.1</td></tr><tr><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>0.06G</td><td>0.3B</td><td>34.1</td><td>25.1</td><td>29.2</td><td>22.1</td><td>16.6</td><td>58.1</td><td>33.1 (+15.0)</td></tr><tr><td>EC\\({}_{\\textsc{base}}\\)</td><td>0.3"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "<td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>0.06G</td><td>0.3B</td><td>34.1</td><td>25.1</td><td>29.2</td><td>22.1</td><td>16.6</td><td>58.1</td><td>33.1 (+15.0)</td></tr><tr><td>EC\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>25.0</td><td>25.9</td><td>0.0</td><td>1.4</td><td>14.3</td><td>35.7</td><td>18.5</td></tr><tr><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>0.3G</td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td></tr><tr><td>EC\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>25.0</td><td>25.9</td><td>0.0</td><td>1.4</td><td>14.3</td><td>35.7</td><td>18.5</td></tr><tr><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>42.7</td><td>33.0</td><td>34.0</td><td>26.7</td><td>22.2</td><td>61.5</td><td>40.3 (+21.8)</td></tr><tr><td>EC\\({}_{\\textsc{large}}\\)</td><td>1.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "r><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>42.7</td><td>33.0</td><td>34.0</td><td>26.7</td><td>22.2</td><td>61.5</td><td>40.3 (+21.8)</td></tr><tr><td>EC\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>9.2B</td><td>23.4</td><td>12.6</td><td>0.0</td><td>8.6</td><td>6.7</td><td>40.1</td><td>17.3</td></tr><tr><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>1.0G</td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "td></tr><tr><td>EC\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>9.2B</td><td>23.4</td><td>12.6</td><td>0.0</td><td>8.6</td><td>6.7</td><td>40.1</td><td>17.3</td></tr><tr><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>9.2B</td><td>48.3</td><td>44.5</td><td>37.9</td><td>32.0</td><td>32.2</td><td>73.1</td><td>46.4 (+29.1)</td></tr><tr><td>EC\\({}_{\\textsc{xl}}\\)</td><td>3.6G</"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>1.0G</td><td>9.2B</td><td>48.3</td><td>44.5</td><td>37.9</td><td>32.0</td><td>32.2</td><td>73.1</td><td>46.4 (+29.1)</td></tr><tr><td>EC\\({}_{\\textsc{xl}}\\)</td><td>3.6G</td><td>17.4B</td><td>26.7</td><td>11.0</td><td>0.0</td><td>1.9</td><td>12.4</td><td>34.2</td><td>19.4</td></tr><tr><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>3.6G</td><"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "/td></tr><tr><td>EC\\({}_{\\textsc{xl}}\\)</td><td>3.6G</td><td>17.4B</td><td>26.7</td><td>11.0</td><td>0.0</td><td>1.9</td><td>12.4</td><td>34.2</td><td>19.4</td></tr><tr><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>3.6G</td><td>17.4B</td><td>52.1</td><td>41.4</td><td>40.3</td><td>33.2</td><td>38.1</td><td>74.3</td><td>49.4 (+30.0)</td></tr><tr><td>ST\\({}_{\\textsc{base}}\\)</td><td>0.3"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "tr><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>3.6G</td><td>17.4B</td><td>52.1</td><td>41.4</td><td>40.3</td><td>33.2</td><td>38.1</td><td>74.3</td><td>49.4 (+30.0)</td></tr><tr><td>ST\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>25.2</td><td>17.7</td><td>0.0</td><td>14.0</td><td>12.6</td><td>25.7</td><td>18.1</td></tr><tr><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>0.3G</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "d></tr><tr><td>ST\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>25.2</td><td>17.7</td><td>0.0</td><td>14.0</td><td>12.6</td><td>25.7</td><td>18.1</td></tr><tr><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>42.4</td><td>35.5</td><td>34.9</td><td>26.4</td><td>22.5</td><td>61.5</td><td>40.4 (+21.8)</td></tr><tr><td>ST\\({}_{\\textsc{32B}}\\)</td><td>32.1G"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "r><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>0.3G</td><td>1.3B</td><td>42.4</td><td>35.5</td><td>34.9</td><td>26.4</td><td>22.5</td><td>61.5</td><td>40.4 (+21.8)</td></tr><tr><td>ST\\({}_{\\textsc{32B}}\\)</td><td>32.1G</td><td>259B</td><td>25.5</td><td>15.1</td><td>0.0</td><td>5.5</td><td>9.8</td><td>32.1</td><td>18.4</td></tr><tr><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>32.1G</td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "/td></tr><tr><td>ST\\({}_{\\textsc{32B}}\\)</td><td>32.1G</td><td>259B</td><td>25.5</td><td>15.1</td><td>0.0</td><td>5.5</td><td>9.8</td><td>32.1</td><td>18.4</td></tr><tr><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>32.1G</td><td>259B</td><td>65.4</td><td>63.0</td><td>54.4</td><td>47.4</td><td>66.3</td><td>63.9</td><td>63.6 (+45.2)</td></tr></tbody></table>\n<p></p><p>表 1：MoE 模型在对应的稠密模"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "MLU（57 个任务）、BBH（23 个任务）、推理（4 个任务）和问答（4 个任务）。所有基准均采用少样本提示准确率作为评估指标，具体为精确匹配率。计算该指标时，我们对所有任务进行无权重平均。为了进行综合评估，我们报告 MMLU-Direct、BBH-Direct、Reasoning-CoT 和 QA-Direct 的归一化平均值。（请注意，Flan-ST\\({}_{\\textsc{32B}}\\) 的表现优于 Flan-PaLM\\({}_{\\textsc{62B}}\\)，而 FLOPs 不到后者的 30%。）</p><p>我们在指令调优的背景下研究 Flan-MoE。首先，我们在第 3.2 节中，对一系列不同模型规模的 Flan-MoE 与同等规模的“标准”稠密编码器—解码器 Transformer（T5）进行受控比较。随后，我们在第 3.3 节中证"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "4 个任务）。所有基准均采用少样本提示准确率作为评估指标，具体为精确匹配率。计算该指标时，我们对所有任务进行无权重平均。为了进行综合评估，我们报告 MMLU-Direct、BBH-Direct、Reasoning-CoT 和 QA-Direct 的归一化平均值。（请注意，Flan-ST\\({}_{\\textsc{32B}}\\) 的表现优于 Flan-PaLM\\({}_{\\textsc{62B}}\\)，而 FLOPs 不到后者的 30%。）</p><p>我们在指令调优的背景下研究 Flan-MoE。首先，我们在第 3.2 节中，对一系列不同模型规模的 Flan-MoE 与同等规模的“标准”稠密编码器—解码器 Transformer（T5）进行受控比较。随后，我们在第 3.3 节中证明，扩大我们称为 Flan-MoE 的模型的规模可以达到卓越的性能水平。我"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "0%。）</p><p>我们在指令调优的背景下研究 Flan-MoE。首先，我们在第 3.2 节中，对一系列不同模型规模的 Flan-MoE 与同等规模的“标准”稠密编码器—解码器 Transformer（T5）进行受控比较。随后，我们在第 3.3 节中证明，扩大我们称为 Flan-MoE 的模型的规模可以达到卓越的性能水平。我们规模最大的模型 Flan-ST\\({}_{\\textsc{32B}}\\) 的性能超过了 Flan-PaLM\\({}_{\\textsc{62B}}\\)，同时每个词元使用的 FLOPs 不到后者的 30%。我们将在下一节进一步对各种设计决策进行消融研究。</p><h3>3.1 设置</h3><h4>训练数据。</h4><p>默认情况下，与文献 [4] 相同，所有模型均通过组合先前工作中的四种混合数据集——Muffin、T0-SF、N"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "们在第 3.2 节中，对一系列不同模型规模的 Flan-MoE 与同等规模的“标准”稠密编码器—解码器 Transformer（T5）进行受控比较。随后，我们在第 3.3 节中证明，扩大我们称为 Flan-MoE 的模型的规模可以达到卓越的性能水平。我们规模最大的模型 Flan-ST\\({}_{\\textsc{32B}}\\) 的性能超过了 Flan-PaLM\\({}_{\\textsc{62B}}\\)，同时每个词元使用的 FLOPs 不到后者的 30%。我们将在下一节进一步对各种设计决策进行消融研究。</p><h3>3.1 设置</h3><h4>训练数据。</h4><p>默认情况下，与文献 [4] 相同，所有模型均通过组合先前工作中的四种混合数据集——Muffin、T0-SF、NIV2 和 CoT——在 1,836 个微调任务上进行训练。具体而言，Muf"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "要功能是将输入数据智能地分配给多个专业化专家，而每个专家都针对处理输入空间的特定子集进行了优化。这一分配过程对于最大限度利用模型容量并降低过拟合风险至关重要。有效的路由策略不仅能确保为给定输入选择合适的专家，还能以最优方式分配资源，从而提高计算效率并缩短训练时间。因此，目前主要有两种流行策略：词元选择（token-choice）[23]，即让词元选择排名前 \\(K\\) 的专家；以及专家选择（expert-choice）[55]，即让专家选择排名前 \\(K\\) 的词元。</p><p>我们在图 3 和表 1 中详细研究了不同路由决策对指令微调性能的影响，其中包括在相同 GLaM [10] 数据集上预训练的以下模型检查点：采用 Switch Transformer top-1 词元选择门控的模型（Flan-Switch）、采用"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "化。这一分配过程对于最大限度利用模型容量并降低过拟合风险至关重要。有效的路由策略不仅能确保为给定输入选择合适的专家，还能以最优方式分配资源，从而提高计算效率并缩短训练时间。因此，目前主要有两种流行策略：词元选择（token-choice）[23]，即让词元选择排名前 \\(K\\) 的专家；以及专家选择（expert-choice）[55]，即让专家选择排名前 \\(K\\) 的词元。</p><p>我们在图 3 和表 1 中详细研究了不同路由决策对指令微调性能的影响，其中包括在相同 GLaM [10] 数据集上预训练的以下模型检查点：采用 Switch Transformer top-1 词元选择门控的模型（Flan-Switch）、采用 GShard top-2 词元选择门控的模型（Flan-GS），以及采用专家选择 top-"
+    },
+    {
+      "value": "\\(\\textsc{ST}_{\\textsc{32B}}\\)",
+      "context": "/large 规模模型，性能从 38.0% 提升至 39.9%。尽管在 extra-large 规模下的增益较为温和，但仍然值得关注且具有实际意义。值得注意的是，与容量相当的稠密模型相比，指令微调显著放大了 MoE 模型在留出集 MMLU、BBH，以及训练集内问答和推理基准上的性能提升。对于规模更大的 MoE 模型，这种优势会被进一步放大。例如，指令微调使 \\(\\textsc{ST}_{\\textsc{32B}}\\) 的性能大幅提升 45.2%，而 Flan-PaLM\\({}_{\\textsc{62B}}\\) 的提升相对温和，约为 6.6%。</p>\n<p>此外，在不同规模和任务上，对于给定模型，Flan-EC 策略的表现始终优于 Flan-GS 方法。值得注意的是，如 ST-MoE [56] 所示，当我们引入先进的辅助损失和预训练策略时，token-choice 模型"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "温和，但仍然值得关注且具有实际意义。值得注意的是，与容量相当的稠密模型相比，指令微调显著放大了 MoE 模型在留出集 MMLU、BBH，以及训练集内问答和推理基准上的性能提升。对于规模更大的 MoE 模型，这种优势会被进一步放大。例如，指令微调使 \\(\\textsc{ST}_{\\textsc{32B}}\\) 的性能大幅提升 45.2%，而 Flan-PaLM\\({}_{\\textsc{62B}}\\) 的提升相对温和，约为 6.6%。</p>\n<p>此外，在不同规模和任务上，对于给定模型，Flan-EC 策略的表现始终优于 Flan-GS 方法。值得注意的是，如 ST-MoE [56] 所示，当我们引入先进的辅助损失和预训练策略时，token-choice 模型与 expert-choice 模型之间的性能差距可以得到弥合。这一整合促成了我们的 Flan"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "）</p><p>(d) 路由（BBH）</p><p>图 4：Flan-MoE 模型在 57 个 MMLU 任务和 23 个 BBH 任务上的平均少样本性能。（不同颜色表示不同的稠密模型规模。）</p><h3>3.3 扩展 Flan-MoE</h3><p>我们增大架构规模，以评估 Flan-MoE 在大规模情形下的性能。如上所述，我们对规模最大的 ST-MoE\\({}_{\\textsc{32B}}\\) [56] 模型进行指令微调；该模型的编码器和解码器分别包含 12 个专家层，这些专家层以非均匀方式分布，每层有 64 个专家，并且每个 token 激活 \\(K=2\\) 个专家。模型以批大小 32、序列长度 2048 训练了 20 万步。我们对训练末期的检查点取平均。Flan-ST\\({}_{\\textsc{32B}}\\) 模型总计包含 320 亿个参数，"
+    },
+    {
+      "value": "\\(K=2\\)",
+      "context": "><h3>3.3 扩展 Flan-MoE</h3><p>我们增大架构规模，以评估 Flan-MoE 在大规模情形下的性能。如上所述，我们对规模最大的 ST-MoE\\({}_{\\textsc{32B}}\\) [56] 模型进行指令微调；该模型的编码器和解码器分别包含 12 个专家层，这些专家层以非均匀方式分布，每层有 64 个专家，并且每个 token 激活 \\(K=2\\) 个专家。模型以批大小 32、序列长度 2048 训练了 20 万步。我们对训练末期的检查点取平均。Flan-ST\\({}_{\\textsc{32B}}\\) 模型总计包含 320 亿个参数，但每个 token 仅使用 32.1 GFLOPs，计算量仅为 Flan-PaLM\\({}_{\\textsc{62B}}\\) 模型所需计算量的三分之一。此外，所有路由器合"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "述，我们对规模最大的 ST-MoE\\({}_{\\textsc{32B}}\\) [56] 模型进行指令微调；该模型的编码器和解码器分别包含 12 个专家层，这些专家层以非均匀方式分布，每层有 64 个专家，并且每个 token 激活 \\(K=2\\) 个专家。模型以批大小 32、序列长度 2048 训练了 20 万步。我们对训练末期的检查点取平均。Flan-ST\\({}_{\\textsc{32B}}\\) 模型总计包含 320 亿个参数，但每个 token 仅使用 32.1 GFLOPs，计算量仅为 Flan-PaLM\\({}_{\\textsc{62B}}\\) 模型所需计算量的三分之一。此外，所有路由器合计包含的参数少于 400 万。表 1 展示了该模型与当前最先进的指令微调模型的性能对比。</p><p>Flan-ST\\({}_{\\textsc{32B}}\\"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "专家层以非均匀方式分布，每层有 64 个专家，并且每个 token 激活 \\(K=2\\) 个专家。模型以批大小 32、序列长度 2048 训练了 20 万步。我们对训练末期的检查点取平均。Flan-ST\\({}_{\\textsc{32B}}\\) 模型总计包含 320 亿个参数，但每个 token 仅使用 32.1 GFLOPs，计算量仅为 Flan-PaLM\\({}_{\\textsc{62B}}\\) 模型所需计算量的三分之一。此外，所有路由器合计包含的参数少于 400 万。表 1 展示了该模型与当前最先进的指令微调模型的性能对比。</p><p>Flan-ST\\({}_{\\textsc{32B}}\\) 在少样本 MMLU 基准上取得了 65.4% 的准确率，在少样本 BBH 基准上取得了 54.4% 的准确率，而其架构规模和训练量相对适中。值得注意的是，"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "({}_{\\textsc{32B}}\\) 模型总计包含 320 亿个参数，但每个 token 仅使用 32.1 GFLOPs，计算量仅为 Flan-PaLM\\({}_{\\textsc{62B}}\\) 模型所需计算量的三分之一。此外，所有路由器合计包含的参数少于 400 万。表 1 展示了该模型与当前最先进的指令微调模型的性能对比。</p><p>Flan-ST\\({}_{\\textsc{32B}}\\) 在少样本 MMLU 基准上取得了 65.4% 的准确率，在少样本 BBH 基准上取得了 54.4% 的准确率，而其架构规模和训练量相对适中。值得注意的是，Flan-ST\\({}_{\\textsc{32B}}\\) 在全部四项基准上均以显著优势超越了消耗近三倍计算资源的 Flan-PaLM\\({}_{\\textsc{62B}}\\)。不过，必须承认，规模最大的 "
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "量的三分之一。此外，所有路由器合计包含的参数少于 400 万。表 1 展示了该模型与当前最先进的指令微调模型的性能对比。</p><p>Flan-ST\\({}_{\\textsc{32B}}\\) 在少样本 MMLU 基准上取得了 65.4% 的准确率，在少样本 BBH 基准上取得了 54.4% 的准确率，而其架构规模和训练量相对适中。值得注意的是，Flan-ST\\({}_{\\textsc{32B}}\\) 在全部四项基准上均以显著优势超越了消耗近三倍计算资源的 Flan-PaLM\\({}_{\\textsc{62B}}\\)。不过，必须承认，规模最大的 Flan-PaLM\\({}_{\\textsc{540B}}\\) 与 Flan-ST\\({}_{\\textsc{32B}}\\) 模型之间仍存在相当大的性能差距。</p><h2>4 讨论</h2><h3>4.1 微调"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "。</p><p>Flan-ST\\({}_{\\textsc{32B}}\\) 在少样本 MMLU 基准上取得了 65.4% 的准确率，在少样本 BBH 基准上取得了 54.4% 的准确率，而其架构规模和训练量相对适中。值得注意的是，Flan-ST\\({}_{\\textsc{32B}}\\) 在全部四项基准上均以显著优势超越了消耗近三倍计算资源的 Flan-PaLM\\({}_{\\textsc{62B}}\\)。不过，必须承认，规模最大的 Flan-PaLM\\({}_{\\textsc{540B}}\\) 与 Flan-ST\\({}_{\\textsc{32B}}\\) 模型之间仍存在相当大的性能差距。</p><h2>4 讨论</h2><h3>4.1 微调策略</h3><p>稀疏模型在大规模数据集情形下表现非常出色，但在微调数据有限时，有时表现不佳 [56, 12]。指令"
+    },
+    {
+      "value": "\\({}_{\\textsc{540B}}\\)",
+      "context": "U 基准上取得了 65.4% 的准确率，在少样本 BBH 基准上取得了 54.4% 的准确率，而其架构规模和训练量相对适中。值得注意的是，Flan-ST\\({}_{\\textsc{32B}}\\) 在全部四项基准上均以显著优势超越了消耗近三倍计算资源的 Flan-PaLM\\({}_{\\textsc{62B}}\\)。不过，必须承认，规模最大的 Flan-PaLM\\({}_{\\textsc{540B}}\\) 与 Flan-ST\\({}_{\\textsc{32B}}\\) 模型之间仍存在相当大的性能差距。</p><h2>4 讨论</h2><h3>4.1 微调策略</h3><p>稀疏模型在大规模数据集情形下表现非常出色，但在微调数据有限时，有时表现不佳 [56, 12]。指令微调也可以视为一个持续微调阶段，因此我们详细研究了不同因素如何影响 Flan-MoE 的指令"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "取得了 54.4% 的准确率，而其架构规模和训练量相对适中。值得注意的是，Flan-ST\\({}_{\\textsc{32B}}\\) 在全部四项基准上均以显著优势超越了消耗近三倍计算资源的 Flan-PaLM\\({}_{\\textsc{62B}}\\)。不过，必须承认，规模最大的 Flan-PaLM\\({}_{\\textsc{540B}}\\) 与 Flan-ST\\({}_{\\textsc{32B}}\\) 模型之间仍存在相当大的性能差距。</p><h2>4 讨论</h2><h3>4.1 微调策略</h3><p>稀疏模型在大规模数据集情形下表现非常出色，但在微调数据有限时，有时表现不佳 [56, 12]。指令微调也可以视为一个持续微调阶段，因此我们详细研究了不同因素如何影响 Flan-MoE 的指令微调性能，并给出一套实用方案。此处的所有讨论均基于对 Flan"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "之间仍存在相当大的性能差距。</p><h2>4 讨论</h2><h3>4.1 微调策略</h3><p>稀疏模型在大规模数据集情形下表现非常出色，但在微调数据有限时，有时表现不佳 [56, 12]。指令微调也可以视为一个持续微调阶段，因此我们详细研究了不同因素如何影响 Flan-MoE 的指令微调性能，并给出一套实用方案。此处的所有讨论均基于对 Flan-EC\\({}_{\\textsc{base}}\\)/Flan-ST\\({}_{\\textsc{base}}\\) 进行 10 万步指令微调的实验。</p><p>图 5：采用不同微调策略时 Flan-MoE 的平均少样本性能。</p><h4>辅助损失。</h4><p>引入辅助损失 [23, 56]，能够通过促进专家知识的多样化并提高模型的泛化能力，帮助降低稀疏门控混合专家模型的过拟合风险。此外，还可以使用辅助损"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "><h3>4.1 微调策略</h3><p>稀疏模型在大规模数据集情形下表现非常出色，但在微调数据有限时，有时表现不佳 [56, 12]。指令微调也可以视为一个持续微调阶段，因此我们详细研究了不同因素如何影响 Flan-MoE 的指令微调性能，并给出一套实用方案。此处的所有讨论均基于对 Flan-EC\\({}_{\\textsc{base}}\\)/Flan-ST\\({}_{\\textsc{base}}\\) 进行 10 万步指令微调的实验。</p><p>图 5：采用不同微调策略时 Flan-MoE 的平均少样本性能。</p><h4>辅助损失。</h4><p>引入辅助损失 [23, 56]，能够通过促进专家知识的多样化并提高模型的泛化能力，帮助降低稀疏门控混合专家模型的过拟合风险。此外，还可以使用辅助损失来解决特定问题，例如专家之间的负载均衡或防止专家坍缩，从而"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": "le><tbody><tr><td><table><tbody><tr><td>微调</td><td>MMLU</td><td>BBH</td><td>GSM8K</td><td>平均值</td></tr><tr><td>策略</td><td>直接作答</td><td>直接作答</td><td>CoT</td><td></td></tr><tr><td>基线\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>40.0</td><td>33.2</td><td>6.6</td><td>37.7</td></tr><tr><td>冻结门控\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>40.2</td><td>33.9</td><td>6.6</td><td>38.0</td></tr><tr><"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": "/td><td>直接作答</td><td>直接作答</td><td>CoT</td><td></td></tr><tr><td>基线\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>40.0</td><td>33.2</td><td>6.6</td><td>37.7</td></tr><tr><td>冻结门控\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>40.2</td><td>33.9</td><td>6.6</td><td>38.0</td></tr><tr><td>冻结专家\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>38.3</td><td>32.5</td><td>5.4</td><td>36.2</td></tr><tr><"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": "d>40.0</td><td>33.2</td><td>6.6</td><td>37.7</td></tr><tr><td>冻结门控\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>40.2</td><td>33.9</td><td>6.6</td><td>38.0</td></tr><tr><td>冻结专家\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>38.3</td><td>32.5</td><td>5.4</td><td>36.2</td></tr><tr><td>冻结 MoE\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>38.4</td><td>32.2</td><td>5.3</td><td>36.2</td></tr><tr"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": "40.2</td><td>33.9</td><td>6.6</td><td>38.0</td></tr><tr><td>冻结专家\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>38.3</td><td>32.5</td><td>5.4</td><td>36.2</td></tr><tr><td>冻结 MoE\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>38.4</td><td>32.2</td><td>5.3</td><td>36.2</td></tr><tr><td>Z-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>38.9</td><td>32.8</td><td>5.7</td><td>36.8</td></tr><tr"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": ".3</td><td>32.5</td><td>5.4</td><td>36.2</td></tr><tr><td>冻结 MoE\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>38.4</td><td>32.2</td><td>5.3</td><td>36.2</td></tr><tr><td>Z-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>38.9</td><td>32.8</td><td>5.7</td><td>36.8</td></tr><tr><td>Balance-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>40.8</td><td>33.4</td><td>7.1</td><td>38.3</td></"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": "><td>32.2</td><td>5.3</td><td>36.2</td></tr><tr><td>Z-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>38.9</td><td>32.8</td><td>5.7</td><td>36.8</td></tr><tr><td>Balance-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td><td>40.8</td><td>33.4</td><td>7.1</td><td>38.3</td></tr></tbody></table></td><td><table><tbody><tr><td>微调</td><td>MMLU</td><td>BBH</td><td>GSM8K</td><td>平均值</td></tr><tr><td>策"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": "></table></td><td><table><tbody><tr><td>微调</td><td>MMLU</td><td>BBH</td><td>GSM8K</td><td>平均值</td></tr><tr><td>策略</td><td>直接作答</td><td>直接作答</td><td>CoT</td><td></td></tr><tr><td>基线\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>40.1</td><td>33.3</td><td>6.4</td><td>37.8</td></tr><tr><td>冻结门控\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>40.6</td><td>33.5</td><td>6.4</td><td>38.2</td></tr><tr><"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": "/td><td>直接作答</td><td>直接作答</td><td>CoT</td><td></td></tr><tr><td>基线\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>40.1</td><td>33.3</td><td>6.4</td><td>37.8</td></tr><tr><td>冻结门控\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>40.6</td><td>33.5</td><td>6.4</td><td>38.2</td></tr><tr><td>冻结专家\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>39.6</td><td>32.9</td><td>4.5</td><td>37.3</td></tr><tr><"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": "d>40.1</td><td>33.3</td><td>6.4</td><td>37.8</td></tr><tr><td>冻结门控\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>40.6</td><td>33.5</td><td>6.4</td><td>38.2</td></tr><tr><td>冻结专家\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>39.6</td><td>32.9</td><td>4.5</td><td>37.3</td></tr><tr><td>冻结 MoE\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>39.2</td><td>32.9</td><td>3.6</td><td>36.9</td></tr><tr"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": "40.6</td><td>33.5</td><td>6.4</td><td>38.2</td></tr><tr><td>冻结专家\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>39.6</td><td>32.9</td><td>4.5</td><td>37.3</td></tr><tr><td>冻结 MoE\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>39.2</td><td>32.9</td><td>3.6</td><td>36.9</td></tr><tr><td>Z-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>40.6</td><td>33.4</td><td>6.5</td><td>38.1</td></tr><tr"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": ".6</td><td>32.9</td><td>4.5</td><td>37.3</td></tr><tr><td>冻结 MoE\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>39.2</td><td>32.9</td><td>3.6</td><td>36.9</td></tr><tr><td>Z-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>40.6</td><td>33.4</td><td>6.5</td><td>38.1</td></tr><tr><td>Balance-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>38.8</td><td>31.3</td><td>3.6</td><td>36.2</td></"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": "><td>32.9</td><td>3.6</td><td>36.9</td></tr><tr><td>Z-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>40.6</td><td>33.4</td><td>6.5</td><td>38.1</td></tr><tr><td>Balance-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>38.8</td><td>31.3</td><td>3.6</td><td>36.2</td></tr></tbody></table></td></tr></tbody></table><p>表 2：Flan-EC\\({}_{\\textsc{base}}\\) 和 Flan-ST\\({}_{\\textsc{base}}\\) 不同微调策略的消"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "r><tr><td>Balance-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>38.8</td><td>31.3</td><td>3.6</td><td>36.2</td></tr></tbody></table></td></tr></tbody></table><p>表 2：Flan-EC\\({}_{\\textsc{base}}\\) 和 Flan-ST\\({}_{\\textsc{base}}\\) 不同微调策略的消融实验。</p><h4>超参数敏感性。</h4><p>遵循 ST-MoE [56]，我们进一步针对专家 dropout（\\(0.0,0.1,0.5\\)）开展实验，并改变学习率（\\(1e^{-4},5e^{-4},1e^{-3}\\)）和批量大小（\\(16,32,64\\)），以考察"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "tsc{Flan-ST}_{\\textsc{base}}}\\)</td><td>38.8</td><td>31.3</td><td>3.6</td><td>36.2</td></tr></tbody></table></td></tr></tbody></table><p>表 2：Flan-EC\\({}_{\\textsc{base}}\\) 和 Flan-ST\\({}_{\\textsc{base}}\\) 不同微调策略的消融实验。</p><h4>超参数敏感性。</h4><p>遵循 ST-MoE [56]，我们进一步针对专家 dropout（\\(0.0,0.1,0.5\\)）开展实验，并改变学习率（\\(1e^{-4},5e^{-4},1e^{-3}\\)）和批量大小（\\(16,32,64\\)），以考察 Flan-MoE 的超参数敏感性。我们发现，在所有超参数设置下"
+    },
+    {
+      "value": "\\(0.0,0.1,0.5\\)",
+      "context": "></tbody></table></td></tr></tbody></table><p>表 2：Flan-EC\\({}_{\\textsc{base}}\\) 和 Flan-ST\\({}_{\\textsc{base}}\\) 不同微调策略的消融实验。</p><h4>超参数敏感性。</h4><p>遵循 ST-MoE [56]，我们进一步针对专家 dropout（\\(0.0,0.1,0.5\\)）开展实验，并改变学习率（\\(1e^{-4},5e^{-4},1e^{-3}\\)）和批量大小（\\(16,32,64\\)），以考察 Flan-MoE 的超参数敏感性。我们发现，在所有超参数设置下，不同任务的性能虽有变化，但差异并不显著；不过，在超大规模下，较低的学习率和较小的批量大小可使模型的指令微调过程更加稳定。</p><h4>微调与指令微调。</h4><p"
+    },
+    {
+      "value": "\\(1e^{-4},5e^{-4},1e^{-3}\\)",
+      "context": "/tbody></table><p>表 2：Flan-EC\\({}_{\\textsc{base}}\\) 和 Flan-ST\\({}_{\\textsc{base}}\\) 不同微调策略的消融实验。</p><h4>超参数敏感性。</h4><p>遵循 ST-MoE [56]，我们进一步针对专家 dropout（\\(0.0,0.1,0.5\\)）开展实验，并改变学习率（\\(1e^{-4},5e^{-4},1e^{-3}\\)）和批量大小（\\(16,32,64\\)），以考察 Flan-MoE 的超参数敏感性。我们发现，在所有超参数设置下，不同任务的性能虽有变化，但差异并不显著；不过，在超大规模下，较低的学习率和较小的批量大小可使模型的指令微调过程更加稳定。</p><h4>微调与指令微调。</h4><p>为了比较直接微调 MoE 与 Flan-MoE 之间的差距，我们在图 6 中对"
+    },
+    {
+      "value": "\\(16,32,64\\)",
+      "context": "{\\textsc{base}}\\) 和 Flan-ST\\({}_{\\textsc{base}}\\) 不同微调策略的消融实验。</p><h4>超参数敏感性。</h4><p>遵循 ST-MoE [56]，我们进一步针对专家 dropout（\\(0.0,0.1,0.5\\)）开展实验，并改变学习率（\\(1e^{-4},5e^{-4},1e^{-3}\\)）和批量大小（\\(16,32,64\\)），以考察 Flan-MoE 的超参数敏感性。我们发现，在所有超参数设置下，不同任务的性能虽有变化，但差异并不显著；不过，在超大规模下，较低的学习率和较小的批量大小可使模型的指令微调过程更加稳定。</p><h4>微调与指令微调。</h4><p>为了比较直接微调 MoE 与 Flan-MoE 之间的差距，我们在图 6 中对单任务微调的 MoE、单任务微调的 F"
+    },
+    {
+      "value": "\\(\\textsc{Flan-EC}_{\\textsc{base}}\\)",
+      "context": "如其稠密 T5 对应模型。</p><p>有趣的是，与稠密模型相比，MoE 模型从指令微调中获得的收益更大，并且对指令微调任务的数量更加敏感。总体而言，MoE 模型性能随任务数量增加的扩展效果优于随专家数量增加的扩展效果。我们推测，这主要是由于各个专家具有专门化特性；当面对未见数据时，这种特性可能导致模型对噪声更加敏感，并限制其泛化能力。</p><p>(a) \\(\\textsc{Flan-EC}_{\\textsc{base}}\\) 与 \\(\\textsc{Flan-T5}_{\\textsc{base}}\\)</p>\n<p>(b) \\(\\textsc{Flan-EC}_{\\textsc{large}}\\) 与 \\(\\textsc{Flan-T5}_{\\textsc{large}}\\)</p><p></p><p>图 6：Flan-MoE 在单任务微调中优于 MoE。我们比较了经过单任务微"
+    },
+    {
+      "value": "\\(\\textsc{Flan-T5}_{\\textsc{base}}\\)",
+      "context": "从指令微调中获得的收益更大，并且对指令微调任务的数量更加敏感。总体而言，MoE 模型性能随任务数量增加的扩展效果优于随专家数量增加的扩展效果。我们推测，这主要是由于各个专家具有专门化特性；当面对未见数据时，这种特性可能导致模型对噪声更加敏感，并限制其泛化能力。</p><p>(a) \\(\\textsc{Flan-EC}_{\\textsc{base}}\\) 与 \\(\\textsc{Flan-T5}_{\\textsc{base}}\\)</p>\n<p>(b) \\(\\textsc{Flan-EC}_{\\textsc{large}}\\) 与 \\(\\textsc{Flan-T5}_{\\textsc{large}}\\)</p><p></p><p>图 6：Flan-MoE 在单任务微调中优于 MoE。我们比较了经过单任务微调的 MoE、经过单任务微调的 Flan-MoE，以及对应的稠密模型。Flan"
+    },
+    {
+      "value": "\\(\\textsc{Flan-EC}_{\\textsc{large}}\\)",
+      "context": "量增加的扩展效果优于随专家数量增加的扩展效果。我们推测，这主要是由于各个专家具有专门化特性；当面对未见数据时，这种特性可能导致模型对噪声更加敏感，并限制其泛化能力。</p><p>(a) \\(\\textsc{Flan-EC}_{\\textsc{base}}\\) 与 \\(\\textsc{Flan-T5}_{\\textsc{base}}\\)</p>\n<p>(b) \\(\\textsc{Flan-EC}_{\\textsc{large}}\\) 与 \\(\\textsc{Flan-T5}_{\\textsc{large}}\\)</p><p></p><p>图 6：Flan-MoE 在单任务微调中优于 MoE。我们比较了经过单任务微调的 MoE、经过单任务微调的 Flan-MoE，以及对应的稠密模型。Flan-MoE 与 MoE 之间的性能差距明显大于 FLAN-T5 与 T5 之间的差距。</p><h3"
+    },
+    {
+      "value": "\\(\\textsc{Flan-T5}_{\\textsc{large}}\\)",
+      "context": "专门化特性；当面对未见数据时，这种特性可能导致模型对噪声更加敏感，并限制其泛化能力。</p><p>(a) \\(\\textsc{Flan-EC}_{\\textsc{base}}\\) 与 \\(\\textsc{Flan-T5}_{\\textsc{base}}\\)</p>\n<p>(b) \\(\\textsc{Flan-EC}_{\\textsc{large}}\\) 与 \\(\\textsc{Flan-T5}_{\\textsc{large}}\\)</p><p></p><p>图 6：Flan-MoE 在单任务微调中优于 MoE。我们比较了经过单任务微调的 MoE、经过单任务微调的 Flan-MoE，以及对应的稠密模型。Flan-MoE 与 MoE 之间的性能差距明显大于 FLAN-T5 与 T5 之间的差距。</p><h3>4.2 补充分析</h3><h4>专家特化。</h4><p>如图 7 所示，随"
+    },
+    {
+      "value": "\\({}_{\\textsc{32b}}\\)",
+      "context": "lan-EC 的专家使用情况，其中模型越大，专家使用量越小。</p><h4>失败案例。</h4><p>Flan-MoE 模型的细粒度特化，尤其是在仅使用英语指令进行微调时，可能会无意中缩减模型有效处理和生成多语言内容的能力。我们发现，所有 Flan-MoE 模型在包括 TyDiQA 和 MGSM 在内的多语言基准测试上都表现不佳。即使是最大的 Flan-ST\\({}_{\\textsc{32b}}\\)，在 MGSM 和 TyDiQA 上也分别仅取得 15.5% 和 25.1% 的成绩；这仅与原始 PaLM\\({}_{\\textsc{62B}}\\) 在 MGSM 上的 18.2% 以及 PaLM\\({}_{\\textsc{8B}}\\) 在 TyDiQA 上的 25.0% 相当。它的表现也不及 Flan-PaLM 的各个变体。我们推测，这一问题可能源于模型在"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "使用英语指令进行微调时，可能会无意中缩减模型有效处理和生成多语言内容的能力。我们发现，所有 Flan-MoE 模型在包括 TyDiQA 和 MGSM 在内的多语言基准测试上都表现不佳。即使是最大的 Flan-ST\\({}_{\\textsc{32b}}\\)，在 MGSM 和 TyDiQA 上也分别仅取得 15.5% 和 25.1% 的成绩；这仅与原始 PaLM\\({}_{\\textsc{62B}}\\) 在 MGSM 上的 18.2% 以及 PaLM\\({}_{\\textsc{8B}}\\) 在 TyDiQA 上的 25.0% 相当。它的表现也不及 Flan-PaLM 的各个变体。我们推测，这一问题可能源于模型在微调期间针对英语语言特性进行了过度优化，从而妨碍了其应对其他语言复杂性的能力。因此，尽管 MoE 模型在特定任务的适应性和效率方面具有显著优势，但其"
+    },
+    {
+      "value": "\\({}_{\\textsc{8B}}\\)",
+      "context": " Flan-MoE 模型在包括 TyDiQA 和 MGSM 在内的多语言基准测试上都表现不佳。即使是最大的 Flan-ST\\({}_{\\textsc{32b}}\\)，在 MGSM 和 TyDiQA 上也分别仅取得 15.5% 和 25.1% 的成绩；这仅与原始 PaLM\\({}_{\\textsc{62B}}\\) 在 MGSM 上的 18.2% 以及 PaLM\\({}_{\\textsc{8B}}\\) 在 TyDiQA 上的 25.0% 相当。它的表现也不及 Flan-PaLM 的各个变体。我们推测，这一问题可能源于模型在微调期间针对英语语言特性进行了过度优化，从而妨碍了其应对其他语言复杂性的能力。因此，尽管 MoE 模型在特定任务的适应性和效率方面具有显著优势，但其在多语言能力方面的潜在不足凸显了在训练过程中纳入多样化语言数据的重要性，以确保广泛而有效"
+    },
+    {
+      "value": "\\(E\\)",
+      "context": "[42, 29, 36, 46] 和自然语言处理 [29, 36, 45, 23, 12, 10, 56, 5, 55, 21, 22, 57] 领域中得到独立探索。其核心思想是条件计算，旨在增加模型参数数量，同时不相应增加计算开销。为此，模型会根据与输入相关的因素，仅选择性地激活其中相关的部分。MoE 模型利用学习得到的门控机制，对于给定输入，仅触发总计 \\(E\\) 个专家中的一个选定子集，即 \\(k\\) 个专家。该方法既允许输入选择所有专家 [11]，也允许输入仅选择由部分专家构成的稀疏混合，近期的大规模语言模型中便采用了后一种方式 [12, 10]。尽管已有许多研究试图改进门控机制本身 [15, 24, 43, 55]，研究者也在多任务学习情境下探索了 MoE 模型 [15, 22]。通常使用一个共享专家池，不过也"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "语言处理 [29, 36, 45, 23, 12, 10, 56, 5, 55, 21, 22, 57] 领域中得到独立探索。其核心思想是条件计算，旨在增加模型参数数量，同时不相应增加计算开销。为此，模型会根据与输入相关的因素，仅选择性地激活其中相关的部分。MoE 模型利用学习得到的门控机制，对于给定输入，仅触发总计 \\(E\\) 个专家中的一个选定子集，即 \\(k\\) 个专家。该方法既允许输入选择所有专家 [11]，也允许输入仅选择由部分专家构成的稀疏混合，近期的大规模语言模型中便采用了后一种方式 [12, 10]。尽管已有许多研究试图改进门控机制本身 [15, 24, 43, 55]，研究者也在多任务学习情境下探索了 MoE 模型 [15, 22]。通常使用一个共享专家池，不过也有研究考察了逐任务路由器 [30]。本质"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>62.1</td><td>87.5</td><td>62.5</td><td>62.5</td><td>62.5</td><td>81.8</td><td>63.6</td><td>36.4</td><td>63.6</td><td>86.4</td><td>86.4</td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>9.1</td><td>18.2</td><td>14.3</td><td>21.4</td><td>43.8</td><td>31.2</td><td>36.4</td><td>0.0</td><td>10.3</td><td>10.3</td><td>37.5</td><td>37.5</td><td>37.5</td><td>50.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "3</td><td>10.3</td><td>37.5</td><td>37.5</td><td>37.5</td><td>50.0</td><td>36.4</td><td>0.0</td><td>36.4</td><td>18.2</td><td>40.9</td><td>0.0</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>18.2</td><td>27.3</td><td>28.6</td><td>50.0</td><td>43.8</td><td>37.5</td><td>36.4</td><td>36.4</td><td>31.0</td><td>24.1</td><td>31.2</td><td>6.2</td><td>37.5</td><td>12."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "0</td><td>24.1</td><td>31.2</td><td>6.2</td><td>37.5</td><td>12.5</td><td>36.4</td><td>36.4</td><td>27.3</td><td>18.2</td><td>36.4</td><td>22.7</td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>27.3</td><td>9.1</td><td>35.7</td><td>21.4</td><td>12.5</td><td>31.2</td><td>18.2</td><td>0.0</td><td>24.1</td><td>27.6</td><td>31.2</td><td>31.2</td><td>12.5</td><td>50.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "1</td><td>27.6</td><td>31.2</td><td>31.2</td><td>12.5</td><td>50.0</td><td>9.1</td><td>0.0</td><td>18.2</td><td>27.3</td><td>22.7</td><td>45.5</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>18.2</td><td>18.2</td><td>35.7</td><td>35.7</td><td>37.5</td><td>25.0</td><td>36.4</td><td>45.5</td><td>48.3</td><td>41.4</td><td>43.8</td><td>37.5</td><td>12.5</td><td>37"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".3</td><td>41.4</td><td>43.8</td><td>37.5</td><td>12.5</td><td>37.5</td><td>45.5</td><td>36.4</td><td>27.3</td><td>9.1</td><td>54.5</td><td>50.0</td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>18.2</td><td>0.0</td><td>7.1</td><td>50.0</td><td>18.8</td><td>6.2</td><td>45.5</td><td>0.0</td><td>10.3</td><td>6.9</td><td>18.8</td><td>6.2</td><td>37.5</td><td>12.5</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".3</td><td>6.9</td><td>18.8</td><td>6.2</td><td>37.5</td><td>12.5</td><td>45.5</td><td>18.2</td><td>36.4</td><td>18.2</td><td>9.1</td><td>22.7</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>45.5</td><td>9.1</td><td>42.9</td><td>42.9</td><td>56.2</td><td>56.2</td><td>54.5</td><td>45.5</td><td>55.2</td><td>44.8</td><td>68.8</td><td>56.2</td><td>0.0</td><td>12.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "2</td><td>44.8</td><td>68.8</td><td>56.2</td><td>0.0</td><td>12.5</td><td>45.5</td><td>27.3</td><td>36.4</td><td>27.3</td><td>54.5</td><td>36.4</td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>18.2</td><td>18.2</td><td>35.7</td><td>35.7</td><td>12.5</td><td>18.8</td><td>27.3</td><td>9.1</td><td>31.0</td><td>34.5</td><td>25.0</td><td>12.5</td><td>25.0</td><td>12."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "0</td><td>34.5</td><td>25.0</td><td>12.5</td><td>25.0</td><td>12.5</td><td>36.4</td><td>9.1</td><td>9.1</td><td>18.2</td><td>50.0</td><td>27.3</td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>18.2</td><td>18.2</td><td>50.0</td><td>35.7</td><td>50.0</td><td>18.8</td><td>45.5</td><td>63.6</td><td>41.4</td><td>34.5</td><td>43.8</td><td>18.8</td><td>12.5</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td>34.5</td><td>43.8</td><td>18.8</td><td>12.5</td><td>0.0</td><td>36.4</td><td>27.3</td><td>18.2</td><td>27.3</td><td>50.0</td><td>45.5</td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>18.2</td><td>18.2</td><td>35.7</td><td>35.7</td><td>56.2</td><td>50.0</td><td>45.5</td><td>27.3</td><td>51.7</td><td>37.9</td><td>43.8</td><td>43.8</td><td>25.0</td><td>12"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>37.9</td><td>43.8</td><td>43.8</td><td>25.0</td><td>12.5</td><td>54.5</td><td>36.4</td><td>45.5</td><td>36.4</td><td>59.1</td><td>50.0</td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>18.2</td><td>9.1</td><td>35.7</td><td>28.6</td><td>31.2</td><td>18.8</td><td>36.4</td><td>18.2</td><td>34.5</td><td>31.0</td><td>31.2</td><td>12.5</td><td>37.5</td><td>0.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "5</td><td>31.0</td><td>31.2</td><td>12.5</td><td>37.5</td><td>0.0</td><td>54.5</td><td>0.0</td><td>18.2</td><td>18.2</td><td>40.9</td><td>22.7</td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>27.3</td><td>18.2</td><td>50.0</td><td>42.9</td><td>43.8</td><td>37.5</td><td>27.3</td><td>45.5</td><td>48.3</td><td>24.1</td><td>37.5</td><td>43.8</td><td>0.0</td><td>12."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td>24.1</td><td>37.5</td><td>43.8</td><td>0.0</td><td>12.5</td><td>45.5</td><td>36.4</td><td>27.3</td><td>18.2</td><td>36.4</td><td>31.8</td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>9.1</td><td>36.4</td><td>35.7</td><td>28.6</td><td>50.0</td><td>43.8</td><td>63.6</td><td>63.6</td><td>51.7</td><td>55.2</td><td>43.8</td><td>50.0</td><td>0.0</td><td>12.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": ".7</td><td>55.2</td><td>43.8</td><td>50.0</td><td>0.0</td><td>12.5</td><td>45.5</td><td>36.4</td><td>27.3</td><td>36.4</td><td>72.7</td><td>45.5</td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>17.7</td><td>18.3</td><td>35.2</td><td>36.1</td><td>37.0</td><td>27.8</td><td>45.0</td><td>44.0</td><td>58.1</td><td>43.6</td><td>49.5</td><td>37.7</td><td>-0.5</td><td>38"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "58.1</td><td>43.6</td><td>49.5</td><td>37.7</td><td>-0.5</td><td>38.0</td><td>45.0</td><td>36.4</td><td>17.7</td><td>10.1</td><td>58.6</td><td>49.6</td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>18.2</td><td>18.2</td><td>7.1</td><td>21.4</td><td>31.2</td><td>12.5</td><td>45.5</td><td>45.5</td><td>10.3</td><td>6.9</td><td>12.5</td><td>37.5</td><td>25.0</td><td>37.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">10.3</td><td>6.9</td><td>12.5</td><td>37.5</td><td>25.0</td><td>37.5</td><td>45.5</td><td>45.5</td><td>36.4</td><td>18.2</td><td>18.2</td><td>9.1</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>11.5</td><td>9.1</td><td>45.3</td><td>28.6</td><td>21.1</td><td>31.2</td><td>47.9</td><td>36.4</td><td>47.2</td><td>31.0</td><td>27.4</td><td>37.5</td><td>52.4</td><td>25."
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">47.2</td><td>31.0</td><td>27.4</td><td>37.5</td><td>52.4</td><td>25.0</td><td>56.9</td><td>18.2</td><td>20.6</td><td>18.2</td><td>56.9</td><td>22.7</td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>27.3</td><td>0.0</td><td>35.7</td><td>0.0</td><td>37.5</td><td>18.8</td><td>18.2</td><td>18.2</td><td>27.6</td><td>6.9</td><td>12.5</td><td>25.0</td><td>37.5</td><td>25.0<"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d>27.6</td><td>6.9</td><td>12.5</td><td>25.0</td><td>37.5</td><td>25.0</td><td>18.2</td><td>9.1</td><td>18.2</td><td>0.0</td><td>13.6</td><td>18.2</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>18.2</td><td>18.2</td><td>50.0</td><td>71.4</td><td>68.8</td><td>81.2</td><td>72.7</td><td>81.8</td><td>79.3</td><td>65.5</td><td>87.5</td><td>68.8</td><td>25.0</td><td>25"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>75.0</td><td>58.5</td><td>70.7</td><td>42.9</td><td>57.1</td><td>60.0</td><td>70.0</td><td>71.9</td><td>71.9</td><td>68.2</td><td>40.9</td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>9.1</td><td>9.1</td><td>18.2</td><td>9.1</td><td>23.1</td><td>26.9</td><td>16.7</td><td>0.0</td><td>43.8</td><td>50.0</td><td>26.8</td><td>17.1</td><td>28.6</td><td>0.0</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "8</td><td>50.0</td><td>26.8</td><td>17.1</td><td>28.6</td><td>0.0</td><td>30.0</td><td>10.0</td><td>12.5</td><td>25.0</td><td>31.8</td><td>0.0</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>36.4</td><td>36.4</td><td>27.3</td><td>18.2</td><td>42.3</td><td>42.3</td><td>16.7</td><td>25.0</td><td>31.2</td><td>31.2</td><td>9.8</td><td>31.7</td><td>35.7</td><td>7.1"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ".2</td><td>31.2</td><td>9.8</td><td>31.7</td><td>35.7</td><td>7.1</td><td>30.0</td><td>20.0</td><td>25.0</td><td>18.8</td><td>22.7</td><td>18.2</td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>27.3</td><td>36.4</td><td>36.4</td><td>18.2</td><td>30.8</td><td>26.9</td><td>25.0</td><td>25.0</td><td>18.8</td><td>0.0</td><td>26.8</td><td>24.4</td><td>7.1</td><td>28.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "8</td><td>0.0</td><td>26.8</td><td>24.4</td><td>7.1</td><td>28.6</td><td>30.0</td><td>10.0</td><td>37.5</td><td>25.0</td><td>22.7</td><td>36.4</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>63.6</td><td>45.5</td><td>45.5</td><td>36.4</td><td>42.3</td><td>26.9</td><td>41.7</td><td>25.0</td><td>37.5</td><td>31.2</td><td>43.9</td><td>19.5</td><td>35.7</td><td>42"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "5</td><td>31.2</td><td>43.9</td><td>19.5</td><td>35.7</td><td>42.9</td><td>20.0</td><td>30.0</td><td>40.6</td><td>43.8</td><td>27.3</td><td>13.6</td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>9.1</td><td>9.1</td><td>18.2</td><td>9.1</td><td>26.9</td><td>19.2</td><td>25.0</td><td>0.0</td><td>31.2</td><td>31.2</td><td>22.0</td><td>14.6</td><td>21.4</td><td>14.3</"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".2</td><td>31.2</td><td>22.0</td><td>14.6</td><td>21.4</td><td>14.3</td><td>10.0</td><td>0.0</td><td>21.9</td><td>0.0</td><td>36.4</td><td>9.1</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>36.4</td><td>45.5</td><td>36.4</td><td>36.4</td><td>57.7</td><td>50.0</td><td>25.0</td><td>33.3</td><td>37.5</td><td>43.8</td><td>39.0</td><td>39.0</td><td>21.4</td><td>35"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>43.8</td><td>39.0</td><td>39.0</td><td>21.4</td><td>35.7</td><td>60.0</td><td>20.0</td><td>71.9</td><td>46.9</td><td>22.7</td><td>36.4</td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>45.5</td><td>45.5</td><td>9.1</td><td>9.1</td><td>23.1</td><td>11.5</td><td>25.0</td><td>33.3</td><td>25.0</td><td>25.0</td><td>41.5</td><td>31.7</td><td>28.6</td><td>21.4"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td>25.0</td><td>41.5</td><td>31.7</td><td>28.6</td><td>21.4</td><td>40.0</td><td>40.0</td><td>28.1</td><td>21.9</td><td>18.2</td><td>18.2</td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>63.6</td><td>45.5</td><td>18.2</td><td>27.3</td><td>23.1</td><td>23.1</td><td>41.7</td><td>33.3</td><td>18.8</td><td>25.0</td><td>22.0</td><td>14.6</td><td>35.7</td><td>35"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>25.0</td><td>22.0</td><td>14.6</td><td>35.7</td><td>35.7</td><td>40.0</td><td>40.0</td><td>25.0</td><td>18.8</td><td>13.6</td><td>27.3</td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>54.5</td><td>45.5</td><td>45.5</td><td>36.4</td><td>30.8</td><td>38.5</td><td>41.7</td><td>50.0</td><td>43.8</td><td>50.0</td><td>29.3</td><td>34.1</td><td>50.0</td><td>14"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>50.0</td><td>29.3</td><td>34.1</td><td>50.0</td><td>14.3</td><td>40.0</td><td>20.0</td><td>50.0</td><td>43.8</td><td>18.2</td><td>18.2</td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>72.7</td><td>27.3</td><td>63.6</td><td>27.3</td><td>26.9</td><td>15.4</td><td>25.0</td><td>16.7</td><td>25.0</td><td>6.2</td><td>17.1</td><td>31.7</td><td>21.4</td><td>7.1"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "0</td><td>6.2</td><td>17.1</td><td>31.7</td><td>21.4</td><td>7.1</td><td>30.0</td><td>40.0</td><td>34.4</td><td>12.5</td><td>31.8</td><td>40.9</td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>63.6</td><td>27.3</td><td>27.3</td><td>27.3</td><td>38.5</td><td>38.5</td><td>33.3</td><td>25.0</td><td>37.5</td><td>18.8</td><td>24.4</td><td>26.8</td><td>35.7</td><td>28"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>18.8</td><td>24.4</td><td>26.8</td><td>35.7</td><td>28.6</td><td>40.0</td><td>20.0</td><td>21.9</td><td>25.0</td><td>13.6</td><td>18.2</td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>36.4</td><td>45.5</td><td>36.4</td><td>36.4</td><td>46.2</td><td>34.6</td><td>33.3</td><td>33.3</td><td>37.5</td><td>31.2</td><td>36.6</td><td>36.6</td><td>35.7</td><td>14"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "5</td><td>31.2</td><td>36.6</td><td>36.6</td><td>35.7</td><td>14.3</td><td>30.0</td><td>40.0</td><td>53.1</td><td>50.0</td><td>27.3</td><td>22.7</td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>54.0</td><td>47.3</td><td>35.9</td><td>37.4</td><td>41.8</td><td>26.3</td><td>41.2</td><td>24.3</td><td>37.0</td><td>30.9</td><td>50.7</td><td>20.7</td><td>13.8</td><td>43"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "37.0</td><td>30.9</td><td>50.7</td><td>20.7</td><td>13.8</td><td>43.1</td><td>49.5</td><td>31.0</td><td>52.6</td><td>45.0</td><td>17.7</td><td>14.4</td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>9.1</td><td>45.5</td><td>18.2</td><td>18.2</td><td>26.9</td><td>15.4</td><td>25.0</td><td>0.0</td><td>31.2</td><td>25.0</td><td>14.6</td><td>26.8</td><td>35.7</td><td>14.3"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "31.2</td><td>25.0</td><td>14.6</td><td>26.8</td><td>35.7</td><td>14.3</td><td>10.0</td><td>10.0</td><td>21.9</td><td>6.2</td><td>40.9</td><td>27.3</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>47.9</td><td>18.2</td><td>11.5</td><td>18.2</td><td>29.3</td><td>38.5</td><td>44.1</td><td>25.0</td><td>46.1</td><td>37.5</td><td>26.8</td><td>34.1</td><td>52.4</td><td>28"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">46.1</td><td>37.5</td><td>26.8</td><td>34.1</td><td>52.4</td><td>28.6</td><td>62.4</td><td>40.0</td><td>30.5</td><td>21.9</td><td>16.0</td><td>40.9</td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>54.5</td><td>0.0</td><td>27.3</td><td>27.3</td><td>23.1</td><td>42.3</td><td>41.7</td><td>0.0</td><td>31.2</td><td>12.5</td><td>24.4</td><td>12.2</td><td>21.4</td><td>0.0<"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "31.2</td><td>12.5</td><td>24.4</td><td>12.2</td><td>21.4</td><td>0.0</td><td>50.0</td><td>20.0</td><td>15.6</td><td>12.5</td><td>13.6</td><td>22.7</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>36.4</td><td>36.4</td><td>36.4</td><td>45.5</td><td>65.4</td><td>57.7</td><td>58.3</td><td>58.3</td><td>62.5</td><td>68.8</td><td>51.2</td><td>65.9</td><td>50.0</td><td>57"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>72.1</td><td>31.0</td><td>44.8</td><td>100.0</td><td>88.5</td><td>5.9</td><td>29.4</td><td>93.3</td><td>93.3</td><td>69.6</td><td>47.8</td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>0.0</td><td>0.0</td><td>33.3</td><td>0.0</td><td>18.2</td><td>18.2</td><td>38.1</td><td>28.6</td><td>37.2</td><td>11.6</td><td>37.9</td><td>3.4</td><td>26.9</td><td>23.1</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "2</td><td>11.6</td><td>37.9</td><td>3.4</td><td>26.9</td><td>23.1</td><td>17.6</td><td>17.6</td><td>25.0</td><td>8.3</td><td>34.8</td><td>34.8</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>44.4</td><td>55.6</td><td>50.0</td><td>38.9</td><td>59.1</td><td>68.2</td><td>61.9</td><td>42.9</td><td>37.2</td><td>32.6</td><td>20.7</td><td>6.9</td><td>57.7</td><td>42."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "2</td><td>32.6</td><td>20.7</td><td>6.9</td><td>57.7</td><td>42.3</td><td>29.4</td><td>29.4</td><td>60.0</td><td>35.0</td><td>26.1</td><td>39.1</td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>22.2</td><td>33.3</td><td>27.8</td><td>16.7</td><td>27.3</td><td>18.2</td><td>9.5</td><td>33.3</td><td>25.6</td><td>30.2</td><td>10.3</td><td>24.1</td><td>34.6</td><td>38."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>30.2</td><td>10.3</td><td>24.1</td><td>34.6</td><td>38.5</td><td>41.2</td><td>17.6</td><td>21.7</td><td>15.0</td><td>13.0</td><td>26.1</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>33.3</td><td>55.6</td><td>61.1</td><td>27.8</td><td>72.7</td><td>54.5</td><td>66.7</td><td>61.9</td><td>46.5</td><td>46.5</td><td>27.6</td><td>13.8</td><td>65.4</td><td>46"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".5</td><td>46.5</td><td>27.6</td><td>13.8</td><td>65.4</td><td>46.2</td><td>5.9</td><td>23.5</td><td>68.3</td><td>55.0</td><td>52.2</td><td>39.1</td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>44.4</td><td>0.0</td><td>27.8</td><td>27.8</td><td>18.2</td><td>27.3</td><td>52.4</td><td>4.8</td><td>20.9</td><td>16.3</td><td>41.4</td><td>0.0</td><td>23.1</td><td>0.0</"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".9</td><td>16.3</td><td>41.4</td><td>0.0</td><td>23.1</td><td>0.0</td><td>17.6</td><td>5.9</td><td>15.0</td><td>13.3</td><td>43.5</td><td>26.1</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>55.6</td><td>44.4</td><td>72.2</td><td>72.2</td><td>72.7</td><td>81.8</td><td>85.7</td><td>76.2</td><td>62.8</td><td>48.8</td><td>34.5</td><td>20.7</td><td>53.8</td><td>53"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>48.8</td><td>34.5</td><td>20.7</td><td>53.8</td><td>53.8</td><td>23.5</td><td>29.4</td><td>85.0</td><td>78.3</td><td>39.1</td><td>34.8</td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>22.2</td><td>0.0</td><td>33.3</td><td>16.7</td><td>50.0</td><td>27.3</td><td>38.1</td><td>23.8</td><td>30.2</td><td>27.9</td><td>24.1</td><td>10.3</td><td>23.1</td><td>34."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td>27.9</td><td>24.1</td><td>10.3</td><td>23.1</td><td>34.6</td><td>23.5</td><td>41.2</td><td>38.3</td><td>28.3</td><td>21.7</td><td>30.4</td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>44.4</td><td>11.1</td><td>50.0</td><td>38.9</td><td>50.0</td><td>54.5</td><td>52.4</td><td>38.1</td><td>34.9</td><td>23.3</td><td>20.7</td><td>17.2</td><td>46.2</td><td>15"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>23.3</td><td>20.7</td><td>17.2</td><td>46.2</td><td>15.4</td><td>58.8</td><td>17.6</td><td>46.7</td><td>35.0</td><td>39.1</td><td>34.8</td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>44.4</td><td>22.2</td><td>61.1</td><td>27.8</td><td>72.7</td><td>59.1</td><td>81.0</td><td>76.2</td><td>41.9</td><td>32.6</td><td>27.6</td><td>31.0</td><td>61.5</td><td>50"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>32.6</td><td>27.6</td><td>31.0</td><td>61.5</td><td>50.0</td><td>29.4</td><td>41.2</td><td>80.0</td><td>66.7</td><td>30.4</td><td>34.8</td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>44.4</td><td>11.1</td><td>33.3</td><td>22.2</td><td>45.5</td><td>36.4</td><td>42.9</td><td>38.1</td><td>30.2</td><td>18.6</td><td>27.6</td><td>13.8</td><td>19.2</td><td>15"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td>18.6</td><td>27.6</td><td>13.8</td><td>19.2</td><td>15.4</td><td>23.5</td><td>23.5</td><td>46.7</td><td>30.0</td><td>39.1</td><td>21.7</td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>44.4</td><td>22.2</td><td>61.1</td><td>22.2</td><td>63.6</td><td>59.1</td><td>57.1</td><td>42.9</td><td>44.2</td><td>37.2</td><td>31.0</td><td>31.0</td><td>50.0</td><td>42"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>37.2</td><td>31.0</td><td>31.0</td><td>50.0</td><td>42.3</td><td>29.4</td><td>17.6</td><td>63.3</td><td>56.7</td><td>26.1</td><td>30.4</td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>66.7</td><td>44.4</td><td>61.1</td><td>22.2</td><td>77.3</td><td>86.4</td><td>57.1</td><td>57.1</td><td>37.2</td><td>37.2</td><td>27.6</td><td>27.6</td><td>50.0</td><td>53"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "2</td><td>37.2</td><td>27.6</td><td>27.6</td><td>50.0</td><td>53.8</td><td>41.2</td><td>17.6</td><td>83.3</td><td>75.0</td><td>30.4</td><td>30.4</td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>55.1</td><td>57.7</td><td>71.7</td><td>29.4</td><td>81.3</td><td>53.9</td><td>80.5</td><td>62.2</td><td>55.3</td><td>47.4</td><td>20.2</td><td>14.9</td><td>64.9</td><td>47"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "55.3</td><td>47.4</td><td>20.2</td><td>14.9</td><td>64.9</td><td>47.5</td><td>17.1</td><td>23.7</td><td>91.2</td><td>56.5</td><td>38.6</td><td>40.6</td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>33.3</td><td>0.0</td><td>33.3</td><td>11.1</td><td>18.2</td><td>0.0</td><td>47.6</td><td>28.6</td><td>18.6</td><td>30.2</td><td>44.8</td><td>24.1</td><td>19.2</td><td>0.0<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "18.6</td><td>30.2</td><td>44.8</td><td>24.1</td><td>19.2</td><td>0.0</td><td>29.4</td><td>17.6</td><td>15.0</td><td>23.3</td><td>26.1</td><td>34.8</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>58.0</td><td>33.3</td><td>63.5</td><td>55.6</td><td>61.5</td><td>36.4</td><td>54.8</td><td>57.1</td><td>32.6</td><td>27.9</td><td>30.0</td><td>31.0</td><td>60.1</td><td>46"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">32.6</td><td>27.9</td><td>30.0</td><td>31.0</td><td>60.1</td><td>46.2</td><td>31.8</td><td>35.3</td><td>64.1</td><td>51.7</td><td>24.1</td><td>39.1</td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>11.1</td><td>0.0</td><td>27.8</td><td>16.7</td><td>31.8</td><td>13.6</td><td>23.8</td><td>28.6</td><td>32.6</td><td>23.3</td><td>24.1</td><td>3.4</td><td>23.1</td><td>15.4"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "32.6</td><td>23.3</td><td>24.1</td><td>3.4</td><td>23.1</td><td>15.4</td><td>23.5</td><td>11.8</td><td>26.7</td><td>10.0</td><td>13.0</td><td>17.4</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>66.7</td><td>66.7</td><td>77.8</td><td>77.8</td><td>95.5</td><td>81.8</td><td>95.2</td><td>90.5</td><td>76.7</td><td>69.8</td><td>37.9</td><td>41.4</td><td>76.9</td><td>76"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>84.6</td><td>81.8</td><td>81.8</td><td>72.2</td><td>66.7</td><td>45.5</td><td>54.5</td><td>81.8</td><td>90.9</td><td>84.0</td><td>84.0</td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>27.3</td><td>0.0</td><td>11.5</td><td>0.0</td><td>34.8</td><td>4.3</td><td>58.3</td><td>0.0</td><td>46.2</td><td>7.7</td><td>45.5</td><td>36.4</td><td>27.8</td><td>0.0</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "6.2</td><td>7.7</td><td>45.5</td><td>36.4</td><td>27.8</td><td>0.0</td><td>27.3</td><td>9.1</td><td>54.5</td><td>27.3</td><td>32.0</td><td>8.0</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>50.0</td><td>36.4</td><td>46.2</td><td>19.2</td><td>47.8</td><td>47.8</td><td>25.0</td><td>25.0</td><td>46.2</td><td>30.8</td><td>36.4</td><td>18.2</td><td>55.6</td><td>50"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td>30.8</td><td>36.4</td><td>18.2</td><td>55.6</td><td>50.0</td><td>18.2</td><td>45.5</td><td>45.5</td><td>54.5</td><td>68.0</td><td>56.0</td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>31.8</td><td>31.8</td><td>11.5</td><td>23.1</td><td>21.7</td><td>30.4</td><td>0.0</td><td>33.3</td><td>38.5</td><td>30.8</td><td>27.3</td><td>18.2</td><td>22.2</td><td>27."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>30.8</td><td>27.3</td><td>18.2</td><td>22.2</td><td>27.8</td><td>27.3</td><td>18.2</td><td>18.2</td><td>27.3</td><td>32.0</td><td>16.0</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>59.1</td><td>36.4</td><td>42.3</td><td>50.0</td><td>47.8</td><td>60.9</td><td>41.7</td><td>33.3</td><td>61.5</td><td>53.8</td><td>45.5</td><td>45.5</td><td>66.7</td><td>50"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".5</td><td>53.8</td><td>45.5</td><td>45.5</td><td>66.7</td><td>50.0</td><td>9.1</td><td>18.2</td><td>72.7</td><td>72.7</td><td>80.0</td><td>76.0</td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>13.6</td><td>31.8</td><td>30.8</td><td>26.9</td><td>26.1</td><td>8.7</td><td>16.7</td><td>8.3</td><td>7.7</td><td>0.0</td><td>27.3</td><td>0.0</td><td>27.8</td><td>22.2</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".7</td><td>0.0</td><td>27.3</td><td>0.0</td><td>27.8</td><td>22.2</td><td>27.3</td><td>18.2</td><td>18.2</td><td>27.3</td><td>20.0</td><td>0.0</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>68.2</td><td>59.1</td><td>65.4</td><td>61.5</td><td>52.2</td><td>69.6</td><td>66.7</td><td>41.7</td><td>100.0</td><td>76.9</td><td>27.3</td><td>27.3</td><td>77.8</td><td>6"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>76.9</td><td>27.3</td><td>27.3</td><td>77.8</td><td>66.7</td><td>36.4</td><td>36.4</td><td>63.6</td><td>72.7</td><td>92.0</td><td>80.0</td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>50.0</td><td>27.3</td><td>38.5</td><td>19.2</td><td>30.4</td><td>30.4</td><td>16.7</td><td>25.0</td><td>30.8</td><td>30.8</td><td>27.3</td><td>18.2</td><td>38.9</td><td>33"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>30.8</td><td>27.3</td><td>18.2</td><td>38.9</td><td>33.3</td><td>45.5</td><td>9.1</td><td>36.4</td><td>18.2</td><td>64.0</td><td>40.0</td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>54.5</td><td>36.4</td><td>57.7</td><td>34.6</td><td>34.8</td><td>34.8</td><td>66.7</td><td>66.7</td><td>46.2</td><td>46.2</td><td>36.4</td><td>18.2</td><td>61.1</td><td>61"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td>46.2</td><td>36.4</td><td>18.2</td><td>61.1</td><td>61.1</td><td>9.1</td><td>27.3</td><td>36.4</td><td>45.5</td><td>64.0</td><td>52.0</td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>59.1</td><td>36.4</td><td>65.4</td><td>34.6</td><td>56.5</td><td>39.1</td><td>58.3</td><td>41.7</td><td>76.9</td><td>61.5</td><td>18.2</td><td>9.1</td><td>55.6</td><td>55."
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": ".9</td><td>61.5</td><td>18.2</td><td>9.1</td><td>55.6</td><td>55.6</td><td>9.1</td><td>27.3</td><td>54.5</td><td>63.6</td><td>76.0</td><td>68.0</td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>27.3</td><td>31.8</td><td>50.0</td><td>30.8</td><td>21.7</td><td>26.1</td><td>50.0</td><td>25.0</td><td>30.8</td><td>30.8</td><td>36.4</td><td>9.1</td><td>44.4</td><td>27."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "8</td><td>30.8</td><td>36.4</td><td>9.1</td><td>44.4</td><td>27.8</td><td>27.3</td><td>0.0</td><td>54.5</td><td>27.3</td><td>32.0</td><td>64.0</td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>72.7</td><td>27.3</td><td>57.7</td><td>26.9</td><td>52.2</td><td>43.5</td><td>25.0</td><td>41.7</td><td>76.9</td><td>53.8</td><td>45.5</td><td>36.4</td><td>77.8</td><td>61"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>53.8</td><td>45.5</td><td>36.4</td><td>77.8</td><td>61.1</td><td>18.2</td><td>18.2</td><td>36.4</td><td>18.2</td><td>76.0</td><td>48.0</td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>68.2</td><td>45.5</td><td>65.4</td><td>38.5</td><td>56.5</td><td>60.9</td><td>41.7</td><td>50.0</td><td>61.5</td><td>23.1</td><td>36.4</td><td>18.2</td><td>66.7</td><td>55"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "5</td><td>23.1</td><td>36.4</td><td>18.2</td><td>66.7</td><td>55.6</td><td>36.4</td><td>18.2</td><td>72.7</td><td>72.7</td><td>80.0</td><td>68.0</td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>76.8</td><td>38.4</td><td>61.0</td><td>50.7</td><td>73.4</td><td>60.9</td><td>66.2</td><td>35.2</td><td>68.7</td><td>53.7</td><td>45.0</td><td>47.1</td><td>71.7</td><td>51"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "68.7</td><td>53.7</td><td>45.0</td><td>47.1</td><td>71.7</td><td>51.9</td><td>26.8</td><td>19.7</td><td>72.2</td><td>73.1</td><td>95.5</td><td>78.1</td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>13.6</td><td>31.8</td><td>30.8</td><td>19.2</td><td>26.1</td><td>13.0</td><td>41.7</td><td>41.7</td><td>7.7</td><td>0.0</td><td>27.3</td><td>0.0</td><td>27.8</td><td>22.2<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>7.7</td><td>0.0</td><td>27.3</td><td>0.0</td><td>27.8</td><td>22.2</td><td>27.3</td><td>18.2</td><td>18.2</td><td>45.5</td><td>24.0</td><td>0.0</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>75.1</td><td>54.5</td><td>63.9</td><td>46.2</td><td>37.2</td><td>34.8</td><td>44.1</td><td>50.0</td><td>63.9</td><td>46.2</td><td>29.7</td><td>36.4</td><td>46.8</td><td>61"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d>63.9</td><td>46.2</td><td>29.7</td><td>36.4</td><td>46.8</td><td>61.1</td><td>29.7</td><td>9.1</td><td>38.8</td><td>36.4</td><td>66.4</td><td>60.0</td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>31.8</td><td>9.1</td><td>26.9</td><td>11.5</td><td>34.8</td><td>13.0</td><td>33.3</td><td>25.0</td><td>0.0</td><td>15.4</td><td>27.3</td><td>18.2</td><td>22.2</td><td>22.2"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "0.0</td><td>15.4</td><td>27.3</td><td>18.2</td><td>22.2</td><td>22.2</td><td>27.3</td><td>27.3</td><td>54.5</td><td>18.2</td><td>12.0</td><td>16.0</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>81.8</td><td>81.8</td><td>84.6</td><td>84.6</td><td>73.9</td><td>78.3</td><td>66.7</td><td>50.0</td><td>92.3</td><td>100.0</td><td>72.7</td><td>81.8</td><td>83.3</td><td>7"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>75.8</td><td>79.4</td><td>79.4</td><td>82.9</td><td>77.1</td><td>64.5</td><td>61.3</td><td>60.6</td><td>54.7</td><td>90.3</td><td>77.4</td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>45.5</td><td>18.2</td><td>25.6</td><td>17.4</td><td>7.9</td><td>2.6</td><td>24.0</td><td>5.0</td><td>30.3</td><td>27.3</td><td>29.4</td><td>8.8</td><td>11.4</td><td>28.6</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "0.3</td><td>27.3</td><td>29.4</td><td>8.8</td><td>11.4</td><td>28.6</td><td>19.4</td><td>0.0</td><td>24.1</td><td>0.0</td><td>35.5</td><td>0.0</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>36.4</td><td>45.5</td><td>41.9</td><td>47.7</td><td>36.8</td><td>34.2</td><td>32.0</td><td>33.0</td><td>48.5</td><td>27.3</td><td>38.2</td><td>29.4</td><td>40.0</td><td>31"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td>27.3</td><td>38.2</td><td>29.4</td><td>40.0</td><td>31.4</td><td>19.4</td><td>32.3</td><td>26.5</td><td>17.1</td><td>29.0</td><td>38.7</td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>0.0</td><td>9.1</td><td>27.9</td><td>24.4</td><td>26.3</td><td>21.1</td><td>22.0</td><td>20.0</td><td>21.2</td><td>21.2</td><td>29.4</td><td>11.8</td><td>48.6</td><td>22.9"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td>21.2</td><td>29.4</td><td>11.8</td><td>48.6</td><td>22.9</td><td>32.3</td><td>32.3</td><td>27.6</td><td>4.1</td><td>16.1</td><td>19.4</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>54.5</td><td>54.5</td><td>53.5</td><td>59.3</td><td>47.4</td><td>28.9</td><td>24.0</td><td>23.0</td><td>60.6</td><td>30.3</td><td>41.2</td><td>35.3</td><td>42.9</td><td>60"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "6</td><td>30.3</td><td>41.2</td><td>35.3</td><td>42.9</td><td>60.0</td><td>38.7</td><td>25.8</td><td>36.5</td><td>25.3</td><td>51.6</td><td>38.7</td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>36.4</td><td>27.3</td><td>22.1</td><td>26.7</td><td>18.4</td><td>0.0</td><td>21.0</td><td>24.0</td><td>15.2</td><td>15.2</td><td>35.3</td><td>38.2</td><td>20.0</td><td>25."
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "/td><td>15.2</td><td>35.3</td><td>38.2</td><td>20.0</td><td>25.7</td><td>32.3</td><td>29.0</td><td>25.3</td><td>22.9</td><td>19.4</td><td>25.8</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>90.9</td><td>100.0</td><td>70.9</td><td>67.4</td><td>63.2</td><td>50.0</td><td>27.0</td><td>25.0</td><td>66.7</td><td>60.6</td><td>61.8</td><td>58.8</td><td>57.1</td><td>5"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>60.6</td><td>61.8</td><td>58.8</td><td>57.1</td><td>54.3</td><td>41.9</td><td>41.9</td><td>48.8</td><td>38.2</td><td>41.9</td><td>35.5</td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>36.4</td><td>27.3</td><td>32.6</td><td>25.6</td><td>42.1</td><td>50.0</td><td>29.0</td><td>25.0</td><td>45.5</td><td>54.5</td><td>20.6</td><td>23.5</td><td>34.3</td><td>28"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td>54.5</td><td>20.6</td><td>23.5</td><td>34.3</td><td>28.6</td><td>29.0</td><td>35.5</td><td>31.2</td><td>22.4</td><td>22.6</td><td>12.9</td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>54.5</td><td>63.6</td><td>46.5</td><td>46.5</td><td>44.7</td><td>39.5</td><td>27.0</td><td>25.0</td><td>45.5</td><td>30.3</td><td>38.2</td><td>47.1</td><td>34.3</td><td>25"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>30.3</td><td>38.2</td><td>47.1</td><td>34.3</td><td>25.7</td><td>16.1</td><td>19.4</td><td>24.7</td><td>24.7</td><td>45.2</td><td>25.8</td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>81.8</td><td>72.7</td><td>66.3</td><td>61.6</td><td>31.6</td><td>42.1</td><td>35.0</td><td>28.0</td><td>48.5</td><td>51.5</td><td>55.9</td><td>52.9</td><td>51.4</td><td>34"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>51.5</td><td>55.9</td><td>52.9</td><td>51.4</td><td>34.3</td><td>19.4</td><td>29.0</td><td>34.7</td><td>20.0</td><td>54.8</td><td>29.0</td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>9.1</td><td>45.5</td><td>38.4</td><td>39.5</td><td>39.5</td><td>44.7</td><td>30.0</td><td>17.0</td><td>48.5</td><td>54.5</td><td>14.7</td><td>29.4</td><td>31.4</td><td>17."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td>54.5</td><td>14.7</td><td>29.4</td><td>31.4</td><td>17.1</td><td>16.1</td><td>32.3</td><td>27.1</td><td>24.1</td><td>38.7</td><td>22.6</td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>45.5</td><td>54.5</td><td>52.3</td><td>53.5</td><td>36.8</td><td>28.9</td><td>24.0</td><td>17.0</td><td>48.5</td><td>36.4</td><td>41.2</td><td>41.2</td><td>48.6</td><td>34"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>36.4</td><td>41.2</td><td>41.2</td><td>48.6</td><td>34.3</td><td>29.0</td><td>22.6</td><td>31.2</td><td>20.0</td><td>41.9</td><td>25.8</td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>63.6</td><td>72.7</td><td>67.4</td><td>65.1</td><td>36.8</td><td>39.5</td><td>25.0</td><td>23.0</td><td>57.6</td><td>42.4</td><td>47.1</td><td>47.1</td><td>51.4</td><td>45"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "6</td><td>42.4</td><td>47.1</td><td>47.1</td><td>51.4</td><td>45.7</td><td>29.0</td><td>35.5</td><td>32.9</td><td>25.9</td><td>41.9</td><td>38.7</td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>90.4</td><td>56.4</td><td>68.1</td><td>60.7</td><td>52.1</td><td>31.4</td><td>24.5</td><td>25.7</td><td>66.2</td><td>32.3</td><td>55.4</td><td>35.5</td><td>59.5</td><td>61"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "66.2</td><td>32.3</td><td>55.4</td><td>35.5</td><td>59.5</td><td>61.4</td><td>35.0</td><td>27.8</td><td>43.6</td><td>26.2</td><td>41.4</td><td>40.6</td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>27.3</td><td>0.0</td><td>26.7</td><td>20.9</td><td>15.8</td><td>0.0</td><td>23.0</td><td>0.0</td><td>24.2</td><td>12.1</td><td>29.4</td><td>5.9</td><td>17.1</td><td>5.7</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>24.2</td><td>12.1</td><td>29.4</td><td>5.9</td><td>17.1</td><td>5.7</td><td>35.5</td><td>6.5</td><td>23.5</td><td>1.2</td><td>19.4</td><td>29.0</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>47.9</td><td>54.5</td><td>41.9</td><td>50.0</td><td>31.3</td><td>36.8</td><td>22.4</td><td>25.0</td><td>44.8</td><td>36.4</td><td>40.6</td><td>50.0</td><td>45.3</td><td>28"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">44.8</td><td>36.4</td><td>40.6</td><td>50.0</td><td>45.3</td><td>28.6</td><td>21.8</td><td>16.1</td><td>31.2</td><td>25.3</td><td>47.6</td><td>32.3</td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>18.2</td><td>0.0</td><td>27.9</td><td>36.0</td><td>36.8</td><td>2.6</td><td>29.0</td><td>0.0</td><td>24.2</td><td>36.4</td><td>14.7</td><td>11.8</td><td>14.3</td><td>25.7<"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d>24.2</td><td>36.4</td><td>14.7</td><td>11.8</td><td>14.3</td><td>25.7</td><td>25.8</td><td>9.7</td><td>24.7</td><td>7.1</td><td>22.6</td><td>3.2</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>90.9</td><td>90.9</td><td>84.9</td><td>82.6</td><td>65.8</td><td>52.6</td><td>31.0</td><td>32.0</td><td>81.8</td><td>75.8</td><td>70.6</td><td>58.8</td><td>71.4</td><td>60"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td><td>55.6</td><td>95.5</td><td>90.9</td><td>100.0</td><td>100.0</td><td>50.0</td><td>44.4</td><td>89.5</td><td>89.5</td><td>73.5</td><td>70.9</td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>34.8</td><td>13.0</td><td>16.7</td><td>16.7</td><td>25.9</td><td>0.0</td><td>27.3</td><td>13.6</td><td>18.2</td><td>18.2</td><td>22.2</td><td>5.6</td><td>36.8</td><td>26.3"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "9</td><td>0.0</td><td>27.3</td><td>13.6</td><td>18.2</td><td>18.2</td><td>22.2</td><td>5.6</td><td>36.8</td><td>26.3</td><td>28.3</td><td>13.6</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>42.0</td><td>39.1</td><td>50.0</td><td>50.0</td><td>18.5</td><td>22.2</td><td>68.2</td><td>72.7</td><td>63.6</td><td>45.5</td><td>44.4</td><td>33.3</td><td>42.1</td><td>52"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td>22.2</td><td>68.2</td><td>72.7</td><td>63.6</td><td>45.5</td><td>44.4</td><td>33.3</td><td>42.1</td><td>52.6</td><td>38.0</td><td>34.1</td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>23.2</td><td>17.4</td><td>33.3</td><td>16.7</td><td>33.3</td><td>22.2</td><td>22.7</td><td>31.8</td><td>18.2</td><td>18.2</td><td>33.3</td><td>11.1</td><td>15.8</td><td>26"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>22.2</td><td>22.7</td><td>31.8</td><td>18.2</td><td>18.2</td><td>33.3</td><td>11.1</td><td>15.8</td><td>26.3</td><td>24.0</td><td>23.1</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>58.0</td><td>46.4</td><td>41.7</td><td>25.0</td><td>51.9</td><td>48.1</td><td>72.7</td><td>54.5</td><td>63.6</td><td>54.5</td><td>44.4</td><td>44.4</td><td>57.9</td><td>73"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "9</td><td>48.1</td><td>72.7</td><td>54.5</td><td>63.6</td><td>54.5</td><td>44.4</td><td>44.4</td><td>57.9</td><td>73.7</td><td>46.0</td><td>40.3</td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>26.1</td><td>17.4</td><td>16.7</td><td>25.0</td><td>29.6</td><td>3.7</td><td>22.7</td><td>18.2</td><td>18.2</td><td>18.2</td><td>27.8</td><td>16.7</td><td>26.3</td><td>15."
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "</td><td>3.7</td><td>22.7</td><td>18.2</td><td>18.2</td><td>18.2</td><td>27.8</td><td>16.7</td><td>26.3</td><td>15.8</td><td>24.6</td><td>15.1</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>65.2</td><td>62.3</td><td>50.0</td><td>50.0</td><td>66.7</td><td>55.6</td><td>90.9</td><td>63.6</td><td>81.8</td><td>90.9</td><td>55.6</td><td>44.4</td><td>84.2</td><td>78"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>55.6</td><td>90.9</td><td>63.6</td><td>81.8</td><td>90.9</td><td>55.6</td><td>44.4</td><td>84.2</td><td>78.9</td><td>55.6</td><td>50.1</td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>31.9</td><td>26.1</td><td>58.3</td><td>33.3</td><td>37.0</td><td>44.4</td><td>54.5</td><td>54.5</td><td>36.4</td><td>45.5</td><td>44.4</td><td>38.9</td><td>31.6</td><td>31"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td>44.4</td><td>54.5</td><td>54.5</td><td>36.4</td><td>45.5</td><td>44.4</td><td>38.9</td><td>31.6</td><td>31.6</td><td>32.5</td><td>26.8</td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>50.7</td><td>42.0</td><td>41.7</td><td>33.3</td><td>29.6</td><td>40.7</td><td>63.6</td><td>40.9</td><td>36.4</td><td>36.4</td><td>55.6</td><td>50.0</td><td>42.1</td><td>36"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>40.7</td><td>63.6</td><td>40.9</td><td>36.4</td><td>36.4</td><td>55.6</td><td>50.0</td><td>42.1</td><td>36.8</td><td>39.9</td><td>33.6</td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>62.3</td><td>53.6</td><td>50.0</td><td>50.0</td><td>25.9</td><td>33.3</td><td>72.7</td><td>50.0</td><td>45.5</td><td>45.5</td><td>38.9</td><td>27.8</td><td>52.6</td><td>68"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td><td>33.3</td><td>72.7</td><td>50.0</td><td>45.5</td><td>45.5</td><td>38.9</td><td>27.8</td><td>52.6</td><td>68.4</td><td>47.8</td><td>40.8</td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>31.9</td><td>31.9</td><td>33.3</td><td>25.0</td><td>33.3</td><td>29.6</td><td>45.5</td><td>50.0</td><td>36.4</td><td>36.4</td><td>33.3</td><td>16.7</td><td>21.1</td><td>26"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td>29.6</td><td>45.5</td><td>50.0</td><td>36.4</td><td>36.4</td><td>33.3</td><td>16.7</td><td>21.1</td><td>26.3</td><td>34.1</td><td>25.1</td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>52.2</td><td>39.1</td><td>33.3</td><td>25.0</td><td>40.7</td><td>25.9</td><td>54.5</td><td>36.4</td><td>54.5</td><td>36.4</td><td>50.0</td><td>44.4</td><td>63.2</td><td>36"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td>25.9</td><td>54.5</td><td>36.4</td><td>54.5</td><td>36.4</td><td>50.0</td><td>44.4</td><td>63.2</td><td>36.8</td><td>42.7</td><td>33.0</td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>52.2</td><td>52.2</td><td>50.0</td><td>58.3</td><td>40.7</td><td>25.9</td><td>77.3</td><td>68.2</td><td>63.6</td><td>54.5</td><td>55.6</td><td>55.6</td><td>73.7</td><td>68"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "7</td><td>25.9</td><td>77.3</td><td>68.2</td><td>63.6</td><td>54.5</td><td>55.6</td><td>55.6</td><td>73.7</td><td>68.4</td><td>48.3</td><td>43.4</td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>61.8</td><td>47.6</td><td>49.5</td><td>24.9</td><td>51.4</td><td>47.9</td><td>85.9</td><td>55.5</td><td>81.3</td><td>56.2</td><td>49.5</td><td>43.4</td><td>67.9</td><td>74"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "51.4</td><td>47.9</td><td>85.9</td><td>55.5</td><td>81.3</td><td>56.2</td><td>49.5</td><td>43.4</td><td>67.9</td><td>74.9</td><td>52.1</td><td>41.4</td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>26.1</td><td>15.9</td><td>16.7</td><td>16.7</td><td>29.6</td><td>3.7</td><td>31.8</td><td>31.8</td><td>27.3</td><td>0.0</td><td>33.3</td><td>27.8</td><td>15.8</td><td>31.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">29.6</td><td>3.7</td><td>31.8</td><td>31.8</td><td>27.3</td><td>0.0</td><td>33.3</td><td>27.8</td><td>15.8</td><td>31.6</td><td>25.2</td><td>17.7</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>44.4</td><td>34.8</td><td>60.7</td><td>41.7</td><td>32.0</td><td>40.7</td><td>43.3</td><td>27.3</td><td>47.9</td><td>36.4</td><td>41.3</td><td>38.9</td><td>44.5</td><td>42"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">32.0</td><td>40.7</td><td>43.3</td><td>27.3</td><td>47.9</td><td>36.4</td><td>41.3</td><td>38.9</td><td>44.5</td><td>42.1</td><td>42.4</td><td>35.5</td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>34.8</td><td>11.6</td><td>8.3</td><td>33.3</td><td>25.9</td><td>18.5</td><td>27.3</td><td>4.5</td><td>18.2</td><td>27.3</td><td>16.7</td><td>16.7</td><td>26.3</td><td>26.3"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "25.9</td><td>18.5</td><td>27.3</td><td>4.5</td><td>18.2</td><td>27.3</td><td>16.7</td><td>16.7</td><td>26.3</td><td>26.3</td><td>25.5</td><td>15.0</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>72.5</td><td>63.8</td><td>50.0</td><td>58.3</td><td>70.4</td><td>55.6</td><td>90.9</td><td>86.4</td><td>100.0</td><td>100.0</td><td>44.4</td><td>44.4</td><td>84.2</td><td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>69.6</td><td>29.2</td><td>23.6</td><td>62.4</td><td>52.8</td><td>40.0</td><td>43.6</td><td>67.6</td><td>88.8</td><td>54.4</td><td>52.4</td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>0.0</td><td>0.0</td><td>2.7</td><td>10.7</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.6</td><td>0.0</td><td>0.0</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.6</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.4</td><td>0.0</td><td>0.8</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>51.2</td><td>42.8</td><td>55.1</td><td>55.6</td><td>18.8</td><td>18.4</td><td>63.6</td><td>53.6</td><td>0.0</td><td>0.0</td><td>56.8</td><td>54.8</td><td>9.6</td><td>8.8</"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "63.6</td><td>53.6</td><td>0.0</td><td>0.0</td><td>56.8</td><td>54.8</td><td>9.6</td><td>8.8</td><td>64.8</td><td>62.0</td><td>34.8</td><td>22.0</td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>0.0</td><td>26.0</td><td>5.3</td><td>5.3</td><td>0.0</td><td>10.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>15.2</td><td>0.0</td><td>8.4</td><td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>15.2</td><td>0.0</td><td>8.4</td><td>0.0</td><td>48.4</td><td>0.0</td><td>0.0</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>54.0</td><td>22.0</td><td>56.7</td><td>50.8</td><td>25.2</td><td>24.0</td><td>67.2</td><td>59.2</td><td>0.8</td><td>0.0</td><td>54.8</td><td>43.6</td><td>11.6</td><td>3.6<"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "67.2</td><td>59.2</td><td>0.8</td><td>0.0</td><td>54.8</td><td>43.6</td><td>11.6</td><td>3.6</td><td>56.8</td><td>30.0</td><td>47.2</td><td>28.0</td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>0.0</td><td>3.2</td><td>0.0</td><td>37.4</td><td>0.0</td><td>2.4</td><td>0.0</td><td>8.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>21.6</td><td>0.0</td><td>0.4</td><td>0"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "><td>0.0</td><td>8.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>21.6</td><td>0.0</td><td>0.4</td><td>0.0</td><td>30.4</td><td>0.0</td><td>0.4</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>56.2</td><td>57.3</td><td>65.5</td><td>61.4</td><td>60.9</td><td>55.3</td><td>70.4</td><td>66.4</td><td>0.8</td><td>0.4</td><td>57.3</td><td>47.7</td><td>12.8</td><td>8.8<"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "0.4</td><td>66.4</td><td>0.8</td><td>0.4</td><td>57.3</td><td>47.7</td><td>12.8</td><td>8.8</td><td>58.1</td><td>58.0</td><td>61.2</td><td>54.9</td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>60.0</td><td>46.0</td><td>51.9</td><td>50.8</td><td>21.2</td><td>21.6</td><td>30.4</td><td>28.4</td><td>1.2</td><td>0.0</td><td>54.8</td><td>35.2</td><td>9.6</td><td>12.4<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "0.4</td><td>28.4</td><td>1.2</td><td>0.0</td><td>54.8</td><td>35.2</td><td>9.6</td><td>12.4</td><td>56.0</td><td>0.0</td><td>21.6</td><td>16.4</td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>48.0</td><td>34.0</td><td>53.5</td><td>51.9</td><td>27.6</td><td>11.2</td><td>65.2</td><td>26.0</td><td>0.0</td><td>0.0</td><td>53.2</td><td>51.6</td><td>9.6</td><td>18.4<"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "5.2</td><td>26.0</td><td>0.0</td><td>0.0</td><td>53.2</td><td>51.6</td><td>9.6</td><td>18.4</td><td>59.6</td><td>1.2</td><td>35.6</td><td>20.4</td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>46.8</td><td>41.2</td><td>53.5</td><td>50.8</td><td>5.6</td><td>37.2</td><td>68.8</td><td>66.0</td><td>2.0</td><td>0.0</td><td>51.2</td><td>12.4</td><td>19.2</td><td>12.8<"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": ".8</td><td>66.0</td><td>2.0</td><td>0.0</td><td>51.2</td><td>12.4</td><td>19.2</td><td>12.8</td><td>54.0</td><td>50.8</td><td>47.6</td><td>28.4</td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>59.6</td><td>39.2</td><td>49.7</td><td>53.5</td><td>21.6</td><td>17.2</td><td>34.0</td><td>36.4</td><td>1.2</td><td>0.0</td><td>54.4</td><td>45.6</td><td>9.6</td><td>0.4</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "34.0</td><td>36.4</td><td>1.2</td><td>0.0</td><td>54.4</td><td>45.6</td><td>9.6</td><td>0.4</td><td>58.0</td><td>0.4</td><td>20.4</td><td>23.2</td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>57.6</td><td>43.6</td><td>50.3</td><td>50.8</td><td>34.4</td><td>24.8</td><td>67.6</td><td>34.4</td><td>0.8</td><td>0.0</td><td>53.6</td><td>17.2</td><td>9.6</td><td>7.6</"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "7.6</td><td>34.4</td><td>0.8</td><td>0.0</td><td>53.6</td><td>17.2</td><td>9.6</td><td>7.6</td><td>72.0</td><td>44.0</td><td>33.6</td><td>24.0</td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>58.8</td><td>48.0</td><td>58.8</td><td>50.8</td><td>35.6</td><td>43.2</td><td>69.2</td><td>70.0</td><td>0.0</td><td>0.0</td><td>53.2</td><td>30.8</td><td>4.8</td><td>5.6</"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": ">69.2</td><td>70.0</td><td>0.0</td><td>0.0</td><td>53.2</td><td>30.8</td><td>4.8</td><td>5.6</td><td>68.4</td><td>52.8</td><td>41.6</td><td>21.6</td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>54.3</td><td>49.7</td><td>59.9</td><td>56.2</td><td>48.4</td><td>37.4</td><td>69.0</td><td>32.9</td><td>-1.3</td><td>0.4</td><td>53.0</td><td>50.0</td><td>9.9</td><td>4.0<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>69.0</td><td>32.9</td><td>-1.3</td><td>0.4</td><td>53.0</td><td>50.0</td><td>9.9</td><td>4.0</td><td>61.2</td><td>40.1</td><td>50.4</td><td>38.9</td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>0.0</td><td>9.2</td><td>0.0</td><td>35.8</td><td>0.0</td><td>14.4</td><td>0.0</td><td>0.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>52.8</td><td>0.0</td><td>0.0</td><td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>0.0</td><td>0.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>52.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.4</td><td>0.0</td><td>18.8</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>48.0</td><td>49.3</td><td>59.6</td><td>54.1</td><td>11.6</td><td>36.1</td><td>66.1</td><td>64.2</td><td>1.0</td><td>0.0</td><td>50.0</td><td>44.2</td><td>19.5</td><td>12.1"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "td>66.1</td><td>64.2</td><td>1.0</td><td>0.0</td><td>50.0</td><td>44.2</td><td>19.5</td><td>12.1</td><td>51.4</td><td>49.9</td><td>49.6</td><td>21.4</td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>32.8</td><td>0.0</td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.2</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ".8</td><td>0.0</td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.2</td><td>0.0</td><td>0.4</td><td>0.0</td><td>6.4</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>63.6</td><td>67.6</td><td>67.9</td><td>65.8</td><td>66.4</td><td>62.0</td><td>70.8</td><td>74.8</td><td>15.2</td><td>0.0</td><td>58.8</td><td>42.0</td><td>22.8</td><td>5.2"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>29.6</td><td>68.4</td><td>78.0</td><td>54.0</td><td>88.8</td><td>55.5</td><td>72.6</td><td>66.4</td><td>82.4</td><td>81.2</td><td>68.0</td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>0.0</td><td>0.4</td><td>0.0</td><td>1.2</td><td>0.0</td><td>3.6</td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>6.4</td><td>0.0</td><td>0.0</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>38.4</td><td>23.2</td><td>47.2</td><td>41.6</td><td>41.6</td><td>33.2</td><td>0.0</td><td>0.0</td><td>59.2</td><td>54.0</td><td>30.8</td><td>18.4</td><td>34.9</td><td>19.9"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "0</td><td>0.0</td><td>59.2</td><td>54.0</td><td>30.8</td><td>18.4</td><td>34.9</td><td>19.9</td><td>36.8</td><td>24.8</td><td>12.4</td><td>10.4</td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.4</td><td>0.0</td><td>0.0</td><td>17.8</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "d><td>0.0</td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.4</td><td>0.0</td><td>0.0</td><td>17.8</td><td>0.0</td><td>4.0</td><td>0.0</td><td>0.4</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>44.8</td><td>22.8</td><td>57.2</td><td>42.0</td><td>61.2</td><td>47.2</td><td>0.4</td><td>0.8</td><td>45.6</td><td>43.2</td><td>41.6</td><td>33.2</td><td>38.4</td><td>29.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".4</td><td>0.8</td><td>45.6</td><td>43.2</td><td>41.6</td><td>33.2</td><td>38.4</td><td>29.5</td><td>42.0</td><td>32.4</td><td>11.6</td><td>10.8</td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>0.0</td><td>0.0</td><td>0.0</td><td>4.0</td><td>0.0</td><td>1.2</td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.6</td><td>0.0</td><td>6.8</td><td>0.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>1.6</td><td>0.0</td><td>6.8</td><td>0.0</td><td>2.0</td><td>0.0</td><td>2.0</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>61.1</td><td>46.9</td><td>80.6</td><td>70.6</td><td>58.5</td><td>54.1</td><td>1.5</td><td>0.4</td><td>58.4</td><td>58.2</td><td>47.2</td><td>40.3</td><td>47.6</td><td>44.2"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "5</td><td>0.4</td><td>58.4</td><td>58.2</td><td>47.2</td><td>40.3</td><td>47.6</td><td>44.2</td><td>62.8</td><td>55.7</td><td>66.4</td><td>50.4</td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>16.8</td><td>12.4</td><td>33.6</td><td>34.4</td><td>42.8</td><td>13.2</td><td>0.0</td><td>0.4</td><td>62.4</td><td>40.0</td><td>20.0</td><td>9.2</td><td>13.0</td><td>15.8<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "0.0</td><td>0.4</td><td>62.4</td><td>40.0</td><td>20.0</td><td>9.2</td><td>13.0</td><td>15.8</td><td>25.6</td><td>19.2</td><td>9.2</td><td>6.4</td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>36.0</td><td>17.2</td><td>48.4</td><td>35.6</td><td>54.0</td><td>47.2</td><td>0.0</td><td>0.0</td><td>61.2</td><td>53.6</td><td>27.2</td><td>29.6</td><td>29.5</td><td>20.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td>0.0</td><td>61.2</td><td>53.6</td><td>27.2</td><td>29.6</td><td>29.5</td><td>20.5</td><td>34.0</td><td>24.4</td><td>10.8</td><td>14.0</td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>46.8</td><td>26.0</td><td>60.8</td><td>34.4</td><td>45.2</td><td>39.6</td><td>1.6</td><td>0.4</td><td>57.6</td><td>44.8</td><td>36.0</td><td>21.6</td><td>31.5</td><td>25.3"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "6</td><td>0.4</td><td>57.6</td><td>44.8</td><td>36.0</td><td>21.6</td><td>31.5</td><td>25.3</td><td>25.6</td><td>32.4</td><td>29.6</td><td>32.4</td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>14.8</td><td>12.8</td><td>33.6</td><td>29.6</td><td>40.4</td><td>36.0</td><td>0.8</td><td>0.4</td><td>64.4</td><td>57.6</td><td>19.6</td><td>4.0</td><td>13.7</td><td>17.8<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "0.8</td><td>0.4</td><td>64.4</td><td>57.6</td><td>19.6</td><td>4.0</td><td>13.7</td><td>17.8</td><td>21.6</td><td>18.8</td><td>8.8</td><td>8.0</td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>35.2</td><td>24.0</td><td>50.8</td><td>34.8</td><td>24.8</td><td>34.0</td><td>0.4</td><td>0.4</td><td>62.0</td><td>50.4</td><td>32.8</td><td>24.8</td><td>31.5</td><td>26.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td>0.4</td><td>62.0</td><td>50.4</td><td>32.8</td><td>24.8</td><td>31.5</td><td>26.0</td><td>33.2</td><td>26.0</td><td>18.0</td><td>15.2</td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>50.0</td><td>22.8</td><td>57.2</td><td>30.0</td><td>50.8</td><td>45.2</td><td>0.0</td><td>0.8</td><td>58.8</td><td>59.6</td><td>38.4</td><td>31.2</td><td>33.6</td><td>27.4"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": ".0</td><td>0.8</td><td>58.8</td><td>59.6</td><td>38.4</td><td>31.2</td><td>33.6</td><td>27.4</td><td>34.4</td><td>39.6</td><td>20.0</td><td>26.4</td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>53.4</td><td>48.6</td><td>60.8</td><td>56.5</td><td>48.6</td><td>38.4</td><td>66.7</td><td>35.1</td><td>0.0</td><td>0.4</td><td>53.6</td><td>49.2</td><td>11.0</td><td>4.5<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>66.7</td><td>35.1</td><td>0.0</td><td>0.4</td><td>53.6</td><td>49.2</td><td>11.0</td><td>4.5</td><td>61.4</td><td>40.3</td><td>53.0</td><td>37.9</td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>0.0</td><td>13.2</td><td>0.0</td><td>28.8</td><td>0.0</td><td>4.0</td><td>0.0</td><td>1.6</td><td>0.0</td><td>42.0</td><td>0.0</td><td>6.4</td><td>0.0</td><td>15.8</td><td"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>0.0</td><td>1.6</td><td>0.0</td><td>42.0</td><td>0.0</td><td>6.4</td><td>0.0</td><td>15.8</td><td>0.0</td><td>6.4</td><td>0.0</td><td>0.8</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>43.5</td><td>22.7</td><td>53.7</td><td>42.6</td><td>42.9</td><td>33.9</td><td>0.4</td><td>0.4</td><td>48.1</td><td>47.2</td><td>33.1</td><td>31.6</td><td>35.0</td><td>27.7"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "td>0.4</td><td>0.4</td><td>48.1</td><td>47.2</td><td>33.1</td><td>31.6</td><td>35.0</td><td>27.7</td><td>40.0</td><td>40.7</td><td>18.9</td><td>21.0</td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>0.0</td><td>1.6</td><td>0.0</td><td>20.8</td><td>0.0</td><td>0.4</td><td>0.4</td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.4</td><td>3.2</td><td>0.0</td><td>0.0</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "4</td><td>0.4</td><td>0.4</td><td>0.0</td><td>0.0</td><td>0.4</td><td>3.2</td><td>0.0</td><td>0.0</td><td>0.0</td><td>10.4</td><td>0.0</td><td>0.0</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>62.4</td><td>44.8</td><td>90.8</td><td>79.6</td><td>69.6</td><td>66.0</td><td>0.8</td><td>0.4</td><td>63.2</td><td>48.0</td><td>52.4</td><td>49.6</td><td>61.6</td><td>55.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td>50.8</td><td>21.6</td><td>38.0</td><td>32.4</td><td>71.6</td><td>62.4</td><td>100.0</td><td>32.0</td><td>33.2</td><td>57.9</td><td>66.3</td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>13.6</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.1</td><td>1.4</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>27.2</td><td>25.6</td><td>39.3</td><td>39.9</td><td>53.2</td><td>54.4</td><td>10.4</td><td>15.6</td><td>11.6</td><td>13.2</td><td>14.4</td><td>14.4</td><td>32.0</td><td>33"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ".6</td><td>13.2</td><td>14.4</td><td>14.4</td><td>32.0</td><td>33.6</td><td>49.6</td><td>53.2</td><td>2.4</td><td>1.2</td><td>33.2</td><td>29.4</td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>0.0</td><td>0.4</td><td>0.0</td><td>45.5</td><td>0.0</td><td>0.0</td><td>0.0</td><td>6.4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>4.0</td><td>0.0</td><td>0.0</td><td>0.2</td><td>7.2</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>27.6</td><td>8.8</td><td>52.8</td><td>52.8</td><td>57.2</td><td>54.4</td><td>18.4</td><td>14.8</td><td>12.4</td><td>12.8</td><td>8.4</td><td>10.8</td><td>33.6</td><td>30.4"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "12.4</td><td>12.8</td><td>8.4</td><td>10.8</td><td>33.6</td><td>30.4</td><td>51.2</td><td>48.0</td><td>4.0</td><td>0.4</td><td>36.4</td><td>28.0</td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>0.0</td><td>6.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>12.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "d><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>39.6</td><td>0.0</td><td>0.0</td><td>0.0</td><td>6.7</td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>51.7</td><td>41.1</td><td>81.1</td><td>74.3</td><td>68.8</td><td>74.3</td><td>40.0</td><td>36.4</td><td>19.5</td><td>18.0</td><td>21.0</td><td>14.0</td><td>20.8</td><td>25"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": ".5</td><td>18.0</td><td>21.0</td><td>14.0</td><td>20.8</td><td>25.7</td><td>50.3</td><td>49.7</td><td>8.3</td><td>4.7</td><td>47.9</td><td>43.4</td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>20.8</td><td>0.0</td><td>46.6</td><td>37.1</td><td>54.0</td><td>52.8</td><td>22.4</td><td>22.4</td><td>23.6</td><td>18.0</td><td>12.4</td><td>8.8</td><td>34.4</td><td>32.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ".6</td><td>18.0</td><td>12.4</td><td>8.8</td><td>34.4</td><td>32.0</td><td>51.6</td><td>32.0</td><td>2.4</td><td>0.0</td><td>29.6</td><td>20.9</td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>23.2</td><td>0.0</td><td>47.8</td><td>35.4</td><td>56.4</td><td>52.8</td><td>22.8</td><td>19.2</td><td>12.4</td><td>15.6</td><td>8.4</td><td>10.8</td><td>32.4</td><td>34.8"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ".4</td><td>15.6</td><td>8.4</td><td>10.8</td><td>32.4</td><td>34.8</td><td>50.0</td><td>52.8</td><td>3.6</td><td>0.4</td><td>33.7</td><td>25.1</td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>16.8</td><td>14.8</td><td>61.8</td><td>53.9</td><td>59.2</td><td>55.2</td><td>12.4</td><td>20.8</td><td>12.4</td><td>5.6</td><td>8.4</td><td>5.6</td><td>34.0</td><td>19.2<"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": ">12.4</td><td>5.6</td><td>8.4</td><td>5.6</td><td>34.0</td><td>19.2</td><td>52.4</td><td>56.0</td><td>3.2</td><td>1.6</td><td>35.0</td><td>29.2</td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>23.2</td><td>3.6</td><td>48.3</td><td>23.6</td><td>54.0</td><td>54.4</td><td>17.6</td><td>23.6</td><td>24.8</td><td>18.8</td><td>11.6</td><td>14.0</td><td>30.0</td><td>28."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "8</td><td>18.8</td><td>11.6</td><td>14.0</td><td>30.0</td><td>28.8</td><td>50.8</td><td>30.8</td><td>2.8</td><td>0.0</td><td>29.2</td><td>22.2</td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>22.4</td><td>13.2</td><td>41.6</td><td>44.4</td><td>57.2</td><td>54.0</td><td>16.0</td><td>11.2</td><td>14.4</td><td>14.8</td><td>8.0</td><td>10.0</td><td>34.0</td><td>34."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ".4</td><td>14.8</td><td>8.0</td><td>10.0</td><td>34.0</td><td>34.0</td><td>53.2</td><td>52.4</td><td>2.8</td><td>1.2</td><td>34.0</td><td>26.6</td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>42.0</td><td>15.6</td><td>55.6</td><td>56.7</td><td>59.2</td><td>58.4</td><td>19.6</td><td>20.8</td><td>12.4</td><td>12.8</td><td>8.4</td><td>9.2</td><td>33.6</td><td>32.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": ">12.4</td><td>12.8</td><td>8.4</td><td>9.2</td><td>33.6</td><td>32.0</td><td>54.4</td><td>49.2</td><td>3.6</td><td>2.8</td><td>37.9</td><td>32.0</td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>38.6</td><td>21.2</td><td>64.0</td><td>53.7</td><td>63.2</td><td>59.2</td><td>16.6</td><td>22.4</td><td>13.2</td><td>17.0</td><td>8.6</td><td>8.6</td><td>26.8</td><td>28.1"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "<td>13.2</td><td>17.0</td><td>8.6</td><td>8.6</td><td>26.8</td><td>28.1</td><td>50.8</td><td>48.8</td><td>6.8</td><td>2.3</td><td>40.3</td><td>33.2</td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>0.0</td><td>10.8</td><td>0.0</td><td>44.4</td><td>0.0</td><td>47.2</td><td>0.0</td><td>2.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>21.2</td><td>0.0</td><td>0.0</td><td>0.0</td><td>14.0</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>13.3</td><td>11.6</td><td>61.0</td><td>58.1</td><td>56.0</td><td>52.2</td><td>18.4</td><td>20.2</td><td>12.2</td><td>12.3</td><td>7.9</td><td>12.2</td><td>33.9</td><td>34."
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "<td>12.2</td><td>12.3</td><td>7.9</td><td>12.2</td><td>33.9</td><td>34.5</td><td>52.5</td><td>48.6</td><td>3.3</td><td>2.2</td><td>34.7</td><td>26.6</td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>0.0</td><td>10.4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.4</td><td>0.0</td><td>18.0</td><td>0.0</td><td>9.2</td><td>0.0</td><td>32.8</td><td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "</td><td>0.0</td><td>18.0</td><td>0.0</td><td>9.2</td><td>0.0</td><td>32.8</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>5.5</td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>57.6</td><td>52.8</td><td>88.2</td><td>86.0</td><td>73.2</td><td>75.6</td><td>75.6</td><td>44.8</td><td>27.2</td><td>18.4</td><td>28.0</td><td>19.6</td><td>21.6</td><td>28"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>50.2</td><td>47.7</td><td></td></tr><tr><td>540B</td><td>Flan-PaLM</td><td>73.0</td><td>77.7</td><td>83.0</td><td>72.2</td><td>76.5</td><td></td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>0.6</td><td>1.0</td><td>17.5</td><td>1.5</td><td>5.2</td><td></td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>6.4</td><td>8.4</td><td>53.3</td><td>6.3<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "76.5</td><td></td></tr><tr><td>250M</td><td>Switch\\({}_{\\textsc{base}}\\)</td><td>0.6</td><td>1.0</td><td>17.5</td><td>1.5</td><td>5.2</td><td></td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>6.4</td><td>8.4</td><td>53.3</td><td>6.3</td><td>18.6</td><td></td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>1.9</td><td>2.4</td><td>43.2</td><td>2.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "5.2</td><td></td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>6.4</td><td>8.4</td><td>53.3</td><td>6.3</td><td>18.6</td><td></td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>1.9</td><td>2.4</td><td>43.2</td><td>2.0</td><td>12.4</td><td></td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>12.7</td><td>19.0</td><td>56.3</td><td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ".6</td><td></td></tr><tr><td>780M</td><td>Switch\\({}_{\\textsc{large}}\\)</td><td>1.9</td><td>2.4</td><td>43.2</td><td>2.0</td><td>12.4</td><td></td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>12.7</td><td>19.0</td><td>56.3</td><td>13.0</td><td>25.3</td><td></td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>0.2</td><td>0.4</td><td>36.2</td><td>0.1"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "</td><td></td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>12.7</td><td>19.0</td><td>56.3</td><td>13.0</td><td>25.3</td><td></td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>0.2</td><td>0.4</td><td>36.2</td><td>0.1</td><td>9.2</td><td></td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>27.0</td><td>47.8</td><td>70.1</td><td>41."
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "d>25.3</td><td></td></tr><tr><td>11B</td><td>Switch\\({}_{\\textsc{xxl}}\\)</td><td>0.2</td><td>0.4</td><td>36.2</td><td>0.1</td><td>9.2</td><td></td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>27.0</td><td>47.8</td><td>70.1</td><td>41.7</td><td>46.6</td><td></td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>3.7</td><td>5.0</td><td>53.3</td><td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "2</td><td></td></tr><tr><td></td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>27.0</td><td>47.8</td><td>70.1</td><td>41.7</td><td>46.6</td><td></td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>3.7</td><td>5.0</td><td>53.3</td><td>3.3</td><td>16.1</td><td></td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>11.1</td><td>13.9</td><td>53.7</td><td>9"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ".6</td><td></td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>3.7</td><td>5.0</td><td>53.3</td><td>3.3</td><td>16.1</td><td></td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>11.1</td><td>13.9</td><td>53.7</td><td>9.9</td><td>22.2</td><td></td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>16.7</td><td>22.2</td><td>54.6</td><t"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td><td></td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>11.1</td><td>13.9</td><td>53.7</td><td>9.9</td><td>22.2</td><td></td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>16.7</td><td>22.2</td><td>54.6</td><td>17.0</td><td>27.6</td><td></td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>5.2</td><td>5.6</td><td>53.3</td><td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "/td><td></td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>16.7</td><td>22.2</td><td>54.6</td><td>17.0</td><td>27.6</td><td></td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>5.2</td><td>5.6</td><td>53.3</td><td>5.4</td><td>16.6</td><td></td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>10.7</td><td>13.7</td><td>53.3</td><td>1"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ".6</td><td></td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>5.2</td><td>5.6</td><td>53.3</td><td>5.4</td><td>16.6</td><td></td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>10.7</td><td>13.7</td><td>53.3</td><td>10.5</td><td>22.0</td><td></td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>15.9</td><td>25.7</td><td>65.5</td><"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td></td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>10.7</td><td>13.7</td><td>53.3</td><td>10.5</td><td>22.0</td><td></td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>15.9</td><td>25.7</td><td>65.5</td><td>21.7</td><td>32.2</td><td></td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>21.3</td><td>33.6</td><td>67.2</td><td>30"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "</td><td></td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>15.9</td><td>25.7</td><td>65.5</td><td>21.7</td><td>32.2</td><td></td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>21.3</td><td>33.6</td><td>67.2</td><td>30.3</td><td>38.1</td><td></td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>2.0</td><td>1.9</td><td>45.0</td><td>1.3</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "<td>32.2</td><td></td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>21.3</td><td>33.6</td><td>67.2</td><td>30.3</td><td>38.1</td><td></td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>2.0</td><td>1.9</td><td>45.0</td><td>1.3</td><td>12.6</td><td></td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>11.2</td><td>11.1</td><td>59.8</td><td>8.0</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td><td>38.1</td><td></td></tr><tr><td>250M</td><td>ST\\({}_{\\textsc{base}}\\)</td><td>2.0</td><td>1.9</td><td>45.0</td><td>1.3</td><td>12.6</td><td></td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>11.2</td><td>11.1</td><td>59.8</td><td>8.0</td><td>22.5</td><td></td></tr><tr><td></td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>2.7</td><td>18.4</td><td>1.7</td><td>16.2</td><t"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "</td><td>12.6</td><td></td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>11.2</td><td>11.1</td><td>59.8</td><td>8.0</td><td>22.5</td><td></td></tr><tr><td></td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>2.7</td><td>18.4</td><td>1.7</td><td>16.2</td><td>9.8</td><td></td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>51.1</td><td>65.3</td><td>80.8</td><td>68.1</"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "8.0</td><td>22.5</td><td></td></tr><tr><td></td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>2.7</td><td>18.4</td><td>1.7</td><td>16.2</td><td>9.8</td><td></td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>51.1</td><td>65.3</td><td>80.8</td><td>68.1</td><td>66.3</td><td></td></tr></tbody></table><p>这四项推理任务均为训练中包含的任务，这意味着我们在训练集上进行指令微调，同时以少样本方式在“验证”集上进行评估。详细性能如上所示。</p><h3>A.4 "
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ".3</td><td>85.3</td><td></td></tr><tr><td>540B</td><td>Flan-PaLM</td><td>92.7</td><td>95.2</td><td>88.7</td><td>83.0</td><td>89.9</td><td></td></tr><tr><td>250M</td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>48.1</td><td>61.4</td><td>43.2</td><td>79.3</td><td>58.0</td><td></td></tr><tr><td>780M</td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>50.3</td><td>70.3</td><td>61.7</"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td></tr><tr><td>250M</td><td>Flan-Switch\\({}_{\\textsc{base}}\\)</td><td>48.1</td><td>61.4</td><td>43.2</td><td>79.3</td><td>58.0</td><td></td></tr><tr><td>780M</td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>50.3</td><td>70.3</td><td>61.7</td><td>83.8</td><td>66.5</td><td></td></tr><tr><td>11B</td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>60.2</td><td>73.7</td><td>91.7</td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "</td></tr><tr><td>780M</td><td>Flan-Switch\\({}_{\\textsc{large}}\\)</td><td>50.3</td><td>70.3</td><td>61.7</td><td>83.8</td><td>66.5</td><td></td></tr><tr><td>11B</td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>60.2</td><td>73.7</td><td>91.7</td><td>89.7</td><td>78.8</td><td></td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>39.0</td><td>48.5</td><td>36.0</td><t"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "td><td></td></tr><tr><td>11B</td><td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td><td>60.2</td><td>73.7</td><td>91.7</td><td>89.7</td><td>78.8</td><td></td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>39.0</td><td>48.5</td><td>36.0</td><td>72.0</td><td>48.9</td><td></td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>43.9</td><td>59.3</td><td>45.9</td><t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td></td></tr><tr><td>80M</td><td>Flan-GS\\({}_{\\textsc{small}}\\)</td><td>39.0</td><td>48.5</td><td>36.0</td><td>72.0</td><td>48.9</td><td></td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>43.9</td><td>59.3</td><td>45.9</td><td>82.5</td><td>57.9</td><td></td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>53.7</td><td>69.4</td><td>66.7</td><"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td></td></tr><tr><td>250M</td><td>Flan-GS\\({}_{\\textsc{base}}\\)</td><td>43.9</td><td>59.3</td><td>45.9</td><td>82.5</td><td>57.9</td><td></td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>53.7</td><td>69.4</td><td>66.7</td><td>88.2</td><td>69.5</td><td></td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>37.4</td><td>61.4</td><td>50.0</td><t"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "/td><td></td></tr><tr><td>780M</td><td>Flan-GS\\({}_{\\textsc{large}}\\)</td><td>53.7</td><td>69.4</td><td>66.7</td><td>88.2</td><td>69.5</td><td></td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>37.4</td><td>61.4</td><td>50.0</td><td>83.4</td><td>58.1</td><td></td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>51.2</td><td>61.4</td><td>50.0</td><t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td><td></td></tr><tr><td>80M</td><td>Flan-EC\\({}_{\\textsc{small}}\\)</td><td>37.4</td><td>61.4</td><td>50.0</td><td>83.4</td><td>58.1</td><td></td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>51.2</td><td>61.4</td><td>50.0</td><td>83.4</td><td>61.5</td><td></td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>59.3</td><td>71.8</td><td>71.3</td><"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td><td></td></tr><tr><td>250M</td><td>Flan-EC\\({}_{\\textsc{base}}\\)</td><td>51.2</td><td>61.4</td><td>50.0</td><td>83.4</td><td>61.5</td><td></td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>59.3</td><td>71.8</td><td>71.3</td><td>90.1</td><td>73.1</td><td></td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>60.1</td><td>71.8</td><td>75.3</td><td>90"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "</td><td></td></tr><tr><td>780M</td><td>Flan-EC\\({}_{\\textsc{large}}\\)</td><td>59.3</td><td>71.8</td><td>71.3</td><td>90.1</td><td>73.1</td><td></td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>60.1</td><td>71.8</td><td>75.3</td><td>90.1</td><td>74.3</td><td></td></tr><tr><td>250M</td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>47.2</td><td>58.3</td><td>57.7</td><t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "3.1</td><td></td></tr><tr><td>3B</td><td>Flan-EC\\({}_{\\textsc{xl}}\\)</td><td>60.1</td><td>71.8</td><td>75.3</td><td>90.1</td><td>74.3</td><td></td></tr><tr><td>250M</td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>47.2</td><td>58.3</td><td>57.7</td><td>82.6</td><td>61.5</td><td></td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>31.7</td><td>25.8</td><td>30.1</td><td>40.6<"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">74.3</td><td></td></tr><tr><td>250M</td><td>Flan-ST\\({}_{\\textsc{base}}\\)</td><td>47.2</td><td>58.3</td><td>57.7</td><td>82.6</td><td>61.5</td><td></td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>31.7</td><td>25.8</td><td>30.1</td><td>40.6</td><td>32.1</td><td></td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>69.9</td><td>99.2</td><td>90.8</td><td>92."
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d><td>61.5</td><td></td></tr><tr><td>32B</td><td>ST\\({}_{\\textsc{32B}}\\)</td><td>31.7</td><td>25.8</td><td>30.1</td><td>40.6</td><td>32.1</td><td></td></tr><tr><td></td><td>Flan-ST\\({}_{\\textsc{32B}}\\)</td><td>69.9</td><td>99.2</td><td>90.8</td><td>92.1</td><td>88.0</td><td></td></tr></tbody></table>"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "§*",
+      "html": "<sup>§*</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "§",
+      "html": "<sup>§</sup>",
+      "context": "<p>Hyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup><br><br>Kurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup><br><br><sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;加利福尼亚大学伯克利分校&#160;&#160;&#160;&#160;&#160;&#160;麻省理工学院<br><br>所属单位：马萨诸塞大学阿默斯特分校&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>德克萨斯大学奥斯汀分校</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p><sup>†</sup><sup>†</sup>脚注文本：* 此项工作完成于 Google</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p><sup>†</sup><sup>†</sup>脚注文本：* 此项工作完成于 Google</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>图 2：在 57 个 MMLU 任务和 23 个 BBH 任务上，每个词元的有效 FLOPs 相近时，Flan-MoE 模型与 Flan-T5 稠密模型的平均零样本性能对比。<sup>†</sup><sup>†</sup>脚注标记：</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>图 2：在 57 个 MMLU 任务和 23 个 BBH 任务上，每个词元的有效 FLOPs 相近时，Flan-MoE 模型与 Flan-T5 稠密模型的平均零样本性能对比。<sup>†</sup><sup>†</sup>脚注标记：</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>我们以批大小 32、序列长度 2048，对一系列 Flan-MoE 模型进行了 20 万步指令微调。这与 Flan-T5 [4] 使用的训练样本数量一致。为确保比较公平，我们重新微调了自己的 Flan-T5 变体。<sup>†</sup><sup>†</sup>脚注文本：按照 [12, 55, 56]，我们对 small、base、32b 和 xl 模型使用 64 个专家，对其余所有模型规模使用 128 个专家。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>我们以批大小 32、序列长度 2048，对一系列 Flan-MoE 模型进行了 20 万步指令微调。这与 Flan-T5 [4] 使用的训练样本数量一致。为确保比较公平，我们重新微调了自己的 Flan-T5 变体。<sup>†</sup><sup>†</sup>脚注文本：按照 [12, 55, 56]，我们对 small、base、32b 和 xl 模型使用 64 个专家，对其余所有模型规模使用 128 个专家。</p>"
+    }
+  ],
+  "headings": [
+    "混合专家模型遇上指令微调：大型语言模型的制胜组合",
+    "1 引言",
+    "2 方法",
+    "2.1 模型架构",
+    "2.2 指令微调方案",
+    "3 实验",
+    "3.1 设置",
+    "训练数据。",
+    "评估。",
+    "3.2 跨规模的受控研究",
+    "稠密模型规模",
+    "专家数量",
+    "路由策略",
+    "3.3 扩展 Flan-MoE",
+    "4 讨论",
+    "4.1 微调策略",
+    "辅助损失。",
+    "专家/门控冻结。",
+    "超参数敏感性。",
+    "微调与指令微调。",
+    "4.2 补充分析",
+    "专家特化。",
+    "失败案例。",
+    "5 相关工作",
+    "指令调优。",
+    "稀疏专家混合模型。",
+    "6 结论",
+    "参考文献",
+    "附录 A 完整实验结果",
+    "A.1 MMLU",
+    "A.2 BBSH",
+    "A.3 推理",
+    "A.4 问答"
+  ],
+  "images": []
+}

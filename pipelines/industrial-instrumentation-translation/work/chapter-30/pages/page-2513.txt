@@ -1,0 +1,25 @@
+2486                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+   Applying the PID values of 24 (gain), 0.2 minutes per repeat (integral), and 0.05 minutes
+(derivative) gave the following result in automatic mode:
+
+
+
+
+    The process variable certainly responds rapidly to the five increasing setpoint changes and also to
+the one large decreasing setpoint change, but the valve action is hopelessly chaotic. Not only would
+this “jittery” valve motion prematurely wear out the stem packing, but it would also result in vast
+over-consumption of compressed air to continually stroke the valve from one extreme to the other.
+Furthermore, we see evidence of “overshoot” at every setpoint change, most likely from excessive
+integral action.
+    We can see from the valve’s wild behavior even during periods when the process variable is
+holding at setpoint that the problem is not a loop oscillation, but rather the effects of process noise
+on the controller. The extremely high gain value of 24 is amplifying PV noise by that factor, and
+reproducing it on the output signal.
+
+
+Ziegler-Nichols closed-loop tuning procedure
+Next, I attempted to perform a closed-loop “Ultimate” gain test on this process, but I was not
+successful. Even the controller’s maximum possible gain value would not generate oscillations, due
+to the extremely crisp response of the process (minimal lag and dead times) and its integrating
+nature (constant phase shift of −90o ).

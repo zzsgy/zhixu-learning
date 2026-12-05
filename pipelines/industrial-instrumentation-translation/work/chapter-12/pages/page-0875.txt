@@ -1,0 +1,28 @@
+848                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   The following Allen-Bradley SLC 500 PLC program shows how a pair of SQO instructions plus
+an on-delay timer instruction may be used to duplicate the exact same functionality as the “time
+base” Koyo drum instruction presented earlier:
+
+
+
+
+    The first SQO instruction reads bits in the B3 file array, sending only the three least-significant
+of them to the output register O:0.0 (as specified by the 0007h mask value). The second SQO
+instruction reads integer number values from elements of the N7 integer file and places them into
+the “preset” register of timer T4:0, so as to dynamically update the timer’s preset value with each
+step of the sequence. The timer, in turn, counts off each of the time delays and then enables
+both sequencers to advance to the next position when the specified time has elapsed. Here we
+see a tremendous benefit of the SQO instruction’s indexed memory addressing: the fact that the
+SQO instruction reads its bits from arbitrarily-specified memory addresses means we may use SQO
+instructions to sequence any type of data existing in the PLC’s memory! We are not limited to
+turning on and off individual bits as we are with the Koyo drum instruction, but rather are free to
+index whole integer numbers, ASCII characters, or any other forms of binary data resident in the
+PLC’s memory.
+    Data file windows appear on the computer screen showing the bit array held in the B3 file as well
+as the timer values held in the N7 file. In this live screenshot, we see both sequencer instructions at
+position 2, with the second SQO instruction having loaded a value of 15 seconds from register N7:2
+to the timer’s preset register T4:0.PRE.
+    Note how the enabling contact address for the second SQO instruction is the “enable” bit of the
+first instruction, ensuring both instructions are enabled simultaneously. This keeps the two separate
+sequencers synchronized (on the same step).

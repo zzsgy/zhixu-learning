@@ -1,0 +1,15 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                              817
+
+energized any time discrete output channel 2 is energized, but that may not actually be the case if
+there is an open fault in the contactor’s coil circuit.
+     This may lead to a dangerous condition if the open fault in the contactor’s coil circuit is later
+cleared. Imagine an operator pressing the “Start” switch but noticing the motor does not actually
+start. Wondering why this may be, he or she goes to look at the overload relay to see if it is tripped.
+If it is tripped, and the operator presses the “Reset” button on the overload assembly, the motor will
+immediately start because the PLC’s discrete output has remained energized all the time following
+the pressing of the “Start” switch. Having the motor start up as soon as the thermal overload is
+reset may come as a surprise to operations personnel, and this could be quite dangerous if anyone
+happens to be near the motor-powered machinery when it starts.
+     What would be safer is a motor control system that refuses to “latch” on unless the contactor
+actually energizes when the “Start” switch is pressed. For this to be possible, the PLC must have
+some way of sensing the contactor’s status.

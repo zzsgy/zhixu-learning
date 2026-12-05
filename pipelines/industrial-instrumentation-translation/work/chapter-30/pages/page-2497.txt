@@ -1,0 +1,43 @@
+2470                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+30.4      Heuristic PID tuning procedures
+In contrast to quantitative tuning procedures where definite numerical values for P, I, and D
+controller settings are obtained through data collection and analysis, a heuristic tuning procedure
+is one where general rules are followed to obtain approximate or qualitative results. The majority
+of PID loops in the world have been tuned with such methods, for better or for worse. My goal in
+this section is to optimize the effectiveness of such tuning methods.
+    When I was first educated on the subject of PID tuning, I learned this rather questionable tuning
+procedure:
+
+  1. Configure the controller for proportional action only (integral and derivative control actions
+     set to minimum effect), setting the gain near or at 1.
+
+  2. Increase controller gain until self-sustaining oscillations are achieved, “bumping” the setpoint
+     value up or down as necessary to provoke oscillations.
+
+  3. When the ultimate gain is determined, reduce the aggressiveness of proportional action by a
+     factor of two.
+
+  4. Repeat steps 2 and 3, this time adjusting integral action instead of proportional.
+
+  5. Repeat steps 2 and 3, this time adjusting derivative action instead of proportional.
+
+    The first three steps of this procedure are identical to the steps recommended by Ziegler and
+Nichols for closed-loop tuning. The last two steps are someone else’s contribution. The results of
+this method are generally poor, and I strongly recommend against using it!
+
+    While this particular procedure is crude and ineffective, it does illustrate a useful principle in
+trial-and-error PID tuning: we can tune a PID-controlled process by incrementally adjusting the
+aggressiveness of a controller’s P, I, and/or D actions until we see oscillations (suggesting the action
+has become too aggressive), then reducing the aggressiveness of the action until stable control is
+achieved. The “trick” to doing this effectively and efficiently is knowing which action(s) to focus on,
+which action(s) to avoid, and how to tell which of the actions is too aggressive when things do begin
+to oscillate. The following portions of this subsection describe the utility of each control action, the
+limitations of each, and how to recognize an overly-aggressive condition.
+    Much improvement may be made to any “trial-and-terror” PID tuning procedure if one is aware
+of the process characteristics and recognizes the applicability of P, I, and D actions to those process
+characteristics. Random experimentation with P, I, and D parameter values is tedious at best and
+dangerous at worst! As always, the key is to understand the role of each action, their applicability to
+different process types, and their limitations. The competent loop-tuner should be able to visually
+analyze trends of PV, SP, and Output, and be able to discern the degrees of P, I, and D action in
+effect at any given time in that trend.

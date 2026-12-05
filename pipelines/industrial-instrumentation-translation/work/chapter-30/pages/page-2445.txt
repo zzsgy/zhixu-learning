@@ -1,0 +1,49 @@
+2418                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+    The more aggressive the controller’s proportional action, the sooner the integrating process will
+reach new setpoints. Just how much proportional action (gain) an integrating process can tolerate
+depends on the magnitudes of any time lags in the system as well as the magnitude of noise in
+the process variable signal. Any process system with time lags will oscillate if the controller has
+sufficient gain. Noise is a problem because proportional action directly reproduces process variable
+noise on the output signal: too much gain, and just a little bit of PV noise translates into a control
+valve whose stem position constantly jumps around.
+    Purely integrating processes do not require integral control action to eliminate offset as is the
+case with self-regulating processes, following a setpoint change. The natural integrating action of
+the process eliminates offset that would otherwise arise from setpoint changes. More than that, the
+presence of any integral action in the controller will actually force the process variable to overshoot
+setpoint following a setpoint change in a purely integrating process! Imagine a controller with
+integral action responding to a step-change in setpoint for the liquid level control process shown
+earlier. As soon as an error develops, the integral action will begin “winding up” the output value,
+forcing the valve to open more than proportional action alone would demand. By the time the
+liquid level reaches the new setpoint, the valve will have reached a position greater than where it
+originally was before the setpoint change3 , which means the liquid level will not stop rising when it
+reaches setpoint, but in fact will overshoot setpoint. Only after the liquid level has spent sufficient
+time above setpoint will the integral action of the controller “wind” back down to its previous level,
+allowing the liquid level to finally achieve the new setpoint.
+    This is not to say that integral control action is completely unnecessary in integrating processes
+– far from it. If the integrating process is subject to load changes, only integral action can return the
+PV back to the SP value (eliminate offset). Consider, in our level control example, if the out-going
+flow rate were to change. Now, a new valve position will be required to achieve stable (unchanging)
+level in the vessel. A proportional-only controller is able to generate a new valve position only if an
+error develops between PV and SP. Without at least some degree of integral action configured in
+the controller, that error will persist indefinitely. Or consider if the liquid supply pressure upstream
+of the control valve were to change, resulting in a different rate of incoming flow for the same valve
+stem position as before. Once again, the controller would have to generate a different output value
+to compensate for this process change and stabilize liquid level, and the only way a proportional-only
+controller could do that is to let the process variable drift a bit from setpoint (the definition of an
+error or offset).
+
+    The example of an integrating process used here is just one of many possible processes where
+we are dealing with either a mass balance or an energy balance problem. “Mass balance” is the
+accounting of all mass into and out of a process. Since the Law of Mass Conservation states the
+impossibility of mass creation or destruction, all mass into and out of a process must be accounted
+for. If the mass flow rate into a process does not equal the mass flow rate out of a process, the process
+must be either gaining or losing an internal store of mass. The same may be said for energy: all
+energy flowing into and out of a process must be accounted for, since the Law of Energy Conservation
+    3 In a proportional-only controller, the output is a function of error (PV − SP) and bias. When PV = SP, bias
+
+alone determines the output value (valve position). However, in a controller with integral action, the zero-offset output
+value is determined by how long and how far the PV has previously strayed from SP. In other words, there is no
+fixed bias value anymore. Thus, the output of a controller with integral action will not return to its previous value
+once the new SP is reached. In a purely integrating process, this means the PV will not reach stability at the new
+setpoint, but will continue to rise until all the “winding up” of integral action is un-done.

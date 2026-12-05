@@ -1,0 +1,45 @@
+2782                   CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+    The problem we are now faced with is this: how do we program the computer to display the
+valve stem’s position in percent (on a 0% to 100% range), when all it directly senses from the circuit
+is a varying DC voltage? It certainly would not be helpful to have the computer display the raw
+signal in units of volts. What we need is a mathematical formula to translate that sensed voltage
+drop across the 2200 ohm resistor into a percentage value representing valve stem position.
+
+    Our first step needs to be identifying all the relevant mathematical formulae in this problem.
+Since the computer is sensing the voltage drop across one of two resistors in a series circuit, it would
+appear the voltage divider formula is relevant here (relating source voltage and circuit resistances
+to voltage drops):
+                                                            
+                                                        R
+                                       V = Vsource
+                                                      Rtotal
+    We also need to somehow relate the valve’s stem position (we’ll use x to represent the per unit
+value of valve opening) to the resistance of the potentiometer. If 0% stem position (i.e. x = 0, valve
+fully closed) drives the potentiometer wiper fully down and 100% stem position (i.e. x = 1, valve
+fully open) drives the wiper fully up, the potentiometer’s resistance in this circuit should be a simple
+proportion of its full 10000 ohm value:
+
+                                            Rpot = 10000x
+   Now that we have a formula relating valve stem position to electrical resistance, and another
+formula relating electrical resistance to voltage drop, we are ready to link these two formulae together
+and derive a function expressing voltage drop as a function of valve stem position.
+
+     A useful strategy for identifying how multiple formulae link together is to “mark up” those
+formulae on paper to show how their variables relate to the given information as well as to each
+other. A standard I find easy to remember and apply is to draw a circle around the variable I’m
+need to solve the value of, and to draw a square or a rectangle around any variables whose values
+are given. To begin this process, I will write both the voltage divider and potentiometer proportion
+formulae near each other, then circle x (valve stem position, per unit) as the variable I need to solve
+for:
+
+                                           Rpot = 10000 x
+
+    Of course, a basic rule of algebra is that for any one formula it is only possible to solve for the
+value of one variable. This means all other quantities in a formula must be known in order to solve
+for that one variable. In the Rpot formula we have x which we’re trying to solve the value of, the
+full-scale resistance value of 10000 ohms which is given to us in the problem, and the potentiometer’s
+manifested resistance value in the circuit (Rpot ). Since 10000 is a constant, the only other piece of
+information we need in this formula to solve for x is the resistance value Rpot . The fact that the
+variable Rpot remains unmarked makes this point clear: Rpot is the missing piece of the puzzle to
+solve for x.

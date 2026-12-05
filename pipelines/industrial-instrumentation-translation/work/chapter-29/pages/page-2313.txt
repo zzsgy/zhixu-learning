@@ -1,0 +1,49 @@
+2286                                                           CHAPTER 29. CLOSED-LOOP CONTROL
+
+    With proportional-only control, the choice of gain values is really a compromise between excessive
+oscillations and excessive offset. A well-tuned proportional controller response is shown here:
+
+                 100
+                  95
+                  90
+                  85
+                  80                                            PV
+                  75                         SP
+                  70
+                  65
+                  60
+                  55
+             %    50
+                  45
+                  40
+                  35
+                  30
+                  25
+                  20
+                  15
+                  10
+                   5
+                   0
+
+                                                        Time
+    An unnecessarily confusing aspect of proportional control is the existence of two completely
+different ways to express controller proportionality. In the proportional-only equation shown earlier,
+the degree of proportional action was specified by the constant Kp , called gain. However, there is
+another way to express the sensitivity of proportional action, and that is to state the percentage of
+error change necessary to make the output (m) change by 100%. Mathematically, this is the inverse
+of gain, and it is called proportional band (PB):
+                                                    1                  1
+                                           Kp =                PB =
+                                                   PB                  Kp
+    Gain is always specified as a unitless value2 , whereas proportional band is always specified as
+a percentage. For example, a gain value of 2.5 is equivalent to a proportional band value of 40%,
+because the error input to this controller must change by 40% in order to make the output change
+a full 100%.
+
+
+
+
+  2 In electronics, the unit of decibels is commonly used to express gains. Thankfully, the world of process control
+
+was spared the introduction of decibels as a unit of measurement for controller gain. The last thing we need is a third
+way to express the degree of proportional action in a controller!

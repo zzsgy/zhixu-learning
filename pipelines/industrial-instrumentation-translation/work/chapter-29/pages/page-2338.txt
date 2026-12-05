@@ -1,0 +1,57 @@
+29.9. P, I, AND D RESPONSES GRAPHED                                                           2311
+
+29.9.7    Responses to a multiple ramps and steps
+              100
+               95
+               90                Derivative response
+               85
+               80
+               75
+               70
+               65         Integral response
+               60
+               55
+           % 50
+               45
+               40
+               35                    Proportional response
+               30
+               25
+               20                      PV
+               15                               SP
+               10
+               5
+               0
+
+                                             Time
+   Proportional action directly mimics the ramp-and-step shape of the input. Integral action ramps
+slowly at first (when the error is small) but increases ramping rate as error increases. Which each
+higher ramp-and-step in PV, integral action winds up at an ever-increasing rate. Since PV never
+equals SP again, integral action never stops ramping upward. Derivative action steps with each
+ramp of the PV.
+   When combined into one PID output, the three actions produce this response:
+
+              100
+               95
+               90
+               85
+               80
+               75
+               70
+               65
+               60
+               55
+                              PID response
+           % 50
+               45
+               40
+               35
+               30
+               25
+               20                      PV
+               15                               SP
+               10
+               5
+               0
+
+                                             Time

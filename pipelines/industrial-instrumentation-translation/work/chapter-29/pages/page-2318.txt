@@ -1,0 +1,50 @@
+29.5. PROPORTIONAL-ONLY OFFSET                                                                            2291
+
+    Proportional-only offset also occurs as a result of setpoint changes. We could easily imagine
+the same sort of effect following an operator’s increase of setpoint for the temperature controller on
+the heat exchanger. After increasing the setpoint, the controller immediately increases the output
+signal, sending more steam to the heat exchanger. As temperature rises, though, the proportional
+algorithm causes the output signal to decrease. When the rate of heat energy input by the steam
+equals the rate of heat energy carried away from the heat exchanger by the heated fluid (a condition
+of energy balance), the temperature stops rising. This new equilibrium temperature will not be at
+setpoint, assuming the temperature was holding at setpoint prior to the human operator’s setpoint
+increase. The new equilibrium temperature indeed cannot ever achieve any setpoint value higher
+than the one it did in the past, for if the error ever returned to zero (PV = SP), the steam valve
+would return to its old position, which we know would be insufficient to raise the temperature of
+the heated fluid to a new value.
+
+    An example of proportional-only control in the context of electronic power supply circuits is the
+following opamp voltage regulator, used to stabilize voltage to a load with power supplied by an
+unregulated voltage source:
+
+
+
+
+                                      PV
+                                                 −
+                                                                  m          Power
+               Unregulated                                                 transistor
+                                       SP
+              voltage source                     +
+                                                 Reverse-acting
+                                   Zener diode    (e = SP-PV)                              Regulated
+                           Vref      voltage                                            voltage to load
+                                   reference
+                                                                                Load         Vload
+
+
+
+    In this circuit, a zener diode establishes a “reference” voltage (which may be thought of as a
+“setpoint” for the controlling opamp to follow). The operational amplifier acts as the proportional-
+only controller, sensing voltage at the load (PV), and sending a driving output voltage to the base of
+the power transistor to keep load voltage constant despite changes in the supply voltage or changes
+in load current (both “loads” in the process-control sense of the word, since they tend to influence
+voltage at the load circuit without being under the control of the opamp).
+    If everything functions properly in this voltage regulator circuit, the load’s voltage will be
+stable over a wide range of supply voltages and load currents. However, the load voltage cannot
+ever precisely equal the reference voltage established by the zener diode, even if the operational
+amplifier (the “controller”) is without defect. The reason for this incapacity to perfectly maintain
+“setpoint” is the simple fact that in order for the opamp to generate any output signal at all, there
+absolutely must be a differential voltage between the two input terminals for the amplifier to amplify.
+Operational amplifiers (ideally) generate an output voltage equal to the enormously high gain value
+(AV ) multiplied by the difference in input voltages (in this case, Vref − Vload ). If Vload (the “process

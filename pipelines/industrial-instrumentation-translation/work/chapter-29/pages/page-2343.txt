@@ -1,0 +1,48 @@
+2316                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+   Now, you may qualitatively sketch an output trend combining each of these “features” into one
+graph. Be sure to label each ramp or step originating with the separate P or D trends, so you know
+where each “feature” of the combined output graph originates from:
+
+                                   PV
+
+                                    SP
+
+
+         P-only           P1                     P2     P3                P4
+
+
+
+
+                                      D3         D4           D7          D8
+
+         D-only
+                         D1          D2                 D5          D6
+
+
+
+
+                                      P2         D4           P4          D8
+
+
+          P+D
+                         D1           D3                D5          D7
+
+
+
+                          P1         D2                 P3          D6
+
+
+
+
+   Once the general shape of the output has been qualitatively determined, you may go back to the
+separate P and D trends to calculate numerical values for each of the labeled “features.”
+
+    Note that each of the PV ramps is 15% in height, over a time of 15 seconds (one-quarter of a
+minute). With a controller gain of 1, the proportional response to each of these ramps will also be
+a ramp that is 15% in height.
+    Taking our given derivative time constant of 0.3 minutes and multiplying that by the PV’s
+rate-of-change ( dPV
+                  dt ) during each of its ramping periods (15% per one-quarter minute, or 60%
+per minute) yields a derivative response of 18% during each of the ramping periods. Thus, each
+derivative response “step” will be 18% in height.

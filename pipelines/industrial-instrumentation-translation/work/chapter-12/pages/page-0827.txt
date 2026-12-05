@@ -1,0 +1,50 @@
+800                                      CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   This file-based addressing notation bears further explanation. When an address appears in a
+PLC program, special characters are used to separate (or “delimit”) different fields from each other.
+The general scheme for Allen-Bradley SLC 500 PLCs is shown here:
+
+                                         File separator                Bit separator
+                                             (colon)                      (slash)
+                         File type     File         Element          Word           Bit
+                          (letter)    number        number          number        number
+
+
+
+
+                                                      Word separator
+                                                          (point)
+
+    Not all file types need to distinguish individual words and bits. Integer files (N), for example,
+consist of one 16-bit word for each element. For instance, N7:5 would be the 16-bit integer word
+number five held in file seven. A discrete input file type (I), though, needs to be addressed as
+individual bits because each separate I/O point refers to a single bit. Thus, I:3/7 would be bit
+number seven residing in input element three. The “slash” symbol is necessary when addressing
+discrete I/O bits because we do not wish to refer to all sixteen bits in a word when we just mean a
+single input or output point on the PLC. Integer numbers, by contrast, are collections of 16 bits each
+in the SLC 500 memory map, and so are usually addressed as entire words rather than bit-by-bit12 .
+    Certain file types such as timers are more complex. Each timer “element13 ” consists of two
+different 16-bit words (one for the timer’s accumulated value, the other for the timer’s target value)
+in addition to no less than three bits declaring the status of the timer (an “Enabled” bit, a “Timing”
+bit, and a “Done” bit). Thus, we must make use of both the decimal-point and slash separator
+symbols when referring to data within a timer. Suppose we declared a timer in our PLC program
+with the address T4:2, which would be timer number two contained in timer file four. If we wished
+to address that timer’s current value, we would do so as T4:2.ACC (the “Accumulator” word of timer
+number two in file four). The “Done” bit of that same timer would be addressed as T4:2/DN (the
+“Done” bit of timer number two in file four)14 .
+
+
+
+
+  12 This is not to say one cannot   specify a particular bit in an otherwise whole word. In fact, this is one of the
+powerful advantages of Allen-Bradley’s addressing scheme: it gives you the ability to precisely specify portions of
+data, even if that data is not generally intended to be portioned into smaller pieces!
+  13 Programmers familiar with languages such as C and C++ might refer to an Allen-Bradley “element” as a data
+
+structure, each type with a set configuration of words and/or bits.
+  14 Referencing the Allen-Bradley engineering literature, we see that the accumulator word may alternatively be
+
+addressed by number rather than by mnemonic, T4:2.2 (word 2 being the accumulator word in the timer data
+structure), and that the “done” bit may be alternatively addressed as T4:2.0/13 (bit number 13 in word 0 of the
+timer’s data structure). The mnemonics provided by Allen-Bradley are certainly less confusing than referencing word
+and bit numbers for particular aspects of a timer’s function!

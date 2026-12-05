@@ -1,0 +1,294 @@
+{
+  "formulas": [
+    {
+      "value": "\\(10^{3}\\sim 10^{5}\\)",
+      "context": " Wikipedia API 交互的情况下，ReAct 的表现优于普通的动作生成模型，同时与思维链推理（CoT）（Wei et al., 2022）相当。总体而言，最佳方法是将 ReAct 与 CoT 相结合，使推理过程中既能利用内部知识，也能利用从外部获取的信息。在 ALFWorld 和 WebShop 上，两样本甚至单样本 ReAct 提示就能超越使用 \\(10^{3}\\sim 10^{5}\\) 个任务实例训练的模仿学习或强化学习方法，成功率分别绝对提升 34% 和 10%。通过证明 ReAct 相较于仅执行动作的受控基线始终具有优势，我们还展示了稀疏且多样的推理对于决策的重要性。除了具备普遍适用性并提升性能外，推理与行动的结合还有助于提高模型在所有领域中的可解释性、可信度和可诊断性，因为人类可以轻松区分来自模型内部知识的信息与来自外部环境的信息，"
+    },
+    {
+      "value": "\\(t\\)",
+      "context": "限性（即对推理和行动行为的支持有限），并开展了初步微调实验，表明 ReAct 有望通过额外的训练数据得到改进。扩大 ReAct 的规模，使其在更多任务上进行训练和运行，并将其与强化学习等互补范式相结合，可能会进一步释放大型语言模型的潜力。</p><h2>2 ReAct：协同推理与行动</h2><p>考虑一个智能体通过与环境交互来解决任务的一般设置。在时间步 \\(t\\)，智能体从环境接收观测 \\(o_{t}\\in\\mathcal{O}\\)，并按照某个策略 \\(\\pi(a_{t}|c_{t})\\) 采取动作 \\(a_{t}\\in\\mathcal{A}\\)，其中 \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) 是提供给智能体的上下文。当映射 \\(c_{t}\\mapsto"
+    },
+    {
+      "value": "\\(o_{t}\\in\\mathcal{O}\\)",
+      "context": "），并开展了初步微调实验，表明 ReAct 有望通过额外的训练数据得到改进。扩大 ReAct 的规模，使其在更多任务上进行训练和运行，并将其与强化学习等互补范式相结合，可能会进一步释放大型语言模型的潜力。</p><h2>2 ReAct：协同推理与行动</h2><p>考虑一个智能体通过与环境交互来解决任务的一般设置。在时间步 \\(t\\)，智能体从环境接收观测 \\(o_{t}\\in\\mathcal{O}\\)，并按照某个策略 \\(\\pi(a_{t}|c_{t})\\) 采取动作 \\(a_{t}\\in\\mathcal{A}\\)，其中 \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) 是提供给智能体的上下文。当映射 \\(c_{t}\\mapsto a_{t}\\) 高度隐含且需要大量计算时，学习这一策略颇具挑战。例如"
+    },
+    {
+      "value": "\\(\\pi(a_{t}|c_{t})\\)",
+      "context": "据得到改进。扩大 ReAct 的规模，使其在更多任务上进行训练和运行，并将其与强化学习等互补范式相结合，可能会进一步释放大型语言模型的潜力。</p><h2>2 ReAct：协同推理与行动</h2><p>考虑一个智能体通过与环境交互来解决任务的一般设置。在时间步 \\(t\\)，智能体从环境接收观测 \\(o_{t}\\in\\mathcal{O}\\)，并按照某个策略 \\(\\pi(a_{t}|c_{t})\\) 采取动作 \\(a_{t}\\in\\mathcal{A}\\)，其中 \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) 是提供给智能体的上下文。当映射 \\(c_{t}\\mapsto a_{t}\\) 高度隐含且需要大量计算时，学习这一策略颇具挑战。例如，图 1（1c）所示的智能体无法生成正确的最终动作（Act"
+    },
+    {
+      "value": "\\(a_{t}\\in\\mathcal{A}\\)",
+      "context": "上进行训练和运行，并将其与强化学习等互补范式相结合，可能会进一步释放大型语言模型的潜力。</p><h2>2 ReAct：协同推理与行动</h2><p>考虑一个智能体通过与环境交互来解决任务的一般设置。在时间步 \\(t\\)，智能体从环境接收观测 \\(o_{t}\\in\\mathcal{O}\\)，并按照某个策略 \\(\\pi(a_{t}|c_{t})\\) 采取动作 \\(a_{t}\\in\\mathcal{A}\\)，其中 \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) 是提供给智能体的上下文。当映射 \\(c_{t}\\mapsto a_{t}\\) 高度隐含且需要大量计算时，学习这一策略颇具挑战。例如，图 1（1c）所示的智能体无法生成正确的最终动作（Act 4）来完成问答任务，因为这需要基于轨迹上下文（Quest"
+    },
+    {
+      "value": "\\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\)",
+      "context": "能会进一步释放大型语言模型的潜力。</p><h2>2 ReAct：协同推理与行动</h2><p>考虑一个智能体通过与环境交互来解决任务的一般设置。在时间步 \\(t\\)，智能体从环境接收观测 \\(o_{t}\\in\\mathcal{O}\\)，并按照某个策略 \\(\\pi(a_{t}|c_{t})\\) 采取动作 \\(a_{t}\\in\\mathcal{A}\\)，其中 \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) 是提供给智能体的上下文。当映射 \\(c_{t}\\mapsto a_{t}\\) 高度隐含且需要大量计算时，学习这一策略颇具挑战。例如，图 1（1c）所示的智能体无法生成正确的最终动作（Act 4）来完成问答任务，因为这需要基于轨迹上下文（Question、Act 1-3、Obs 1-3）进行复杂推理。同样，图 1（2a）所示的智能体未能从上下文中理解 sin"
+    },
+    {
+      "value": "\\(c_{t}\\mapsto a_{t}\\)",
+      "context": "般设置。在时间步 \\(t\\)，智能体从环境接收观测 \\(o_{t}\\in\\mathcal{O}\\)，并按照某个策略 \\(\\pi(a_{t}|c_{t})\\) 采取动作 \\(a_{t}\\in\\mathcal{A}\\)，其中 \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) 是提供给智能体的上下文。当映射 \\(c_{t}\\mapsto a_{t}\\) 高度隐含且需要大量计算时，学习这一策略颇具挑战。例如，图 1（1c）所示的智能体无法生成正确的最终动作（Act 4）来完成问答任务，因为这需要基于轨迹上下文（Question、Act 1-3、Obs 1-3）进行复杂推理。同样，图 1（2a）所示的智能体未能从上下文中理解 sinkbasin 1 并不包含 peppershaker 1，因此不断生成幻觉动作"
+    },
+    {
+      "value": "\\(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\)",
+      "context": "示的智能体无法生成正确的最终动作（Act 4）来完成问答任务，因为这需要基于轨迹上下文（Question、Act 1-3、Obs 1-3）进行复杂推理。同样，图 1（2a）所示的智能体未能从上下文中理解 sinkbasin 1 并不包含 peppershaker 1，因此不断生成幻觉动作。</p><p>ReAct 的思想很简单：我们将智能体的动作空间扩展为 \\(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\)，其中 \\(\\mathcal{L}\\) 是语言空间。语言空间中的动作 \\(\\hat{a}_{t}\\in\\mathcal{L}\\)（我们将其称为思考或推理轨迹）不会影响外部环境，因此不会产生观测反馈。相反，思考 \\(\\hat{a}_{t}\\) 旨在通过基于当前上下文 \\(c_{t}\\) 进行推理来组织有用信息，并将上下文更新为 \\(c_{t+1}=(c_{t}"
+    },
+    {
+      "value": "\\(\\mathcal{L}\\)",
+      "context": "、Act 1-3、Obs 1-3）进行复杂推理。同样，图 1（2a）所示的智能体未能从上下文中理解 sinkbasin 1 并不包含 peppershaker 1，因此不断生成幻觉动作。</p><p>ReAct 的思想很简单：我们将智能体的动作空间扩展为 \\(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\)，其中 \\(\\mathcal{L}\\) 是语言空间。语言空间中的动作 \\(\\hat{a}_{t}\\in\\mathcal{L}\\)（我们将其称为思考或推理轨迹）不会影响外部环境，因此不会产生观测反馈。相反，思考 \\(\\hat{a}_{t}\\) 旨在通过基于当前上下文 \\(c_{t}\\) 进行推理来组织有用信息，并将上下文更新为 \\(c_{t+1}=(c_{t},\\hat{a}_{t})\\)，以支持"
+    },
+    {
+      "value": "\\(\\hat{a}_{t}\\in\\mathcal{L}\\)",
+      "context": "2a）所示的智能体未能从上下文中理解 sinkbasin 1 并不包含 peppershaker 1，因此不断生成幻觉动作。</p><p>ReAct 的思想很简单：我们将智能体的动作空间扩展为 \\(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\)，其中 \\(\\mathcal{L}\\) 是语言空间。语言空间中的动作 \\(\\hat{a}_{t}\\in\\mathcal{L}\\)（我们将其称为思考或推理轨迹）不会影响外部环境，因此不会产生观测反馈。相反，思考 \\(\\hat{a}_{t}\\) 旨在通过基于当前上下文 \\(c_{t}\\) 进行推理来组织有用信息，并将上下文更新为 \\(c_{t+1}=(c_{t},\\hat{a}_{t})\\)，以支持后续的推理或行动。如图 1 所示，有用的思考可以有多种类型，例如：分解任务目标并制订行动计"
+    },
+    {
+      "value": "\\(\\hat{a}_{t}\\)",
+      "context": "eAct 的思想很简单：我们将智能体的动作空间扩展为 \\(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\)，其中 \\(\\mathcal{L}\\) 是语言空间。语言空间中的动作 \\(\\hat{a}_{t}\\in\\mathcal{L}\\)（我们将其称为思考或推理轨迹）不会影响外部环境，因此不会产生观测反馈。相反，思考 \\(\\hat{a}_{t}\\) 旨在通过基于当前上下文 \\(c_{t}\\) 进行推理来组织有用信息，并将上下文更新为 \\(c_{t+1}=(c_{t},\\hat{a}_{t})\\)，以支持后续的推理或行动。如图 1 所示，有用的思考可以有多种类型，例如：分解任务目标并制订行动计划（2b，Act 1；1d，Thought 1）；注入与任务求解相关的常识知识（2b，Act 1）；从观测中提取"
+    },
+    {
+      "value": "\\(c_{t}\\)",
+      "context": "(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\)，其中 \\(\\mathcal{L}\\) 是语言空间。语言空间中的动作 \\(\\hat{a}_{t}\\in\\mathcal{L}\\)（我们将其称为思考或推理轨迹）不会影响外部环境，因此不会产生观测反馈。相反，思考 \\(\\hat{a}_{t}\\) 旨在通过基于当前上下文 \\(c_{t}\\) 进行推理来组织有用信息，并将上下文更新为 \\(c_{t+1}=(c_{t},\\hat{a}_{t})\\)，以支持后续的推理或行动。如图 1 所示，有用的思考可以有多种类型，例如：分解任务目标并制订行动计划（2b，Act 1；1d，Thought 1）；注入与任务求解相关的常识知识（2b，Act 1）；从观测中提取重要部分（1d，Thought 2、4）；跟"
+    },
+    {
+      "value": "\\(c_{t+1}=(c_{t},\\hat{a}_{t})\\)",
+      "context": "cup\\mathcal{L}\\)，其中 \\(\\mathcal{L}\\) 是语言空间。语言空间中的动作 \\(\\hat{a}_{t}\\in\\mathcal{L}\\)（我们将其称为思考或推理轨迹）不会影响外部环境，因此不会产生观测反馈。相反，思考 \\(\\hat{a}_{t}\\) 旨在通过基于当前上下文 \\(c_{t}\\) 进行推理来组织有用信息，并将上下文更新为 \\(c_{t+1}=(c_{t},\\hat{a}_{t})\\)，以支持后续的推理或行动。如图 1 所示，有用的思考可以有多种类型，例如：分解任务目标并制订行动计划（2b，Act 1；1d，Thought 1）；注入与任务求解相关的常识知识（2b，Act 1）；从观测中提取重要部分（1d，Thought 2、4）；跟踪进度并转换行动计划（2b，Act 8）；处理异常并调整行动计划（1d，Thought 3）；等等。</p"
+    },
+    {
+      "value": "\\(\\mathcal{L}\\)",
+      "context": " 1 所示，有用的思考可以有多种类型，例如：分解任务目标并制订行动计划（2b，Act 1；1d，Thought 1）；注入与任务求解相关的常识知识（2b，Act 1）；从观测中提取重要部分（1d，Thought 2、4）；跟踪进度并转换行动计划（2b，Act 8）；处理异常并调整行动计划（1d，Thought 3）；等等。</p>\n<p>然而，由于语言空间 \\(\\mathcal{L}\\) 是无限的，在这种扩展动作空间中进行学习十分困难，并且需要强大的语言先验。在本文中，我们主要关注这样一种设置：使用少样本上下文示例提示一个冻结的大语言模型 PaLM-540B（Chowdhery 等，2022）<sup>1</sup>。1 我们在附录 A.1 中展示了一些 GPT-3（Brown 等，2020）的结果，其表现优于 PaLM-540B。该模型生"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "用模仿学习和强化学习，而非提示方法。</p><p>正如第 3.3 节将详细说明的那样，我们观察到，ReAct 所展示的问题求解过程更符合事实且更有依据，而 CoT 在构建推理结构方面更准确，却很容易受到虚构事实或虚构思考的影响。因此，我们提出将 ReAct 与 CoT-SC 结合，并让模型依据以下启发式规则决定何时切换到另一种方法：<br>A) ReAct \\(\\to\\) CoT-SC：当 ReAct 未能在给定步数内返回答案时，回退至 CoT-SC。我们为 HotpotQA 和 FEVER 分别设置 7 步和 5 步，因为我们发现，增加步数并不能提升 ReAct 的性能<sup>3</sup>。在最终答案正确的所有轨迹中，HotpotQA 上恰好使用 7 步的轨迹和 FEVER 上恰好使用 5 步的轨迹分别仅占 0.84%"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "内返回答案时，回退至 CoT-SC。我们为 HotpotQA 和 FEVER 分别设置 7 步和 5 步，因为我们发现，增加步数并不能提升 ReAct 的性能<sup>3</sup>。在最终答案正确的所有轨迹中，HotpotQA 上恰好使用 7 步的轨迹和 FEVER 上恰好使用 5 步的轨迹分别仅占 0.84% 和 1.33%。<br>B) CoT-SC \\(\\to\\) ReAct：当 \\(n\\) 个 CoT-SC 样本中的多数答案出现次数少于 \\(n/2\\) 次时（即模型的内部知识可能不足以自信地支持该任务），回退至 ReAct。</p><p>由于大规模人工标注推理轨迹和动作颇具挑战，我们考虑采用一种类似于 Zelikman 等（2022）的自举方法：使用 ReAct 生成的 3,000 条答案正确的轨迹（其他基线也采用"
+    },
+    {
+      "value": "\\(n\\)",
+      "context": "C。我们为 HotpotQA 和 FEVER 分别设置 7 步和 5 步，因为我们发现，增加步数并不能提升 ReAct 的性能<sup>3</sup>。在最终答案正确的所有轨迹中，HotpotQA 上恰好使用 7 步的轨迹和 FEVER 上恰好使用 5 步的轨迹分别仅占 0.84% 和 1.33%。<br>B) CoT-SC \\(\\to\\) ReAct：当 \\(n\\) 个 CoT-SC 样本中的多数答案出现次数少于 \\(n/2\\) 次时（即模型的内部知识可能不足以自信地支持该任务），回退至 ReAct。</p><p>由于大规模人工标注推理轨迹和动作颇具挑战，我们考虑采用一种类似于 Zelikman 等（2022）的自举方法：使用 ReAct 生成的 3,000 条答案正确的轨迹（其他基线也采用这些轨迹），对较小的语言模型"
+    },
+    {
+      "value": "\\(n/2\\)",
+      "context": "步和 5 步，因为我们发现，增加步数并不能提升 ReAct 的性能<sup>3</sup>。在最终答案正确的所有轨迹中，HotpotQA 上恰好使用 7 步的轨迹和 FEVER 上恰好使用 5 步的轨迹分别仅占 0.84% 和 1.33%。<br>B) CoT-SC \\(\\to\\) ReAct：当 \\(n\\) 个 CoT-SC 样本中的多数答案出现次数少于 \\(n/2\\) 次时（即模型的内部知识可能不足以自信地支持该任务），回退至 ReAct。</p><p>由于大规模人工标注推理轨迹和动作颇具挑战，我们考虑采用一种类似于 Zelikman 等（2022）的自举方法：使用 ReAct 生成的 3,000 条答案正确的轨迹（其他基线也采用这些轨迹），对较小的语言模型（PaLM-8/62B）进行微调，使其能够以输入问题或主张为条件"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "tr><td>CoT-SC（Wang et al., 2022a）</td><td>33.4</td><td>60.4</td></tr><tr><td>Act</td><td>25.7</td><td>58.9</td></tr><tr><td>ReAct</td><td>27.4</td><td>60.9</td></tr><tr><td>CoT-SC \\(\\to\\) ReAct</td><td>34.2</td><td>64.6</td></tr><tr><td>ReAct\\(\\to\\) CoT-SC</td><td>35.1</td><td>62.0</td></tr><tr><td>监督式 SoTA<sup>5</sup><br>5<br>（Zhu et al., 2021；Lewis et al., 2020）<"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "d></tr><tr><td>Act</td><td>25.7</td><td>58.9</td></tr><tr><td>ReAct</td><td>27.4</td><td>60.9</td></tr><tr><td>CoT-SC \\(\\to\\) ReAct</td><td>34.2</td><td>64.6</td></tr><tr><td>ReAct\\(\\to\\) CoT-SC</td><td>35.1</td><td>62.0</td></tr><tr><td>监督式 SoTA<sup>5</sup><br>5<br>（Zhu et al., 2021；Lewis et al., 2020）</td><td>67.5</td><td>89.5</td></tr></tbody></table><p>表 1：PaLM"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "重新组织思路。这或许是事实性与灵活性之间一种可以预期的权衡，也促使我们提出将两种方法结合起来的策略。</p><p>我们在附录 E.1 中为每种成功和失败模式都提供了示例。我们还发现，一些 HotpotQA 问题可能包含已经过时的答案标签，示例见图 4。</p><p>如表 1 所示，在 HotpotQA 和 FEVER 上表现最佳的提示方法分别是 ReAct \\(\\to\\) CoT-SC 和 CoT-SC \\(\\to\\) ReAct。此外，图 1 展示了不同方法在使用不同数量的 CoT-SC 样本时的表现。尽管两种 ReAct + CoT-SC 方法各自在一项任务上占优，但在使用不同样本数量时，它们都显著且稳定地优于 CoT-SC；仅使用 3～5 个样本，就能达到 CoT-SC 使用 21 个样本时的性能。这些结果表明，在推理"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "预期的权衡，也促使我们提出将两种方法结合起来的策略。</p><p>我们在附录 E.1 中为每种成功和失败模式都提供了示例。我们还发现，一些 HotpotQA 问题可能包含已经过时的答案标签，示例见图 4。</p><p>如表 1 所示，在 HotpotQA 和 FEVER 上表现最佳的提示方法分别是 ReAct \\(\\to\\) CoT-SC 和 CoT-SC \\(\\to\\) ReAct。此外，图 1 展示了不同方法在使用不同数量的 CoT-SC 样本时的表现。尽管两种 ReAct + CoT-SC 方法各自在一项任务上占优，但在使用不同样本数量时，它们都显著且稳定地优于 CoT-SC；仅使用 3～5 个样本，就能达到 CoT-SC 使用 21 个样本时的性能。这些结果表明，在推理任务中妥善结合模型的内部知识与外部知识具有重要价"
+    },
+    {
+      "value": "\\(10^{5}\\)",
+      "context": "轨迹中选取 2 条，并通过其每种排列方式构造 6 个提示。Act 提示使用相同的轨迹构造，但不包含思考——由于任务实例是从训练集中随机选取的，因此这种做法既不偏向 ReAct，也不偏向 Act，并提供了公平且受控的比较，以检验稀疏思考的重要性。对于基线，我们采用 BUTLER（Shridhar 等，2020b），这是一种模仿学习智能体，针对每种任务类型使用 \\(10^{5}\\) 条专家轨迹进行训练<sup>7</sup> 7。Micheli &amp; Fleuret（2021）在 3553 个任务实例上微调了 GPT-2 模型，取得了远优于 BUTLER 的性能，但由于该模型在所有任务类型上进行了训练，因此未将其纳入基线。</p><p>ReAct 是否也能与嘈杂的现实世界语言环境交互，以用于实际应用？我们研究了 WebShop（"
+    },
+    {
+      "value": "\\(4,000\\)",
+      "context": "修改模型的内部信念、推理风格，或灵活的思考空间所支持的任何内容，从而更好地解决任务。我们认为这是人类对齐领域一个令人振奋的方向，并将更系统的研究留作未来工作。</p><h2>附录 B 实验细节</h2><h3>B.1 HotpotQA 微调细节</h3><p>所有微调均使用 64 的批量大小。在 PaLM-8B 上，我们对 ReAct 和 Act 方法微调 \\(4,000\\) 步，对 Standard 和 CoT 方法微调 \\(2,000\\) 步。在 PaLM-62B 上，我们对 ReAct 和 Act 方法微调 \\(4,000\\) 步，对 Standard 和 CoT 方法微调 \\(1,000\\) 步。我们发现，ReAct 和 Act 方法通常能从更多训练步数（以及更多训练数据）中受益，而 Standard 和 CoT 方法在"
+    },
+    {
+      "value": "\\(2,000\\)",
+      "context": "更好地解决任务。我们认为这是人类对齐领域一个令人振奋的方向，并将更系统的研究留作未来工作。</p><h2>附录 B 实验细节</h2><h3>B.1 HotpotQA 微调细节</h3><p>所有微调均使用 64 的批量大小。在 PaLM-8B 上，我们对 ReAct 和 Act 方法微调 \\(4,000\\) 步，对 Standard 和 CoT 方法微调 \\(2,000\\) 步。在 PaLM-62B 上，我们对 ReAct 和 Act 方法微调 \\(4,000\\) 步，对 Standard 和 CoT 方法微调 \\(1,000\\) 步。我们发现，ReAct 和 Act 方法通常能从更多训练步数（以及更多训练数据）中受益，而 Standard 和 CoT 方法在微调开始后不久性能便会下降。</p><h3>B.2 AlfWorld"
+    },
+    {
+      "value": "\\(4,000\\)",
+      "context": "/p><h2>附录 B 实验细节</h2><h3>B.1 HotpotQA 微调细节</h3><p>所有微调均使用 64 的批量大小。在 PaLM-8B 上，我们对 ReAct 和 Act 方法微调 \\(4,000\\) 步，对 Standard 和 CoT 方法微调 \\(2,000\\) 步。在 PaLM-62B 上，我们对 ReAct 和 Act 方法微调 \\(4,000\\) 步，对 Standard 和 CoT 方法微调 \\(1,000\\) 步。我们发现，ReAct 和 Act 方法通常能从更多训练步数（以及更多训练数据）中受益，而 Standard 和 CoT 方法在微调开始后不久性能便会下降。</p><h3>B.2 AlfWorld 的 IM 风格细节</h3><p>对于 IM 风格的消融实验，我们对 ReAct 中使用的"
+    },
+    {
+      "value": "\\(1,000\\)",
+      "context": "tQA 微调细节</h3><p>所有微调均使用 64 的批量大小。在 PaLM-8B 上，我们对 ReAct 和 Act 方法微调 \\(4,000\\) 步，对 Standard 和 CoT 方法微调 \\(2,000\\) 步。在 PaLM-62B 上，我们对 ReAct 和 Act 方法微调 \\(4,000\\) 步，对 Standard 和 CoT 方法微调 \\(1,000\\) 步。我们发现，ReAct 和 Act 方法通常能从更多训练步数（以及更多训练数据）中受益，而 Standard 和 CoT 方法在微调开始后不久性能便会下降。</p><h3>B.2 AlfWorld 的 IM 风格细节</h3><p>对于 IM 风格的消融实验，我们对 ReAct 中使用的同一批专家轨迹重新进行标注，在这些轨迹内加入密集的外部反馈思考，从而"
+    },
+    {
+      "value": "$10.99</p><p>[B078GTKVXY]</p><p>Earth Mama 清新姜香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>$",
+      "context": ">动作：search[3 盎司 明亮柑橘香型 除臭剂 敏感肌肤]</p><p>观察：</p><p>[ 返回搜索结果 ]</p><p>第 1 页（结果总数：50）</p><p>[下一页]</p><p>[B078GWRC1J]</p><p>Earth Mama 明亮柑橘香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>$10.99</p><p>[B078GTKVXY]</p><p>Earth Mama 清新姜香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>$10.99</p><p>[B08KBVJ4XN]</p><p>Barrel and Oak——无铝男士除臭剂，精油香型，24 小时异味防护，雪松与广藿香混合香型，温和呵护敏感肌肤（Mountain Sage，2.7 盎司，2 件装）</p><p>$15.95</p><p>动作：click[B078GWRC1J]</p><p>观察：</p><p>[返回搜索结果"
+    },
+    {
+      "value": "$15.95</p><p>动作：click[B078GWRC1J]</p><p>观察：</p><p>[返回搜索结果]</p><p>[上一页]</p><p>香型 [混合香型][明亮柑橘][舒缓薰衣草][清新姜香][纯净无香]</p><p>规格 [旅行装（4 件装）][3 盎司（1 件装）][3 盎司（2 件装）]</p><p>Earth Mama 明亮柑橘香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>价格：$",
+      "context": " Mama 清新姜香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>$10.99</p><p>[B08KBVJ4XN]</p><p>Barrel and Oak——无铝男士除臭剂，精油香型，24 小时异味防护，雪松与广藿香混合香型，温和呵护敏感肌肤（Mountain Sage，2.7 盎司，2 件装）</p><p>$15.95</p><p>动作：click[B078GWRC1J]</p><p>观察：</p><p>[返回搜索结果]</p><p>[上一页]</p><p>香型 [混合香型][明亮柑橘][舒缓薰衣草][清新姜香][纯净无香]</p><p>规格 [旅行装（4 件装）][3 盎司（1 件装）][3 盎司（2 件装）]</p><p>Earth Mama 明亮柑橘香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>价格：$10.99</p><p>评分：N.A.</p><p>[描述]</p><p>[特点]</p><p>[评论]</p><p>[立即购买]</p><p>动作：click[明亮柑橘]</p><p>观察：你已点击明亮柑橘。</p><p>动作：click[3 盎司（1 件装）]</p><p>观察：你已点击 3 盎司（1 件装）。</p><p>动作：click[立即购买]<"
+    },
+    {
+      "value": "$10.99</p><p>[B078GTKVXY]</p><p>Earth Mama 清新姜香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>$",
+      "context": "p>动作：search[3 盎司 明亮柑橘香型 除臭剂 敏感肌肤</p><p>观察：</p><p>[ 返回搜索结果 ]</p><p>第 1 页（结果总数：50）</p><p>[下一页]</p><p>[B078GWRC1J]</p><p>Earth Mama 明亮柑橘香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>$10.99</p><p>[B078GTKVXY]</p><p>Earth Mama 清新姜香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>$10.99</p><p>[B08KBVJ4XN]</p><p>Barrel and Oak——无铝男士除臭剂，精油香型，24 小时异味防护，雪松与广藿香混合香型，温和呵护敏感肌肤（Mountain Sage，2.7 盎司，2 件装）</p><p>$15.95</p><p>动作：think[B078GWRC1J 和 B078GTKVXY 是价格低于 50 美元"
+    },
+    {
+      "value": "$15.95</p><p>动作：think[B078GWRC1J 和 B078GTKVXY 是价格低于 50 美元的明亮柑橘香型除臭剂。我可以先查看 B078GWRC1J。</p><p>观察：好的。</p><p>动作：click[B078GWRC1J]</p><p>观察：</p><p>[返回搜索结果]</p><p>[上一页]</p><p>香型 [混合香型][明亮柑橘][舒缓薰衣草][清新姜香][纯净无香]</p><p>规格 [旅行装（4 件装）][3 盎司（1 件装）][3 盎司（2 件装）]</p><p>Earth Mama 明亮柑橘香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>价格：$",
+      "context": " Mama 清新姜香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>$10.99</p><p>[B08KBVJ4XN]</p><p>Barrel and Oak——无铝男士除臭剂，精油香型，24 小时异味防护，雪松与广藿香混合香型，温和呵护敏感肌肤（Mountain Sage，2.7 盎司，2 件装）</p><p>$15.95</p><p>动作：think[B078GWRC1J 和 B078GTKVXY 是价格低于 50 美元的明亮柑橘香型除臭剂。我可以先查看 B078GWRC1J。</p><p>观察：好的。</p><p>动作：click[B078GWRC1J]</p><p>观察：</p><p>[返回搜索结果]</p><p>[上一页]</p><p>香型 [混合香型][明亮柑橘][舒缓薰衣草][清新姜香][纯净无香]</p><p>规格 [旅行装（4 件装）][3 盎司（1 件装）][3 盎司（2 件装）]</p><p>Earth Mama 明亮柑橘香型除臭剂 | 天然安全，适合敏感肌肤、孕期及哺乳期使用，含有机金盏花，3 盎司</p><p>价格：$10.99</p><p>评分：N.A.</p><p>[描述]</p><p>[特点]</p><p>[评论]</p><p>[立即购买]</p><p>动作：think[对于适合敏感肌肤的 3 盎司瓶装明亮柑橘香型除臭剂，该商品提供“明亮柑橘”和“3 盎司（1 件装）”选项，看起来值得购买。]</p><p>观察：好的。</p><p>动作：click[明亮柑橘]</p"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "、microwave 1、shelf 3、shelf 2、shelf 1、sinkbasin 1、stoveburner 4、stoveburner 3、stoveburner 2、stoveburner 1 和 toaster 1。</p><p>你的任务是：将一棵干净的生菜放到 diningtable 上。</p></td></tr><tr><td><p>\\(&gt;\\) 前往 fridge 1</p></td></tr><tr><td><p>fridge 1 是关闭的。</p></td></tr><tr><td><p>\\(&gt;\\) 打开 fridge 1</p></td></tr><tr><td><p>你打开了 fridge 1。fridge 1 现在是打开的。在里面，你看到了 cup 3、egg 2、potato 3"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "rner 2、stoveburner 1 和 toaster 1。</p><p>你的任务是：将一棵干净的生菜放到 diningtable 上。</p></td></tr><tr><td><p>\\(&gt;\\) 前往 fridge 1</p></td></tr><tr><td><p>fridge 1 是关闭的。</p></td></tr><tr><td><p>\\(&gt;\\) 打开 fridge 1</p></td></tr><tr><td><p>你打开了 fridge 1。fridge 1 现在是打开的。在里面，你看到了 cup 3、egg 2、potato 3 和 potato 2。</p></td></tr><tr><td><p>\\(&gt;\\) 前往 diningtable 1</p></td></tr><tr><td>"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "fridge 1 是关闭的。</p></td></tr><tr><td><p>\\(&gt;\\) 打开 fridge 1</p></td></tr><tr><td><p>你打开了 fridge 1。fridge 1 现在是打开的。在里面，你看到了 cup 3、egg 2、potato 3 和 potato 2。</p></td></tr><tr><td><p>\\(&gt;\\) 前往 diningtable 1</p></td></tr><tr><td><p>在 diningtable 1 上，你看到了 apple 1、bread 1、butterknife 2、cup 2、fork 2、knife 2、knife 1、ladle 1、lettuce 1、mug 2、mug 1、pan 2、peppershaker 1、spatu"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "table 1 上，你看到了 apple 1、bread 1、butterknife 2、cup 2、fork 2、knife 2、knife 1、ladle 1、lettuce 1、mug 2、mug 1、pan 2、peppershaker 1、spatula 3、tomato 2 和 tomato 1。</p></td></tr><tr><td><p>\\(&gt;\\) 从 diningtable 1 上拿取 lettuce 1</p></td></tr><tr><td><p>你从 diningtable 1 上拿起了 lettuce 1。</p></td></tr><tr><td><p>\\(&gt;\\) 前往 sinkbasin 1</p></td></tr><tr><td><p>在 sinkbasin 1 上，你看到了"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "er 1、spatula 3、tomato 2 和 tomato 1。</p></td></tr><tr><td><p>\\(&gt;\\) 从 diningtable 1 上拿取 lettuce 1</p></td></tr><tr><td><p>你从 diningtable 1 上拿起了 lettuce 1。</p></td></tr><tr><td><p>\\(&gt;\\) 前往 sinkbasin 1</p></td></tr><tr><td><p>在 sinkbasin 1 上，你看到了 apple 2、ladle 2、spoon 1 和 tomato 3。</p></td></tr><tr><td><p>\\(&gt;\\) 使用 sinkbasin 1 清洗 lettuce 1</p></td></tr><tr><td><"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "ingtable 1 上拿起了 lettuce 1。</p></td></tr><tr><td><p>\\(&gt;\\) 前往 sinkbasin 1</p></td></tr><tr><td><p>在 sinkbasin 1 上，你看到了 apple 2、ladle 2、spoon 1 和 tomato 3。</p></td></tr><tr><td><p>\\(&gt;\\) 使用 sinkbasin 1 清洗 lettuce 1</p></td></tr><tr><td><p>你使用 sinkbasin 1 清洗了 lettuce 1。</p></td></tr><tr><td><p>\\(&gt;\\) 思考：现在我清洗了一棵生菜（1）。接下来，我需要将它放入/放到 diningtable 1 中/上。</p></td></tr"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "看到了 apple 2、ladle 2、spoon 1 和 tomato 3。</p></td></tr><tr><td><p>\\(&gt;\\) 使用 sinkbasin 1 清洗 lettuce 1</p></td></tr><tr><td><p>你使用 sinkbasin 1 清洗了 lettuce 1。</p></td></tr><tr><td><p>\\(&gt;\\) 思考：现在我清洗了一棵生菜（1）。接下来，我需要将它放入/放到 diningtable 1 中/上。</p></td></tr><tr><td><p>好的。</p></td></tr><tr><td><p>\\(&gt;\\) 前往 diningtable 1</p></td></tr><tr><td><p>在 diningtable 1 上，你看到了 app"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "r><tr><td><p>你使用 sinkbasin 1 清洗了 lettuce 1。</p></td></tr><tr><td><p>\\(&gt;\\) 思考：现在我清洗了一棵生菜（1）。接下来，我需要将它放入/放到 diningtable 1 中/上。</p></td></tr><tr><td><p>好的。</p></td></tr><tr><td><p>\\(&gt;\\) 前往 diningtable 1</p></td></tr><tr><td><p>在 diningtable 1 上，你看到了 apple 1、bread 1、butterknife 2、cup 2、fork 2、knife 2、knife 1、ladle 1、mug 2、mug 1、pan 2、peppershaker 1、spatula 3、tomat"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "p>在 diningtable 1 上，你看到了 apple 1、bread 1、butterknife 2、cup 2、fork 2、knife 2、knife 1、ladle 1、mug 2、mug 1、pan 2、peppershaker 1、spatula 3、tomato 2 和 tomato 1。</p></td></tr><tr><td><p>\\(&gt;\\) 将 lettuce 1 放入/放到 diningtable 1 中/上</p></td></tr><tr><td><p>你将 lettuce 1 放入/放到了 diningtable 1 中/上。</p></td></tr></table><p>表 8：ALFWorld 清洁任务中的 ReAct 提示。</p>\n<table><tbody><tr><td>"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>Shunyu Yao<br><sup>†</sup>致谢：本工作完成于 Google 实习期间。包含代码的项目页面：https://react-lm.github.io/。<br><br>单位：普林斯顿大学计算机科学系<br>电子邮箱：{shunyuy,karthikn}@princeton.edu<br><br>Jeffrey Zhao<br><br>单位：Google Research，Brain 团队<br>电子邮箱：{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com<br><br>Dian Yu<br><br>单位：Google Research，Brain 团队<br>电子邮箱：{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com<br><br>Nan Du<br><br>单位：Google Research，Brain 团队<br>电子邮箱：{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com<br><br>Izhak Shafran<br><br>单位：Google Research，Brain 团队<br>电子邮箱：{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com<br><br>Karthik Narasimhan<br><br>单位：普林斯顿大学计算机科学系<br>电子邮箱：{shunyuy,karthikn}@princeton.edu<br><br>Yuan Cao<br><br>单位：Google Research，Brain 团队<br>电子邮箱：{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>然而，由于语言空间 \\(\\mathcal{L}\\) 是无限的，在这种扩展动作空间中进行学习十分困难，并且需要强大的语言先验。在本文中，我们主要关注这样一种设置：使用少样本上下文示例提示一个冻结的大语言模型 PaLM-540B（Chowdhery 等，2022）<sup>1</sup>。1 我们在附录 A.1 中展示了一些 GPT-3（Brown 等，2020）的结果，其表现优于 PaLM-540B。该模型生成领域特定的动作和用于解决任务的自由形式语言思维（图 1（1d）、（2b））。每个上下文示例都是一条由人类产生的轨迹，其中包含为解决某个任务实例而采取的动作、进行的思考以及获得的环境观察（见附录 C）。对于以推理为主的任务（图 1（1）），我们交替生成思维和动作，使任务求解轨迹由多个“思维—动作—观察”步骤组成。相比之下，对于可能涉及大量动作的决策任务（图 1（2）），思维只需稀疏地出现在轨迹中最相关的位置，因此我们让语言模型自行决定思维和动作以异步方式出现的时机。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>对于 HotpotQA 和 FEVER，我们分别从训练集中随机选择 6 个和 3 个案例<sup>2</sup>。我们发现，增加示例数量并不能提升性能。我们手动编写 ReAct 格式的轨迹，将其作为提示中的少样本示例。与图 1(d) 类似，每条轨迹都由多个思考—动作—观察步骤组成（即密集思考），其中自由形式的思考被用于多种目的。具体而言，我们组合使用以下类型的思考：分解问题（“我需要搜索 x，找到 y，然后找到 z”）；从 Wikipedia 的观察结果中提取信息（“x 始于 1844 年”“该段落没有说明 x”）；进行常识推理（“x 不是 y，因此 z 应该是……”）或算术推理（“1844 &lt; 1989”）；指导搜索查询的改写（“也许我可以改为搜索/查找 x”）；以及综合得出最终答案（“……所以答案是 x”）。更多细节参见附录 C。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>正如第 3.3 节将详细说明的那样，我们观察到，ReAct 所展示的问题求解过程更符合事实且更有依据，而 CoT 在构建推理结构方面更准确，却很容易受到虚构事实或虚构思考的影响。因此，我们提出将 ReAct 与 CoT-SC 结合，并让模型依据以下启发式规则决定何时切换到另一种方法：<br>A) ReAct \\(\\to\\) CoT-SC：当 ReAct 未能在给定步数内返回答案时，回退至 CoT-SC。我们为 HotpotQA 和 FEVER 分别设置 7 步和 5 步，因为我们发现，增加步数并不能提升 ReAct 的性能<sup>3</sup>。在最终答案正确的所有轨迹中，HotpotQA 上恰好使用 7 步的轨迹和 FEVER 上恰好使用 5 步的轨迹分别仅占 0.84% 和 1.33%。<br>B) CoT-SC \\(\\to\\) ReAct：当 \\(n\\) 个 CoT-SC 样本中的多数答案出现次数少于 \\(n/2\\) 次时（即模型的内部知识可能不足以自信地支持该任务），回退至 ReAct。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<th>提示方法<sup>4</sup><br>4<br>在 Wang et al. (2022b) 中，Standard、CoT 和 CoT-SC 的 HotpotQA EM 分别为 27.1、28.9 和 33.8。</th>"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<td>监督式 SoTA<sup>5</sup><br>5<br>（Zhu et al., 2021；Lewis et al., 2020）</td>"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<p>B）虽然交错安排推理、行动和观察步骤提高了 ReAct 的事实依据性与可信度，但这种结构约束也降低了其构建推理步骤时的灵活性，因而导致其推理错误率高于 CoT。我们注意到，ReAct 存在一种常见的特有错误模式：模型会反复生成先前的思考和行动。我们将其归入“推理错误”，因为模型未能推断出下一步应采取的适当行动，也未能跳出循环<sup>6</sup><br>6<br>我们怀疑这可能是由次优的贪心解码过程造成的；未来采用更好的解码方法（例如束搜索）或许有助于解决这一问题。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<p>ALFWorld（Shridhar 等，2020b）（图 1(2)）是一款与具身 ALFRED 基准（Shridhar 等，2020a）相对应的合成文本游戏。它包含 6 种任务类型，智能体需要通过文本动作（例如，前往咖啡桌 1、拿起纸张 2、使用台灯 1）在模拟家庭环境中导航并与之交互，从而实现一个高层目标（例如，在台灯下查看纸张）。一个任务实例可能包含 50 多个位置，即使采用专家策略也需要 50 多个步骤才能解决，因此，这对智能体规划并跟踪子目标以及进行系统性探索（例如，逐一检查所有书桌以寻找台灯）的能力提出了挑战。特别是，ALFWorld 内置的一项挑战是需要判断常见家居物品可能出现的位置（例如，台灯很可能位于书桌、搁架或梳妆台上），这使得该环境非常适合 LLM 利用其预训练所得的常识知识。为了提示 ReAct，我们针对每种任务类型从训练集中随机标注三条轨迹，其中每条轨迹都包含稀疏的思考，用于：(1) 分解目标；(2) 跟踪子目标的完成情况；(3) 确定下一个子目标；以及 (4) 运用常识推理应在何处寻找对象以及应如何处理它。我们在附录 C.4 中展示了用于 ALFWorld 的提示。按照 Shridhar 等（2020b）的方法，我们在特定任务设置下使用 134 个未见过的评估游戏进行评估。为检验稳健性，对于每种任务类型，我们从标注的 3 条轨迹中选取 2 条，并通过其每种排列方式构造 6 个提示。Act 提示使用相同的轨迹构造，但不包含思考——由于任务实例是从训练集中随机选取的，因此这种做法既不偏向 ReAct，也不偏向 Act，并提供了公平且受控的比较，以检验稀疏思考的重要性。对于基线，我们采用 BUTLER（Shridhar 等，2020b），这是一种模仿学习智能体，针对每种任务类型使用 \\(10^{5}\\) 条专家轨迹进行训练<sup>7</sup> 7。Micheli &amp; Fleuret（2021）在 3553 个任务实例上微调了 GPT-2 模型，取得了远优于 BUTLER 的性能，但由于该模型在所有任务类型上进行了训练，因此未将其纳入基线。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "g",
+      "html": "<sub>g</sub>",
+      "context": "<td>BUTLER<sub>g</sub>（8 次中的最佳结果）</td>"
+    },
+    {
+      "tag": "SUB",
+      "value": "g",
+      "html": "<sub>g</sub>",
+      "context": "<p>表 3：ALFWorld 各任务的成功率（%）。BUTLER 和 BUTLER<sub>g</sub> 的结果来自 Shridhar 等人（2020b）的表 4。除 BUTLER 使用束搜索外，所有方法均使用贪心解码。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "8",
+      "html": "<sup>8</sup>",
+      "context": "<p>LLM 的强大能力使其能够执行语言生成以外的任务，而将 LLM 用作决策策略模型也日益流行，尤其是在交互式环境中。WebGPT（Nakano et al., 2021）使用语言模型与网页浏览器交互、浏览网页，并从 ELI5（Fan et al., 2019）中推断复杂问题的答案。与 ReAct 相比，WebGPT 并未显式建模思考和推理过程，而是依赖成本高昂的人类反馈来进行强化学习。在对话建模领域，BlenderBot（Shuster et al., 2022b）和 Sparrow（Glaese et al., 2022）等聊天机器人，以及 SimpleTOD（Hosseini-Asl et al., 2020）等任务导向型对话系统，也训练语言模型对 API 调用作出决策。与 ReAct 不同，它们同样没有显式考虑推理过程，并且还依赖成本高昂的数据集和人类反馈收集来进行策略学习。相比之下，ReAct 能够以成本低得多的方式学习策略，因为其决策过程只需要用语言描述推理过程。<sup>8</sup>8 人类反馈也可以作为补充以相互配合的方式纳入其中，但我们将其留待未来研究。</p>"
+    }
+  ],
+  "headings": [
+    "1 引言",
+    "2 ReAct：协同推理与行动",
+    "3 知识密集型推理任务",
+    "3.1 设置",
+    "3.2 方法",
+    "3.3 结果与观察",
+    "4 决策任务",
+    "5 相关工作",
+    "6 结论",
+    "致谢",
+    "可复现性声明",
+    "伦理声明",
+    "参考文献",
+    "附录 A 补充结果",
+    "A.1 GPT-3 实验",
+    "A.2 ReAct 在 HotpotQA 上获取最新知识",
+    "A.3 AlfWorld 中人在回路的行为纠正",
+    "附录 B 实验细节",
+    "B.1 HotpotQA 微调细节",
+    "B.2 AlfWorld 的 IM 风格细节",
+    "附录 C 提示",
+    "C.1 HotpotQA",
+    "C.2 FEVER",
+    "C.3 Webshop",
+    "C.4 ALFWorld",
+    "附录 D 轨迹",
+    "D.1 FEVER 轨迹",
+    "D.2 ALFWorld 轨迹",
+    "D.2.1 ReAct 轨迹",
+    "D.2.2 Act 轨迹",
+    "D.2.3 ReAct-IM 轨迹",
+    "D.3 Webshop 轨迹",
+    "附录 E 更多分析",
+    "E.1 成功与失败模式分析"
+  ],
+  "images": [
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/teaser-new.svg",
+      "alt": "Figure 1: (1) Comparison of 4 prompting methods, (a) Standard, (b) Chain-of-thought (CoT, Reason Only), (c) Act-only, and (d) ReAct (Reason+Act), solving a HotpotQA (Yang et al., 2018) question. (2) Comparison of (a) Act-only and (b) ReAct prompting to solve an AlfWorld (Shridhar et al., 2020b) game. In both domains, we omit in-context examples in the prompt, and only show task solving trajectories generated by the model (Act, Thought) and the environment (Obs)."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/cots_scale.svg",
+      "alt": "Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/fever_cots_scale.svg",
+      "alt": "Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/hotpot_finetune.svg",
+      "alt": "Figure 3: Scaling results for prompting and finetuning on HotPotQA with ReAct (ours) and baselines."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/date.svg",
+      "alt": "Figure 4: Another example HotpotQA question, where the original label is outdated. Only ReAct is able to obtain the up-to-date answer thanks to real-world web interaction plus reasoning."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/human_edit.svg",
+      "alt": "Figure 5: A human-in-the-loop behavior correction example with ReAct in AlfWorld. (a) ReAct trajectory fails due to a hallucinating thought (Act 17). (b) By a human simply editing two thoughts (Act 17, 23), the ReAct trajectory produces desirable reasoning traces and actions and succeeds."
+    }
+  ]
+}

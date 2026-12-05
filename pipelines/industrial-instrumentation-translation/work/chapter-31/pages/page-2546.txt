@@ -1,0 +1,46 @@
+31.3. RATIO CONTROL                                                                                2519
+
+    This is an endothermic chemical reaction, which means a net input of energy is required to make
+it happen. Typically, the hydrocarbon gas and steam are mixed together in a heated environment
+in the presence of a catalyst (to reduce the activation energy requirements of the reaction). This
+usually takes the form of catalyst-packed metal tubes inside a gas-fired furnace. It is important to
+control the proportion of gas to steam flow into this process. Too much hydrocarbon gas, and the
+result will be “coking” (solid hydrocarbon deposits) inside the heated tubes and on the surface of
+the catalyst beads, decreasing the efficiency of the process over time. Too much steam and the result
+is wasted energy as unreacted steam simply passes through the heater tubes, absorbing heat and
+carrying it away from the catalyst where it would otherwise do useful work.
+    One way to achieve the proper ratio of hydrocarbon gas to steam flow is to install a normal flow
+control loop on one of these two reactant feed lines, then use that process variable (flow) signal as a
+setpoint to a flow controller installed on the other reactant feed line. This way, the second controller
+will maintain a proper balance of flow to proportionately match the flow rate of the other reactant.
+An example P&ID is shown here, where the methane gas flow rate establishes the setpoint for steam
+flow control:
+
+
+
+
+             FY                             SP
+
+
+              k                    PV
+                                         FC
+                                            Output
+                           FT
+                                                                                            H2 and
+                                                                        Furnace              CO2
+        Steam
+
+
+
+
+      Methane
+
+                                                                        Catalyst-filled tubes
+                           FT
+                                            Output
+                                   PV
+                                         FC          SP
+
+
+
+   Note how the methane gas flow transmitter signal goes both to the methane flow controller

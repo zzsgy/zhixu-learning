@@ -1,0 +1,26 @@
+2480                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+30.5.1     Tuning a “generic” process
+Ziegler-Nichols open-loop tuning procedure
+The first process tuned in simulation was a “generic” process, unspecific in its nature or application.
+Performing an open-loop test (two 10% output step-changes made in manual mode, both increasing)
+on this process resulted in the following behavior:
+
+
+
+
+   From the trend, we can see that this process is self-regulating, with multiple lags and some dead
+time. The reaction rate (R) is 20% over 15 minutes, or 1.333 percent per minute. Dead time (L)
+appears to be approximately 2 minutes. Following the Ziegler-Nichols recommendations for PID
+tuning based on these process characteristics (also including the 10% step-change magnitude ∆m):
+
+                                          ∆m            10%
+                               Kp = 1.2      = 1.2     20%
+                                                                    = 4.5
+                                          RL                2 min
+                                                     15 min
+
+                                    τi = 2L = (2)(2 min) = 4 min
+
+
+                                  τd = 0.5L = (0.5)(2 min) = 1 min

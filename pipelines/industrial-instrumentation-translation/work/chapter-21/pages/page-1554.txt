@@ -1,0 +1,53 @@
+21.3. THERMISTORS AND RESISTANCE TEMPERATURE DETECTORS (RTDS)                                                        1527
+
+to compensate for wire resistance. The voltmeters shown in the four-wire and three-wire diagrams
+serve only to illustrate the basic concepts, not to showcase practical instrument designs.
+    A practical electronic circuit for a 3-wire RTD sensor is shown here (differential voltages shown
+in blue, ground-referenced voltages shown in red):
+
+
+                                                                            Verror + VRTD + Verror
+                             white
+                                                    Rwire = 1 Ω   A
+                               excitation current
+
+                                                       Verror            100 kΩ           100 kΩ
+
+
+                                                                           Verror             Verror
+                                                                                          −
+                            white
+                                                    Rwire = 1 Ω       VRTD + Verror                          VRTD
+                                                                                          +
+                                                                  B                            Voltmeter
+                                                      0 mV            VRTD + Verror
+      RTD                                                                                                  Current
+                               VRTD
+ Rref = 100 Ω                                                                                               source
+                               excitation current   Rwire = 1 Ω
+                                red
+
+                                                       Verror
+
+
+    Note that the voltage appearing at point B with reference to ground is the RTD’s voltage plus
+the voltage dropped by the lower current-carrying wire: VRT D + Verror . It is this “error” voltage
+we must eliminate in order to achieve an accurate measurement of RTD voltage drop, essential for
+accurately inferring RTD temperature. The voltage appearing at point A is greater by the upper
+wire’s voltage drop (Verror + VRT D + Verror ) because that point spans one more wire resistance in
+the circuit than point B4 .
+    Like all negative-feedback operational amplifier circuits, the amplifier does its best to maintain
+the two input terminals at (nearly) the same voltage. Thus, the voltage at point B is duplicated
+at the inverting input terminal by the amplifier’s feedback action. From this we may see that the
+voltage drop across the left-hand 100 kΩ resistor is simply Verror : the potential difference between
+point A and point B. The feedback current driving through this resistor goes through the other 100
+kΩ feedback resistor equally, causing the same voltage drop to appear there (Verror ). We may see
+that the polarity of this second resistor’s voltage drop ends up subtracting that quantity from the
+voltage appearing at the inverting input terminal. The inverting terminal voltage (VRT D + Verror )
+minus the right-hand 100 kΩ resistor’s voltage drop (Verror ) is simply VRT D , and so the voltmeter
+registers the true RTD voltage drop without any wire resistance error.
+    Like the dual-voltmeter circuit shown previously, this amplified 3-wire RTD sensing circuit
+“assumes” the two current-carrying wires will have the exact same resistance and therefore drop
+   4 Note that the middle wire resistance is of no effect because it does not carry the RTD’s current. The amount of
+
+current entering or exiting an operational amplifier is assumed to be zero for all practical purposes.

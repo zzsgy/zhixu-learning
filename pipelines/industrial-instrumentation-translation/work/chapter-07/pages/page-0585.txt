@@ -1,0 +1,40 @@
+558                                                 CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+7.6      Instrument identification tags
+Up until this point, we have explored various types of instrumentation diagram, each one making
+reference to different instruments by lettered identifiers such as TT (Temperature Transmitter), PDT
+(Pressure Differential Transmitter), or FV (Flow Valve), without formally defining all the letters
+used to identify instruments. Part of the ISA 5.1 standard does exactly this, which is what we will
+now investigate.
+    Each instrument within an instrumented facility should have its own unique identifying tag
+consisting of a series of letters describing that instrument’s function, as well as a number identifying
+the particular loop it belongs to. An optional numerical prefix typically designates the larger area
+of the facility in which the loop resides, and an optional alphabetical suffix designates multiple
+instances of instruments within one loop.
+    For example, if we were to see an instrument bearing the tag FC-135, we would know it was a
+flow controller (FC) for loop number 135. In a large manufacturing facility with multiple processing
+“unit” areas, a tag such as this might be preceded by another number designating the unit area.
+For example, our hypothetical flow controller might be labeled 12-FC-135 (flow controller for loop
+#135, located in unit #12). If this loop happened to contain multiple controllers, we would need
+to distinguish them from each other by the use of suffix letters appended to the loop number (e.g.
+12-FC-135A, 12-FC-135B, 12-FC-135C).
+    Each and every instrument within a particular loop is first defined by the variable that loop seeks
+to sense or control, regardless of the physical construction of the instrument itself. Our hypothetical
+flow controller FC-135, for example, may be physically identical to the level controller in loop #72
+(LC-72), or to the temperature controller in loop #288 (TC-288). What makes FC-135 a flow
+controller is the fact that the transmitter sensing the main process variable measures flow. Likewise,
+the identifying tag for every other instrument within that loop5 must begin with the letter “F”
+as well. This includes the final control element as well: in a level control loop, the transmitter is
+identified as an “LT” even if the actual sensing element works on pressure (because the variable
+that the loop strives to sense or control is actually level, despite the fact that liquid level is being
+inferred from pressure), the controller is identified as an “LC”, and the control valve throttling fluid
+flow is identified as an “LV”: every instrument in that level-controlling loop serves to help control
+level, and so its primary function is to be a “level” instrument.
+
+
+
+
+   5 Exceptions do exist to this rule. For example, in a cascade or feedforward loop where multiple transmitters
+
+feed into one or more controllers, each transmitter is identified by the type of process variable it senses, and each
+controller’s identifying tag follows suit.

@@ -1,0 +1,39 @@
+2682                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+   The “trick” to using redundant transmitters is to have the system self-determine what the actual
+process value is in the event one or more of the redundant transmitters disagree with each other.
+Voting is the name given to this important function, and it often takes the form of signal selector
+functions:
+
+         Redundant transmitters
+
+
+
+                    H    L
+
+
+
+
+                                            Voting function             Output to control/
+                    H    L                                              shutdown system
+
+
+
+
+                    H    L
+
+
+
+
+    Multiple selection criteria are typically offered by “voting” modules, including high, low, average,
+and median. A “high” select voter would be suitable for applications where the dangerous condition
+is a large measured value, the voting module selecting the highest-valued transmitter signal in an
+effort to err on the side of safety. This would represent a 1oo3 safety redundancy (since only one
+transmitter out of the three would have to register beyond the high trip level in order to initiate
+the shutdown). A “low” select voter would, of course, be suitable for any application where the
+dangerous condition is a small measured value (once again providing a 1oo3 safety redundancy).
+    The “average” selection function merely calculates and outputs the mathematical average of all
+transmitter signals – a strategy prone to problems if one of the redundant transmitters happens to
+fail in the “safe” direction (thus skewing the average value away from the “dangerous” direction
+and thereby possibly causing the system to respond to an actual dangerous condition later than it
+should).

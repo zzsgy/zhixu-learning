@@ -1,0 +1,40 @@
+2706                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+   A partial list of criteria sufficient to initiate a reactor scram is shown here:
+   • Detected earthquake
+   • Reactor pressure high
+   • Reactor pressure low
+   • Reactor water level low (BWR only)
+   • Reactor differential temperature high
+   • Main steam isolation valve shut
+   • Detected high radioactivity in coolant loop
+   • Detected high radioactivity in containment building
+   • Manual shutdown switch(es)
+   • Control system power loss
+   • Core neutron flux high
+   • Core neutron flux rate-of-change (period) high
+    The last two criteria bear further explanation. Since each fission event (the “splitting” of one
+fuel atom’s nucleus by an absorbed neutron) results in a definite amount of thermal energy release
+and also a definite number of additional neutrons released, the number of neutrons detected in the
+reactor core at any given moment is an approximate indication of the core’s thermal power as well
+as its reactivity. Neutron radiation flux measurement is therefore a fundamental process variable
+for fission reactor control, and also for safety shutdown. If sensors detect an excessive neutron flux,
+the reactor should be “scrammed” to avoid damage due to overheating. Likewise, if sensors detect
+a neutron flux level that is rising at an excessive rate, it indicates the possibility of a runaway
+chain-reaction which should also initiate a reactor “scram.”
+    In keeping with the high level of reliability and emphasis on safety for nuclear reactor shutdown
+controls, a common redundant strategy for sensors and logic is two-out-of-four, or 2oo4. A contact
+logic diagram showing a 2oo4 configuration appears here:
+
+                      2oo4 redundant logic for reactor scram systems
+
+                                A                          B                  C
+
+
+
+                       B        C        D             C        D             D
+
+
+
+                          Any two contacts (A, B, C, or D) opening
+                     will interrupt power flow and "scram" the reactor

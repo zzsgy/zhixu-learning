@@ -1,0 +1,54 @@
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                                                    2547
+
+    This new function will add a dead time of 55 seconds to the feedforward signal before it enters the
+summer, thus delaying the lime feed rate’s response to feedforward effect by just the right amount
+of time such that any lime feed rate changes called for by feedforward action will arrive at the vessel
+simultaneously with the changed flocculant feed rate:
+
+
+
+                        Flocculant                                                           Lime
+                   Screw conveyor                                                           Screw conveyor
+       Motor                        τ0 = 60 seconds                     τ0 = 5 seconds                          Motor
+
+
+
+                Motor                Belt conveyor                          Belt conveyor               Motor
+
+
+                                                              Motor                                                     Σ
+               Raw water
+                influent                                                                      AIC                AY
+
+
+      HIC
+
+                                                                                                                    55 seconds
+                                                                                                                        dead
+                                                                                            pH                          time
+
+
+
+                                                                                   AT                            AY
+                                                      Mixing agitator
+
+                                    Gain+Bias                                    Pre-treated
+                                                                                   effluent
+                         HY
+
+
+    Adding time-based functions to a control system in order to equalize inherently unequal time
+delays in the physical process is called dynamic compensation. It is important to note that dynamic
+compensation cannot make physically unequal time lags equal – all it does is modify the feedforward
+system so that signal’s effect arrives at the right time to compensate the load. In simple terms, we
+can only use dynamic compensation to modify the FCE’s behavior, not the process behavior. Here,
+there is absolutely nothing the feedforward system can do to speed up the slower flocculant belt,
+so instead we chose to slow down the feedforward manipulation of lime flow to make it match the
+flocculant flow.
+    Note how the feedback pH controller’s loop was purposely spared the effects of the added dead
+time function, by placing the function outside of that controller’s feedback loop. This is important,
+as dead time in any form is the bane of feedback control. The more dead time within a feedback loop,
+the easier that loop will tend to oscillate. By strategically placing the dead time function before the
+summing relay rather than after (between the summer and the lime screw conveyor motor drive),
+the feedback control system still achieves minimum response time while only the feedforward signal
+gets delayed.

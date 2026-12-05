@@ -1,0 +1,46 @@
+1552                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+   A modern technique for reference junction compensation more suitable to digital transmitter
+designs is called software compensation:
+
+
+                  Compensating for the effects of J2
+                 using a second input channel to sense
+                  ambient temperature and correcting
+                    mathematically in the computer
+                                         Junction Copper                                Display
+                                            J2
+                                                             Vinput    ADC
+                                                              Copper
+                                                                             µP
+                                                         RTD or
+ Junction                                              thermistor
+
+    J1                                                                                       4-20 mA
+                                                                       ADC          DAC       output
+
+
+
+
+    Instead of canceling the effect of the reference junction electrically, we cancel the effect
+arithmetically inside the microprocessor-based transmitter. In other words, we let the receiving
+analog-digital converter circuit see the difference in voltage between the measurement and reference
+junctions (Vinput = VJ1 − VJ2 ), but then after digitizing this voltage measurement we have the
+microprocessor add the equivalent voltage value corresponding to the ambient temperature sensed
+by the RTD or thermistor (Vrjc ):
+
+                                 Compensated total = Vinput + Vrjc
+
+
+                              Compensated total = (VJ1 − VJ2 ) + Vrjc
+   Since we know the calculated value of Vrjc should be equal to the real reference junction voltage
+(VJ2 ), the result of this digital addition should be a compensated total equal only to the measurement
+junction voltage VJ1 :
+
+                               Compensated total = VJ1 − VJ2 + Vrjc
+
+
+                                    Compensated total = VJ1 + 0
+
+
+                                      Compensated total = VJ1

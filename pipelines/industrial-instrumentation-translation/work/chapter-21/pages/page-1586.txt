@@ -1,0 +1,47 @@
+21.4. THERMOCOUPLES                                                                                          1559
+
+   Now, we disconnect the thermocouple from the temperature transmitter and short-circuit the
+transmitter’s input:
+
+
+                                                   Jumper             4-20 mA cable
+                                                     wire Transmitter               Indicator
+                                                                   Z S
+
+
+                                   Extension wire
+          Head
+
+
+                     Yel     Red
+                                                      Ambient temp. = 68 oF
+    Type K
+ thermocouple
+(Yellow + Red
+    wires)
+
+
+
+
+                      780 oF
+
+    With the input short-circuited, the transmitter “sees” no voltage at all from the thermocouple
+circuit. There is no measurement junction nor a reference junction to compensate for, just a
+piece of wire making both input terminals electrically common. This means the reference junction
+compensation inside the transmitter no longer performs a useful function. However, the transmitter
+does not “know” it is no longer connected to the thermocouple, so the compensation keeps on working
+even though it has nothing to compensate for. Recall the voltage equation relating measurement,
+reference, and compensation voltages in a hardware-compensated thermocouple instrument:
+
+                                          Vmeter = VJ1 − VJ2 + Vrjc
+    Disconnecting the thermocouple wire and connecting a shorting jumper to the instrument
+eliminates the VJ1 and VJ2 terms, leaving only the compensation voltage to be read by the meter18 :
+
+                                               Vmeter = 0 + Vrjc
+
+                                                 Vmeter = Vrjc
+  18 The effect will be exactly the same for an instrument with software compensation rather than hardware
+
+compensation. With software compensation, there is no literal Vrjc voltage source, but the equivalent millivolt
+value is digitally added to the zero input measured at the thermocouple connection terminals, resulting in the same
+effect of measuring ambient temperature.

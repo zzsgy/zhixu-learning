@@ -1,0 +1,46 @@
+12.3. LOGIC PROGRAMMING                                                                                      799
+
+   The following table shows a partial memory map for an Allen-Bradley SLC 500 PLC11 :
+
+                    File number             File type           Logical address range
+                           0              Output image                O:0 to O:30
+                           1               Input image                I:0 to I:30
+                           2                  Status                  S:0 to S:n
+                           3                  Binary                B3:0 to B3:255
+                           4                  Timers                T4:0 to T4:255
+                           5                 Counters               C5:0 to C5:255
+                           6                 Control                R6:0 to R6:255
+                           7                  Integer               N7:0 to N7:255
+                           8              Floating-point            F8:0 to F8:255
+                           9                 Network                x9:0 to x9:255
+                    10 through 255         User defined           x10:0 to x255:255
+
+     Note that Allen-Bradley’s use of the word “file” differs from personal computer parlance. In
+the SLC 500 controller, a “file” is a block of random-access memory used to store a particular
+type of data. By contrast, a “file” in a personal computer is a contiguous collection of data bits
+with collective meaning (e.g. a word processing file or a spreadsheet file), usually stored on the
+computer’s hard disk drive. Within each of the Allen-Bradley PLC’s “files” are multiple “elements,”
+each element consisting of a set of bits (8, 16, 24, or 32) representing data. Elements are addressed
+by number following the colon after the file designator, and individual bits within each element
+addressed by a number following a slash mark. For example, the first bit (bit 0) of the second
+element in file 3 (Binary) would be addressed as B3:2/0.
+     In Allen-Bradley PLCs such as the SLC 500 and PLC-5 models, files 0, 1, and 2 are exclusively
+reserved for discrete outputs, discrete inputs, and status bits, respectively. Thus, the letter
+designators O, I, and S (file types) are redundant to the numbers 0, 1, and 2 (file numbers). Other
+file types such as B (binary), T (timers), C (counters), and others have their own default file numbers
+(3, 4, and 5, respectively), but may also be used in some of the user-defined file numbers (10 and
+above). For example, file 7 in an Allen-Bradley controller is reserved for data of the “integer” type
+(N), but integer data may also be stored in any file numbered 10 or greater at the user’s discretion.
+Thus, file numbers and file type letters for data types other than output (O), input (I), and status
+(S) always appear together. You would not typically see an integer word addressed as N:30 (integer
+word 30 in the PLC’s memory) for example, but rather as N7:30 (integer word 30 in file 7 of the
+PLC’s memory) to distinguish it from other integer word 30’s that may exist in other files of the
+PLC’s memory.
+
+
+
+
+  11 Also called the data table, this map shows the addressing of memory areas reserved for programs entered by
+
+the user. Other areas of memory exist within the SLC 500 processor, but these other areas are inaccessible to the
+technician writing PLC programs.

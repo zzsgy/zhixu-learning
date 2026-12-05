@@ -1,0 +1,38 @@
+31.2. CASCADE CONTROL                                                                              2513
+
+    Here with servomechanisms we see how cascading not only has the effect of “shielding” certain
+load variables from the master controller’s view, but it also simplifies the dynamic characteristics
+of the process from that same point of view. Instead of the position controller having to regulate
+an inherently “runaway” process, it now sees the process as having an “integrating” characteristic,
+since any constant output signal from the position controller results in the platform holding to a
+constant velocity (i.e. platform position will change at a constant rate over time, rather than at an
+accelerating rate).
+
+     A necessary step in implementing cascade control is to ensure the secondary (“slave”) controller
+is well-tuned before any attempt is made to tune the primary (“master”) controller. Just a moment’s
+thought is all that is needed to understand why this precedence in tuning must be: it is a simple
+matter of dependence. The slave controller does not depend on good tuning in the master controller
+in order to control the slave loop. If the master controller were placed in manual (effectively turning
+off its automatic response), the slave controller would simply control to a constant setpoint. However,
+the master controller most definitely depends on the slave controller being well-tuned in order to
+fulfill the master’s “expectations.” If the slave controller were placed in manual mode, the master
+controller would not be able to exert any control over its process variable whatsoever. Clearly
+then, the slave controller’s response is essential to the master controller being able to control its
+process variable, therefore the slave controller should be tuned first when initially commissioning or
+optimizing a cascade control system.
+
+    Just like supervisory control systems where a process controller receives a “remote” setpoint
+signal from some other system, the secondary (“slave”) controller in a cascade system typically has
+three different operating modes:
+
+   • Manual mode: Controller takes no automatic action. Output value set by human operator.
+
+   • Automatic mode: Controller automatically adjusts its output to try to keep PV = SP.
+     Setpoint value set “locally” by human operator.
+   • Cascade mode: Controller automatically adjusts its output to try to keep PV = SP. Setpoint
+     value set “remotely” by primary (master) controller.
+
+    This means it is possible to defeat a cascade control system by placing the secondary controller
+in the wrong mode (automatic) just as it is possible to defeat any control system by placing the
+controller in manual mode. If a controller is “slaved” to another controller, it must be left in cascade
+mode in order for the control strategy to function as designed.

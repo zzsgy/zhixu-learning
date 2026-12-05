@@ -1,0 +1,2394 @@
+=== SOURCE_PDF_PAGE 2808 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                 2781
+
+
+
+Example: sensing valve position
+
+For our first example we will consider a scenario where we wish to have a computer sense the stem
+
+position of a control valve. A linear potentiometer coupled to the valve stem will provide us with
+
+a suitable sensor to convert the valve stem’s position into an electrical signal the computer can
+
+measure with appropriate analog I/O hardware:
+
+
+
+
+
+
+
+
+
+                                                     10 kΩ potentiometer
+
+                                                      with wiper coupled
+
+                                                      to the valve stem
+
+
+
+
+
+
+
+
+
+   This potentiometer may be used as one-half of a voltage divider network, with a constant-voltage
+
+power supply for the source, and a fixed resistor across which the computer’s analog I/O can read
+
+a voltage drop. As valve stem position changes, the potentiometer’s resistance in this circuit will
+
+change, thereby changing the voltage seen by the analog input module connected to the computer:
+
+
+
+
+
+
+
+
+
+                                                      10 kΩ potentiometer
+
+                                                       with wiper coupled
+
+                                                       to the valve stem
+
+
+
+
+
+
+
+
+
+                                                                             + V
+
+                                                                             −
+
+                     Valve position =
+
+                      ??? % open
+
+
+
+
+
+
+
+
+
+                                                            2.2 kΩ
+
+               Computer
+
+                             Analog input
+
+                               module
+
+=== SOURCE_PDF_PAGE 2809 ===
+2782                   CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+    The problem we are now faced with is this: how do we program the computer to display the
+
+valve stem’s position in percent (on a 0% to 100% range), when all it directly senses from the circuit
+
+is a varying DC voltage? It certainly would not be helpful to have the computer display the raw
+
+signal in units of volts. What we need is a mathematical formula to translate that sensed voltage
+
+drop across the 2200 ohm resistor into a percentage value representing valve stem position.
+
+
+
+    Our first step needs to be identifying all the relevant mathematical formulae in this problem.
+
+Since the computer is sensing the voltage drop across one of two resistors in a series circuit, it would
+
+appear the voltage divider formula is relevant here (relating source voltage and circuit resistances
+
+to voltage drops):
+
+                                                            
+
+                                                        R
+
+                                       V = Vsource
+
+                                                      Rtotal
+
+    We also need to somehow relate the valve’s stem position (we’ll use x to represent the per unit
+
+value of valve opening) to the resistance of the potentiometer. If 0% stem position (i.e. x = 0, valve
+
+fully closed) drives the potentiometer wiper fully down and 100% stem position (i.e. x = 1, valve
+
+fully open) drives the wiper fully up, the potentiometer’s resistance in this circuit should be a simple
+
+proportion of its full 10000 ohm value:
+
+
+
+                                            Rpot = 10000x
+
+   Now that we have a formula relating valve stem position to electrical resistance, and another
+
+formula relating electrical resistance to voltage drop, we are ready to link these two formulae together
+
+and derive a function expressing voltage drop as a function of valve stem position.
+
+
+
+     A useful strategy for identifying how multiple formulae link together is to “mark up” those
+
+formulae on paper to show how their variables relate to the given information as well as to each
+
+other. A standard I find easy to remember and apply is to draw a circle around the variable I’m
+
+need to solve the value of, and to draw a square or a rectangle around any variables whose values
+
+are given. To begin this process, I will write both the voltage divider and potentiometer proportion
+
+formulae near each other, then circle x (valve stem position, per unit) as the variable I need to solve
+
+for:
+
+
+
+                                           Rpot = 10000 x
+
+
+
+    Of course, a basic rule of algebra is that for any one formula it is only possible to solve for the
+
+value of one variable. This means all other quantities in a formula must be known in order to solve
+
+for that one variable. In the Rpot formula we have x which we’re trying to solve the value of, the
+
+full-scale resistance value of 10000 ohms which is given to us in the problem, and the potentiometer’s
+
+manifested resistance value in the circuit (Rpot ). Since 10000 is a constant, the only other piece of
+
+information we need in this formula to solve for x is the resistance value Rpot . The fact that the
+
+variable Rpot remains unmarked makes this point clear: Rpot is the missing piece of the puzzle to
+
+solve for x.
+
+=== SOURCE_PDF_PAGE 2810 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                        2783
+
+
+
+    At this juncture we look to the other formula on hand to see if any of its variables will provide
+
+us this missing information. Here, it should be clear we need to find out where Rpot might fit in the
+
+voltage divider formula. The R variable in the numerator of the fraction in this formula refers to
+
+the resistance across which we are measuring the voltage drop V . In this case, R must be the 2200
+
+ohm fixed resistor, so we will enclose R in a square to represent the fact we know its value. Since
+
+the power supply’s voltage is constant, we may also enclose Vsource in a rectangle to show that value
+
+will be available to us:
+
+
+
+
+
+                                Power supply
+
+                                  voltage
+
+
+
+                                             2200
+
+
+
+
+
+                                               R                   What we are trying to find
+
+     Rpot = 10000 x           V = Vsource
+
+                                              Rtotal               What we already know
+
+
+
+    The only other resistance variable in the voltage divider formula is Rtotal , which refers to the
+
+total resistance of the series-connected resistors in a voltage divider circuit. This particular circuit
+
+has two resistors: the 2200 ohm fixed resistor and the potentiometer. We know that total resistance
+
+in a two-resistor series circuit is the sum of those two resistors’ individual values (Rtotal = R1 + R2 ),
+
+we we will write this as a third formula in our collection, with R1 being the 2200 ohm fixed resistor
+
+and R2 being the potentiometer’s resistance:
+
+
+
+
+
+                                Power supply
+
+                                  voltage
+
+
+
+                                             2200
+
+
+
+
+
+                                               R                   What we are trying to find
+
+     Rpot = 10000 x           V = Vsource
+
+                                              Rtotal               What we already know
+
+
+
+
+
+                                Rtotal = 2200 + Rpot
+
+=== SOURCE_PDF_PAGE 2811 ===
+2784                    CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+    Now we are ready to link these formulae together. Recall how we needed to find the value of Rpot
+
+in the potentiometer’s formula before we could calculate the value of x (valve stem position). Note
+
+how the Rtotal formula relates that potentiometer resistance value to the other resistances in the
+
+circuit. This means the total resistance formula can provide us the value of Rpot we need to solve
+
+for x. We will draw a circle around Rpot in the total resistance formula reminding us we need that
+
+value, then show a link between this and the potentiometer formula by drawing an arrow extending
+
+from one to the other:
+
+
+
+
+
+                               Power supply
+
+                                 voltage
+
+
+
+                                            2200
+
+
+
+
+
+                                             R                   What we are trying to find
+
+       Rpot = 10000 x         V = Vsource
+
+                                            Rtotal               What we already know
+
+
+
+
+
+                               Rtotal = 2200 + Rpot
+
+
+
+
+
+
+
+   So far, this markup tells us Rpot is the missing puzzle piece to calculate x, and that Rtotal is the
+
+missing puzzle piece to calculate Rpot .
+
+
+
+   Looking at our three formulae, we see that the voltage divider formula is able to provide us with
+
+the value of Rtotal which we need to calculate Rpot which we need to calculate x. We will circle
+
+Rtotal in the voltage divider formula and draw another arrow showing the link:
+
+
+
+
+
+                               Power supply
+
+                                 voltage
+
+                                            2200
+
+
+
+
+
+                                             R                   What we are trying to find
+
+       Rpot = 10000 x         V = Vsource
+
+                                            Rtotal               What we already know
+
+
+
+
+
+                               Rtotal = 2200 + Rpot
+
+=== SOURCE_PDF_PAGE 2812 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                     2785
+
+
+
+   The only variable unmarked and unlinked now is V , which is the voltage sensed by the computer’s
+
+analog input module. This is now the one independent variable which will tell us the position of the
+
+valve stem (x).
+
+
+
+   Each arrow linking formulae together shows us where one formula will be substituted for a variable
+
+in another formula. The only thing we must do now prior to this substitution is algebraically
+
+manipulate each formula to solve for the one circled variable within it. I will skip these algebraic
+
+steps for brevity, and simply re-write the three formulae in manipulated form:
+
+
+
+
+
+                                    Power supply
+
+                                      voltage
+
+
+
+
+
+
+
+
+
+             Rpot                         Vsource 2200               What we are trying to find
+
+      x=                       Rtotal =
+
+           10000                               V                     What we already know
+
+
+
+
+
+                                Rpot = Rtotal - 2200
+
+
+
+    The logic chain of dependency linking these three formulae together is now crystal-clear: we
+
+begin with a measured voltage drop value of V to give us the value of Rtotal , which then plugs
+
+into the total resistance formula to give us the potentiometer’s value Rpot , which then plugs into
+
+the potentiometer formula to give us valve stem position (x) as a per unit value. The algebraic
+
+substitutions are shown here:
+
+                                                    pot  R
+
+   Substituting Rtotal − 2200 for Rpot in the x = 10000 formula:
+
+                                                   Rtotal − 2200
+
+                                           x=
+
+                                                       10000
+
+
+
+   Substituting Vsource
+
+                     V
+
+                        2200
+
+                             for Rtotal in the x = Rtotal −2200
+
+                                                      10000     formula:
+
+                                               Vsource 2200
+
+                                                    V       − 2200
+
+                                          x=
+
+                                            10000
+
+    This final formula can now be programmed into the computer, telling the computer how to
+
+calculate x as a function of V .
+
+=== SOURCE_PDF_PAGE 2813 ===
+2786                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+   To summarize this problem-solving strategy:
+
+
+
+  1. Begin by writing every formula you can think of relevant to the problem at hand.
+
+
+
+  2. Identify the final value you’re trying to solve for, and circle it.
+
+
+
+  3. Identify all given values, and show them by drawing squares or rectangles around those
+
+     variables.
+
+
+
+  4. Identify any and all “missing puzzle pieces” in the formula with the circled variable.
+
+
+
+  5. If there is another formula containing a “missing puzzle piece,” circle that variable and draw
+
+     an arrow linking it to the previous formula, then identify any and all “missing puzzle pieces”
+
+     needed to solve for that variable. There should only be one circled variable per formula.
+
+
+
+  6. Repeat the previous step as often as needed until there are no missing pieces left.
+
+
+
+  7. Algebraically manipulate all formulae to solve for their circled variables.
+
+  8. Algebraically substitute all variables as shown by the arrows.
+
+=== SOURCE_PDF_PAGE 2814 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                 2787
+
+
+
+Example: gas pressure inside a cylinder
+
+Let’s apply this technique to a practical problem related to engine and compressor mechanisms –
+
+how to determine the amount of gas pressure generated inside a cylinder when a piston is moved to
+
+compress the gas, given the distance of the piston’s motion (x):
+
+
+
+                                                      pressure
+
+                                                       gauge
+
+
+
+                                          cylinder
+
+                           piston
+
+
+
+                                                     (gas)
+
+
+
+                                                       x
+
+
+
+    Compression is nothing more than a forced reduction in volume, and so a good first step for us
+
+to take is to recall any mathematical formulae relating pressure and volume for a confined gas. In
+
+this case, the Ideal Gas Law is our clear choice, describing the relationship between gas pressure,
+
+volume, temperature, and the molar gas quantity inside any enclosed volume:
+
+
+
+                                           P V = nRT
+
+Where,
+
+  P = Absolute pressure (atmospheres)
+
+  V = Volume (liters)
+
+  n = Gas quantity (moles)
+
+  R = Universal gas constant (0.0821 L · atm / mol · K)
+
+  T = Absolute temperature (K)
+
+
+
+    However, the Ideal Gas Law formula contains no variable x to represent piston position.
+
+Somehow, we must find a way to relate x to the Ideal Gas Law formula in order to progress to
+
+a solution for this problem.
+
+=== SOURCE_PDF_PAGE 2815 ===
+2788                   CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+    The first step in applying this formula is to identify which variables are given to us in the problem,
+
+and which we need to solve for. In order to solve for the value of any one variable in an equation,
+
+there cannot be any other unknown quantities – this is a basic law of algebra.
+
+    In this case, the variable we’re ultimately trying to solve for is pressure (P ). The only other
+
+quantity found in the Ideal Gas Law formula that we know the value of at this point is R, which is
+
+a natural constant. V , n, and T are all unknown to us at this point in time. Once we do know the
+
+values of these three variables, we may algebraically manipulate the Ideal Gas Law formula to solve
+
+for P .
+
+    Once again we will begin by “marking up” the formula by drawing a circle around the variable
+
+we wish to solve for, and drawing squares around any variables or constants for which we already
+
+know the values. Any variables left unmarked (i.e. not enclosed in a circle or a square) are unknown
+
+quantities which we must determine before we can solve for the circled variable:
+
+
+
+                                                      What we are trying to find
+
+                  P V      = n R T
+
+                                                      What we already know
+
+
+
+    This first step of identifying known and unknown quantities is critically important to the process
+
+of problem-solving, because it directs us to what we need to do next. An obstacle so many students
+
+and professionals alike experience is paralysis in problem-solving: they get part-way into solving a
+
+problem and encounter a point where they have no idea what to do or where to go next. This is
+
+why having a strategy to identify the next step is so vitally important.
+
+    After identifying these unknown variables of V , n, and T , we now know we need to either find
+
+other formulae to solve for those values, or investigate the real mechanism to see if we may directly
+
+measure their values.
+
+    It should be clear that temperature (T ) is one of those variables we should be able to directly
+
+measure in the mechanism. We know in order to solve for pressure (P ) given piston position (x),
+
+one of the real-world parameters we must first measure is temperature.
+
+    It should also be clear that volume (V ) is a variable related to piston position (x), and as such we
+
+should be able to identify a formula relating the two, which we may then combine with the Ideal Gas
+
+Law formula to arrive at one step closer to our solution. Since the interior volume of the machine’s
+
+cylinder is, well, cylindrical, we know that the formula for calculating the volume of a cylinder is
+
+what we need to incorporate next:
+
+
+
+                                                V = πr2 l
+
+Where,
+
+  V = Volume of cylinder
+
+  π ≈ 3.1415927
+
+  r = Radius of cylinder
+
+  l = Length of cylinder
+
+=== SOURCE_PDF_PAGE 2816 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                   2789
+
+
+
+    As we did with the Ideal Gas Law formula, our next step is to identify in the cylinder volume
+
+formula those quantities we currently know versus those we don’t (and therefore those we need to
+
+find). Marking up the formula with circles and squares is helpful, as is drawing an arrow between the
+
+variable we’re trying to solve for with the cylinder formula and where it goes in the Ideal Gas Law
+
+formula. This arrow visually links the two formulae together, showing us where we will eventually
+
+need to perform algebraic substitution:
+
+
+
+
+
+                     V = π      r2 l
+
+
+
+
+
+
+
+
+
+                                                    What we are trying to find
+
+                 P V      = n R T
+
+                                                    What we already know
+
+
+
+    Pi (π) of course is a natural constant, just like R, so we enclose it in a square to show that we
+
+know its value. r is the radius of the cylinder, which in the mechanism’s case is the same as the
+
+radius of the piston. As with temperature, this is a quantity we will need to determine in order to
+
+solve this problem. Length (l) is exactly the same as the piston position given to us in the problem:
+
+x, meaning we may re-write the cylinder volume formula as V = πr2 x. Representing all of these
+
+relationships graphically:
+
+
+
+                          Piston radius
+
+
+
+
+
+                     V = π      r2 l         x
+
+
+
+
+
+
+
+
+
+                                                    What we are trying to find
+
+                 P V      = n R T
+
+                                                    What we already know
+
+
+
+                           Temp. of machine
+
+
+
+    The only unknown still existing is n, the number of moles of gas held inside the cylinder. This
+
+is not something one would be able to directly measure, like temperature, piston radius, or piston
+
+position. Either this is a quantity that would have to be provided to us as a given condition in the
+
+problem, or we must know something else about the problem in order to find the value of n. We
+
+=== SOURCE_PDF_PAGE 2817 ===
+2790                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+will set aside this issue for the time being and concentrate for now on how to combine the cylinder
+
+and Ideal Gas Law formulae.
+
+
+
+   As our graphical markup of the two formulae show us, volume (V ) calculated by the cylinder
+
+formula is what gets “plugged in” to the Ideal Gas Law formula (V as well). In algebra, this
+
+operation is called substitution: replacing a single variable in an equation with another equation.
+
+
+
+                     Substituting V = πr2 x for V          in P V = nRT    . . .
+
+
+
+
+
+                                            P V = nRT
+
+
+
+                                          P (πr2 x) = nRT
+
+
+
+
+
+                                           P πr2 x = nRT
+
+
+
+
+
+                                        Now, solving for P
+
+
+
+                                                  nRT
+
+                                             P =
+
+                                                  πr2 x
+
+    We now have a formula for P written as a function of x. Provided we know the temperature
+
+(T ), the piston’s dimensions, and the molecular quantity of gas inside the cylinder (n), we may plug
+
+any arbitrary value for piston position (x) and very easily calculate pressure (P ).
+
+=== SOURCE_PDF_PAGE 2818 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                  2791
+
+
+
+   Returning to the question of knowing the value of molecular gas quantity (n), we might ask
+
+ourselves, “What if no one provided us with a value for n? How could we possibly solve for pressure
+
+then?” Recall once more the basic law of algebra telling us we can only solve for one unknown
+
+quantity in a single equation at one time. What would we need to know in our custom formula in
+
+order to solve for n? A graphic markup of the formula is helpful once again:
+
+
+
+                     Temp. of machine
+
+
+
+
+
+
+
+                      n   R T                           What we are trying to find
+
+            P =
+
+                      π   r2 x                          What we already know
+
+
+
+
+
+
+
+             Piston radius Piston position
+
+
+
+    From this we can see it would be possible to calculate n, if only we knew P . Clearly, this is a
+
+Catch-22: our goal is to calculate the value of P from n, yet the only algebraic means we have of
+
+determining n is to first know the value of P .
+
+    However, there is a solution to this conundrum. Most engine and compressor mechanisms work
+
+by moving the piston back and forth in coordination with valves to vent and direct the flow of gas
+
+into and out of the cylinder. This usually means there will be other piston positions where vent
+
+valve(s) are open to ensure atmospheric pressure inside the cylinder. In other words, there will be
+
+other values of x for which the pressure P will be known. In such a case where both x and P are
+
+known, we may solve for n, and then be confident that value of n will be the same for other piston
+
+positions because the vent valves close off before compression begins, trapping all gas molecules
+
+inside the cylinder.
+
+=== SOURCE_PDF_PAGE 2819 ===
+2792                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+    Representing two such conditions, using subscripts to distinguish pressures and piston positions
+
+in each of the two conditions. Here, we will assume that the gas temperature is the same in both
+
+conditions, to simplify the problem:
+
+
+
+
+
+                          P1 = 0 PSIG = 14.7 PSIA                                   P2 > P1
+
+
+
+
+
+                 Vented                                         Compressed
+
+
+
+
+
+
+
+                         (gas)             vented                                   (gas)     sealed
+
+
+
+
+
+
+
+
+
+                          x1
+
+                                                                              x2
+
+                          nRT                                               nRT
+
+                 P1 =                                                P2 =
+
+                         πr2x1                                              πr2x2
+
+
+
+   Now that we have a means to solve for n, we may use substitution again to replace n in the
+
+“compressed” formula (condition 2) with the n from the “vented” formula (condition 1). A key
+
+assumption in making this substitution is that we know n will actually be the same value for
+
+those two conditions, which is a safe assumption because compression machines seal off the cylinder
+
+(preventing gas entry or escape) prior to the compression stroke of the piston.
+
+
+
+
+
+
+
+                               n   R T                           n    R T
+
+                  P1 =                                  P2 =
+
+                               π   r2 x1                         π    r2 x2
+
+
+
+                     Vented condition                   Compressed condition
+
+=== SOURCE_PDF_PAGE 2820 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                   2793
+
+
+
+    To do this substitution, we must first manipulate the first equation to solve for n, then replace
+
+n in the second equation with our manipulated first equation:
+
+                                                      nRT
+
+                                            P1 =
+
+                                                      πr2 x1
+
+
+
+                                                   πr2 x1 P1
+
+                                           n=
+
+                                                     RT
+
+
+
+                                       Substituting . . . n
+
+                                                               
+
+                                                   πr 2 x1 P1
+
+                                                      RT            RT
+
+                                        P2 =
+
+                                                      πr2 x2
+
+   Here we see something very interesting: following the substitution, many of the variables and
+
+constants cancel each other out, leaving us with a much simpler formula solving for P2 in terms of
+
+x1 and x2 . First, we cancel RT out of the numerator:
+
+                                              2        
+
+                                               πr x1 P1
+
+                                                 RT       RT
+
+                                        P2 =
+
+                                                 πr2 x2
+
+
+
+                                                    πr2 x1 P1
+
+                                           P2 =
+
+                                                     πr2 x2
+
+   Next, we cancel out πr2 from numerator and denominator:
+
+                                                       x1 P1
+
+                                            P2 =
+
+                                                        x2
+
+                                                       x1
+
+                                            P2 =          P1
+
+                                                       x2
+
+   Thus, the machine’s gas pressure in the compressed condition is a simple ratio of its two piston
+
+positions multiplied by the absolute pressure in the vented condition.
+
+=== SOURCE_PDF_PAGE 2821 ===
+2794                   CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+34.4.3     Double-checking calculations
+
+When performing calculations to arrive at an answer to some problem, it is important to check your
+
+work. Even if all the algebraic work you’ve done is perfectly correct, it is still possible to commit
+
+simple “keystroke” errors while entering numbers or executing operations on your calculator, and/or
+
+to make simple mental-math calculation errors. For this reason, teachers from time immemorial have
+
+encouraged their students to double-check their work.
+
+    What many students tend to do, unfortunately, is check their work by following all the same
+
+steps one more time and seeing if they get the same answer as before. While this might make sense
+
+to do at first, it actually invites the exact same errors, because our short-term memory for calculator
+
+keystrokes and mental math operations tends to be quite good. If we made a keystroke error the first
+
+time, we are very likely to make the exact same keystroke error the second time, simply following
+
+muscle memory.
+
+    A good way to avoid this error is to check your mathematical work backwards, beginning with
+
+the answer you previously calculated, working backwards through the equations to see if you can
+
+arrive at one of the values given to you at the start of the problem. This technique forces you to
+
+approach the problem differently, using different keystrokes in different orders.
+
+=== SOURCE_PDF_PAGE 2822 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                  2795
+
+
+
+    For example, suppose you were tasked with calculating the pressure generated by a vertical
+
+column of liquid inside a process vessel, in order to properly set the lower- and upper-range values
+
+(LRV and URV) for the hydrostatic level transmitter:
+
+
+
+
+
+
+
+
+
+                   Fluid density
+
+                   γ = 58.3 lb/ft3
+
+
+
+                                                                          Measurement
+
+                                                                   8 ft     range
+
+
+
+
+
+
+
+
+
+                   Suppression 2.5 ft
+
+                                                                           H   L
+
+
+
+
+
+
+
+
+
+   The pressure seen by the transmitter at a 0% level condition (empty vessel) should be only that
+
+produced by the 2.5 foot height of the impulse tubing filled with process fluid:
+
+
+
+                                               P = γh
+
+
+
+                                                        3
+
+                                       P = (58.3 lb/ft )(2.5 ft)
+
+
+
+                                                    2
+
+                                     P = 145.75 lb/ft = 1.012 PSI
+
+=== SOURCE_PDF_PAGE 2823 ===
+2796                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+   Likewise, the pressure seen by the transmitter at a 100% level condition should be that produced
+
+by the impulse tubing height and the vessel’s internal fill of 8 feet:
+
+
+
+                                               P = γh
+
+
+
+                                                  3
+
+                                   P = (58.3 lb/ft )(2.5 ft + 8 ft)
+
+
+
+                                                          3
+
+                                     P = (58.3 lb/ft )(10.5 ft)
+
+
+
+                                                      2
+
+                                   P = 612.15 lb/ft = 4.251 PSI
+
+    If we wished to check our final answer of 4.25 PSI, we could work backwards from this result to
+
+try to calculate the total fluid height of 10.5 feet, or work backwards to calculate the fluid density
+
+of 58.3 lb/ft3 . Let’s do the latter and see what we get:
+
+                                                      P
+
+                                               γ=
+
+                                                      h
+
+                                                                  2
+
+                                              612.15 lb/ft
+
+                                         γ=
+
+                                                 10.5 ft
+
+                                                              3
+
+                                           γ = 58.3lb/ft
+
+   Although this technique may seem obvious, it nevertheless avoids the pitfalls of repeating
+
+keystroke errors, which is an error plaguing the work of many students!
+
+=== SOURCE_PDF_PAGE 2824 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                        2797
+
+
+
+     A variation on this theme is to calculate a quantity not given or reached in any of the initial
+
+problems. Here, for example, we were tasked with determining the transmitter’s lower- and upper-
+
+range values (pressures at 0% fill and 100% fill). One way to check our work is to see if a different
+
+fill condition such as 50% gives us a pressure value lying exactly half-way between the LRV of 1.012
+
+PSI and the URV of 4.251 PSI.
+
+     If we imagine the vessel half-full, our total liquid height seen by the transmitter will be 4 feet
+
+plus the suppression value of 2.5 feet, or 6.5 feet total. Calculating hydrostatic pressure at this liquid
+
+height:
+
+
+
+                                                 P = γh
+
+
+
+                                                    3
+
+                                    P = (58.3 lb/ft )(2.5 ft + 4 ft)
+
+
+
+                                                            3
+
+                                        P = (58.3 lb/ft )(6.5 ft)
+
+
+
+                                                        2
+
+                                    P = 378.95 lb/ft = 2.632 PSI
+
+   A simple way to check that 2.632 lies half-way in between 1.012 and 4.251 is to calculate the
+
+average value of 1.012 and 4.251:
+
+                                       1.012 + 4.251
+
+                                                      = 2.632
+
+                                             2
+
+   Sure enough, it checks out to be correct. This is good validation of our initial work in calculating
+
+the transmitter’s LRV of 1.012 PSI and URV of 4.251 PSI.
+
+
+
+    Yet another variation on this same theme of checking your work different ways is to approach
+
+the problem differently altogether. We know we may calculate the LRV and URV pressure values
+
+for this process vessel and fluid if we convert the fluid’s density into a specific gravity value (58.3
+
+lb/ft3 = 0.9339) and then calculate hydrostatic pressure as though we were dealing with inches water
+
+column, corrected for the specific gravity of this process fluid.
+
+
+
+    A height of 2.5 feet (0% level) is 30 inches, which when multiplied by the specific gravity value
+
+of 0.9339 yields 28.016 inches WC, which is equivalent to our first calculated pressure value of 1.012
+
+PSI.
+
+
+
+   A height of 10.5 feet (100% level) is 126 inches, which when multiplied by the specific gravity
+
+value of 0.9339 yields 117.67 inches WC, which is equivalent to our first calculated pressure value of
+
+4.251 PSI.
+
+
+
+   As you can see, solving for LRV and URV pressures using an entirely different technique yields
+
+the same answers as before, which is good validation of our original work.
+
+=== SOURCE_PDF_PAGE 2825 ===
+2798                   CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+    It is important to note that double-checking your work in this manner merely helps confirm your
+
+original work, but it does not conclusively prove your original answers are correct. For example,
+
+one of the numbers we keep using in the URV calculations is the total liquid height of 10.5 feet.
+
+Suppose, though, that this height value was something we incorrectly calculated mentally by adding
+
+the suppression and the range heights. For example, suppose our actual given heights in the problem
+
+were a 2.5 feet suppression height and a 7 foot measurement range, and we mistakenly added 2.5
+
+feet and 7 feet in our heads to get 10.5 feet. If that were the case, both the original URV pressure
+
+calculation and the subsequent double-checks might still agree with one another, but could still be
+
+wrong because they all depend on that same 10.5 foot height value.
+
+
+
+   The most realistic attitude to maintain in all problem-solving is scientific skepticism: there is no
+
+such thing as absolute proof so long as the potential for error exists. Given that you are a human
+
+being – liable to all manner of fallacies and mistakes – absolute proof will forever lie outside your
+
+grasp. The best we can do is incrementally minimize the potential for errors and mistakes, and
+
+accept the inevitable uncertainty.
+
+=== SOURCE_PDF_PAGE 2826 ===
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                      2799
+
+
+
+34.4.4     Maintaining relevance of intermediate calculations
+
+A very common attitude I’ve noticed with students is something I like to call “any procedure, so long
+
+as it works.” When learning to solve particular types of quantitative problems, the natural tendency
+
+is to identify procedural techniques for calculating the correct answer(s), and then practice those
+
+procedures until they can be performed without flaw. Unfortunately, it is all too easy to lose focus
+
+on principles when the learning emphasis is on procedure. The allure of a procedure guaranteed
+
+to yield correct answers overshadows the greater need to master and apply fundamental principles,
+
+leading to poor problem-solving ability masked by an illusion of competence.
+
+    This is a significant obstacle to deep and significant learning in the sciences, and there is no one
+
+solution to it. However, there is a way to identify and self-correct this behavior in some contexts,
+
+and it relies on a habit of identifying the real-world relevance of all intermediate calculations within
+
+a quantitative problem.
+
+
+
+    To illustrate, let us consider a simple voltage divider circuit comprised of two resistors, where
+
+some amount of supply voltage is divided into a smaller proportion to become the output voltage
+
+signal. The problem at hand is calculating the output voltage of this divider circuit, knowing the
+
+values of supply voltage and resistor resistances:
+
+
+
+
+
+
+
+                                                      R1
+
+                                    +
+
+                          Vsupply   −
+
+
+
+                                                      R2                 Vout
+
+
+
+
+
+
+
+    One of the basic formulae all beginning electronics students learn is the appropriately named
+
+voltage divider formula, shown here:
+
+                                                             
+
+                                                        R2
+
+                                     Vout = Vsupply
+
+                                                      R1 + R2
+
+    Calculating Vout is a simple matter of substituting known values of voltage and resistance into
+
+this formula, then performing the necessary arithmetic. However, the procedure by which a student
+
+evaluates this formula – particularly in regard to the understanding of fundamental concepts –
+
+matters greatly to that student’s mastery of circuit analysis.
+
+=== SOURCE_PDF_PAGE 2827 ===
+2800                    CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+   Suppose a student evaluates the voltage divider formula according to the order of operations
+
+enforced by the parentheses. Note the sequence of steps in this procedure, and how each step yields
+
+a value relevant to the voltage divider circuit:
+
+
+
+    Step        Calculation         Unit of measurement                       Meaning
+
+      1            R1 + R2                  Ohms                   Total circuit resistance (Rtotal )
+
+      2          R2 ÷ Rtotal              (unitless)                   Voltage division ratio
+
+      3        Vsupply × Ratio              Volts                      Output voltage (Vout )
+
+
+
+
+
+   Now let us suppose a student calculates the exact same output voltage for this divider circuit using
+
+a modified version of the voltage divider formula. This formula may be derived from the original
+
+version by applying the commutative property of multiplication, simply swapping the positions of
+
+R2 and Vsupply :
+
+                                                              
+
+                                                       Vsupply
+
+                                         Vout = R2
+
+                                                      R1 + R2
+
+   The proper order of operations for this modified formula will be different from the original version,
+
+but the final result (Vout ) will be identical. Each step of the evaluation still yields a value relevant
+
+and applicable to the voltage divider circuit:
+
+
+
+       Step      Calculation        Unit of measurement                       Meaning
+
+         1         R1 + R2                  Ohms                   Total circuit resistance (Rtotal )
+
+         2      Vsupply ÷ Rtotal            Amps                         Circuit current (I)
+
+         3          R2 × I                  Volts                      Output voltage (Vout )
+
+
+
+
+
+   Finally, let us suppose a student calculates the exact same output voltage for this divider circuit
+
+using another modified version of the voltage divider formula. This formula may be derived from
+
+the original version by applying the associative property of multiplication, grouping R2 and Vsupply
+
+together into the denominator of the fraction:
+
+                                                    R2 Vsupply
+
+                                           Vout =
+
+                                                     R1 + R2
+
+   The proper order of operations for this modified formula will be different from the original version,
+
+but the final result (Vout ) will be identical. Note, however, the irrelevance of the result in step #2:
+
+
+
+  Step              Calculation            Unit of measurement                       Meaning
+
+    1                 R1 + R2                      Ohms                   Total circuit resistance (Rtotal )
+
+    2               R2 × Vsupply                 Volt-ohms                               ???
+
+    3         Rtotal × previous result             Volts                      Output voltage (Vout )
+
+
+
+    Despite the mathematical equivalence of this last formula to the prior two, step #2 makes no
+
+conceptual sense whatsoever. The product of resistance and voltage, while mathematically useful in
+
+solving for Vout , has no practical meaning within this or any other circuit.
+
+=== SOURCE_PDF_PAGE 2828 ===
+34.5. PROBLEM-SOLVING BY SIMPLIFICATION                                                          2801
+
+
+
+    Conceptual problem-solving is an important skill, because it is only by mastering fundamental
+
+concepts can one become proficient in solving any arbitrary problem involving those concepts.
+
+Procedural problem-solving is useful only when applied to the specific type of problem the procedure
+
+was developed for, and useless when faced with any other type of problem. A student who
+
+understands the meaning of each step as they evaluate a voltage divider circuit will have little
+
+problem solving for quantities in other electrical circuits. A student who has merely memorized a
+
+step-by-step procedure for evaluating a voltage divider will struggle trying to solve for quantities
+
+in other circuits, unless they happen to have memorized step-by-step procedures for all those other
+
+circuits as well.
+
+    Troubleshooting is also closely linked with conceptual understanding. In my years as an instructor
+
+of electronics and instrumentation, I have seen an almost perfect correlation between conceptual
+
+understanding and diagnostic proficiency: procedural thinkers are invariably poor troubleshooters,
+
+and poor troubleshooters are invariably procedural thinkers.
+
+
+
+   The practical lesson we may draw from this example of voltage divider circuit evaluation is
+
+the importance of identifying the meaning of every intermediate result. If you ever find yourself
+
+performing calculations, unable to explain the practical significance of every step you take, it means
+
+you are thinking procedurally rather than conceptually. Instructors may apply this standard to their
+
+students’ work by asking students to explain the meaning of each and every calculation they perform.
+
+
+
+
+
+34.5      Problem-solving by simplification
+
+A whole class of problem-solving techniques focuses on altering the given problem into a simpler
+
+form that is easier to analyze. Once a solution is found to the simplified problem, fresh ideas for
+
+attacking the original problem often become clear. This section will highlight multiple techniques
+
+for problem-simplification, as well as other useful techniques for problem-solving.
+
+    The first step, however, to problem simplification is to “give yourself the right” to alter the
+
+problem into a different form! Many students tend to avoid this, for fear of “getting off track” and
+
+losing sight of the original problem. What is needed is a spirit of adventure: a willingness and a
+
+confidence to explore the possibilities. Do not think you must solve exactly the problem that is
+
+given to you at first. Modify the problem, solve the simpler version of that problem, then apply the
+
+lessons and patterns obtained from that solution to the original (more complex) problem!
+
+=== SOURCE_PDF_PAGE 2829 ===
+2802                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+34.5.1     Limiting cases
+
+A powerful method for analyzing the effects of a change in some system is to consider the effects of
+
+“extreme” changes, which are often easier to visualize than subtle changes. Such “extreme” changes
+
+are examples of what is generally known in science as a limiting case: a special case of a more
+
+general rule or trend, possessing fewer possibilities. By virtue of the fact that limiting cases have
+
+fewer possibilities, applying a limiting case to a given problem generally simplifies that problem.
+
+    Consider, for example, this Wheatstone bridge circuit, where changes in the thermistor’s
+
+resistance (with temperature) affect the output voltage of the bridge:
+
+
+
+
+
+
+
+
+
+                                               R1             R2
+
+
+
+                                +          A
+
+                                                      Vout          B
+
+                      Vsource   −
+
+
+
+                                               R3
+
+                                                                 Thermistor
+
+
+
+
+
+    A realistic question to ask of this circuit is, “what will happen to Vout when the thermistor’s
+
+resistance increases?” If our only goal is to arrive at a qualitative answer (e.g. increase/decrease,
+
+positive/negative), we may simplify the problem by considering the effects of the thermistor failing
+
+completely open, because an “open” fault is nothing more than an extreme example (a limiting case)
+
+of a resistance increase.
+
+=== SOURCE_PDF_PAGE 2830 ===
+34.5. PROBLEM-SOLVING BY SIMPLIFICATION                                                                   2803
+
+
+
+   If we perform this “thought experiment” on the bridge circuit, the circuit becomes simpler
+
+because we have eliminated one resistor (the thermistor):
+
+
+
+
+
+
+
+
+
+                                                       R1                R2
+
+
+
+                                        +          A
+
+                                                               Vout            B
+
+                             Vsource    −
+
+
+
+                                                       R3             (open)
+
+                                                                        R=∞Ω
+
+
+
+
+
+                        Limiting case of increased thermistor resistance
+
+
+
+    With the thermistor eliminated from the circuit, we see that test point B has lost its connection
+
+to the negative terminal of the voltage source. This can only mean one thing for the potential at
+
+test point B: it will become more positive (less negative). If the bridge circuit happened to be
+
+balanced prior to the thermistor fault, Vout will now be such that B is positive and A is negative
+
+by comparison.
+
+    Analyzing the results of this limiting case even further, we can see that resistor R2 now carries
+
+zero current (thanks to the thermistor now being failed open), which means R2 will now drop zero
+
+voltage. If R2 drops no voltage at all, test point B must now be at the exact same potential as the
+
+positive terminal of the voltage source. This being the case, measuring Vout between test points A
+
+and B will be equivalent1 to measuring voltage across R1 . Thus, the limiting case of Vout for an
+
+increase in thermistor resistance is VR1 , with B positive and A negative.
+
+
+
+
+
+
+
+
+
+   1 With R dropping zero voltage, test point B is now essentially common to the node at the top of the bridge
+
+            2
+
+circuit. With test point A already common with the lower terminal of R1 and now test point B common to the upper
+
+terminal of R1 , Vout is exactly the same as VR1 .
+
+=== SOURCE_PDF_PAGE 2831 ===
+2804                      CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+    Another realistic question to ask of this circuit is, “what will happen to Vout when the thermistor’s
+
+resistance decreases?” Once again, the problem-solving technique of limiting cases helps us by
+
+transforming the four-resistor bridge circuit into a three-resistor bridge circuit. The limiting case of
+
+a resistance decrease would be a condition of no resistance: a shorted thermistor:
+
+
+
+
+
+
+
+
+
+                                                          R1                R2
+
+
+
+                                         +            A
+
+                                                                  Vout            B
+
+                              Vsource    −
+
+
+
+                                                          R3               (short)
+
+                                                                          R=0Ω
+
+
+
+
+
+                         Limiting case of decreased thermistor resistance
+
+
+
+    With the thermistor shorted in this “thought experiment,” we see that test point B now becomes
+
+electrically common with the negative terminal of the voltage source. This, of course, has the effect
+
+of making test point B as negative as it can possibly be. More specifically, by making test point B
+
+electrically common with the bottom node of the bridge, it makes Vout equal2 to the voltage drop
+
+across R3 . Thus, the limiting case of Vout for a decrease in thermistor resistance is VR3 , with A
+
+positive and B negative.
+
+
+
+
+
+
+
+
+
+   2 As before, the limiting case of a thermistor fault causes test points A and B to become synonymous with the
+
+
+
+terminals of one of the remaining resistors, in this case R3 . Since point A is already common with the upper terminal
+
+of R3 and the shorted fault has now made point B common with the lower terminal of R3 , Vout must be exactly the
+
+same as VR3 .
+
+=== SOURCE_PDF_PAGE 2832 ===
+34.5. PROBLEM-SOLVING BY SIMPLIFICATION                                                            2805
+
+
+
+    Let us consider another application of this problem-solving technique, this time to the analysis
+
+of a passive filter circuit:
+
+
+
+                                           R
+
+
+
+
+
+
+
+
+
+                           Vin                  C                   L   Vout
+
+
+
+
+
+
+
+
+
+    If the type of filter circuit shown here were unknown (i.e. the student could not identify it as
+
+a low-pass, high-pass, band-pass, or band-stop filter circuit at first sight), the technique of limiting
+
+cases could be applied to determine its behavior. In this case, the limit to apply is one of frequency:
+
+we may perform “thought experiments” whereby we imagine the input frequency being extremely
+
+low, versus being extremely high.
+
+    We know that the reactance of an inductor is directly proportional to frequency (XL = 2πf L)
+
+and that the reactance of a capacitor is inversely proportional to frequency (XC = 2πf1 C ). Therefore,
+
+at an extremely low frequency (f = 0 Hz), the inductor will act like a short while the capacitor acts
+
+like an open:
+
+
+
+                                          R
+
+
+
+
+
+
+
+
+
+                         Vin                   C (open)   (short)   L   Vout = 0
+
+                      f = 0 Hz
+
+
+
+
+
+
+
+                                 Limiting case of decreased frequency
+
+=== SOURCE_PDF_PAGE 2833 ===
+2806                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+   Likewise, at extremely high frequencies (f = ∞), the capacitor will act like a short while the
+
+inductor acts like an open:
+
+
+
+                                         R
+
+
+
+
+
+
+
+
+
+                         Vin                 C   (short)   (open)   L   Vout = 0
+
+                      f = ∞ Hz
+
+
+
+
+
+
+
+                              Limiting case of increased frequency
+
+
+
+    From these two limiting-case “thought experiments” we may conclude that the filter circuit is
+
+neither a low-pass nor a high-pass, because it neither passes low-frequency signals nor high-frequency
+
+signals. We may also conclude that it is not a band-stop filter, because that would pass both low-
+
+frequency and high-frequency signals. This means it must be a band-pass filter, by eliminating the
+
+other three alternatives.
+
+=== SOURCE_PDF_PAGE 2834 ===
+34.6. SCIENTIFIC SYSTEM DIAGNOSIS                                                                    2807
+
+
+
+   If we would wish to confirm the band-pass nature of this filter by a positive experimental result
+
+rather than merely by eliminating what it is not, we could perform one more limiting-case “thought
+
+experiment:” a condition where the signal frequency exactly equals the resonant frequency of the
+
+LC network (f = 2π√1LC ). Here, we must recall the principle that a parallel LC network has infinite
+
+impedance at its resonant frequency:
+
+
+
+                                        R
+
+
+
+
+
+
+
+
+
+                        Vin                 C (open)     (open)   L   Vout = Vin
+
+                        f = fr
+
+
+
+
+
+
+
+                             Limiting case of resonant frequency
+
+    In this “thought experiment” we see that the LC network will be completely “open” and allow
+
+100% of the input signal to appear at the output terminals. Thus, it becomes clear that this passive
+
+circuit functions as a band-pass filter.
+
+    As with the Wheatstone bridge circuit, the value of limiting-case analysis is that it acts to simplify
+
+the system by effectively eliminating components (replacing them with “shorts” or “opens”). Even
+
+in non-electrical problems, limiting cases works the same by simplifying a system’s behavior so that
+
+it becomes easier to apprehend, and from these simplified cases we may usually determine behavioral
+
+trends of the system (e.g. which way it tends to respond as some variable increases or decreases).
+
+
+
+
+
+34.6       Scientific system diagnosis
+
+At the root of successful system diagnosis is a rigorous adherence to scientific reasoning. There exists
+
+no single algorithmic approach to solving problems, but rather a singular mind-set characterized by
+
+the following traits:
+
+   • Curiosity
+
+   • Persistence
+
+   • Attention to detail
+
+   • Diligence in checking conclusions
+
+   • Regular checking of assumptions
+
+   • A willingness to abandon ideas based on contrary evidence
+
+    Science is, at its heart, a methodology useful to identify causes and effects. Thus, it is well-suited
+
+to the problem of system diagnosis, where our goal is to quickly and accurately identify the cause(s)
+
+behind improper operation (effects).
+
+=== SOURCE_PDF_PAGE 2835 ===
+2808                   CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+34.6.1     Scientific method
+
+Although no one technique seems to be universally recognized as “the scientific method,” the
+
+following steps are commonly applied in science to determine causes and effects:
+
+
+
+   • Observe effects, and then create hypotheses (explanations accounting for those observations)
+
+   • Design a test for one or more of those hypotheses
+
+
+
+   • Perform the test (experiment), and collect data from it
+
+
+
+   • Validate or invalidate the hypotheses based on the data
+
+
+
+   • Repeat
+
+
+
+    Perhaps the most challenging step in this method is designing a good test for the hypotheses.
+
+By “test” I mean a trial that really challenges each hypothesis, and doesn’t just collect more data
+
+to support it. A good way to help yourself devise a rigorous test of any hypothesis is to keep these
+
+two questions in mind:
+
+       “If this hypothesis is true, what other effects should we see if we look for them?”
+
+
+
+                                             . . . and . . .
+
+       “If this hypothesis is false, what other effects should we not see if we look for them?”
+
+
+
+   An ideal test (experiment) is one that answers both of these questions at once, providing both
+
+positive and negative evidence.
+
+
+
+    In contrast to scientific diagnosis is a technique a colleague of mine refers to as “Easter-egging,”
+
+where the troubleshooter tries to find the problem by individually checking every component or
+
+possible fault they can think of, in serial fashion. The term “Easter-egging” invokes the image of
+
+children hunting for hidden eggs on Easter morning, randomly searching in every place they can
+
+think of where an egg might be hidden. There is no logical reasoning to “Easter-egging” and so it
+
+is a very inefficient method of solving system problems.
+
+
+
+34.6.2     Occam’s Razor
+
+A very helpful principle in scientific testing is something called Occam’s Razor, a rule stating that
+
+the simplest explanation for any observed effects is usually the most accurate. While not infallible,
+
+Occam’s Razor is nevertheless a valid “gambling strategy” based on simple probability. In system
+
+troubleshooting, it means that a single fault is more likely to account for the symptoms than a set of
+
+coincidental faults. For this reason, it is generally good practice to enter a troubleshooting scenario
+
+with the assumption that only one thing is wrong, unless the data conclusively points otherwise.
+
+=== SOURCE_PDF_PAGE 2836 ===
+34.6. SCIENTIFIC SYSTEM DIAGNOSIS                                                               2809
+
+
+
+34.6.3     Diagnosing intermittent problems
+
+Intermittent faults are some of the most challenging to diagnose, for the simple reason that the
+
+relevant symptoms come and go. A persistent fault is easier to solve because the data is continuously
+
+there for inspection.
+
+    The key to troubleshooting intermittent faults is to set up test equipment to capture events that
+
+occur when you are not directly observing them. Some suggested methods include:
+
+
+
+   • Using the “Min/Max” capture mode on a digital multimeter (DMM)
+
+
+
+   • Using a data recorder or event logger to capture signal history
+
+   • Looking for evidence left by certain intermittent faults (e.g. if the suspected fault is high
+
+     temperature at a certain location, looking for evidence such as charring or discoloration that
+
+     would be caused by high temperature at some past time)
+
+
+
+   • Using videorecording equipment to capture events
+
+
+
+    Perhaps one of the most useful features of modern digital multimeters is the ability to capture
+
+minimum and maximum signal levels. Many times I have used this feature on my own meter to
+
+monitor the highs and lows of some signal in order to capture evidence of an intermittent fault. This
+
+is also useful for monitoring signal changes that happen too fast to see on the display of a meter
+
+(e.g. detecting the peak pulse amplitude of a fast signal). While limited to the sample rate of the
+
+digital meter, it remains a powerful tool in the hands of a knowledgeable technician.
+
+    A colleague of mine once diagnosed a complex, intermittent problem on a natural gas compressor
+
+unit by setting up a video camera to film the control panel gauges on the compressor, then reviewing
+
+the video recording frame-by-frame after the camera had recorded a “trip” event. This kind of
+
+creativity is often key to diagnosing intermittent problems.
+
+=== SOURCE_PDF_PAGE 2837 ===
+2810                          CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+34.6.4     Strategy: tracing data paths
+
+A method often useful for tracing the location of faults in complex systems is to identify where data
+
+is coming from (source), where it is going (destination), and all paths taken by the data in between.
+
+If we then plot those paths on a one-line diagram of the system, the intersection of paths often tells
+
+us where the problem lies.
+
+    For example, consider this system of networked devices in a data acquisition system:
+
+
+
+
+
+                                               Computer
+
+                                                display
+
+                                                stations
+
+                                                                                          802.11g
+
+                                                                                    Wireless Access Point
+
+                                                        ISDN router                  (WAP)
+
+           . . . to the world               ISDN network
+
+               wide web . . .
+
+                                                                                           IP address 196.244.10.4
+
+                                                                                           MAC address F1-36-68-20-CD-01
+
+                                                                                                                                            802.11g
+
+                                                                                                                                             wireless
+
+                                                                                                                                             weather
+
+                                                                                                                                             station
+
+            Personal computer                     Personal computer                        Personal computer
+
+                IP address 196.244.10.1               IP address 196.244.10.2                  IP address 196.244.10.3
+
+            MAC address 5F-41-0E-7C-22-B3         MAC address 5F-41-0E-11-59-C4            MAC address 5E-39-82-7C-92-00
+
+
+
+
+
+
+
+
+
+                                    Ethernet                              Ethernet                                 Ethernet
+
+                               (802.3 10base-T)                        (802.3 10base-T)                         (802.3 10base-T)
+
+                       TIA/EIA-232                           TIA/EIA-232                               DeviceNet
+
+                         Modbus                                                                                                   CT
+
+                                                                                                                                            Circuit breaker
+
+
+
+                                                                                                                                                  52
+
+                           232/485 converter                     HART modem                                     Protective             PT
+
+                                                                                                                  relay
+
+                       TIA/EIA-485
+
+                         Modbus                                           HART transmitter
+
+                                                                                                            DeviceNet address 1             Circuit breaker
+
+                                                                                                                                  CT
+
+                                                                          HART address 1                                                          52
+
+                 Programmable                     HART
+
+                                                                                                                Protective             PT
+
+                Logic Controller                 multidrop                                                        relay
+
+                                                                          HART transmitter
+
+                                                 network                  HART address 2
+
+                                                                                                            DeviceNet address 2             Circuit breaker
+
+                                                                                                                                  CT
+
+                                                                          HART transmitter                                                        52
+
+                                                                          HART address 3                        Protective             PT
+
+             Proximity switches,
+
+                                                                                                                  relay
+
+              pushbuttons, and
+
+             other on/off sensors                                HART transmitter
+
+                                                                 HART address 4                             DeviceNet address 3
+
+
+
+
+
+
+
+
+
+    Suppose operations personnel noticed they could no longer access any protective relay data from
+
+the left-most display station connected to the world-wide web (Internet), but they could still access
+
+live weather station data from that same display station. Applying the technique of tracing data
+
+paths may be helpful to us in locating the fault in this complex system, and also devising a good
+
+test to pinpoint the location.
+
+=== SOURCE_PDF_PAGE 2838 ===
+34.6. SCIENTIFIC SYSTEM DIAGNOSIS                                                                                                                               2811
+
+
+
+    Here we see the same system with green and red lines overlaid showing good data paths and
+
+failed data paths:
+
+
+
+
+
+                                               Computer
+
+                                                display
+
+                                                stations
+
+                                                                                          802.11g                                 Good
+
+                                                                                    Wireless Access Point
+
+                                                        ISDN router                  (WAP)
+
+           . . . to the world               ISDN network
+
+               wide web . . .
+
+                                                                                           IP address 196.244.10.4
+
+                                                                                           MAC address F1-36-68-20-CD-01
+
+                                                                                                                                              802.11g
+
+                                                                                                                                               wireless
+
+                                                                                                                                               weather
+
+                                                                                                                                               station
+
+            Personal computer                     Personal computer                        Personal computer
+
+                IP address 196.244.10.1               IP address 196.244.10.2                  IP address 196.244.10.3
+
+            MAC address 5F-41-0E-7C-22-B3         MAC address 5F-41-0E-11-59-C4            MAC address 5E-39-82-7C-92-00
+
+
+
+
+
+
+
+
+
+                                    Ethernet                              Ethernet                                 Ethernet
+
+                               (802.3 10base-T)                        (802.3 10base-T)                         (802.3 10base-T)
+
+                       TIA/EIA-232                           TIA/EIA-232                               DeviceNet
+
+                         Modbus                                                                                                     CT
+
+                                                                                                                                              Circuit breaker
+
+
+
+                                                                                                                                                    52
+
+                           232/485 converter                     HART modem
+
+                                                                                           Bad                  Protective
+
+                                                                                                                  relay
+
+                                                                                                                                         PT
+
+
+
+                       TIA/EIA-485
+
+                         Modbus                                           HART transmitter
+
+                                                                                                            DeviceNet address 1               Circuit breaker
+
+                                                                                                                                    CT
+
+                                                                          HART address 1                                                            52
+
+                 Programmable                     HART
+
+                                                                                                                Protective               PT
+
+                Logic Controller                 multidrop                                                        relay
+
+                                                                          HART transmitter
+
+                                                 network                  HART address 2
+
+                                                                                                            DeviceNet address 2               Circuit breaker
+
+                                                                                                                                    CT
+
+                                                                          HART transmitter                                                          52
+
+                                                                          HART address 3                        Protective               PT
+
+             Proximity switches,
+
+                                                                                                                  relay
+
+              pushbuttons, and
+
+             other on/off sensors                                HART transmitter
+
+                                                                 HART address 4                             DeviceNet address 3
+
+
+
+
+
+
+
+
+
+    Note how these two paths overlap in the display station, the world-wide-web, and the ISDN
+
+router. Since data from the weather station is getting through this part of the path just fine, yet
+
+protective relay data is not, the most likely location of the fault is in a part of the system where
+
+these two data paths are not common. In other words, it is unlikely that the problem lies within
+
+the display station, the Internet, or the ISDN router, because all those component are proven to
+
+work just fine for the weather station data. A more probable location of the fault is in an area of
+
+the “bad” data path that is not common to the “good” data path. In this particular case, it points
+
+to a problem from the ISDN router to the DeviceNet network.
+
+    A good test to do at this point is to try “pinging” the right-most personal computer from one of
+
+the other two personal computers connected directly to the ISDN router. This would be testing a
+
+data path from one PC to the other, thereby testing the integrity of the right-most PC and the cable
+
+connecting it to the ISDN router. If this test is successful, the problem likely lies farther beyond the
+
+PC (e.g. in the DeviceNet network) ; if this test is unsuccessful, the problem likely lies within that
+
+PC or within the cabling connecting it to the router.

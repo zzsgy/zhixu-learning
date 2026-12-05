@@ -1,0 +1,35 @@
+12.3. LOGIC PROGRAMMING                                                                                797
+
+    The only way for a human operator to re-set the warning lamp is to press the pushbutton. This
+will have the effect of energizing input X1 on the PLC, thus opening virtual contact X1 (normally-
+closed) in the program, thus interrupting virtual power to the virtual coil Y5, thus powering down
+the warning lamp and un-latching virtual power in the program:
+
+
+                                            120 VAC "line" power
+                                                L1                    L2
+
+
+        Alarm reset pushbutton                                                       High pressure
+                                           X1                              Y1         alarm lamp
+      Press                                      L1                  L2
+         (NO contacts)                     X2                              Y2
+                   Trip point = 270 PSI    X3                              Y3
+                     Com    NC    NO
+                                           X4          PLC                 Y4
+                  Pressure switch
+                                           X5                              Y5
+                                           X6                              Y6
+                                                      Programming
+  Impulse tube connects                   Common                     Source
+    to process vessel                                    port
+
+
+   < 270 PSI
+
+
+                                            X4                  X1         Y5
+                                                                                 Personal
+                                                                                 computer
+                                            Y5                                   display
+                                                                                (Ladder Diagram program)

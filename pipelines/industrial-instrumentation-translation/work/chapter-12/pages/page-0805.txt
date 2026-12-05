@@ -1,0 +1,47 @@
+778                                       CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    Some PLCs have the ability to connect to processor-less remote racks filled with additional I/O
+cards or modules, thus providing a way to increase the number of I/O channels beyond the capacity
+of the base unit. The connection from host PLC to remote I/O racks usually takes the form of a
+special digital network, which may span a great physical distance:
+
+
+                  Processor   Digital   Digital   Remote
+      Power                   inputs    outputs      I/O
+      supply                                      interace
+
+
+
+
+      L1
+      L2/N
+      Gnd
+                                                             Network
+               Host PLC (base unit)                           cable
+
+
+
+
+                                                                        Remote I/O rack
+                                                                       Remote     Digital   Analog   Analog
+                                                             Power        I/O     outputs   inputs   outputs
+                                                             supply    interace
+
+
+
+
+                                                             L1
+                                                             L2/N
+                                                             Gnd
+
+
+
+    An alternative scheme for system expansion is to network multiple PLCs together, where each
+PLC has its own dedicated rack and processor. Through the use of communication instructions,
+one PLC may be programmed to read data from and/or write data to another PLC, effectively
+using the other PLC as an extension of its own I/O. Although this method is more expensive than
+remote I/O (where the remote racks lack their own dedicated processors), it provides the capability
+of stand-alone control in the event the network connection between PLC processors becomes severed.
+
+    Input/output capability for programmable logic controllers comes in three basic varieties:
+discrete, analog, and network ; each type discussed in a following subsection.

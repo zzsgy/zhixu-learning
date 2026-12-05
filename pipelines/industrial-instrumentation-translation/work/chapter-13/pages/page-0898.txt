@@ -1,0 +1,37 @@
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                        871
+
+13.2.2     Example calculation: flow transmitter
+                                    Flowmeter
+                                 (0 to 350 GPM range)
+
+                                                                 current = ???
+                      204 GPM
+
+
+
+
+A flow transmitter is ranged 0 to 350 gallons per minute, 4-20 mA output, direct-responding.
+Calculate the current signal value at a flow rate of 204 GPM.
+
+    One way we could solve for the amount of signal current is to convert the flow value of 204
+GPM into a ratio of the flowmeter’s full-flow value, then apply the same formula we used in the
+previous example relating percentage to milliamps. Converting the flow rate into a “per unit” ratio
+is a matter of simple division, since the flow measurement range is zero-based:
+                                     204 GPM
+                                                = 0.583 per unit
+                                     350 GPM
+    Converting a “per unit” ratio into percent merely requires multiplication by 100, since “percent”
+literally means “per 100”:
+
+                                  0.583 per unit × 100% = 58.3%
+   Next, we plug this percentage value into the formula:
+                                                
+                                              16
+                                       y=          58.3 + 4
+                                             100
+
+                                            y = 9.33 + 4
+
+
+                                             y = 13.33
+   Therefore, the transmitter should output a PV signal of 13.3 mA at a flow rate of 204 GPM.

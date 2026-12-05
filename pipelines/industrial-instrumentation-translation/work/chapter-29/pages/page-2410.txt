@@ -1,0 +1,29 @@
+29.13. DIGITAL PID CONTROLLERS                                                                      2383
+
+29.13.5      Fieldbus control
+The DCS revolution started in the mid-1970’s was fundamentally a moving of control system
+“intelligence” from a centralized location to distributed locations. Rather than have a single
+computer (or a panel full of single-loop controllers) located in a central control room implement
+PID control for a multitude of process loops, many (smaller) computers located closer to the process
+areas would execute the PID and other control functions, with network cables shuttling data between
+those distributed locations and the central control room.
+    Beginning in the late 1980’s, the next logical step in this evolution of control architecture saw the
+relocation of control “intelligence” to the field instruments themselves. In other words, the new idea
+was to equip individual transmitters and control valve positioners with the necessary computational
+power to implement PID control all on their own, using digital networks to carry process data
+between the field instruments and any location desired. This is the fundamental concept of fieldbus.
+
+    “Fieldbus” as a technical term has multiple definitions. Many manufacturers use the word
+“fieldbus” to describe any digital network used to transport data to and from field instruments. In
+this subsection, I use the word “fieldbus” to describe a design philosophy where field instruments
+possess all the necessary “intelligence” to control the process, with no need for separate centralized
+(or even distributed) control hardware. FOUNDATION Fieldbus is the first standard to embody
+this fully-distributed control concept, the technical details of this open standard maintained and
+promoted by the Fieldbus Foundation. The aim of this Foundation is to establish an open, technical
+standard for any manufacturer to follow in the design of their fieldbus instruments. This means
+a FOUNDATION Fieldbus (FF) transmitter manufactured by Smar will work seamlessly with a
+FF control valve positioner manufactured by Fisher, communicating effortlessly with a FF-aware
+host system manufactured by ABB, and so on. This may be thought of in terms of being the
+digital equivalent of the 3-15 PSI pneumatic signal standard or the 4-20 mA analog electronic signal
+standard: so long as all instruments “talk” according to the same standard, brands and models may
+be freely interchanged to build any control system desired.

@@ -1,0 +1,43 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                        2583
+
+    A realistic cross-limited ratio control system also incorporates a means to adjust the air:fuel
+ratio without having to re-range the air and/or fuel flow transmitters. Such ratio adjustment may
+be achieved by the insertion of a “multiplying” function between one of the selectors and a controller
+setpoint, plus a “dividing” function to return that scaled flow to a normalized value for cross-limiting.
+    The complete control strategy looks something like this, complete with cross-limiting of air and
+fuel flows, rate-limiting of the firing command signal, and adjustable air:fuel ratio:
+
+
+                                                                                 >
+                 Air:fuel             FFY                                   FY
+                  ratio
+                                              Firing
+                                            command
+                                              signal
+                                                             FY
+                                                                                 <
+                                                           rate limiter
+
+                   FFY                                                      FY
+
+                                          Cross-limited air/fuel
+                                           ratio control system
+                                         SP     with ratio     SP
+
+                                               adjustment
+                                       FC                        FC
+                                 PV                                              PV
+
+                                      Out                                  Out
+
+
+
+                   FT                                                                 FT
+
+
+  From air                                                                                   From fuel
+   blower                                                                                      pump
+
+                                               Air                  Fuel
+
+                                                       Burner

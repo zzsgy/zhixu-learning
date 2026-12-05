@@ -1,0 +1,55 @@
+30.3. QUANTITATIVE PID TUNING PROCEDURES                                                                         2463
+
+result.
+   If the controller in question is proportional-only (i.e. capable of providing no integral or derivative
+control actions), Ziegler and Nichols’ recommendation is to set the controller gain26 to one-half the
+value of the ultimate sensitivity determined in the closed-loop test, which I will call ultimate gain
+(Ku ) from now on:
+
+                                                    Kp = 0.5Ku
+Where,
+   Kp = Controller gain value that you should enter into the controller for good performance
+   Ku = “Ultimate” gain determined by increasing controller gain until self-sustaining oscillations
+are achieved
+
+    Generally, a controller gain of one-half the experimentally determined “ultimate” gain results
+in reasonably quick response to setpoint and process load changes. Oscillations of the process
+variable following such setpoint and load changes typically damp with each successive wave peak
+being approximately one-quarter the amplitude of the one preceding. This is known as quarter-wave
+damping. While certainly not ideal, it is a compromise between fast response and stability.
+    The following process trend shows what “quarter-wave damping” looks like with the controller
+in automatic mode, with the process variable (PV) exhibiting decaying oscillations following a step-
+change in setpoint (SP):
+
+                 100
+                  95
+                  90
+                  85                                                 x
+                  80                                                                1
+                  75                                                                4
+                                                                                      x
+                  70
+                  65
+                  60
+                  55
+             %    50           PV
+                  45
+                  40           SP
+                  35
+                  30
+                  25
+                  20
+                  15
+                  10
+                   5
+                   0
+
+                                                       Time
+
+
+
+
+  26 Note that this is truly the gain of the controller, not the proportional band. If you were to enter a proportional
+
+band value one-half the proportional band value necessary to sustain oscillations, the controller would (obviously)
+oscillate completely out of control!

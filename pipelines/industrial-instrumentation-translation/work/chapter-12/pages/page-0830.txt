@@ -1,0 +1,30 @@
+12.3. LOGIC PROGRAMMING                                                                                           803
+
+   A close-up photograph of a 32-bit DC input card for an Allen-Bradley SLC 500 PLC system
+shows this multi-word addressing:
+
+
+
+
+    The first sixteen input points on this card (the left-hand LED group numbered 0 through 15) are
+addressed I:X.0/0 through I:X.0/15, with “X” referring to the slot number the card is plugged into.
+The next sixteen input points (the right-hand LED group numbered 16 through 31) are addressed
+I:X.1/0 through I:X.1/15.
+    Legacy PLC systems typically reference each one of the I/O channels by labels such as “I:1/3”
+(or equivalent15 ) indicating the actual location of the input channel terminal on the PLC unit. The
+IEC 61131-3 programming standard refers to this channel-based addressing of I/O data points as
+direct addressing. A synonym for direct addressing is absolute addressing.
+    Addressing I/O bits directly by their card, slot, and/or terminal labels may seem simple and
+elegant, but it becomes very cumbersome for large PLC systems and complex programs. Every time
+a technician or programmer views the program, they must “translate” each of these I/O labels to
+some real-world device (e.g. “Input I:1/3 is actually the Start pushbutton for the middle tank
+mixer motor”) in order to understand the function of that bit. A later effort to enhance the clarity
+of PLC programming was the concept of addressing variables in a PLC’s memory by arbitrary
+names rather than fixed codes. The IEC 61131-3 programming standard refers to this as symbolic
+addressing in contrast to “direct” (channel-based) addressing, allowing programmers arbitrarily
+  15 Some systems such as the Texas Instruments 505 series used “X” labels to indicate discrete input channels and
+
+“Y” labels to indicate discrete output channels (e.g. input X9 and output Y14). This same labeling convention is still
+used by Koyo in its DirectLogic and “CLICK” PLC models. Siemens continues a similar tradition of I/O addressing
+by using the letter “I” to indicate discrete inputs and the letter “Q” to indicate discrete outputs (e.g. input channel
+I0.5 and output Q4.1).

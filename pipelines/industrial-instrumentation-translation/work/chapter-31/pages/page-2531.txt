@@ -1,0 +1,50 @@
+2504                                          CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+31.1       Supervisory control
+In a manually-controlled process, a human operator directly actuates some form of final control
+element (usually a valve) to influence a process variable. Simple automatic (“regulatory”) control
+relieves human operators of the need to continually adjust final control elements by hand, replacing
+this task with the occasional adjustment of setpoint values. The controller then manipulates the
+final control element to hold the process variable at the setpoint value determined by the operator.
+    The next step in complexity after simple automatic control is to automate the adjustment of the
+setpoint for a process controller. A common implementation of this concept is the automatic cycling
+of setpoint values according to a timed schedule. An example of this is a temperature controller for
+a heat-treatment furnace used to temper metal samples:
+
+
+
+                                                                Electric furnace
+
+                                                                Metal samples
+          Computer                            PV
+                          Data network         TIC                                              TT
+                                         SP
+                                                                     Heating element
+
+                                                   MV
+
+
+
+
+           3-phase                         Power
+          480 VAC                         control
+            power                         circuitry
+
+    Here, a computer “supervises” the furnace’s temperature by communicating setpoint values to the
+temperature indicating controller (TIC) over a digital network interface such as Ethernet. From the
+temperature controller’s perspective, this is a remote setpoint signal, as opposed to a local setpoint
+value which would be set by a human operator at the controller faceplate. Since the heat-treatment
+of metals requires particular temperature ranges and rates of change over time, this control system
+relieves the human operator of having to manually adjust setpoint values again and again during
+heat-treatment cycles. Instead, the computer schedules different setpoint values at different times
+(even setpoint values that change steadily at a certain rate over a period of time) according to the
+needs of the particular metal type and treatment type. Such a control scheme is quite common for
+heat-treating processes, and it is referred to as ramp and soak 1 .
+
+
+
+
+   1 In honor of the system’s ability to slowly “ramp” temperature up or down at a specified rate, then “soak” the
+
+metal at a constant temperature for set periods of time. Many single-loop process controllers have the ability to
+perform ramp-and-soak setpoint scheduling without the need of an external “supervisory” computer.

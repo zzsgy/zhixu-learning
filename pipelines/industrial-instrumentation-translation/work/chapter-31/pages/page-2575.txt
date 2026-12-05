@@ -1,0 +1,45 @@
+2548                                     CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    Let us now consider the same flocculant and lime powder control system, this time with transport
+delays reversed between the two belt conveyors. If the flocculant conveyor belt is now the fast one
+(5 seconds dead time) and the lime belt slow (60 seconds), the effects of flocculant feed rate changes
+will be reversed. An increase in flocculant powder feed rate to the vessel will result in a drop in pH
+beginning 5 seconds after the HIC setting change, followed by a rise in pH value after the additional
+lime feed rate finally reaches the vessel:
+
+
+
+                HIC setting
+                                                   60 seconds
+
+             Lime feed                             5 seconds
+          rate into vessel
+                                                     55 seconds
+
+          Flocculant feed
+          rate into vessel
+
+                  pH value
+                                                         Time
+
+    What is happening here is that the feedforward signal’s effect is coming too late. In a perfect
+world our lime flow rate into the mixing vessel should change at the same time that the flocculant
+flow rate changes. Instead, our lime flow rate’s necessary increase happens 55 seconds too late to
+prevent the pH from deviating.
+    It would be possible to compensate for the difference in conveyor belt transport times using a
+special relay in the same location of the feedforward signal path as before, if only there was such a
+thing as a relay that could predict the future exactly 55 seconds in advance! 21 . Since no such device
+exists (or ever will exist), we must apply dynamic compensation elsewhere in the feedforward control
+system.
+    If a time delay is the only type of compensation function at our disposal, then the only thing we
+can delay in this system to make the two dead times equal is the flocculation feed rate. Thus, we
+should place a 55-second dead time relay in the signal path between the hand indicating controller
+(HIC) and the flocculant screw conveyor motor drive.
+
+
+
+
+  21 Let me know if you are ever able to invent such a thing. I’ll even pay your transportation costs to Stockholm,
+
+Sweden so you can collect your Nobel prize. Of course, I will demand to see the prize before buying tickets for your
+travel, but with your time-travel device that should not be a problem for you.

@@ -1,0 +1,56 @@
+29.9. P, I, AND D RESPONSES GRAPHED                                                              2309
+
+29.9.5     Responses to an up-and-down ramp
+               100
+               95
+               90
+               85                 Derivative response
+               80
+               75
+               70
+               65                 Integral response
+               60
+               55
+           % 50
+               45
+               40                 Proportional response
+               35
+               30
+               25                     PV
+               20
+               15                       SP
+               10
+                5
+                0
+
+                                              Time
+   Proportional action directly mimics the up-and-down ramp shape of the input. Integral action
+ramps slowly at first (when the error is small) but increases ramping rate as error increases, then
+ramps slower as error decreases back to zero. Once PV = SP again, integral action stops ramping
+and simply holds the last value. Derivative action offsets the output according to the input’s ramping
+rate: first positive then negative.
+   When combined into one PID output, the three actions produce this response:
+
+               100
+               95
+               90
+               85
+               80
+               75
+               70
+               65
+               60
+               55
+           % 50                   PID response
+               45
+               40
+               35
+               30
+               25                     PV
+               20
+               15                       SP
+               10
+                5
+                0
+
+                                              Time

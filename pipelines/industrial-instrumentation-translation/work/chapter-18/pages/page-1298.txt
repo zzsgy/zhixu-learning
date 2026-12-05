@@ -1,0 +1,33 @@
+18.4. DAMPING ADJUSTMENTS                                                                                    1271
+
+   In order for damping to be a useful tool for the technician in mitigating measurement noise, it
+must be adjustable. In the case of the RC filter circuit, the degree of damping (cutoff frequency)
+may be adjusted by changing the value or either R or C, with R being the easier component to
+adjust. This next photograph shows the location of an adjustable resistance on the printed circuit
+board of a Rosemount model 1151 analog pressure transmitter:
+
+
+
+
+    In digital transmitters where the damping is performed by a digital algorithm2 , damping may be
+adjusted by setting a numerical value in the transmitter’s configuration parameters. In pneumatic
+transmitters, damping could be implemented by installing viscous elements to the mechanism, or
+more simply by adding volume to the signal line (e.g. excess tubing length, larger tubing diameter,
+or even “capacity tanks” connected to the tube for increased volume).
+    The key question for the technician then becomes, “how much damping should be applied?”
+Insufficient damping will allow too much noise to reach the control system (causing “noisy” trends,
+indications, and erratic control), while excessive damping will cause the transmitter to understate
+the significance of sudden (real) process changes. In my experience there is a bad tendency for
+instrument technicians to apply excessive damping in transmitters. A transmitter with too much
+damping (i.e. cutoff frequency set too low, or time constant value set too high) causes the trend
+graph to be very smooth, which at first appears to be a good thing. After all, the whole point of a
+control system is to hold the process variable tightly to setpoint, so the appearance of a “flat line”
+process variable trend is enticing indeed. However, the problem with excessive damping is that the
+transmitter gives a sluggish response to any sudden changes in the real process variable.
+
+
+
+
+   2 Various digital damping algorithms exist, but it may take as simple a form as successive averaging of buffered
+
+signal values coming out of a first-in-first-out (“FIFO”) shift register.

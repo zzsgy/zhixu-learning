@@ -1,0 +1,48 @@
+32.2. CONCEPTS OF PROBABILITY                                                                     2625
+
+    For now, a way to understand why we get a probability value of 1136 for our OR function with two
+1
+6  input probabilities is to derive the OR function from other functions whose probability laws we
+already know with certainty. From Boolean algebra, DeMorgan’s Theorem tells us an OR function
+is equivalent to an AND function with all inputs and outputs inverted (A + B = A B):
+
+                                (Equivalent logic functions)
+
+                           OR                                AND
+
+
+   We already know the complement (inversion) of a probability is the value of that probability
+subtracted from one (P = 1 − P ). This gives us a way to symbolically express the DeMorgan’s
+Theorem definition of an OR function in terms of an AND function with three inversions:
+
+
+                                                            P(A)
+                                                                    P(A) × P(B)
+
+     P(A)                                      P(A)
+                 OR         P(A or B)                              AND                P(A or B)
+     P(B)                                      P(B)
+
+
+                                                            P(B)              P(A) × P(B)
+
+   Knowing that P (A) = 1 − P (A) and P (B) = 1 − P (B), we may substitute these inversions into
+the triple-inverted AND function to arrive at an expression for the OR function in simple terms of
+P (A) and P (B):
+
+                                      P (A or B) = P (A) × P (B)
+
+
+                                 P (A or B) = (1 − P (A))(1 − P (B))
+
+
+                              P (A or B) = 1 − [(1 − P (A))(1 − P (B))]
+    Distributing terms on the right side of the equation:
+
+                          P (A or B) = 1 − [1 − P (B) − P (A) + P (A)P (B)]
+
+
+                              P (A or B) = P (B) + P (A) − P (A)P (B)
+    This, then, is our third law of probability:
+
+                             P (A or B) = P (B) + P (A) − P (A) × P (B)

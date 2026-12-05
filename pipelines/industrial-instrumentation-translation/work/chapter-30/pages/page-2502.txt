@@ -1,0 +1,56 @@
+30.4. HEURISTIC PID TUNING PROCEDURES                                                                                            2475
+
+   For example, the following trend graphs show the PV and output signals for a loop controller
+with proportional-dominant response. Both direct- and reverse-acting versions are shown:
+
+
+                    Proportional-dominant, direct action                                 Porportional-dominant, reverse action
+     100                                                                  100
+     95                                                                   95
+     90                                                                   90
+     85                                                                   85
+     80                                                                   80
+     75
+            PV                                                            75
+                                                                                 PV
+     70                                                                   70
+     65                                                                   65
+     60                                                                   60
+     55     SP                                                            55     SP
+ %   50                                                               %   50
+     45                                                                   45
+     40                                                                   40
+     35    Output                                                         35
+                                                                                Output
+     30                                                                   30
+     25                                                                   25
+     20                                                                   20
+     15                                                                   15
+     10                                                                   10
+      5                                                                    5
+      0                                                                    0
+
+                                  Time                                                                 Time
+
+
+    Since we know proportional action is immediate, there should be no phase shift35 between the
+PV and output waveforms. This makes sense from a mathematical perspective: if we substitute a
+sine function for the error variable in a proportional-only controller equation, we see that different
+gain values (Kp ) simply result in an output signal of the same phase, just amplified or attenuated:
+
+                                                             m = Kp e + b
+
+
+                                                           m = Kp (sin t) + b
+    If ever you see a process oscillating like this (sinusoidal waveforms, with the PV and output signals
+in-phase), you know that the controller’s response to the process is dominated by proportional action,
+and that the gain needs to be reduced (i.e. increase proportional band) to achieve stability.
+
+
+
+
+  35 For reverse-acting controllers, I am ignoring the obvious 180o phase shift necessary for negative feedback control
+
+when I say “no phase shift” between PV and output waveforms. I am also ignoring dead time resulting from the
+scanning of the PID algorithm in the digital controller. For some controllers, this scan time may be significant enough
+to see on a trend!

@@ -1,0 +1,32 @@
+29.13. DIGITAL PID CONTROLLERS                                                                             2377
+
+29.13.4       Distributed Control Systems (DCS)
+A radically new concept appeared in the world of industrial control in the mid-1970’s: the notion of
+distributed digital control. Direct digital control during that era35 suffered a substantial problem:
+the potential for catastrophic failure if the single digital computer executing multiple PID control
+functions were to ever halt. Digital control brings many advantages, but it isn’t worth the risk if the
+entire operation will shut down (or catastrophically fail!) following a hardware or software failure
+within that one computer.
+    Distributed control directly addressed this concern by having multiple control computers – each
+one responsible for only a handful of PID loops – distributed throughout the facility and networked
+together to share information with each other and with operator display consoles. With individual
+process control “nodes” scattered throughout the campus, each one dedicated to controlling just a
+few loops, there would be less concentration of liability as there would be with a single-computer
+DDC system. Such distribution of computing hardware also shortened the analog signal wiring,
+because now the hundreds or thousands of analog field instrument cables only had to reach as far as
+the distributed nodes, not all the way to a centralized control room. Only the networking cable had
+to reach that far, representing a drastic reduction in wiring needs. Furthermore, distributed control
+introduced the concept of redundancy to industrial control systems: where digital signal acquisition
+and processing hardware units were equipped with “spare” units designed to automatically take over
+all critical functions in the event of a primary failure.
+
+
+
+
+  35 Modern DDC systems of the type used for building automation (heating, cooling, security, etc.) almost always
+
+consist of networked control nodes, each node tasked with monitoring and control of a limited area. The same may
+be said for modern PLC technology, which not only exhibits advanced networking capability (fieldbus I/O networks,
+Ethernet, Modbus, wireless communications), but is often also capable of redundancy in both processing and I/O.
+As technology becomes more sophisticated, the distinction between a DDC (or a networked PLC system) and a DCS
+becomes more ambiguous.

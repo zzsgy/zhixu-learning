@@ -1,0 +1,15 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                  823
+
+program then return to its off state. The negative-transition contact (with the letter “N” inside)
+activates the coil OUT test2 only during the scan it sees the status of IN test transition from “true”
+to “false,” even though the input remains de-energized for many scans after that transition:
+    It should be noted that the duration of a single PLC program scan is typically very short:
+measured in milliseconds. If this program were actually tested in a real PLC, you would probably
+not be able to see either test lamp light up, since each pulse is so short-lived. Transitional contacts are
+typically used any time it is desired to execute an instruction just one time following a “triggering”
+event, as opposed to executing that instruction over and over again so long as the event status is
+maintained “true.”
+
+   Contacts and coils represent only the most basic of instructions in the Ladder Diagram PLC
+programming language. Many other instructions exist, which will be discussed in the following
+subsections.

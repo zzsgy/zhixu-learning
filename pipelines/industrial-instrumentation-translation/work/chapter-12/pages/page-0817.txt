@@ -1,0 +1,52 @@
+790                                     CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+12.3.1      Relating I/O status to virtual elements
+Perhaps the most important yet elusive concept to grasp when learning to program PLCs is the
+relationship between the electrical status of the PLC’s I/O points and the status of variables and
+other “elements” in its programming. This is especially true for Ladder Diagram (LD) programming,
+where the program itself resembles an electrical diagram. Making the mental connection between
+the “real” world of the switches, contactors, and other electrical devices connected to the PLC and
+the “imaginary” world of the PLC’s program consisting of virtual contacts and relay “coils” is most
+fundamental.
+    The first fundamental rule one should keep in mind when examining a Ladder Diagram PLC
+program is that each virtual contact shown in the program actuates whenever it reads
+a “1” state in its respective bit and will be at rest whenever it reads a “0” state in
+its respective bit (in the PLC’s memory). If the contact is a normally-open (NO) type, it will
+open when its bit is 0 and close when its bit is 1. If the contact is a normally-closed (NC) type, it
+will close when its bit is 0 and open when its bit is 1. A 0 bit state causes the contact to be in its
+“normal” (resting) condition, while a 1 bit state actuates the contact, forcing it into its non-normal
+(actuated) state.
+    Another rule to remember when examining a Ladder Diagram PLC program is that the
+programming software offers color highlighting 6 to display the virtual status of each program element:
+a colored contact is closed, while an un-colored contact is open. While the presence or
+absence of a “slash” symbol marks the normal status of a contact, its live color highlighting shown
+by PLC programming software reveals the “conductive” status of the elements in real time.
+    The following table shows how the two types of contacts in a PLC’s Ladder Diagram program
+respond to bit states, using red coloring to signify each contact’s virtual conductivity:
+
+                                                 Contact type
+
+
+                                             Normally-open   Normally-closed
+
+
+
+                                       0                                       (Normal)
+                                                (open)          (closed)
+                           Bit state
+                                       1                                       (Actuated)
+                                                (closed)        (open)
+
+
+
+    Just as a pressure switch’s contacts are actuated by a high pressure condition, and a level switch’s
+contacts are actuated by a high level condition, and a temperature switch’s contacts are actuated
+by a high temperature condition, so a PLC’s virtual contact is actuated by a high bit condition (1).
+In the context of any switch, an actuated condition is the opposite of its normal (resting) condition.
+
+   6 It should be noted that in some situations the programming software will fail to color the contacts properly,
+
+especially if their status changes too quickly for the software communication link to keep up, and/or if the bit(s)
+change state multiple times within one scan of the program. However, for simple programs and situations, this rule
+holds true and is a great help to beginning programmers as they learn the relationship between real-world conditions
+and conditions within the PLC’s “virtual” world.

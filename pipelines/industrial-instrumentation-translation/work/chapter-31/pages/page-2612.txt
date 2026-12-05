@@ -1,0 +1,49 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                                  2585
+
+    As is the case with limit and selector control strategies, a “select” function is used to choose one
+signal from multiple signals. The difference here is that the signals being selected are both controller
+outputs rather than transmitter (measurement) or setpoint signals. Both controllers are still active,
+but only one at a time will have any actual control over the process.
+    This model maps well to the truck driver analogy. Despite having “overridden” the goal of
+maintaining legal road speed in favor of maintaining a safe engine exhaust temperature, the driver
+is still thinking about road speed. In fact, if the driver happens to be behind schedule, you can be
+absolutely sure the goal of maintaining the highway speed limit has not been forgotten! In fact, the
+driver may become impatient as the long incline wears on, eager to make up lost time as soon as the
+opportunity allows. This is a potential problem for all override control systems: making sure the
+de-selected controller does not “wind up” (with integral action still active) while it has no control
+over the process.
+
+   An municipal example of override control is seen in this water pumping system, where a water
+pump is driven by a variable-speed31 electric motor to draw water from a well and provide constant
+water pressure to a customer:
+
+
+                                                         Discharge                       Pressurized water
+                                 Suction                                                   to customer
+
+                                                                           PT
+
+
+
+                                           Motor
+
+
+   Well
+                                                                           PC
+
+
+
+
+    Incidentally, this is an excellent application for a variable-speed motor as the final control element
+rather than a control valve. Reducing pump speed in low-flow conditions will save a lot of energy
+over time compared to the energy that would be wasted by a constant-speed pump and control valve.
+    A potential problem with this system is the pump running “dry” if the water level in the well gets
+too low, as might happen during summer months when rainfall is low and customer demand is high.
+If the pump runs for too long with no water passing through it, the seals will become damaged. This
+will necessitate a complete shut-down and costly rebuild of the pump, right at the time customers
+need it the most.
+  31 In most applications this takes the form of an AC induction motor receiving power from a Variable Frequency
+
+Drive or VFD. Since the rotational speed of an induction motor is a function of frequency, the VFD achieves motor
+speed control by electronically converting the fixed-frequency line power into variable-frequency power to drive the
+motor.

@@ -1,0 +1,58 @@
+818                                     CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   In order to make the PLC “aware” of the contactor’s real status, we may connect the auxiliary
+switch contact to one of the unused discrete input channels on the PLC, like this:
+
+
+
+
+                                              Processor   Input       Output
+                                 Power                    0       4    0       4
+
+                                 supply                   1
+                                                          2
+                                                          3
+                                                                  5
+                                                                  6
+                                                                  7
+                                                                       1
+                                                                       2
+                                                                       3
+                                                                               5
+                                                                               6
+                                                                               7
+
+
+
+                                                          IN0         VAC 1
+                                                          IN1         OUT0
+                                                          IN2         OUT1
+                                                          IN3         OUT2
+                                                          IN4         OUT3
+                                                          IN5         VAC 2
+                                 L1                       IN6         OUT4
+       To 120 VAC                L2/N
+                                                          IN7         OUT5
+       power source                                       COM         OUT6
+                                  Gnd                     COM         OUT7
+
+
+
+                                            "Start"
+                                                                               Three-phase
+                                                                              motor contactor
+
+
+
+
+                                            "Stop"
+
+
+
+
+                                                                                           Reset
+
+
+
+
+      Now, the PLC is able to sense the real-time status of the contactor via input channel 5.

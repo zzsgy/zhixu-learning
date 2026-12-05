@@ -1,0 +1,44 @@
+29.9. P, I, AND D RESPONSES GRAPHED                                                                 2303
+
+29.8.3     Derivative control mode (D)
+Derivative – sometimes called rate or pre-act – is a control action causing the output signal to be
+offset by an amount proportional to the rate at which the input is changing. Derivative controller
+action responds to how quickly the input changes over time, biasing the output signal commensurate
+with that rate of input change. If proportional (P) action tells the output how far to move when
+an error appears, derivative (D) action tells the output how far to move when the input ramps. If
+proportional (P) action acts on the present and integral (I) action acts on the past, derivative (D)
+action acts on the future: it effectively “anticipates” overshoot by tempering the output response
+according to how fast the process variable is rising or falling. When you think of “derivative action”
+(D), think discretion: this control action is cautious and prudent, working against change.
+
+   Mathematically defined, derivative action is the ratio of output offset to input velocity:
+                                                                   Output offset
+                     Derivative time constant (minutes) = τd =
+                                                                   Input velocity
+                                                                      ∆Output
+                        Derivative time constant (minutes) = τd =         de
+                                                                          dt
+
+   For example, if the PV signal begins to ramp at a rate of 5% per minute on a process controller
+with a derivative time constant of 4 minutes, the output will immediately become offset by 20%
+(∆Output = Derivative value × de  dt ). In most PD and PID controllers, derivative response is also
+multiplied by proportional gain, so the same conditions applied to a PD controller that happened
+to also have a gain of 2 would result in an immediate offset of 40% (∆Output = Gain value ×
+Derivative value × de
+                    dt ). The direction (sign) of this offset in relation to the direction of the input
+ramping depends on whether the controller is configured for direct or reverse action.
+
+
+
+29.9      P, I, and D responses graphed
+A very helpful method for understanding the operation of proportional, integral, and derivative
+control terms is to analyze their respective responses to the same input conditions over time. This
+section is divided into subsections showing P, I, and D responses for several different input conditions,
+in the form of graphs. In each graph, the controller is assumed to be direct-acting (i.e. an increase
+in process variable results in an increase in output).
+    It should be noted that these graphic illustrations are all qualitative, not quantitative. There
+is too little information given in each case to plot exact responses. The illustrations of P, I, and D
+actions focus only on the shapes of the responses, not their exact numerical values.
+    In order to quantitatively predict PID controller responses, one would have to know the values of
+all PID settings, as well as the original starting value of the output before an input change occurred
+and a time index of when the change(s) occurred.

@@ -1,0 +1,37 @@
+7.3. LOOP DIAGRAMS                                                                                                539
+
+    Another interesting detail seen on this loop diagram is the direction of action of each instrument.
+You will notice a box and arrow (pointing either up or down) next to each instrument bubble. An
+“up” arrow (↑) represents a direct-acting instrument: one whose output signal increases as the input
+stimulus increases. A “down” arrow (↓) represents a reverse-acting instrument: one whose output
+signal decreases as the input stimulus increases. All the instruments in this loop are direct-acting
+with the exception of the pressure differential transmitter PDT-42:
+
+                                                       0-200 PSID
+
+                                                        PDT      +
+                                                  H      42      -
+                                                          L
+
+
+    Here, the “down” arrow tells us the transmitter will output a full-range signal (20 mA) when it
+senses zero differential pressure, and a 0% signal (4 mA) when sensing a full 200 PSI differential.
+While this calibration may seem confusing and unwarranted, it serves a definite purpose in this
+particular control system. Since the transmitter’s current signal decreases as pressure increases, and
+the controller must be correspondingly configured, a decreasing current signal will be interpreted by
+the controller as a high differential pressure. If any wire connection fails in the 4-20 mA current loop
+for that transmitter, the resulting 0 mA signal will be naturally “seen” by the controller as a pressure
+over-range condition. Excessive pressure drop across a compressor is considered dangerous because
+it may lead to the compressor surging3 . Thus, the controller will naturally take action to prevent
+surge by commanding the anti-surge control valve to open, because it “thinks” the compressor is
+about to surge. In other words, the transmitter is intentionally calibrated to be reverse-acting such
+that any break in the signal wiring will naturally bring the system to its safest condition.
+
+
+
+
+   3 Compressor “surge” is a violent and potentially self-destructing action experienced by a centrifugal compressor if
+
+the pressure drop across it becomes too high and the flow rate through it becomes too low. Surging may be prevented
+by opening up a “recycle” valve from the compressor’s discharge line to the suction line, ensuring adequate flow
+through the compressor while simultaneously unloading the high pressure differential across it.

@@ -1,0 +1,51 @@
+2296                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+    If proportional action is defined by the error telling the output how far to move, integral action
+is defined by the error telling the output how fast to move. One might think of integral as being how
+“impatient” the controller is, with integral action constantly ramping the output as far as it needs
+to go in order to eliminate error. Once the error is zero (PV = SP), of course, the integral action
+stops ramping, leaving the controller output (valve position) at its last value just like a stopped car’s
+odometer holds a constant value.
+    If we add an integral term to the controller equation, we get something that looks like this6 :
+
+                                                    1
+                                                       Z
+                                        m = Kp e +        e dt + b
+                                                    τi
+Where,
+  m = Controller output
+  e = Error (difference between PV and SP)
+  Kp = Proportional gain
+  τi = Integral time constant (minutes)
+  t = Time
+  b = Bias
+
+  R The most confusing portion of this equation for those new to calculus is the part that says
+“ e dt”. The integration symbol (looks like an elongated letter “S”) tells us the controller will
+accumulate (“sum”) multiple products of error (e) over tiny slices of time (dt). Quite literally, the
+controller multiplies error by time (for very short segments of time, dt) and continuously adds up
+all those products to contribute to the output signal which then drives the control valve (or other
+final control element). The integral time constant (τi ) is a value set by the technician or engineer
+configuring the controller, proportioning this cumulative action to make it more or less aggressive
+over time.
+
+    To see how this works in a practical sense, let’s imagine how a proportional + integral controller
+would respond to the scenario of a heat exchanger whose inlet temperature suddenly dropped. As
+we saw with proportional-only control, an inevitable offset occurs between PV and SP with changes
+in load, because an error must develop if the controller is to generate the different output signal
+value necessary to halt further change in PV. We called this effect proportional-only offset.
+    Once this error develops, though, integral action begins to work. Over time, a larger and larger
+quantity accumulates in the integral mechanism (or register) of the controller due to the persistent
+error between PV and SP. That accumulated value adds to the controller’s output, driving the
+steam control valve further and further open. This, of course, adds heat at a faster rate to the
+heat exchanger, which causes the outlet temperature to rise. As the temperature re-approaches
+setpoint, the error becomes smaller and thus the integral action proceeds at a slower rate (like a
+car’s odometer incrementing at a slower rate as the car’s speed decreases). So long as the PV is
+below SP (the outlet temperature is still too cool), the controller will continue to integrate upwards,
+driving the control valve further and further open. Only when the PV rises to exactly meet SP does
+   6 The equation for a proportional + integral controller is often written without the bias term (b), because the
+
+presence of integral action makes it unnecessary. In fact, if we let the integral term completely replace the bias term,
+we may consider the integral term to be a self-resetting bias. This, in fact, is the meaning of the word “reset” in the
+context of PID controller action: the “reset” term of the controller acts to eliminate offset by continuously adjusting
+(resetting) the bias as necessary.

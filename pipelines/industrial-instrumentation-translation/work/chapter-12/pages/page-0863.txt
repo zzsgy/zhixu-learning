@@ -1,0 +1,10 @@
+836                               CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+Motor B runtime. These two integer values are input to the “greater than” instruction box for
+comparison. If motor A has run longer than motor B, motor B will be the one enabled to start
+up next time the “start” switch is pressed. If motor A has run less time or the same amount of
+time as motor B (the scenario shown by the blue-highlighted status indications), motor A will be
+the one enabled to start. The two series-connected virtual contacts OUT motor A and OUT motor B
+ensure the comparison between motor run times is not made until both motors are stopped. If the
+comparison were continually made, a situation might arise where both motors would start if someone
+happened to press the Start pushbutton with one motor is already running.

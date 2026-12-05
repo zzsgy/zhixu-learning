@@ -1,0 +1,18 @@
+30.5. TUNING TECHNIQUES COMPARED                                                                2483
+
+know proportional action was excessive in the last tuning attempt, and this one recommends an
+even higher gain value, we can expect our next trial to oscillate even worse.
+   Applying the PID values of 6.6 (gain), 3.5 minutes per repeat (integral), and 0.875 minute
+(derivative) gave the following result in automatic mode:
+
+
+
+
+    This time the loop stability is a bit worse than with the PID values given by the Ziegler-Nichols
+open-loop tuning equations, owing mostly to the increased controller gain value of 6.6 (versus 4.5).
+Proportional action is still the dominant mode of control here, as revealed by the minimal phase
+shift between PV and OUT waveforms (ignoring the 180 degrees of shift inherent to the controller’s
+reverse action).
+    In all fairness to the Ziegler-Nichols technique, the excessive controller gain value probably
+resulted more from the saturated output waveform than anything else. This led to more controller
+gain being necessary to sustain oscillations, leading to an inflated Kp value.

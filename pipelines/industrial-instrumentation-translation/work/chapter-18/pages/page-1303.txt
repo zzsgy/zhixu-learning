@@ -1,0 +1,66 @@
+1276                                                                 CHAPTER 18. INSTRUMENT CALIBRATION
+
+    A convenient way to test a digital transmitter’s analog/digital converters is to monitor the
+microprocessor’s process variable (PV) and analog output (AO) registers while comparing the real
+input and output values against trusted calibration standards. A HART communicator device6
+provides this “internal view” of the registers so we may see what the microprocessor “sees.”
+The following example shows a differential pressure transmitter with a sensor (analog-to-digital)
+calibration error:
+
+                                                                                    DMM
+                                                                                                           mA
+
+
+                             Transmitter with sensor (input) error
+                                                                                           V                   A
+                                                                Loop resistor
+
+
+                                                                                + 24 VDC   V                   A
+                                                                                −                  OFF
+
+
+
+
+                                                                                               A         COM
+
+
+
+
+                                                                                   HART communicator
+                                         H   L
+                             Precision           (vent)
+                             pressure                                  Online
+                             regulator
+                                                                        1 Device setup
+                                                                        2 PV   24.781 inH2O
+                                                                        3 AO      11.930 mA
+                                                                        4 LRV   0.000 inH2O
+                                                                        5 URV 50.000 inH2O
+
+                                                          "WC
+                       Compressed
+                        air supply
+                                     Digital pressure gauge
+
+
+
+
+    Here, the calibration standard for pressure input to the transmitter is a digital pressure gauge,
+registering 25.00 inches of water column. The digital multimeter (DMM) is our calibration standard
+for the current output, and it registers 11.93 milliamps. Since we would expect an output of
+12.00 milliamps at this pressure (given the transmitter’s range values of 0 to 50 inches W.C.),
+we immediately know from the pressure gauge and multimeter readings that some sort of calibration
+error exists in this transmitter. Comparing the HART communicator’s displays of PV and AO
+against our calibration standards reveals more information about the nature of this error: we see
+that the AO value (11.930 mA) agrees with the multimeter while the PV value (24.781 ”W.C.) does
+not agree with the digital pressure gauge. This tells us the calibration error lies within the sensor
+(input) of the transmitter and not with the DAC (output). Thus, the correct calibration procedure
+to perform on this errant transmitter is a sensor trim.
+
+
+  6 HART is a hybrid analog/digital communication protocol used by a great many field instruments, allowing
+
+maintenance personnel to access and edit digital parameters inside the instrument using a computer-based interface.
+Hand-held HART communicators exist for this purpose, as does HART software designed to run on a personal
+computer. HART modems also exist to connect personal computers to HART-compatible field instruments.

@@ -1,0 +1,1975 @@
+=== SOURCE_PDF_PAGE 2384 ===
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                        2357
+
+
+
+    The following photographs show a model 2AX+A4 proportional-integral (P+I) controller card
+
+for a SPEC 200 system inserted into a metal frame (called a “module” by Foxboro). This module
+
+was designed to fit into a slot in a SPEC 200 “nest” where it would reside alongside many other
+
+similar cards, each card performing its own control function:
+
+
+
+
+
+
+
+
+
+    Tuning and alarm adjustments may be seen in the right-hand photograph. This particular
+
+controller is set to a proportional band value of approximately 170%, and an integral time constant
+
+of just over 0.01 minutes per repeat. A two-position rotary switch near the bottom of the card
+
+selected either reverse (“Dec”) or direct (“Inc”) control action.
+
+    The array of copper pins at the top of the module form the male half of a cable connector,
+
+providing connection between the control card and the front-panel instrument accessible to
+
+operations personnel. Since the tuning controls appear on the face of this controller card (making
+
+it a “card tuned” controller), they were not accessible to operators but rather only to the technical
+
+personnel with access to the nest area. Other versions of controller cards (“control station tuned”)
+
+had blank places where the P and I potentiometer adjustments appear on this model, with tuning
+
+adjustments provided on the panel-mounted instrument displays for easier access to operators.
+
+=== SOURCE_PDF_PAGE 2385 ===
+2358                                                           CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   The set of ten screw terminals at the bottom of the module provided connection points for the
+
+input and output voltage signals. The following list gives the general descriptions of each terminal
+
+pair, with the descriptions for this particular P + I controller written in italic type:
+
+
+
+
+
+                                           3       4       5
+
+
+
+
+
+                                           3       4       5
+
+
+
+
+
+                                               1       2
+
+
+
+
+
+                                           1               2
+
+
+
+
+
+
+
+   • Terminals (1+) and (1−): Input signal #1 (Process variable input)
+
+   • Terminals (2+) and (2−): Output signal #1 (Manipulated variable output)
+
+
+
+   • Terminals (3+) and (3−): Input #2, Output #4, or Option #1 (Remote setpoint)
+
+
+
+   • Terminals (4+) and (4−): Input #3, Output #3, or Option #2 (Optional alarm)
+
+
+
+   • Terminals (5+) and (5−): Input #4, Output #2, or Option #3 (Optional 24 VAC )
+
+
+
+   A photograph of the printed circuit board (card) removed from the metal module clearly shows
+
+the analog electronic components:
+
+=== SOURCE_PDF_PAGE 2386 ===
+29.13. DIGITAL PID CONTROLLERS                                                                                 2359
+
+
+
+    The following photograph shows a set of functioning Foxboro SPEC 200 controller modules
+
+residing in a “nest,” used to control a flow loop and a pressure loop in a wood pulping process. Both
+
+active controller modules are P + I units. An unused PID module resides just to the left of the flow
+
+controller module:
+
+
+
+
+
+
+
+
+
+   Foxboro engineers went to great lengths in their design process to maximize reliability of the
+
+SPEC 200 system, already an inherently reliable technology by virtue of its simple, analog nature.
+
+As a result, the reliability of SPEC 200 control systems is the stuff of legend32 .
+
+
+
+
+
+29.13         Digital PID controllers
+
+The vast majority of PID controllers in service today are digital in nature. Microprocessors executing
+
+PID algorithms provide many advantages over any form of analog PID control (pneumatic or
+
+electronic), not the least of which being the ability to network with personal computer workstations
+
+and other controllers over wired or wireless (radio) networks.
+
+
+
+
+
+
+
+
+
+   32 I once encountered an engineer who joked that the number “200” in “SPEC 200” represented the number of years
+
+
+
+the system was designed to continuously operate. At another facility, I encountered instrument technicians who were
+
+a bit afraid of a SPEC 200 system running a section of their plant: the system had never suffered a failure of any
+
+kind since it was installed decades ago, and as a result no one in the shop had any experience troubleshooting it. As
+
+it turns out, the entire facility was eventually shut down and sold, with the SPEC 200 nest running faithfully until
+
+the day its power was turned off! The functioning SPEC 200 controllers shown in the photograph were in continuous
+
+use at British Columbia Institute of Technology at the time of the photograph, taken in December of 2014.
+
+=== SOURCE_PDF_PAGE 2387 ===
+2360                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.13.1      Stand-alone digital controllers
+
+If the internal components of a panel-mounted pneumatic or analog electronic controller (such as
+
+the Foxboro models 130 or 62, respectively) were completely removed and replaced by all-digital
+
+electronic componentry, the result would be a stand-alone digital PID controller. From the outside,
+
+such a digital controller looks very similar its technological ancestors, but its capabilities are far
+
+greater.
+
+    An example of a popular panel-mounted digital controller is the Siemens model 353 (formerly
+
+the Moore Products model 353):
+
+
+
+
+
+
+
+
+
+    This particular controller, like many high-end digital controllers and larger digital control
+
+systems, is programmed in a function block language. Each function block in the controller is a
+
+software subroutine performing a specific function on input signals, generating at least one output
+
+signal. Each function block has a set of configuration parameters telling it how to behave. For
+
+example, the PID function block in a digital controller would have parameters specifying direct or
+
+reverse action, gain (Kp ), integral time constant (τi ), derivative time constant (τd ), output limits,
+
+etc.
+
+=== SOURCE_PDF_PAGE 2388 ===
+29.13. DIGITAL PID CONTROLLERS                                                                                                            2361
+
+
+
+   Even the “stock” configuration for simple, single-loop PID control is a collection of function
+
+blocks linked together:
+
+
+
+
+
+                                                          Factory Configured Option 101
+
+                               TC SETPT                        Single Loop Controller
+
+                                                              with Tracking Setpoint
+
+                               TV                  01
+
+
+
+
+
+
+
+                                                                                                        NA
+
+                                                                                                 A/M
+
+                         01                                    P                  01 A                  01             S
+
+               AIN1                                            S          PID                           AS                 AOUT1
+
+
+
+                                                               F
+
+                                P                              A
+
+                                     ALARM
+
+
+
+                                D
+
+
+
+
+
+
+
+
+
+    The beauty of function block programming is that the same blocks may be easily re-linked
+
+to implement custom control strategies. Take for instance the following function block program
+
+written for a Siemens model 353 controller to provide a pulse-width-modulation (PWM, or time-
+
+proportioned) output signal instead of the customary 4-20 mA DC analog output signal. The
+
+application is for an electric oven temperature control system, where the oven’s heating element
+
+could only be turned on and off fully rather than continuously varied:
+
+
+
+                                                                                                              PWM digital output
+
+                      TC                  01                                                                controller configuration
+
+                              SETPT                                                                          Tony R. Kuphaldt (2008)
+
+                      TV
+
+
+
+
+
+
+
+                                                                                            NA
+
+                   01                              P                  01 A       A/M        01         A              01   S
+
+            AIN1                                        PID                                                  CMP01             DOUT1
+
+                                                   S                                        AS
+
+                                                                                                       EL
+
+                                                   F
+
+                                                   A
+
+
+
+                                                                                                            Output is a pulse-width-
+
+                                                                                                            modulated square wave
+
+                                                                                                            with a frequency of 8.33 Hz
+
+                                                                                                            and a duty cycle varying
+
+                                     PS        S                ET           A                   01         between 0% and 100%,
+
+                         PB1SW                         RCT01                      GB01                      inclusive.
+
+
+
+
+
+
+
+
+
+                        Action = "sus"         Off time = 0.001 min          INA Gain = 50,000
+
+                                               On time = 0.001 min
+
+                                                                             OUT Gain = 1
+
+                                          Note: these short times are
+
+                                                                             INA Bias = 0
+
+                                          possible only with rev 1.3 or
+
+                                          later controller firmware          OUT Bias = 0
+
+=== SOURCE_PDF_PAGE 2389 ===
+2362                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    In order to specify links between function blocks, each of the used lettered block inputs is mapped
+
+to the output channel of another block. In the case of the time-proportioned function block program,
+
+for example, the “P” (process variable) input of the PID function block is set to get its signal from
+
+the “01” output channel of the AIN1 (analog input 1) function block. The “TV” (tracking value)
+
+input of the SETPT (setpoint) function block is also set to the “01” output channel of the AIN1
+
+function block, so that the setpoint value generator has access to the process variable value in order to
+
+implement setpoint tracking. Any function block output may drive an unlimited number of function
+
+block inputs (fan-out), but each function block input may receive a signal from only one function
+
+block output. This is a rule followed within all function block languages to prevent multiple block
+
+output signals from conflicting (attempting to insert different signal values into the same input).
+
+    In the Siemens controllers, function block programming may be done by entering configuration
+
+data using the front-panel keypad, or by using graphical software running on a personal computer
+
+networked with the controller.
+
+
+
+   For applications not requiring so much capability, and/or requiring a smaller form factor, other
+
+panel-mounted digital controllers exist. The Honeywell model UDC3000 is a popular example of a
+
+1/4 DIN (96 mm × 96 mm) size digital controller:
+
+
+
+
+
+
+
+
+
+   Even smaller panel-mounted controllers are produced by a wide array of manufacturers for
+
+applications requiring minimum functionality: 1/8 DIN (96 mm × 48 mm), 1/16 DIN (48 mm
+
+× 48 mm), and even 1/32 DIN (48 mm × 24 mm) sizes are available.
+
+=== SOURCE_PDF_PAGE 2390 ===
+29.13. DIGITAL PID CONTROLLERS                                                                  2363
+
+
+
+    One of the advantageous capabilities of modern stand-alone controllers is the ability to exchange
+
+data over digital networks. This provides operations and maintenance personnel alike the ability
+
+to remotely monitor and even control (adjust setpoints, switch modes, change tuning parameters,
+
+etc.) the process controller from a computer workstation. The Siemens model 353 controller (with
+
+appropriate options) has the ability to digitally network over Ethernet, a very common and robust
+
+digital network standard. The following photographs show three such controllers connected to a
+
+network through a common 4-port Ethernet “hub” device:
+
+=== SOURCE_PDF_PAGE 2391 ===
+2364                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   Special software (in this case, Siemens Procidia) running on a computer workstation connected
+
+to the same Ethernet network acquires data from and sends data to the networked controllers.
+
+Screenshots of this software show typical displays allowing complete control over the function of the
+
+process controllers:
+
+=== SOURCE_PDF_PAGE 2392 ===
+29.13. DIGITAL PID CONTROLLERS                                                                   2365
+
+
+
+29.13.2     Direct digital control (DDC)
+
+A microprocessor operating at sufficient clock speed is able to execute more than one PID control
+
+algorithm for a process loop, by “time-sharing” its calculating power: devoting slices of time to the
+
+evaluation of each PID equation in rapid succession. This not only makes multiple-loop digital control
+
+possible for a single microprocessor, but also makes it very attractive given the microprocessor’s
+
+natural ability to manage data archival, transfer, and networking. A single computer is able to
+
+execute PID control for multiple loops, and also make that loop control data accessible between
+
+loops (for purposes of cascade, ratio, feedforward, and other control strategies) and accessible on
+
+networks for human operators and technicians to easily access.
+
+   Such direct digital control (DDC) has been applied with great success to the problem of building
+
+automation, where temperature and humidity controls for large structures benefit from large-scale
+
+data integration. The following photograph shows a Siemens APOGEE building automation system
+
+with multiple I/O (input/output) cards providing interface between analog instrument signals and
+
+the microprocessor’s digital functions:
+
+=== SOURCE_PDF_PAGE 2393 ===
+2366                                                CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    A close-up view of an APOGEE processor shows the device handling all mathematical
+
+calculations for the PID control:
+
+
+
+
+
+
+
+
+
+    Other than a few LEDs, there is no visual indication in this panel of what the system is doing
+
+at any particular time. Operators, engineers, and technicians alike must use software running on a
+
+networked personal computer to access data in this control system.
+
+=== SOURCE_PDF_PAGE 2394 ===
+29.13. DIGITAL PID CONTROLLERS                                                               2367
+
+
+
+   An example of the HMI (Human-Machine Interface) software one might see used in conjunction
+
+with a DDC controller is shown here, also from a Siemens APOGEE building control system:
+
+
+
+
+
+
+
+
+
+   This particular screenshot shows monitored and controlled variables for a heat exchanger (“heat
+
+wheel”) used to exchange heat between outgoing and incoming air for the building.
+
+=== SOURCE_PDF_PAGE 2395 ===
+2368                                                      CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   A smaller-scale example of a DDC system is the Delta model DSC-1280 controller, an example
+
+shown in the following photograph:
+
+
+
+
+
+
+
+
+
+    This system does not have plug-in I/O cards like the Siemens APOGEE, but instead is monolithic
+
+in design, with all inputs and outputs part of one large “motherboard” PCB. The model DSC-1280
+
+controller has 12 input channels and 8 output channels (hence the model number “1280”). An
+
+Ethernet cable (RJ-45 plug) is seen in the upper-left corner of this unit, through which a remotely-
+
+located personal computer communicates with the DDC using a high-level protocol called BACnet.
+
+In many ways, BACnet is similar to Modbus, residing at layer 7 of the OSI Reference Model (the
+
+so-called Application Layer ), unconcerned with the details of data communication at the Physical
+
+or Data Link layers. This means, like Modbus, BACnet commands may be sent and received over a
+
+variety of lower-level network standards, with Ethernet being the preferred33 option at the time of
+
+this writing.
+
+
+
+
+
+
+
+  33 Thanks to the explosion of network growth accompanying personal computers in the workplace, Ethernet is
+
+
+
+ubiquitous. The relatively high speed and low cost of Ethernet communications equipment makes it an attractive
+
+network standard over which a great many high-level industrial protocols communicate.
+
+=== SOURCE_PDF_PAGE 2396 ===
+29.13. DIGITAL PID CONTROLLERS                                                               2369
+
+
+
+   Another example of a small-scale DDC is this Distech model ECP-410 unit:
+
+
+
+
+
+
+
+
+
+   This controller uses LonWorks as its communication protocol rather than BACnet. Like BACnet,
+
+LonWorks is an upper-layer protocol and may be transported over Ethernet as well as simpler serial
+
+communication formats. The model ECP-410 DDC controller has a two-wire connection for its
+
+LonWorks network.
+
+   Programming of DDC controllers ranges from text-based languages (similar to BASIC) to
+
+function-block programming. The Delta DSC-1280 is an example of a controller programmed in
+
+text, while the Distech ECP-410 supports function blocks in addition to text-based programming.
+
+=== SOURCE_PDF_PAGE 2397 ===
+2370                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    The application-specific nature of DDC (environmental controls for the interior of large buildings
+
+and other facilities) lends itself to controller units pre-programmed to perform well-defined tasks
+
+rather than general-purpose controllers designed to be user-programmable for any task. An example
+
+of such a “fixed” program controller is the Distech model EC-RTU-L, designed to control a “rooftop
+
+unit” for air handling:
+
+=== SOURCE_PDF_PAGE 2398 ===
+29.13. DIGITAL PID CONTROLLERS                                                                               2371
+
+
+
+    A more common application of industrial DDC is the use of programmable logic controllers
+
+(PLCs) to control multiple loops. PLCs were originally invented for on/off (discrete) process control
+
+functions, but have subsequently grown in speed and capability to execute analog PID control
+
+functions as well. This next photograph shows an Allen-Bradley (Rockwell) ControlLogix PLC used
+
+to control the operation of a gas turbine engine. The PLC may be seen in the upper-left corner of
+
+the enclosure, with the rest of the enclosure devoted to terminal blocks and accessory components:
+
+
+
+
+
+
+
+
+
+    A strong advantage of using PLCs for analog loop control is the ability to easily integrate discrete
+
+controls with the analog controls. It is quite easy, for example, to coordinate the sequential start-up
+
+and shut-down functions necessary for intermittent operation with the analog PID controls necessary
+
+for continuous operation, all within one programmable logic controller. It should be noted, however,
+
+that many early PLC implementations of PID algorithms were crude at best, lacking the finesse of
+
+stand-alone PID controllers. Even some modern PLC analog functions are mediocre34 at the time
+
+of this writing (2008).
+
+  34 An aspect common to many PLC implementations of PID control is the use of the “parallel” PID algorithm
+
+
+
+instead of the superior “ISA” or “non-interacting” algorithm. The choice of algorithm may have a profound effect on
+
+tuning, and on tuning procedures, especially when tuning parameters must be re-adjusted to accommodate changes
+
+in transmitter range.
+
+=== SOURCE_PDF_PAGE 2399 ===
+2372                                                                           CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.13.3         SCADA and telemetry systems
+
+A similar control system architecture to Direct Digital Control (DDC) – assigning a single
+
+microprocessor to the task of managing multiple control functions, with digital communication
+
+between the microprocessor units – is used for the management of systems which are by their very
+
+nature spread over wide geographical regions. Such systems are generally referred to as SCADA,
+
+which is an acronym standing for Supervisory Control And Data Acquisition.
+
+   The typical SCADA system consists of multiple Remote Terminal Unit (RTU) devices connected
+
+to process transmitters and final control elements, implementing basic control functions such as
+
+motor start/stop and PID loop control. These RTU devices communicate digitally to a Master
+
+Terminal Unit (MTU) device at a central location where human operators may monitor the process
+
+and issue commands.
+
+
+
+
+
+
+
+                                                                               Operator
+
+                                                                              workstation
+
+                                 SCADA system with                              (HMI)
+
+                                 radio communication
+
+
+
+
+
+
+
+
+
+                                                                        MTU
+
+                                      Radio interface
+
+
+
+
+
+
+
+
+
+                                                                                   Radio interface
+
+       Radio interface
+
+                                                                                                            RTU
+
+                                     RTU
+
+
+
+
+
+
+
+                4-20 mA
+
+                 signal
+
+                                       Com   NC   NO    Com   NC   NO
+
+
+
+                                                                                            Control valve
+
+                                                                                                                          L   H
+
+
+
+                   H     L   H   L
+
+                                                                                                                  L   H
+
+
+
+
+
+                                           Process switches
+
+              Process transmitters                                                                            Process transmitters
+
+=== SOURCE_PDF_PAGE 2400 ===
+29.13. DIGITAL PID CONTROLLERS                                                                 2373
+
+
+
+   A photograph of an RTU “rack” operating at a large electric power substation is shown here:
+
+
+
+
+
+
+
+
+
+   Some RTU hardware, such as the substation monitoring system shown above, is custom-
+
+manufactured for the application. Other RTU hardware is more general in purpose, intended for the
+
+monitoring and control of natural gas and oil production wells, but applicable to other applications
+
+as well.
+
+=== SOURCE_PDF_PAGE 2401 ===
+2374                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    The Fisher ROC 800 – shown in the photograph below – is an example of an RTU designed to
+
+operate with a minimum of electrical power, so that a single solar panel and battery will be sufficient
+
+for year-round operation in remote environments. The particular unit shown is installed in a natural
+
+gas metering station, where is monitors gas pressure, temperature, and flow rate, and also controls
+
+the injection of an “odorizing” compound into the gas to give it a bad smell:
+
+=== SOURCE_PDF_PAGE 2402 ===
+29.13. DIGITAL PID CONTROLLERS                                                                2375
+
+
+
+    Standard programmable logic controllers (PLCs) are ideal candidates for use as RTU devices.
+
+Modern PLCs have all the I/O, networking, and control algorithm capability necessary to function as
+
+remote terminal units. Commercially available Human-Machine Interface (HMI) software allowing
+
+personal computers to display PLC variable values potentially turns every PC into a Master Terminal
+
+Unit (MTU) where operators can view process variables, change setpoints, and issue other commands
+
+for controlling the process.
+
+    A photograph of such HMI software used to monitor a SCADA system for a set of natural gas
+
+compressors is shown here:
+
+=== SOURCE_PDF_PAGE 2403 ===
+2376                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    Another photograph of a similar system used to monitor and control drinking water reservoirs
+
+for a city is shown here:
+
+
+
+
+
+
+
+
+
+    A concept closely related to SCADA is that of telemetry, the word literally meaning “distance
+
+measuring” (i.e. measuring something over a distance). The acronym SCADA, by containing the
+
+word “control,” implies two-way communication (measurement and control) between the master
+
+location and the remote location. In applications where the flow of information is strictly one-way
+
+(simplex) from the remote location to the master location, “telemetry” is a more apt description.
+
+    Telemetry systems find wide application in scientific research. Seismographs, river and stream
+
+flowmeters, weather stations, and other remotely-located measurement instruments connected
+
+(usually by radio links) to some centralized data collection center are all examples of telemetry. Any
+
+industrial measurement (-only) application spanning a large distance could likewise be classified as
+
+a telemetry system, although you will sometimes find the term “SCADA” applied even when the
+
+communication is simplex in nature.
+
+=== SOURCE_PDF_PAGE 2404 ===
+29.13. DIGITAL PID CONTROLLERS                                                                             2377
+
+
+
+29.13.4       Distributed Control Systems (DCS)
+
+A radically new concept appeared in the world of industrial control in the mid-1970’s: the notion of
+
+distributed digital control. Direct digital control during that era35 suffered a substantial problem:
+
+the potential for catastrophic failure if the single digital computer executing multiple PID control
+
+functions were to ever halt. Digital control brings many advantages, but it isn’t worth the risk if the
+
+entire operation will shut down (or catastrophically fail!) following a hardware or software failure
+
+within that one computer.
+
+    Distributed control directly addressed this concern by having multiple control computers – each
+
+one responsible for only a handful of PID loops – distributed throughout the facility and networked
+
+together to share information with each other and with operator display consoles. With individual
+
+process control “nodes” scattered throughout the campus, each one dedicated to controlling just a
+
+few loops, there would be less concentration of liability as there would be with a single-computer
+
+DDC system. Such distribution of computing hardware also shortened the analog signal wiring,
+
+because now the hundreds or thousands of analog field instrument cables only had to reach as far as
+
+the distributed nodes, not all the way to a centralized control room. Only the networking cable had
+
+to reach that far, representing a drastic reduction in wiring needs. Furthermore, distributed control
+
+introduced the concept of redundancy to industrial control systems: where digital signal acquisition
+
+and processing hardware units were equipped with “spare” units designed to automatically take over
+
+all critical functions in the event of a primary failure.
+
+
+
+
+
+
+
+
+
+  35 Modern DDC systems of the type used for building automation (heating, cooling, security, etc.) almost always
+
+
+
+consist of networked control nodes, each node tasked with monitoring and control of a limited area. The same may
+
+be said for modern PLC technology, which not only exhibits advanced networking capability (fieldbus I/O networks,
+
+Ethernet, Modbus, wireless communications), but is often also capable of redundancy in both processing and I/O.
+
+As technology becomes more sophisticated, the distinction between a DDC (or a networked PLC system) and a DCS
+
+becomes more ambiguous.
+
+=== SOURCE_PDF_PAGE 2405 ===
+2378                                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    The following illustration shows a typical distributed control system (DCS) architecture:
+
+
+
+
+
+
+
+                                      Operator                  Operator                                  Operator
+
+                                     workstation               workstation                               workstation
+
+
+
+
+
+
+
+
+
+    ...                                     Primary network                                                             ...
+
+    ...                                                                                                                 ...
+
+                                           Secondary network
+
+
+
+                                        Rack                                                                     Rack
+
+
+
+
+
+
+
+
+
+       Primary controller                                              Primary controller
+
+              Secondary controller                                            Secondary controller
+
+
+
+
+
+
+
+
+
+              4-20 mA                                  H   L                      L   H              L   H
+
+
+
+               signal
+
+
+
+
+
+
+
+
+
+          H     L   H   L                                                                                                     L   H   L   H
+
+                                               H   L                                                         L    H
+
+
+
+
+
+
+
+
+
+     Each “rack” contains a microprocessor to implement all necessary control functions, with
+
+individual I/O (input/output) “cards” for converting analog field instrument signals into digital
+
+format, and vice-versa. Redundant processors, redundant network cables, and even redundant I/O
+
+cards address the possibility of component failure. DCS processors are usually programmed to
+
+perform routine self-checks36 on redundant system components to ensure availability of the spare
+
+components in the event of a failure.
+
+     If there ever was a total failure in one of the “control racks” where the redundancy proved
+
+insufficient for the fault(s), the only PID loops faulted will be those resident in that rack, not any
+
+of the other loops throughout the system. Likewise, if ever the network cables become severed or
+
+otherwise faulted, only the information flow between those two points will suffer; the rest of the
+
+system will continue to communicate data normally. Thus, one of the “hallmark” features of a DCS
+
+is its tolerance to serious faults: even in the event of severe hardware or software faults, the impact
+
+to process control is minimized by design.
+
+  36 An example of such a self-check is scheduled switching of the networks: if the system has been operating on
+
+
+
+network cable “A” for the past four hours, it might switch to cable “B” for the next four hours, then back again after
+
+another four hours to continually ensure both cables are functioning properly.
+
+=== SOURCE_PDF_PAGE 2406 ===
+29.13. DIGITAL PID CONTROLLERS                                                                                2379
+
+
+
+    One of the very first distributed control systems in the world was the Honeywell TDC2000
+
+system37 , introduced in 1975. By today’s standards, the technology was crude38 , but the concept
+
+was revolutionary.
+
+    Each rack (called a “box” by Honeywell) consisted of an aluminum frame holding several large
+
+printed circuit boards with card-edge connectors. A “basic controller” box appears in the left-hand
+
+photograph. The right-hand photograph shows the termination board where the field wiring (4-
+
+20 mA) connections were made. A thick cable connected each termination board to its respective
+
+controller box:
+
+
+
+
+
+
+
+
+
+    Controller redundancy in the TDC2000 DCS took the form of a “spare” controller box serving
+
+as a backup for up to eight other controller boxes. Thick cables routed all analog signals to this
+
+spare controller, so that it would have access to them in the event it needed to take over for a failed
+
+controller. The spare controller would become active on the event of any fault in any of the other
+
+controllers, including failures in the I/O cards. Thus, this redundancy system provided for processor
+
+failures as well as I/O failures. All TDC2000 controllers communicated digitally by means of a dual
+
+coaxial cable network known as the “Data Hiway.” The dual cables provided redundancy in network
+
+communications.
+
+
+
+
+
+
+
+
+
+  37 To be fair, the Yokogawa Electric Corporation of Japan introduced their CENTUM distributed control system
+
+
+
+the same year as Honeywell. Unfortunately, while I have personal experience maintaining and using the Honeywell
+
+TDC2000 system, I have zero personal experience with the Yokogawa CENTUM system, and neither have I been
+
+able to obtain technical documentation for the original incarnation of this DCS (Yokogawa’s latest DCS offering goes
+
+by the same name). Consequently, I can do little in this chapter but mention its existence, despite the fact that it
+
+deserves just as much recognition as the Honeywell TDC2000 system.
+
+  38 Just to give some perspective, the original TDC2000 system used whole-board processors rather than
+
+
+
+microprocessor chips, and magnetic core memory rather than static or dynamic RAM circuits! Communication
+
+between controller nodes and operator stations occurred over thick coaxial cables, implementing master/slave
+
+arbitration with a separate device (a “Hiway Traffic Director” or HTD) coordinating all communications between
+
+nodes. Like Bob Metcalfe’s original version of Ethernet, these coaxial cables were terminated at their end-points by
+
+termination resistors, with coaxial “tee” connectors providing branch points for multiple nodes to connect along the
+
+network.
+
+=== SOURCE_PDF_PAGE 2407 ===
+2380                                                 CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   A typical TDC2000 operator workstation appears in the next photograph:
+
+
+
+
+
+
+
+
+
+    Over the years following its 1975 introduction, the Honeywell system grew in sophistication with
+
+faster networks (the “Local Control Network” or LCN), more capable controller racks (the “Process
+
+Manager” or PM series), and better operator workstations. Many of these improvements were
+
+incremental, consisting of add-on components that could work with existing TDC2000 components
+
+so that the entire system need not be replaced to accept the new upgrades.
+
+    Other control equipment manufacturers responded to the DCS revolution started by Honeywell
+
+and Yokogawa by offering their own distributed control systems. The Bailey Network 90 (Net90)
+
+DCS, Bailey Infi90 DCS, and the Fisher Provox systems are examples. Foxboro, already an
+
+established leader in the control system field with their SPEC 200 analog system, first augmented
+
+the SPEC 200 with digital capabilities (the VIDEOSPEC workstation consoles, FOX I/A computer,
+
+INTERSPEC and FOXNET data networks), then developed an entirely digital distributed control
+
+system, the SPECTRUM.
+
+    Some modern distributed control systems offered at the time of this writing (2008) include:
+
+
+
+   • ABB 800xA
+
+
+
+   • Emerson DeltaV and Ovation
+
+
+
+   • Foxboro (Invensys) I/A
+
+
+
+   • Honeywell Experion PKS
+
+
+
+   • Yokogawa CENTUM VP and CENTUM CS
+
+=== SOURCE_PDF_PAGE 2408 ===
+29.13. DIGITAL PID CONTROLLERS                                                           2381
+
+
+
+    For a visual comparison with the Honeywell TDC2000 DCS, examine the following photograph
+
+of an Emerson DeltaV DCS rack, with processor and multiple I/O modules:
+
+
+
+
+
+
+
+
+
+   A photograph of an Emerson Ovation DCS rack shows a vertically-oriented backplane accepting
+
+multiple I/O modules:
+
+=== SOURCE_PDF_PAGE 2409 ===
+2382                                                          CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    Many modern distributed control systems such as the Emerson DeltaV use regular personal
+
+computers rather than proprietary hardware as operator workstations. This cost-saving measure
+
+leverages existing computer and display technologies without sacrificing control-level reliability (since
+
+the control hardware and software is still industrial-grade):
+
+
+
+
+
+
+
+
+
+    As previously mentioned in the Direct Digital Control (DDC) subsection, programmable logic
+
+controllers (PLCs) are becoming more and more popular as PID control platforms due to their
+
+ever-expanding speed, functionality, and relatively low cost. It is now possible with modern PLC
+
+hardware and networking capabilities to build a truly distributed control system with individual
+
+PLCs as the processing nodes, and with redundancy built into each of those nodes so that any single
+
+failure does not interrupt critical control functions. Such a system may be purchased at a fraction
+
+of the up-front cost of a fully-fledged DCS.
+
+    However, what is currently lacking in the PLC world is the same level of hardware and software
+
+integration necessary to build a functional distributed control system that comes as ready-to-use as a
+
+system pre-built by a DCS manufacturer. In other words, if an enterprise chooses to build their own
+
+distributed control system using programmable logic controllers, they must be prepared to do a lot of
+
+programming work in order to emulate the same level of functionality and power as a pre-engineered
+
+DCS39 . Any engineer or technician who has experienced the power of a modern DCS – with its
+
+self-diagnostic, “smart” instrument management, event auditing, advanced control strategy, pre-
+
+engineered redundancy, data collection and analysis, and alarm management capabilities – realizes
+
+these features are neither luxuries nor are they trivial to engineer. Woe to anyone who thinks these
+
+critical features may be created by incumbent staff at a lesser cost!
+
+
+
+
+
+
+
+  39 I know of a major industrial manufacturing facility (which shall remain nameless) where a PLC vendor promised
+
+
+
+the same technical capability as a full DCS at approximately one-tenth the installed cost. Several years and several
+
+tens of thousands of man-hours later, the sad realization was this “bargain” did not live up to its promise, and the
+
+decision was made to remove the PLCs and go with a complete DCS from another manufacturer. Caveat emptor!
+
+=== SOURCE_PDF_PAGE 2410 ===
+29.13. DIGITAL PID CONTROLLERS                                                                      2383
+
+
+
+29.13.5      Fieldbus control
+
+The DCS revolution started in the mid-1970’s was fundamentally a moving of control system
+
+“intelligence” from a centralized location to distributed locations. Rather than have a single
+
+computer (or a panel full of single-loop controllers) located in a central control room implement
+
+PID control for a multitude of process loops, many (smaller) computers located closer to the process
+
+areas would execute the PID and other control functions, with network cables shuttling data between
+
+those distributed locations and the central control room.
+
+    Beginning in the late 1980’s, the next logical step in this evolution of control architecture saw the
+
+relocation of control “intelligence” to the field instruments themselves. In other words, the new idea
+
+was to equip individual transmitters and control valve positioners with the necessary computational
+
+power to implement PID control all on their own, using digital networks to carry process data
+
+between the field instruments and any location desired. This is the fundamental concept of fieldbus.
+
+
+
+    “Fieldbus” as a technical term has multiple definitions. Many manufacturers use the word
+
+“fieldbus” to describe any digital network used to transport data to and from field instruments. In
+
+this subsection, I use the word “fieldbus” to describe a design philosophy where field instruments
+
+possess all the necessary “intelligence” to control the process, with no need for separate centralized
+
+(or even distributed) control hardware. FOUNDATION Fieldbus is the first standard to embody
+
+this fully-distributed control concept, the technical details of this open standard maintained and
+
+promoted by the Fieldbus Foundation. The aim of this Foundation is to establish an open, technical
+
+standard for any manufacturer to follow in the design of their fieldbus instruments. This means
+
+a FOUNDATION Fieldbus (FF) transmitter manufactured by Smar will work seamlessly with a
+
+FF control valve positioner manufactured by Fisher, communicating effortlessly with a FF-aware
+
+host system manufactured by ABB, and so on. This may be thought of in terms of being the
+
+digital equivalent of the 3-15 PSI pneumatic signal standard or the 4-20 mA analog electronic signal
+
+standard: so long as all instruments “talk” according to the same standard, brands and models may
+
+be freely interchanged to build any control system desired.
+
+=== SOURCE_PDF_PAGE 2411 ===
+2384                                                       CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   To illustrate the general fieldbus concept, consider this flow control system:
+
+
+
+
+
+                               Fieldbus coupling device
+
+                                     ("brick")
+
+         ...      "Home run" cable
+
+                  To Fieldbus host
+
+
+
+
+
+
+
+
+
+                                                                 Positioner
+
+                 Flow transmitter
+
+
+
+
+
+
+
+
+
+                                                        Flow
+
+
+
+
+
+   Here, a fieldbus coupling device provides a convenient junction point for cables coming from the
+
+transmitter, valve positioner, and host system. FOUNDATION Fieldbus devices both receive DC
+
+power and communicate digitally over the same twisted-pair cables. In this case, the host system
+
+provides DC power for the transmitter and positioner to function, while communication of process
+
+data occurs primarily between the transmitter and positioner (with little necessary involvement of
+
+the host system40 ).
+
+   As with distributed control systems, FOUNDATION Fieldbus instruments are programmed using
+
+a function block language. In this case, we must have an analog input (for the transmitter’s
+
+measurement), a PID function block, and an analog output (for the valve positioner) to make a
+
+complete flow control system:
+
+
+
+
+
+
+
+                    OUT_D         BKCAL_IN           BKCAL_OUT              CAS_IN           BKCAL_OUT
+
+
+
+                                    CAS_IN
+
+            AI      OUT                                                              AO      OUT
+
+                                    FF_VAL           OUT
+
+
+
+                                         IN   PID
+
+                                   TRK_IN_D
+
+
+
+                                   TRK_VAL
+
+
+
+
+
+
+
+
+
+  40 Although it is customary for the host system to be configured as the Link Active Scheduler (LAS) device to
+
+
+
+schedule and coordinate all fieldbus device communications, this is not absolutely necessary. Any suitable field
+
+instrument may also serve as the LAS, which means a host system is not even necessary except to provide DC power
+
+to the instruments, and serve as a point of interface for human operators, engineers, and technicians.
+
+=== SOURCE_PDF_PAGE 2412 ===
+29.13. DIGITAL PID CONTROLLERS                                                                                                2385
+
+
+
+   The analog input (AI) block must reside in the transmitter, and the analog output (AO) block
+
+must reside in the valve positioner, since those blocks necessarily relate to the measured and
+
+controlled variables, respectively. However, the PID block may reside in either field device:
+
+
+
+
+
+
+
+
+
+                                     OUT_D         BKCAL_IN            BKCAL_OUT            CAS_IN          BKCAL_OUT
+
+
+
+                                                     CAS_IN
+
+                           AI        OUT                                                              AO    OUT
+
+                                                    FF_VAL             OUT
+
+
+
+                                                         IN    PID
+
+                                                   TRK_IN_D
+
+
+
+                                                   TRK_VAL
+
+
+
+
+
+
+
+
+
+                                                                           Either this . . .
+
+
+
+
+
+
+
+
+
+                                                                                   Positioner
+
+                             Flow transmitter
+
+
+
+
+
+
+
+
+
+                                                                           Flow
+
+
+
+
+
+                                                    . . . or this!
+
+
+
+
+
+
+
+
+
+                                           OUT_D        BKCAL_IN             BKCAL_OUT           CAS_IN           BKCAL_OUT
+
+                                                          CAS_IN
+
+                                AI         OUT                                                             AO     OUT
+
+                                                          FF_VAL             OUT
+
+
+
+                                                              IN     PID
+
+                                                        TRK_IN_D
+
+
+
+                                                         TRK_VAL
+
+
+
+
+
+
+
+
+
+  Practical reasons do exist for choosing one location of the PID function block over the other,
+
+most notably the difference in communication loading between the two options41 . However, there
+
+   41 With the PID function block programmed in the flow transmitter, there will be twice as many scheduled
+
+
+
+communication events per macrocycle than if the function block is programmed into the valve positioner. This
+
+is evident by the number of signal lines connecting circled block(s) to circled block(s) in the above illustration.
+
+=== SOURCE_PDF_PAGE 2413 ===
+2386                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+is no conceptual limitation to the location of the PID function block. In a fieldbus control system
+
+where the control “intelligence” is distributed all the way to the field instrument devices themselves,
+
+there are no limits to system flexibility.
+
+
+
+
+
+29.14       Practical PID controller features
+
+In order for any PID controller to be practical, it must be able to do more than just implement the
+
+PID equation. This section identifies and explains some of the basic features found on most (but
+
+not all!) modern PID controllers:
+
+
+
+   • Manual versus Automatic mode
+
+   • Output tracking
+
+
+
+   • Setpoint tracking
+
+
+
+   • Alarming
+
+
+
+   • PV characterization and damping
+
+
+
+   • Setpoint limits
+
+
+
+   • Output limits
+
+
+
+   • PID tuning security
+
+=== SOURCE_PDF_PAGE 2414 ===
+29.14. PRACTICAL PID CONTROLLER FEATURES                                                                       2387
+
+
+
+29.14.1       Manual and automatic modes
+
+When a controller continually calculates output values based on PV and SP values over time, it
+
+is said to be operating in automatic mode. This mode, of course, is what is necessary to regulate
+
+any process. There are times, however, when it is desirable to allow a human operator to manually
+
+“override” the automatic action of the PID controller. Applicable instances include process start-
+
+up and shut-down events, emergencies, and maintenance procedures. A controller that is being
+
+“overridden” by a human being is said to be in manual mode.
+
+    A very common application of manual mode is during maintenance of the sensing element or
+
+transmitter. If an instrument technician needs to disconnect a process transmitter for calibration or
+
+replacement, the controller receiving that transmitter’s signal cannot be left in automatic mode. If
+
+it is, then the controller may42 take sudden corrective action the moment the transmitter’s signal
+
+goes dead. If the controller is first placed in manual mode before the technician disconnects the
+
+transmitter, however, the controller will ignore any changes in the PV signal, letting its output
+
+signal be adjusted at will by the human operator. If there is another indicator of the same process
+
+variable as the one formerly reported by the disconnected transmitter, the human operator may
+
+elect to read that other indicator and play the part of a PID controller, manually adjusting the final
+
+control element to maintain the alternate indicator at setpoint while the technician completes the
+
+transmitter’s maintenance.
+
+
+
+   An extension of this “mode” concept applies to controllers configured to receive a setpoint from
+
+another device (called a remote or cascaded setpoint). In addition to an automatic and a manual
+
+mode selection, a third selection called cascade exists to switch the controller’s setpoint from human
+
+operator control to remote (or “cascade”) control.
+
+
+
+
+
+
+
+
+
+  42 The only reason I say “may” instead of “will” is because some modern digital controllers are designed to
+
+
+
+automatically switch to manual-mode operation in the event of a sensor or transmitter signal loss. Any controller not
+
+“smart” enough to shed its operating mode to manual in the event of PV signal loss will react dramatically when that
+
+PV signal dies, and this is not a good thing for an operating loop!
+
+=== SOURCE_PDF_PAGE 2415 ===
+2388                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.14.2      Output and setpoint tracking
+
+
+
+The provision of manual and automatic operating modes creates a set of potential problems for the
+
+PID controller. If, for example, a PID controller is switched from automatic to manual mode by a
+
+human operator, and then the output is manually adjusted to some new value, what will the output
+
+value do when the controller is switched back to automatic mode? In some crude PID controller
+
+designs, the result would be an immediate “jump” back to the output value calculated by the PID
+
+equation while the controller was in manual. In other words, some controllers never stop evaluating
+
+the PID equation – even while in manual mode – and will default to that automatically-calculated
+
+output value when the operating mode is switched from manual to automatic.
+
+    This can be very frustrating to the human operator, who may wish to use the controller’s manual
+
+mode as a way to change the controller’s bias value. Imagine, for example, that a PD controller (no
+
+integral action) is operating in automatic mode at some low output value, which happens to be too
+
+low to achieve the desired setpoint. The operator switches the controller to manual mode and then
+
+raises the output value, allowing the process variable to approach setpoint. When PV nearly equals
+
+SP, the operator switches the controller’s mode back to automatic, expecting the PID equation to
+
+start working again from this new starting point. In a crude controller, however, the output would
+
+jump back to some lower value, right where the PD equation would have placed it for these PV and
+
+SP conditions.
+
+    A feature designed to overcome this problem – which is so convenient that I consider it an
+
+essential feature of any controller with a manual mode – is called output tracking. With output
+
+tracking, the bias value of the controller shifts every time the controller is placed into manual mode
+
+and the output value manually changed. Thus, when the controller is switched from manual mode
+
+to automatic mode, the output does not immediately jump to some previously-calculated value, but
+
+rather “picks up” from the last manually-set value and begins to control from that point as dictated
+
+by the PID equation. In other words, output tracking allows a human operator to arbitrarily offset
+
+the output of a PID controller by switching to manual mode, adjusting the output value, and then
+
+switching back to automatic mode. The output will continue its automatic action from this new
+
+starting point instead of the old starting point.
+
+    A very important application of output tracking is in the manual correction of integral wind-up
+
+(sometimes called reset windup or just windup). This is what happens to a controller with integral
+
+action if for some reason the process variable cannot achieve setpoint no matter how far the output
+
+signal value is driven by integral action. An example might be on a temperature controller where the
+
+source of heat for the process is a steam system. If the steam system shuts down, the temperature
+
+controller cannot warm the process up to the temperature setpoint value no matter how far open
+
+the steam valve is driven by integral action. If the steam system is shut down for too long, the result
+
+will be a controller output saturated at maximum value in a futile attempt to warm the process. If
+
+and when the steam system starts back up, the controller’s saturated output will now send too much
+
+heating steam to the process, causing the process temperature to overshoot setpoint until integral
+
+action drives the output signal back down to some reasonable level. This situation may be averted,
+
+however, if the operator switches the temperature controller to manual mode as soon as the steam
+
+system shuts down. Even if this preventive step is not taken, the problem of overshoot may be
+
+averted upon steam system start-up if the operator uses output tracking by quickly switching the
+
+controller into manual mode, adjusting the output down to a reasonable level, and then switching
+
+back into automatic mode so that the controller’s output value is no longer “wound up” at a high
+
+=== SOURCE_PDF_PAGE 2416 ===
+29.14. PRACTICAL PID CONTROLLER FEATURES                                                                         2389
+
+
+
+level43 .
+
+
+
+    A similar feature to output tracking – also designed for the convenience of a human operator
+
+switching a PID controller between automatic and manual modes – is called setpoint tracking. The
+
+purpose of setpoint tracking is to equalize SP and PV while the controller is in manual mode, so that
+
+when the controller gets switched back into automatic mode, it will begin its automatic operation
+
+with no error (PV = SP).
+
+    This feature is most useful during system start-ups, where the controller may have difficulty
+
+controlling the process in automatic mode under unusual conditions. Operators often prefer to run
+
+certain control loops in manual mode from the time of initial start-up until such time that the process
+
+is near normal operating conditions. At that point, when the operator is content with the stability
+
+of the process, the controller is assigned the responsibility of maintaining the process at setpoint.
+
+With setpoint tracking present in the controller, the controller’s SP value will be held equal to the
+
+PV value (whatever that value happens to be) for the entire time the controller is in manual mode.
+
+Once the operator decides it is proper to switch the controller into automatic mode, the SP value
+
+freezes at that last manual-mode PV value, and the controller will continue to control the PV at
+
+that SP value. Of course, the operator is free to adjust the SP value to any new value while the
+
+controller is in automatic mode, but this is at the operator’s discretion.
+
+    Without setpoint tracking, the operator would have to make a setpoint adjustment either before
+
+or after switching the controller from manual mode to automatic mode, in order to ensure the
+
+controller was properly set up to maintain the process variable at the desired value. With setpoint
+
+tracking, the setpoint value will default to the process variable value when the controller was last in
+
+manual mode, which (it is assumed) will be close enough to the desired value to suffice for continued
+
+operation.
+
+    Unlike output tracking, for which there is virtually no reason not to have the feature present in a
+
+PID controller, there may very well be applications where we do not wish to have setpoint tracking.
+
+For some processes44 , the setpoint value should remain fixed at all times, and as such it would be
+
+undesirable to have the setpoint value drift around with the process variable value every time the
+
+controller was placed into manual mode.
+
+
+
+
+
+
+
+
+
+  43 I once had the misfortune of working on an analog PID controller for a chlorine-based wastewater disinfection
+
+
+
+system that lacked output tracking. The chlorine sensor on this system would occasionally fail due to sample system
+
+plugging by algae in the wastewater. When this happened, the PV signal would fail low (indicating abnormally low
+
+levels of chlorine gas dissolved in the wastewater) even though the actual dissolved chlorine gas concentration was
+
+adequate. The controller, thinking the PV was well below SP, would ramp the chlorine gas control valve further and
+
+further open over time, as integral action attempted to reduce the error between PV and SP. The error never went
+
+away, of course, because the chlorine sensor was plugged with algae and simply could not detect the actual chlorine
+
+gas concentration in the wastewater. By the time I arrived to address the “low chlorine” alarm, the controller output
+
+was already wound up to 100%. After cleaning the sensor, and seeing the PV value jump up to some outrageously
+
+high level, the controller would take a long time to “wind down” its output because its integral action was very slow.
+
+I could not use manual mode to “unwind” the output signal, because this controller lacked the feature of output
+
+tracking. My “work-around” solution to this problem was to re-tune the integral term of the controller to some really
+
+fast time constant, watch the output “wind down” in fast-motion until it reached a reasonable value, then adjust the
+
+integral time constant back to its previous value for continued automatic operation.
+
+  44 Boiler steam drum water level control, for example, is a process where the setpoint really should be left at a 50%
+
+
+
+value at all times, even if there maybe legitimate reasons for occasionally switching the controller into manual mode.
+
+=== SOURCE_PDF_PAGE 2417 ===
+2390                                                          CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.14.3       Alarm capabilities
+
+A common feature on many instrument systems is the ability to alert personnel to the onset of
+
+abnormal process conditions. The general term for this function is alarm. Process alarms may be
+
+triggered by process switches directly sensing abnormal conditions (e.g. high-temperature switches,
+
+low-level alarms, low-flow alarms, etc.), in which case they are called hard alarms. A soft alarm,
+
+by contrast, is an alarm triggered by some continuous measurement (i.e. a signal from a process
+
+transmitter rather than a process switch) exceeding a pre-programmed alarm limit value.
+
+    Since PID controllers are designed to input continuous process measurements, it makes sense
+
+that a controller could be equipped with programmable alarm limit values as well, to provide “soft”
+
+alarm capability without adding additional instruments to the loop45 . Not only is PV alarming
+
+easy to implement in most PID controllers, but deviation alarming is easy to implement as well.
+
+A “deviation alarm” is a soft alarm triggered by excessive deviation (error) between PV and SP.
+
+Such an event indicates control problems, since a properly-operating feedback loop should be able
+
+to maintain reasonable agreement between PV and SP at all times.
+
+    Alarm capabilities find their highest level of refinement in modern distributed control systems
+
+(DCS), where the networked digital controllers of a DCS provide convenient access and advanced
+
+management of hard and soft alarms alike. Not only can alarms be accessed from virtually any
+
+location in a facility in a DCS, but they are usually time-stamped and archived for later analysis,
+
+which is an extremely important feature for the analysis of emergency events, and the continual
+
+improvement of process safety.
+
+
+
+29.14.4       Output and setpoint limiting
+
+In some process applications, it may not be desirable to allow the controller to automatically
+
+manipulate the final control element (control valve, variable-speed motor, heater) over its full 0% -
+
+100% range. In such applications, a useful controller feature is an output limit. For example, a PID
+
+flow controller may be configured to have a minimum output limit of 5%, so that it is not able to
+
+close the control valve any further than the 5% open position in order to maintain “minimum flow”
+
+through a pump. The valve may still be fully closed (0% stem position) in manual mode, but just
+
+not in automatic mode46 .
+
+    Similarly, setpoint values may be internally limited in some PID controllers, such that an operator
+
+cannot adjust the setpoint above some limiting value or below some other limiting value. In the
+
+event that the process variable must be driven outside these limits, the controller may be placed in
+
+manual mode and the process “manually” guided to the desired state by an operator.
+
+
+
+
+
+
+
+
+
+  45 It is very important to note that soft alarms are not a replacement for hard alarms. There is much wisdom in
+
+
+
+maintaining both hard and soft alarms for a process, so there will be redundant, non-interactive levels of alarming.
+
+Hard and soft alarms should complement each other in any critical process.
+
+  46 Some PID controllers limit manual-mode output values as well, so be sure to check the manufacturer’s
+
+
+
+documentation for output limiting on your particular PID controller!

@@ -1,0 +1,35 @@
+2436                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+   A general solution to this equation is as follows:
+                                                         t
+                               T = (Tinitial − Tf inal ) e− τ + Tf inal
+
+Where,
+  T = Temperature of liquid in cup at time t
+  Tinitial = Starting temperature of liquid (t = 0)
+  Tf inal = Ultimate temperature of liquid (ambient)
+  e = Euler’s constant
+  τ = “Time constant” of the system
+
+    This mathematical analysis introduces a descriptive quantity of the system: something called
+a time constant. The “time constant” of a first-order system is the amount of time necessary for
+the system to come to within 36.8% (e−1 ) of its final value (i.e. the time required for the system
+to go 63.2% of the way from the starting point to its ultimate settling point: 1 − e−1 ). After two
+time-constants’ worth of time, the system will have come to within 13.5% (e−2 ) of its final value
+(i.e. gone 86.5% of the way: 1 − e−2 ); after three time-constants’ worth of time, to within 5% (e−3 )
+of the final value, (i.e. gone 95% of the way: 1 − e−3 ). After five time-constants’ worth of time,
+the system will be within 1% (e−5 , rounded to the nearest whole percent) of its final value, which is
+often close enough to consider it “settled” for most practical purposes.
+
+                   Time      Percent of final value     Percent change remaining
+                     0             0.000%                       100.000%
+                     τ             63.212%                       36.788%
+                    2τ             86.466%                       13.534%
+                    3τ             95.021%                        4.979%
+                    4τ             98.168%                        1.832%
+                    5τ             99.326%                        0.674%
+                    6τ             99.752%                        0.248%
+                    7τ             99.909%                        0.091%
+                    8τ             99.966%                        0.034%
+                    9τ             99.988%                        0.012%
+                    10τ            99.995%                        0.005%

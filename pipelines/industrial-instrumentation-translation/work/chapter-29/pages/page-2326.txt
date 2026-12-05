@@ -1,0 +1,48 @@
+29.7. DERIVATIVE (RATE) CONTROL                                                                     2299
+
+29.7      Derivative (rate) control
+The final element of PID control is the “D” term, which stands for derivative. This is a calculus
+concept like integral, except most people consider it easier to understand. Simply put, derivative is
+the expression of a variable’s rate-of-change with respect to another variable. Finding the derivative
+of a function (differentiation) is the inverse operation of integration. With integration, we calculated
+accumulated value of some variable’s product with time. With derivative, we calculate the ratio of a
+variable’s change per unit of time. Whereas integration is fundamentally a multiplicative operation
+(products), differentiation always involves division (ratios).
+    A controller with derivative (or rate) action looks at how fast the process variable changes per
+unit of time, and takes action proportional to that rate of change. In contrast to integral (reset)
+action which represents the “impatience” of the controller, derivative (rate) action represents the
+“caution” of the controller.
+    If the process variable starts to change at a high rate of speed, the job of derivative action is to
+move the final control element in such a direction as to counteract this rapid change, and thereby
+moderate the speed at which the process variable changes. In simple terms, derivative action works
+to limit how fast the error can change.
+    What this will do is make the controller “cautious” with regard to rapid changes in process
+variable. If the process variable is headed toward the setpoint value at a rapid rate, the derivative
+term of the equation will diminish the output signal, thus tempering the controller’s response
+and slowing the process variable’s approach toward setpoint. This is analogous to a truck driver
+preemptively applying the brakes to slow the approach to an intersection, knowing that the heavy
+truck doesn’t “stop on a dime.” The heavier the truck’s load, the sooner a cautious driver will apply
+the brakes, to avoid “overshoot” beyond the stop sign and into the intersection. For this reason,
+derivative control action is also called pre-act in addition to being called rate, because it acts “ahead
+of time” to avoid overshoot.
+    If we modify the controller equation to incorporate differentiation, it will look something like
+this:
+                                                  1             de
+                                                    Z
+                                     m = Kp e +        e dt + τd + b
+                                                 τi             dt
+Where,
+  m = Controller output
+  e = Error (difference between PV and SP)
+  Kp = Proportional gain
+  τi = Integral time constant (minutes)
+  τd = Derivative time constant (minutes)
+  t = Time
+  b = Bias
+
+    The de
+         dt term of the equation expresses the rate of change of error (e) over time (t). The lower-case
+letter “d” symbols represent the calculus concept of differentials which may be thought of in this
+context as very tiny increments of the following variables. In other words, de     dt refers to the ratio
+of a very small change in error (de) over a very small increment of time (dt). On a graph, this is
+interpreted as the slope of a curve at a specific point (slope being defined as rise over run).

@@ -1,0 +1,48 @@
+30.1. PROCESS CHARACTERISTICS                                                                         2417
+
+characteristic of the process itself, not the controller. When liquid flow rates in and out of a vessel are
+mis-matched, the liquid level within that vessel will change at a rate proportional to the difference
+in flow rates. The trend shown here reveals a fundamental characteristic of the process, not the
+controller (this should be obvious once it is realized that the step-change in output is something
+that would only ever happen with the controller in manual mode).
+    Mathematically, we may express the integrating nature of this process using calculus notation.
+First, we may express the rate of change of volume in the tank over time ( dV     dt ) in terms of the flow
+rates in and out of the vessel:
+                                           dV
+                                                = Qin − Qout
+                                            dt
+   For example, if the flow rate of liquid going into the vessel was 450 gallons per minute, and the
+constant flow rate drawn out of the vessel was 380 gallons per minute, the volume of liquid contained
+within the vessel would increase over time at a rate equal to 70 gallons per minute: the difference
+between the in-flow and the out-flow rates.
+   Another way to express this mathematical relationship between flow rates and liquid volume in
+the vessel is to use the calculus function of integration:
+                                              Z T
+                                       ∆V =         (Qin − Qout ) dt
+                                                0
+    The amountR of liquid volume accumulated in the vessel (∆V ) between time 0 and time T is equal
+to the sum ( ) of the products (multiplication) of difference in flow rates in and out of the vessel
+(Qin − Qout ) during infinitesimal increments of time (dt).
+    In the given scenario of a liquid level control system where the out-going flow is held constant,
+this means the level will be stable only at one in-coming flow rate (where Qin = Qout ). At any other
+controlled flow rate, the level will either be increasing over time or decreasing over time.
+    This process characteristic perfectly matches the characteristic of a proportional-only controller,
+where there is one unique output value when the error is zero (PV = SP). We may illustrate this
+by performing a “thought experiment” on the liquid level-control process shown earlier having a
+constant draw out the bottom of the vessel. Imagine this process controlled by a proportional-only
+controller in automatic mode, with the bias value (b) of the controller set to the exact value needed
+by the control valve to make in-coming flow exactly equal to the constant out-going flow (draw).
+This means that when the process variable is precisely equal to setpoint (PV = SP), the in-flow
+will match the out-flow and therefore the liquid level will hold constant. If now an operator were to
+increase the setpoint value (with the controller in automatic mode), it will cause the valve to open
+further, adding liquid at a faster rate to the vessel. The naturally integrating nature of the process
+will result in an increasing liquid level. As level increases, the amount of error in the controller
+decreases, causing the valve to approach its original (bias) position. When the level reaches the
+new setpoint, proportional-only action will return the controller output to its original (bias) value,
+thus returning the in-flow control valve to its original position. This return to the bias position
+makes in-flow once again equal to out-flow, and so the level remains constant at the new setpoint
+with absolutely no offset (“droop”) even though the controller only exhibits proportional action.
+Proportional-only offset exists in a self-regulating process because a new valve position is needed to
+achieve any new setpoint value. Proportional-only offset does not occur on setpoint changes in an
+integrating process because only one valve position is needed to hold the process variable constant
+at any setpoint value.

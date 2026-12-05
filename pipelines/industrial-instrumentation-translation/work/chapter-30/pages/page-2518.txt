@@ -1,0 +1,22 @@
+30.5. TUNING TECHNIQUES COMPARED                                                                   2491
+
+Ziegler-Nichols closed-loop tuning procedure
+Next, the closed-loop, or “Ultimate” tuning method of Ziegler and Nichols was applied to
+this process. Eliminating both integral and derivative control actions from the controller, and
+experimenting with different gain (proportional) values until self-sustaining oscillations of consistent
+amplitude were obtained, gave a gain value of 15:
+
+
+
+
+    From the trend, we can see that the ultimate period (Pu ) is approximately 5.2 minutes in length.
+Following the Ziegler-Nichols recommendations for PID tuning based on these process characteristics:
+
+                                     Kp = 0.6Ku = (0.6)(15) = 9
+
+                                           Pu   5.2 min
+                                    τi =      =         = 2.6 min
+                                            2      2
+                                           Pu   5.2 min
+                                   τd =       =         = 0.65 min
+                                            8      8

@@ -1,0 +1,47 @@
+2592                                       CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    Thankfully, such a convention already exists in the field of electronics32 , where we must denote
+the “actions” of an operational amplifier’s two inputs. In the case of an opamp, one input has
+a direct effect on the output (i.e. a change in signal at that input drives the output the same
+direction) while the other has a reverse effect on the output (i.e. a change in signal at that input
+drives the output in the opposite direction). Instead of calling these inputs “direct” and “reverse”,
+however, they are conventionally denoted as noninverting and inverting, respectively. If we draw
+a proportional controller as though it were an opamp, we may clearly denote the actions of both
+inputs in this manner:
+
+
+
+                PV
+
+                              Output = Gain(PV - SP) + Bias                             Output
+
+                SP                                                           Direct-acting
+                                                                       If process variable increases,
+                                                                         controller output increases
+
+
+
+
+                SP
+
+                              Output = Gain(SP - PV) + Bias                             Output
+
+                PV                                                           Reverse-acting
+                                                                       If process variable increases,
+                                                                         controller output decreases.
+
+
+    I strongly recommend students label the loop controllers in any complex control strategy in the
+same manner, with “+” and “−” labels next to the PV and SP inputs for each controller, in order
+to unambiguously represent the effects of each signal on a controller’s output. This will be far more
+informative, and far less confusing, than merely labeling each controller with the word “direct” or
+“reverse”.
+
+
+
+
+  32 Some differential pressure transmitter manufacturers, such as Bailey, apply the same convention to denote the
+
+actions of a DP transmitter’s two pressure ports: using a “+” label to represent direct action (i.e. increasing pressure
+at this port drives the output signal up) and a “−” symbol to represent reverse action (i.e. increasing pressure at this
+port drives the output signal down).

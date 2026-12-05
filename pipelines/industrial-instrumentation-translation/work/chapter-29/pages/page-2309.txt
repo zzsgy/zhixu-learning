@@ -1,0 +1,48 @@
+2282                                                      CHAPTER 29. CLOSED-LOOP CONTROL
+
+   We may generalize the proportional action of this mechanism to describe any form of controller
+where the output is a direct function of process variable (PV) and setpoint (SP):
+
+                                              m = Kp e + b
+Where,
+  m = Controller output
+  e = Error (difference between PV and SP)
+  Kp = Proportional gain
+  b = Bias
+
+   A new term introduced with this formula is e, the “error” or difference between process variable
+and setpoint. Error may be calculated as SP−PV or as PV−SP, depending on whether or not the
+controller must produce an increasing output signal in response to an increase in the process variable
+(“direct” acting), or output a decreasing signal in response to an increase in the process variable
+(“reverse” acting):
+
+                m = Kp (PV − SP) + b              (Direct-acting proportional controller)
+
+
+               m = Kp (SP − PV) + b               (Reverse-acting proportional controller)
+
+
+
+              Direct-acting controller                              Reverse-acting controller
+
+       PV                                Output               PV                             Output
+                    Proportional                                           Proportional
+                     controller                                             controller
+
+        e = PV-SP                                              e = SP-PV
+
+
+                        SP                                                     SP
+
+
+    The optional “+” and “−” symbols clarify the effect each input has on the controller output: a
+“−” symbol representing an inverting effect and a “+” symbol representing a noninverting effect.
+When we say that a controller is “direct-acting” or “reverse-acting” we are referring to it reaction
+to the PV signal, therefore the output signal from a “direct-acting” controller goes in the same
+direction as the PV signal and the output from a “reverse-acting” controller goes in the opposite
+direction of its PV signal. It is important to note, however, that the response to a change in setpoint
+(SP) will yield the opposite response as does a change in process variable (PV): a rising SP will drive
+the output of a direct-acting controller down while a rising SP drives the output of a reverse-acting
+controller up. “+” and “−” symbols explicitly show the effect both inputs have on the controller
+output, helping to avoid confusion when analyzing the effects of PV changes versus the effects of SP
+changes.

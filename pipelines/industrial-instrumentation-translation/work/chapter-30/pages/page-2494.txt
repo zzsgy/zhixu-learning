@@ -1,0 +1,50 @@
+30.3. QUANTITATIVE PID TUNING PROCEDURES                                                                            2467
+
+30.3.2       Ziegler-Nichols open-loop
+In contrast to the first tuning technique presented by Ziegler and Nichols in their landmark 1942
+paper where the process was made to oscillate using proportional-only automatic control and the
+parameters of that oscillation served to define PID tuning parameters, their second tuning technique
+did not even rely on the presence of a controller. Instead, this second technique consisted of making
+a manual “step-change” of the control element (valve) and analyzing the resulting effect on the
+process variable, much the same way as described in the Process Characterization section of this
+chapter (section 30.1 beginning on page 2412).
+    After making the step-change in output signal with the controller in manual mode, the process
+variable trend is closely analyzed for two salient features: the dead time and the reaction rate. Dead
+time (L)29 is the amount of time delay between the output step-change and the first indication of
+process variable change. Reaction rate is the maximum rate at which the process variable changes
+following the output step-change (the maximum time-derivative of the process variable):
+
+
+ %
+ 100
+  95
+  90
+ 85
+ 80
+  75
+  70                                                     Reaction rate tangent line
+                                    ∆m
+ 65               Output
+ 60
+  55                            (dead time)
+  50                                L                                                                  ∆PV
+                                                         ∆PV                R = Reaction rate =
+  45                   PV                                                                               ∆t
+  40
+ 35
+ 30
+  25
+                                                ∆t
+  20
+ 15
+ 10
+  5
+  0
+  0:00          0:30         1:00             1:30     2:00          2:30             3:00      3:30         4:00
+
+                                    Time (Minutes:Seconds)
+    Dead time and reaction rate are responses common to self-regulating and integrating processes
+alike. Whether or not the process variable ends up stabilizing at some new value, its rate of rise will
+  29 Unfortunately, Ziegler and Nichols chose to refer to dead time by the word lag in their paper. In modern technical
+
+parlance, “lag” refers to a first-order inverse-exponential function, which is fundamentally different from dead time.

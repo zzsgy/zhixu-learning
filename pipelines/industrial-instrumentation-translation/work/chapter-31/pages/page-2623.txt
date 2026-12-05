@@ -1,0 +1,40 @@
+2596                                     CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    Now that we know the slave controller must be reverse-acting, we may choose the action of
+the master controller. Applying another “thought experiment” to this system, we may imagine the
+reactor temperature suddenly increasing. If this were to happen, we know we would need the control
+valve to close off in order to counter-act this change: sending less steam to a reactor that is getting
+too hot. Since the valve is air-to-open, this requires a decrease in the output signal from the FIC.
+Following the signal path backwards from the control valve to the FIC to the TIC, we can see that
+the TIC must output a decreasing signal to the FIC, calling for less steam flow. A decreasing output
+signal at the TIC enters the FIC’s noninverting (“+”) input, causing the FIC output signal to also
+decrease. Thus, we need the TIC to be reverse-acting as well. We shall denote this with a “−” label
+next to the process variable (PV) input, and a “+” label next to the local setpoint (LSP) input:
+
+
+                                                  Feed in
+                                             ATO
+ Steam
+
+                                    FV
+                   FT
+                     PV
+                                                                Reactor
+                           Reverse-acting
+                  FIC
+
+                     RSP                    TIC
+                                                     LSP
+
+                        Reverse-acting
+                                                                                        Condensate
+                                             PV
+
+                                                      TT
+                                                                                  Product out
+
+    With these unambiguous labels in place at each controller’s inputs, we are well-prepared to
+qualitatively analyze the response of this cascade control system to process upsets, to instrument
+failure scenarios, or to any other change. No longer will we be led astray by the singular label of
+“reverse-acting”, but instead will properly recognize the different directions of action associated with
+each input signal to each controller.

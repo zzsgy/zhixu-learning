@@ -1,0 +1,52 @@
+13.5. 2-WIRE (“LOOP-POWERED”) TRANSMITTER CURRENT LOOPS                                                                    893
+
+13.5        2-wire (“loop-powered”) transmitter current loops
+It is possible to convey electrical power and communicate analog information over the same two
+wires using 4 to 20 milliamps DC, if we design the transmitter to be loop-powered. A loop-
+powered transmitter connects to a process controller with only two wires, which is why loop-powered
+transmitters are synonymously known as 2-wire transmitters:
+
+
+                                                                                             Controller
+
+                                                                                                                     PV
+                                                                           Power
+                                                                           source
+                                            Acts as an electrical source                                             SP
+                         2-wire transmitter
+                                                                                                                     Out
+
+                                                                                         A
+                                                                                           /M
+                                                      2-wire cable
+                                                                                                 Voltage-sensing
+                                                                                      PV input   analog-to-digital
+       Acts as an electrical load                                                                    converter
+
+
+                                                      Acts as an electrical load
+
+
+
+
+    Here, the transmitter is not really a current source in the sense that a 4-wire transmitter is.
+Instead, a 2-wire transmitter’s circuitry is designed to act as a current regulator, limiting current in
+the series loop to a value representing the process measurement, while relying on a remote source of
+power to motivate the electric current. Please note the direction of the arrow in the transmitter’s
+dependent current source symbol, and how it relates to the voltage polarity marks. Refer back to
+the illustration of a 4-wire transmitter circuit for comparison. The current “source” in this loop-
+powered transmitter actually behaves as an electrical load 6 , while the current source in the 4-wire
+transmitter functioned as a true electrical source.
+    A loop-powered transmitter gets its operating power from the minimum terminal voltage and
+current available at its two terminals. With the typical source voltage being 24 volts DC, and the
+maximum voltage dropped across the controller’s 250 ohm resistor being 5 volts DC, the transmitter
+should always have at least 19 volts available at its terminals. Given the lower end of the 4-20 mA
+signal range, the transmitter should always have at least 4 mA of current to function on. Thus, the
+transmitter will always have a certain minimum amount of electrical power available on which to
+operate, while regulating current to signal the process measurement to the receiving instrument.
+
+
+
+   6 Some of my students have referred to such a circuit as a smart load, since it functions as a load but nevertheless
+
+exerts control over the circuit current.

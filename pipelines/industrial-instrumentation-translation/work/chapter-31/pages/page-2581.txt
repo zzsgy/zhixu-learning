@@ -1,0 +1,47 @@
+2554                                       CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    If we superimpose these two effects, as will be the case when the feedforward system is working
+(without the benefit of feedback “trim” control), what we will see when oil flow suddenly increases
+is a “fight” between the cooling effect of the increased oil flow and the heating effect of the increased
+steam flow. However, it will not be a fair fight: the oil flow’s effect will temporarily win over
+the steam’s effect because of the oil’s faster time constant. Another way of stating this is to say
+the feedforward action temporarily under-compensates for the change in load. The result will be a
+momentary dip in outlet temperature before the system achieves equilibrium again:
+
+               Oil flow
+             Steam flow
+
+               Outlet oil
+             temperature
+                                                         Time
+
+    The solution to this problem is not unlike the solution we applied to the water treatment system:
+we must somehow equalize these two lag times so their superimposed effects will directly cancel,
+resulting in an undisturbed process variable. An approximate solution for equalizing two different
+lag times is to cascade two lags together in order to emulate one larger lag time25 . This may be
+done by inserting a lag time relay or function block in the feedforward system.
+    When we look at our P&ID, though, a problem is immediately evident. The lag time we need
+to slow down is the lag time of the oil flow’s effect on temperature. In this system, oil flow is a wild
+variable, not something we have the ability to control (or delay at will). Our feedforward control
+system can only manipulate the steam valve position in response to oil flow, not influence oil flow
+in order to give the steam time to “catch up.”
+    If we cannot slow down the time constant inherent to the wild variable (oil flow), then the best
+we can do is speed up the time constant of the variable we do have influence over (steam flow). The
+solution is to insert something called a lead function into the feedforward signal driving the steam
+valve. A “lead” is the mathematical inverse of a lag. If a lag is modeled by an RC low-pass filter
+circuit, then a “lead” is modeled by an RC high-pass filter circuit:
+
+                                        High-pass RC filter
+                                         ("Lead" function)
+
+                                                     R
+                 Vin                                                                              Vout
+
+                                                                         Rload
+                                                 C
+
+
+  25 Technically, two cascaded lag times is not the same as one large lag time, no matter the time constant values.
+
+Two first-order lags in series with one another create a second-order lag, which is a different effect. However imperfect
+as the added lag solution is, it is still better than nothing at all!

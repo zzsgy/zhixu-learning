@@ -1,0 +1,50 @@
+32.6. SAFETY INSTRUMENTED FUNCTIONS AND SYSTEMS                                                                  2675
+
+its intended protective function, but not at the expense of compromising the intended purpose of
+the facility.
+    This tension is understood well within the electric power generation and distribution industries.
+Faults in high-voltage electrical lines can be very dangerous, as well as destructive to electrical
+equipment. For this reason, special protective devices are placed within power systems to monitor
+conditions and halt the flow of electricity if those conditions become threatening. However, the very
+presence of these devices means it is possible for power to accidently shut off, causing unnecessary
+power outages for customers. In the electrical industry, the word “dependability” refers to the
+probability that the protective systems will cut power when required. By contrast, the word
+“security” is used in the electrical industry to refer to the avoidance of unnecessary outages. We
+will apply these terms to general process systems.
+
+   To illustrate the tension between dependability and security in a fluid process system, we may
+analyze a double-block shutoff valve38 system for a petroleum pipeline:
+
+
+                                             Block valve 1                 Block valve 2
+
+                                                     M
+
+                                  Pump
+     From source                                                                                   To pipeline
+
+
+    The safety function of these block valves is, of course, to shut off flow from the petroleum source
+to the distribution pipeline in the event that the pipeline suffers a leak or rupture. Having two block
+valves in “series” adds an additional layer of safety, in that only one of the block valves need shut to
+fulfill the safety (dependability) function. Note the use of two different valve actuator technologies:
+one electric (motor) and the other a piston (either pneumatic or hydraulically actuated). This
+diversity of actuator technologies helps avoid common-cause failures, helping to ensure both valves
+will not simultaneously fail due to a single cause.
+    However, the typical operation of the pipeline demands both block valves be open in order for
+petroleum to flow through it. The presence of redundant (dual) block valves, while increasing safety,
+decreases security for the pipeline. If either of the two block valves happened to fail shut when
+there was no need to shut off the pipeline, flow through the pipeline would needlessly halt. Having
+two series-plumbed block valves instead of one block valve increases the probability of unnecessary
+pipeline shutdowns.
+
+
+
+
+  38 As drawn, these valves happen to be ball-design, the first actuated by an electric motor and the second actuated
+
+by a pneumatic piston. As is often the case with redundant instruments, an effort is made to diversify the technology
+applied to the redundant elements in order to minimize the probability of common-cause failures. If both block valves
+were electrically actuated, a failure of the electric power supply would disable both valves. If both block valves were
+pneumatically actuated, a failure of the compressed air supply would disable both valves. The use of one electric valve
+and one pneumatic valve grants greater independence of operation to the double-block valve system.

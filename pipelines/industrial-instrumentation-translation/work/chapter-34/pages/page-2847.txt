@@ -1,0 +1,48 @@
+2820                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+34.8.2     Avoiding “phantom” voltage readings
+My first “trick” is not a feature of a high-quality DMM so much as it is a solution to a common
+problem caused by the use of a high-quality DMM. Most digital multimeters exhibit very high input
+impedance in their voltage-measuring modes. This is commendable, as an ideal voltmeter should
+have infinite input impedance (so as to not “load” the voltage signal it measures). However, in
+industrial applications, this high input impedance may cause the meter to register the presence of
+voltage where none should rightfully appear.
+    Consider the case of testing for the absence of AC voltage on an isolated power conductor that
+happens to lie near other (energized) AC power conductors within a long run of conduit:
+
+
+                                                         Conduit
+                                                                                                      5        L1
+                            Cstray       Cstray          Cstray   Cstray   Cstray   Cstray   Cstray
+                                                                                                      8
+                                                                                                          120 VAC
+
+                                                                                                      L2
+
+
+                                                     V
+
+
+
+
+                               V                     A
+
+                                 V       OFF
+                                                  A
+
+
+                                     A         COM
+
+
+
+
+    With the power switch feeding wire 5 in the open state, there should be no AC voltage measured
+between wire 5 and neutral (L2), yet the voltmeter registers slightly over 10 volts AC. This “phantom
+voltage” is due to capacitive coupling between wire 5 and wire 8 (still energized) throughout the
+length of their mutual paths within the conduit.
+    Such phantom voltages may be very misleading if the technician encounters them while
+troubleshooting a faulty electrical system. Phantom voltages give the impression of connection
+(or at least high-resistance connection) where no continuity actually exists. The example shown,
+where the phantom voltage is 10.3 volts compared to the source voltage value of 120 volts, is actually
+quite modest. With increased stray capacitance between the conductors (longer wire runs in close
+proximity, and/or more than one energized “neighboring” wire), phantom voltage magnitude begins

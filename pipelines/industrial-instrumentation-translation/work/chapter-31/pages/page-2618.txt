@@ -1,0 +1,34 @@
+31.8. TECHNIQUES FOR ANALYZING CONTROL STRATEGIES                                                      2591
+
+    The reason for this is evident if we take a close look at the characteristic equation for a reverse-
+acting proportional controller. Note how the gain is multiplied by the difference between setpoint
+and process variable. Note how the process variable has a negative sign in front of it, while setpoint
+does not.
+
+                                           Reverse-acting controller
+
+                                PV                                 Output
+                                                 Proportional
+                                                  controller
+
+
+
+
+                                                     SP
+                                    Output = Gain (SP - PV) + Bias
+
+
+                 Direct effect on Output                                    Reverse effect on Output
+
+
+   An increase in process variable (PV) causes the quantity inside the parentheses to become more
+negative, or less positive, causing the output to decrease toward 0%. Conversely, an increase in
+setpoint (SP) causes the quantity inside the parentheses to become more positive, causing the
+output to increase toward 100%. This is precisely how any loop controller should respond: with the
+setpoint having the opposite effect of the process variable, because those two quantities are always
+being subtracted from one another in the proportional controller’s equation.
+   Where students get confused is the single label of either “direct” or “reverse” describing a
+controller’s action. We define a controller as being either “direct-acting” or “reverse-acting” based
+on how it responds to changes in process variable, but it is easy to overlook the fact that the
+controller’s setpoint input must necessarily have the opposite effect. What we really need is a way
+to more clearly denote the respective actions of a controller’s two inputs than a single word.

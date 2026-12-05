@@ -1,0 +1,59 @@
+2454                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+   The next trend shows a slip-stick cycle in an integrating process, controlled by a proportional-only
+controller:
+
+                  100
+                   95
+                   90
+                   85
+                   80
+                   75
+                   70
+                   65
+                               PV
+                   60
+                        SP
+                   55
+             %     50
+                   45
+                   40        Output
+                   35
+                   30
+                   25
+                   20
+                   15
+                   10
+                   5
+                   0
+
+                                                         Time
+
+    Note how the process variable’s slope changes every time the valve “slips to and sticks at” a new
+stem position unequal to the balance point for this integrating process. The process’s natural
+integrating action then causes the PV to ramp, causing the controller’s proportional action to
+similarly ramp the output signal until the valve has enough accumulated force on its stem to jump
+to a new position.
+
+    It is very important to note that the problems created by a “sticky” control valve cannot be
+completely overcome by controller tuning24 . For instance, if one were to de-tune the integral-only
+controller (i.e. longer time constant, or fewer repeats per minute) in the self-regulating process, it
+would still exhibit the same slip-stick behavior, only over a longer period (lower frequency) than
+before. If one were to de-tune the proportional-only controller (i.e. greater proportional band, or less
+gain) in the integrating process, the exact same thing would happen: a decrease in cycle frequency,
+but no elimination of the cycling. Furthermore, de-tuning the controller in either process would also
+result in less responsive (poorer) corrective action to setpoint and load changes. The only solution25
+to either one of these problems is to reduce or eliminate the friction inside the control valve.
+  24 Some integral controllers are equipped with a useful feature called integral deadband or reset deadband. This
+
+is a special PID function inhibiting integration whenever the process variable comes close enough to setpoint, the
+“deadband” value specifying how close the PV must come to SP before integration stops. If this deadband value is
+set equal to or wider than the error caused by the valve’s stiction, the controller will stop its integral-driven cycling.
+The trade-off, of course, is that the controller will no longer work to eliminate all error, but rather will be content
+with an error equal to or less than the specified deadband.
+  25 An alternate solution is to install a positioner on the control valve, which acts as a secondary (cascaded) controller
+
+seeking to equalize stem position with the loop controller’s output signal at all times. However, this just “shifts” the
+problem from one controller to another. I have seen examples of control valves with severe packing friction which will
+self-oscillate their own positioners (i.e. the positioner will “hunt” back and forth for the correct valve stem position
+given a constant signal from the loop controller)! If valve stem friction can be minimized, it should be minimized.

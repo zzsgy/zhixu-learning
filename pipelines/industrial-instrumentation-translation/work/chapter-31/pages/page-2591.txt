@@ -1,0 +1,64 @@
+2564                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    If the compensation capacitor is adjusted to an excessive value, the probe will overcompensate
+for lag (too much lead), resulting in a “spiked” waveform on the oscilloscope display with a perfect
+square-wave input:
+
+
+                                             Volts/Div A                                                                                       Sec/Div
+                                                                                                                                                             250 µ
+                                                       0.5 0.2 0.1                                                                                      1m           50 µ
+                                                                     50 m                                                                          5m                    10 µ
+                      Consequence of an      2
+                                                  1
+                                                                       20 m   Position                                                      25 m                           2.5 µ
+
+                     overcompensated probe   5                         10 m                                                                100 m                           0.5 µ
+
+                                             10                       5m                                                                   500 m                           0.1 µ
+                                                  20                 2m                                                                            1                    0.025 µ
+                                                                                                                                                       2.5       off
+                                                              DC Gnd AC
+                                                                                                                                               X-Y
+                                                                                                                                                                     Position
+                                                 A B Alt Chop Add
+                   9 MΩ                                                                                                                Triggering                      Level
+                                                                                                                                              A
+                                                                                                                                              B
+                                             Volts/Div B                                                                                      Alt                    Holdoff
+                                                       0.5 0.2 0.1
+                                                                     50 m                                                                     Line
+                                                  1
+                                                                              Position
+                                                                       20 m                                                                   Ext.
+Square wave                                  2
+                                             5                         10 m
+                                                                                                                                                               Ext. input
+ generator                                   10                       5m
+                                                                               Invert    Intensity    Focus    Beam find     Norm     AC
+                                                  20                 2m                                                      Auto     DC
+                                                              DC Gnd AC                  Off                                 Single                           LF Rej
+                                                                                                 Cal 1 V Gnd    Trace rot.   Reset    Slope
+                                                                                                                                                              HF Rej
+
+
+
+
+    With the probe’s compensating capacitor exhibiting an excessive amount of capacitance, the
+capacitive voltage divider network has a voltage division ratio less than 10:1. This is why the
+waveform “spikes” on the leading edges: the capacitive divider dominates the network’s response in
+the short term, producing a voltage pulse at the oscilloscope input greater than it should be (divided
+by some ratio less than 10). Soon after the leading edge of the square wave passes, the capacitors’
+effects will wane, leaving the resistors to establish the voltage division ratio on their own. Since the
+two resistors have the proper 10:1 ratio, this causes the oscilloscope’s signal to “settle” to its proper
+value over time. Thus, the waveform “spikes” too far at each leading edge and then decays to its
+proper amplitude over time.
+    While undesirable in the context of oscilloscope probes, this is precisely the effect we desire in
+a process control lead function. The purpose of a lead/lag function is to provide a signal gain that
+begins at some initial value, then “settles” at another value over time. This way, sudden changes
+in the feedforward signal will either be amplified or attenuated for a short duration to compensate
+for lags in other parts of the control system, while the steady-state gain of the feedforward loop
+remains at some other value necessary for long-term stability. For a lag function, the initial gain is
+less than the final gain; for a lead function, the initial gain exceeds the final gain. If the lead and
+lag time constants are set equal to each other, the initial and final gains will likewise be equal, with
+the function exhibiting a constant gain at all times.

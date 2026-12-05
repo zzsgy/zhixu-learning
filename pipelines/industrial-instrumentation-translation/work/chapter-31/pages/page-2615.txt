@@ -1,0 +1,43 @@
+2588                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+   With two layers of safety control for the pump, this system provides both a “soft constraint”
+providing moderated action and a “hard constraint” providing aggressive action to protect the pump
+from dry operation:
+
+
+                                                      Discharge                        Pressurized water
+                            Suction                                                      to customer
+
+                                                                           PT
+                  LT
+
+
+                                       Motor
+                    LAL
+                                               <
+  Well
+                                        PY                                 PC
+
+
+
+
+                                        LC             SP
+                                                    (set to some value above the
+                                                   pump’s limit for low water level)
+
+
+   In order that these two levels of pump protection work in the proper order, the level controller’s
+(LC) setpoint needs to be set to a higher value than the low level alarm’s (LAL) trip point.
+
+    A very important consideration for any override control strategy is how to manage integral
+windup. Any time a controller with any integral (reset) action at all is de-selected by the selector
+function, the integral term of the controller will have the tendency to wind up (or wind down) over
+time. With the output of that controller de-coupled from the final control element, it can have
+no effect on the process variable. Thus, integral control action – the purpose of which being to
+constantly drive the output signal in the direction necessary to achieve equality between process
+variable and setpoint – will work in vain to eliminate an error it cannot influence. If and when
+control is handed back to that controller, the integral action will have to spend time “winding” the
+other way to un-do what it did while it was de-selected.
+    Thus, override controls demand some form of integral windup limits that engage when a controller
+is de-selected. Methods of accomplishing this function are discussed in an earlier section on limit
+controls (section 31.7.1 beginning on page 2572).

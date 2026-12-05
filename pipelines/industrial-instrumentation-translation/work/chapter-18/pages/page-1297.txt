@@ -1,0 +1,39 @@
+1270                                                 CHAPTER 18. INSTRUMENT CALIBRATION
+
+   The simplest low-pass filter circuit is nothing more than a resistor and capacitor:
+
+
+                                                 R
+                                 Vin                               Vout
+
+                                                     C
+
+
+
+    Low-frequency voltage signals applied to this circuit emerge at the output terminal relatively
+unattenuated, because the reactance of the capacitor is quite large at low frequencies. High-frequency
+signals applied to the same circuit become attenuated by the capacitor, which tends to “short” those
+signals to ground with its low reactance to high frequencies. The performance of such a filter circuit
+                                                                                          1
+is primarily characterized by its cutoff frequency, mathematically defined as f = 2πRC        . The cutoff
+frequency is the point at which only 70.7% of the input signal appears at the output (i.e. a −3 dB
+attenuation in voltage).
+    If successfully applied to a process transmitter, such low-pass filtering has the effect of “quieting”
+an otherwise noisy signal so only the real process pressure changes are seen, while the effect of
+turbulence (or whatever else was causing the noise) becomes minimal. In the world of process
+control, the intentional low-pass filtering of process measurement signals is often referred to as
+damping because its effect is to “damp” (attenuate) the effects of process noise:
+
+
+
+
+                                   Before damping
+                                                              After damping
+
+            Pressure
+              signal
+
+
+
+
+                                                 Time

@@ -1,0 +1,37 @@
+2678                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+   One way to avoid compromises between dependability and security is to increase the number of
+redundant components, forming arrays of greater complexity. Consider this quadruple block valve
+array, designed to serve the same function on a petroleum pipeline:
+
+
+                                          Block valve 1      Block valve 2
+
+                                                 M
+
+
+
+
+                          Pump            Block valve 3      Block valve 4
+ From source                                                                            To pipeline
+                                                 M
+
+
+
+
+    In order to fulfill its safety function of shutting off the flow of petroleum to the pipeline, both
+parallel pipe “branches” must be shut off. At first, this might seem to indicate a two-out-of-four
+(2oo4) dependability, because all we would need is for one valve in each branch (two valves total) out
+of the four valves to shut off in order to shut off flow to the pipeline. We must remember, however,
+that we do not have the luxury of assuming idealized faults. If only two of the four valves function
+properly in shutting off, they just might happen to be two valves in the same branch, in which case
+two valves properly functioning is not enough to guarantee a safe pipeline condition. Thus, this
+redundant system actually exhibits three-out-of-four (3oo4) dependability (i.e. it has a safety fault
+tolerance of one), because we need three out of the four block valves to properly shut off in order to
+guarantee a safe pipeline condition.
+    Analyzing this quadruple block valve array for security, we see that three out of the four valves
+need to function properly (open up) in order to guarantee flow to the pipeline. Once again, it may
+appear at first as though all we need are two of the four valves to open up in order to establish flow
+to the pipeline, but this will not be enough if those two valves happen to be in different parallel
+branches. So, this system exhibits three-out-of-four (3oo4) security (i.e. it has an production fault
+tolerance of one).

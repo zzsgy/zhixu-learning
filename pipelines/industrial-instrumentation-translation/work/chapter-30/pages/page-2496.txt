@@ -1,0 +1,39 @@
+30.3. QUANTITATIVE PID TUNING PROCEDURES                                                         2469
+
+   If the controller has full PID capability, Ziegler and Nichols’ recommendation is to set the
+controller gain to 120% of the proportional-only value, to set the integral time constant to twice the
+measured dead time value, and to set the derivative time constant to one-half the measured dead
+time value:
+                                                       ∆m
+                                            Kp = 1.2
+                                                       RL
+
+                                               τi = 2L
+
+
+                                              τd = 0.5L
+Where,
+   Kp = Controller gain value that you should enter into the controller for good performance
+   ∆m = Output step-change magnitude made while testing in open-loop (manual) mode (percent)
+   R = Process reaction rate = ∆∆t PV (percent per minute)
+   L = Process dead time (minutes)
+   τi = Controller integral setting that you should enter into the controller for good performance
+(minutes per repeat)
+   τd = Controller derivative setting that you should enter into the controller for good performance
+(minutes)
+
+    As you can see, the Ziegler-Nichols open-loop tuning method relies heavily on dead time (L) as
+a descriptive parameter for the process. This may be problematic in processes having insubstantial
+dead time, as the small L values obtained during the open-loop test will predict large controller
+gain (Kp ) and aggressive integral (τi ) time constant values, often too large to be practical. The
+open-loop method, however, is less disruptive to an operating process than the closed-loop method
+(which necessitated over-tuning the controller to the brink of total instability).
+    Another limitation, common to both the closed-loop and open-loop tuning methods, is that other
+factors in the process such as noise and hysteresis are completely overlooked. Noise is troublesome
+for large controller gain values (because the controller’s proportional action reproduces that noise
+on the output) and is especially troublesome for derivative action which amplifies any noise it sees.
+Hysteresis causes integral action to continually “hunt” up and down, leading to cycling of the process
+variable. The lesson here is that no algorithmic PID tuning method can replace informed judgment
+on the part of the person tuning the loop. The methods proposed by Ziegler and Nichols (and
+others!) are merely starting points, and should never be taken as a definitive answer for controller
+tuning.

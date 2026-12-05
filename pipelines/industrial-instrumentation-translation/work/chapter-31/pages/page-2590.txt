@@ -1,0 +1,30 @@
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                        2563
+
+    If we re-draw this compensated probe circuit to show the resistor pair and the capacitor pair
+both working as 10:1 voltage dividers, it becomes clearer to see how the two divider circuits work
+in parallel with each other to provide the same 10:1 division ratio only if the component ratios are
+properly proportioned:
+
+
+        Vinput
+      (probe tip)
+                                                             Compensation is effective because
+                    9R                    C                        (9R)(C) = (R)(9C)
+                    (Rprobe)              (Ccompensation)
+                                                                        τ1 = τ2
+                                                            Vscope
+
+                      R                   9C
+                    (Rscope)              (Ccable)
+
+
+
+
+    The series resistor pair forms an obvious 10:1 division ratio, with the smaller of the two resistors
+being in parallel with the oscilloscope input. The upper resistor, being 9 times larger in resistance
+value, drops 90% of the voltage applied to the probe tip. The series capacitor pair forms a less
+obvious 10:1 division ratio, with the cable capacitance being the larger of the two. Recall that the
+reactance of a capacitor to an AC voltage signal is inversely related to capacitance: a larger capacitor
+will have fewer ohms of reactance for any given frequency according to the formula XC = 2πf1 C .
+Thus, the capacitive voltage divider network has the same 10:1 division ratio as the resistive voltage
+divider network, even though the capacitance ratios may look “backward” at first glance.

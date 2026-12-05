@@ -1,0 +1,18 @@
+32.6. SAFETY INSTRUMENTED FUNCTIONS AND SYSTEMS                                                    2685
+
+32.6.2     SIS controllers (logic solvers)
+Control hardware for safety instrumented functions should be separate from the control hardware
+used to regulate the process, if only for the simple reason that the SIF exists to bring the process
+to a safe state in the event of any unsafe condition arising, including dangerous failure of the basic
+regulatory controls. If a single piece of control hardware served the dual purposes of regulation and
+shutdown, a failure within that hardware resulting in loss of regulation (normal control) would not
+be protected because the safety function would be disabled by the same fault.
+    Safety controls are usually discrete with regard to their output signals. When a process needs
+to be shut down for safety reasons, the steps to implement the shutdown often take the form of
+opening and closing certain valves fully rather than partially. This sort of all-or-nothing control
+action is most easily implemented in the form of discrete signals triggering solenoid valves or electric
+motor actuators. A digital controller specially designed for and tasked with the execution of safety
+instrumented functions is usually called a logic solver, or sometimes a safety PLC, in recognition of
+this discrete-output nature.
+    A photograph of a “safety PLC” used as an SIS in an oil refinery processing unit is shown here,
+the controller being a Siemens “Quadlog” model:

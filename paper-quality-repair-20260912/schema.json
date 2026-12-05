@@ -1,0 +1,126 @@
+[
+  {
+    "name": "documents",
+    "sql": "CREATE TABLE documents (\n    id TEXT PRIMARY KEY,\n    original_name TEXT NOT NULL,\n    stored_name TEXT NOT NULL UNIQUE,\n    mime_type TEXT NOT NULL,\n    extension TEXT NOT NULL,\n    size_bytes INTEGER NOT NULL,\n    sha256 TEXT NOT NULL,\n    title TEXT NOT NULL,\n    category TEXT NOT NULL,\n    category_source TEXT NOT NULL DEFAULT 'rules',\n    category_confidence REAL NOT NULL DEFAULT 0,\n    summary TEXT NOT NULL DEFAULT '',\n    extracted_text TEXT NOT NULL DEFAULT '',\n    extraction_status TEXT NOT NULL DEFAULT 'pending',\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n  , ocr_status TEXT NOT NULL DEFAULT 'not_required', ocr_error TEXT NOT NULL DEFAULT '', ocr_language TEXT NOT NULL DEFAULT '', ocr_page_count INTEGER NOT NULL DEFAULT 0, ocr_average_confidence REAL NOT NULL DEFAULT 0, ocr_completed_at TEXT, display_title TEXT NOT NULL DEFAULT '', document_kind TEXT NOT NULL DEFAULT 'imported')"
+  },
+  {
+    "name": "settings",
+    "sql": "CREATE TABLE settings (\n    key TEXT PRIMARY KEY,\n    value TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n  )"
+  },
+  {
+    "name": "articles",
+    "sql": "CREATE TABLE articles (\n    id TEXT PRIMARY KEY,\n    url TEXT NOT NULL UNIQUE,\n    source_type TEXT NOT NULL,\n    title TEXT NOT NULL,\n    summary TEXT NOT NULL,\n    category TEXT NOT NULL,\n    category_source TEXT NOT NULL DEFAULT 'rules',\n    category_confidence REAL NOT NULL DEFAULT 0,\n    author TEXT,\n    published_at TEXT,\n    cover_image_url TEXT,\n    content_html TEXT NOT NULL,\n    content_text TEXT NOT NULL,\n    word_count INTEGER NOT NULL DEFAULT 0,\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n  , source_language TEXT NOT NULL DEFAULT 'unknown', translation_status TEXT NOT NULL DEFAULT 'not_required', translated_title TEXT NOT NULL DEFAULT '', translated_summary TEXT NOT NULL DEFAULT '', translated_html TEXT NOT NULL DEFAULT '', translated_text TEXT NOT NULL DEFAULT '', translation_source TEXT, translated_at TEXT, translation_stage TEXT NOT NULL DEFAULT '', translation_progress_percent INTEGER NOT NULL DEFAULT 0, translation_total_sections INTEGER NOT NULL DEFAULT 0, translation_completed_sections INTEGER NOT NULL DEFAULT 0, translation_error TEXT NOT NULL DEFAULT '', translation_requested_at TEXT, translation_started_at TEXT, display_title TEXT NOT NULL DEFAULT '', videos_json TEXT NOT NULL DEFAULT '[]')"
+  },
+  {
+    "name": "article_search",
+    "sql": "CREATE VIRTUAL TABLE article_search USING fts5(\n    article_id UNINDEXED,\n    title,\n    summary,\n    category,\n    author,\n    content_text,\n    tokenize = 'unicode61'\n  )"
+  },
+  {
+    "name": "article_search_data",
+    "sql": "CREATE TABLE 'article_search_data'(id INTEGER PRIMARY KEY, block BLOB)"
+  },
+  {
+    "name": "article_search_idx",
+    "sql": "CREATE TABLE 'article_search_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID"
+  },
+  {
+    "name": "article_search_content",
+    "sql": "CREATE TABLE 'article_search_content'(id INTEGER PRIMARY KEY, c0, c1, c2, c3, c4, c5)"
+  },
+  {
+    "name": "article_search_docsize",
+    "sql": "CREATE TABLE 'article_search_docsize'(id INTEGER PRIMARY KEY, sz BLOB)"
+  },
+  {
+    "name": "article_search_config",
+    "sql": "CREATE TABLE 'article_search_config'(k PRIMARY KEY, v) WITHOUT ROWID"
+  },
+  {
+    "name": "favorites",
+    "sql": "CREATE TABLE favorites (\n    target_type TEXT NOT NULL CHECK(target_type IN ('document', 'article')),\n    target_id TEXT NOT NULL,\n    created_at TEXT NOT NULL,\n    PRIMARY KEY(target_type, target_id)\n  )"
+  },
+  {
+    "name": "papers",
+    "sql": "CREATE TABLE papers (\n    id TEXT PRIMARY KEY,\n    external_id TEXT NOT NULL UNIQUE,\n    title TEXT NOT NULL,\n    abstract TEXT NOT NULL DEFAULT '',\n    authors_json TEXT NOT NULL DEFAULT '[]',\n    category TEXT NOT NULL,\n    published_at TEXT,\n    source_url TEXT NOT NULL,\n    pdf_url TEXT,\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n  , title_zh TEXT, abstract_zh TEXT, translation_source TEXT, translated_at TEXT, source_type TEXT NOT NULL DEFAULT 'weekly', source_label TEXT NOT NULL DEFAULT '每周精选', curator_note TEXT NOT NULL DEFAULT '', video_url TEXT, video_alt_url TEXT, duration TEXT, source_text TEXT NOT NULL DEFAULT '', source_text_word_count INTEGER NOT NULL DEFAULT 0, full_translation_html TEXT NOT NULL DEFAULT '', full_translation_status TEXT NOT NULL DEFAULT 'pending', full_translation_source TEXT, full_translated_at TEXT, extraction_error TEXT, full_translation_error TEXT, source_html TEXT NOT NULL DEFAULT '', source_structure_json TEXT NOT NULL DEFAULT '{}', full_translation_structure_json TEXT NOT NULL DEFAULT '{}', full_translation_fidelity TEXT NOT NULL DEFAULT 'unknown', full_translation_fidelity_message TEXT, identity_key TEXT NOT NULL DEFAULT '')"
+  },
+  {
+    "name": "paper_candidates",
+    "sql": "CREATE TABLE paper_candidates (\n    id TEXT PRIMARY KEY,\n    week_key TEXT NOT NULL,\n    external_id TEXT NOT NULL,\n    title TEXT NOT NULL,\n    abstract TEXT NOT NULL DEFAULT '',\n    authors_json TEXT NOT NULL DEFAULT '[]',\n    category TEXT NOT NULL,\n    published_at TEXT,\n    source_url TEXT NOT NULL,\n    pdf_url TEXT,\n    status TEXT NOT NULL DEFAULT 'pending'\n      CHECK(status IN ('pending', 'selected')),\n    created_at TEXT NOT NULL, title_zh TEXT, abstract_zh TEXT, translation_source TEXT, translated_at TEXT,\n    UNIQUE(week_key, external_id)\n  )"
+  },
+  {
+    "name": "paper_week_status",
+    "sql": "CREATE TABLE paper_week_status (\n    week_key TEXT PRIMARY KEY,\n    status TEXT NOT NULL DEFAULT 'pending'\n      CHECK(status IN ('pending', 'selected', 'dismissed')),\n    snoozed_until TEXT,\n    selected_paper_id TEXT,\n    updated_at TEXT NOT NULL\n  )"
+  },
+  {
+    "name": "reading_states",
+    "sql": "CREATE TABLE reading_states (\n    target_type TEXT NOT NULL\n      CHECK(target_type IN ('document', 'article', 'paper')),\n    target_id TEXT NOT NULL,\n    reading_status TEXT NOT NULL DEFAULT 'unread'\n      CHECK(reading_status IN ('unread', 'reading', 'completed')),\n    progress_percent REAL NOT NULL DEFAULT 0,\n    note_text TEXT NOT NULL DEFAULT '',\n    updated_at TEXT NOT NULL,\n    PRIMARY KEY(target_type, target_id)\n  )"
+  },
+  {
+    "name": "reading_annotations",
+    "sql": "CREATE TABLE reading_annotations (\n    id TEXT PRIMARY KEY,\n    target_type TEXT NOT NULL\n      CHECK(target_type IN ('document', 'article', 'paper')),\n    target_id TEXT NOT NULL,\n    quote_text TEXT NOT NULL,\n    anchor_start INTEGER NOT NULL,\n    anchor_end INTEGER NOT NULL,\n    color TEXT NOT NULL DEFAULT 'yellow'\n      CHECK(color IN ('yellow', 'green', 'blue', 'red')),\n    note_text TEXT NOT NULL DEFAULT '',\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n  )"
+  },
+  {
+    "name": "tags",
+    "sql": "CREATE TABLE tags (\n    name TEXT PRIMARY KEY,\n    created_at TEXT NOT NULL\n  )"
+  },
+  {
+    "name": "content_tags",
+    "sql": "CREATE TABLE content_tags (\n    target_type TEXT NOT NULL\n      CHECK(target_type IN ('document', 'article', 'paper')),\n    target_id TEXT NOT NULL,\n    tag_name TEXT NOT NULL,\n    created_at TEXT NOT NULL,\n    PRIMARY KEY(target_type, target_id, tag_name),\n    FOREIGN KEY(tag_name) REFERENCES tags(name) ON DELETE CASCADE\n  )"
+  },
+  {
+    "name": "topics",
+    "sql": "CREATE TABLE topics (\n    id TEXT PRIMARY KEY,\n    name TEXT NOT NULL UNIQUE,\n    description TEXT NOT NULL DEFAULT '',\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n  )"
+  },
+  {
+    "name": "topic_items",
+    "sql": "CREATE TABLE topic_items (\n    topic_id TEXT NOT NULL,\n    target_type TEXT NOT NULL\n      CHECK(target_type IN ('document', 'article', 'paper')),\n    target_id TEXT NOT NULL,\n    created_at TEXT NOT NULL,\n    PRIMARY KEY(topic_id, target_type, target_id),\n    FOREIGN KEY(topic_id) REFERENCES topics(id) ON DELETE CASCADE\n  )"
+  },
+  {
+    "name": "knowledge_cards",
+    "sql": "CREATE TABLE knowledge_cards (\n    id TEXT PRIMARY KEY,\n    target_type TEXT NOT NULL\n      CHECK(target_type IN ('document', 'article', 'paper')),\n    target_id TEXT NOT NULL,\n    card_type TEXT NOT NULL DEFAULT 'concept'\n      CHECK(card_type IN ('concept', 'principle', 'compare', 'engineering', 'qa', 'formula', 'fault')),\n    question TEXT NOT NULL,\n    answer TEXT NOT NULL,\n    source_quote TEXT NOT NULL,\n    anchor_start INTEGER NOT NULL DEFAULT 0,\n    anchor_end INTEGER NOT NULL DEFAULT 0,\n    due_at TEXT NOT NULL,\n    interval_days INTEGER NOT NULL DEFAULT 0,\n    ease_factor REAL NOT NULL DEFAULT 2.5,\n    review_count INTEGER NOT NULL DEFAULT 0,\n    last_reviewed_at TEXT,\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n  )"
+  },
+  {
+    "name": "ai_conversations",
+    "sql": "CREATE TABLE ai_conversations (\n    id TEXT PRIMARY KEY,\n    mode TEXT NOT NULL DEFAULT 'ask'\n      CHECK(mode IN ('ask', 'compare')),\n    primary_target_type TEXT\n      CHECK(primary_target_type IS NULL OR primary_target_type IN ('document', 'article', 'paper')),\n    primary_target_id TEXT,\n    title TEXT NOT NULL,\n    source_refs_json TEXT NOT NULL DEFAULT '[]',\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n  )"
+  },
+  {
+    "name": "ai_messages",
+    "sql": "CREATE TABLE ai_messages (\n    id TEXT PRIMARY KEY,\n    conversation_id TEXT NOT NULL,\n    role TEXT NOT NULL CHECK(role IN ('user', 'assistant')),\n    content TEXT NOT NULL,\n    selected_quote TEXT NOT NULL DEFAULT '',\n    citations_json TEXT NOT NULL DEFAULT '[]',\n    insufficient_evidence INTEGER NOT NULL DEFAULT 0,\n    created_at TEXT NOT NULL,\n    FOREIGN KEY(conversation_id) REFERENCES ai_conversations(id) ON DELETE CASCADE\n  )"
+  },
+  {
+    "name": "folders",
+    "sql": "CREATE TABLE folders (\n    id TEXT PRIMARY KEY,\n    parent_id TEXT,\n    name TEXT NOT NULL,\n    sort_order INTEGER NOT NULL DEFAULT 0,\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL,\n    UNIQUE(parent_id, name),\n    FOREIGN KEY(parent_id) REFERENCES folders(id) ON DELETE RESTRICT\n  )"
+  },
+  {
+    "name": "content_folders",
+    "sql": "CREATE TABLE content_folders (\n    target_type TEXT NOT NULL\n      CHECK(target_type IN ('document', 'article', 'paper')),\n    target_id TEXT NOT NULL,\n    folder_id TEXT NOT NULL,\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL, sort_order INTEGER NOT NULL DEFAULT 0,\n    PRIMARY KEY(target_type, target_id),\n    FOREIGN KEY(folder_id) REFERENCES folders(id) ON DELETE RESTRICT\n  )"
+  },
+  {
+    "name": "import_jobs",
+    "sql": "CREATE TABLE import_jobs (\n    id TEXT PRIMARY KEY,\n    job_type TEXT NOT NULL,\n    source_label TEXT NOT NULL DEFAULT '',\n    source_url TEXT NOT NULL DEFAULT '',\n    status TEXT NOT NULL DEFAULT 'queued'\n      CHECK(status IN ('queued', 'running', 'completed', 'failed')),\n    stage TEXT NOT NULL DEFAULT 'queued',\n    progress_percent REAL NOT NULL DEFAULT 0,\n    payload_json TEXT NOT NULL DEFAULT '{}',\n    result_json TEXT NOT NULL DEFAULT '{}',\n    target_type TEXT,\n    target_id TEXT,\n    error_message TEXT NOT NULL DEFAULT '',\n    attempt_count INTEGER NOT NULL DEFAULT 0,\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL,\n    started_at TEXT,\n    completed_at TEXT\n  )"
+  },
+  {
+    "name": "browser_clients",
+    "sql": "CREATE TABLE browser_clients (\n    id TEXT PRIMARY KEY,\n    name TEXT NOT NULL,\n    token_hash TEXT NOT NULL UNIQUE,\n    created_at TEXT NOT NULL,\n    last_used_at TEXT,\n    revoked_at TEXT\n  )"
+  },
+  {
+    "name": "document_pages",
+    "sql": "CREATE TABLE document_pages (\n    document_id TEXT NOT NULL,\n    page_number INTEGER NOT NULL,\n    extraction_method TEXT NOT NULL DEFAULT 'ocr'\n      CHECK(extraction_method IN ('native', 'ocr')),\n    text TEXT NOT NULL DEFAULT '',\n    confidence REAL NOT NULL DEFAULT 0,\n    layout_json TEXT NOT NULL DEFAULT '[]',\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL,\n    PRIMARY KEY(document_id, page_number),\n    FOREIGN KEY(document_id) REFERENCES documents(id) ON DELETE CASCADE\n  )"
+  },
+  {
+    "name": "reading_sessions",
+    "sql": "CREATE TABLE reading_sessions (\n    id TEXT PRIMARY KEY,\n    target_type TEXT NOT NULL\n      CHECK(target_type IN ('document', 'article', 'paper')),\n    target_id TEXT NOT NULL,\n    started_at TEXT NOT NULL,\n    last_active_at TEXT NOT NULL,\n    ended_at TEXT,\n    active_seconds INTEGER NOT NULL DEFAULT 0,\n    progress_start REAL NOT NULL DEFAULT 0,\n    progress_end REAL NOT NULL DEFAULT 0\n  )"
+  },
+  {
+    "name": "github_projects",
+    "sql": "CREATE TABLE github_projects (\n    id TEXT PRIMARY KEY,\n    owner TEXT NOT NULL,\n    repository TEXT NOT NULL,\n    full_name TEXT NOT NULL UNIQUE COLLATE NOCASE,\n    url TEXT NOT NULL,\n    description TEXT NOT NULL DEFAULT '',\n    default_branch TEXT NOT NULL DEFAULT 'main',\n    primary_language TEXT NOT NULL DEFAULT 'Unknown',\n    languages_json TEXT NOT NULL DEFAULT '{}',\n    topics_json TEXT NOT NULL DEFAULT '[]',\n    stars INTEGER NOT NULL DEFAULT 0,\n    forks INTEGER NOT NULL DEFAULT 0,\n    watchers INTEGER NOT NULL DEFAULT 0,\n    open_issues INTEGER NOT NULL DEFAULT 0,\n    size_kb INTEGER NOT NULL DEFAULT 0,\n    license_name TEXT NOT NULL DEFAULT '',\n    archived INTEGER NOT NULL DEFAULT 0,\n    pushed_at TEXT,\n    latest_release_json TEXT,\n    contributors_json TEXT NOT NULL DEFAULT '[]',\n    structure_json TEXT NOT NULL DEFAULT '[]',\n    tree_truncated INTEGER NOT NULL DEFAULT 0,\n    readme_excerpt TEXT NOT NULL DEFAULT '',\n    important_files_json TEXT NOT NULL DEFAULT '[]',\n    analysis_json TEXT NOT NULL DEFAULT '{}',\n    analysis_source TEXT NOT NULL DEFAULT 'local',\n    analysis_warning TEXT NOT NULL DEFAULT '',\n    analyzed_at TEXT NOT NULL,\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n  )"
+  },
+  {
+    "name": "pending_file_deletions",
+    "sql": "CREATE TABLE pending_file_deletions (\n    id TEXT PRIMARY KEY,\n    asset_kind TEXT NOT NULL CHECK(asset_kind IN ('attachment', 'paper_pdf', 'paper_chinese_pdf', 'paper_chinese_hash')),\n    file_name TEXT NOT NULL,\n    target_type TEXT NOT NULL,\n    target_id TEXT NOT NULL,\n    attempt_count INTEGER NOT NULL DEFAULT 0,\n    last_error TEXT NOT NULL DEFAULT '',\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL,\n    UNIQUE(asset_kind, file_name)\n  )"
+  },
+  {
+    "name": "reading_session_days",
+    "sql": "CREATE TABLE reading_session_days (\n      session_id TEXT NOT NULL,\n      local_day TEXT NOT NULL,\n      active_seconds INTEGER NOT NULL DEFAULT 0 CHECK(active_seconds >= 0),\n      updated_at TEXT NOT NULL,\n      PRIMARY KEY(session_id, local_day),\n      FOREIGN KEY(session_id) REFERENCES reading_sessions(id) ON DELETE CASCADE\n    )"
+  }
+]

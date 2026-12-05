@@ -1,0 +1,46 @@
+23.2. PH MEASUREMENT                                                                                              1781
+
+    Fortunately, modern operational amplifier circuits with field-effect transistor input stages are
+sufficient for this task18 :
+
+                   Equivalent electrical circuit of a pH probe and instrument
+
+             pH probe assembly
+                             Rglass                      Cable                      pH instrument
+
+                          250 MΩ
+                                                                                                       +
+              VpH     +                                                            Rinput          V
+                      −
+                             Rref                                                 1012 Ω               -
+
+                             1 kΩ
+
+                      The voltage sensed by the pH instrument very nearly
+                           equals VpH because (Rglass + Rref) << Rinput
+
+    Even if we use a high-input-impedance pH instrument to sense the voltage output by the pH
+probe assembly, we may still encounter a problem created by the impedance of the glass electrode: an
+RC time constant created by the parasitic capacitance of the probe cable connecting the electrodes
+to the sensing instrument. The glass electrode’s enormous resistance value, combined with even a
+small amount of natural capacitance along the length of the cable, translates into a significant time
+delay imposed on the pH voltage signal. The longer this cable is, the worse this time delay becomes
+due to increased capacitance:
+
+             pH probe assembly
+                             Rglass                      Cable                      pH instrument
+
+                          250 MΩ
+                                                                                                       +
+              VpH     +                                                            Rinput          V
+                      −
+                             Rref                       Cparasitic                1012 Ω               -
+
+                             1 kΩ
+
+
+
+
+  18 Operational amplifier circuits with field-effect transistor inputs may easily achieve input impedances in the tera-
+
+ohm range (1 × 1012 Ω).

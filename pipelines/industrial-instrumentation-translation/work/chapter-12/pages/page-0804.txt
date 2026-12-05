@@ -1,0 +1,70 @@
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                                                       777
+
+12.2      Input/Output (I/O) capabilities
+Every programmable logic controller must have some means of receiving and interpreting signals from
+real-world sensors such as switches, and encoders, and also be able to effect control over real-world
+control elements such as solenoids, valves, and motors. This is generally known as input/output,
+or I/O, capability. Monolithic (“brick”) PLCs have a fixed amount of I/O capability built into the
+unit, while modular (“rack”) PLCs use individual circuit board “cards” to provide customized I/O
+capability.
+
+
+                  Monolithic PLC                             Modular ("rack-based") PLC
+                                                               Processor     Input                 Input       Output
+            X1                            Y1        Power                                          0       4    0       4
+                  L1                 L2             supply                                         1
+                                                                                                   2
+                                                                                                           5
+                                                                                                           6
+                                                                                                                1
+                                                                                                                2
+                                                                                                                        5
+                                                                                                                        6
+                                                                             Analog                3       7    3       7
+            X2                            Y2
+                                                                             IN 0+                 IN0          VDC
+            X3                            Y3                                 IN 0-                 IN1         OUT0
+                                                                           ANL COM
+
+            X4          PLC               Y4                                 IN 1+                 IN2         OUT1
+                                                                             IN 1-                 IN3         OUT2
+                                                                           ANL COM
+                                                                                                   IN4         OUT3
+            X5                            Y5                                 IN 2+
+                                                                             IN 2-
+                                                                                      Output       IN5         OUT4
+                                                                                       0       4
+                                                     L1                    ANL COM     1       5   IN6         OUT5
+            X6                            Y6                                 IN 3+     2
+                                                                                       3
+                                                                                               6
+                                                                                               7   IN7         OUT6
+                       Programming
+                                                     L2/N                    IN 3-
+                                                                           ANL COM                 COM         OUT7
+           Common                    Source          Gnd                              VAC 1        COM          COM
+                          port
+                                                                                      OUT0
+                                                                                      OUT1
+          All I/O is fixed in one PLC unit                                            OUT2
+                                                                                      OUT3
+                                                                                      VAC 2
+
+                                                     Individual cards may be          OUT4
+                                                                                      OUT5
+                                                     removed and replaced             OUT6
+                                                                                      OUT7
+
+
+
+
+     The advantages of using replaceable I/O cards instead of a monolithic PLC design are numerous.
+First, and most obvious, is the fact that individual I/O cards may be easily replaced in the event
+of failure without having to replace the entire PLC. Specific I/O cards may be chosen for custom
+applications, biasing toward discrete cards for applications using many on/off inputs and outputs,
+or biasing toward analog cards for applications using many 4-20 mA and similar signals. Some PLCs
+even offer the feature of hot-swappable cards, meaning each card may be removed and a new one
+inserted without de-energizing power to the PLC processor and rack. Please note that one should
+not assume any system has hot-swappable cards, because if you attempt to change out a card “live”
+in a system without this feature, you run the risk of damaging the card and/or the rest of the unit
+it is plugged in to!

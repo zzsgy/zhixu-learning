@@ -1,0 +1,24 @@
+29.13. DIGITAL PID CONTROLLERS                                                                               2371
+
+    A more common application of industrial DDC is the use of programmable logic controllers
+(PLCs) to control multiple loops. PLCs were originally invented for on/off (discrete) process control
+functions, but have subsequently grown in speed and capability to execute analog PID control
+functions as well. This next photograph shows an Allen-Bradley (Rockwell) ControlLogix PLC used
+to control the operation of a gas turbine engine. The PLC may be seen in the upper-left corner of
+the enclosure, with the rest of the enclosure devoted to terminal blocks and accessory components:
+
+
+
+
+    A strong advantage of using PLCs for analog loop control is the ability to easily integrate discrete
+controls with the analog controls. It is quite easy, for example, to coordinate the sequential start-up
+and shut-down functions necessary for intermittent operation with the analog PID controls necessary
+for continuous operation, all within one programmable logic controller. It should be noted, however,
+that many early PLC implementations of PID algorithms were crude at best, lacking the finesse of
+stand-alone PID controllers. Even some modern PLC analog functions are mediocre34 at the time
+of this writing (2008).
+  34 An aspect common to many PLC implementations of PID control is the use of the “parallel” PID algorithm
+
+instead of the superior “ISA” or “non-interacting” algorithm. The choice of algorithm may have a profound effect on
+tuning, and on tuning procedures, especially when tuning parameters must be re-adjusted to accommodate changes
+in transmitter range.

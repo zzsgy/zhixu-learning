@@ -1,0 +1,57 @@
+2416                                 CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+30.1.2        Integrating processes
+A good example of an integrating process is liquid level control, where either the flow rate of liquid
+into or out of a vessel is constant and the other flow rate varies. If a control valve is opened in
+a step-change fashion, liquid level in the vessel ramps at a rate proportional to the difference in
+flow rates in and out of the vessel. The following illustration shows a typical liquid level-control
+installation, with a process trend showing the level response to a step-change in valve position (with
+the controller in manual mode, for an “open-loop” test):
+
+
+
+         Flow
+
+
+                       I
+                           /P
+
+                                LY
+
+                                                        LV
+
+
+                                                                   LT
+
+    PV       SP
+                   LIC                                                                              Constant draw
+                                                               L        H
+
+
+
+
+              100
+                  95
+                  90
+                  85
+                  80
+                  75
+                  70
+                  65                     PV             Process variable ramps at a constant rate
+                  60
+                  55
+         %        50
+                  45
+                  40
+                  35            Output    Step-change
+                  30
+                  25
+                  20
+                  15
+                  10
+                  5
+                  0
+
+                                                        Time
+
+   It is critically important to realize that this ramping action of the process variable over time is a

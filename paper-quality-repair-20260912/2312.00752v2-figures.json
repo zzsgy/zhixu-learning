@@ -1,0 +1,329 @@
+[
+  {
+    "i": 0,
+    "caption": "Figure 1: (Overview.) Structured SSMs independently map each channel (e.g. \\(D=5\\)) of an input \\(x\\) to output \\(y\\) through a higher dimensional latent state \\(h\\) (e.g. \\(N=4\\)). Prior SSMs avoid materializing this large effective state (\\(DN\\), times batch size \\(B\\) and sequence length \\(L\\)) through clever alternate computation paths requiring time-invariance: the \\((\\Delta,\\bm{A},\\bm{B},\\bm{C})\\) parameters are constant across time. Our selection mechanism adds back input-dependent dynamics, which also requires a careful hardware-aware algorithm to only materialize the expanded states in more efficient levels of the GPU memory hierarchy. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/selection.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Figure 1: (Overview.) Structured SSMs independently map each channel (e.g. D=5D=5) of an input xx to output yy through a higher dimensional latent state hh (e.g. N=4N=4). Prior SSMs avoid materializing this large effective state (D​NDN, times batch size BB and sequence length LL) through clever alternate computation paths requiring time-invariance: the (Δ,𝑨,𝑩,𝑪)(\\Delta,\\bm{A},\\bm{B},\\bm{C}) parameters"
+  },
+  {
+    "i": 1,
+    "caption": "Figure 2: (Left) The standard version of the Copying task involves constant spacing between input and output elements and is easily solved by time-invariant models such as linear recurrences and global convolutions. (Right Top) The Selective Copying task has random spacing in between inputs and requires time-varying models that can selectively remember or ignore inputs depending on their content. (Right Bottom) The Induction Heads task is an example of associative recall that requires retrieving an answer based on context, a key ability for LLMs. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/copying.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Figure 2: (Left) The standard version of the Copying task involves constant spacing between input and output elements and is easily solved by time-invariant models such as linear recurrences and global convolutions. (Right Top) The Selective Copying task has random spacing in between inputs and requires time-varying models that can selectively remember or ignore inputs depending on their content. (Right "
+  },
+  {
+    "i": 2,
+    "caption": "Algorithm 1 SSM (S4)",
+    "imgs": [],
+    "tables": 0,
+    "html": "<figure>\n<div>\n<div>\n<figure>\n<figcaption><span><span>Algorithm 1</span> </span> SSM (S4)</figcaption>\n<div>\n<div>\n                <span><span>1:</span></span>\n                \n                \n              \\(x:\\mathtt{(B,L,D)}\\)<span>\n</span>\n</div>\n<div>\n                <span><span>2:</span></span>\n                \n                \n              \\(y:\\mathtt{(B,L,D)}\\)<span>\n</span>\n</div>\n<div>\n                <span><span>3:</span></span>\n                \n                \n              \\(\\bm{"
+  },
+  {
+    "i": 3,
+    "caption": "Algorithm 1 SSM (S4)",
+    "imgs": [],
+    "tables": 0,
+    "html": "<figure>\n<figcaption><span><span>Algorithm 1</span> </span> SSM (S4)</figcaption>\n<div>\n<div>\n                <span><span>1:</span></span>\n                \n                \n              \\(x:\\mathtt{(B,L,D)}\\)<span>\n</span>\n</div>\n<div>\n                <span><span>2:</span></span>\n                \n                \n              \\(y:\\mathtt{(B,L,D)}\\)<span>\n</span>\n</div>\n<div>\n                <span><span>3:</span></span>\n                \n                \n              \\(\\bm{A}:\\mathtt{(D,N)}\\lef"
+  },
+  {
+    "i": 4,
+    "caption": "Algorithm 2 SSM + Selection (S6)",
+    "imgs": [],
+    "tables": 0,
+    "html": "<figure>\n<figcaption><span><span>Algorithm 2</span> </span> SSM + Selection (S6)</figcaption>\n<div>\n<div>\n                <span><span>1:</span></span>\n                \n                \n              \\(x:\\mathtt{(B,L,D)}\\)<span>\n</span>\n</div>\n<div>\n                <span><span>2:</span></span>\n                \n                \n              \\(y:\\mathtt{(B,L,D)}\\)<span>\n</span>\n</div>\n<div>\n                <span><span>3:</span></span>\n                \n                \n              \\(\\bm{A}:\\matht"
+  },
+  {
+    "i": 5,
+    "caption": "Figure 3: (Architecture.) Our simplified block design combines the H3 block, which is the basis of most SSM architectures, with the ubiquitous MLP block of modern neural networks. Instead of interleaving these two blocks, we simply repeat the Mamba block homogenously. Compared to the H3 block, Mamba replaces the first multiplicative gate with an activation function. Compared to the MLP block, Mamba adds an SSM to the main branch. For \\(\\sigma\\) we use the SiLU / Swish activation (Hendrycks & Gimpel, 2016; Ramachandran et al., 2017). ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/architecture.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"610\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Figure 3: (Architecture.) Our simplified block design combines the H3 block, which is the basis of most SSM architectures, with the ubiquitous MLP block of modern neural networks. Instead of interleaving these two blocks, we simply repeat the Mamba block homogenously. Compared to the H3 block, Mamba replaces the first multiplicative gate with an activation function. Compared to the MLP block, Mamba adds "
+  },
+  {
+    "i": 6,
+    "caption": "Figure 4: (Selective Copying.) Accuracy for combinations of architectures and inner sequence layers. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/induction.svg"
+    ],
+    "tables": 1,
+    "html": "<figure>\n<div>\n<div>\n<figure>\n<table>\n<tbody>\n<tr>\n<td><span>Model</span></td>\n<td><span>Arch.</span></td>\n<td><span>Layer</span></td>\n<td><span>Acc.</span></td></tr>\n<tr>\n<td><span>S4</span></td>\n<td><span>No gate</span></td>\n<td><span>S4</span></td>\n<td><span>18.3</span></td></tr>\n<tr>\n<td><span>-</span></td>\n<td><span>No gate</span></td>\n<td><span>S6</span></td>\n<td><span>97.0</span></td></tr>\n<tr>\n<td><span>H3</span></td>\n<td><span>H3</span></td>\n<td><span>S4</span></td>\n<td><span>57.0</span"
+  },
+  {
+    "i": 7,
+    "caption": "Figure 4: (Selective Copying.) Accuracy for combinations of architectures and inner sequence layers. ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<table>\n<tbody>\n<tr>\n<td><span>Model</span></td>\n<td><span>Arch.</span></td>\n<td><span>Layer</span></td>\n<td><span>Acc.</span></td></tr>\n<tr>\n<td><span>S4</span></td>\n<td><span>No gate</span></td>\n<td><span>S4</span></td>\n<td><span>18.3</span></td></tr>\n<tr>\n<td><span>-</span></td>\n<td><span>No gate</span></td>\n<td><span>S6</span></td>\n<td><span>97.0</span></td></tr>\n<tr>\n<td><span>H3</span></td>\n<td><span>H3</span></td>\n<td><span>S4</span></td>\n<td><span>57.0</span></td></tr>\n<tr>\n<td>"
+  },
+  {
+    "i": 8,
+    "caption": "Figure 5: (Induction Heads.) Models are trained on sequence length \\(2^{8}=256\\), and tested on increasing sequence lengths of \\(2^{6}=64\\) up to \\(2^{20}=1048576\\). Full numbers in Table 3. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/induction.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"373\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Figure 5: (Induction Heads.) Models are trained on sequence length 28=2562^{8}=256, and tested on increasing sequence lengths of 26=642^{6}=64 up to 220=10485762^{20}=1048576. Full numbers in Table 3.\" src=\"https://arxiv.org/html/2312.00752v2/induction.svg\">\n<figcaption><span><span>Figure 5</span>: </span><span>\n(<span>Induction Heads</span>.)\nModels are trained on sequence length \\(2^{8}=256\\), and test"
+  },
+  {
+    "i": 9,
+    "caption": "Figure 6: (Scaling Laws.) Models of size \\(\\approx 125M\\) to \\(\\approx 1.3B\\) parameters, trained on the Pile. Mamba scales better than all other attention-free models and is the first to match the performance of a very strong “Transformer++” recipe that has now become standard, particularly as the sequence length grows. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/pile_2k.svg",
+      "https://arxiv.org/html/2312.00752v2/pile_8k.svg"
+    ],
+    "tables": 0,
+    "html": "<figure>\n<div>\n<div>\n<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/pile_2k.svg\">\n</figure></div><div>\n<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/pile_8k.svg\">\n</figure></div></div>\n<figcaption><span><span>Figure 6</span>: </span><span>\n(<span>Scaling Laws</span>.) Models of size \\(\\approx 125M\\) to \\(\\approx 1.3B\\) "
+  },
+  {
+    "i": 10,
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/pile_2k.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/pile_2k.svg\">\n</figure>"
+  },
+  {
+    "i": 11,
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/pile_8k.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/pile_8k.svg\">\n</figure>"
+  },
+  {
+    "i": 12,
+    "caption": "Table 1: (Zero-shot Evaluations.) Best results for each size in bold. We compare against open source LMs with various tokenizers, trained for up to 300B tokens. Pile refers to the validation split, comparing only against models trained on the same dataset and tokenizer (GPT-NeoX-20B). For each model size, Mamba is best-in-class on every single evaluation result, and generally matches baselines at twice the model size. ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span>Table 1: </span>\n(<span>Zero-shot Evaluations</span>.) Best results for each size in bold.\nWe compare against open source LMs with various tokenizers, trained for up to 300B tokens.\nPile refers to the validation split, comparing only against models trained on the same dataset and tokenizer (GPT-NeoX-20B).\nFor each model size, Mamba is best-in-class on every single evaluation result,\nand generally matches baselines at twice the model size.\n</figcaption>\n<div><span>\n<tab"
+  },
+  {
+    "i": 13,
+    "caption": "Figure 7: (DNA Scaling Laws.) Pretraining on the HG38 (human genome) dataset. (Left) Fixing short context length \\(2^{10}=1024\\) and increasing size from \\(\\approx 200K\\) to \\(\\approx 40M\\) parameters, Mamba scales better than baselines. (Right) Fixing model size and increasing sequence lengths while keeping tokens/batch and total training tokens fixed. Unlike baselines, the selection mechanism of Mamba facilitates better performance with increasing context length. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/dna_scaling.svg",
+      "https://arxiv.org/html/2312.00752v2/dna_length.svg"
+    ],
+    "tables": 0,
+    "html": "<figure>\n<div>\n<div>\n<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/dna_scaling.svg\">\n</figure></div><div>\n<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/dna_length.svg\">\n</figure></div></div>\n<figcaption><span><span>Figure 7</span>: </span><span>\n(<span>DNA Scaling Laws</span>.) Pretraining on the HG38 (human genome) da"
+  },
+  {
+    "i": 14,
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/dna_scaling.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/dna_scaling.svg\">\n</figure>"
+  },
+  {
+    "i": 15,
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/dna_length.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/dna_length.svg\">\n</figure>"
+  },
+  {
+    "i": 16,
+    "caption": "Figure 8: (Great Apes DNA Classification.) Accuracy after fine-tuning on sequences of length \\(2^{10}=1024\\) up to \\(2^{20}=1048576\\) using pretrained models of the same context length. Numerical results in Table 5. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/species.svg",
+      "https://arxiv.org/html/2312.00752v2/youtubemix.svg"
+    ],
+    "tables": 0,
+    "html": "<figure>\n<div>\n<div>\n<figure><img data-zhixu-display-width=\"332\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Figure 8: (Great Apes DNA Classification.) Accuracy after fine-tuning on sequences of length 210=10242^{10}=1024 up to 220=10485762^{20}=1048576 using pretrained models of the same context length. Numerical results in Table 5.\" src=\"https://arxiv.org/html/2312.00752v2/species.svg\">\n<figcaption><span><span>Figure 8</span>: </span><span>\n(<span>Great Apes DNA Classification</span>.)\nAc"
+  },
+  {
+    "i": 17,
+    "caption": "Figure 8: (Great Apes DNA Classification.) Accuracy after fine-tuning on sequences of length \\(2^{10}=1024\\) up to \\(2^{20}=1048576\\) using pretrained models of the same context length. Numerical results in Table 5. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/species.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"332\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Figure 8: (Great Apes DNA Classification.) Accuracy after fine-tuning on sequences of length 210=10242^{10}=1024 up to 220=10485762^{20}=1048576 using pretrained models of the same context length. Numerical results in Table 5.\" src=\"https://arxiv.org/html/2312.00752v2/species.svg\">\n<figcaption><span><span>Figure 8</span>: </span><span>\n(<span>Great Apes DNA Classification</span>.)\nAccuracy after fine-tun"
+  },
+  {
+    "i": 18,
+    "caption": "Figure 9: (Audio Pretraining.) Mamba improves performance over prior state-of-the-art (Sashimi) in autoregressive audio modeling, while improving up to minute-long context or million-length sequences (controlling for computation). ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/youtubemix.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"332\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Figure 9: (Audio Pretraining.) Mamba improves performance over prior state-of-the-art (Sashimi) in autoregressive audio modeling, while improving up to minute-long context or million-length sequences (controlling for computation).\" src=\"https://arxiv.org/html/2312.00752v2/youtubemix.svg\">\n<figcaption><span><span>Figure 9</span>: </span><span>\n(<span>Audio Pretraining</span>.) Mamba improves performance o"
+  },
+  {
+    "i": 19,
+    "caption": "Figure 10: (SC09) Automated metrics for unconditional generation on a challenging dataset of fixed-length speech clips. (Top to Bottom) Autoregressive baselines, non-autoregressive baselines, Mamba, and dataset metrics. ",
+    "imgs": [],
+    "tables": 2,
+    "html": "<figure>\n<div>\n<div>\n<figure>\n<figcaption><span><span>Figure 10</span>: </span><span>\n(<span>SC09</span>) Automated metrics for unconditional generation on a challenging dataset of fixed-length speech clips.\n(<em>Top to Bottom</em>) Autoregressive baselines, non-autoregressive baselines, Mamba, and dataset metrics.\n</span></figcaption>\n<table>\n<tbody>\n<tr>\n<td><span>Model</span></td>\n<td><span>Params</span></td>\n<td><span>NLL \\(\\downarrow\\)</span></td>\n<td><span>FID \\(\\downarrow\\)</span></td>\n<t"
+  },
+  {
+    "i": 20,
+    "caption": "Figure 10: (SC09) Automated metrics for unconditional generation on a challenging dataset of fixed-length speech clips. (Top to Bottom) Autoregressive baselines, non-autoregressive baselines, Mamba, and dataset metrics. ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Figure 10</span>: </span><span>\n(<span>SC09</span>) Automated metrics for unconditional generation on a challenging dataset of fixed-length speech clips.\n(<em>Top to Bottom</em>) Autoregressive baselines, non-autoregressive baselines, Mamba, and dataset metrics.\n</span></figcaption>\n<table>\n<tbody>\n<tr>\n<td><span>Model</span></td>\n<td><span>Params</span></td>\n<td><span>NLL \\(\\downarrow\\)</span></td>\n<td><span>FID \\(\\downarrow\\)</span></td>\n<td><span>IS \\(\\uparrow"
+  },
+  {
+    "i": 21,
+    "caption": "Figure 11: (SC09 Model Ablations) Models with 6M parameters. In SaShiMi’s U-Net backbone, there are 8 center blocks operating on sequence length \\(1000\\), sandwiched on each side by 8 outer blocks on sequence length \\(4000\\), sandwiched by 8 outer blocks on sequence length \\(16000\\) (40 blocks total). The architecture of the 8 center blocks are ablated independently of the rest. Note that Transformers (MHA+MLP) were not tested in the more important outer blocks because of efficiency constraints. ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Figure 11</span>: </span><span>\n(<span>SC09 Model Ablations</span>) Models with 6M parameters. In SaShiMi’s U-Net backbone, there are 8 center blocks operating on sequence length \\(1000\\), sandwiched on each side by 8 outer blocks on sequence length \\(4000\\), sandwiched by 8 outer blocks on sequence length \\(16000\\) (40 blocks total). The architecture of the 8 center blocks are ablated independently of the rest. Note that Transformers (MHA+MLP) were not tested in"
+  },
+  {
+    "i": 22,
+    "caption": "Figure 12: (Efficiency Benchmarks.) (Left) Training: our efficient scan is \\(40\\times\\) faster than a standard implementation. (Right) Inference: as a recurrent model, Mamba can achieve \\(5\\times\\) higher throughput than Transformers. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/ssm_scan.svg",
+      "https://arxiv.org/html/2312.00752v2/mamba_inference.svg"
+    ],
+    "tables": 0,
+    "html": "<figure>\n<div>\n<div>\n<figure><img data-zhixu-display-width=\"644\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/ssm_scan.svg\">\n</figure></div><div>\n<figure><img data-zhixu-display-width=\"644\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/mamba_inference.svg\">\n</figure></div></div>\n<figcaption><span><span>Figure 12</span>: </span><span>\n(<span>Efficiency Benchmarks</span>.)\n(<em>Left</em>) Training: our eff"
+  },
+  {
+    "i": 23,
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/ssm_scan.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"644\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/ssm_scan.svg\">\n</figure>"
+  },
+  {
+    "i": 24,
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/mamba_inference.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"644\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/mamba_inference.svg\">\n</figure>"
+  },
+  {
+    "i": 25,
+    "caption": "Table 2: (Ablations: Architecture and SSM layer.) The Mamba block performs similarly to H3 while being simpler. In the inner layer, there is little difference among different parameterizations of LTI models, while selective SSMs (S6) provide a large improvement. More specifically, the S4 (real) variant is S4D-Real and the S4 (complex) variant is S4D-Lin. ",
+    "imgs": [],
+    "tables": 2,
+    "html": "<figure>\n\n<figcaption><span><span>Table 2</span>: </span><span>\n(<span>Ablations: Architecture and SSM layer</span>.)\nThe Mamba block performs similarly to H3 while being simpler.\nIn the inner layer, there is little difference among different parameterizations of LTI models,\nwhile selective SSMs (S6) provide a large improvement.\nMore specifically, the S4 (real) variant is S4D-Real and the S4 (complex) variant is S4D-Lin.\n</span></figcaption><div>\n<div>\n<table>\n<thead>\n<tr>\n<th><span>Model</span>"
+  },
+  {
+    "i": 26,
+    "caption": "Figure 13: (Ablations: Selective parameters.) \\(\\Delta\\) is the most important parameter (Theorem 1), but using multiple selective parameters together synergizes. ",
+    "imgs": [],
+    "tables": 2,
+    "html": "<figure>\n<div>\n<div>\n<figure>\n<figcaption><span><span>Figure 13</span>: </span><span>\n(<span>Ablations: Selective parameters</span>.)\n\\(\\Delta\\) is the most important parameter (<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#Thmtheorem1\"><span>Theorem</span>&#160;<span>1</span></a>), but using multiple selective parameters together synergizes.\n</span></figcaption>\n<table>\n<tbody>\n<tr>\n<td><span>Selective \\(\\Delta\\)</span></td>\n<td><span>Selective "
+  },
+  {
+    "i": 27,
+    "caption": "Figure 13: (Ablations: Selective parameters.) \\(\\Delta\\) is the most important parameter (Theorem 1), but using multiple selective parameters together synergizes. ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Figure 13</span>: </span><span>\n(<span>Ablations: Selective parameters</span>.)\n\\(\\Delta\\) is the most important parameter (<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#Thmtheorem1\"><span>Theorem</span>&#160;<span>1</span></a>), but using multiple selective parameters together synergizes.\n</span></figcaption>\n<table>\n<tbody>\n<tr>\n<td><span>Selective \\(\\Delta\\)</span></td>\n<td><span>Selective \\(\\bm{B}\\)</span></td"
+  },
+  {
+    "i": 28,
+    "caption": "Figure 14: (Ablations: Parameterization of \\(\\bm{A}\\).) The more standard initializations based on S4D-Lin (Gu et al., 2022a) perform worse than S4D-Real or a random initialization, when the SSM is selective. ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Figure 14</span>: </span><span>\n(<span>Ablations: Parameterization of \\(\\bm{A}\\)</span>.)\nThe more standard initializations based on S4D-Lin&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#bib.bibx39\">Gu et al., 2022a</a>) perform worse than S4D-Real or a random initialization,\nwhen the SSM is selective.\n</span></figcaption>\n<table>\n<thead>\n<tr>\n<th>\\(\\bm{A}_{n}\\) <span>Initialization</span></th>\n<th><span>Fie"
+  },
+  {
+    "i": 29,
+    "caption": "Figure 15: (Ablations: Expressivity of \\(\\Delta\\).) The selection mechanism of \\(\\Delta\\) constructs it with a projection of the input. Projecting it even to dim. \\(1\\) provides a large increase in performance; increasing it further provides further improvements at the cost of a modest increase in parameters. State size fixed to \\(N=16\\). ",
+    "imgs": [],
+    "tables": 2,
+    "html": "<figure>\n<div>\n<div>\n<figure>\n<figcaption><span><span>Figure 15</span>: </span><span>\n(<span>Ablations: Expressivity of \\(\\Delta\\)</span>.)\nThe selection mechanism of \\(\\Delta\\) constructs it with a projection of the input.\nProjecting it even to dim. \\(1\\) provides a large increase in performance;\nincreasing it further provides further improvements at the cost of a modest increase in parameters.\nState size fixed to \\(N=16\\).\n</span></figcaption>\n<table>\n<thead>\n<tr>\n<th><span>Size of \\(\\Delta\\) "
+  },
+  {
+    "i": 30,
+    "caption": "Figure 15: (Ablations: Expressivity of \\(\\Delta\\).) The selection mechanism of \\(\\Delta\\) constructs it with a projection of the input. Projecting it even to dim. \\(1\\) provides a large increase in performance; increasing it further provides further improvements at the cost of a modest increase in parameters. State size fixed to \\(N=16\\). ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Figure 15</span>: </span><span>\n(<span>Ablations: Expressivity of \\(\\Delta\\)</span>.)\nThe selection mechanism of \\(\\Delta\\) constructs it with a projection of the input.\nProjecting it even to dim. \\(1\\) provides a large increase in performance;\nincreasing it further provides further improvements at the cost of a modest increase in parameters.\nState size fixed to \\(N=16\\).\n</span></figcaption>\n<table>\n<thead>\n<tr>\n<th><span>Size of \\(\\Delta\\) proj.</span></th>\n<th"
+  },
+  {
+    "i": 31,
+    "caption": "Figure 16: (Ablations: SSM state dimension.) (Top) Constant \\(\\bm{B}\\) and \\(\\bm{C}\\) (Bottom) Selective \\(\\bm{B}\\) and \\(\\bm{C}\\). Increasing the SSM state dimension \\(N\\), which can be viewed as an expansion factor on the dimension of the recurrent state, can significantly improve performance for a negligible cost in parameters/FLOPs, but only when \\(\\bm{B}\\) and \\(\\bm{C}\\) are also selective. Size of \\(\\Delta\\) projection fixed to \\(64\\). ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Figure 16</span>: </span><span>\n(<span>Ablations: SSM state dimension</span>.)\n(<em>Top</em>) Constant \\(\\bm{B}\\) and \\(\\bm{C}\\)\n(<em>Bottom</em>) Selective \\(\\bm{B}\\) and \\(\\bm{C}\\).\nIncreasing the SSM state dimension \\(N\\), which can be viewed as an expansion factor on the dimension of the recurrent state, can significantly improve performance for a negligible cost in parameters/FLOPs, but only when \\(\\bm{B}\\) and \\(\\bm{C}\\) are also selective.\nSize of \\(\\Delta"
+  },
+  {
+    "i": 32,
+    "caption": "Table 3: (Induction heads.) Models are trained on sequence length \\(2^{8}=256\\), and tested on various sequence lengths of \\(2^{6}=64\\) up to \\(2^{20}=1048576\\). ✓ denotes perfect generalization accuracy, while ✗ denotes out of memory. ",
+    "imgs": [],
+    "tables": 2,
+    "html": "<figure>\n<figcaption><span><span>Table 3</span>: </span><span>\n(<span>Induction heads</span>.)\nModels are trained on sequence length \\(2^{8}=256\\), and tested on various sequence lengths of \\(2^{6}=64\\) up to \\(2^{20}=1048576\\).\n✓ denotes perfect generalization accuracy, while ✗ denotes out of memory.\n</span></figcaption>\n<table>\n<tbody>\n<tr>\n<td><span>Model</span></td>\n<td><span>Params</span></td>\n<td colspan=\"15\"><span>Test Accuracy (%) at Sequence Length</span></td></tr>\n<tr>\n<td></td>\n<td></"
+  },
+  {
+    "i": 33,
+    "caption": "Table 4: (Scaling Law Model Sizes.) Our model sizes and hyperparameters for scaling experiments. (Model dimension and number of heads applies only to Transformer models.) ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Table 4</span>: </span><span>\n(<span>Scaling Law Model Sizes</span>.)\nOur model sizes and hyperparameters for scaling experiments.\n(Model dimension and number of heads applies only to Transformer models.)\n</span></figcaption>\n<table>\n<thead>\n<tr>\n<th><span>Params</span></th>\n<th>\\(\\mathtt{n\\_layers}\\)</th>\n<th>\\(\\mathtt{d\\_model}\\)</th>\n<th>\\(\\mathtt{n\\_heads}\\)<span> / \\(\\mathtt{d\\_head}\\)</span></th>\n<th><span>Training steps</span></th>\n<th><span>Learning Rate<"
+  },
+  {
+    "i": 34,
+    "caption": "Figure 17: (Scaling laws: extra ablations.) (Left) Instead of (Right) Instead of ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/pile_2k_ablations_mamba.svg",
+      "https://arxiv.org/html/2312.00752v2/pile_2k_ablations_h3.svg"
+    ],
+    "tables": 0,
+    "html": "<figure>\n<div>\n<div>\n<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/pile_2k_ablations_mamba.svg\">\n</figure></div><div>\n<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/pile_2k_ablations_h3.svg\">\n</figure></div></div>\n<figcaption><span><span>Figure 17</span>: </span><span>\n(<span>Scaling laws: extra ablations</span>.) (<em>"
+  },
+  {
+    "i": 35,
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/pile_2k_ablations_mamba.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/pile_2k_ablations_mamba.svg\">\n</figure>"
+  },
+  {
+    "i": 36,
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/pile_2k_ablations_h3.svg"
+    ],
+    "tables": 0,
+    "html": "<figure><img data-zhixu-display-width=\"678\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"\" src=\"https://arxiv.org/html/2312.00752v2/pile_2k_ablations_h3.svg\">\n</figure>"
+  },
+  {
+    "i": 37,
+    "caption": "Table 5: (Great Apes DNA Classification.) Accuracy after fine-tuning on sequences of length \\(2^{10}=1024\\) up to \\(2^{20}=1048576\\) using pretrained models of the same context length. Random guessing is 20%. ",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Table 5</span>: </span><span>\n(<span>Great Apes DNA Classification</span>.)\nAccuracy after fine-tuning on sequences of length \\(2^{10}=1024\\) up to \\(2^{20}=1048576\\) using pretrained models of the same context length.\nRandom guessing is 20%.\n</span></figcaption>\n<table>\n<tbody>\n<tr>\n<td><span>Model</span></td>\n<td><span>Params</span></td>\n<td colspan=\"6\"><span>Accuracy (%) at Sequence Length</span></td></tr>\n<tr>\n<td></td>\n<td></td>\n<td>\\(2^{10}\\)</td>\n<td>\\(2^{"
+  },
+  {
+    "i": 38,
+    "caption": "Table 6: YouTubeMix length scaling sequence lengths and batch sizes.",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Table 6</span>: </span><span>YouTubeMix length scaling sequence lengths and batch sizes.</span></figcaption>\n<table>\n<thead>\n<tr>\n<th><span>Sequence length</span></th>\n<th><span>Batch size</span></th>\n<th><span>Tokens / batch</span></th></tr>\n</thead>\n<tbody>\n<tr>\n<th>\\(468\\times 2048=958464\\)</th>\n<td>\\(1\\)</td>\n<td>\\(958464\\)</td></tr>\n<tr>\n<th>\\(234\\times 2048=479232\\)</th>\n<td>\\(2\\)</td>\n<td>\\(958464\\)</td></tr>\n<tr>\n<th>\\(117\\times 2048=239616\\)</th>\n<td>\\(4"
+  },
+  {
+    "i": 39,
+    "caption": "Figure 18: (Audio Pretraining (YouTubeMix) Ablations.) As a uniformly-sampled “continuous” signal modality, audio waveforms actually benefit from LTI models which have matching inductive bias. (Left) Homogenous models (all blocks have the same parameterization) (Right) Only the center U-Net blocks are ablated; the outer blocks are Mamba-S4. Purple line is same as figure on left. ",
+    "imgs": [
+      "https://arxiv.org/html/2312.00752v2/youtubemix_ablations.svg",
+      "https://arxiv.org/html/2312.00752v2/youtubemix_ablations_center.svg"
+    ],
+    "tables": 0,
+    "html": "<figure>\n<div>\n<div>\n<div><img data-zhixu-display-width=\"332\" referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Figure 18: (Audio Pretraining (YouTubeMix) Ablations.) As a uniformly-sampled “continuous” signal modality, audio waveforms actually benefit from LTI models which have matching inductive bias. (Left) Homogenous models (all blocks have the same parameterization) (Right) Only the center U-Net blocks are ablated; the outer blocks are Mamba-S4. Purple line is same as figure on left.\" src=\"h"
+  },
+  {
+    "i": 40,
+    "caption": "Table 7: (Memory benchmark.) Mamba’s memory footprint is comparable to the most optimized Transformer. Results for 125M models.",
+    "imgs": [],
+    "tables": 1,
+    "html": "<figure>\n<figcaption><span><span>Table 7</span>: </span><span>(<span>Memory benchmark</span>.) Mamba’s memory footprint is comparable to the most optimized Transformer. Results for 125M models.</span></figcaption>\n<table>\n<thead>\n<tr>\n<th>Batch size</th>\n<th>Transformer (w/ FlashAttention-2)</th>\n<th>Mamba</th></tr>\n</thead>\n<tbody>\n<tr>\n<th>1</th>\n<td>4.6GB</td>\n<td>4.8GB</td></tr>\n<tr>\n<th>2</th>\n<td>5.2GB</td>\n<td>5.8GB</td></tr>\n<tr>\n<th>4</th>\n<td>6.9GB</td>\n<td>7.3GB</td></tr>\n<tr>\n<th>8</"
+  }
+]

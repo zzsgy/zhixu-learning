@@ -1,0 +1,36 @@
+2168                                                          CHAPTER 27. CONTROL VALVES
+
+   Both reagent control valves operate from the same 3 to 15 PSI pneumatic signal output by the
+I/P transducer (AY), but the two valves’ calibrated ranges are not the same. The Air-To-Open acid
+valve has an operating range of 9 to 15 PSI, while the Air-To-Close caustic valve has an operating
+range of 9 to 3 PSI. The following table shows the relationship between valve opening for each control
+valve and the controller’s output:
+
+                 Controller     I/P output          Acid valve        Caustic valve
+                 output (%)        (PSI)          (stem position)     (stem position)
+                     0%            3 PSI             fully shut          fully open
+                    25 %           6 PSI             fully shut          half-open
+                    50 %           9 PSI             fully shut          fully shut
+                    75 %          12 PSI             half-open           fully shut
+                   100 %          15 PSI             fully open          fully shut
+
+    Again, we may express the two valves’ exclusive relationship in the form of a graph, with colored
+stripes representing valve opening:
+
+
+                 0%                                  50%                                     100%
+  Controller
+   output
+                  Open
+                                                     Shut
+       Caustic
+                                                                                          Open
+                                                     Shut
+         Acid
+
+    Exclusive-sequenced control valves are used in applications where it would be undesirable to
+have both valves open simultaneously. In the example given of a pH neutralization process, the goal
+here is for the controller to add either acid reagent or caustic reagent to “push” the pH value either
+direction as needed. However, simultaneously adding both acid and caustic to the process would
+be wasteful, as one reagent would simply neutralize the other with no benefit to the process liquid
+itself.

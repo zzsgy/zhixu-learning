@@ -1,0 +1,55 @@
+780                                             CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    Indicator lamps, solenoid valves, and motor starters (assemblies consisting of contactors and
+overload protection devices) are all examples of discrete control devices. In a manner similar to
+discrete inputs, a PLC connects to any number of different discrete final control devices through
+a discrete output channel 2 . Discrete output modules typically use the same form of opto-isolation
+to allow the PLC’s computer circuitry to send electrical power to loads: the internal PLC circuitry
+driving an LED which then activates some form of photosensitive switching device. Alternatively,
+small electromechanical relays may be used in lieu of opto-isolating semiconductor switching elements
+such as transistors (DC) or TRIACs (AC):
+
+
+                                PLC                                                      Contactor
+                    Processor     Discrete output card (TRIAC)
+      Power
+      supply                                             Ch1
+                                  Optocoupler
+
+                                                      ... Ch2
+                                                      ... Ch3
+                                                                        Lamp                            AC power
+      L1
+                                                                                                         supply
+      L2/N
+                                                         VAC
+      Gnd
+
+
+
+           Setting a bit (1) in the PLC’s output register sends a "high" signal
+           to the LED inside the optocoupler, turning on the photo-TRIAC,
+           sending AC power to the output channel to energize the load.
+
+    As with the schematic diagram for a discrete input module shown previously, the schematic
+diagram shown here for a discrete output module reveals the componentry typical for a single
+channel on that card. Each output channel has its own optocoupler, driven by its own unique
+memory register bit inside the PLC’s memory. Discrete output cards for PLCs also typically have
+4, 8, 16, or 32 channels.
+
+    An important concept to master when working with DC discrete I/O is the distinction between
+current-sourcing and current-sinking devices. The terms “sourcing” and “sinking” refer to the
+direction of current (as denoted by conventional flow notation) into or out of a device’s control wire3 .
+A device sending (conventional flow) current out of its control terminal to some other device(s) is
+said to be sourcing current, while a device accepting (conventional flow) current into its control
+terminal is said to be sinking current.
+
+
+    2 I/O “channels” are often referred to as “points” in industry lingo. Thus, a “32-point input card” refers to an
+
+input circuit with 32 separate channels through which to receive signals from on/off switches and sensors.
+    3 By “control wire,” I mean the single conductor connecting the I/O card channel to the field device, as opposed to
+
+conductors directly common with either the positive or negative lead of the voltage source. If you focus your attention
+on this one wire, noting the direction of conventional-flow current through it, the task of determining whether a device
+is sourcing or sinking current becomes much simpler.

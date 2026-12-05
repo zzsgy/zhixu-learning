@@ -1,0 +1,28 @@
+2320                                                     CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.10.2      Ideal PID equation
+An alternate version of the PID equation designed such that the gain (Kp ) affects all three actions
+is called the Ideal or ISA equation:
+                                           
+                          1              de
+                             Z
+            m = Kp e +         e dt + τd      +b         Ideal or ISA PID equation
+                          τi             dt
+    Here, the gain constant (Kp ) is distributed to all terms within the parentheses, equally affecting
+all three control actions. Increasing Kp in this style of PID controller makes the P, the I, and the D
+actions equally more aggressive.
+    We may show this mathematically, by breaking the “ideal” equation up into three different parts,
+each one describing its contribution to the output (∆m):
+
+                               ∆m = Kp ∆e             Proportional action
+
+                                      Kp
+                                           Z
+                               ∆m =            e dt       Integral action
+                                      τi
+                                           de
+                               ∆m = Kp τd           Derivative action
+                                           dt
+   As you can see, all three portions of this PID equation are influenced by the gain (Kp )
+owing to algebraic distribution, but the integral and derivative tuning parameters (τi and τd ) act
+independently within their own terms of the equation.

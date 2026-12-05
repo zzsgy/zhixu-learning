@@ -1,0 +1,39 @@
+29.16. NOTE TO STUDENTS                                                                              2405
+
+29.16.2     Integral-only control action
+  1. Set the controller PV input to 50% (3 volts) and the output value to 50% in manual mode.
+
+  2. Configure the controller for reverse action (this is typically the default setting).
+
+  3. Configure the PID settings for integral action only. If the controller has an “I-only” mode,
+     this is the best way to get set up for this exercise. If there is no way to completely turn off
+     proportional action, then I recommend setting the gain value to the minimum non-zero value
+     allowed, and setting the integral constant to an aggressive value (many repeats per minute,
+     or fractions of a minute per repeat). If your controller does have an integral-only option,
+     I recommend setting the integral time constant at 1 minute. Set derivative action at zero
+     minutes.
+
+  4. Switch the controller mode to “automatic.”
+
+  5. Adjust the PV signal to 75% (4 volts) and observe the output. Which way does the output
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+     the PV signal? How does this action compare with the proportional-only test?
+
+  6. Adjust the PV signal to 25% (2 volts) and observe the output. Which way does the output
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+     the PV signal? How does this action compare with the proportional-only test?
+
+  7. Change the controller’s integral setting to some different value and repeat the previous two
+     steps. How does the rate of output ramping relate to the input step-changes in each case? Do
+     you see the relationship between the integral time constant and how the output responds to
+     changes in the input?
+
+  8. Smoothly vary the input signal back and forth between 0% and 100% (1 and 5 volts). How does
+     the output respond when you do this? Try changing the integral setting again and re-checking.
+
+  9. Where must you adjust the input signal to get the output to stop moving? When the output
+     finally does settle, is its value consistent (i.e. does it always settle at the same value, or can it
+     settle at different values)?
+
+ 10. Switch the controller’s action from reverse to direct, then repeat the previous two steps. How
+     does the output respond now?

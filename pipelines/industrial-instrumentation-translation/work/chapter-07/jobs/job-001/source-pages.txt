@@ -1,0 +1,2227 @@
+=== SOURCE_PDF_PAGE 558 ===
+Chapter 7
+
+
+
+Instrumentation documents
+
+
+
+Every technical discipline has its own standardized way(s) of making descriptive diagrams, and
+
+instrumentation is no exception. The scope of instrumentation is so broad, however, that no one
+
+form of diagram is sufficient to capture all we might need to represent. This chapter will discuss
+
+three different types of instrumentation diagrams:
+
+
+
+   • Process Flow Diagrams (PFDs)
+
+
+
+   • Process and Instrument diagrams (P&IDs)
+
+
+
+   • Loop diagrams (“loop sheets”)
+
+
+
+   • Functional diagrams
+
+
+
+    At the highest level, the instrument technician is interested in the interconnections of process
+
+vessels, pipes, and flow paths of process fluids. The proper form of diagram to represent the “big
+
+picture” of a process is called a process flow diagram. Individual instruments are sparsely represented
+
+in a PFD, because the focus of the diagram is the process itself.
+
+    At the lowest level, the instrument technician is interested in the interconnections of individual
+
+instruments, including all the wire numbers, terminal numbers, cable types, instrument calibration
+
+ranges, etc. The proper form of diagram for this level of fine detail is called a loop diagram. Here,
+
+the process vessels and piping are sparsely represented, because the focus of the diagram is the
+
+instruments themselves.
+
+    Process and instrument diagrams (P&IDs) lie somewhere in the middle between process flow
+
+diagrams and loop diagrams. A P&ID shows the layout of all relevant process vessels, pipes, and
+
+machinery, but with instruments superimposed on the diagram showing what gets measured and
+
+what gets controlled. Here, one can view the flow of the process as well as the “flow” of information
+
+between instruments measuring and controlling the process.
+
+    Functional diagrams are used for an entirely different purpose: to document the strategy of a
+
+control system. In a functional diagram, emphasis is placed on the algorithms used to control a
+
+process, as opposed to piping, wiring, or instrument connections. These diagrams are commonly
+
+found within the power generation industry, but are sometimes used in other industries as well.
+
+
+
+                                                 531
+
+=== SOURCE_PDF_PAGE 559 ===
+532                                          CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+    An instrument technician must often switch between different diagrams when troubleshooting a
+
+complex control system. There is simply too much detail for any one diagram to show everything.
+
+Even if the page were large enough, a “show everything” diagram would be so turgid with details
+
+that it would be difficult to focus on any particular grouping of details you happened to be interested
+
+in. The narrowing of scope with the progression from PFD to loop diagram may be visualized as
+
+a process of “zooming in,” as though one were viewing a process through the lens of a microscope
+
+at different powers. First you begin with a PFD or P&ID to get an overview of the process, to see
+
+how the major components interact. Then, once you have identified which instrument “loop” you
+
+need to investigate, you go to the appropriate loop diagram to see the interconnection details of that
+
+instrument system so you know where to connect your test equipment and what signals you expect
+
+to find when you do.
+
+    Another analogy for this progression of documents is a map, or more precisely, a globe, an
+
+atlas, and a city street map. The globe gives you the “big picture” of the Earth, countries, and
+
+major cities. An atlas allows you to “zoom in” to see details of particular provinces, states, and
+
+principalities, and the routes of travel connecting them all. A city map shows you major and minor
+
+roads, canals, alleyways, and perhaps even some addresses in order for you to find your way to a
+
+particular destination. It would be impractical to have a globe large enough to show you all the
+
+details of every city! Furthermore, a globe comprehensive enough to show you all these details
+
+would have to be updated very frequently to keep up with all cities’ road changes. There is a certain
+
+economy inherent to the omission of fine details, both in ease of use and in ease of maintenance.
+
+=== SOURCE_PDF_PAGE 560 ===
+7.1. PROCESS FLOW DIAGRAMS                                                                        533
+
+
+
+7.1     Process Flow Diagrams
+
+To show a practical process example, let’s examine three diagrams for a compressor control system,
+
+beginning with a Process Flow Diagram, or PFD. In this fictitious process, water is being evaporated
+
+from a process solution under partial vacuum (provided by the compressor). The compressor then
+
+transports the vapors to a “knockout drum” where they condense into liquid form. As a typical
+
+PFD, this diagram shows the major interconnections of process vessels and equipment, but omits
+
+details such as instrument signal lines and auxiliary instruments:
+
+
+
+
+
+
+
+
+
+                                                                                             PV
+
+                                                         TI
+
+                                                                               PT
+
+
+
+                                                                 Knockout
+
+                                                                  drum
+
+
+
+                         M            Compressor
+
+                                                                             LG
+
+                                                         LT
+
+                                                                                       LV
+
+
+
+
+
+                                 FT
+
+                                                                                            Water
+
+
+
+               TV
+
+                                                   TT
+
+
+
+Steam
+
+                                   Evaporator
+
+
+
+
+
+
+
+
+
+       LV                 LI
+
+                                                         Condensate
+
+
+
+                                                        Brine
+
+
+
+    One might guess the instrument interconnections based on the instruments’ labels. For instance,
+
+a good guess would be that the level transmitter (LT) on the bottom of the knockout drum might
+
+send the signal that eventually controls the level valve (LV) on the bottom of that same vessel. One
+
+might also guess that the temperature transmitter (TT) on the top of the evaporator might be part
+
+of the temperature control system that lets steam into the heating jacket of that vessel.
+
+    Based on this diagram alone, one would be hard-pressed to determine what control system, if
+
+=== SOURCE_PDF_PAGE 561 ===
+534                                          CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+any, controls the compressor itself. All the PFD shows relating directly to the compressor is a flow
+
+transmitter (FT) on the suction line. This level of uncertainty is perfectly acceptable for a PFD,
+
+because its purpose is merely to show the general flow of the process itself, and only a bare minimum
+
+of control instrumentation.
+
+=== SOURCE_PDF_PAGE 562 ===
+7.2. PROCESS AND INSTRUMENT DIAGRAMS                                                                              535
+
+
+
+7.2       Process and Instrument Diagrams
+
+The next level of detail is the Process and Instrument Diagram1 , or P&ID. Here, we see a “zooming
+
+in” of scope from the whole evaporator process to the compressor as a unit. The evaporator and
+
+knockout vessels almost fade into the background, with their associated instruments absent from
+
+view2 :
+
+
+
+
+
+
+
+
+
+                                                 PDT
+
+                                                  42
+
+                          FIC
+
+                          42
+
+                                                           FV
+
+                                                           42
+
+
+
+
+
+                                                                                               Knockout
+
+                                                                                                drum
+
+
+
+                          FT                                 Compressor           TT
+
+                          42                    M
+
+                                                                                  43
+
+
+
+
+
+
+
+
+
+                                                              TT
+
+                                                              41
+
+
+
+
+
+             Evaporator
+
+                                                             TIR       TIR
+
+                                                              41       43
+
+
+
+
+
+
+
+   Now we see there is more instrumentation associated with the compressor than just a flow
+
+transmitter. There is also a differential pressure transmitter (PDT), a flow indicating controller
+
+(FIC), and a “recycle” control valve allowing some of the vapor coming out of the compressor’s
+
+   1 Sometimes P&ID stands for Piping and Instrument Diagram. Either way, it means the same thing.
+
+   2 It should be noted that the “zooming in” of scope in a P&ID does not necessarily mean the scope of other areas
+
+
+
+of the process must be “zoomed out.” In fact, it is rather typical in a P&ID that the entire process system is shown in
+
+finer detail than in a PFD, but not all on one page. In other words, while a PFD may depict a process in its entirely
+
+on one piece of paper, a comprehensive P&ID will typically span multiple pieces of paper, each one detailing a section
+
+of the process system.
+
+=== SOURCE_PDF_PAGE 563 ===
+536                                          CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+discharge line to go back around into the compressor’s suction line. Additionally, we have a pair
+
+of temperature transmitters reporting suction and discharge line temperatures to an indicating
+
+recorder.
+
+    Some other noteworthy details emerge in the P&ID as well. We see that the flow transmitter, flow
+
+controller, pressure transmitter, and flow valve all bear a common number: 42. This common “loop
+
+number” indicates these four instruments are all part of the same control system. An instrument
+
+with any other loop number is part of a different control system, measuring and/or controlling some
+
+other function in the process. Examples of this include the two temperature transmitters and their
+
+respective recorders, bearing the loop numbers 41 and 43.
+
+    Please note the differences in the instrument “bubbles” as shown on this P&ID. Some of the
+
+bubbles are just open circles, where others have lines going through the middle. Each of these
+
+symbols has meaning according to the ISA (Instrumentation, Systems, and Automation society)
+
+standard:
+
+
+
+
+
+                                        Panel-mounted                      Panel-mounted
+
+      Field-mounted                   (main control room)                 (auxiliary location)
+
+
+
+
+
+
+
+                                            Front of panel                     Front of panel
+
+
+
+
+
+
+
+
+
+                                            Rear of panel                      Rear of panel
+
+
+
+
+
+    The type of “bubble” used for each instrument tells us something about its location. This,
+
+obviously, is quite important when working in a facility with many thousands of instruments scattered
+
+over acres of facility area, structures, and buildings.
+
+    The rectangular box enclosing both temperature recorders shows they are part of the same
+
+physical instrument. In other words, this indicates there is really only one temperature recorder
+
+instrument, and that it plots both suction and discharge temperatures (most likely on the same
+
+trend graph). This suggests that each bubble may not necessarily represent a discrete, physical
+
+instrument, but rather an instrument function that may reside in a multi-function device.
+
+    Details we do not see on this P&ID include cable types, wire numbers, terminal blocks, junction
+
+boxes, instrument calibration ranges, failure modes, power sources, and the like. To examine this
+
+level of detail, we must turn to another document called a loop diagram.
+
+=== SOURCE_PDF_PAGE 564 ===
+7.3. LOOP DIAGRAMS                                                                                                                                       537
+
+
+
+7.3       Loop diagrams
+
+Finally, we arrive at the loop diagram (sometimes called a loop sheet) for the compressor surge
+
+control system (loop number 42):
+
+
+
+
+
+ Loop Diagram: Compressor surge control                                                                                                Date:      April 1, 2003
+
+
+
+                Field process area                                     Field                     Panel rear                             Panel front
+
+                                                                       panel
+
+                                                                        JB                  JB                                        Red
+
+         0-200 PSID
+
+                                                                        30   CBL24           1                                               1    FIC
+
+                       Red                                                           Red                   CBL25
+
+         PDT      +                                                     8                   1                                                2    42
+
+                                                                                                                                      Blk
+
+    H     42
+
+                       4-20 mA                      CBL21                            PR1                                  Red
+
+                  -    Blk
+
+                                                                        9            Blk
+
+                                                                                            2                                                3
+
+                                                                                                              CBL26
+
+                                                                                                                                                  0-1500 SCFM
+
+            L                                                           10                  3                             Blk
+
+                                                                                                                                             4
+
+                                                                                                                                       Red
+
+                                                                                                                                             5
+
+                                                                                                                  60 Hz
+
+                                                             4-20 mA                 Red                       ES 120VAC                     6
+
+                                      I                                                                                                Blk
+
+                                          P    FY     +                 11                  4
+
+            Compressor                        42b
+
+                                                                                     PR2                                                     L1
+
+                                                      -                 12                  5
+
+                                                                                     Blk
+
+                                               O            CBL22                                                                            L2
+
+                                                      S                 13                  6                 G
+
+                                                                                                                                             G
+
+                                                                                                              L2
+
+                         FV 42
+
+                                              AS 20 PSI                                                       L1
+
+                                     Red                                             Red
+
+    FE                FT       +                                        14                  7          +      FY      +                        ES 120VAC
+
+                                     4-20 mA        CBL23                            PR3
+
+    42                42       -                                        15                  8          -      42a     -                          60 Hz
+
+                                     Blk                                             Blk                                           CBL27
+
+                      0-1500 SCFM                                       16                  9
+
+
+
+
+
+  Tag number                       Description                           Input cal.        Output cal.                             Notes
+
+    FE 42                          Venturi tube                        0-1500 SCFM         0-100 "WC
+
+    FT 42               Suction flow transmitter                        0-100 "WC          4-20 mA
+
+   FY 42a                Square root extractor                           4-20 mA           4-20 mA
+
+   FY 42b             Current-to-pressure converter                      4-20 mA           3-15 PSI
+
+    FV 42               Anti-surge control valve                         3-15 PSI          100%-0%                              Air-to-close
+
+   PDT 42             Differential pressure transmitter                 0-200 PSI          20-4 mA                          Reverse action
+
+   FIC 42                    Anti-surge controller                      4-20 mA            4-20 mA
+
+
+
+
+
+    Here we see that the P&ID didn’t show us all the instruments in this control “loop.” Not only do
+
+we have two transmitters, a controller, and a valve; we also have two signal transducers. Transducer
+
+42a modifies the flow transmitter’s signal before it goes into the controller, and transducer 42b
+
+converts the electronic 4 to 20 mA signal into a pneumatic 3 to 15 PSI air pressure signal. Each
+
+instrument “bubble” in a loop diagram represents an individual device, with its own terminals for
+
+connecting wires.
+
+    Note that dashed lines now represent individual copper wires instead of whole cables. Electrical
+
+terminals where these wires connect to are represented by squares with numbers in them. Fluid
+
+ports on instruments are also represented by labeled squares. Cable numbers, wire colors, junction
+
+block numbers, panel identification, and even grounding points are all shown in loop diagrams. The
+
+only type of diagram for this system more detailed than a loop diagram would be an electronic
+
+=== SOURCE_PDF_PAGE 565 ===
+538                                          CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+schematic diagram for an individual instrument, which of course would only show details pertaining
+
+to that one instrument. Thus, the loop diagram is the most detailed form of diagram for a control
+
+system as a whole, and as such it must contain all details omitted by PFDs and P&IDs alike.
+
+    To the novice it may seem excessive to include such trivia as wire colors in a loop diagram. To
+
+the experienced instrument technician who has had to work on systems lacking such documented
+
+detail, this information is highly valued. The more detail you put into a loop diagram, the easier
+
+it makes the inevitable job of maintaining that system at some later date. When a loop diagram
+
+shows you exactly what wire color to expect at exactly what point in an instrumentation system,
+
+and exactly what terminal that wire should connect to, it becomes much easier to proceed with any
+
+troubleshooting, calibration, or upgrade task.
+
+
+
+    Loop diagrams are fairly constrained in their layout as per the ISA 5.1 standard. Field
+
+instruments are always placed on the left-hand side, while control-panel or control-room instruments
+
+must be located on the right-hand side. Text describing instrument tags, ranges, and notes are always
+
+placed on the bottom. Unlike PFDs and P&IDs where component layout is largely left to the whim
+
+of the designer drawing the diagram, loop sheets offer little room for creativity. This is intentional,
+
+as creativity and readability are mutually exclusive in cases where there is an immense amount of
+
+technical detail embedded in a diagram. It is simply easier to find details you’re looking for when
+
+you know exactly where they ought to be.
+
+
+
+    An interesting detail seen on this loop diagram is an entry specifying “input calibration” and
+
+“output calibration” for each and every instrument in the system. This is actually a very important
+
+concept to keep in mind when troubleshooting a complex instrumentation system: every instrument
+
+has at least one input and at least one output, with some sort of mathematical relationship
+
+between the two. Diagnosing where a problem lies within a measurement or control system often
+
+means testing various instruments to see if their output responses appropriately match their input
+
+conditions, so it is important to document these input and output ranges.
+
+    For example, one way to test the flow transmitter in this system would be to subject it to a
+
+number of different pressures within its range (specified in the diagram as 0 to 100 inches of water
+
+column differential) and seeing whether or not the current signal output by the transmitter was
+
+consistently proportional to the applied pressure (e.g. 4 mA at 0 inches pressure, 20 mA at 100
+
+inches pressure, 12 mA at 50 inches pressure, etc.).
+
+    Given the fact that a calibration error or malfunction in any one of these instruments can cause
+
+a problem for the control system as a whole, it is nice to know there is a way to determine which
+
+instrument is to blame and which instruments are not. This general principle holds true regardless
+
+of the instrument’s type or technology. You can use the same input-versus-output test procedure to
+
+verify the proper operation of a pneumatic (3 to 15 PSI) level transmitter or an analog electronic
+
+(4 to 20 mA) flow transmitter or a digital (fieldbus) temperature transmitter alike. Each and every
+
+instrument has an input and an output, and there is always a predictable (and testable) correlation
+
+from one to the other.
+
+=== SOURCE_PDF_PAGE 566 ===
+7.3. LOOP DIAGRAMS                                                                                                539
+
+
+
+    Another interesting detail seen on this loop diagram is the direction of action of each instrument.
+
+You will notice a box and arrow (pointing either up or down) next to each instrument bubble. An
+
+“up” arrow (↑) represents a direct-acting instrument: one whose output signal increases as the input
+
+stimulus increases. A “down” arrow (↓) represents a reverse-acting instrument: one whose output
+
+signal decreases as the input stimulus increases. All the instruments in this loop are direct-acting
+
+with the exception of the pressure differential transmitter PDT-42:
+
+
+
+                                                       0-200 PSID
+
+
+
+                                                        PDT      +
+
+                                                  H      42      -
+
+                                                          L
+
+
+
+
+
+    Here, the “down” arrow tells us the transmitter will output a full-range signal (20 mA) when it
+
+senses zero differential pressure, and a 0% signal (4 mA) when sensing a full 200 PSI differential.
+
+While this calibration may seem confusing and unwarranted, it serves a definite purpose in this
+
+particular control system. Since the transmitter’s current signal decreases as pressure increases, and
+
+the controller must be correspondingly configured, a decreasing current signal will be interpreted by
+
+the controller as a high differential pressure. If any wire connection fails in the 4-20 mA current loop
+
+for that transmitter, the resulting 0 mA signal will be naturally “seen” by the controller as a pressure
+
+over-range condition. Excessive pressure drop across a compressor is considered dangerous because
+
+it may lead to the compressor surging3 . Thus, the controller will naturally take action to prevent
+
+surge by commanding the anti-surge control valve to open, because it “thinks” the compressor is
+
+about to surge. In other words, the transmitter is intentionally calibrated to be reverse-acting such
+
+that any break in the signal wiring will naturally bring the system to its safest condition.
+
+
+
+
+
+
+
+
+
+   3 Compressor “surge” is a violent and potentially self-destructing action experienced by a centrifugal compressor if
+
+
+
+the pressure drop across it becomes too high and the flow rate through it becomes too low. Surging may be prevented
+
+by opening up a “recycle” valve from the compressor’s discharge line to the suction line, ensuring adequate flow
+
+through the compressor while simultaneously unloading the high pressure differential across it.
+
+=== SOURCE_PDF_PAGE 567 ===
+540                                              CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+7.4      Functional diagrams
+
+A unique form of technical diagram for describing the abstract functions comprising a control system
+
+(e.g. PID controllers, rate limiters, manual loaders) is a functional diagram 4 . This form of document
+
+finds wide application in the power generation industry to document control strategies. Functional
+
+diagrams focus on the flow of information within a control system rather than on the process piping or
+
+instrument interconnections (wires, tubes, etc.). The general flow of a functional diagram is top-to-
+
+bottom, with the process sensing instrument (transmitter) located at the top and the final control
+
+element (valve or variable-speed motor) located at the bottom. No attempt is made to arrange
+
+symbols in a functional diagram to correspond with actual equipment layout: these diagrams are all
+
+about the algorithms used to make control decisions, and nothing more.
+
+    A sample functional diagram appears here, showing a flow transmitter (FT) sending a process
+
+variable signal to a PID controller, which then sends a manipulated variable signal to a flow control
+
+valve (FCV):
+
+
+
+
+
+                                         FT      Flow transmitter
+
+
+
+
+
+
+
+
+
+                                                   PID controller
+
+                                     P    I D
+
+
+
+
+
+
+
+
+
+                                         FCV       Flow control valve
+
+
+
+
+
+
+
+
+
+   4 Functional diagrams are sometimes referred to as SAMA diagrams in honor of the organization responsible for
+
+
+
+their standardization, the Scientific Apparatus Makers Association. This organization has been succeeded by the
+
+Measurement, Control, and Automation Association (MCAA), thus obsoleting the “SAMA” acronym.
+
+=== SOURCE_PDF_PAGE 568 ===
+7.4. FUNCTIONAL DIAGRAMS                                                                         541
+
+
+
+   A cascaded control system, where the output of one controller acts as the setpoint for another
+
+controller to follow, appears in functional diagram form like this:
+
+
+
+
+
+                         LT       Level            FT     Flow transmitter
+
+                               transmitter
+
+
+
+
+
+
+
+
+
+                                                           PID controller
+
+                     P   I D                   P    I D
+
+
+
+
+
+
+
+
+
+                                                   FCV     Flow control valve
+
+
+
+   In this case, the primary controller senses the level in a vessel, commanding the secondary (flow)
+
+controller to maintain the necessary amount of flow either in or out of the vessel as needed to
+
+maintain level at some setpoint.
+
+=== SOURCE_PDF_PAGE 569 ===
+542                                             CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+    Functional diagrams may show varying degrees of detail about the control strategies they
+
+document. For example, you may see the auto/manual controls represented as separate entities
+
+in a functional diagram, apart from the basic PID controller function. In the following example,
+
+we see a transfer block (T) and two manual adjustment blocks (A) providing a human operator
+
+the ability to separately adjust the controller’s setpoint and output (manipulated) variables, and to
+
+transfer between automatic and manual modes:
+
+
+
+
+
+                                           FT     Flow transmitter
+
+
+
+
+
+
+
+
+
+                                                      PID controller
+
+                                       P    I D
+
+
+
+
+
+
+
+                                   A       T      A
+
+
+
+
+
+
+
+                                           FCV        Flow control valve
+
+=== SOURCE_PDF_PAGE 570 ===
+7.5. INSTRUMENT AND PROCESS EQUIPMENT SYMBOLS                                                     543
+
+
+
+   Rectangular blocks such as the ∆, P, I, and D shown in this diagram represent automatic
+
+functions. Diamond-shaped blocks such as the A and T blocks are manual functions (i.e. set
+
+by a human operator). Showing even more detail, the following functional diagram indicates the
+
+presence of setpoint tracking in the controller algorithm, a feature that forces the setpoint value to
+
+equal the process variable value any time the controller is in manual mode:
+
+
+
+
+
+                                                 FT     Flow transmitter
+
+
+
+
+
+
+
+
+
+                        A       T
+
+                                                            PID controller
+
+                                             P    I D
+
+
+
+
+
+
+
+                                                 T      A
+
+
+
+
+
+
+
+                                                 FCV        Flow control valve
+
+
+
+    Here we see a new type of line: dashed instead of solid. This too has meaning in the world
+
+of functional diagrams. Solid lines represent analog (continuously variable) signals such as process
+
+variable, setpoint, and manipulated variable. Dashed lines represent discrete (on/off) signal paths,
+
+in this case the auto/manual state of the controller commanding the PID algorithm to get its setpoint
+
+either from the operator’s input (A) or from the process variable input (the flow transmitter: FT).
+
+
+
+
+
+7.5     Instrument and process equipment symbols
+
+This section shows some of the many instrument symbols found in different types of technical
+
+diagrams used to document instrument systems.
+
+=== SOURCE_PDF_PAGE 571 ===
+544                                         CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+7.5.1    Line types
+
+                          Instrument supply
+
+                        or process connection
+
+Process flow line           (impulse line)              Waveguide                 Undefined
+
+
+
+
+
+
+
+ Pneumatic signal          Pneumatic signal
+
+   (continuous)           (discrete -- on/off)        Capillary tube           Hydraulic signal
+
+
+
+
+
+
+
+  Electric signal           Electric signal
+
+   (continuous)           (discrete -- on/off)                                    Data link
+
+                                                     Fieldbus network         (smart instrument)
+
+        (or)                      (or)
+
+
+
+
+
+
+
+
+
+                              Data link                 Data link
+
+ Mechanical link          (common system)         (independent systems)            Radio link
+
+
+
+
+
+
+
+
+
+                                     Sonic or other wave
+
+
+
+
+
+    Note: the single backslash signifying a “discrete” or “binary” signal type has been removed
+
+from the ISA standard as of the 2009 ANSI publication. Regular pneumatic and electrical line
+
+symbols may represent either continuous or discrete states. The “triple-slash” alternative linetype
+
+for electrical symbols is also absent from the 2009 ANSI/ISA standard.
+
+=== SOURCE_PDF_PAGE 572 ===
+7.5. INSTRUMENT AND PROCESS EQUIPMENT SYMBOLS                                                                     545
+
+
+
+7.5.2        Process/Instrument line connections
+
+                Generic                             Threaded                      Socket welded
+
+
+
+
+
+
+
+
+
+                 Flanged                   Heat/cool traced                      (direct) Welded
+
+
+
+
+
+
+
+
+
+7.5.3        Instrument bubbles
+
+                               Main control panel      Main control panel   Auxiliary control panel   Auxiliary control panel
+
+               Field mounted    front-mounted           rear-mounted          front-mounted              rear-mounted
+
+
+
+  Discrete
+
+instruments
+
+
+
+
+
+
+
+
+
+  Shared
+
+instruments
+
+
+
+
+
+
+
+
+
+ Computer
+
+  function
+
+
+
+
+
+
+
+
+
+   Logic
+
+=== SOURCE_PDF_PAGE 573 ===
+546                                      CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+7.5.4    Process valve types
+
+             Valve
+
+           (generic)           Globe valve                 Butterfly valve           Diaphragm valve
+
+
+
+
+
+
+
+
+
+                                Ball valve                 Characterized
+
+          Gate valve                                         ball valve                Plug valve
+
+
+
+
+
+
+
+
+
+      Pneumatic pinch valve
+
+
+
+                              Saunders valve                 Angle valve             Three-way valve
+
+
+
+
+
+
+
+
+
+                             Pressure regulator
+
+                                                                                      Pressure relief
+
+         Check valve                                                                  or safety valve
+
+          (generic)
+
+                                                           Ball check valve
+
+
+
+
+
+
+
+
+
+                       Valve status:
+
+                                          Open                   Closed
+
+                                        (may pass fluid)       (blocks fluid flow)
+
+
+
+
+
+
+
+           Valve status may or may not be shown in a process diagram.
+
+           If you happen to see solid-colored valve symbols anywhere in
+
+           a diagram, you know that status is being represented. If you
+
+           see no solid-colored valves anywhere in the diagram, either all
+
+           valves are shown open or else status is not represented at all.
+
+=== SOURCE_PDF_PAGE 574 ===
+7.5. INSTRUMENT AND PROCESS EQUIPMENT SYMBOLS                                 547
+
+
+
+7.5.5     Valve actuator types
+
+        Diaphragm        Electric motor     Solenoid            Piston
+
+
+
+                              M                S
+
+
+
+
+
+
+
+
+
+                        Electric motor
+
+    Diaphragm            w/ hand jack
+
+    w/ hand jack                                          Electro-hydraulic
+
+
+
+                              M           Hand (manual)          E
+
+                                                                  /H
+
+
+
+
+
+
+
+
+
+                            Piston
+
+    Diaphragm            w/ positioner
+
+    w/ positioner
+
+
+
+            P                    P
+
+=== SOURCE_PDF_PAGE 575 ===
+548                                CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+7.5.6   Valve failure mode
+
+
+
+                 Fail open                          Fail closed
+
+
+
+
+
+                    (or)                               (or)
+
+
+
+            FO                                 FC
+
+
+
+
+
+                 Fail locked                   Fail indeterminate
+
+
+
+
+
+                    (or)
+
+
+
+            FL
+
+
+
+
+
+            Fail last/drift open              Fail last/drift closed
+
+
+
+
+
+                    (or)                               (or)
+
+
+
+          FL/DO                              FL/DC
+
+=== SOURCE_PDF_PAGE 576 ===
+7.5. INSTRUMENT AND PROCESS EQUIPMENT SYMBOLS                                                            549
+
+
+
+7.5.7     Liquid level measurement devices
+
+Bubbler (dip tube)                                             Capacitive     Tape-and-float
+
+
+
+        LT                                                        LT                  LT
+
+
+
+                     XFI        Air                                    CA
+
+
+
+
+
+
+
+        (vessel)                                                  (vessel)           (vessel)
+
+
+
+
+
+
+
+
+
+   Hydrostatic                                   Hydrostatic (w/ seals)       Displacer
+
+
+
+
+
+
+
+
+
+        (vessel)                                    (vessel)                    (vessel)
+
+                                                                                                    LT
+
+
+
+
+
+                           LT                                       LT
+
+
+
+
+
+  Radar (guided)            Radar (non-contact)                Ultrasonic            Laser
+
+
+
+        LT                            LT                            LT                     LT
+
+
+
+             Radar                         Radar                         US                 Laser
+
+
+
+
+
+
+
+        (vessel)                      (vessel)                     (vessel)            (vessel)
+
+=== SOURCE_PDF_PAGE 577 ===
+550                                         CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+7.5.8   Flow measurement devices (flowing left-to-right)
+
+                Orifice plate                      Pitot tube   Averging pitot tubes
+
+
+
+
+
+
+
+                  (or)
+
+
+
+
+
+
+
+
+
+        Flume                     Weir              Turbine           Target
+
+
+
+
+
+
+
+
+
+ Positive displacement                              Vortex            Coriolis
+
+
+
+
+
+
+
+                                Rotameter
+
+=== SOURCE_PDF_PAGE 578 ===
+7.5. INSTRUMENT AND PROCESS EQUIPMENT SYMBOLS             551
+
+
+
+
+
+
+
+
+
+     Ultrasonic       Magnetic         Wedge     V-cone
+
+
+
+
+
+
+
+
+
+                         M
+
+
+
+
+
+
+
+    Flow nozzle       Venturi
+
+
+
+
+
+                                       Generic
+
+
+
+                                        FE
+
+=== SOURCE_PDF_PAGE 579 ===
+552                                        CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+7.5.9     Process equipment
+
+          Pressure vessels                   Centrifugal       Positive-displacement
+
+                                               pump                    pump
+
+
+
+
+
+
+
+
+
+                            Dual-stage              Rotary
+
+  Single-stage             reciprocating            screw             Motor-driven fan
+
+  reciprocating             compressor            compressor
+
+   compressor
+
+                                                                               M
+
+
+
+
+
+
+
+
+
+       Motor-driven
+
+      axial compressor             Turbogenerator                  Turbocompressor
+
+
+
+                                                                  Compressor       Turbine
+
+      M                            G
+
+
+
+
+
+
+
+
+
+                                                 Shell-and-tube          Jacketed vessel
+
+        Mixer                                    heat exchanger
+
+                         Conveyor belt
+
+          M
+
+=== SOURCE_PDF_PAGE 580 ===
+7.5. INSTRUMENT AND PROCESS EQUIPMENT SYMBOLS                                                     553
+
+
+
+7.5.10     Functional diagram symbols
+
+             PID controllers                PI controller     D-PI controller   PD-I controller
+
+
+
+                                                                      D              P D
+
+                               d
+
+         P    I D      K ∫∫        dt           P   I
+
+                                                                  P       I            I
+
+
+
+
+
+                                                                                 Characterized
+
+         Manual adjust Manual transfer                        Control valve      control valve
+
+               A                        T                         FCV                 f(x)
+
+
+
+
+
+
+
+          Automatic             Manual                        Control valve
+
+           function            function                       w/ positioner        Indicator
+
+
+
+                                                                  FCV                  I
+
+
+
+
+
+         Transmitter          Time delay                Summer    Square root    Characterizer
+
+                                    t                     Σ                            f(x)
+
+
+
+
+
+
+
+
+
+          Analog (variable) signal                                 Discrete (on/off) signal
+
+=== SOURCE_PDF_PAGE 581 ===
+554                                    CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+7.5.11    Single-line electrical diagram symbols
+
+
+
+
+
+
+
+
+
+           Fuse               Fuse           Circuit breaker      Circuit breaker
+
+      (600 V or less)      (> 600 V)         (600 V or less)       (> 600 V)
+
+
+
+
+
+
+
+
+
+         Disconnect         Overload             Draw-out            Draw-out
+
+                             heater           circuit breaker     circuit breaker
+
+                                             (600 V or less)         (> 600 V)
+
+
+
+
+
+
+
+
+
+         Lightning         Contactor           Generator              Motor
+
+         arrestor
+
+
+
+
+
+
+
+
+
+       Transformer          Transformer         Variable              Variable
+
+                        (alternate symbol)    transformer           transformer
+
+                                                                (alternate symbol)
+
+
+
+
+
+                                                  SCR                  VFD
+
+
+
+
+
+          Rectifier         Inverter         DC motor drive       AC motor drive
+
+=== SOURCE_PDF_PAGE 582 ===
+7.5. INSTRUMENT AND PROCESS EQUIPMENT SYMBOLS                                 555
+
+
+
+
+
+
+
+
+
+               V                A              W                Hz
+
+
+
+          Voltmeter         Ammeter       Wattmeter      Frequency meter
+
+
+
+
+
+
+
+              cos θ             var                             kWh
+
+
+
+
+
+         Phase meter        VAR meter        Lamp       Kilowatt-hour meter
+
+
+
+
+
+
+
+
+
+              kvarh
+
+
+
+
+
+       KiloVAR-hour meter     Current       Potential    Synchronization
+
+                            transformer   transformer       meter
+
+                               (CT)           (PT)
+
+=== SOURCE_PDF_PAGE 583 ===
+556                                           CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+7.5.12       Fluid power diagram symbols
+
+   Hydraulic pump              Hydraulic pump           Hydraulic motor         Hydraulic motor
+
+(fixed displacement)       (variable displacement)   (fixed displacement)   (variable displacement)
+
+
+
+
+
+
+
+
+
+   Air compressor              Air compressor               Air motor               Air motor
+
+(fixed displacement)       (variable displacement)   (fixed displacement)   (variable displacement)
+
+
+
+
+
+
+
+
+
+Cylinder, single-acting
+
+       (ram)                         Cylinder, double-acting                Cylinder, differential
+
+
+
+
+
+
+
+
+
+                                                         Accumulator                  Filter
+
+       Electric motor        Combustion engine
+
+
+
+             M
+
+
+
+
+
+
+
+
+
+      Fixed restriction,     Variable restriction     Fixed restriction,
+
+        laminar flow           laminar flow             inviscid flow
+
+                                                                                  Check valve
+
+=== SOURCE_PDF_PAGE 584 ===
+7.5. INSTRUMENT AND PROCESS EQUIPMENT SYMBOLS                                               557
+
+
+
+
+
+
+
+   Fluid heater            Fluid cooler           Open reservoir         Closed reservoir
+
+
+
+
+
+
+
+
+
+                           Various spool valve "box" symbols
+
+
+
+
+
+
+
+
+
+          Hand pump           Solenoid            Pressure             Lever
+
+                              actuator            actuator            actuator
+
+
+
+
+
+
+
+
+
+                              Roller               Button              Return
+
+                             actuator             actuator             spring
+
+
+
+
+
+
+
+
+
+        Pressure relief             Pressure regulator             Hydraulic line
+
+       (shunt regulator)                 (series)
+
+
+
+
+
+
+
+                                                                   Pneumatic line
+
+=== SOURCE_PDF_PAGE 585 ===
+558                                                 CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+7.6      Instrument identification tags
+
+Up until this point, we have explored various types of instrumentation diagram, each one making
+
+reference to different instruments by lettered identifiers such as TT (Temperature Transmitter), PDT
+
+(Pressure Differential Transmitter), or FV (Flow Valve), without formally defining all the letters
+
+used to identify instruments. Part of the ISA 5.1 standard does exactly this, which is what we will
+
+now investigate.
+
+    Each instrument within an instrumented facility should have its own unique identifying tag
+
+consisting of a series of letters describing that instrument’s function, as well as a number identifying
+
+the particular loop it belongs to. An optional numerical prefix typically designates the larger area
+
+of the facility in which the loop resides, and an optional alphabetical suffix designates multiple
+
+instances of instruments within one loop.
+
+    For example, if we were to see an instrument bearing the tag FC-135, we would know it was a
+
+flow controller (FC) for loop number 135. In a large manufacturing facility with multiple processing
+
+“unit” areas, a tag such as this might be preceded by another number designating the unit area.
+
+For example, our hypothetical flow controller might be labeled 12-FC-135 (flow controller for loop
+
+#135, located in unit #12). If this loop happened to contain multiple controllers, we would need
+
+to distinguish them from each other by the use of suffix letters appended to the loop number (e.g.
+
+12-FC-135A, 12-FC-135B, 12-FC-135C).
+
+    Each and every instrument within a particular loop is first defined by the variable that loop seeks
+
+to sense or control, regardless of the physical construction of the instrument itself. Our hypothetical
+
+flow controller FC-135, for example, may be physically identical to the level controller in loop #72
+
+(LC-72), or to the temperature controller in loop #288 (TC-288). What makes FC-135 a flow
+
+controller is the fact that the transmitter sensing the main process variable measures flow. Likewise,
+
+the identifying tag for every other instrument within that loop5 must begin with the letter “F”
+
+as well. This includes the final control element as well: in a level control loop, the transmitter is
+
+identified as an “LT” even if the actual sensing element works on pressure (because the variable
+
+that the loop strives to sense or control is actually level, despite the fact that liquid level is being
+
+inferred from pressure), the controller is identified as an “LC”, and the control valve throttling fluid
+
+flow is identified as an “LV”: every instrument in that level-controlling loop serves to help control
+
+level, and so its primary function is to be a “level” instrument.
+
+
+
+
+
+
+
+
+
+   5 Exceptions do exist to this rule. For example, in a cascade or feedforward loop where multiple transmitters
+
+
+
+feed into one or more controllers, each transmitter is identified by the type of process variable it senses, and each
+
+controller’s identifying tag follows suit.
+
+=== SOURCE_PDF_PAGE 586 ===
+7.6. INSTRUMENT IDENTIFICATION TAGS                                                               559
+
+
+
+   Valid letters recognized by the ISA for defining the primary process variable of an instrument
+
+within a loop are shown in the following table. Please note that the use of a modifier defines a
+
+unique variable: for example, a “PT” is a transmitter measuring pressure at a single point in a
+
+process, whereas a “PDT” is a transmitter measuring a pressure difference between two points in a
+
+process. Likewise, a “TC” is a controller controlling temperature, whereas a “TKC” is a controller
+
+controlling the rate-of-change of temperature:
+
+
+
+                 Letter               Variable                     Modifier
+
+                   A          Analytical (composition)
+
+                   B           Burner or Combustion
+
+                   C                User-defined
+
+                   D                User-defined                  Differential
+
+                   E                   Voltage
+
+                   F                    Flow                   Ratio or Fraction
+
+                   G                User-defined
+
+                   H              Hand (manual)
+
+                   I                   Current
+
+                   J                    Power                        Scan
+
+                   K             Time or Schedule             Time rate-of-change
+
+                   L                    Level
+
+                   M                User-defined                  Momentary
+
+                   N                User-defined
+
+                   O                User-defined
+
+                   P            Pressure or Vacuum
+
+                   Q                  Quantity              Time-Integral or Total
+
+                   R                 Radiation
+
+                   S            Speed or Frequency                   Safety
+
+                   T                Temperature
+
+                   U               Multi-function
+
+                   V                  Vibration
+
+                   W              Weight or Force
+
+                   X                Unclassified                     X-axis
+
+                   Y          Event, State, or Presence              Y-axis
+
+                   Z           Position or Dimension                 Z-axis
+
+
+
+    A “user-defined” letter represents a non-standard variable used multiple times in an
+
+instrumentation system. For example, an engineer designing an instrument system for measuring
+
+and controlling the refractive index of a liquid might choose to use the letter “C” for this variable.
+
+Thus, a refractive-index transmitter would be designated “CT” and a control valve for the refractive-
+
+index loop would be designated “CV”. The meaning of a user-defined variable need only be defined
+
+in one location (e.g. in a legend for the diagram).
+
+    An “unclassified” letter represents one or more non-standard variables, each used only once (or a
+
+very limited number of times) in an instrumentation system. The meaning of an unclassified variable
+
+is best described immediately near the instrument’s symbol rather than in a legend.
+
+=== SOURCE_PDF_PAGE 587 ===
+560                                         CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+    Succeeding letters in an instrument tag describe the function that instrument performs relative
+
+to the process variable. For example, a “PT” is an instrument transmitting a signal representing
+
+pressure, while a “PI” is an indicator for pressure and a “PC” is a controller for pressure. Many
+
+instruments have multiple functions designated by multiple letters, such as a TRC (Temperature
+
+Recording Controller ). In such cases, the first function letter represents the “passive” function
+
+(usually provided to a human operator) while the second letter represents the “active” (automated)
+
+control function.
+
+
+
+
+
+      Letter     Passive function           Active function                  Modifier
+
+        A             Alarm
+
+        B          User-defined               User-defined                 User-defined
+
+        C                                       Control
+
+        E        Element (sensing)
+
+        G        Glass or Viewport
+
+        H                                                                      High
+
+        I             Indicate
+
+        K                                    Control station
+
+        L              Light                                                   Low
+
+        M                                                             Middle or Intermediate
+
+        N           User-defined              User-defined                User-defined
+
+        O             Orifice
+
+        P            Test point
+
+        R             Record
+
+        S                                        Switch
+
+        T                                       Transmit
+
+        U          Multi-function            Multi-function               Multi-function
+
+        V                                Valve, Damper, Louver
+
+        W              Well
+
+        X           Unclassified               Unclassified                Unclassified
+
+        Y                               Relay, Compute, Convert
+
+        Z                                 Driver, Actuator, or
+
+                                               unclassified
+
+                                          final control element
+
+
+
+   A variety of other letter combinations are often used to identify details not standardized by
+
+the ISA. For example, chemical analyzer instruments often have their sample tube connections
+
+represented by the letter combination “SC,” although this does not appear anywhere in the ISA 5.1
+
+standard.
+
+=== SOURCE_PDF_PAGE 588 ===
+7.6. INSTRUMENT IDENTIFICATION TAGS                                                            561
+
+
+
+  Some examples of instrument tag letters are shown in the following list:
+
+
+
+  • AIT = Analytical Indicating Transmitter (e.g. an oxygen concentration analyzer with a built-
+
+    in display of oxygen percentage)
+
+
+
+  • ESL = Voltage Switch, Low (e.g. a switch used to detect an under-voltage condition in an
+
+    electrical power system)
+
+
+
+  • FFI = Flow Ratio Indicator (e.g. a device indicating the ratio between air and fuel for a large
+
+    industrial engine)
+
+
+
+  • FIC = Flow Indicating Controller (i.e. a controller designed to indicate flow to a human
+
+    operator)
+
+
+
+  • HC = Hand Controller (i.e. a device allowing a human operator to set a control signal to
+
+    some desired level, usually to operate a valve or other final control element)
+
+
+
+  • JQR = Power Totalizing Recorder (e.g. a watt-hour recorder, tracking total energy used)
+
+
+
+  • LSHH = Level Switch, High-High (e.g. a level-sensing switch designed to detect a dangerously
+
+    high liquid level and initiate an automatic shutdown in that event)
+
+
+
+  • LT = Level Transmitter (i.e. a device sensing liquid level and reporting that level in some
+
+    analog or digital form)
+
+
+
+  • PIT = Pressure Indicating Transmitter (e.g. a Rosemount model 3051 pressure transmitter
+
+    with a built-in display of measured pressure)
+
+
+
+  • PDT = Pressure Differential Transmitter (i.e. a pressure transmitter built and installed to
+
+    sense the difference of pressure between two points in a fluid system)
+
+
+
+  • PV = Pressure Valve (i.e. a control valve installed in a loop where the process variable is
+
+    pressure)
+
+
+
+  • TE = Temperature Element (i.e. a sensing element used to directly detect the temperature of
+
+    a process material; e.g. a thermocouple, thermistor, filled-bulb, bimetallic spring)
+
+
+
+  • TKAH = Temperature Rate-of-change Alarm, High (i.e. a device alarming when the rate of
+
+    temperature change exceeds a pre-set limit)
+
+
+
+  • TV = Temperature Valve (i.e. a control valve installed in a loop where the process variable is
+
+    temperature)
+
+
+
+  • TY = Temperature Converter (e.g. an I/P transducer in a temperature loop)
+
+
+
+  • VSH = Vibration Switch, High (i.e. a switch used to detect a high level of vibration on a
+
+    piece of machinery)
+
+
+
+  • ZXI, ZYI, and ZZI = Position Indicators for X, Y, and Z axes respectively (e.g. indicators
+
+    showing the three axis positions for a CNC machine tool)
+
+=== SOURCE_PDF_PAGE 589 ===
+562                                        CHAPTER 7. INSTRUMENTATION DOCUMENTS
+
+
+
+References
+
+ANSI/ISA-5.1-2009, Instrumentation Symbols and Identification, Research Triangle Park, NC, 2009.
+
+
+
+“Commonly Used Electrical Symbols”, Eaton Electrical Inc., Eaton Corporation, Moon Township,
+
+PA, 2005.
+
+
+
+Instrumentation, Systems, and Automation Society Standards, 5.1-1984 (R1992), Instrumentation
+
+Symbols and Identification, Research Triangle Park, NC, 1984.
+
+
+
+Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Measurement and Analysis Volume
+
+I, Fourth Edition, CRC Press, New York, NY, 2003.
+
+
+
+Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Software and Digital Networks,
+
+Third Edition, CRC Press, New York, NY, 2002.

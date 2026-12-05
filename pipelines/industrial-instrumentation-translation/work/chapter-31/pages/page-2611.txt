@@ -1,0 +1,49 @@
+2584                                          CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+31.7.3     Override controls
+An “override” control strategy involves a selection between two or more controller output signals,
+where only one controller at a time gets the opportunity to exert control over a process. All other
+“de-selected” controllers are thus overridden by the selected controller.
+
+    The general concept of override control is easily understood by appeal to a human example. Cargo
+truck drivers must monitor and make control decisions on a wide number of variables, including
+diesel engine operating parameters and road rules. A truck driver needs to keep a close watch on
+the exhaust gas temperature of the truck engine: a leading indicator of impending engine damage
+(if exhaust temperature exceeds a pre-determined limit established by the engine manufacturer).
+The same truck driver must also drive as fast as the law will allow on any given road in order to
+minimize shipping time and thereby maximize the amount of cargo transported over long periods
+of time. These two goals may become mutually exclusive when hauling heavy cargo loads up steep
+inclines, such as when ascending a mountain pass. The goal of avoiding engine damage necessarily
+overrides the goal of maintaining legal road speed in such conditions.
+    Imagine a diesel truck driver maintaining the legal speed limit on a highway, occasionally glancing
+at the EGT (Exhaust Gas Temperature) indicator in the instrument panel. Under normal operating
+conditions, the EGT should be well below the danger threshold for the engine. However, after pulling
+a full load up a mountain pass and noticing the EGT approach the high operating limit, the truck
+driver makes the decision to regulate the engine’s power based on EGT rather than road speed. In
+other words, the legal speed limit is no longer the “setpoint” to control to, and EGT now is.
+    If we were to model the truck driver’s decision-making processes in industrial instrumentation
+terms, it would look something like this:
+
+                                   Exhaust gas                  Road speed
+                              temperature transmitter           transmitter
+
+                                               TT                   ST
+
+
+
+                                               TIC                  SIC
+                        1350 oF                                               65 MPH
+               (Maximum recommended exhaust                                   (Legal speed limit)
+                  temperature for engine)
+
+
+                                                                <
+                                                       Low
+                                                       select
+
+
+
+
+                                      Engine power command (pedal position)
+   Which ever control decision calls for the least engine power output, “wins the vote” to control
+the engine’s power.

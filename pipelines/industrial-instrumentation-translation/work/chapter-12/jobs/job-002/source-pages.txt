@@ -1,0 +1,2717 @@
+=== SOURCE_PDF_PAGE 826 ===
+12.3. LOGIC PROGRAMMING                                                                                      799
+
+
+
+   The following table shows a partial memory map for an Allen-Bradley SLC 500 PLC11 :
+
+
+
+                    File number             File type           Logical address range
+
+                           0              Output image                O:0 to O:30
+
+                           1               Input image                I:0 to I:30
+
+                           2                  Status                  S:0 to S:n
+
+                           3                  Binary                B3:0 to B3:255
+
+                           4                  Timers                T4:0 to T4:255
+
+                           5                 Counters               C5:0 to C5:255
+
+                           6                 Control                R6:0 to R6:255
+
+                           7                  Integer               N7:0 to N7:255
+
+                           8              Floating-point            F8:0 to F8:255
+
+                           9                 Network                x9:0 to x9:255
+
+                    10 through 255         User defined           x10:0 to x255:255
+
+
+
+     Note that Allen-Bradley’s use of the word “file” differs from personal computer parlance. In
+
+the SLC 500 controller, a “file” is a block of random-access memory used to store a particular
+
+type of data. By contrast, a “file” in a personal computer is a contiguous collection of data bits
+
+with collective meaning (e.g. a word processing file or a spreadsheet file), usually stored on the
+
+computer’s hard disk drive. Within each of the Allen-Bradley PLC’s “files” are multiple “elements,”
+
+each element consisting of a set of bits (8, 16, 24, or 32) representing data. Elements are addressed
+
+by number following the colon after the file designator, and individual bits within each element
+
+addressed by a number following a slash mark. For example, the first bit (bit 0) of the second
+
+element in file 3 (Binary) would be addressed as B3:2/0.
+
+     In Allen-Bradley PLCs such as the SLC 500 and PLC-5 models, files 0, 1, and 2 are exclusively
+
+reserved for discrete outputs, discrete inputs, and status bits, respectively. Thus, the letter
+
+designators O, I, and S (file types) are redundant to the numbers 0, 1, and 2 (file numbers). Other
+
+file types such as B (binary), T (timers), C (counters), and others have their own default file numbers
+
+(3, 4, and 5, respectively), but may also be used in some of the user-defined file numbers (10 and
+
+above). For example, file 7 in an Allen-Bradley controller is reserved for data of the “integer” type
+
+(N), but integer data may also be stored in any file numbered 10 or greater at the user’s discretion.
+
+Thus, file numbers and file type letters for data types other than output (O), input (I), and status
+
+(S) always appear together. You would not typically see an integer word addressed as N:30 (integer
+
+word 30 in the PLC’s memory) for example, but rather as N7:30 (integer word 30 in file 7 of the
+
+PLC’s memory) to distinguish it from other integer word 30’s that may exist in other files of the
+
+PLC’s memory.
+
+
+
+
+
+
+
+
+
+  11 Also called the data table, this map shows the addressing of memory areas reserved for programs entered by
+
+
+
+the user. Other areas of memory exist within the SLC 500 processor, but these other areas are inaccessible to the
+
+technician writing PLC programs.
+
+=== SOURCE_PDF_PAGE 827 ===
+800                                      CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   This file-based addressing notation bears further explanation. When an address appears in a
+
+PLC program, special characters are used to separate (or “delimit”) different fields from each other.
+
+The general scheme for Allen-Bradley SLC 500 PLCs is shown here:
+
+
+
+                                         File separator                Bit separator
+
+                                             (colon)                      (slash)
+
+                         File type     File         Element          Word           Bit
+
+                          (letter)    number        number          number        number
+
+
+
+
+
+
+
+
+
+                                                      Word separator
+
+                                                          (point)
+
+
+
+    Not all file types need to distinguish individual words and bits. Integer files (N), for example,
+
+consist of one 16-bit word for each element. For instance, N7:5 would be the 16-bit integer word
+
+number five held in file seven. A discrete input file type (I), though, needs to be addressed as
+
+individual bits because each separate I/O point refers to a single bit. Thus, I:3/7 would be bit
+
+number seven residing in input element three. The “slash” symbol is necessary when addressing
+
+discrete I/O bits because we do not wish to refer to all sixteen bits in a word when we just mean a
+
+single input or output point on the PLC. Integer numbers, by contrast, are collections of 16 bits each
+
+in the SLC 500 memory map, and so are usually addressed as entire words rather than bit-by-bit12 .
+
+    Certain file types such as timers are more complex. Each timer “element13 ” consists of two
+
+different 16-bit words (one for the timer’s accumulated value, the other for the timer’s target value)
+
+in addition to no less than three bits declaring the status of the timer (an “Enabled” bit, a “Timing”
+
+bit, and a “Done” bit). Thus, we must make use of both the decimal-point and slash separator
+
+symbols when referring to data within a timer. Suppose we declared a timer in our PLC program
+
+with the address T4:2, which would be timer number two contained in timer file four. If we wished
+
+to address that timer’s current value, we would do so as T4:2.ACC (the “Accumulator” word of timer
+
+number two in file four). The “Done” bit of that same timer would be addressed as T4:2/DN (the
+
+“Done” bit of timer number two in file four)14 .
+
+
+
+
+
+
+
+
+
+  12 This is not to say one cannot   specify a particular bit in an otherwise whole word. In fact, this is one of the
+
+powerful advantages of Allen-Bradley’s addressing scheme: it gives you the ability to precisely specify portions of
+
+data, even if that data is not generally intended to be portioned into smaller pieces!
+
+  13 Programmers familiar with languages such as C and C++ might refer to an Allen-Bradley “element” as a data
+
+
+
+structure, each type with a set configuration of words and/or bits.
+
+  14 Referencing the Allen-Bradley engineering literature, we see that the accumulator word may alternatively be
+
+
+
+addressed by number rather than by mnemonic, T4:2.2 (word 2 being the accumulator word in the timer data
+
+structure), and that the “done” bit may be alternatively addressed as T4:2.0/13 (bit number 13 in word 0 of the
+
+timer’s data structure). The mnemonics provided by Allen-Bradley are certainly less confusing than referencing word
+
+and bit numbers for particular aspects of a timer’s function!
+
+=== SOURCE_PDF_PAGE 828 ===
+12.3. LOGIC PROGRAMMING                                                                                                                                                             801
+
+
+
+    A hallmark of the SLC 500’s addressing scheme common to many legacy PLC systems is that
+
+the address labels for input and output bits explicitly reference the physical locations of the I/O
+
+channels. For instance, if an 8-channel discrete input card were plugged into slot 4 of an Allen-
+
+Bradley SLC 500 PLC, and you wished to specify the second bit (bit 1 out of a 0 to 7 range), you
+
+would address it with the following label: I:4/1. Addressing the seventh bit (bit number 6) on a
+
+discrete output card plugged into slot 3 would require the label O:3/6. In either case, the numerical
+
+structure of that label tells you exactly where the real-world input signal connects to the PLC.
+
+    To illustrate the relationship between physical I/O and bits in the PLC’s memory, consider this
+
+example of an Allen-Bradley SLC 500 PLC, showing one of its discrete input channels energized
+
+(the switch being used as a “Start” switch for an electric motor):
+
+
+
+                                                                SLC 500 4-slot chassis
+
+                                                                                   Slot 0                  Slot 1                      Slot 2                       Slot 3
+
+                                                                                 Processor                 Input                       Input                       Output
+
+                                       Power                                                                 0             4             0             4
+
+
+
+                                       supply                                                                1
+
+                                                                                                             2
+
+                                                                                                             3
+
+                                                                                                                           5
+
+                                                                                                                           6
+
+                                                                                                                           7
+
+                                                                                                                                         1
+
+                                                                                                                                         2
+
+                                                                                                                                         3
+
+                                                                                                                                                       5
+
+                                                                                                                                                       6
+
+                                                                                                                                                       7
+
+
+
+
+
+                                                                                                                                                                   VDC1      VDC2
+
+                                                                                                             IN0                         IN0                       VDC1      VDC2
+
+                                                                                                                                                                   0          16
+
+                                                                                                             IN1                         IN1                       1          17
+
+                                                                                                                                                                   2          18
+
+                                                                                                             IN2                         IN2                       3          19
+
+                                                                                                                                                                   4          20
+
+                                                                                                             IN3                         IN3                       5          21
+
+                                                                                                                                                                   6          22
+
+                                                                                                             IN4                         IN4                       7          23
+
+                                                                                                                                                                   8          24
+
+                                                                                                             IN5                         IN5                       9          25
+
+
+
+                                            L1                                                               IN6                         IN6
+
+                                                                                                                                                                   10
+
+                                                                                                                                                                   11
+
+                                                                                                                                                                              26
+
+                                                                                                                                                                              27
+
+                                                                                                                                                                   12         28
+
+                                                                                                             IN7                         IN7
+
+                                            L2/N                                                                                                                   13
+
+                                                                                                                                                                   14
+
+                                                                                                                                                                              29
+
+                                                                                                                                                                              30
+
+                                                                                                           COM                         COM                         15         31
+
+
+
+                                            Gnd                                                            COM                         COM
+
+                                                                                                                                                                   COM1
+
+                                                                                                                                                                   COM1
+
+                                                                                                                                                                             COM2
+
+                                                                                                                                                                             COM2
+
+
+
+
+
+
+
+
+
+                               (pressed)
+
+
+
+                               "Start"
+
+               24 VDC      +
+
+                power      −
+
+                supply                                                                                                                         Input bit I:1/3
+
+                                                                                                                                               inside the PLC’s
+
+                                                                                                                                               memory is "set"
+
+
+
+                                                      Input image element for slot 1
+
+                                    0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0
+
+                                   Bit 15    Bit 14   Bit 13   Bit 12   Bit 11    Bit 10   Bit 9   Bit 8   Bit 7   Bit 6       Bit 5   Bit 4   Bit 3       Bit 2   Bit 1   Bit 0
+
+=== SOURCE_PDF_PAGE 829 ===
+802                                                            CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   If an input or output card possesses more than 16 bits – as in the case of the 32-bit discrete
+
+output card shown in slot 3 of the example SLC 500 rack – the addressing scheme further subdivides
+
+each element into words and bits (each “word” being 16 bits in length). Thus, the address for bit
+
+number 27 of a 32-bit input module plugged into slot 3 would be I:3.1/11 (since bit 27 is equivalent
+
+to bit 11 of word 1 – word 0 addressing bits 0 through 15 and word 1 addressing bits 16 through
+
+31):
+
+
+
+                          SLC 500 4-slot chassis
+
+                                            Slot 0                     Slot 1                      Slot 2                      Slot 3
+
+                                        Processor                      Input                       Input                     Output
+
+              Power                                                         0           4               0           4
+
+
+
+              supply                                                        1
+
+                                                                            2
+
+                                                                            3
+
+                                                                                        5
+
+                                                                                        6
+
+                                                                                        7
+
+                                                                                                        1
+
+                                                                                                        2
+
+                                                                                                        3
+
+                                                                                                                    5
+
+                                                                                                                    6
+
+                                                                                                                    7
+
+
+
+
+
+                                                                                                                              VDC1           VDC2
+
+                                                                            IN0                         IN0                   VDC1           VDC2
+
+                                                                                                                               0             16
+
+                                                                            IN1                         IN1                    1             17
+
+                                                                                                                               2             18
+
+                                                                            IN2                         IN2                    3             19
+
+                                                                                                                               4             20
+
+                                                                            IN3                         IN3                    5             21
+
+                                                                                                                               6             22
+
+                                                                            IN4                         IN4                    7             23
+
+                                                                                                                               8             24
+
+                                                                            IN5                         IN5                    9             25
+
+
+
+              L1                                                            IN6                         IN6
+
+                                                                                                                               10
+
+                                                                                                                               11
+
+                                                                                                                                             26
+
+                                                                                                                                             27
+
+                                                                                                                               12            28
+
+                                                                            IN7                         IN7
+
+              L2/N                                                                                                             13
+
+                                                                                                                               14
+
+                                                                                                                                             29
+
+                                                                                                                                             30
+
+                                                                       COM                          COM                        15            31
+
+
+
+              Gnd                                                      COM                          COM
+
+                                                                                                                              COM1
+
+                                                                                                                              COM1
+
+                                                                                                                                             COM2
+
+                                                                                                                                             COM2
+
+
+
+
+
+
+
+
+
+                                                                                                                                                                              24 VDC
+
+                                                                                                                                             Lamp                         +    power
+
+                                                                                                                                                                          −   supply
+
+
+
+                                                     Output bit O:3.1/11
+
+                                                     inside the PLC’s
+
+                                                     memory is "set"
+
+
+
+
+
+                                        Output image element for slot 3
+
+             Word 0    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+             Word 1    0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0
+
+                      Bit 15   Bit 14   Bit 13   Bit 12   Bit 11   Bit 10       Bit 9   Bit 8   Bit 7       Bit 6   Bit 5   Bit 4    Bit 3        Bit 2   Bit 1   Bit 0
+
+=== SOURCE_PDF_PAGE 830 ===
+12.3. LOGIC PROGRAMMING                                                                                           803
+
+
+
+   A close-up photograph of a 32-bit DC input card for an Allen-Bradley SLC 500 PLC system
+
+shows this multi-word addressing:
+
+
+
+
+
+
+
+
+
+    The first sixteen input points on this card (the left-hand LED group numbered 0 through 15) are
+
+addressed I:X.0/0 through I:X.0/15, with “X” referring to the slot number the card is plugged into.
+
+The next sixteen input points (the right-hand LED group numbered 16 through 31) are addressed
+
+I:X.1/0 through I:X.1/15.
+
+    Legacy PLC systems typically reference each one of the I/O channels by labels such as “I:1/3”
+
+(or equivalent15 ) indicating the actual location of the input channel terminal on the PLC unit. The
+
+IEC 61131-3 programming standard refers to this channel-based addressing of I/O data points as
+
+direct addressing. A synonym for direct addressing is absolute addressing.
+
+    Addressing I/O bits directly by their card, slot, and/or terminal labels may seem simple and
+
+elegant, but it becomes very cumbersome for large PLC systems and complex programs. Every time
+
+a technician or programmer views the program, they must “translate” each of these I/O labels to
+
+some real-world device (e.g. “Input I:1/3 is actually the Start pushbutton for the middle tank
+
+mixer motor”) in order to understand the function of that bit. A later effort to enhance the clarity
+
+of PLC programming was the concept of addressing variables in a PLC’s memory by arbitrary
+
+names rather than fixed codes. The IEC 61131-3 programming standard refers to this as symbolic
+
+addressing in contrast to “direct” (channel-based) addressing, allowing programmers arbitrarily
+
+  15 Some systems such as the Texas Instruments 505 series used “X” labels to indicate discrete input channels and
+
+
+
+“Y” labels to indicate discrete output channels (e.g. input X9 and output Y14). This same labeling convention is still
+
+used by Koyo in its DirectLogic and “CLICK” PLC models. Siemens continues a similar tradition of I/O addressing
+
+by using the letter “I” to indicate discrete inputs and the letter “Q” to indicate discrete outputs (e.g. input channel
+
+I0.5 and output Q4.1).
+
+=== SOURCE_PDF_PAGE 831 ===
+804                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+name I/O channels in ways that are meaningful to the system as a whole. To use our simple
+
+motor “Start” switch example, it is now possible for the programmer to designate input I:1/3 (an
+
+example of a direct address) as “Motor start switch” (an example of a symbolic address) within
+
+the program, thus greatly enhancing the readability of the PLC program. Initial implementations
+
+of this concept maintained direct addresses for I/O data points, with symbolic names appearing as
+
+supplements to the absolute addresses.
+
+    The modern trend in PLC addressing is to avoid the use of direct addresses such as I:1/3
+
+altogether, so they do not appear anywhere in the programming code. The Allen-Bradley “Logix”
+
+series of programmable logic controllers is the most prominent example of this new convention
+
+at the time of this writing. Each I/O point, regardless of type or physical location, is assigned
+
+a tag name which is meaningful in a real-world sense, and these tag names (or symbols as they
+
+are alternatively called) are referenced to absolute I/O channel locations by a database file. An
+
+important requirement of tag names is that they contain no space characters between words (e.g.
+
+instead of “Motor start switch”, a tag name should use hyphens or underscore marks as spacing
+
+characters: “Motor start switch”), since spaces are generally assumed by computer programming
+
+languages to be delimiters (separators between different variables).
+
+
+
+   Having introduced Allen-Bradley’s addressing notation for SLC 500 model PLCs, I will now
+
+abandon it in favor of the modern convention of symbolic addressing throughout the rest of this
+
+chapter, so as to avoid making the programming examples brand- or model-specific. Each data
+
+point within my PLC programs will bear its own tag name rather than a direct (channel-based)
+
+address label.
+
+
+
+
+
+12.4      Ladder Diagram (LD) programming
+
+In the United States, the most common language used to program PLCs is Ladder Diagram
+
+(LD), also known as Relay Ladder Logic (RLL). This is a graphical language showing the logical
+
+relationships between inputs and outputs as though they were contacts and coils in a hard-wired
+
+electromechanical relay circuit. This language was invented for the express purpose of making PLC
+
+programming feel “natural” to electricians familiar with relay-based logic and control circuits. While
+
+Ladder Diagram programming has many shortcomings, it remains extremely popular and so will be
+
+the primary focus of this chapter.
+
+=== SOURCE_PDF_PAGE 832 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                805
+
+
+
+    Every Ladder Diagram program is arranged to resemble an electrical diagram, making this a
+
+graphical (rather than text-based) programming language. Ladder diagrams are to be thought of
+
+as virtual circuits, where virtual “power” flows through virtual “contacts” (when closed) to energize
+
+virtual “relay coils” to perform logical functions. None of the contacts or coils seen in a Ladder
+
+Diagram PLC program are real; rather, they act on bits in the PLC’s memory, the logical inter-
+
+relationships between those bits expressed in the form of a diagram resembling a circuit.
+
+    The following computer screenshot shows a typical Ladder Diagram program16 being edited on
+
+a personal computer:
+
+
+
+
+
+
+
+
+
+    Contacts appear just as they would in an electrical relay logic diagram – as short vertical line
+
+segments separated by a horizontal space. Normally-open contacts are empty within the space
+
+between the line segments, while normally-closed contacts have a diagonal line crossing through
+
+that space. Coils are somewhat different, appearing as either circles or pairs of parentheses. Other
+
+instructions appear as rectangular boxes.
+
+    Each horizontal line is referred to as a rung, just as each horizontal step on a stepladder is called
+
+a “rung.” A common feature among Ladder Diagram program editors, as seen on this screenshot, is
+
+ 16 This particular program and editor is for the Koyo “CLICK” series of micro-PLCs.
+
+=== SOURCE_PDF_PAGE 833 ===
+806                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+the ability to color-highlight those virtual “components” in the virtual “circuit” ready to “conduct”
+
+virtual “power.” In this particular editor, the color used to indicate “conduction” is light blue.
+
+Another form of status indication seen in this PLC program is the values of certain variables in the
+
+PLC’s memory, shown in red text.
+
+    For example, you can see coil T2 energized at the upper-right corner of the screen (filled with light
+
+blue coloring), while coil T3 is not. Correspondingly, each normally-open T2 contact appears colored,
+
+indicating its “closed” status, while each normally-closed T2 contact is uncolored. By contrast, each
+
+normally-open T3 contact is uncolored (since coil T3 is unpowered) while each normally-closed T3
+
+contact is shown colored to indicate its conductive status. Likewise, the current count values of
+
+timers T2 and T3 are shown as 193 and 0, respectively. The output value of the math instruction
+
+box happens to be 2400, also shown in red text.
+
+    Color-highlighting of Ladder Diagram components only works, of course, when the computer
+
+running the program editing software is connected to the PLC and the PLC is in the “run” mode
+
+(and the “show status” feature of the editing software is enabled). Otherwise, the Ladder Diagram is
+
+nothing more than black symbols on a white background. Not only is status highlighting very useful
+
+in de-bugging PLC programs, but it also serves an invaluable diagnostic purpose when a technician
+
+analyzes a PLC program to check the status of real-world input and output devices connected to the
+
+PLC. This is especially true when the program’s status is viewed remotely over a computer network,
+
+allowing maintenance staff to investigate system problems without even being near the PLC!
+
+
+
+12.4.1     Contacts and coils
+
+The most elementary objects in Ladder Diagram programming are contacts and coils, intended
+
+to mimic the contacts and coils of electromechanical relays. Contacts and coils are discrete
+
+programming elements, dealing with Boolean (1 and 0; on and off; true and false) variable states.
+
+Each contact in a Ladder Diagram PLC program represents the reading of a single bit in memory,
+
+while each coil represents the writing of a single bit in memory.
+
+    Discrete input signals to the PLC from real-world switches are read by a Ladder Diagram program
+
+by contacts referenced to those input channels. In legacy PLC systems, each discrete input channel
+
+has a specific address which must be applied to the contact(s) within that program. In modern PLC
+
+systems, each discrete input channel has a tag name created by the programmer which is applied to
+
+the contact(s) within the program. Similarly, discrete output channels – referenced by coil symbols
+
+in the Ladder Diagram – must also bear some form of address or tag name label.
+
+    To illustrate, we will imagine the construction and programming of a redundant flame-sensing
+
+system to monitor the status of a burner flame using three sensors. The purpose of this system will
+
+be to indicate a “lit” burner if at least two out of the three sensors indicate flame. If only one sensor
+
+indicates flame (or if no sensors indicate flame), the system will declare the burner to be un-lit. The
+
+burner’s status will be visibly indicated by a lamp that human operators can readily see inside the
+
+control room area.
+
+=== SOURCE_PDF_PAGE 834 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                            807
+
+
+
+    Our system’s wiring is shown in the following diagram:
+
+
+
+
+
+                                                                    Processor   Input       Output
+
+                                                    Power                        0      4     0      4
+
+
+
+                                                    supply                       1
+
+                                                                                 2
+
+                                                                                 3
+
+                                                                                        5
+
+                                                                                        6
+
+                                                                                        7
+
+                                                                                              1
+
+                                                                                              2
+
+                                                                                              3
+
+                                                                                                     5
+
+                                                                                                     6
+
+                                                                                                     7
+
+
+
+
+
+
+
+                                                                                 IN0        VAC 1
+
+                                                                                 IN1         OUT0
+
+                                                                                 IN2         OUT1
+
+                                                                                 IN3         OUT2
+
+                                                                                 IN4         OUT3
+
+                                                                                 IN5        VAC 2
+
+                                                     L1                          IN6         OUT4
+
+          To 120 VAC                                                             IN7         OUT5
+
+          power source                               L2/N
+
+                                                                                COM          OUT6
+
+                                                     Gnd                        COM          OUT7
+
+
+
+
+
+
+
+                                                                                            "Burner lit"
+
+                                                                                             indicator
+
+                                                                                               lamp
+
+                                     L1 L2 Gnd
+
+                                                      Flame
+
+                                                     sensor A
+
+
+
+        Burner
+
+                                     L1 L2 Gnd
+
+                                                      Flame
+
+                                                     sensor B
+
+
+
+
+
+                                     L1 L2 Gnd
+
+                                                      Flame
+
+                                                     sensor C
+
+
+
+
+
+    Each flame sensor outputs a DC voltage signal indicating the detection of flame at the burner,
+
+either on (24 volts DC) or off (0 volts DC). These three discrete DC voltage signals are sensed by
+
+the first three channels of the PLC’s discrete input card. The indicator lamp is a 120 volt light bulb,
+
+and so must be powered by an AC discrete output card, shown here in the PLC’s last slot.
+
+    To make the ladder program more readable, we will assign tag names (symbolic addresses) to each
+
+input and output bit in the PLC, describing its real-world device in an easily-interpreted format17 .
+
+We will tag the first three discrete input channels as IN sensor A, IN sensor B, and IN sensor C,
+
+and the output as OUT burner lit.
+
+  17 If this were a legacy Allen-Bradley PLC system using absolute addressing, we would be forced to address the three
+
+
+
+sensor inputs as I:1/0, I:1/1, and I:1/2 (slot 1, channels 0 through 2), and the indicator lamp output as O:2/0 (slot
+
+2, channel 0). If this were a newer Logix5000 Allen-Bradley PLC, the default tag names would be Local:1:I.Data.0,
+
+Local:1:I.Data.1, and Local:1:I.Data.2 for the three inputs, and Local:2:O.Data.0 for the output. However, in
+
+either system we have the ability to assign symbolic addresses so we have a way to reference the I/O channels without
+
+having to rely on these cumbersome labels. The programs showing in this book exclusively use tag names rather than
+
+absolute addresses, since this is the more modern programming convention.
+
+=== SOURCE_PDF_PAGE 835 ===
+808                                   CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   A ladder program to determine if at least two out of the three sensors detect flame is shown here,
+
+with the tag names referencing each contact and coil:
+
+
+
+
+
+                    IN_sensor_A    IN_sensor_B                          OUT_burner_lit
+
+
+
+
+
+
+
+
+
+                    IN_sensor_B    IN_sensor_C
+
+
+
+
+
+
+
+
+
+                    IN_sensor_A    IN_sensor_C
+
+
+
+
+
+
+
+
+
+   Series-connected contacts in a Ladder Diagram perform the logical AND function, while parallel
+
+contacts perform the logical OR function. Thus, this two-out-of-three flame-sensing program could
+
+be verbally described as:
+
+
+
+                 “Burner is lit if either A and B, or either B and C, or either A and C”
+
+   An alternate way to express this is to use the notation of Boolean algebra, where multiplication
+
+represents the AND function and addition represents the OR function:
+
+
+
+                                      Burner lit = AB + BC + AC
+
+      Yet another way to represent this logical relationship is to use logic gate symbols:
+
+
+
+                           A
+
+                           B
+
+                           C
+
+=== SOURCE_PDF_PAGE 836 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                            809
+
+
+
+    To illustrate how this program would work, we will consider a case where flame sensors B and
+
+C detect flame, but sensor A does not18 . This represents a two-out-of-three-good condition, and
+
+so we would expect the PLC to turn on the “Burner lit” indicator light as programmed. From the
+
+perspective of the PLC’s rack, we would see the indicator LEDs for sensors B and C lit up on the
+
+discrete input card, as well as the indicator LED for the lamp’s output channel:
+
+
+
+
+
+                                                                         Processor   Input       Output
+
+                                                   Power                             0       4     0        4
+
+
+
+                                                   supply                            1
+
+                                                                                     2
+
+                                                                                     3
+
+                                                                                             5
+
+                                                                                             6
+
+                                                                                             7
+
+                                                                                                   1
+
+                                                                                                   2
+
+                                                                                                   3
+
+                                                                                                            5
+
+                                                                                                            6
+
+                                                                                                            7
+
+
+
+
+
+                                                                                     IN0         VAC 1
+
+                                                                                     IN1          OUT0
+
+                                                                                     IN2          OUT1
+
+                                                                                     IN3          OUT2
+
+                                                                                     IN4          OUT3
+
+                                                                                     IN5         VAC 2
+
+                                                    L1                               IN6          OUT4
+
+          To 120 VAC                                                                 IN7          OUT5
+
+          power source                              L2/N
+
+                                                                                     COM          OUT6
+
+                                                    Gnd                              COM          OUT7
+
+
+
+
+
+
+
+                                                                                                 "Burner lit"
+
+                                                                                                  indicator
+
+                                                                                                    lamp
+
+                                    L1 L2 Gnd             (does not sense flame)
+
+                                                     Flame
+
+                                                    sensor A
+
+
+
+        Burner                                                                                           (lit)
+
+                                    L1 L2 Gnd
+
+                                                     Flame (senses flame)
+
+                                                    sensor B
+
+
+
+
+
+                                    L1 L2 Gnd
+
+                                                     Flame (senses flame)
+
+                                                    sensor C
+
+
+
+
+
+    Those two energized input channels “set” bits (1 status) in the PLC’s memory representing
+
+the status of flame sensors B and C. Flame sensor A’s bit will be “clear” (0 status) because its
+
+corresponding input channel is de-energized. The fact that the output channel LED is energized (and
+
+the “Burner lit” indicator lamp is energized) tells us the PLC program has “set” that corresponding
+
+bit in the PLC’s output memory register to a “1” state.
+
+
+
+
+
+  18 The most likely reason why one out of two flame sensors might not detect the presence of a flame is some form
+
+
+
+of misalignment or fouling of the flame sensor. In fact, this is a good reason for using a 2-out-of-3 flame detection
+
+system rather than a simplex (1-out-of-1) detector scheme: to make the system more tolerant of occasional sensor
+
+problems without compromising burner safety.
+
+=== SOURCE_PDF_PAGE 837 ===
+810                                              CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    A display of input and output register bits shows the “set” and “reset” states for the PLC at
+
+this moment in time:
+
+
+
+                          Input register                                         Output register
+
+                   0 0 0 0 0 1 1 0                                        0 0 0 0 0 0 0 1
+
+                   IN7   IN6   IN5   IN4   IN3   IN2   IN1   IN0
+
+                                                                          OUT7   OUT6   OUT5   OUT4   OUT3   OUT2   OUT1   OUT0
+
+
+
+
+
+   Examining the Ladder Diagram program with status indication enabled, we see how only the
+
+middle contact pair is passing “virtual power” to the output coil:
+
+
+
+               Contacts read bit status                                              Coils write bit status
+
+                in the PLC’s memory                                                 in the PLC’s memory
+
+
+
+
+
+                IN_sensor_A                IN_sensor_B                                           OUT_burner_lit
+
+
+
+
+
+
+
+
+
+                IN_sensor_B                IN_sensor_C
+
+                                                                        Color-highlighted coil
+
+                                                                   indicates powered (activated)
+
+                                                                              status
+
+                IN_sensor_A                IN_sensor_C
+
+
+
+
+
+
+
+
+
+                Color-highlighted contacts
+
+              indicate "closed" (conductive)
+
+                         status
+
+    Recall that the purpose of a contact in a PLC program is to read the status of a bit in the
+
+PLC’s memory. These six “virtual contacts” read the three input bits corresponding to the three
+
+flame sensors. Each normally-open “contact” will “close” when its corresponding bit has a value of
+
+1, and will “open” (go to its normal state) when its corresponding bit has a value of 0. Thus, we
+
+see here that the two contacts corresponding to sensor A appear without highlighting (representing
+
+no “conductivity” in the virtual relay circuit) because the bit for that input is reset (0). The
+
+two contacts corresponding to sensor B and the two contacts corresponding to sensor C all appear
+
+highlighted (representing “conductivity” in the virtual circuit) because their bits are both set (1).
+
+    Recall also that the purpose of a coil in a PLC program is to write the status of a bit in the
+
+PLC’s memory. Here, the “energized” coil sets the bit for the PLC output 0 to a “1” state, thus
+
+activating the real-world output and sending electrical power to the “Burner lit” lamp.
+
+    Note that the color highlighting does not indicate a virtual contact is conducting virtual power,
+
+but merely that it is able to conduct power. Color highlighting around a virtual coil, however, does
+
+indicate the presence of virtual “power” at that coil.
+
+=== SOURCE_PDF_PAGE 838 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                           811
+
+
+
+    Contacts and relays are not just useful for implementing simple logic functions, but they may also
+
+perform latching functions as well. A very common application of this in industrial PLC systems
+
+is a latching start/stop program for controlling electric motors by means of momentary-contact
+
+pushbutton switches. As before, this functionality will be illustrated by means of an hypothetical
+
+example circuit and program:
+
+
+
+
+
+
+
+
+
+                                                   Processor   Input       Output
+
+                                   Power                        0      4    0       4
+
+
+
+                                   supply                       1
+
+                                                                2
+
+                                                                3
+
+                                                                       5
+
+                                                                       6
+
+                                                                       7
+
+                                                                            1
+
+                                                                            2
+
+                                                                            3
+
+                                                                                    5
+
+                                                                                    6
+
+                                                                                    7
+
+
+
+
+
+
+
+                                                                IN0        VAC 1
+
+                                                                IN1        OUT0
+
+                                                                IN2        OUT1
+
+                                                                IN3        OUT2
+
+                                                                IN4        OUT3
+
+                                                                IN5        VAC 2
+
+                                    L1                          IN6        OUT4
+
+     To 120 VAC                     L2/N
+
+                                                                IN7        OUT5
+
+     power source                                               COM        OUT6
+
+                                    Gnd                         COM        OUT7
+
+
+
+
+
+
+
+                                               "Start"
+
+                                                                                    Three-phase
+
+                                                                                   motor contactor
+
+
+
+
+
+
+
+
+
+                                               "Stop"
+
+
+
+
+
+
+
+
+
+                                                                                                 Reset
+
+
+
+
+
+
+
+
+
+  In this system, two pushbutton switches are connected to discrete inputs on a PLC, and the
+
+PLC in turn energizes the coil of a motor contactor relay by means of one of its discrete outputs19 .
+
+ 19 The particular input and output channels chosen for this example are completely arbitrary. There is no particular
+
+=== SOURCE_PDF_PAGE 839 ===
+812                                        CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+An overload contact is wired directly in series with the contactor coil to provide motor overcurrent
+
+protection, even in the event of a PLC failure where the discrete output channel remains energized20 .
+
+
+
+      The ladder program for this motor control system would look like this:
+
+
+
+
+
+                    IN_switch_Start     IN_switch_Stop                              OUT_contactor
+
+
+
+
+
+
+
+
+
+                    OUT_contactor
+
+
+
+
+
+
+
+
+
+    Pressing the “Start” pushbutton energizes discrete input channel 6 on the PLC, which “closes”
+
+the virtual contact in the PLC program labeled IN switch Start. The normally-closed virtual
+
+contact for input channel 7 (the “Stop” pushbutton) is already closed by default when the “Stop”
+
+button is not being pressed, and so the virtual coil will receive “power” when the “Start” pushbutton
+
+is pressed and the “Stop” pushbutton is not.
+
+    Note the seal-in contact bearing the exact same label as the coil: OUT contactor. At first it
+
+may seem strange to have both a contact and a coil in a PLC program labeled identically21 , since
+
+contacts are most commonly associated with inputs and coils with outputs, but this makes perfect
+
+sense if you realize the true meaning of contacts and coils in a PLC program: as read and write
+
+operations on bits in the PLC’s memory. The coil labeled OUT contactor writes the status of that
+
+bit, while the contact labeled OUT contactor reads the status of that same bit. The purpose of this
+
+contact, of course, is to latch the motor in the “on” state after a human operator has released his
+
+or her finger from the “Start” pushbutton.
+
+    This programming technique is known as feedback, where an output variable of a function (in this
+
+case, the feedback variable is OUT contactor) is also an input to that same function. The path of
+
+feedback is implicit rather than explicit in Ladder Diagram programming, with the only indication
+
+of feedback being the common name shared by coil and contact. Other graphical programming
+
+languages (such as Function Block) have the ability to show feedback paths as connecting lines
+
+between function outputs and inputs, but this capacity does not exist in Ladder Diagram.
+
+
+
+
+
+
+
+
+
+reason to choose input channels 6 and 7, or output channel 2, as I have shown in the wiring diagram. Any available
+
+I/O channels will suffice.
+
+  20 While it is possible to wire the overload contact to one of the PLC’s discrete input channels and then program a
+
+
+
+virtual overload contact in series with the output coil to stop the motor in the event of a thermal overload, this strategy
+
+would rely on the PLC to perform a safety function which is probably better performed by hard-wired circuitry.
+
+  21 A very common misconception among students first learning PLC Ladder Diagram programming is to always
+
+
+
+associate contacts with PLC inputs and coils with PLC outputs, thus it seems weird to have a contact bear the same
+
+label as an output. However, this is a false association. In reality, contacts and coils are read and write instructions,
+
+and thus it is possible to have the PLC read one of its own output bits as a part of some logic function. What would
+
+be truly strange is to label a coil with an input bit address or tag name, since the PLC is not electrically capable of
+
+setting the real-world energization status of any input channels.
+
+=== SOURCE_PDF_PAGE 840 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                            813
+
+
+
+   A step-by-step sequence showing the operation and status of this simple program illustrates how
+
+the seal-in contact functions, through a start-up and shut-down cycle of the motor:
+
+
+
+                                 Status of program before "Start" switch pressed
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+
+
+
+
+                    Step 1
+
+                             OUT_contactor
+
+
+
+
+
+
+
+
+
+                               Operator pushes "Start" switch
+
+
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+
+
+
+
+                    Step 2
+
+                             OUT_contactor
+
+                                                                Coil immediately activates
+
+
+
+
+
+
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+
+
+
+
+                    Step 3
+
+                             OUT_contactor
+
+
+
+
+
+
+
+                                               Seal-in contact closes on next scan
+
+                               Operator releases "Start" switch
+
+
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+
+
+
+
+                    Step 4
+
+                             OUT_contactor
+
+                                                                 Motor continues to run
+
+
+
+
+
+
+
+                                                  Operator presses "Stop" switch
+
+
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+
+
+
+
+                    Step 5
+
+                             OUT_contactor
+
+                                                                Coil immediately de-activates
+
+
+
+
+
+
+
+                             IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+
+
+
+
+                    Step 6
+
+                             OUT_contactor
+
+
+
+
+
+
+
+                                               Seal-in contact releases on next scan
+
+
+
+
+
+  This sequence helps illustrate the order of evaluation or scan order of a Ladder Diagram program.
+
+The PLC reads a Ladder Diagram from left to right, top to bottom, in the same general order as
+
+=== SOURCE_PDF_PAGE 841 ===
+814                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+a human being reads sentences and paragraphs written in English. However, according to the IEC
+
+61131-3 standard, a PLC program must evaluate (read) all inputs (contacts) to a function before
+
+determining the status of a function’s output (coil or coils). In other words, the PLC does not make
+
+any decision on how to set the state of a coil until all contacts providing power to that coil have been
+
+read. Once a coil’s status has been written to memory, any contacts bearing the same tag name will
+
+update with that status on subsequent rungs in the program.
+
+    Step 5 in the previous sequence is particularly illustrative. When the human operator presses
+
+the “Stop” pushbutton, the input channel for IN switch Stop becomes activated, which “opens”
+
+the normally-closed virtual contact IN switch Stop. Upon the next scan of this program rung,
+
+the PLC evaluates all input contacts (IN switch Start, IN switch Stop, and OUT contactor)
+
+to check their status before deciding what status to write to the OUT contactor coil. Seeing
+
+that the IN switch Stop contact has been forced open by the activation of its respective discrete
+
+input channel, the PLC writes a “0” (or “False”) state to the OUT contactor coil. However, the
+
+OUT contactor feedback contact does not update until the next scan, which is why you still see it
+
+color-highlighted during step 5.
+
+
+
+    A potential problem with this system as it is designed is that the human operator loses control of
+
+the motor in the event of an “open” wiring failure in either pushbutton switch circuit. For instance,
+
+if a wire fell off a screw contact for the “Start” pushbutton switch circuit, the motor could not
+
+be started if it was already stopped. Similarly, if a wire fell off a screw contact for the “Stop”
+
+pushbutton switch circuit, the motor could not be stopped if it was already running. In either case,
+
+a broken wire connection acts the same as the pushbutton switch’s “normal” status, which is to
+
+keep the motor in its present state. In some applications, this failure mode would not be a severe
+
+problem. In many applications, though, it is quite dangerous to have a running motor that cannot
+
+be stopped. For this reason, it is customary to design motor start/stop systems a bit differently
+
+from what has been shown here.
+
+=== SOURCE_PDF_PAGE 842 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                             815
+
+
+
+   In order to build a “fail-stop” motor control system with our PLC, we must first re-wire the
+
+pushbutton switch to use its normally-closed (NC) contact:
+
+
+
+
+
+
+
+
+
+                                             Processor   Input       Output
+
+                               Power                     0       4    0       4
+
+
+
+                               supply                    1
+
+                                                         2
+
+                                                         3
+
+                                                                 5
+
+                                                                 6
+
+                                                                 7
+
+                                                                      1
+
+                                                                      2
+
+                                                                      3
+
+                                                                              5
+
+                                                                              6
+
+                                                                              7
+
+
+
+
+
+
+
+                                                         IN0         VAC 1
+
+                                                         IN1         OUT0
+
+                                                         IN2         OUT1
+
+                                                         IN3         OUT2
+
+                                                         IN4         OUT3
+
+                                                         IN5         VAC 2
+
+                                L1                       IN6         OUT4
+
+     To 120 VAC                 L2/N
+
+                                                         IN7         OUT5
+
+     power source                                        COM         OUT6
+
+                                Gnd                      COM         OUT7
+
+
+
+
+
+
+
+                                          "Start"
+
+                                                                              Three-phase
+
+                                                                             motor contactor
+
+
+
+
+
+
+
+
+
+                                          "Stop"
+
+
+
+
+
+
+
+
+
+                          Using the NC contact!
+
+                                                                                          Reset
+
+
+
+
+
+
+
+
+
+   This keeps discrete input channel 7 activated when the pushbutton is unpressed. When the
+
+operator presses the “Stop” pushbutton, the switch’s contact will be forced open, and input channel
+
+7 will de-energize. If a wire happens to fall off a screw terminal in the “Stop” switch circuit, input
+
+channel 7 will de-energize just the same as if someone pressed the “Stop” pushbutton, which will
+
+automatically shut off the motor.
+
+=== SOURCE_PDF_PAGE 843 ===
+816                                       CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    In order for the PLC program to work properly with this new switch wiring, the virtual contact
+
+for IN switch Stop must be changed from a normally-closed (NC) to a normally-open (NO):
+
+
+
+
+
+                   IN_switch_Start     IN_switch_Stop                             OUT_contactor
+
+
+
+
+
+
+
+
+
+                   OUT_contactor
+
+                                          This virtual contact maintained in
+
+                                          its "closed" state because the real
+
+                                          switch contacts are closed and the
+
+                                          real input channel is energized with
+
+                                          no one pushing the "Stop" button
+
+
+
+    As before, the IN switch Stop virtual contact is in the “closed” state when no one presses the
+
+“Stop” switch, enabling the motor to start any time the “Start” switch is pressed. Similarly, the
+
+IN switch Stop virtual contact will open any time someone presses the “Stop” switch, thus stopping
+
+virtual “power” from flowing to the OUT contactor coil.
+
+    Although this is a very common way to build PLC-controlled motor start/stop systems – with
+
+an NC pushbutton switch and an NO “Stop” virtual contact – students new to PLC programming
+
+often find this logical reversal confusing22 . Perhaps the most common reason for this confusion
+
+is a mis-understanding of the “normal” concept for switch contacts, be they real or virtual. The
+
+IN switch Stop virtual contact is programmed to be normally-open (NO), but yet it is typically
+
+found in the closed state. Recall that the “normal” status of any switch is its status while in a resting
+
+condition of no stimulation, not necessarily its status while the process is in a “normal” operating
+
+mode. The “normally-open” virtual contact IN switch Stop is typically found in the closed state
+
+because its corresponding input channel is typically found energized, owing to the normally-closed
+
+pushbutton switch contact, which passes real electrical power to the input channel while no one
+
+presses the switch. Just because a switch is configured as normally-open does not necessarily mean
+
+it will be typically found in the open state! The status of any switch contact, whether real or virtual,
+
+is a function of its configuration (NO versus NC) and the stimulus applied to it.
+
+
+
+    Another concern surrounding real-world wiring problems is what this system will do if the motor
+
+contactor coil circuit opens for any reason. An open circuit may develop as a result of a wire falling
+
+off a screw terminal, or it may occur because the thermal overload contact tripped open due to an
+
+over-temperature event. The problem with our motor start/stop system as designed is that it is
+
+not “aware” of the contactor’s real status. In other words, the PLC “thinks” the contactor will be
+
+  22 In an effort to alleviate this confusion, the Allen-Bradley corporation (Rockwell) uses the terms examine if closed
+
+
+
+(XIC) and examine if open (XIO) to describe “normally open” and “normally closed” virtual contacts, respectively,
+
+in their Ladder Diagram programming. The idea here is that a virtual contact drawn as a normally-open symbol
+
+will be “examined” (declared “true”) by the PLC’s processor if its corresponding input channel is energized (powered
+
+by a real-life contact in the closed state). Conversely, a virtual contact drawn as a normally-closed symbol (with
+
+a slash mark through the middle) will be “examined” by the PLC’s processor if its corresponding input channel is
+
+de-energized (if the real-life contact sending power to that terminal is in the open state). In my experience, I have
+
+found this nomenclature to be even more confusing to students than simply calling these virtual contacts “normally
+
+open” and “normally closed” like other PLC manufacturers do. The foundational concept for students to grasp here
+
+is that the virtual contact is not a direct representation of the real-life electrical switch contact – rather, it is a
+
+read instruction for the bit set by power coming from the real-life electrical switch contact.
+
+=== SOURCE_PDF_PAGE 844 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                              817
+
+
+
+energized any time discrete output channel 2 is energized, but that may not actually be the case if
+
+there is an open fault in the contactor’s coil circuit.
+
+     This may lead to a dangerous condition if the open fault in the contactor’s coil circuit is later
+
+cleared. Imagine an operator pressing the “Start” switch but noticing the motor does not actually
+
+start. Wondering why this may be, he or she goes to look at the overload relay to see if it is tripped.
+
+If it is tripped, and the operator presses the “Reset” button on the overload assembly, the motor will
+
+immediately start because the PLC’s discrete output has remained energized all the time following
+
+the pressing of the “Start” switch. Having the motor start up as soon as the thermal overload is
+
+reset may come as a surprise to operations personnel, and this could be quite dangerous if anyone
+
+happens to be near the motor-powered machinery when it starts.
+
+     What would be safer is a motor control system that refuses to “latch” on unless the contactor
+
+actually energizes when the “Start” switch is pressed. For this to be possible, the PLC must have
+
+some way of sensing the contactor’s status.
+
+=== SOURCE_PDF_PAGE 845 ===
+818                                     CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   In order to make the PLC “aware” of the contactor’s real status, we may connect the auxiliary
+
+switch contact to one of the unused discrete input channels on the PLC, like this:
+
+
+
+
+
+
+
+
+
+                                              Processor   Input       Output
+
+                                 Power                    0       4    0       4
+
+
+
+                                 supply                   1
+
+                                                          2
+
+                                                          3
+
+                                                                  5
+
+                                                                  6
+
+                                                                  7
+
+                                                                       1
+
+                                                                       2
+
+                                                                       3
+
+                                                                               5
+
+                                                                               6
+
+                                                                               7
+
+
+
+
+
+
+
+                                                          IN0         VAC 1
+
+                                                          IN1         OUT0
+
+                                                          IN2         OUT1
+
+                                                          IN3         OUT2
+
+                                                          IN4         OUT3
+
+                                                          IN5         VAC 2
+
+                                 L1                       IN6         OUT4
+
+       To 120 VAC                L2/N
+
+                                                          IN7         OUT5
+
+       power source                                       COM         OUT6
+
+                                  Gnd                     COM         OUT7
+
+
+
+
+
+
+
+                                            "Start"
+
+                                                                               Three-phase
+
+                                                                              motor contactor
+
+
+
+
+
+
+
+
+
+                                            "Stop"
+
+
+
+
+
+
+
+
+
+                                                                                           Reset
+
+
+
+
+
+
+
+
+
+      Now, the PLC is able to sense the real-time status of the contactor via input channel 5.
+
+=== SOURCE_PDF_PAGE 846 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                           819
+
+
+
+   We may modify the PLC program to recognize this status by assigning a new tag name to this
+
+input (IN contactor aux) and using a normally-open virtual contact of this name as the seal-in
+
+contact instead of the OUT contactor bit:
+
+
+
+
+
+                IN_switch_Start   IN_switch_Stop                    OUT_contactor
+
+
+
+
+
+
+
+
+
+               IN_contactor_aux
+
+
+
+
+
+
+
+
+
+    Now, if the contactor fails to energize for any reason when the operator presses the “Start”
+
+switch, the PLC’s output will fail to latch when the “Start” switch is released. When the open fault
+
+in the contactor’s coil circuit is cleared, the motor will not immediately start up, but rather wait
+
+until the operator presses the “Start” switch again, which is a much safer operating characteristic
+
+than before.
+
+=== SOURCE_PDF_PAGE 847 ===
+820                                    CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    A special class of virtual “coil” used in PLC ladder programming that bears mentioning is the
+
+“latching” coil. These usually come in two forms: a set coil and a reset coil. Unlike a regular
+
+“output” coil that positively writes to a bit in the PLC’s memory with every scan of the program,
+
+“set” and “reset” coils only write to a bit in memory when energized by virtual power. Otherwise,
+
+the bit is allowed to retain its last value.
+
+    A very simple motor start/stop program could be written with just two input contacts and two
+
+of these latching coils (both bearing the same tag name, writing to the same bit in memory):
+
+
+
+          Real-world I/O wiring
+
+                              Discrete input                          Discrete output
+
+              "Start" pushbutton  card                                    card
+
+                                           IN_switch_Start                            Contactor coil
+
+
+
+              "Stop" pushbutton                              OUT_contactor
+
+
+
+                                           IN_switch_Stop
+
+
+
+
+
+
+
+
+
+          PLC program
+
+
+
+                  IN_switch_Start                                            OUT_contactor
+
+
+
+                                                                                  S
+
+
+
+                  IN_switch_Stop                                             OUT_contactor
+
+
+
+                                                                                  R
+
+
+
+
+
+
+
+    Note the use of a normally-open (NO) pushbutton switch contact (again!), with no auxiliary
+
+contact providing status indication of the contactor to the PLC. This is a very minimal program,
+
+shown for the strict purpose of illustrating the use of “set” and “reset” latching coils in Ladder
+
+Diagram PLC programming.
+
+    “Set” and “Reset” coils23 are examples of what is known in the world of PLC programming as
+
+retentive instructions. A “retentive” instruction retains its value after being virtually “de-energized”
+
+in the Ladder Diagram “circuit.” A standard output coil is non-retentive, which means it does not
+
+“latch” when de-energized. The concept of retentive and non-retentive instructions will appear again
+
+as we explore PLC programming, especially in the area of timers.
+
+    Ordinarily, we try to avoid multiple coils bearing the same label in a PLC Ladder Diagram
+
+program. With each coil representing a “write” instruction, multiple coils bearing the same name
+
+represents multiple “write” operations to the same bit in the PLC’s memory. Here, with latching
+
+coils, there is no conflict because each of the coils only writes to the OUT contactor bit when its
+
+ 23 Referred to as “Latch” and “Unlatch” coils by Allen-Bradley.
+
+=== SOURCE_PDF_PAGE 848 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                               821
+
+
+
+respective contact is energized. So long as only one of the pushbutton switches is actuated at a time,
+
+there is no conflict between the identically-named coils.
+
+   This raises the question: what would happen if both pushbutton switches were simultaneously
+
+pressed? What would happen if both “Set” and “Reset” coils were “energized” at the same time?
+
+The result is that the OUT contactor bit would first be “set” (written to a value of 1) then “reset”
+
+(written to a value of 0) in that order as the two rungs of the program were scanned from top
+
+to bottom. PLCs typically do not typically update their discrete I/O registers while scanning the
+
+Ladder Diagram program (this operation takes place either before or after each program scan), so
+
+the real discrete output channel status will be whatever the last write operation told it to be, in this
+
+case “reset” (0, or off).
+
+   Even if the discrete output is not “confused” due to the conflicting write operations of the “Set”
+
+and “Reset” coils, other rungs of the program written between the “Set” and “Reset” rungs might
+
+be. Consider for example a case where there were other program rungs following the “Set” and
+
+“Reset” rungs reading the status of the OUT contactor bit for some purpose. Those other rungs
+
+would indeed become “confused” because they would see the OUT contactor bit in the “set” state
+
+while the actual discrete output of the PLC (and any rungs following the “Reset” rung) would see
+
+the OUT contactor bit in the “reset” state:
+
+
+
+                 "Start" and "Stop" pushbuttons simultaneously pressed!
+
+
+
+                 IN_switch_Start                                       OUT_contactor
+
+
+
+                                                                             S
+
+
+
+                 OUT_contactor
+
+
+
+                                    ...this rung sees OUT_contactor set!
+
+
+
+                 IN_switch_Stop                                        OUT_contactor
+
+
+
+                                                                            R
+
+
+
+                 OUT_contactor
+
+
+
+                                    ...this rung sees OUT_contactor reset!
+
+
+
+
+
+   Multiple (non-retentive) output coils with the same memory address are almost always a
+
+programming faux pax for this reason, but even retentive coils which are designed to be used in
+
+matched pairs can cause trouble if the implications of simultaneous energization are not anticipated.
+
+Multiple contacts with identical addresses are no problem whatsoever, because multiple “read”
+
+operations to the same bit in memory will never cause a conflict.
+
+
+
+    The IEC 61131-3 PLC programming standard specifies transition-sensing contacts as well as the
+
+more customary “static” contacts. A transition-sensing contact will “actuate” only for a duration
+
+of one program scan, even if its corresponding bit remains active. Two types of transition-sensing
+
+Ladder Diagram contacts are defined in the IEC standard: one for positive transitions and another
+
+=== SOURCE_PDF_PAGE 849 ===
+822                                    CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+for negative transitions. The following example shows a wiring diagram, Ladder Diagram program,
+
+and a timing diagram demonstrating how each type of transition-sensing contact functions when
+
+stimulated by a real (electrical) input signal to a discrete channel:
+
+
+
+
+
+         Real-world I/O wiring
+
+                              Discrete input                         Discrete output
+
+                                  card                                   card Test lamp 1
+
+             "Test" pushbutton                                  OUT_test1
+
+
+
+                                          IN_test                                Test lamp 2
+
+
+
+                                                                OUT_test2
+
+
+
+
+
+
+
+
+
+         PLC program
+
+
+
+                    IN_test                                                 OUT_test1
+
+
+
+                       P
+
+
+
+                    IN_test                                                 OUT_test2
+
+
+
+                       N
+
+
+
+
+
+
+
+
+
+         Timing diagram
+
+
+
+      IN_test
+
+
+
+                                     Duration of one program scan
+
+
+
+  OUT_test1
+
+
+
+                                 Duration of one program scan
+
+
+
+ OUT_test2
+
+
+
+    When the pushbutton switch is pressed and the discrete input energized, the first test lamp will
+
+blink “on” for exactly one scan of the PLC’s program, then return to its off state. The positive-
+
+transition contact (with the letter “P” inside) activates the coil OUT test1 only during the scan it
+
+sees the status of IN test transition from “false” to “true,” even though the input remains energized
+
+for many scans after that transition. Conversely, when the pushbutton switch is released and the
+
+discrete input de-energizes, the second test lamp will blink “on” for exactly one scan of the PLC’s
+
+=== SOURCE_PDF_PAGE 850 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                  823
+
+
+
+program then return to its off state. The negative-transition contact (with the letter “N” inside)
+
+activates the coil OUT test2 only during the scan it sees the status of IN test transition from “true”
+
+to “false,” even though the input remains de-energized for many scans after that transition:
+
+    It should be noted that the duration of a single PLC program scan is typically very short:
+
+measured in milliseconds. If this program were actually tested in a real PLC, you would probably
+
+not be able to see either test lamp light up, since each pulse is so short-lived. Transitional contacts are
+
+typically used any time it is desired to execute an instruction just one time following a “triggering”
+
+event, as opposed to executing that instruction over and over again so long as the event status is
+
+maintained “true.”
+
+
+
+   Contacts and coils represent only the most basic of instructions in the Ladder Diagram PLC
+
+programming language. Many other instructions exist, which will be discussed in the following
+
+subsections.
+
+=== SOURCE_PDF_PAGE 851 ===
+824                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+12.4.2    Counters
+
+A counter is a PLC instruction that either increments (counts up) or decrements (counts down)
+
+an integer number value when prompted by the transition of a bit from 0 to 1 (“false” to “true”).
+
+Counter instructions come in three basic types: up counters, down counters, and up/down counters.
+
+Both “up” and “down” counter instructions have single inputs for triggering counts, whereas
+
+“up/down” counters have two trigger inputs: one to make the counter increment and one to make
+
+the counter decrement.
+
+   To illustrate the use of a counter instruction, we will analyze a PLC-based system designed to
+
+count objects as they pass down a conveyor belt:
+
+
+
+                                                             Processor       Input       Output
+
+                                            Power                            0       4    0       4
+
+
+
+                                            supply                           1
+
+                                                                             2
+
+                                                                             3
+
+                                                                                     5
+
+                                                                                     6
+
+                                                                                     7
+
+                                                                                          1
+
+                                                                                          2
+
+                                                                                          3
+
+                                                                                                  5
+
+                                                                                                  6
+
+                                                                                                  7
+
+
+
+
+
+
+
+                                                                             IN0         VAC 1
+
+                                                                             IN1         OUT0
+
+                                                                             IN2         OUT1
+
+                                                                             IN3         OUT2
+
+                                                                             IN4         OUT3
+
+                                                                             IN5         VAC 2
+
+                                            L1                               IN6         OUT4
+
+         To 120 VAC                                                          IN7         OUT5
+
+         power source                       L2/N
+
+                                                                             COM         OUT6
+
+                                            Gnd                              COM         OUT7
+
+
+
+
+
+
+
+
+
+                                                                                               Count
+
+                                                                                              indicator
+
+                     Light source                               Light sensor                    lamp
+
+
+
+
+
+
+
+             L1 L2                                   L1 L2
+
+
+
+
+
+
+
+
+
+                                                             "Reset count"
+
+                                                              pushbutton
+
+
+
+
+
+
+
+
+
+    In this system, a continuous (unbroken) light beam causes the light sensor to close its output
+
+contact, energizing discrete channel IN4. When an object on the conveyor belt interrupts the
+
+light beam from source to sensor, the sensor’s contact opens, interrupting power to input IN4. A
+
+pushbutton switch connected to activate discrete input IN5 when pressed will serve as a manual
+
+“reset” of the count value. An indicator lamp connected to one of the discrete output channels will
+
+serve as an indicator of when the object count value has exceeded some pre-set limit.
+
+=== SOURCE_PDF_PAGE 852 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                              825
+
+
+
+    We will now analyze a simple Ladder Diagram program designed to increment a counter
+
+instruction each time the light beam breaks:
+
+
+
+
+
+             IN_sensor_object
+
+
+
+                                                       CU
+
+                                                           CTU
+
+             IN_switch_reset                                            OUT_counts_reached
+
+
+
+                                                       R            Q
+
+
+
+
+
+                                                25     PV         CV      0   parts_counted
+
+
+
+
+
+    This particular counter instruction (CTU) is an incrementing counter, which means it counts
+
+“up” with each off-to-on transition input to its “CU” input. The normally-closed virtual contact
+
+(IN sensor object) is typically held in the “open” state when the light beam is continuous, by virtue
+
+of the fact the sensor holds that discrete input channel energized while the beam is continuous. When
+
+the beam is broken by a passing object on the conveyor belt, the input channel de-energizes, causing
+
+the virtual contact IN sensor object to “close” and send virtual power to the “CU” input of the
+
+counter instruction. This increments the counter just as the leading edge of the object breaks the
+
+beam. The second input of the counter instruction box (“R”) is the reset input, receiving virtual
+
+power from the contact IN switch reset whenever the reset pushbutton is pressed. If this input is
+
+activated, the counter immediately resets its current value (CV) to zero.
+
+    Status indication is shown in this Ladder Diagram program, with the counter’s preset value
+
+(PV) of 25 and the counter’s current value (CV) of 0 shown highlighted in blue. The preset value is
+
+something programmed into the counter instruction before the system put into service, and it serves
+
+as a threshold for activating the counter’s output (Q), which in this case turns on the count indicator
+
+lamp (the OUT counts reached coil). According to the IEC 61131-3 programming standard, this
+
+counter output should activate whenever the current value is equal to or greater than the preset
+
+value (Q is active if CV ≥ PV).
+
+=== SOURCE_PDF_PAGE 853 ===
+826                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   This is the status of the same program after thirty objects have passed by the sensor on the
+
+conveyor belt. As you can see, the current value of the counter has increased to 30, exceeding the
+
+preset value and activating the discrete output:
+
+
+
+
+
+             IN_sensor_object
+
+
+
+                                                     CU
+
+                                                         CTU
+
+             IN_switch_reset                                          OUT_counts_reached
+
+
+
+                                                     R            Q
+
+
+
+
+
+                                              25     PV          CV    30 parts_counted
+
+
+
+    If all we did not care about maintaining an accurate total count of objects past 25 – but merely
+
+wished the program to indicate when 25 objects had passed by – we could also use a down counter
+
+instruction preset to a value of 25, which turns on an output coil when the count reaches zero:
+
+
+
+
+
+             IN_sensor_object
+
+
+
+                                                     CU
+
+                                                         CTD
+
+             IN_switch_load                                           OUT_counts_reached
+
+
+
+                                                     LD           Q
+
+
+
+
+
+
+
+                                              25     PV          CV     0   parts_counted
+
+
+
+
+
+    Here, a “load” input causes the counter’s current value to equal the preset value (25) when
+
+activated. With each sensor pulse received, the counter instruction decrements. When it reaches
+
+zero, the Q output activates.
+
+
+
+    A potential problem in either version of this object-counting system is that the PLC cannot
+
+discriminate between forward and reverse motion on the conveyor belt. If, for instance, the conveyor
+
+belt were ever reversed in direction, the sensor would continue to count objects that had already
+
+passed by before (in the forward direction) as those objects retreated on the belt. This would be
+
+a problem because the system would “think” more objects had passed along the belt (indicating
+
+greater production) than actually did.

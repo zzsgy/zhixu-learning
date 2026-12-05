@@ -1,0 +1,2269 @@
+=== SOURCE_PDF_PAGE 794 ===
+Chapter 12
+
+
+
+Programmable Logic Controllers
+
+
+
+Every control system may be divided into three general sections: input devices (sensors), controllers,
+
+and output devices (actuators). The input devices sense what is happening in the process, the
+
+controller decides what to do about it, and the output devices manipulate the process to achieve the
+
+desired result.
+
+    A programmable logic controller or PLC is a general-purpose controller, applicable to many
+
+different types of process control applications. The word “programmable” in its name reveals just
+
+why PLCs are so useful: the end-user is able to program, or instruct, the PLC to do virtually any
+
+control function imaginable. Unlike PID loop controllers, which are special-purpose devices intended
+
+to perform a single type of control function, a PLC may be instructed to do almost anything with
+
+the signals it receives from input devices.
+
+    PLCs were introduced to industry as electronic replacements for electromechanical relay controls.
+
+In applications where relays typically control the starting and stopping of electric motors and other
+
+discrete output devices, the reliability of an electronic PLC meant fewer system failures and longer
+
+operating life. The re-programmability of a PLC also meant changes could be implemented to the
+
+control system strategy must easier than with relay circuits, where re-wiring was the only way to
+
+alter the system’s function. Additionally, the computer-based nature of a PLC meant that process
+
+control data could now be communicated by the PLC over networks, allowing process conditions to
+
+be monitored in distant locations, and by multiple operator stations.
+
+    The legacy of PLCs as relay-replacements is probably most evident in their traditional
+
+programming language: a graphical convention known as a Ladder Diagram. Ladder Diagram
+
+PLC programs resemble ladder-style electrical schematics, where vertical power “rails” convey
+
+control power to a set of parallel “rung” circuits containing switch contacts and relay coils. A
+
+human being programming a PLC literally draws the diagram on the screen, using relay-contact
+
+symbols to represent instructions to read data bits in the PLC’s memory, and relay-coil symbols
+
+to represent instructions writing data bits to the PLC’s memory. This style of programming was
+
+developed to make it easier for industrial electricians to adapt to the new technology of PLCs. While
+
+Ladder Diagram programming definitely has limitations compared to other computer programming
+
+languages, it is relatively easy to learn and diagnose, which is why it remains popular as a PLC
+
+programming language today.
+
+    Typical devices connecting to a PLC’s inputs include hand switches, process switches, sensors,
+
+analog transmitters (4-20 mA), thermocouples, thermistors, and strain gauges. Typical devices
+
+
+
+                                                 767
+
+=== SOURCE_PDF_PAGE 795 ===
+768                                     CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+connecting to a PLC’s outputs include electric lamps, solenoids, relay coils, motor contactors, analog
+
+final control elements (e.g. throttling control valves, variable-speed motor drives), and audible
+
+buzzers. While PLCs were originally designed for discrete (on/off) control applications such as
+
+conveyor belt management, batch sequencing, and assembly line controls, modern PLCs are equally
+
+capable of inputting and outputting analog signals as well. Thus, it is just as likely now to find a
+
+PLC performing PID loop control as it is to find a PLC turning discrete devices on and off.
+
+
+
+
+
+12.1        PLC examples
+
+Programmable logic controllers are essentially nothing more than special-purpose, industrial
+
+computers. As such, they are built far more ruggedly than an ordinary personal computer (PC),
+
+and designed to run extremely reliable operating system software1 . PLCs as a rule do not contain
+
+disk drives, cooling fans, or any other moving parts. This is an intentional design decision, intended
+
+to maximize the reliability of the hardware in harsh industrial environments where the PLC chassis
+
+may be subjected to temperature extremes, vibration, humidity, and airborne particulates (dust,
+
+fibers, and/or fumes).
+
+    Large PLC systems consist of a rack into which circuit “cards” are plugged. These cards include
+
+processors, input and output (I/O) points, communications ports, and other functions necessary
+
+to the operation of a complete PLC system. Such “modular” PLCs may be configured differently
+
+according to the specific needs of the application. Individual card failures are also easier to repair
+
+in a modular system, since only the failed card need be replaced, not all the cards or the whole card
+
+rack.
+
+    Small PLC systems consist of a monolithic “brick” containing all processor, I/O, and
+
+communication functions. These PLCs are typically far less expensive than their modular cousins,
+
+but are also more limited in I/O capability and must be replaced as a whole in the event of failure.
+
+
+
+   The following photographs show several examples of real PLC systems, some modular and
+
+some monolithic. These selections are not comprehensive by any means, as there are many more
+
+manufacturers and models of PLC than those I have photographed. They do, however, represent
+
+some of the more common brands and models in current (2010) industrial use.
+
+
+
+
+
+
+
+
+
+   1 There are such things as soft PLCs, which consist of special-purpose software running on an ordinary personal
+
+
+
+computer (PC) with some common operating system. Soft PLCs enjoy the high speed and immense memory capacity
+
+of modern personal computers, but do not possess the same ruggedness either in hardware construction or in operating
+
+system design. Their applications should be limited to non-critical controls where neither main process production
+
+nor safety would be jeopardized by a control system failure.
+
+=== SOURCE_PDF_PAGE 796 ===
+12.1. PLC EXAMPLES                                                                                 769
+
+
+
+   The first photograph is of a Siemens (Texas Instruments) 505 series PLC, installed in a control
+
+panel of a municipal wastewater treatment plant. This is an example of a modular PLC, with
+
+individual processor, I/O, and communication cards plugged into a rack. Three racks appear in this
+
+photograph (two completely filled with cards, and the third only partially filled):
+
+
+
+
+
+
+
+
+
+    The power supply and processor card for each rack is located on the left-hand end, with I/O
+
+cards plugged into slots in the rest of the rack. Input devices such as switches and sensors connect by
+
+wire to terminals on input cards, while output devices such as lamps, solenoids, and motor contactor
+
+coils connect by wire to terminals on output cards.
+
+    One of the benefits of modular PLC construction is that I/O cards may be changed out as
+
+desired, altering the I/O configuration of the PLC as needed. If, for example, the PLC needs to be
+
+configured to monitor a greater number of sensors, more input cards may be plugged into the rack
+
+and subsequently wired to those sensors. Or, if the type of sensor needs to be changed – perhaps
+
+from a 24 volt DC sensor to one operating on 120 volts AC – a different type of input card may be
+
+substituted to match the new sensor(s).
+
+
+
+    In this particular application, the PLC is used to sequence the operation of self-cleaning “trash
+
+racks” used to screen large debris such as rags, sticks, and other non-degradable items from municipal
+
+wastewater prior to treatment. These trash racks are actuated by electric motors, the captured debris
+
+scraped off and transported to a solid waste handling system. The motion of the trash racks, the
+
+sensing of wastewater levels and pressures, and the monitoring of any human-operated override
+
+controls are all managed by these PLCs. The programming of these PLCs involves timers, counters,
+
+sequencers, and other functions to properly manage the continuous operation of the trash racks.
+
+=== SOURCE_PDF_PAGE 797 ===
+770                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   The next photograph shows an Allen-Bradley (Rockwell) PLC-5 system, used to monitor and
+
+control the operation of a large natural gas compressor. Two racks appear in this first photograph,
+
+with different types of I/O cards plugged into each rack:
+
+
+
+
+
+
+
+
+
+    Like the Siemens 505 PLC seen previously, this Allen-Bradley PLC-5 system is fully modular
+
+and configurable. The types and locations of the I/O cards inserted into the rack may be altered
+
+by appropriately skilled technicians to suit any desired application. The programming of the PLC’s
+
+processor card may also be altered if a change in the control strategy is desired for any reason.
+
+    In this particular application, the PLC is tasked with monitoring certain variables on the gas
+
+compressor unit, and taking corrective action if needed to keep the machine productive and safe.
+
+The automatic control afforded by the PLC ensures safe and efficient start-ups, shut-downs, and
+
+handling of emergency events. The networking and data-logging capability of the PLC ensures that
+
+critical data on the compressor unit may be viewed by the appropriate personnel. For this particular
+
+compressor station, the data gets communicated from Washington state where the compressor is
+
+located all the way to Utah state where the main operations center is located. Human operators
+
+in Utah are able to monitor the compressor’s operating conditions and issue commands to the
+
+compressor over digital networks.
+
+
+
+    Both the Siemens (formerly Texas Instruments) 505 and Allen-Bradley (Rockwell) PLC-5 systems
+
+are considered “legacy” PLC systems by modern standards, the two systems in the previous
+
+photographs being about 20 years old each. It is not uncommon to find “obsolete” PLCs still
+
+in operation, though. Given their extremely rugged construction and reliable design, these control
+
+systems may continue to operate without significant trouble for decades.
+
+=== SOURCE_PDF_PAGE 798 ===
+12.1. PLC EXAMPLES                                                                                771
+
+
+
+    A newer model of PLC manufactured by Allen-Bradley is the SLC 500 series (often verbally
+
+referred to as the “Slick 500”), which is also modular in design like the older PLC-5 system, although
+
+the racks and modules of the SLC 500 design are more compact. The SLC 500 rack shown in the
+
+next photograph has 7 “slots” for processor and I/O cards to plug in to, numbered 0 through 6 (left
+
+to right):
+
+
+
+
+
+
+
+
+
+    The first three slots of this particular SLC 500 rack (0, 1, and 2) are occupied by the processor
+
+card, an analog input card, and a discrete input card, respectively. The slots 3 and 4 are empty
+
+(revealing the backplane circuit board and connectors for accepting new cards). The slots 5 and 6
+
+hold discrete output and analog output cards, respectively.
+
+    A feature visible on all cards in this system are numerous LED indicators, designed to show the
+
+status of each card. The processor card has LED indicators for “Run” mode, “Fault” conditions,
+
+“Force” conditions (when either input or output bits have been forced into certain states by the
+
+human programmer for testing purposes), and communication network indicators. Each discrete
+
+I/O card has indicator LEDs showing the on/off status of each I/O bit, and the analog card has a
+
+single LED showing that the card is powered.
+
+=== SOURCE_PDF_PAGE 799 ===
+772                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    A nine-slot SLC 500 system is shown in the next photograph, controlling a high-purity water
+
+treatment system for a biopharmaceuticals manufacturing facility. As you can see in this photograph,
+
+not all slots in this particular rack are occupied by I/O cards either:
+
+
+
+
+
+
+
+
+
+   Some of the inputs to this PLC include water level switches, pressure switches, water flow meters,
+
+and conductivity meters (to measure the purity of the water, greater electrical conductivity indicating
+
+the presence of more dissolved minerals, which is undesirable in this particular process application).
+
+In turn, the PLC controls the starting and stopping of water pumps and the switching of water
+
+valves to manage the water purification and storage processes.
+
+=== SOURCE_PDF_PAGE 800 ===
+12.1. PLC EXAMPLES                                                                           773
+
+
+
+   A modern PLC manufactured by Siemens appears in this next photograph, an S7-300, which is
+
+a different design of modular PLC. Instead of individual cards plugging into a rack, this modular
+
+PLC design uses individual modules plugging into each other on their sides to form a wider unit:
+
+
+
+
+
+
+
+
+
+    A modern PLC manufactured by Allen-Bradley (Rockwell) is this ControlLogix 5000 system,
+
+shown in this photograph used to control a cereal manufacturing process. The modular design of
+
+the ControlLogix 5000 system follows the more traditional scheme of individual cards plugged into
+
+a rack of fixed size:
+
+=== SOURCE_PDF_PAGE 801 ===
+774                               CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    While the Siemens S7 and Rockwell ControlLogix PLC platforms represent large-scale, modular
+
+PLC systems, there exist much smaller PLCs available for a fraction of the cost. Perhaps the least
+
+expensive PLC on the market at this time of writing is the Koyo “CLICK” PLC series, the processor
+
+module (with eight discrete input and six discrete output channels built in) shown in my hand (sold
+
+for 69 US dollars in the year 2010, and with free programming software!):
+
+
+
+
+
+
+
+
+
+    This is a semi-modular PLC design, with a minimum of input/output (I/O) channels built into
+
+the processor module, but having the capacity to accept multiple I/O modules plugged in to the
+
+side, much like the Siemens S7-300 PLC.
+
+=== SOURCE_PDF_PAGE 802 ===
+12.1. PLC EXAMPLES                                                                           775
+
+
+
+    Other semi-modular PLCs expand using I/O cards that plug in to the base unit not unlike
+
+traditional rack-based PLC systems. The Koyo DirectLogic DL06 is a good example of this type
+
+of semi-modular PLC, the following photograph showing a model DL06 accepting a thermocouple
+
+input card in one of its four available card slots:
+
+
+
+
+
+
+
+
+
+   This photograph shows the PLC base unit with 20 discrete input channels and 16 discrete output
+
+channels, accepting an analog input card (this particular card is designed to input signals from
+
+thermocouples to measure up to four channels of temperature).
+
+=== SOURCE_PDF_PAGE 803 ===
+776                               CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    Some low-end PLCs are strictly monolithic, with no ability to accept additional I/O modules.
+
+This General Electric Series One PLC (used to monitor a small-scale hydroelectric power generating
+
+station) is an example of a purely monolithic design, having no “expansion” slots to accept I/O
+
+cards:
+
+
+
+
+
+
+
+
+
+   A disadvantage of monolithic PLC construction is that damaged I/O cannot be independently
+
+replaced. If an I/O channel on one of these PLCs becomes damaged, the entire PLC must be
+
+replaced to fix the problem. In a modular system, the damaged I/O card may simply be unplugged
+
+from the rack and replaced with a new I/O card. Another disadvantage of monolithic PLCs is the
+
+inherently fixed nature of the I/O: the end-user cannot customize the I/O configuration to match
+
+the application. For these reasons, monolithic PLCs are usually found on small-scale processes with
+
+few I/O channels and limited potential for expansion.
+
+=== SOURCE_PDF_PAGE 804 ===
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                                                       777
+
+
+
+12.2      Input/Output (I/O) capabilities
+
+Every programmable logic controller must have some means of receiving and interpreting signals from
+
+real-world sensors such as switches, and encoders, and also be able to effect control over real-world
+
+control elements such as solenoids, valves, and motors. This is generally known as input/output,
+
+or I/O, capability. Monolithic (“brick”) PLCs have a fixed amount of I/O capability built into the
+
+unit, while modular (“rack”) PLCs use individual circuit board “cards” to provide customized I/O
+
+capability.
+
+
+
+
+
+                  Monolithic PLC                             Modular ("rack-based") PLC
+
+                                                               Processor     Input                 Input       Output
+
+            X1                            Y1        Power                                          0       4    0       4
+
+                  L1                 L2             supply                                         1
+
+                                                                                                   2
+
+                                                                                                           5
+
+                                                                                                           6
+
+                                                                                                                1
+
+                                                                                                                2
+
+                                                                                                                        5
+
+                                                                                                                        6
+
+                                                                             Analog                3       7    3       7
+
+            X2                            Y2
+
+                                                                             IN 0+                 IN0          VDC
+
+            X3                            Y3                                 IN 0-                 IN1         OUT0
+
+                                                                           ANL COM
+
+
+
+            X4          PLC               Y4                                 IN 1+                 IN2         OUT1
+
+                                                                             IN 1-                 IN3         OUT2
+
+                                                                           ANL COM
+
+                                                                                                   IN4         OUT3
+
+            X5                            Y5                                 IN 2+
+
+                                                                             IN 2-
+
+                                                                                      Output       IN5         OUT4
+
+                                                                                       0       4
+
+                                                     L1                    ANL COM     1       5   IN6         OUT5
+
+            X6                            Y6                                 IN 3+     2
+
+                                                                                       3
+
+                                                                                               6
+
+                                                                                               7   IN7         OUT6
+
+                       Programming
+
+                                                     L2/N                    IN 3-
+
+                                                                           ANL COM                 COM         OUT7
+
+           Common                    Source          Gnd                              VAC 1        COM          COM
+
+                          port
+
+                                                                                      OUT0
+
+                                                                                      OUT1
+
+          All I/O is fixed in one PLC unit                                            OUT2
+
+                                                                                      OUT3
+
+                                                                                      VAC 2
+
+
+
+                                                     Individual cards may be          OUT4
+
+                                                                                      OUT5
+
+                                                     removed and replaced             OUT6
+
+                                                                                      OUT7
+
+
+
+
+
+
+
+
+
+     The advantages of using replaceable I/O cards instead of a monolithic PLC design are numerous.
+
+First, and most obvious, is the fact that individual I/O cards may be easily replaced in the event
+
+of failure without having to replace the entire PLC. Specific I/O cards may be chosen for custom
+
+applications, biasing toward discrete cards for applications using many on/off inputs and outputs,
+
+or biasing toward analog cards for applications using many 4-20 mA and similar signals. Some PLCs
+
+even offer the feature of hot-swappable cards, meaning each card may be removed and a new one
+
+inserted without de-energizing power to the PLC processor and rack. Please note that one should
+
+not assume any system has hot-swappable cards, because if you attempt to change out a card “live”
+
+in a system without this feature, you run the risk of damaging the card and/or the rest of the unit
+
+it is plugged in to!
+
+=== SOURCE_PDF_PAGE 805 ===
+778                                       CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    Some PLCs have the ability to connect to processor-less remote racks filled with additional I/O
+
+cards or modules, thus providing a way to increase the number of I/O channels beyond the capacity
+
+of the base unit. The connection from host PLC to remote I/O racks usually takes the form of a
+
+special digital network, which may span a great physical distance:
+
+
+
+
+
+                  Processor   Digital   Digital   Remote
+
+      Power                   inputs    outputs      I/O
+
+      supply                                      interace
+
+
+
+
+
+
+
+
+
+      L1
+
+      L2/N
+
+      Gnd
+
+                                                             Network
+
+               Host PLC (base unit)                           cable
+
+
+
+
+
+
+
+
+
+                                                                        Remote I/O rack
+
+                                                                       Remote     Digital   Analog   Analog
+
+                                                             Power        I/O     outputs   inputs   outputs
+
+                                                             supply    interace
+
+
+
+
+
+
+
+
+
+                                                             L1
+
+                                                             L2/N
+
+                                                             Gnd
+
+
+
+
+
+
+
+    An alternative scheme for system expansion is to network multiple PLCs together, where each
+
+PLC has its own dedicated rack and processor. Through the use of communication instructions,
+
+one PLC may be programmed to read data from and/or write data to another PLC, effectively
+
+using the other PLC as an extension of its own I/O. Although this method is more expensive than
+
+remote I/O (where the remote racks lack their own dedicated processors), it provides the capability
+
+of stand-alone control in the event the network connection between PLC processors becomes severed.
+
+
+
+    Input/output capability for programmable logic controllers comes in three basic varieties:
+
+discrete, analog, and network ; each type discussed in a following subsection.
+
+=== SOURCE_PDF_PAGE 806 ===
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                              779
+
+
+
+12.2.1      Discrete I/O
+
+A “discrete” data point is one with only two states on and off. Process switches, pushbutton switches,
+
+limit switches, and proximity switches are all examples of discrete sensing devices. In order for a PLC
+
+to be aware of a discrete sensor’s state, it must receive a signal from the sensor through a discrete
+
+input channel. Inside each discrete input module is (typically) a set of light-emitting diodes (LEDs)
+
+which will be energized when the corresponding sensing device turns on. Light from each LED shines
+
+on a photo-sensitive device such as a phototransistor inside the module, which in turn activates a bit
+
+(a single element of digital data) inside the PLC’s memory. This opto-coupled arrangement makes
+
+each input channel of a PLC rather rugged, capable of isolating the sensitive computer circuitry of
+
+the PLC from transient voltage “spikes” and other electrical phenomena capable of causing damage:
+
+
+
+
+
+
+
+                                                                    Hand switch
+
+                              PLC
+
+                  Processor     Discrete input card (DC sinking)
+
+     Power
+
+     supply                                             Ch1
+
+                                    Optocoupler
+
+
+
+                                                     ... Ch2
+
+                                                                                       + DC power
+
+                                                     ... Ch3                           −  supply
+
+                                                                   Pressure switch
+
+                                                                       NO   NC   Com
+
+
+
+
+
+     L1
+
+     L2/N
+
+                                                        Com
+
+     Gnd
+
+
+
+
+
+
+
+          Energizing an input channel lights the LED inside the optocoupler,
+
+          turning on the phototransistor, sending a "high" signal to the PLC’s
+
+          microprocessor, setting (1) that bit in the PLC’s input register.
+
+
+
+   The internal schematic diagram for a discrete input module (“card”) shown above reveals the
+
+componentry typical for a single input channel on that card. Each input channel has its own
+
+optocoupler, writing to its own unique memory register bit inside the PLC’s memory. Discrete
+
+input cards for PLCs typically have 4, 8, 16, or 32 channels.
+
+=== SOURCE_PDF_PAGE 807 ===
+780                                             CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    Indicator lamps, solenoid valves, and motor starters (assemblies consisting of contactors and
+
+overload protection devices) are all examples of discrete control devices. In a manner similar to
+
+discrete inputs, a PLC connects to any number of different discrete final control devices through
+
+a discrete output channel 2 . Discrete output modules typically use the same form of opto-isolation
+
+to allow the PLC’s computer circuitry to send electrical power to loads: the internal PLC circuitry
+
+driving an LED which then activates some form of photosensitive switching device. Alternatively,
+
+small electromechanical relays may be used in lieu of opto-isolating semiconductor switching elements
+
+such as transistors (DC) or TRIACs (AC):
+
+
+
+
+
+                                PLC                                                      Contactor
+
+                    Processor     Discrete output card (TRIAC)
+
+      Power
+
+      supply                                             Ch1
+
+                                  Optocoupler
+
+
+
+                                                      ... Ch2
+
+                                                      ... Ch3
+
+                                                                        Lamp                            AC power
+
+      L1
+
+                                                                                                         supply
+
+      L2/N
+
+                                                         VAC
+
+      Gnd
+
+
+
+
+
+
+
+           Setting a bit (1) in the PLC’s output register sends a "high" signal
+
+           to the LED inside the optocoupler, turning on the photo-TRIAC,
+
+           sending AC power to the output channel to energize the load.
+
+
+
+    As with the schematic diagram for a discrete input module shown previously, the schematic
+
+diagram shown here for a discrete output module reveals the componentry typical for a single
+
+channel on that card. Each output channel has its own optocoupler, driven by its own unique
+
+memory register bit inside the PLC’s memory. Discrete output cards for PLCs also typically have
+
+4, 8, 16, or 32 channels.
+
+
+
+    An important concept to master when working with DC discrete I/O is the distinction between
+
+current-sourcing and current-sinking devices. The terms “sourcing” and “sinking” refer to the
+
+direction of current (as denoted by conventional flow notation) into or out of a device’s control wire3 .
+
+A device sending (conventional flow) current out of its control terminal to some other device(s) is
+
+said to be sourcing current, while a device accepting (conventional flow) current into its control
+
+terminal is said to be sinking current.
+
+
+
+
+
+    2 I/O “channels” are often referred to as “points” in industry lingo. Thus, a “32-point input card” refers to an
+
+
+
+input circuit with 32 separate channels through which to receive signals from on/off switches and sensors.
+
+    3 By “control wire,” I mean the single conductor connecting the I/O card channel to the field device, as opposed to
+
+
+
+conductors directly common with either the positive or negative lead of the voltage source. If you focus your attention
+
+on this one wire, noting the direction of conventional-flow current through it, the task of determining whether a device
+
+is sourcing or sinking current becomes much simpler.
+
+=== SOURCE_PDF_PAGE 808 ===
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                        781
+
+
+
+   To illustrate, the following illustration shows a PLC output channel is sourcing current to an
+
+indicator lamp, which is sinking current to ground:
+
+
+
+                      PLC discrete
+
+                      output channel
+
+
+
+                              +V
+
+
+
+
+
+
+
+
+
+                                                                      Indicator lamp
+
+                                       Sourcing current
+
+
+
+                                                          Sinking current
+
+
+
+               This is a "sourcing" or "PNP"
+
+                discrete output channel
+
+
+
+
+
+   These terms really only make sense when electric current is viewed from the perspective of
+
+conventional flow, where the positive terminal of the DC power supply is envisioned to be the
+
+“source” of the current, with current finding its way “down” to ground (the negative terminal of
+
+the DC power supply). In every circuit formed by the output channel of a PLC driving a discrete
+
+control device, or by a discrete sensing device driving an input channel on a PLC, one element in
+
+the circuit must be sourcing current while the other is sinking current.
+
+   An engineering colleague of mine has a charming way to describe sourcing and sinking: blowing
+
+and sucking. A device that sources current to another “blows” current toward the other device. A
+
+device that sinks current “sucks” current from the other device. Many students seem to find these
+
+terms helpful in first mastering the distinction between sourcing and sinking despite (or perhaps
+
+because of!) their informal nature.
+
+=== SOURCE_PDF_PAGE 809 ===
+782                               CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    If the discrete device connecting to the PLC is not polarity-sensitive, either type of PLC I/O
+
+module will suffice. For example, the following diagrams show a mechanical limit switch connecting
+
+to a sinking PLC input and to a sourcing PLC input:
+
+
+
+                                  PLC discrete
+
+                           Ch 0
+
+                                   input card
+
+                                    (sinking)
+
+                                             Limit switch
+
+                           Ch 1
+
+
+
+                                                            DC power
+
+                                                             supply
+
+                           Ch 2   Sinking    Sourcing                     AC power
+
+                                  current     current
+
+                                                                             L1
+
+                                                                             L2
+
+                                                                             Gnd
+
+                           Ch 3
+
+
+
+                          Com
+
+
+
+
+
+
+
+
+
+                                  PLC discrete
+
+                           Ch 0
+
+                                   input card
+
+                                   (sourcing)
+
+                                             Limit switch
+
+                           Ch 1
+
+
+
+                                                            DC power
+
+                                                             supply
+
+                           Ch 2   Sourcing    Sinking                     AC power
+
+                                   current    current
+
+                                                                             L1
+
+                                                                             L2
+
+                                                                             Gnd
+
+                           Ch 3
+
+
+
+                          VDC
+
+
+
+
+
+
+
+    Note the differences in polarity and labeling between the sinking card’s common terminal and
+
+the sourcing card’s common terminal. On the “sinking” card, the input channel terminal is positive
+
+while the common (“Com”) terminal is negative. On the “sourcing” card, the input channel terminal
+
+is negative while the common (“VDC”) terminal is positive.
+
+=== SOURCE_PDF_PAGE 810 ===
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                          783
+
+
+
+   Some discrete sensing devices are polarity-sensitive, such as electronic proximity sensors
+
+containing transistor outputs. A “sourcing” proximity switch can only interface with a “sinking”
+
+PLC input channel, and vice-versa:
+
+
+
+                                                    Current-sourcing (PNP) proximity switch
+
+                                 Switch actuates
+
+            PLC discrete          when object
+
+             input card          approaches this
+
+              (sinking)               end
+
+
+
+                           Ch 0                                   +V
+
+                                                   Sourcing
+
+                                                    current
+
+                                                                 Out
+
+
+
+                           Ch 1    Sinking
+
+                                   current                        Gnd
+
+
+
+
+
+
+
+                           Ch 2                                           AC power
+
+                                                                              L1
+
+                                                                              L2
+
+                                                                              Gnd
+
+                           Ch 3
+
+
+
+                           Com
+
+
+
+
+
+
+
+
+
+                                                    Current-sinking (NPN) proximity switch
+
+                                 Switch actuates
+
+            PLC discrete          when object
+
+             input card          approaches this
+
+             (sourcing)               end
+
+
+
+                           Ch 0                                   +V
+
+                                                   Sinking
+
+                                                   current
+
+                                                                 Out
+
+
+
+                           Ch 1    Sourcing
+
+                                    current                       Gnd
+
+
+
+
+
+
+
+                           Ch 2                                           AC power
+
+                                                                              L1
+
+                                                                              L2
+
+                                                                              Gnd
+
+                           Ch 3
+
+
+
+                           VDC
+
+
+
+
+
+
+
+
+
+   In all cases, the “sourcing” device sends current out of its signal terminal while the “sinking”
+
+device takes current into its signal terminal.
+
+=== SOURCE_PDF_PAGE 811 ===
+784                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   Two photographs of a DC (sinking) discrete input module for an Allen-Bradley model SLC 500
+
+PLC are shown here: one with the plastic cover closed over the connection terminals, and the other
+
+with the plastic cover opened up for viewing the terminals. A legend on the inside of the cover
+
+shows the purpose of each screw terminal: eight input channels (numbered 0 through 7) and two
+
+redundant “DC Com” terminals for the negative pole of the DC power supply to connect:
+
+
+
+
+
+
+
+
+
+    A standard feature found on practically every PLC discrete I/O module is a set of LED indicators
+
+visually indicating the status of each bit (discrete channel). On the SLC 500 module, the LEDs
+
+appear as a cluster of eight numbered squares near the top of the module.
+
+    A photograph of discrete output terminals on another brand of PLC (a Koyo model DL06) shows
+
+somewhat different labeling:
+
+=== SOURCE_PDF_PAGE 812 ===
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                          785
+
+
+
+    Here, each output channel terminal is designated with a letter/number code beginning with the
+
+letter “Y”. Several “common” terminals labeled with “C” codes service clusters of output channels.
+
+In this particular case, each “common” terminal is common only to four output channels. With
+
+sixteen total output channels on this PLC, this means there are four different “common” terminals.
+
+While this may seem somewhat strange (why not just have one “common” terminal for all sixteen
+
+output channels?), it more readily permits different DC power supplies to service different sets of
+
+output channels.
+
+
+
+   Electrical polarity is not an issue with AC discrete I/O, since the polarity of AC reverses
+
+periodically anyway. However, there is still the matter of whether the “common” terminal on
+
+a discrete PLC module will connect to the neutral (grounded) or hot (ungrounded) AC power
+
+conductor.
+
+   The next photograph shows a discrete AC output module for an Allen-Bradley SLC 500 PLC,
+
+using TRIACs as power switching devices rather than transistors as is customary with DC discrete
+
+output modules:
+
+
+
+
+
+
+
+
+
+   This particular eight-channel module provides two sets of TRIACs for switching power to AC
+
+loads, each set of four TRIACs receiving AC power from a “hot” terminal (VAC 1 or VAC 2), the
+
+other side of the load device being connected to the “neutral” (grounded) conductor of the AC power
+
+source.
+
+=== SOURCE_PDF_PAGE 813 ===
+786                                     CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   Fortunately, the hardware reference manual supplied by the manufacturer of every PLC shows
+
+diagrams illustrating how to connect discrete input and output channels to field devices. One should
+
+always consult these diagrams before connecting devices to the I/O points of a PLC!
+
+
+
+12.2.2       Analog I/O
+
+In the early days of programmable logic controllers, processor speed and memory were too limited
+
+to support anything but discrete (on/off) control functions. Consequently, the only I/O capability
+
+found on early PLCs were discrete in nature4 . Modern PLC technology, though, is powerful enough
+
+to support the measurement, processing, and output of analog (continuously variable) signals.
+
+    All PLCs are digital devices at heart. Thus, in order to interface with an analog sensor or control
+
+device, some “translation” is necessary between the analog and digital worlds. Inside every analog
+
+input module is an ADC, or Analog-to-Digital Converter, circuit designed to convert an analog
+
+electrical signal into a multi-bit binary word. Conversely, every analog output module contains
+
+a DAC, or Digital-to-Analog Converter, circuit to convert the PLC’s digital command words into
+
+analog electrical quantities.
+
+    Analog I/O is commonly available for modular PLCs for many different analog signal types,
+
+including:
+
+
+
+      • Voltage (0 to 10 volt, 0 to 5 volt)
+
+
+
+      • Current (0 to 20 mA, 4 to 20 mA)
+
+
+
+      • Thermocouple (millivoltage)
+
+
+
+      • RTD (millivoltage)
+
+
+
+      • Strain gauge (millivoltage)
+
+
+
+
+
+
+
+
+
+    4 Some modern PLCs such as the Koyo “CLICK” are also discrete-only. Analog I/O and processing is significantly
+
+
+
+more complex to engineer and more expensive to manufacture than discrete control, and so low-end PLCs are more
+
+likely to lack analog capability.
+
+=== SOURCE_PDF_PAGE 814 ===
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                     787
+
+
+
+   The following photographs show two analog I/O cards for an Allen-Bradley SLC 500 modular
+
+PLC system, an analog input card and an analog output card. Labels on the terminal cover doors
+
+indicate screw terminal assignments:
+
+=== SOURCE_PDF_PAGE 815 ===
+788                                      CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+12.2.3       Network I/O
+
+Many different digital network standards exist for PLCs to communicate with, from PLC to PLC
+
+and between PLCs and field devices. One of the earliest digital protocols developed for PLC
+
+communication was Modbus, originally for the Modicon brand of PLC. Modbus was adopted by
+
+other PLC and industrial device manufacturers as a de facto standard5 , and remains perhaps the
+
+most universal digital protocol available for industrial digital devices today.
+
+    Another digital network standard developed by a particular manufacturer and later adopted as
+
+a de facto standard is Profibus, originally developed by Siemens.
+
+    For more information on networking standards used in PLC systems, refer to the “Digital
+
+electronic instrumentation” chapter, specifically sections on specific network standards such as
+
+Modbus and Profibus.
+
+
+
+
+
+
+
+
+
+    5 A “de facto” standard is one arising naturally out of legacy rather than by an premeditated agreement between
+
+
+
+parties. Modbus and Profibus networks are considered “de facto” standards because those networks were designed,
+
+built, and marketed by pioneering firms prior to their acceptance as standards for others to conform to. In Latin, de
+
+facto means “from the fact,” which in this case refers to the fact of pre-existence: a standard agreed upon to conform
+
+to something already in popular use. By contrast, a standard intentionally agreed upon before its physical realization
+
+is a de jure standard (Latin for “from the law”). FOUNDATION Fieldbus is an example of a de jure standard, where
+
+a committee arrives at a consensus for a network design and specifications prior to that network being built and
+
+marketed by any firm.
+
+=== SOURCE_PDF_PAGE 816 ===
+12.3. LOGIC PROGRAMMING                                                                           789
+
+
+
+12.3      Logic programming
+
+Although it seems each model of PLC has its own idiosyncratic standard for programming, there
+
+does exist an international standard for controller programming that most PLC manufacturers at
+
+least attempt to conform to. This is the IEC 61131-3 standard, which will be the standard presented
+
+in this chapter.
+
+    One should take solace in the fact that despite differences in the details of PLC programming from
+
+one manufacturer to another and from one model to another, the basic principles are largely the same.
+
+There exist much greater disparities between different general-purpose programming languages (e.g.
+
+C/C++, BASIC, FORTRAN, Pascal, Java, Ada, etc.) than between the programming languages
+
+supported by different PLCs, and this fact does not prevent computer programmers from being
+
+“multilingual.” I have personally written and/or analyzed programs for over a half-dozen different
+
+manufacturers of PLCs (Allen-Bradley, Siemens, Square D, Koyo, Fanuc, Moore Products APACS
+
+and QUADLOG, and Modicon), with multiple PLC models within most of those brands, and I can
+
+tell you the differences in programming conventions are largely insignificant. After learning how to
+
+program one model of PLC, it is quite easy to adapt to programming other makes and models of
+
+PLC. If you are learning to program a particular PLC that does not exactly conform to the IEC
+
+61131-3 standard, you will still be able to apply every single principle discussed in this chapter –
+
+the fundamental concepts are truly that universal.
+
+    The IEC 61131-3 standard specifies five distinct forms of programming language for industrial
+
+controllers:
+
+
+
+   • Ladder Diagram (LD)
+
+
+
+   • Structured Text (ST)
+
+
+
+   • Instruction List (IL)
+
+
+
+   • Function Block Diagram (FBD)
+
+   • Sequential Function Chart (SFC)
+
+
+
+    Not all programmable logic controllers support all five language types, but nearly all of them
+
+support Ladder Diagram (LD), which will be the primary focus of this book.
+
+    Programming languages for many industrial devices are limited by design. One reason for this
+
+is simplicity: any programming language simple enough in structure for someone with no formal
+
+computer programming knowledge to understand is going to be limited in its capabilities. Another
+
+reason for programming limitations is safety: the more flexible and unbounded a programming
+
+language is, the more potential there will be to unintentionally create complicated “run-time”
+
+errors when programming. The ISA safety standard number 84 classifies industrial programming
+
+languages as either Fixed Programming Languages (FPL), Limited Variability Languages (LVL),
+
+or Full Variability Languages (FVL). Ladder Diagram and Function Block Diagram programming
+
+are both considered to be “limited variability” languages, whereas Instruction List (and traditional
+
+computer programming languages such as C/C++, FORTRAN, BASIC, etc.) are considered “full
+
+variability” languages with all the attendant potential for complex errors.
+
+=== SOURCE_PDF_PAGE 817 ===
+790                                     CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+12.3.1      Relating I/O status to virtual elements
+
+Perhaps the most important yet elusive concept to grasp when learning to program PLCs is the
+
+relationship between the electrical status of the PLC’s I/O points and the status of variables and
+
+other “elements” in its programming. This is especially true for Ladder Diagram (LD) programming,
+
+where the program itself resembles an electrical diagram. Making the mental connection between
+
+the “real” world of the switches, contactors, and other electrical devices connected to the PLC and
+
+the “imaginary” world of the PLC’s program consisting of virtual contacts and relay “coils” is most
+
+fundamental.
+
+    The first fundamental rule one should keep in mind when examining a Ladder Diagram PLC
+
+program is that each virtual contact shown in the program actuates whenever it reads
+
+a “1” state in its respective bit and will be at rest whenever it reads a “0” state in
+
+its respective bit (in the PLC’s memory). If the contact is a normally-open (NO) type, it will
+
+open when its bit is 0 and close when its bit is 1. If the contact is a normally-closed (NC) type, it
+
+will close when its bit is 0 and open when its bit is 1. A 0 bit state causes the contact to be in its
+
+“normal” (resting) condition, while a 1 bit state actuates the contact, forcing it into its non-normal
+
+(actuated) state.
+
+    Another rule to remember when examining a Ladder Diagram PLC program is that the
+
+programming software offers color highlighting 6 to display the virtual status of each program element:
+
+a colored contact is closed, while an un-colored contact is open. While the presence or
+
+absence of a “slash” symbol marks the normal status of a contact, its live color highlighting shown
+
+by PLC programming software reveals the “conductive” status of the elements in real time.
+
+    The following table shows how the two types of contacts in a PLC’s Ladder Diagram program
+
+respond to bit states, using red coloring to signify each contact’s virtual conductivity:
+
+
+
+                                                 Contact type
+
+
+
+
+
+                                             Normally-open   Normally-closed
+
+
+
+
+
+
+
+                                       0                                       (Normal)
+
+                                                (open)          (closed)
+
+                           Bit state
+
+                                       1                                       (Actuated)
+
+                                                (closed)        (open)
+
+
+
+
+
+
+
+    Just as a pressure switch’s contacts are actuated by a high pressure condition, and a level switch’s
+
+contacts are actuated by a high level condition, and a temperature switch’s contacts are actuated
+
+by a high temperature condition, so a PLC’s virtual contact is actuated by a high bit condition (1).
+
+In the context of any switch, an actuated condition is the opposite of its normal (resting) condition.
+
+
+
+   6 It should be noted that in some situations the programming software will fail to color the contacts properly,
+
+
+
+especially if their status changes too quickly for the software communication link to keep up, and/or if the bit(s)
+
+change state multiple times within one scan of the program. However, for simple programs and situations, this rule
+
+holds true and is a great help to beginning programmers as they learn the relationship between real-world conditions
+
+and conditions within the PLC’s “virtual” world.
+
+=== SOURCE_PDF_PAGE 818 ===
+12.3. LOGIC PROGRAMMING                                                                                       791
+
+
+
+    The following simplified7 illustration shows a small PLC with two of its discrete input channels
+
+electrically energized, causing those two bits to have “1” statuses. The color-highlighted contacts in
+
+the programming editor software’s display shows a collection of contacts addressed to those input
+
+bits in various states (colored = closed ; un-colored = open). As you can see, every contact addressed
+
+to a “set” bit (1) is in its actuated state, while every contact addressed to a “cleared” bit (0) is in
+
+its normal state:
+
+
+
+
+
+    L1
+
+
+
+
+
+                                X1     L1                    L2   Y1
+
+                                X2                                Y2
+
+                                X3                                Y3    (Inside the PLC’s memory)
+
+                                X4               PLC              Y4
+
+                                                                                 Input register
+
+                                X5                                Y5
+
+                                                                                 0 0 1 0 1 0
+
+                                X6                                Y6            X6   X5   X4   X3   X2   X1
+
+                                             Programming
+
+                              Common             port
+
+                                                             Source
+
+
+
+
+
+
+
+                        (Displayed on the editing software)
+
+
+
+                                 X2         X6          X3
+
+
+
+
+
+
+
+                                 X4         X1          X2
+
+
+
+
+
+
+
+                                 X5
+
+
+
+
+
+
+
+
+
+    Remember that a colored contact is a closed contact. The contacts appearing as colored are either
+
+normally-closed contacts with “0” bit states, or normally-open contacts with “1” bit states. It is the
+
+combination of bit state and contact type (NO vs. NC) that determines whether the virtual contact
+
+will be open (un-colored) or closed (colored) at any given time. Correspondingly, it is a combination
+
+of colored highlighting and virtual contact type that indicates the real-world energization status of
+
+a particular PLC input at any given time.
+
+
+
+
+
+   7 The electrical wiring shown in this diagram is incomplete, with the “Common” terminal shown unconnected for
+
+
+
+simplicity’s sake.
+
+=== SOURCE_PDF_PAGE 819 ===
+792                                   CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    In my teaching experience, the main problem students have comprehending PLC Ladder Diagram
+
+programs is that they over-simplify and try to directly associate real-world switches connected to the
+
+PLC with their respective contact instructions inside the PLC program. Students mistakenly think
+
+the real-world switch connecting to the PLC and the respective virtual switch contact inside the
+
+PLC program are one and the same, when this is not the case at all. Rather, the real-world switch
+
+sends power to the PLC input, which in turn controls the state of the virtual contact(s) programmed
+
+into the PLC. Specifically, I see students routinely fall into the following mis-conceptions:
+
+
+
+      • Students mistakenly think the contact instruction type (NO vs. NC) needs to match that of
+
+        its associated real-world switch
+
+
+
+      • Students mistakenly think color highlighting of a contact instruction is equivalent to the
+
+        electrical status of its associated real-world PLC input
+
+
+
+      • Students mistakenly think a closed real-world switch must result in a closed contact instruction
+
+        in the live PLC program
+
+
+
+    To clarify, here are the fundamental rules one should keep in mind when interpreting contact
+
+instructions in Ladder Diagram PLC programs:
+
+
+
+      • Each input bit in the PLC’s memory will be a “1” when its input channel is
+
+        powered, and will be a “0” when its input channel is unpowered
+
+
+
+      • Each virtual contact shown in the program actuates whenever it reads a “1” state
+
+        in its respective bit, and will be at rest whenever it reads a “0” state in its
+
+        respective bit
+
+
+
+      • A colored contact is closed (passes virtual power in the PLC program), while an
+
+        un-colored contact is open (blocks virtual power in the PLC program)
+
+
+
+    In trying to understand PLC Ladder Diagram programs, the importance of these rules cannot
+
+be overemphasized. The truth of the matter is a causal chain – rather than a direct equivalence
+
+– between the real-world switch and the contact instruction status. The real-world switch controls
+
+whether or not electrical power reaches the PLC input channel, which in turn controls whether the
+
+input register bit will be a “1” or a “0”, which in turn controls whether the contact instruction
+
+will actuated or at rest. Virtual contacts inside the PLC program are thus controlled by their
+
+corresponding real-world switches, rather than simply being identical to their real-world counterparts
+
+as novices tend to assume. Following these rules, we see that normally-open (NO) contact
+
+instructions will mimic what their real-world switches are doing, while normally-closed (NC) contact
+
+instructions will act opposite of their real-world counterparts.
+
+
+
+    The color highlighting of coil instructions in a Ladder Diagram PLC program follows similar
+
+rules. A coil will be “on” (colored) when all contact instructions prior to it are closed (colored). A
+
+colored coil writes a “1” to its respective bit in memory, while an un-colored coil instruction writes
+
+a “0” to its respective bit in memory. If these bits are associated with real-world discrete output
+
+channels on the PLC, their states will control the real-world energization of devices electrically
+
+connected to those channels.
+
+=== SOURCE_PDF_PAGE 820 ===
+12.3. LOGIC PROGRAMMING                                                                                793
+
+
+
+    To further illuminate these fundamental concepts, we will examine the operation of a simple
+
+PLC system designed to energize a warning lamp in the event that a process vessel experiences a
+
+high fluid pressure. The PLC’s task is to energize a warning lamp if the process vessel pressure ever
+
+exceeds 270 PSI, and keep that warning lamp energized even if the pressure falls below the trip point
+
+of 270 PSI. This way, operators will be alerted to both past and present process vessel overpressure
+
+events.
+
+    120 volt AC “line” power (L1 and L2) provides electrical energy for the PLC to operate, as well
+
+as signal potential for the input switches and power for the warning lamp. Two switches connect to
+
+the input of this PLC: one normally-open pushbutton switch acting as the alarm reset (pressing this
+
+switch “unlatches” the alarm lamp) and one normally-open pressure switch acting as the sensing
+
+element for high process vessel pressure:
+
+
+
+
+
+                                            120 VAC "line" power
+
+                                                L1                    L2
+
+
+
+
+
+        Alarm reset pushbutton                                                       High pressure
+
+                                           X1                              Y1         alarm lamp
+
+                                                 L1                  L2
+
+         (NO contacts)                     X2                              Y2
+
+                   Trip point = 270 PSI    X3                              Y3
+
+                     Com    NC    NO
+
+                                           X4          PLC                 Y4
+
+                  Pressure switch
+
+                                           X5                              Y5
+
+                                           X6                              Y6
+
+                                                      Programming
+
+  Impulse tube connects                   Common                     Source
+
+    to process vessel                                    port
+
+
+
+
+
+   < 270 PSI
+
+
+
+
+
+                                            X4                  X1         Y5
+
+                                                                                 Personal
+
+                                                                                 computer
+
+                                            Y5                                   display
+
+                                                                                (Ladder Diagram program)
+
+
+
+
+
+
+
+
+
+   The reset pushbutton connects to discrete input X1 of the PLC, while the pressure switch connects
+
+to discrete input X4. The warning lamp connects to discrete output Y5. Red indicator LEDs next
+
+to each I/O terminal visually indicate the electrical status of the I/O points, while red-shaded
+
+=== SOURCE_PDF_PAGE 821 ===
+794                                     CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+highlighting shows the virtual power 8 status of the “contacts” and “coils” in the PLC’s program,
+
+displayed on the screen of a personal computer connected to the PLC through a programming cable.
+
+    With no one pressing the reset pushbutton, that switch will be in its normal status, which for
+
+a “normally-open” switch is open. Likewise with the pressure switch: with process pressure less
+
+than the trip point of 270 PSI, the pressure switch will also be in its normal status, which for a
+
+“normally-open” switch is open. Since neither switch is conducting electricity right now, neither
+
+discrete input X1 nor X4 will be energized. This means the “virtual” contacts inside the PLC program
+
+will likewise be in their own normal states. Thus, any virtual contact drawn as a normally-open
+
+will be open (not passing virtual power), and any virtual contact drawn as a normally-closed (a
+
+diagonal slash mark through the contact symbol) will be closed. This is why the two normally-open
+
+virtual contacts X4 and Y5 have no highlighting, but the normally-closed virtual contact X1 does –
+
+the colored highlighting representing the ability to pass virtual power.
+
+
+
+
+
+
+
+
+
+   8 For a PLC program contact, the shading represents virtual “conductivity.” For a PLC program coil, the shading
+
+
+
+represents a set (1) bit.
+
+=== SOURCE_PDF_PAGE 822 ===
+12.3. LOGIC PROGRAMMING                                                                                            795
+
+
+
+    If the process vessel experiences a high pressure (> 270 PSI), the pressure switch will actuate,
+
+closing its normally-open contact. This will energize input X4 on the PLC, which will “close” the
+
+virtual contact X4 in the ladder program. This sends virtual power to the virtual “coil” Y5, which
+
+in turn latches itself on through virtual contact Y59 and also energizes the real discrete output Y5
+
+to energize the warning lamp:
+
+
+
+
+
+                                                  120 VAC "line" power
+
+                                                     L1                      L2
+
+
+
+
+
+         Alarm reset pushbutton                                                                  High pressure
+
+                                               X1                                 Y1              alarm lamp
+
+                                                       L1                   L2
+
+           (NO contacts)                       X2                                 Y2
+
+                     Trip point = 270 PSI      X3                                 Y3
+
+                       Com    NC    NO
+
+                                               X4             PLC                 Y4
+
+                    Pressure switch
+
+                                               X5                                 Y5
+
+                                               X6                                 Y6
+
+                                                             Programming
+
+  Impulse tube connects                      Common                         Source
+
+    to process vessel                                           port
+
+
+
+
+
+    > 270 PSI
+
+
+
+
+
+                                                  X4                   X1         Y5
+
+                                                                                            Personal
+
+                                                                                            computer
+
+                                                  Y5                                        display
+
+                                                                                           (Ladder Diagram program)
+
+
+
+
+
+
+
+
+
+   9 It is worth noting the legitimacy of referencing virtual contacts to output bits (e.g. contact Y5), and not just to
+
+
+
+input bits. A “virtual contact” inside a PLC program is nothing more than an instruction to the PLC’s processor
+
+to read the status of a bit in memory. It matters not whether that bit is associated with a physical input channel,
+
+a physical output channel, or some abstract bit in the PLC’s memory. It would, however, be wrong to associate
+
+a virtual coil with an input bit, as coil instructions write bit values to memory, and input bits are supposed to be
+
+controlled solely by the energization states of their physical input channels.
+
+=== SOURCE_PDF_PAGE 823 ===
+796                                        CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    If now the process pressure falls below 270 PSI, the pressure switch will return to its normal
+
+state (open), thus de-energizing discrete input X4 on the PLC. Because of the latching contact Y5 in
+
+the PLC’s program, however, output Y5 remains on to keep the warning lamp in its energized state:
+
+
+
+
+
+                                               120 VAC "line" power
+
+                                                   L1                    L2
+
+
+
+
+
+         Alarm reset pushbutton                                                         High pressure
+
+                                              X1                              Y1         alarm lamp
+
+                                                    L1                  L2
+
+          (NO contacts)                       X2                              Y2
+
+                    Trip point = 270 PSI      X3                              Y3
+
+                      Com    NC    NO
+
+                                              X4          PLC                 Y4
+
+                   Pressure switch
+
+                                              X5                              Y5
+
+                                              X6                              Y6
+
+                                                         Programming
+
+  Impulse tube connects                     Common                      Source
+
+    to process vessel                                       port
+
+
+
+      < 270 PSI
+
+
+
+
+
+                                               X4                  X1         Y5
+
+                                                                                    Personal
+
+                                                                                    computer
+
+                                               Y5                                   display
+
+                                                                                   (Ladder Diagram program)
+
+
+
+
+
+
+
+
+
+   Thus, the Y5 contact performs a seal-in function to keep the Y5 bit set (1) even after the high-
+
+pressure condition clears. This is precisely the same concept as the “seal-in” auxiliary contact on a
+
+hard-wired motor starter circuit, where the electromechanical contactor keeps itself energized after
+
+the “Start” pushbutton switch has been released.
+
+=== SOURCE_PDF_PAGE 824 ===
+12.3. LOGIC PROGRAMMING                                                                                797
+
+
+
+    The only way for a human operator to re-set the warning lamp is to press the pushbutton. This
+
+will have the effect of energizing input X1 on the PLC, thus opening virtual contact X1 (normally-
+
+closed) in the program, thus interrupting virtual power to the virtual coil Y5, thus powering down
+
+the warning lamp and un-latching virtual power in the program:
+
+
+
+
+
+                                            120 VAC "line" power
+
+                                                L1                    L2
+
+
+
+
+
+        Alarm reset pushbutton                                                       High pressure
+
+                                           X1                              Y1         alarm lamp
+
+      Press                                      L1                  L2
+
+         (NO contacts)                     X2                              Y2
+
+                   Trip point = 270 PSI    X3                              Y3
+
+                     Com    NC    NO
+
+                                           X4          PLC                 Y4
+
+                  Pressure switch
+
+                                           X5                              Y5
+
+                                           X6                              Y6
+
+                                                      Programming
+
+  Impulse tube connects                   Common                     Source
+
+    to process vessel                                    port
+
+
+
+
+
+   < 270 PSI
+
+
+
+
+
+                                            X4                  X1         Y5
+
+                                                                                 Personal
+
+                                                                                 computer
+
+                                            Y5                                   display
+
+                                                                                (Ladder Diagram program)
+
+=== SOURCE_PDF_PAGE 825 ===
+798                                    CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+12.3.2      Memory maps and I/O addressing
+
+A wise PLC programmer once told me that the first thing any aspiring programmer should learn
+
+about the PLC they intend to program is how the digital memory of that PLC is organized.
+
+This is sage advice for any programmer, especially on systems where memory is limited, and/or
+
+where I/O has a fixed association with certain locations in the system’s memory. Virtually every
+
+microprocessor-based control system comes with a published memory map showing the organization
+
+of its limited memory: how much is available for certain functions, which addresses are linked to
+
+which I/O points, how different locations in memory are to be referenced by the programmer.
+
+    Discrete input and output channels on a PLC correspond to individual bits in the PLC’s
+
+memory array. Similarly, analog input and output channels on a PLC correspond to multi-bit
+
+words (contiguous blocks of bits) in the PLC’s memory. The association between I/O points
+
+and memory locations is by no means standardized between different PLC manufacturers, or even
+
+between different PLC models designed by the same manufacturer. This makes it difficult to write
+
+a general tutorial on PLC addressing, and so my ultimate advice is to consult the engineering
+
+references for the PLC system you intend to program.
+
+    The most common brand of PLC in use in the United States at the time of this writing (2010)
+
+is Allen-Bradley (Rockwell), which happens to use a unique form of I/O addressing10 students tend
+
+to find confusing. For these two reasons (popularity and confusion), I will focus on Allen-Bradley
+
+addressing conventions for the bulk of this section.
+
+
+
+
+
+
+
+
+
+  10 The most modern Allen-Bradley PLCs have all but done away with fixed-location I/O addressing, opting instead
+
+
+
+for tag name based I/O addressing. However, enough legacy Allen-Bradley PLC systems still exist in industry to
+
+warrant coverage of these addressing conventions.

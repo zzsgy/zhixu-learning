@@ -1,0 +1,1393 @@
+=== SOURCE_PDF_PAGE 2506 ===
+30.5. TUNING TECHNIQUES COMPARED                                                                   2479
+
+
+
+30.5      Tuning techniques compared
+
+In this section I will show screenshots from a process loop simulation program illustrating the
+
+effectiveness of Ziegler-Nichols open-loop (“Reaction Rate”) and closed-loop (“Ultimate”) PID
+
+tuning methods, and then contrast them against the results of my own heuristic tuning. As you
+
+will see in some of these cases, the results obtained by either Ziegler-Nichols method tends toward
+
+instability (excessive oscillation of the process variable following a setpoint change). This is not
+
+necessarily an indictment of Ziegler’s and Nichols’ recommendations as much as it is a demonstration
+
+of the power of understanding. Ziegler and Nichols presented a simple step-by-step procedure for
+
+obtaining approximate PID tuning constant values based on closed-loop and open-loop process
+
+responses, which could be applied by anyone regardless of their level of understanding PID control
+
+theory. If I were tasked with drafting a procedure to instruct anyone to quantitatively determine PID
+
+constant values without an understanding of process dynamics or process control theory, I doubt my
+
+effort would be an improvement. Ultimately, robust PID control is attainable only at the hands of
+
+someone who understands how PID works, what each mode does (and why), and is able to distinguish
+
+between intrinsic process characteristics and instrument limitations. The purpose of this section is to
+
+clearly demonstrate the limitations of ignorantly-followed procedures, and contrast this “mindless”
+
+approach against the results of simple experimentation directed by qualitative understanding.
+
+
+
+    Each of the examples illustrated in this section were simulations run on a computer program
+
+called PC-ControLab developed by Wade Associates, Inc. Although these are simulated processes,
+
+in general I have found similar results using both Ziegler-Nichols and heuristic tuning methods on
+
+real processes. The control criteria I used for heuristic tuning were fast response to setpoint changes,
+
+with minimal overshoot or oscillation.
+
+=== SOURCE_PDF_PAGE 2507 ===
+2480                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.5.1     Tuning a “generic” process
+
+Ziegler-Nichols open-loop tuning procedure
+
+The first process tuned in simulation was a “generic” process, unspecific in its nature or application.
+
+Performing an open-loop test (two 10% output step-changes made in manual mode, both increasing)
+
+on this process resulted in the following behavior:
+
+
+
+
+
+
+
+
+
+   From the trend, we can see that this process is self-regulating, with multiple lags and some dead
+
+time. The reaction rate (R) is 20% over 15 minutes, or 1.333 percent per minute. Dead time (L)
+
+appears to be approximately 2 minutes. Following the Ziegler-Nichols recommendations for PID
+
+tuning based on these process characteristics (also including the 10% step-change magnitude ∆m):
+
+
+
+                                          ∆m            10%
+
+                               Kp = 1.2      = 1.2     20%
+
+                                                                    = 4.5
+
+                                          RL                2 min
+
+                                                     15 min
+
+
+
+                                    τi = 2L = (2)(2 min) = 4 min
+
+
+
+
+
+                                  τd = 0.5L = (0.5)(2 min) = 1 min
+
+=== SOURCE_PDF_PAGE 2508 ===
+30.5. TUNING TECHNIQUES COMPARED                                                                 2481
+
+
+
+   Applying the PID values of 4.5 (gain), 4 minutes per repeat (integral), and 1 minute (derivative)
+
+gave the following result in automatic mode (with a 10% setpoint change):
+
+
+
+
+
+
+
+
+
+    The result is reasonably good behavior with the PID values predicted by the Ziegler-Nichols
+
+open-loop equations, and would be acceptable for applications where some setpoint overshoot were
+
+tolerable.
+
+    We may tell from analyzing the phase shift between the PV and OUT waveforms that the
+
+dominant control action here is proportional: each negative peak of the PV lines up fairly close with
+
+each positive peak of the OUT, for this reverse-acting controller. If we were interested in minimizing
+
+overshoot and oscillation, the logical choice would be to reduce the gain value somewhat.
+
+=== SOURCE_PDF_PAGE 2509 ===
+2482                   CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+Ziegler-Nichols closed-loop tuning procedure
+
+Next, the closed-loop, or “Ultimate” tuning method of Ziegler and Nichols was applied to
+
+this process. Eliminating both integral and derivative control actions from the controller, and
+
+experimenting with different gain (proportional) values until self-sustaining oscillations of consistent
+
+amplitude38 were obtained, gave a gain value of 11:
+
+
+
+
+
+
+
+
+
+    From the trend, we can see that the ultimate period (Pu ) is approximately 7 minutes in length.
+
+Following the Ziegler-Nichols recommendations for PID tuning based on these process characteristics:
+
+
+
+                                         Kp = 0.6Ku = (0.6)(11) = 6.6
+
+
+
+                                                 Pu   7 min
+
+                                          τi =      =       = 3.5 min
+
+                                                  2     2
+
+                                       Pu     7 min
+
+                                        τd =
+
+                                           =        = 0.875 min
+
+                                        8       8
+
+   It should be immediately apparent that these tuning parameters will yield poor control. While
+
+the integral and derivative values are close to those predicted by the open-loop (Reaction Rate)
+
+method, the gain value calculated here is even larger than what was calculated before. Since we
+
+   38 The astute observer will note the presence of some limiting (saturation) in the output waveform, as it attempts
+
+
+
+to go below zero percent. Normally, this is unacceptable while determining the ultimate gain of a process, but here
+
+it was impossible to make the process oscillate at consistent amplitude without saturating on the output signal. The
+
+gain of this process falls off quite a bit at the ultimate frequency, such that a high controller gain is necessary to
+
+sustain oscillations, causing the output waveform to have a large amplitude.
+
+=== SOURCE_PDF_PAGE 2510 ===
+30.5. TUNING TECHNIQUES COMPARED                                                                2483
+
+
+
+know proportional action was excessive in the last tuning attempt, and this one recommends an
+
+even higher gain value, we can expect our next trial to oscillate even worse.
+
+   Applying the PID values of 6.6 (gain), 3.5 minutes per repeat (integral), and 0.875 minute
+
+(derivative) gave the following result in automatic mode:
+
+
+
+
+
+
+
+
+
+    This time the loop stability is a bit worse than with the PID values given by the Ziegler-Nichols
+
+open-loop tuning equations, owing mostly to the increased controller gain value of 6.6 (versus 4.5).
+
+Proportional action is still the dominant mode of control here, as revealed by the minimal phase
+
+shift between PV and OUT waveforms (ignoring the 180 degrees of shift inherent to the controller’s
+
+reverse action).
+
+    In all fairness to the Ziegler-Nichols technique, the excessive controller gain value probably
+
+resulted more from the saturated output waveform than anything else. This led to more controller
+
+gain being necessary to sustain oscillations, leading to an inflated Kp value.
+
+=== SOURCE_PDF_PAGE 2511 ===
+2484                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+Heuristic tuning procedure
+
+From the initial open-loop (manual output step-change) test, we could see this process contains
+
+multiple lags in addition to about 2 minutes of dead time. Both of these factors tend to limit
+
+the amount of gain we can use in the controller before the process oscillates. Both Ziegler-Nichols
+
+tuning attempts confirmed this fact, which led me to try much lower gain values in my initial
+
+heuristic tests. Given the self-regulating nature of the process, I knew the controller needed integral
+
+action, but once again the aggressiveness of this action would be necessarily limited by the lag and
+
+dead times. Derivative action, however, would prove to be useful in its ability to help “cancel” lags,
+
+so I suspected my tuning would consist of relatively tame proportional and integral values, with a
+
+relatively aggressive derivative value.
+
+    After some experimenting, the values I arrived at were 1.5 (gain), 10 minutes (integral), and 5
+
+minutes (derivative). These tuning values represent a proportional action only one-third as aggressive
+
+as the least-aggressive Ziegler-Nichols recommendation, an integral action less than half as aggressive
+
+as the Ziegler-Nichols recommendations, and a derivative action five times more aggressive than the
+
+most aggressive Ziegler-Nichols recommendation. The results of these tuning values in automatic
+
+mode are shown here:
+
+
+
+
+
+
+
+
+
+   With this PID tuning, the process responded with much less overshoot of setpoint than with the
+
+results of either Ziegler-Nichols technique.
+
+=== SOURCE_PDF_PAGE 2512 ===
+30.5. TUNING TECHNIQUES COMPARED                                                             2485
+
+
+
+30.5.2    Tuning a liquid level process
+
+Ziegler-Nichols open-loop tuning procedure
+
+The next simulated process I attempted to tune was a liquid level-control process. Performing
+
+an open-loop test (one 10% increasing output step-change, followed by a 10% decreasing output
+
+step-change, both made in manual mode) on this process resulted in the following behavior:
+
+
+
+
+
+
+
+
+
+    From the trend, the process appears to be purely integrating, as though the control valve were
+
+throttling the flow of liquid into a vessel with a constant out-flow. The reaction rate (R) on the
+
+first step-change is 50% over 10 minutes, or 5 percent per minute. Dead time (L) appears virtually
+
+nonexistent, estimated to be 0.1 minutes simply for the sake of having a dead-time value to use in
+
+the Ziegler-Nichols equations. Following the Ziegler-Nichols recommendations for PID tuning based
+
+on these process characteristics (also including the 10% step-change magnitude ∆m):
+
+
+
+                                        ∆m             10%
+
+                             Kp = 1.2      = 1.2     50%
+
+                                                                    = 24
+
+                                        RL                0.1 min
+
+                                                   10 min
+
+
+
+                                τi = 2L = (2)(0.1 min) = 0.2 min
+
+
+
+
+
+                              τd = 0.5L = (0.5)(0.1 min) = 0.05 min
+
+=== SOURCE_PDF_PAGE 2513 ===
+2486                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   Applying the PID values of 24 (gain), 0.2 minutes per repeat (integral), and 0.05 minutes
+
+(derivative) gave the following result in automatic mode:
+
+
+
+
+
+
+
+
+
+    The process variable certainly responds rapidly to the five increasing setpoint changes and also to
+
+the one large decreasing setpoint change, but the valve action is hopelessly chaotic. Not only would
+
+this “jittery” valve motion prematurely wear out the stem packing, but it would also result in vast
+
+over-consumption of compressed air to continually stroke the valve from one extreme to the other.
+
+Furthermore, we see evidence of “overshoot” at every setpoint change, most likely from excessive
+
+integral action.
+
+    We can see from the valve’s wild behavior even during periods when the process variable is
+
+holding at setpoint that the problem is not a loop oscillation, but rather the effects of process noise
+
+on the controller. The extremely high gain value of 24 is amplifying PV noise by that factor, and
+
+reproducing it on the output signal.
+
+
+
+
+
+Ziegler-Nichols closed-loop tuning procedure
+
+Next, I attempted to perform a closed-loop “Ultimate” gain test on this process, but I was not
+
+successful. Even the controller’s maximum possible gain value would not generate oscillations, due
+
+to the extremely crisp response of the process (minimal lag and dead times) and its integrating
+
+nature (constant phase shift of −90o ).
+
+=== SOURCE_PDF_PAGE 2514 ===
+30.5. TUNING TECHNIQUES COMPARED                                                                2487
+
+
+
+Heuristic tuning procedure
+
+From the initial open-loop (manual output step-change) test, we could see this process was purely
+
+integrating. This told me it could be controlled primarily by proportional action, with very little
+
+integral action required, and no derivative action whatsoever. The presence of some process noise is
+
+the only factor limiting the aggressiveness of proportional action. With this in mind, I experimented
+
+with increasingly aggressive gain values until I reached a point where I felt the output signal noise
+
+was at a maximum acceptable limit for the control valve. Then, I experimented with integral action
+
+to ensure reasonable elimination of offset.
+
+=== SOURCE_PDF_PAGE 2515 ===
+2488                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   After some experimenting, the values I arrived at were 3 (gain), 10 minutes (integral), and
+
+0 minutes (derivative). These tuning values represent a proportional action only one-eighth as
+
+aggressive as the Ziegler-Nichols recommendation, and an integral action fifty times less aggressive
+
+than the Ziegler-Nichols recommendation. The results of these tuning values in automatic mode are
+
+shown here:
+
+
+
+
+
+
+
+
+
+    You can see on this trend five 10% increasing setpoint value changes, with crisp response every
+
+time, followed by a single 50% decreasing setpoint step-change. In all cases, the process response
+
+clearly meets the criteria of rapid attainment of new setpoint values and no overshoot or oscillation.
+
+    If it was decided that the noise in the output signal was too detrimental for the valve, we
+
+would have the option of further reducing the gain value and (possibly) compensating for slow offset
+
+recovery with more aggressive integral action. We could also attempt the insertion of a damping
+
+constant into either the level transmitter or the controller itself, so long as this added lag did not
+
+cause oscillation problems in the loop39 . The best solution would be to find a way to isolate the
+
+level transmitter from noise, so that the process variable signal was much “quieter.” Whether or
+
+not this is possible depends on the process and on the particular transmitter used.
+
+
+
+
+
+
+
+
+
+  39 We would have to be very careful with the addition of damping, since the oscillations could create may not appear
+
+
+
+on the trend. Remember that the insertion of damping (low-pass filtering) in the PV signal is essentially an act of
+
+“lying” to the controller: telling the controller something that differs from the real, measured signal. If our PV trend
+
+shows us this damped signal and not the “raw” signal from the transmitter, it is possible for the process to oscillate
+
+and the PV trend to be deceptively stable!
+
+=== SOURCE_PDF_PAGE 2516 ===
+30.5. TUNING TECHNIQUES COMPARED                                                             2489
+
+
+
+30.5.3    Tuning a temperature process
+
+Ziegler-Nichols open-loop tuning procedure
+
+This next simulated process is a temperature control process. Performing an open-loop test (two
+
+10% increasing output step-changes, both made in manual mode) on this process resulted in the
+
+following behavior:
+
+
+
+
+
+
+
+
+
+   From the trend, the process appears to be self-regulating with a slow time constant (lag) and a
+
+substantial dead time. The reaction rate (R) on the first step-change is 30% over 30 minutes, or 1
+
+percent per minute. Dead time (L) looks to be approximately 1.25 minutes. Following the Ziegler-
+
+Nichols recommendations for PID tuning based on these process characteristics (also including the
+
+10% step-change magnitude ∆m):
+
+
+
+                                       ∆m              10%
+
+                            Kp = 1.2      = 1.2     30%
+
+                                                                    = 9.6
+
+                                       RL                1.25 min
+
+                                                  30 min
+
+
+
+                               τi = 2L = (2)(1.25 min) = 2.5 min
+
+
+
+
+
+                            τd = 0.5L = (0.5)(1.25 min) = 0.625 min
+
+=== SOURCE_PDF_PAGE 2517 ===
+2490                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   Applying the PID values of 9.6 (gain), 2.5 minutes per repeat (integral), and 0.625 minutes
+
+(derivative) gave the following result in automatic mode:
+
+
+
+
+
+
+
+
+
+   As you can see, the results are quite poor. The PV is still oscillating with a peak-to-peak
+
+amplitude of almost 20% from the last process upset at the time of the 10% downward SP change.
+
+Additionally, the output trend is rather noisy, indicating excessive amplification of process noise by
+
+the controller.
+
+=== SOURCE_PDF_PAGE 2518 ===
+30.5. TUNING TECHNIQUES COMPARED                                                                   2491
+
+
+
+Ziegler-Nichols closed-loop tuning procedure
+
+Next, the closed-loop, or “Ultimate” tuning method of Ziegler and Nichols was applied to
+
+this process. Eliminating both integral and derivative control actions from the controller, and
+
+experimenting with different gain (proportional) values until self-sustaining oscillations of consistent
+
+amplitude were obtained, gave a gain value of 15:
+
+
+
+
+
+
+
+
+
+    From the trend, we can see that the ultimate period (Pu ) is approximately 5.2 minutes in length.
+
+Following the Ziegler-Nichols recommendations for PID tuning based on these process characteristics:
+
+
+
+                                     Kp = 0.6Ku = (0.6)(15) = 9
+
+
+
+                                           Pu   5.2 min
+
+                                    τi =      =         = 2.6 min
+
+                                            2      2
+
+                                           Pu   5.2 min
+
+                                   τd =       =         = 0.65 min
+
+                                            8      8
+
+=== SOURCE_PDF_PAGE 2519 ===
+2492                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   These PID tuning values are quite similar to those predicted by the open loop (“Reaction Rate”)
+
+method, and so we would expect to see very similar results:
+
+
+
+
+
+
+
+
+
+   As expected, we still see excessive oscillation following a 10% setpoint change, as well as excessive
+
+“noise” in the output trend.
+
+
+
+
+
+Heuristic tuning procedure
+
+From the initial open-loop (manual output step-change) test, we could see this process was self-
+
+regulating with a slow lag and substantial dead time. The self-regulating nature of the process
+
+demands at least some integral control action to eliminate offset, but too much will cause oscillation
+
+given the long lag and dead times. The existence of over 1 minute of process dead time also prohibits
+
+the use of aggressive proportional action. Derivative action, which is generally useful in overcoming
+
+lag times, will cause problems here by amplifying process noise. In summary, then, we would expect
+
+to use mild proportional, integral, and derivative tuning values in order to achieve good control with
+
+this process. Anything too aggressive will cause problems for this process.
+
+=== SOURCE_PDF_PAGE 2520 ===
+30.6. NOTE TO STUDENTS                                                                            2493
+
+
+
+    After some experimenting, the values I arrived at were 3 (gain), 5 minutes (integral), and 0.5
+
+minutes (derivative). These tuning values represent a proportional action only one-third as aggressive
+
+as the Ziegler-Nichols recommendation, and an integral action about half as aggressive as the Ziegler-
+
+Nichols recommendation. The results of these tuning values in automatic mode are shown here:
+
+
+
+
+
+
+
+
+
+    As you can see, the system’s response has almost no overshoot (with either a 10% setpoint change
+
+or a 15% setpoint change) and very little “noise” on the output trend. Response to setpoint changes
+
+is relatively crisp considering the naturally slow nature of the process: each new setpoint is achieved
+
+within about 7.5 minutes of the step-change.
+
+
+
+
+
+30.6      Note to students
+
+Learning how to tune PID controllers is a skill born of much practice. Regardless of how thoroughly
+
+you may study the subject of PID control on paper, you really do not understand it until you have
+
+spent a fair amount of time actually tuning real controllers.
+
+    In order to gain this experience, though, you need access to working processes and the freedom
+
+to disturb those processes over and over again. If your school’s lab has several “toy” processes built
+
+to facilitate this type of learning experience, that is great. However, your learning will grow even
+
+more if you have a way to practice PID tuning at your own convenience.
+
+=== SOURCE_PDF_PAGE 2521 ===
+2494                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.6.1       Electrically simulating a process
+
+Thankfully, there is a relatively simple way to build your own “process” for PID tuning practice.
+
+First, you need to obtain an electronic single-loop PID controller40 and connect it to a resistor-
+
+capacitor network such as this:
+
+
+
+                         Single-loop
+
+                        PID controller
+
+
+
+                                          PV
+
+
+
+                                          SP
+
+                                          Out
+
+
+
+                         A
+
+                          /M
+
+
+
+
+
+
+
+                                                                 10 kΩ              10 kΩ
+
+
+
+                          Input      Output              250 Ω
+
+                                                                 1000 µF             1000 µF
+
+
+
+
+
+
+
+
+
+    The 250 Ω resistor converts the controller’s 4-20 mA signal into a 1-5 VDC signal, which then
+
+drives the passive integrator (lag) RC networks. The two stages of RC “lag” simulate a self-regulating
+
+process with a second-order lag and a steady-state gain of 1. The potentiometers establish the lag
+
+times for each stage, providing a convenient way to alter the process characteristics for more tuning
+
+practice. Feel free to extend the circuit with additional RC lag networks for even more delay (and
+
+an even harder-to-tune process!).
+
+    Since this simulated “process” is direct-acting (i.e. increasing manipulated variable signal results
+
+in an increasing process variable signal), the controller must be configured for reverse action (i.e.
+
+increasing process variable signal results in a decreasing manipulated variable signal) in order to
+
+achieve negative feedback. You are welcome to configure the controller for direct action just to see
+
+what the effects will be, but I assure you control will be impossible: the PV will saturate beyond
+
+100% or below 0% no matter how the PID values are set.
+
+  40 Many instrument manufacturers sell simple, single-loop controllers for reasonable prices, comparable to the price of
+
+
+
+a college textbook. You need to get one that accepts 1-5 VDC input signals and generates 4-20 mA output signals, and
+
+has a “manual” mode of operation in addition to automatic – these features are very important! Avoid controllers
+
+that can only accept thermocouple inputs, and/or only have time-proportioning (PWM) outputs. Additionally, I
+
+strongly recommend you take the time to experimentally learn the actions of proportional, integral, and derivative as
+
+outlined in section 29.16 beginning on page 2403 before you embark on any PID tuning exercises.
+
+=== SOURCE_PDF_PAGE 2522 ===
+30.6. NOTE TO STUDENTS                                                                           2495
+
+
+
+30.6.2     Building a “Desktop Process” unit
+
+A more sophisticated approach to gaining hands-on experience tuning PID controllers is to actually
+
+build a working “process” that the controller can regulate. A relatively simple way to do this for
+
+students is to build what I like to call Desktop Processes, where a loop controller is used to control
+
+the speed of a motor/generator set made from small DC “hobby” electric motors. An illustration of
+
+a “Desktop Process” is shown here:
+
+
+
+
+
+                        Controller
+
+                                                             To source of
+
+                                      PV                        power
+
+                                                                           Variable-speed
+
+                                      SP                                    drive (VSD)
+
+                                      Out
+
+                                                                  Power
+
+                    A
+
+                      /M                                                Load
+
+                                            Motor command                              Motor
+
+                                                signal
+
+                                                             Sig In
+
+
+
+                         4-20 mA output     Two-wire cable             Tach In
+
+
+
+
+
+
+
+                                                                                        Tach
+
+
+
+                        1-5 V input                                   Tach Out
+
+
+
+
+
+
+
+
+
+                           Two-wire cable
+
+
+
+
+
+                         Motor speed signal
+
+=== SOURCE_PDF_PAGE 2523 ===
+2496                     CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   You must build your own variable-speed drive (VSD) circuit to convert the controller’s 4-20 mA
+
+output signal into a DC voltage powerful enough to drive the motor. This same circuit should also
+
+contain components for “scaling” and filtering the tachogenerator’s DC voltage signal so it may be
+
+read by the controller’s input. Fortunately, the following circuit is a proven and simple design for
+
+doing just that:
+
+
+
+
+
+                                                                              Gnd +24 V supply
+
+
+
+
+
+
+
+
+
+                         PWM motor drive circuit                                                              Load on
+
+
+
+                         (2010) Tony R. Kuphaldt
+
+                                                                                                 In             Gnd
+
+                                                                                  TP4                  LM7812
+
+
+
+                                                                 TP3                                   Out
+
+
+
+                                                                                                             +12 V
+
+
+
+
+
+                                       TP5                  10 kΩ              1 kΩ                     Vcc           RST
+
+               10 kΩ
+
+                          Ref adj                           (each)                                                                         10 µF
+
+                                                                                      1 kΩ                    555
+
+                                                                                                      Disch              Out
+
+                                             +
+
+                                             1
+
+                                                                                                      Thresh
+
+                                                 /4 LM339
+
+                         +5 V ref            −                                                                           Ctrl
+
+       TP1                                                                                            Trig
+
+                1 kΩ                                                                  0.33 µF
+
+       10 µF                                 +                                                                Gnd
+
+               (each)
+
+                                             1
+
+                                                 /4 LM339                                                                                                 Load
+
+                                             −                                                                                                          terminals
+
+                         +1 V ref
+
+
+
+                         1 kΩ                                                         This circuit inputs either a 4-20 mADC or
+
+                                             +
+
+                                                                                      a 1-5 VDC analog signal and generates a
+
+                                             1
+
+                                                 /4 LM339                             0-100% duty cycle PWM pulse to trigger a
+
+                                             −                                        power MOSFET to drive a DC load.
+
+   Sig in
+
+                                                                 Dir/Rev
+
+               Cur/Vol                                                                                                              IRF530
+
+     Gnd                                     −
+
+                                             1
+
+                                                 /4 LM339                   TP2
+
+                                             +
+
+                                                              TP0 = Ground
+
+                              1 kΩ
+
+                              (each)                          TP1 = +5.0 volt reference (adjust "Ref adj")
+
+                                                              TP2 = PWM output signal to MOSFET gate (high = power on to load)
+
+                                                              TP3 = +12.0 volt power supply rail (for IC chips)
+
+                                                              TP4 = Unregulated +V power supply rail
+
+                                                              TP5 = Sawtooth oscillator waveform (peaks at +1.0 V and +5.0 V)
+
+                                                                                                                                                           Tach in
+
+ Tach out                                                                                                                          10 kΩ
+
+                                                                                                                        Tach adj                   Tachogenerator
+
+                                                                                                                                                     terminals
+
+     Gnd       TP0                                                                                    10 µF                                                 Gnd
+
+
+
+
+
+
+
+
+
+   Diodes included in this design protect against reverse-polarity power supply connections and
+
+inductive “kickback” resulting from de-energizing inductive loads.
+
+=== SOURCE_PDF_PAGE 2524 ===
+30.6. NOTE TO STUDENTS                                                                       2497
+
+
+
+  Photographs showing a complete “Desktop Process” unit in operation, including close-ups of the
+
+motor/generator set and the variable speed drive circuit board, appear here:
+
+
+
+
+
+
+
+
+
+   As you can see from the photograph, the motor and generator are held in a short length of split
+
+=== SOURCE_PDF_PAGE 2525 ===
+2498                  CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+PVC pipe. This is a simple way to clamp and align both machines so their shafts turn on the same
+
+centerline. The coupling between the two shafts is nothing more than a piece of rubber tube (or
+
+wire insulation, or heat-shrink tubing, or even electrical tape!).
+
+    An optional accessory to add to a Desktop Process is a data acquisition unit capable of measuring
+
+the DC voltage motor speed and controller output signals, plotting them on a computer display for
+
+further analysis. This becomes very useful when fine-tuning PID response, allowing students to
+
+visually recognize oscillation, overshoot, windup, and other phenomena of closed-loop control.
+
+    The controller model shown in these photographs happens to be a Siemens 353, but any loop
+
+controller capable of receiving a 1-5 volt DC input signal and generating 4-20 mA DC output signal
+
+will work just fine. In fact, I’ve connected this very same VSD and motor/generator set to different
+
+controllers41 to compare operation.
+
+
+
+    Interesting experiments to perform with a Desktop Process – other than PID tuning practice –
+
+include the following:
+
+
+
+   • Introducing process loads by touching the spinning motor shaft (slowing it down using your
+
+     finger) and compare the responses between the controller’s “manual” and “automatic” modes.
+
+     This proves to be a very effective way for students to comprehend the difference between these
+
+     two modes of operation. I have yet to encounter a student who does not immediately grasp
+
+     the concept after doing this experiment for themselves, feeling the motor’s shaft speed respond
+
+     to their finger load in both modes, also watching the controller’s output response.
+
+
+
+   • Switching the controller mode from reverse action to direct action to see how a process “runs
+
+     away” when the loop feedback is positive rather than negative.
+
+
+
+   • Switching the VSD action from direct to reverse, then reconfiguring the controller’s action to
+
+     complement it, maintaining negative feedback in the system.
+
+
+
+   • Try switching between auto and manual modes in the controller, comparing the response with
+
+     and without the feature of setpoint tracking. Again, this is a concept many students struggle
+
+     to grasp in theory, but immediately comprehend when they see it in action.
+
+
+
+
+
+
+
+
+
+   41 Among these different controllers were a Distech ESP-410 building (HVAC) controller and a small PLC
+
+
+
+programmed with a custom PID control algorithm. In fact, a Desktop Process is ideal for courses where students
+
+create their own control algorithms in PLC or data acquisition hardware. The significance of controller scan rate
+
+becomes very easy to comprehend when controlling a process like this with such a short time constant. The contrast
+
+between a DDC controller with a 500 millisecond scan rate and a PLC with a 50 millisecond scan rate, for example,
+
+is marked.
+
+=== SOURCE_PDF_PAGE 2526 ===
+30.6. NOTE TO STUDENTS                                                                           2499
+
+
+
+30.6.3     Simulating a process by computer
+
+A fascinating solution for realistic PID tuning in the classroom was offered to me by Blair MacNeil
+
+of Cape Breton University (located in the town of Sydney, on the island of Nova Scotia, Canada) in
+
+2010 by way of email correspondence. Professor MacNeil uses Moore 353 loop controllers connected
+
+to analog computer I/O (“data acquisition”) modules, with a personal computer running VisSim
+
+Realtime software to simulate the dynamics of a real process. With the power of a personal computer
+
+simulating the process, virtually any process dynamic (as well as any instrument fault) may be
+
+generated for the benefit of the loop controller to control:
+
+
+
+                                                           Process dynamics simulated
+
+                                                            inside a personal computer
+
+
+
+
+
+                 Single-loop
+
+                PID controller
+
+
+
+                               PV
+
+                                                                      Ain0
+
+                               SP                                     Ain1
+
+                                          Manipulated
+
+                                         variable signal
+
+                               Out                                    Ain2
+
+
+
+                 A                                                    Com
+
+                  /M
+
+                                                                             DAQ
+
+                                                                      Aout0
+
+
+
+                                                                      Aout1
+
+
+
+                                                                      Aout2
+
+                 Input     Output
+
+                                                                      Com
+
+
+
+
+
+
+
+                            Process variable signal
+
+
+
+
+
+     This approach provides realistic process dynamics for the loop controller to manage, yet requires
+
+little in the way of capital expense or physical space to implement. Different process models,
+
+instrument faults, and control strategies may be easily implemented in the personal computer’s
+
+software, making it far more flexible as a teaching tool than any analog electronic simulation network
+
+or real process connected to the controller. It is also completely safe to operate, with absolutely no
+
+danger of harming anything in the event of a process “excursion” or other upset.
+
+=== SOURCE_PDF_PAGE 2527 ===
+2500                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.7      Review of fundamental principles
+
+Shown here is a partial listing of principles applied in the subject matter of this chapter, given for
+
+the purpose of expanding the reader’s view of this chapter’s concepts and of their general inter-
+
+relationships with concepts elsewhere in the book. Your abilities as a problem-solver and as a
+
+life-long learner will be greatly enhanced by mastering the applications of these principles to a wide
+
+variety of topics, the more varied the better.
+
+
+
+   • Conservation of mass: mass is an intrinsic property of matter, and as such cannot be created
+
+     or destroyed. Relevant to the mass balance of a process, meaning that all mass flowing into
+
+     a process must equal all mass flowing out of a process (unless mass is being accumulated or
+
+     released from the process). This is relevant to the determination of a process’ characteristic
+
+     as either self-regulating or integrating: whether the mass balance of the process naturally
+
+     equalizes or not as the process variable changes value.
+
+
+
+   • Conservation of energy: energy cannot be created or destroyed, only converted between
+
+     different forms. Relevant to the energy balance of a process, meaning that all energy flowing
+
+     into a process must equal all energy flowing out of a process (unless energy is being accumulated
+
+     or released from the process). This is relevant to the determination of a process’ characteristic
+
+     as either self-regulating or integrating: whether the energy balance of the process naturally
+
+     equalizes or not as the process variable changes value.
+
+
+
+   • Negative feedback: when the output of a system is degeneratively fed back to the input of
+
+     that same system, the result is decreased (overall) gain and greater stability. Relevant to loop
+
+     controller action: in order for a control system to be stable, the feedback must be negative.
+
+
+
+   • Amplification: the control of a relatively large signal by a relatively small signal. Relevant
+
+     to the role of loop controllers exerting influence over a process variable at the command of a
+
+     measurement signal. In behaving as amplifiers, loop controllers may oscillate if certain criteria
+
+     are met.
+
+
+
+   • Barkhausen criterion: is overall loop gain is unity (1) or greater, and phase shift is 360o ,
+
+     the loop will sustain oscillations. Relevant to control system stability, explaining why the loop
+
+     will “cycle” (oscillate) if gain is too high.
+
+
+
+   • Time constant: (τ ), defined as the amount of time it takes a system to change 63.2% of
+
+     the way from where it began to where it will eventually stabilize. Also known as the lag time
+
+     of a system. The system will be within 1% of its final value after 5 time constants’ worth of
+
+     time has passed (5τ ). Relevant to process control loops, where natural lags contribute to time
+
+     constants, usually of multiple order.
+
+
+
+   • Phase shift: the angular difference between two sinusoidal waves of the same frequency.
+
+     Relevant to the analysis of controller trend graphs: zero phase shift between PV and Output
+
+     is the hallmark of proportional action; lagging phase shift is the hallmark of integral action;
+
+     leading phase shift is the hallmark of derivative action.
+
+
+
+   • Differentiation (calculus): where one variable is proportional to the rate-of-change of two
+
+     others. Differentiation always results in a positive phase shift if the input is a wave. Relevant
+
+=== SOURCE_PDF_PAGE 2528 ===
+30.7. REVIEW OF FUNDAMENTAL PRINCIPLES                                                           2501
+
+
+
+     to the output of a controller, for determining by (leading) phase shift whether derivative action
+
+     is dominant.
+
+
+
+   • Integration (calculus): where one variable is proportional to the accumulation of the
+
+     product of two others. Integration always results in a negative phase shift if the input is a
+
+     wave. Relevant to the output of a controller, for determining by (lagging) phase shift whether
+
+     integral action is dominant.
+
+
+
+
+
+
+
+References
+
+Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Control Volume II, Third Edition,
+
+CRC Press, Boca Raton, FL, 1999.
+
+
+
+McMillan, Greg, “Is Wireless Process Control Ready for Prime Time?”, Control, May 2009, pp.
+
+54-57.
+
+
+
+Mollenkamp, Robert A., Introduction to Automatic Process Control, Instrument Society of America,
+
+Research Triangle Park, NC, 1984.
+
+
+
+Palm, William J., Control Systems Engineering, John Wiley & Sons, Inc., New York, NY, 1986.
+
+
+
+Shinskey, Francis G., Energy Conservation through Control, Academic Press, New York, NY, 1978.
+
+
+
+Shinskey, Francis G., Process-Control Systems – Application / Design / Adjustment, Second Edition,
+
+McGraw-Hill Book Company, New York, NY, 1979.
+
+
+
+St. Clair, David W., Controller Tuning and Control Loop Performance, a primer, Straight-Line
+
+Control Company, Newark, DE, 1989.
+
+
+
+Ziegler, J. G., and Nichols, N. B., “Optimum Settings for Automatic Controllers”, Transactions of
+
+the American Society of Mechanical Engineers (ASME), Volume 64, pages 759-768, Rochester, NY,
+
+November 1942.
+
+=== SOURCE_PDF_PAGE 2529 ===
+2502   CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING

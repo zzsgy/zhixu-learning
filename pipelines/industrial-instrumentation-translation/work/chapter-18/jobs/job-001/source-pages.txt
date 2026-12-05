@@ -1,0 +1,2306 @@
+=== SOURCE_PDF_PAGE 1282 ===
+Chapter 18
+
+
+
+Instrument calibration
+
+
+
+Every instrument has at least one input and one output. For a pressure sensor, the input would be
+
+some fluid pressure and the output would (most likely) be an electronic signal. For a loop indicator,
+
+the input would be a 4-20 mA current signal and the output would be a human-readable display.
+
+For a variable-speed motor drive, the input would be an electronic signal and the output would be
+
+electric power to the motor.
+
+    Calibration and ranging are two tasks associated with establishing an accurate correspondence
+
+between any instrument’s input signal and its output signal. Simply defined, calibration assures the
+
+instrument accurately senses the real-world variable it is supposed to measure or control. Simply
+
+defined, ranging establishes the desired relationship between an instrument’s input and its output.
+
+
+
+
+
+18.1      Calibration versus re-ranging
+
+To calibrate an instrument means to check and adjust (if necessary) its response so the output
+
+accurately corresponds to its input throughout a specified range. In order to do this, one must
+
+expose the instrument to an actual input stimulus of precisely known quantity. For a pressure
+
+gauge, indicator, or transmitter, this would mean subjecting the pressure instrument to known fluid
+
+pressures and comparing the instrument response against those known pressure quantities. One
+
+cannot perform a true calibration without comparing an instrument’s response to known, physical
+
+stimuli.
+
+    To range an instrument means to set the lower and upper range values so it responds with the
+
+desired sensitivity to changes in input. For example, a pressure transmitter set to a range of 0 to
+
+200 PSI (0 PSI = 4 mA output ; 200 PSI = 20 mA output) could be re-ranged to respond on a scale
+
+of 0 to 150 PSI (0 PSI = 4 mA ; 150 PSI = 20 mA).
+
+    In analog instruments, re-ranging could (usually) only be accomplished by re-calibration, since
+
+the same adjustments were used to achieve both purposes. In digital instruments, calibration and
+
+ranging are typically separate adjustments (i.e. it is possible to re-range a digital transmitter without
+
+having to perform a complete recalibration), so it is important to understand the difference.
+
+
+
+
+
+
+
+
+
+                                                  1255
+
+=== SOURCE_PDF_PAGE 1283 ===
+1256                                            CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+18.2      Zero and span adjustments (analog instruments)
+
+The purpose of calibration is to ensure the input and output of an instrument reliably correspond
+
+to one another throughout the entire range of operation. We may express this expectation in the
+
+form of a graph, showing how the input and output of an instrument should relate. For the vast
+
+majority of industrial instruments this graph will be linear:
+
+
+
+                  URV 100%
+
+
+
+
+
+
+
+
+
+                  Output
+
+                           50%
+
+
+
+
+
+
+
+
+
+                   LRV      0%
+
+                              0%                    50%                 100%
+
+                              LRV                  Input                URV
+
+
+
+    This graph shows how any given percentage of input should correspond to the same percentage
+
+of output, all the way from 0% to 100%.
+
+=== SOURCE_PDF_PAGE 1284 ===
+18.2. ZERO AND SPAN ADJUSTMENTS (ANALOG INSTRUMENTS)                                             1257
+
+
+
+    Things become more complicated when the input and output axes are represented by units of
+
+measurement other than “percent.” Take for instance a pressure transmitter, a device designed to
+
+sense a fluid pressure and output an electronic signal corresponding to that pressure. Here is a graph
+
+for a pressure transmitter with an input range of 0 to 100 pounds per square inch (PSI) and an
+
+electronic output signal range of 4 to 20 milliamps (mA) electric current:
+
+
+
+                   URV 20 mA
+
+
+
+
+
+
+
+
+
+                 Output 12 mA
+
+                 current
+
+
+
+
+
+
+
+
+
+                   LRV      4 mA
+
+
+
+
+
+                            0 mA
+
+                                0 PSI               50 PSI                 100 PSI
+
+                                LRV              Input pressure             URV
+
+
+
+    Although the graph is still linear, zero pressure does not equate to zero current. This is called
+
+a live zero, because the 0% point of measurement (0 PSI fluid pressure) corresponds to a non-zero
+
+(“live”) electronic signal. 0 PSI pressure may be the LRV (Lower Range Value) of the transmitter’s
+
+input, but the LRV of the transmitter’s output is 4 mA, not 0 mA.
+
+    Any linear, mathematical function may be expressed in “slope-intercept” equation form:
+
+
+
+                                             y = mx + b
+
+Where,
+
+  y = Vertical position on graph
+
+  x = Horizontal position on graph
+
+  m = Slope of line
+
+  b = Point of intersection between the line and the vertical (y) axis
+
+
+
+    This instrument’s calibration is no different. If we let x represent the input pressure in units
+
+of PSI and y represent the output current in units of milliamps, we may write an equation for this
+
+instrument as follows:
+
+
+
+                                            y = 0.16x + 4
+
+  On the actual instrument (the pressure transmitter), there are two adjustments which let us
+
+match the instrument’s behavior to the ideal equation. One adjustment is called the zero while the
+
+=== SOURCE_PDF_PAGE 1285 ===
+1258                                                   CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+other is called the span. These two adjustments correspond exactly to the b and m terms of the
+
+linear function, respectively: the “zero” adjustment shifts the instrument’s function vertically on
+
+the graph (b), while the “span” adjustment changes the slope of the function on the graph (m). By
+
+adjusting both zero and span, we may set the instrument for any range of measurement within the
+
+manufacturer’s limits.
+
+    The relation of the slope-intercept line equation to an instrument’s zero and span adjustments
+
+reveals something about how those adjustments are actually achieved in any instrument. A “zero”
+
+adjustment is always achieved by adding or subtracting some quantity, just like the y-intercept term
+
+b adds or subtracts to the product mx. A “span” adjustment is always achieved by multiplying or
+
+dividing some quantity, just like the slope m forms a product with our input variable x.
+
+
+
+Zero adjustments typically take one or more of the following forms in an instrument:
+
+
+
+   • Bias force (spring or mass force applied to a mechanism)
+
+
+
+   • Mechanical offset (adding or subtracting a certain amount of motion)
+
+
+
+   • Bias voltage (adding or subtracting a certain amount of potential)
+
+
+
+Span adjustments typically take one of these forms:
+
+
+
+   • Fulcrum position for a lever (changing the force or motion multiplication)
+
+
+
+   • Amplifier gain (multiplying or dividing a voltage signal)
+
+
+
+   • Spring rate (changing the force per unit distance of stretch)
+
+
+
+   It should be noted that for most analog instruments, zero and span adjustments are interactive.
+
+That is, adjusting one has an effect on the other. Specifically, changes made to the span adjustment
+
+almost always alter the instrument’s zero point1 . An instrument with interactive zero and span
+
+adjustments requires much more effort to accurately calibrate, as one must switch back and forth
+
+between the lower- and upper-range points repeatedly to adjust for accuracy.
+
+
+
+
+
+18.3       Calibration errors and testing
+
+The efficient identification and correction of instrument calibration errors is an important function
+
+for instrument technicians. For some technicians – particularly those working in industries where
+
+calibration accuracy is mandated by law – the task of routine calibration consumes most of their
+
+working time. For other technicians calibration may be an occasional task, but nevertheless
+
+these technicians must be able to quickly diagnose calibration errors when they cause problems
+
+in instrumented systems. This section describes common instrument calibration errors and the
+
+procedures by which those errors may be detected and corrected.
+
+   1 However, it is actually quite rare to find an instrument where a change to the zero adjustment affects the
+
+
+
+instrument’s span.
+
+=== SOURCE_PDF_PAGE 1286 ===
+18.3. CALIBRATION ERRORS AND TESTING                                                            1259
+
+
+
+18.3.1     Typical calibration errors
+
+Recall that the slope-intercept form of a linear equation describes the response of any linear
+
+instrument:
+
+
+
+                                            y = mx + b
+
+Where,
+
+  y = Output
+
+  m = Span adjustment
+
+  x = Input
+
+  b = Zero adjustment
+
+
+
+   A zero shift calibration error shifts the function vertically on the graph, which is equivalent
+
+to altering the value of b in the slope-intercept equation. This error affects all calibration points
+
+equally, creating the same percentage of error across the entire range. Using the same example of a
+
+pressure transmitter with 0 to 100 PSI input range and 4 to 20 mA output range:
+
+
+
+                       20 mA
+
+
+
+
+
+
+
+
+
+                       12 mA
+
+
+
+                    Output
+
+                    current             The effect of a zero shift
+
+                                                y = mx + b
+
+                         4 mA
+
+
+
+
+
+                         0 mA
+
+                                0 PSI             50 PSI               100 PSI
+
+                                              Input pressure
+
+
+
+    If a transmitter suffers from a zero calibration error, that error may be corrected by carefully
+
+moving the “zero” adjustment until the response is ideal, essentially altering the value of b in the
+
+linear equation.
+
+=== SOURCE_PDF_PAGE 1287 ===
+1260                                              CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+   A span shift calibration error shifts the slope of the function, which is equivalent to altering
+
+the value of m in the slope-intercept equation. This error’s effect is unequal at different points
+
+throughout the range:
+
+
+
+                      20 mA
+
+
+
+
+
+
+
+
+
+                       12 mA
+
+
+
+                    Output
+
+                    current
+
+                                        The effect of a span shift
+
+                                               y = mx + b
+
+                         4 mA
+
+
+
+
+
+                        0 mA
+
+                                0 PSI             50 PSI              100 PSI
+
+                                              Input pressure
+
+
+
+    If a transmitter suffers from a span calibration error, that error may be corrected by carefully
+
+moving the “span” adjustment until the response is ideal, essentially altering the value of m in the
+
+linear equation.
+
+=== SOURCE_PDF_PAGE 1288 ===
+18.3. CALIBRATION ERRORS AND TESTING                                                              1261
+
+
+
+    A linearity calibration error causes the instrument’s response function to no longer be a straight
+
+line. This type of error does not directly relate to a shift in either zero (b) or span (m) because the
+
+slope-intercept equation only describes straight lines:
+
+
+
+                       20 mA
+
+
+
+
+
+
+
+
+
+                        12 mA
+
+
+
+                    Output
+
+                    current
+
+                                        The effect of a linearity error
+
+                                               y = mx + b
+
+                         4 mA
+
+
+
+
+
+                         0 mA
+
+                                0 PSI             50 PSI                100 PSI
+
+                                              Input pressure
+
+
+
+   Some instruments provide means to adjust the linearity of their response, in which case this
+
+adjustment needs to be carefully altered. The behavior of a linearity adjustment is unique to each
+
+model of instrument, and so you must consult the manufacturer’s documentation for details on how
+
+and why the linearity adjustment works. If an instrument does not provide a linearity adjustment,
+
+the best you can do for this type of problem is “split the error” between high and low extremes, so
+
+the maximum absolute error at any point in the range is minimized.
+
+=== SOURCE_PDF_PAGE 1289 ===
+1262                                                 CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+    A hysteresis calibration error occurs when the instrument responds differently to an increasing
+
+input compared to a decreasing input. The only way to detect this type of error is to do an up-down
+
+calibration test, checking for instrument response at the same calibration points going down as going
+
+up:
+
+
+
+                        20 mA
+
+
+
+
+
+
+
+
+
+                         12 mA
+
+
+
+                     Output
+
+                     current
+
+                                     The effect of a hysteresis error
+
+                                      (note the arrows showing direction of motion)
+
+                          4 mA
+
+
+
+
+
+                          0 mA
+
+                                 0 PSI              50 PSI                   100 PSI
+
+                                                Input pressure
+
+
+
+     Hysteresis errors are almost always caused by mechanical friction on some moving element
+
+(and/or a loose coupling between mechanical elements) such as bourdon tubes, bellows, diaphragms,
+
+pivots, levers, or gear sets. Friction always acts in a direction opposite to that of relative motion,
+
+which is why the output of an instrument with hysteresis problems always lags behind the changing
+
+input, causing the instrument to register falsely low on a rising stimulus and falsely high on a
+
+falling stimulus. Flexible metal strips called flexures – which are designed to serve as frictionless
+
+pivot points in mechanical instruments – may also cause hysteresis errors if cracked or bent. Thus,
+
+hysteresis errors cannot be remedied by simply making calibration adjustments to the instrument –
+
+one must usually replace defective components or correct coupling problems within the instrument
+
+mechanism.
+
+
+
+    In practice, most calibration errors are some combination of zero, span, linearity, and hysteresis
+
+problems. An important point to remember is that with rare exceptions, zero errors always
+
+accompany other types of errors. In other words, it is extremely rare to find an instrument with a
+
+span, linearity, or hysteresis error that does not also exhibit a zero error. For this reason, technicians
+
+often perform a single-point calibration test of an instrument as a qualitative indication of its
+
+calibration health. If the instrument performs within specification at that one point, its calibration
+
+over the entire range is probably good. Conversely, if the instrument fails to meet specification at
+
+that one point, it definitely needs to be recalibrated.
+
+=== SOURCE_PDF_PAGE 1290 ===
+18.3. CALIBRATION ERRORS AND TESTING                                                           1263
+
+
+
+   A very common single-point test for instrument technicians to perform on differential pressure
+
+(“DP”) instruments is to close both block valves on the three-valve manifold assembly and then
+
+open the equalizing valve, to produce a known condition of 0 PSI differential pressure:
+
+
+
+                Normal operation                      "Block and Equalize" test
+
+
+
+
+
+
+
+
+
+                         H   L                                       H   L
+
+
+
+
+
+                                       Shut                                        Shut
+
+
+
+
+
+
+
+                       Shut                                        Open
+
+                         Open                                         Shut
+
+                     Open                                        Shut
+
+
+
+
+
+
+
+                   ...           ...                           ...           ...
+
+                 Impulse lines                               Impulse lines
+
+                  to process                                  to process
+
+
+
+    Most DP instrument ranges encompass 0 PSI, making this a very simple single-point check. If
+
+the technician “blocks and equalizes” a DP instrument and it properly reads zero, its calibration is
+
+probably good across the entire range. If the DP instrument fails to read zero during this test, it
+
+definitely needs to be recalibrated.
+
+=== SOURCE_PDF_PAGE 1291 ===
+1264                                              CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+18.3.2     As-found and as-left documentation
+
+An important principle in calibration practice is to document every instrument’s calibration as it
+
+was found and as it was left after adjustments were made. The purpose for documenting both
+
+conditions is to make data available for calculating instrument drift over time. If only one of these
+
+conditions is documented during each calibration event, it will be difficult to determine how well an
+
+instrument is holding its calibration over long periods of time. Excessive drift is often an indicator
+
+of impending failure, which is vital for any program of predictive maintenance or quality control.
+
+    Typically, the format for documenting both As-Found and As-Left data is a simple table showing
+
+the points of calibration, the ideal instrument responses, the actual instrument responses, and the
+
+calculated error at each point. The following table is an example for a pressure transmitter with a
+
+range of 0 to 200 PSI over a five-point scale:
+
+
+
+       Percent      Input        Output current         Output current              Error
+
+       of range    pressure           (ideal)             (measured)           (percent of span)
+
+           0%        0 PSI           4.00 mA
+
+          25%       50 PSI           8.00 mA
+
+          50%      100 PSI          12.00 mA
+
+          75%      150 PSI          16.00 mA
+
+         100%      200 PSI          20.00 mA
+
+
+
+   The following photograph shows a single-point “As-Found” calibration report on a temperature
+
+indicating controller, showing the temperature of the calibration standard (−78.112 degrees Celsius),
+
+the display of the instrument under test (IUT, −79 degrees Celsius), and the error between the two
+
+(−0.888 degrees Celsius):
+
+
+
+
+
+
+
+
+
+    Note that the mathematical sign of the error is important. An instrument that registers −79
+
+degrees when it should register −78.112 degrees exhibits a negative error, since its response is lower
+
+(i.e. more negative) than it should be. Expressed mathematically: Error = IUT − Standard. When
+
+the error must be expressed in percentage of span, the formula becomes:
+
+                                           IUT − Standard
+
+                                 Error =                  × 100%
+
+                                                Span
+
+=== SOURCE_PDF_PAGE 1292 ===
+18.3. CALIBRATION ERRORS AND TESTING                                                                1265
+
+
+
+18.3.3     Up-tests and Down-tests
+
+It is not uncommon for calibration tables to show multiple calibration points going up as well as
+
+going down, for the purpose of documenting hysteresis and deadband errors. Note the following
+
+example, showing a transmitter with a maximum hysteresis of 0.313 % (the offending data points
+
+are shown in bold-faced type):
+
+
+
+
+
+     Percent         Input       Output current          Output current              Error
+
+     of range       pressure          (ideal)              (measured)           (percent of span)
+
+         0%           0 PSI          4.00 mA                3.99 mA                −0.0625 %
+
+       25% ↑         50 PSI          8.00 mA                7.98 mA                −0.125 %
+
+       50% ↑        100 PSI         12.00 mA                11.99 mA               −0.0625 %
+
+       75% ↑        150 PSI         16.00 mA                15.99 mA               −0.0625 %
+
+      100% ↑        200 PSI         20.00 mA                20.00 mA                  0%
+
+       75% ↓        150 PSI         16.00 mA                16.01 mA               +0.0625 %
+
+       50% ↓        100 PSI         12.00 mA                12.02 mA                +0.125 %
+
+       25% ↓         50 PSI          8.00 mA                8.03 mA                +0.188 %
+
+        0% ↓          0 PSI          4.00 mA                4.01 mA                +0.0625 %
+
+
+
+   Note again how error is expressed as either a positive or a negative quantity depending on whether
+
+the instrument’s measured response is above or below what it should be under each condition. The
+
+values of error appearing in this calibration table, expressed in percent of span, are all calculated by
+
+the following formula:
+
+                                                              
+
+                                            Imeasured − Iideal
+
+                                Error =                          (100%)
+
+                                                 16 mA
+
+    In the course of performing such a directional calibration test, it is important not to overshoot
+
+any of the test points. If you do happen to overshoot a test point in setting up one of the input
+
+conditions for the instrument, simply “back up” the test stimulus and re-approach the test point
+
+from the same direction as before. Unless each test point’s value is approached from the proper
+
+direction, the data cannot be used to determine hysteresis/deadband error.
+
+=== SOURCE_PDF_PAGE 1293 ===
+1266                                                    CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+18.3.4                Automated calibration
+
+Maintaining the calibration of instruments at a large industrial facility is a daunting task. Aside from
+
+the actual labor of checking and adjusting calibration, records must be kept not only of instrument
+
+performance but also of test conditions and criteria (e.g. calibration tolerance, time interval between
+
+calibrations, number of points to check, specific procedures, etc.). Any practical method to minimize
+
+human error in this process is welcome. For this reason, automated and semi-automated calibration
+
+tools have been developed to help manage the data associated with calibration, and to make the
+
+instrument technician’s job more manageable.
+
+    An example of a fully automated calibration system is a process chemical analyzer where a set of
+
+solenoid valves direct chemical samples of known composition to the analyzer at programmed time
+
+intervals, a computer inside the analyzer recording the analyzer’s error (compared to the known
+
+standard) and auto-adjusting the analyzer in order to correct for whatever errors are detected. In
+
+the following illustration we see a schematic of a gas analyzer with two compressed-gas cylinders
+
+holding gases of 0% and 100% concentration of the compound(s) of interest, called “zero gas” and
+
+“span gas”, connected through solenoid valves so that the chemical analyzer may be automatically
+
+tested against these standards:
+
+
+
+
+
+                                                                S
+
+
+
+
+
+
+
+
+
+       Process line
+
+                                                                                       Span
+
+                                                                S                       gas
+
+                                    Sample
+
+                                  block valve
+
+         Shutoff
+
+          valve                       S
+
+                        Filter                                                         Zero
+
+                                                                                       gas
+
+                                                          In
+
+
+
+                                                           Gas analyzer
+
+                                    Sample                Out
+
+                                 bypass valve                                       Output signal
+
+                                      S
+
+                                                                                    Alarm signal
+
+
+
+
+
+
+
+                                                Vents
+
+
+
+   The only time a human technician need attend to the analyzer is when parameters not monitored
+
+by the auto-calibration system must be checked, and when the auto-calibration system detects an
+
+=== SOURCE_PDF_PAGE 1294 ===
+18.3. CALIBRATION ERRORS AND TESTING                                                            1267
+
+
+
+error too large to self-correct (thus indicating a fault).
+
+    An example of a semi-automated calibration system is an instrument such as Fluke’s series
+
+of Documenting Process Calibrators (DPC). These devices function as standards for electrical
+
+measurements such as voltage, current, and resistance, with built-in database capability for storing
+
+calibration records and test conditions:
+
+
+
+
+
+
+
+
+
+    A technician using a documenting calibrator such as this is able to log As-Found and As-Left data
+
+in the device’s memory and download the calibration results to a computer database at some later
+
+time. The calibrator may also be programmed with test conditions for each specific instrument on
+
+the technician’s work schedule, eliminating the need for that technician to look up each instrument’s
+
+test conditions in a book, and thereby reducing the potential for human error.
+
+=== SOURCE_PDF_PAGE 1295 ===
+1268                                              CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+   An example of database software used to schedule routine instrument calibrations and archive
+
+the results is Fluke’s DPCTrack2, a point-and-click user interface serving as a front-end to an SQL
+
+database where the instrument data is maintained in digital format on the computer’s hard drive:
+
+
+
+
+
+
+
+
+
+    Calibration management software allows managers to define calibration schedules, tolerances, and
+
+even technician work assignments, the software allowing for downloading of this setup information
+
+into a hand-held calibrator unit, as well as uploading and archival of calibration results following
+
+the procedure.
+
+
+
+    In some industries, this degree of rigor in calibration record-keeping is merely helpful; in other
+
+industries it is vital for business. Examples of the latter include pharmaceutical manufacturing,
+
+where regulatory agencies (such as the Food and Drug Administration in the United States) enforces
+
+rigorous standards for manufacturing quality including requirements for frequent testing and data
+
+archival of process instrument accuracy. Record-keeping in such industries is not limited to As-
+
+Found and As-Left calibration results, either; each and every action taken on that instrument by a
+
+human being must be recorded and archived so that a complete audit of causes may be conducted
+
+should there ever be an incident of product mis-manufacture.
+
+=== SOURCE_PDF_PAGE 1296 ===
+18.4. DAMPING ADJUSTMENTS                                                                           1269
+
+
+
+18.4      Damping adjustments
+
+The vast majority of modern process transmitters (both analog and digital) come equipped with a
+
+feature known as damping. This feature is essentially a low-pass filter function placed in-line with
+
+the signal, reducing the amount of process “noise” reported by the transmitter.
+
+    Imagine a pressure transmitter sensing water pressure at the outlet of a large pump. The flow of
+
+water exiting a pump tends to be extremely turbulent, and any pressure-sensing device connected
+
+to the immediate discharge port of a pump will interpret this turbulence as fluctuations in pressure.
+
+This means the pressure signal output by the transmitter will fluctuate as well, causing any indicator
+
+or control system connected to that transmitter to register a “noisy” water pressure:
+
+
+
+
+
+
+
+
+
+                                                "Noisy" signal
+
+            Pressure
+
+              signal
+
+
+
+
+
+
+
+
+
+                                                 Time
+
+    Such “noise” wreaks havoc with most forms of feedback control, since the control system will
+
+interpret these rapid fluctuations as real pressure changes requiring corrective action. Although it
+
+is possible to configure some control systems to ignore such noise, the best solution is to correct
+
+the problem at the source either by relocating the pressure transmitter’s impulse line tap to a place
+
+where it will not be exposed to so much turbulence, or somehow prevent that sensed turbulence
+
+from being represented in the transmitter’s signal.
+
+    Since this noise is of a much greater frequency than the normal cycles of pressure in a process
+
+system, it is relatively easy to reduce the amount of noise in the transmitter signal simply by filtering
+
+that electronic signal using a low-pass filter circuit.
+
+=== SOURCE_PDF_PAGE 1297 ===
+1270                                                 CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+   The simplest low-pass filter circuit is nothing more than a resistor and capacitor:
+
+
+
+
+
+                                                 R
+
+                                 Vin                               Vout
+
+
+
+                                                     C
+
+
+
+
+
+
+
+    Low-frequency voltage signals applied to this circuit emerge at the output terminal relatively
+
+unattenuated, because the reactance of the capacitor is quite large at low frequencies. High-frequency
+
+signals applied to the same circuit become attenuated by the capacitor, which tends to “short” those
+
+signals to ground with its low reactance to high frequencies. The performance of such a filter circuit
+
+                                                                                          1
+
+is primarily characterized by its cutoff frequency, mathematically defined as f = 2πRC        . The cutoff
+
+frequency is the point at which only 70.7% of the input signal appears at the output (i.e. a −3 dB
+
+attenuation in voltage).
+
+    If successfully applied to a process transmitter, such low-pass filtering has the effect of “quieting”
+
+an otherwise noisy signal so only the real process pressure changes are seen, while the effect of
+
+turbulence (or whatever else was causing the noise) becomes minimal. In the world of process
+
+control, the intentional low-pass filtering of process measurement signals is often referred to as
+
+damping because its effect is to “damp” (attenuate) the effects of process noise:
+
+
+
+
+
+
+
+
+
+                                   Before damping
+
+                                                              After damping
+
+
+
+            Pressure
+
+              signal
+
+
+
+
+
+
+
+
+
+                                                 Time
+
+=== SOURCE_PDF_PAGE 1298 ===
+18.4. DAMPING ADJUSTMENTS                                                                                    1271
+
+
+
+   In order for damping to be a useful tool for the technician in mitigating measurement noise, it
+
+must be adjustable. In the case of the RC filter circuit, the degree of damping (cutoff frequency)
+
+may be adjusted by changing the value or either R or C, with R being the easier component to
+
+adjust. This next photograph shows the location of an adjustable resistance on the printed circuit
+
+board of a Rosemount model 1151 analog pressure transmitter:
+
+
+
+
+
+
+
+
+
+    In digital transmitters where the damping is performed by a digital algorithm2 , damping may be
+
+adjusted by setting a numerical value in the transmitter’s configuration parameters. In pneumatic
+
+transmitters, damping could be implemented by installing viscous elements to the mechanism, or
+
+more simply by adding volume to the signal line (e.g. excess tubing length, larger tubing diameter,
+
+or even “capacity tanks” connected to the tube for increased volume).
+
+    The key question for the technician then becomes, “how much damping should be applied?”
+
+Insufficient damping will allow too much noise to reach the control system (causing “noisy” trends,
+
+indications, and erratic control), while excessive damping will cause the transmitter to understate
+
+the significance of sudden (real) process changes. In my experience there is a bad tendency for
+
+instrument technicians to apply excessive damping in transmitters. A transmitter with too much
+
+damping (i.e. cutoff frequency set too low, or time constant value set too high) causes the trend
+
+graph to be very smooth, which at first appears to be a good thing. After all, the whole point of a
+
+control system is to hold the process variable tightly to setpoint, so the appearance of a “flat line”
+
+process variable trend is enticing indeed. However, the problem with excessive damping is that the
+
+transmitter gives a sluggish response to any sudden changes in the real process variable.
+
+
+
+
+
+
+
+
+
+   2 Various digital damping algorithms exist, but it may take as simple a form as successive averaging of buffered
+
+
+
+signal values coming out of a first-in-first-out (“FIFO”) shift register.
+
+=== SOURCE_PDF_PAGE 1299 ===
+1272                                                  CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+   A dual-trend graph of a pressure transmitter experiencing a sudden increase in process pressure
+
+shows this principle, where the undamped transmitter signal is shown in the upper portion and the
+
+over-damped signal in the lower portion (please note the vertical offset between these two trends is
+
+shown only for your convenience in comparing the two trend shapes):
+
+
+
+
+
+
+
+
+
+                               Undamped signal
+
+
+
+             Pressure
+
+               signal
+
+
+
+                             Over-damped signal
+
+
+
+
+
+
+
+
+
+                                                   Time
+
+     Excessive damping causes the transmitter to “lie” to the control system by reporting a process
+
+variable that changes much slower than it actually does. The degree to which this “lie” adversely
+
+affects the control system (and/or the human operator’s judgment in manually responding to the
+
+change in pressure) depends greatly on the nature of the control system and its importance to the
+
+overall plant operation.
+
+     One way damping may cause control problems is in systems where the loop controller is
+
+aggressively tuned. In such systems, even relatively small amounts of damping may cause the
+
+actual process variable to overshoot setpoint because the controller “thinks” the process variable
+
+is responding too slowly and takes action to speed its response. A common example of this is
+
+liquid flow control, where the process variable signal is typically “noisy” and the control action
+
+is typically aggressive. A technician may introduce damping to the transmitter with good intent,
+
+but unexpectedly causes the control system to wildly overshoot setpoint (or even oscillate) because
+
+the controller is trying to get a “sluggish” process variable to respond quicker than the transmitter
+
+filtering will allow the signal to change. In reality, the process variable (fluid flow rate) is not sluggish
+
+at all, but only appears that way because the transmitter is damped. What is worse, this instability
+
+will not appear on a trend of the process variable because the control system never sees the real
+
+process variable, but only the “lie” reported by the over-damped transmitter. If any rule may be
+
+given as to how much damping to use in any transmitter, it is this: use as little as necessary to
+
+achieve good control.
+
+     Damping should be set to absolute minimum during calibration, so the results of applying stimuli
+
+to the transmitter will be immediately seen by the technician.
+
+=== SOURCE_PDF_PAGE 1300 ===
+18.5. LRV AND URV SETTINGS, DIGITAL TRIM (DIGITAL TRANSMITTERS)                                             1273
+
+
+
+18.5       LRV and URV                                 settings,          digital          trim    (digital
+
+           transmitters)
+
+The advent of “smart” field instruments containing microprocessors has been a great advance for
+
+industrial instrumentation. These devices have built-in diagnostic ability, greater accuracy (due to
+
+digital compensation of sensor nonlinearities), and the ability to communicate digitally3 with host
+
+devices for reporting of various parameters.
+
+    A simplified block diagram of a “smart” pressure transmitter looks something like this:
+
+
+
+
+
+
+
+
+
+                                           "Smart" pressure transmitter
+
+
+
+
+
+                                                       Range adjustments
+
+                                                             LRV    URV
+
+                                 Trim adjustments                            Trim adjustments
+
+                                   Low     High                Damping         Low     High
+
+   Apply pressure
+
+       here                           Analog-to-                                    Digital-to
+
+                    Sensor
+
+                                                   PV           Micro-    AO
+
+                                       Digital                                       Analog       4-20 mA
+
+                             analog                digital    processor   digital                  analog
+
+                                      Converter                                     Converter
+
+                                       (ADC)                                          (DAC)
+
+
+
+
+
+
+
+
+
+  3 Most popularly, using the HART digital-over-analog hybrid communication standard.
+
+=== SOURCE_PDF_PAGE 1301 ===
+1274                                                       CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+    It is important to note all the adjustments within this device, and how this compares to the
+
+relative simplicity of an all-analog pressure transmitter:
+
+
+
+
+
+
+
+
+
+                                           Analog pressure transmitter
+
+
+
+
+
+                                                  Calibration adjustments
+
+                                       Damping        Zero     Span
+
+
+
+                                                  (Bias)               (Gain)
+
+
+
+    Apply pressure
+
+        here
+
+
+
+
+
+                     Sensor
+
+                                       Low-pass                                   Driver
+
+                                         filter            Amplifier                               4-20 mA
+
+                              analog    circuit   analog                analog    circuit             analog
+
+
+
+
+
+
+
+
+
+    Note how the only calibration adjustments available in the analog transmitter are the “zero” and
+
+“span” settings. This is clearly not the case with smart transmitters. Not only can we set lower-
+
+and upper-range values (LRV and URV) in a smart transmitter, but it is also possible to calibrate
+
+the analog-to-digital and digital-to-analog converter circuits independently of each other. What
+
+this means for the calibration technician is that a full calibration procedure on a smart transmitter
+
+potentially requires more work and a greater number of adjustments than an all-analog transmitter4 .
+
+
+
+    A common mistake made among students and experienced technicians alike is to confuse the
+
+range settings (LRV and URV) for actual calibration adjustments. Just because you digitally set the
+
+LRV of a pressure transmitter to 0.00 PSI and the URV to 100.00 PSI does not necessarily mean it
+
+will register accurately at points within that range! The following example will illustrate this fallacy.
+
+    Suppose we have a smart pressure transmitter ranged for 0 to 100 PSI with an analog output
+
+range of 4 to 20 mA, but this transmitter’s pressure sensor is fatigued from years of use such that an
+
+   4 Although those adjustments made on a digital transmitter tend to be easier to perform than repeated zero-and-
+
+
+
+span adjustments on analog transmitters due to the inevitable “interaction” between analog zero and span adjustments
+
+requiring repeated checking and re-adjustment during the calibration period.
+
+=== SOURCE_PDF_PAGE 1302 ===
+18.5. LRV AND URV SETTINGS, DIGITAL TRIM (DIGITAL TRANSMITTERS)                                                 1275
+
+
+
+actual applied pressure of 100 PSI generates a signal that the analog-to-digital converter interprets
+
+as only 96 PSI5 . Assuming everything else in the transmitter is in perfect condition, with perfect
+
+calibration, the output signal will still be in error:
+
+
+
+
+
+
+
+
+
+                                            "Smart" pressure transmitter
+
+
+
+
+
+                                                       Range adjustments
+
+                                               LRV      URV
+
+                              Trim adjustments 0 PSI  100 PSI Trim adjustments
+
+                        96 PSI Low      High      Damping       Low     High
+
+                      (equivalent)
+
+                     analog signal
+
+
+
+                                       Analog-to-                                   Digital-to
+
+                     Sensor
+
+     100 PSI                                                  Micro-
+
+      applied                           Digital                                      Analog         19.36 mA
+
+                                                            processor
+
+     pressure                          Converter                                    Converter
+
+                                        (ADC)       96.00 PSI       19.36 mA          (DAC)
+
+                                                    digital value   digital value
+
+                              Error!                   (PV)            (AO)
+
+
+
+
+
+
+
+
+
+    As the saying goes, “a chain is only as strong as its weakest link.” Here we see how the calibration
+
+of the most sophisticated pressure transmitter may be corrupted despite perfect calibration of
+
+both analog/digital converter circuits, and perfect range settings in the microprocessor. The
+
+microprocessor “thinks” the applied pressure is only 96 PSI, and it responds accordingly with a
+
+19.36 mA output signal. The only way anyone would ever know this transmitter was inaccurate at
+
+100 PSI is to actually apply a known value of 100 PSI fluid pressure to the sensor and note the
+
+incorrect response. The lesson here should be clear: digitally setting a smart instrument’s LRV and
+
+URV points does not constitute a legitimate calibration of the instrument.
+
+    For this reason, smart instruments always provide a means to calibrate both the ADC and DAC
+
+circuits, to ensure the microprocessor “sees” the correct representation of the applied stimulus and to
+
+ensure the microprocessor’s output signal gets accurately converted into a DC current, respectively.
+
+This calibration function is called digital trim.
+
+   5 A 4% calibration error caused by sensor aging is enormous for any modern digital transmitter, and should be
+
+
+
+understood as an exaggeration presented only for the sake of illustrating how sensor error affects overall calibration
+
+in a smart transmitter. A more realistic amount of sensor error due to aging would be expressed in small fractions of
+
+a percent.
+
+=== SOURCE_PDF_PAGE 1303 ===
+1276                                                                 CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+    A convenient way to test a digital transmitter’s analog/digital converters is to monitor the
+
+microprocessor’s process variable (PV) and analog output (AO) registers while comparing the real
+
+input and output values against trusted calibration standards. A HART communicator device6
+
+provides this “internal view” of the registers so we may see what the microprocessor “sees.”
+
+The following example shows a differential pressure transmitter with a sensor (analog-to-digital)
+
+calibration error:
+
+
+
+                                                                                    DMM
+
+                                                                                                           mA
+
+
+
+
+
+                             Transmitter with sensor (input) error
+
+                                                                                           V                   A
+
+                                                                Loop resistor
+
+
+
+
+
+                                                                                + 24 VDC   V                   A
+
+                                                                                −                  OFF
+
+
+
+
+
+
+
+
+
+                                                                                               A         COM
+
+
+
+
+
+
+
+
+
+                                                                                   HART communicator
+
+                                         H   L
+
+                             Precision           (vent)
+
+                             pressure                                  Online
+
+                             regulator
+
+                                                                        1 Device setup
+
+                                                                        2 PV   24.781 inH2O
+
+                                                                        3 AO      11.930 mA
+
+                                                                        4 LRV   0.000 inH2O
+
+                                                                        5 URV 50.000 inH2O
+
+
+
+                                                          "WC
+
+                       Compressed
+
+                        air supply
+
+                                     Digital pressure gauge
+
+
+
+
+
+
+
+
+
+    Here, the calibration standard for pressure input to the transmitter is a digital pressure gauge,
+
+registering 25.00 inches of water column. The digital multimeter (DMM) is our calibration standard
+
+for the current output, and it registers 11.93 milliamps. Since we would expect an output of
+
+12.00 milliamps at this pressure (given the transmitter’s range values of 0 to 50 inches W.C.),
+
+we immediately know from the pressure gauge and multimeter readings that some sort of calibration
+
+error exists in this transmitter. Comparing the HART communicator’s displays of PV and AO
+
+against our calibration standards reveals more information about the nature of this error: we see
+
+that the AO value (11.930 mA) agrees with the multimeter while the PV value (24.781 ”W.C.) does
+
+not agree with the digital pressure gauge. This tells us the calibration error lies within the sensor
+
+(input) of the transmitter and not with the DAC (output). Thus, the correct calibration procedure
+
+to perform on this errant transmitter is a sensor trim.
+
+
+
+
+
+  6 HART is a hybrid analog/digital communication protocol used by a great many field instruments, allowing
+
+
+
+maintenance personnel to access and edit digital parameters inside the instrument using a computer-based interface.
+
+Hand-held HART communicators exist for this purpose, as does HART software designed to run on a personal
+
+computer. HART modems also exist to connect personal computers to HART-compatible field instruments.
+
+=== SOURCE_PDF_PAGE 1304 ===
+18.5. LRV AND URV SETTINGS, DIGITAL TRIM (DIGITAL TRANSMITTERS)                                                 1277
+
+
+
+   In this next example, we see what an output (DAC) error would look like with another differential
+
+pressure transmitter subjected to the same test:
+
+
+
+                                                                                 DMM
+
+                                                                                                        mA
+
+
+
+
+
+                          Transmitter with DAC (output) error
+
+                                                                                        V                   A
+
+                                                             Loop resistor
+
+
+
+
+
+                                                                             + 24 VDC   V                   A
+
+                                                                             −                  OFF
+
+
+
+
+
+
+
+
+
+                                                                                            A         COM
+
+
+
+
+
+
+
+
+
+                                                                                HART communicator
+
+                                      H   L
+
+                          Precision           (vent)
+
+
+
+                          pressure                                  Online
+
+                          regulator
+
+                                                                     1 Device setup
+
+                                                                     2 PV   25.002 inH2O
+
+                                                                     3 AO      12.001 mA
+
+                                                                     4 LRV   0.000 inH2O
+
+                                                                     5 URV 50.000 inH2O
+
+
+
+                                                       "WC
+
+                    Compressed
+
+                     air supply
+
+                                  Digital pressure gauge
+
+
+
+
+
+
+
+
+
+    Once again, the calibration standard for pressure input to the transmitter is a digital pressure
+
+gauge, registering 25.00 inches of water column. A digital multimeter (DMM) still serves as our
+
+calibration standard for the current output, and it registers 11.93 milliamps. Since we expect 12.00
+
+milliamps output at this pressure (given the transmitter’s range values of 0 to 50 inches W.C.), we
+
+immediately know from the pressure gauge and multimeter readings that some sort of calibration
+
+error exists in this transmitter (just as before). Comparing the HART communicator’s displays of
+
+PV and AO against our calibration standards reveals more information about the nature of this
+
+error: we see that the PV value (25.002 inches W.C.) agrees with the digital pressure gauge while
+
+the AO value (12.001 mA) does not agree with the digital multimeter. This tells us the calibration
+
+error lies within the digital-to-analog converter (DAC) of the transmitter and not with the sensor
+
+(input). Thus, the correct calibration procedure to perform on this errant transmitter is an output
+
+trim.
+
+    Note how in both scenarios it was absolutely necessary to interrogate the transmitter’s
+
+microprocessor registers with a HART communicator to determine where the error was located.
+
+Merely comparing the pressure and current standards’ indications was not enough to tell us any
+
+more than the fact we had some sort of calibration error inside the transmitter. Not until we viewed
+
+the microprocessor’s own values of PV and AO could we determine whether the calibration error
+
+was related to the ADC (input), the DAC (output), or perhaps even both.
+
+=== SOURCE_PDF_PAGE 1305 ===
+1278                                                CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+    Sadly, I have witnessed technicians attempt to use the LRV and URV settings in a manner
+
+not unlike the zero and span adjustments on an analog transmitter to correct errors such as these.
+
+While it may be possible to get an out-of-calibration transmitter to yield correct output current
+
+signal values over its calibrated range of input values by skewing the LRV and URV settings, it
+
+defeats the purpose of having separate “trim” and “range” settings inside the transmitter. Also, it
+
+causes confusion if ever the control system connected to the transmitter interrogates process variable
+
+values digitally rather than interpreting it via the 4-20 mA loop current signal. Finally, “calibrating”
+
+a transmitter by programming it with skewed LRV/URV settings corrupts the accuracy of any
+
+intentionally nonlinear functions such as square-root characterization (used for flow measurement
+
+applications) or strapping tables (used for liquid level measurement applications in vessels where
+
+the cross-sectional area varies with liquid height).
+
+    Once digital trims have been performed on both input and output converters, of course, the
+
+technician is free to re-range the microprocessor as many times as desired without re-calibration.
+
+This capability is particularly useful when re-ranging is desired for special conditions, such as process
+
+start-up and shut-down when certain process variables drift into uncommon regions. An instrument
+
+technician may use a hand-held HART communicator device to re-set the LRV and URV range
+
+values to whatever new values are desired by operations staff without having to re-check calibration
+
+by applying known physical stimuli to the instrument. So long as the ADC and DAC trims are
+
+both correct, the overall accuracy of the instrument will still be good with the new range. With
+
+analog instruments, the only way to switch to a different measurement range was to change the
+
+zero and span adjustments, which necessitated the re-application of physical stimuli to the device
+
+(a full re-calibration). Here and here alone we see where calibration is not necessary for a smart
+
+instrument. If overall measurement accuracy must be verified, however, there is no substitute for
+
+an actual physical calibration, and this entails both ADC and DAC “trim” procedures for a smart
+
+instrument.
+
+
+
+   Completely digital (“Fieldbus”) transmitters are similar to “smart” analog-output transmitters
+
+with respect to distinct trim and range adjustments. For an explanation of calibration and ranging
+
+on FOUNDATION Fieldbus transmitters, refer to section 16.5.3 beginning on page 1194.
+
+=== SOURCE_PDF_PAGE 1306 ===
+18.6. AN ANALOGY FOR CALIBRATION VERSUS RANGING                                                                  1279
+
+
+
+18.6        An analogy for calibration versus ranging
+
+The concepts of calibration (trimming) and ranging are often difficult for new students of
+
+instrumentation to immediately grasp. A simple analogy useful for understanding these topics
+
+is that of setting a digital alarm clock.
+
+    Suppose you purchase a digital alarm clock to wake you up at 7:00 AM in the morning so that
+
+you can get to school on time. It would be foolish to simply unpack your new clock from its box,
+
+power it up, and set the wake-up time to 7:00 AM expecting it will wake you at the correct time.
+
+Before trusting this alarm time of 7:00 AM, you would first have to synchronize your new clock to
+
+some standard time source (such as the time broadcast by your local telephone service, or better
+
+yet the shortwave radio broadcast of WWV or WWVH7 ) so that it accurately registers time for the
+
+zone in which you live. Otherwise, the wake-up setting of 7:00 AM will be hopelessly uncertain.
+
+    Once your clock is synchronized against a trusted time source, however, the wake-up (alarm)
+
+time may be set at will. If your class schedule changed, allowing one more hour of sleep, you could
+
+re-set the wake-up time from 7:00 AM to 8:00 AM without any need to re-synchronize (re-calibrate)
+
+the clock. The only reason for re-synchronizing your clock to the time standard is to compensate
+
+for inevitable drift due to imperfections in the clock circuitry.
+
+    Synchronizing the clock to a standard time source is analogous to “calibrating” or “trimming”
+
+a smart transmitter: you are establishing an accurate correspondence between what the device’s
+
+microprocessor perceives and what the actual (real-life) values are. This step need only be done at
+
+the very beginning of the device’s service, and every so often as warranted by the device’s calibration
+
+drift over time8 .
+
+    Setting the wake-up (alarm) time on the clock is analogous to setting the LRV and URV
+
+parameters of a smart transmitter: you are defining the action(s) taken by the device at certain
+
+measured values. For the alarm clock, you are defining the hour and minute of day when the alarm
+
+sounds. For the transmitter, you are defining the measured variable values at which it will output
+
+4 mA and 20 mA (for a 4-20 mA analog output range).
+
+
+
+    By contrast, an analog transmitter blends the functions of calibration and ranging into one. A
+
+useful analogy for this is to imagine using a simple wind-up mechanical timer to wake you at 7:00
+
+AM. Such a crude timing device does not even register time in hours and minutes like a digital alarm
+
+clock: instead, it simply counts down time from its starting point and sounds an alarm when the
+
+descending count reaches zero. In order to set this device for a 7:00 AM wake-up alarm, you must
+
+first determine the current time and then calculate how many hours the timer must run before the
+
+time reaches 7:00 AM (e.g. if you are setting the wind-up alarm when you go to bed at 10:30 PM,
+
+this would equate to a timing period of 8.5 hours).
+
+    Every single time you set this wind-up alarm, you must consult a time standard to know how
+
+many hours and minutes of count-down time to set it for. If you decide to wake up at a different
+
+time in the morning, you must (once again) consult a standard time source, perform the necessary
+
+   7 The NIST broadcasts audio transmissions of “Coordinated Universal Time” (UTC) on the shortwave radio
+
+
+
+frequencies 5 MHz, 10 MHz, 15 MHz, 20 MHz, and 25 MHz. Announcements of time, in English, occur at the
+
+top of every minute.
+
+   8 In the case of pressure transmitters, re-trimming may be necessary if the device is ever re-mounted in a different
+
+
+
+orientation. Changing the physical orientation of a pressure transmitter alters the direction in which gravity tugs on
+
+the sensing element, causing it to respond as though a constant bias pressure were applied to it. This bias is often
+
+on the order of an inch of water column (or less), and usually consequential only for low-pressure applications such
+
+as furnace draft pressure.
+
+=== SOURCE_PDF_PAGE 1307 ===
+1280                                                             CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+arithmetic, and set the timer accordingly. Setting the alarm time on this mechanism necessitates
+
+re-calibrating it to the local standard time without exception. Here, there is no distinction between
+
+synchronization and alarm setting; no distinction between calibration and ranging – to do one is to
+
+do the other.
+
+
+
+
+
+18.7        Calibration procedures
+
+As described earlier in this chapter, calibration refers to the adjustment of an instrument so its
+
+output accurately corresponds to its input throughout a specified range. The only way we can know
+
+that an instrument’s output accurately corresponds to its input over a continuous range is to subject
+
+that instrument to known input values while measuring the corresponding output signal values. This
+
+means we must use trusted standards to establish known input conditions and to measure output9
+
+signals. The following examples show both input and output standards used in the calibration of
+
+pressure and temperature transmitters:
+
+
+
+
+
+
+
+              Typical calibration setup for an electronic pressure transmitter
+
+                            Pressure regulator
+
+
+
+   Compressed                         In       Out
+
+
+
+    air supply              (Alternative: use a hand air pump
+
+                            to generate low pressures rather
+
+                            than a precision regulator)
+
+                                                                               Multimeter
+
+                                                                              (Output standard)
+
+                             Precision
+
+         (Input standard)
+
+                            test gauge                                                           mA
+
+
+
+
+
+                                            4 PSI                                 V                   A
+
+                                                                                                          + DC power
+
+                                                                  H    L          V
+
+                                                                                          OFF
+
+                                                                                                      A   −  supply
+
+                                                                                      A         COM
+
+
+
+
+
+
+
+
+
+                                                                 Pressure
+
+                                                                transmitter               Loop resistance
+
+                                                                                  (necessary for HART communications)
+
+
+
+
+
+
+
+
+
+   9 A noteworthy exception is the case of digital instruments, which output digital rather than analog signals. In
+
+
+
+this case, there is no need to compare the digital output signal against a standard, as digital numbers are not liable
+
+to calibration drift. However, the calibration of a digital instrument still requires comparison against a trusted
+
+standard in order to validate an analog quantity. For example, a digital pressure transmitter must still have its input
+
+calibration values validated by a pressure standard, even if the transmitter’s digital output signal cannot drift or be
+
+misinterpreted.
+
+=== SOURCE_PDF_PAGE 1308 ===
+18.7. CALIBRATION PROCEDURES                                                                                              1281
+
+
+
+
+
+
+
+
+
+            Typical calibration setup for an electronic temperature transmitter
+
+                                                  Loop resistance
+
+
+
+                                                         +
+
+                                                         −                                mA        Multimeter
+
+                                                      24 VDC                                       (Output standard)
+
+        Temperature                                    supply              V                   A
+
+
+
+         transmitter                                                       V       OFF
+
+                                                                                           A
+
+                                Loop power
+
+                                                                               A         COM
+
+
+
+
+
+
+
+
+
+                                  Sensor
+
+
+
+
+
+
+
+
+
+                                                               J   K   E       T          S
+
+                                                                                                   Thermocouple/RTD
+
+                  A thermocouple/RTD simulator outputs                                                 simulator
+
+                  appropriate millivoltage/resistance values   7   8   9       RTD       mV
+
+                                                                                                       (Input standard)
+
+                  to simulate thermocouples and RTDs at        4   5   6           o
+
+                                                                                     C
+
+                  specified temperatures.                                          o
+
+                                                               1   2   3             F
+
+                                                               0   Enter
+
+
+
+
+
+
+
+
+
+    It is the purpose of this section to describe procedures for efficiently calibrating different types
+
+of instruments.
+
+=== SOURCE_PDF_PAGE 1309 ===
+1282                                             CHAPTER 18. INSTRUMENT CALIBRATION
+
+
+
+18.7.1     Linear instruments
+
+The simplest calibration procedure for an analog, linear instrument is the so-called zero-and-span
+
+method. The method is as follows:
+
+
+
+  1. Apply the lower-range value stimulus to the instrument, wait for it to stabilize
+
+  2. Move the “zero” adjustment until the instrument registers accurately at this point
+
+
+
+  3. Apply the upper-range value stimulus to the instrument, wait for it to stabilize
+
+
+
+  4. Move the “span” adjustment until the instrument registers accurately at this point
+
+
+
+  5. Repeat steps 1 through 4 as necessary to achieve good accuracy at both ends of the range
+
+
+
+    An improvement over this crude procedure is to check the instrument’s response at several points
+
+between the lower- and upper-range values. A common example of this is the so-called five-point
+
+calibration where the instrument is checked at 0% (LRV), 25%, 50%, 75%, and 100% (URV) of
+
+range. A variation on this theme is to check at the five points of 10%, 25%, 50%, 75%, and 90%,
+
+while still making zero and span adjustments at 0% and 100%. Regardless of the specific percentage
+
+points chosen for checking, the goal is to ensure that we achieve (at least) the minimum necessary
+
+accuracy at all points along the scale, so the instrument’s response may be trusted when placed into
+
+service.
+
+    Yet another improvement over the basic five-point test is to check the instrument’s response
+
+at five calibration points decreasing as well as increasing. Such tests are often referred to as Up-
+
+down calibrations. The purpose of such a test is to determine if the instrument has any significant
+
+hysteresis: a lack of responsiveness to a change in direction.
+
+    Some analog instruments provide a means to adjust linearity. This adjustment should be moved
+
+only if absolutely necessary! Quite often, these linearity adjustments are very sensitive, and prone
+
+to over-adjustment by zealous fingers. The linearity adjustment of an instrument should be changed
+
+only if the required accuracy cannot be achieved across the full range of the instrument. Otherwise,
+
+it is advisable to adjust the zero and span controls to “split” the error between the highest and
+
+lowest points on the scale, and leave linearity alone.
+
+=== SOURCE_PDF_PAGE 1310 ===
+18.7. CALIBRATION PROCEDURES                                                                     1283
+
+
+
+    The procedure for calibrating a “smart” digital transmitter – also known as trimming – is a bit
+
+different. Unlike the zero and span adjustments of an analog instrument, the “low” and “high” trim
+
+functions of a digital instrument are typically non-interactive. This means you should only have to
+
+apply the low- and high-level stimuli once during a calibration procedure. Trimming the sensor of
+
+a “smart” instrument consists of these four general steps:
+
+  1. Apply the lower-range value stimulus to the instrument, wait for it to stabilize
+
+  2. Execute the “low” sensor trim function
+
+  3. Apply the upper-range value stimulus to the instrument, wait for it to stabilize
+
+  4. Execute the “high” sensor trim function
+
+   Likewise, trimming the output (Digital-to-Analog Converter, or DAC) of a “smart” instrument
+
+consists of these six general steps:
+
+  1. Execute the “low” output trim test function
+
+  2. Measure the output signal with a precision milliammeter, noting the value after it stabilizes
+
+  3. Enter this measured current value when prompted by the instrument
+
+  4. Execute the “high” output trim test function
+
+  5. Measure the output signal with a precision milliammeter, noting the value after it stabilizes
+
+  6. Enter this measured current value when prompted by the instrument
+
+
+
+    After both the input and output (ADC and DAC) of a smart transmitter have been trimmed
+
+(i.e. calibrated against standard references known to be accurate), the lower- and upper-range values
+
+may be set. In fact, once the trim procedures are complete, the transmitter may be ranged and
+
+ranged again as many times as desired. The only reason for re-trimming a smart transmitter is
+
+to ensure accuracy over long periods of time where the sensor and/or the converter circuitry may
+
+have drifted out of acceptable limits. This stands in stark contrast to analog transmitter technology,
+
+where re-ranging necessitates re-calibration every time.
+
+
+
+18.7.2     Nonlinear instruments
+
+The calibration of inherently nonlinear instruments is much more challenging than for linear
+
+instruments. No longer are two adjustments (zero and span) sufficient, because more than two
+
+points are necessary to define a curve.
+
+    Examples of nonlinear instruments include expanded-scale electrical meters, square root
+
+characterizers, and position-characterized control valves.
+
+    Every nonlinear instrument will have its own recommended calibration procedure, so I will defer
+
+you to the manufacturer’s literature for your specific instrument. I will, however, offer one piece
+
+of advice: when calibrating a nonlinear instrument, document all the adjustments you make (e.g.
+
+how many turns on each calibration screw) just in case you find the need to “re-set” the instrument
+
+back to its original condition. More than once I have struggled to calibrate a nonlinear instrument
+
+only to find myself further away from good calibration than where I originally started. In times like
+
+these, it is good to know you can always reverse your steps and start over!

@@ -1,0 +1,56 @@
+2310                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.9.6     Responses to a multi-slope ramp
+               100
+               95
+               90
+               85
+               80                 Derivative response
+               75
+               70
+               65                 Integral response
+               60
+               55
+           % 50
+               45
+               40                 Proportional response
+               35
+               30
+               25
+               20                           PV
+               15                                     SP
+               10
+                5
+                0
+
+                                              Time
+    Proportional action directly mimics the ramp shape of the input. Integral action ramps slowly
+at first (when the error is small) but increases ramping rate as error increases, then accelerates its
+increase as the PV ramps even steeper. Once PV = SP again, integral action stops ramping and
+simply holds the last value. Derivative action offsets the output according to the input’s ramping
+rate: first positive, then more positive, then it spikes negative when the PV suddenly returns to SP.
+    When combined into one PID output, the three actions produce this response:
+
+               100
+               95
+               90
+               85
+               80
+               75
+               70
+               65                 PID response
+               60
+               55
+           % 50
+               45
+               40
+               35
+               30
+               25
+               20                           PV
+               15                                     SP
+               10
+                5
+                0
+
+                                              Time

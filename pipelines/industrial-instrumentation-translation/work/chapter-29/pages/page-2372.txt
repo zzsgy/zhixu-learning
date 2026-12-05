@@ -1,0 +1,40 @@
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                                            2345
+
+    Gain is really nothing more than multiplication by a constant, in this case the constant being
+Kp . A very simple one-amplifier analog circuit for performing this multiplication is the inverting24
+amplifier circuit:
+
+                                                       Kp
+                       Error signal (e)
+
+                                                            −
+                                                                               Output = -Kpe
+                                                            +
+
+
+
+    With the potentiometer’s wiper in mid-position, the voltage gain of this circuit will be 1 (with an
+inverted polarity which we shall ignore for now). Moving the wiper toward the left-hand side of the
+potentiometer increases the circuit’s gain past unity, while moving the wiper toward the right-hand
+side of the potentiometer decreases the gain toward zero.
+    In order to add the bias (b) term in the proportional control equation, we need an analog circuit
+capable of summing two voltage signals. This need is nicely met in the inverting summer circuit,
+shown here:
+
+                                           R
+                             A
+                                           R                    R
+                             B                                                     -(A+B)
+
+                                                            −
+
+                                                            +
+
+
+
+
+  24 This circuit configuration is called “inverting” because the mathematical sign of the output is always opposite
+
+that of the input. This sign inversion is not an intentional circuit feature, but rather a consequence of the input signal
+facing the opamp’s inverting input. Non-inverting multiplier circuits also exist, but are more complicated when built
+to achieve multiplication factors less than one.

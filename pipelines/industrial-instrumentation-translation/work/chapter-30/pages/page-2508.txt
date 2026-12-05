@@ -1,0 +1,15 @@
+30.5. TUNING TECHNIQUES COMPARED                                                                 2481
+
+   Applying the PID values of 4.5 (gain), 4 minutes per repeat (integral), and 1 minute (derivative)
+gave the following result in automatic mode (with a 10% setpoint change):
+
+
+
+
+    The result is reasonably good behavior with the PID values predicted by the Ziegler-Nichols
+open-loop equations, and would be acceptable for applications where some setpoint overshoot were
+tolerable.
+    We may tell from analyzing the phase shift between the PV and OUT waveforms that the
+dominant control action here is proportional: each negative peak of the PV lines up fairly close with
+each positive peak of the OUT, for this reverse-acting controller. If we were interested in minimizing
+overshoot and oscillation, the logical choice would be to reduce the gain value somewhat.

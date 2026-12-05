@@ -1,0 +1,37 @@
+1264                                              CHAPTER 18. INSTRUMENT CALIBRATION
+
+18.3.2     As-found and as-left documentation
+An important principle in calibration practice is to document every instrument’s calibration as it
+was found and as it was left after adjustments were made. The purpose for documenting both
+conditions is to make data available for calculating instrument drift over time. If only one of these
+conditions is documented during each calibration event, it will be difficult to determine how well an
+instrument is holding its calibration over long periods of time. Excessive drift is often an indicator
+of impending failure, which is vital for any program of predictive maintenance or quality control.
+    Typically, the format for documenting both As-Found and As-Left data is a simple table showing
+the points of calibration, the ideal instrument responses, the actual instrument responses, and the
+calculated error at each point. The following table is an example for a pressure transmitter with a
+range of 0 to 200 PSI over a five-point scale:
+
+       Percent      Input        Output current         Output current              Error
+       of range    pressure           (ideal)             (measured)           (percent of span)
+           0%        0 PSI           4.00 mA
+          25%       50 PSI           8.00 mA
+          50%      100 PSI          12.00 mA
+          75%      150 PSI          16.00 mA
+         100%      200 PSI          20.00 mA
+
+   The following photograph shows a single-point “As-Found” calibration report on a temperature
+indicating controller, showing the temperature of the calibration standard (−78.112 degrees Celsius),
+the display of the instrument under test (IUT, −79 degrees Celsius), and the error between the two
+(−0.888 degrees Celsius):
+
+
+
+
+    Note that the mathematical sign of the error is important. An instrument that registers −79
+degrees when it should register −78.112 degrees exhibits a negative error, since its response is lower
+(i.e. more negative) than it should be. Expressed mathematically: Error = IUT − Standard. When
+the error must be expressed in percentage of span, the formula becomes:
+                                           IUT − Standard
+                                 Error =                  × 100%
+                                                Span

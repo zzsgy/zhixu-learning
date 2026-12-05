@@ -1,0 +1,58 @@
+30.4. HEURISTIC PID TUNING PROCEDURES                                                                                                                               2477
+
+    If derivative action is set too aggressive for the needs of the process, the resulting output waveform
+will be phase-shifted +90o from that of a purely proportional response:
+
+
+                    Derivative-dominant, direct action                                                   Derivative-dominant, reverse action
+     100                                                                                    100
+     95                                                                                     95
+     90                                                                                     90
+     85                                                                                     85
+     80                                                                                     80
+     75
+           PV                                                                               75
+                                                                                                  PV
+     70                                                                                     70
+     65                                                                                     65
+     60                                                                                     60
+     55    SP                                                                               55    SP
+ %                                    90o                                               %                                  90o
+     50                             leading                                                 50                           leading
+     45                                                                                     45
+     40                                                                                     40
+     35
+                Output                                                                      35         Output
+     30                                                                                     30
+     25                                                                                     25             Positive peaks of PV would be perfectly in-phase with
+                   Positive peaks would be perfectly in-phase for a
+     20                                                                                     20             negative peaks of Output for a reverse-acting,
+                   direct-acting, proportional-only controller; therefore
+     15                                                                                     15             proportional-only controller; therefore we concentrate
+                   we concentrate on the phase shift between the
+     10                                                                                     10             on the phase shift between opposite peaks of PV and
+                   same peaks of PV and Output to determine shift.
+      5                                                                                      5             Output to determine shift.
+      0                                                                                      0
+
+                                      Time                                                                                 Time
+
+
+   Once again, the direction of phase shift is easiest to discern in the direct-acting case, since we
+expect the PV and output sine waves to be perfectly in-phase for proportional-dominant response.
+A +90o phase shift is very clear to see in the direct-acting example because the peaks of the output
+waveform clearly precede the corresponding peaks of the PV waveform. The reverse-acting control
+example is more difficult due to the added 180o of phase shift intrinsic to reverse action.
+   The derivative of a sine function is always a cosine function (or alternatively stated, a sine
+function with a +90o phase shift):
+                                                                                      d
+                                                                            cos t =      sin t
+                                                                                      dt
+                                                        d
+                                                          sin t         sin(t + 90o ) =
+                                                       dt
+    You may encounter cases where multiple PID terms are set too aggressively for the needs of the
+process, in which case the phase shift will be split somewhere between 0o and ± 90o owing to the
+combined actions. In such cases one must “round up” or “round down” the phase shift to the nearest
+value of −900 , 0o , or +90o in order to determine which of the three actions (I, P, or D, respectively)
+is most responsible for the oscillations.

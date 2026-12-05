@@ -1,0 +1,652 @@
+{
+  "formulas": [
+    {
+      "value": "\\(L\\)",
+      "context": " \n              \n              \n            http://nlp.seas.harvard.edu/2018/04/03/attention.html</p>\n<p>In this work, we denote the number of layers (i.e., Transformer blocks) as \\(L\\), the hidden size as \\(H\\), and the number of self-attention heads as \\(A\\).<sup>3</sup><sup>3</sup>\n              3\n              \n              \n              \n            In all"
+    },
+    {
+      "value": "\\(H\\)",
+      "context": "     \n            http://nlp.seas.harvard.edu/2018/04/03/attention.html</p>\n<p>In this work, we denote the number of layers (i.e., Transformer blocks) as \\(L\\), the hidden size as \\(H\\), and the number of self-attention heads as \\(A\\).<sup>3</sup><sup>3</sup>\n              3\n              \n              \n              \n            In all cases we set the feed-for"
+    },
+    {
+      "value": "\\(A\\)",
+      "context": "8/04/03/attention.html</p>\n<p>In this work, we denote the number of layers (i.e., Transformer blocks) as \\(L\\), the hidden size as \\(H\\), and the number of self-attention heads as \\(A\\).<sup>3</sup><sup>3</sup>\n              3\n              \n              \n              \n            In all cases we set the feed-forward/filter size to be \\(4H\\), i.e., 3072 for the"
+    },
+    {
+      "value": "\\(4H\\)",
+      "context": "f-attention heads as \\(A\\).<sup>3</sup><sup>3</sup>\n              3\n              \n              \n              \n            In all cases we set the feed-forward/filter size to be \\(4H\\), i.e., 3072 for the \\(H=768\\) and 4096 for the \\(H=1024\\). We primarily report results on two model sizes: BERT\\({}_{\\textsc{BASE}}\\) (L=12, H=768, A=12, Total Parameters=110M) an"
+    },
+    {
+      "value": "\\(H=768\\)",
+      "context": "<sup>3</sup><sup>3</sup>\n              3\n              \n              \n              \n            In all cases we set the feed-forward/filter size to be \\(4H\\), i.e., 3072 for the \\(H=768\\) and 4096 for the \\(H=1024\\). We primarily report results on two model sizes: BERT\\({}_{\\textsc{BASE}}\\) (L=12, H=768, A=12, Total Parameters=110M) and BERT\\({}_{\\textsc{LARGE}}\\) "
+    },
+    {
+      "value": "\\(H=1024\\)",
+      "context": "            3\n              \n              \n              \n            In all cases we set the feed-forward/filter size to be \\(4H\\), i.e., 3072 for the \\(H=768\\) and 4096 for the \\(H=1024\\). We primarily report results on two model sizes: BERT\\({}_{\\textsc{BASE}}\\) (L=12, H=768, A=12, Total Parameters=110M) and BERT\\({}_{\\textsc{LARGE}}\\) (L=24, H=1024, A=16, Total P"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "       In all cases we set the feed-forward/filter size to be \\(4H\\), i.e., 3072 for the \\(H=768\\) and 4096 for the \\(H=1024\\). We primarily report results on two model sizes: BERT\\({}_{\\textsc{BASE}}\\) (L=12, H=768, A=12, Total Parameters=110M) and BERT\\({}_{\\textsc{LARGE}}\\) (L=24, H=1024, A=16, Total Parameters=340M).</p>\n<p>BERT\\({}_{\\textsc{BASE}}\\) was chosen to have the sa"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": ", 3072 for the \\(H=768\\) and 4096 for the \\(H=1024\\). We primarily report results on two model sizes: BERT\\({}_{\\textsc{BASE}}\\) (L=12, H=768, A=12, Total Parameters=110M) and BERT\\({}_{\\textsc{LARGE}}\\) (L=24, H=1024, A=16, Total Parameters=340M).</p>\n<p>BERT\\({}_{\\textsc{BASE}}\\) was chosen to have the same model size as OpenAI GPT for comparison purposes. Critically, however, t"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "s on two model sizes: BERT\\({}_{\\textsc{BASE}}\\) (L=12, H=768, A=12, Total Parameters=110M) and BERT\\({}_{\\textsc{LARGE}}\\) (L=24, H=1024, A=16, Total Parameters=340M).</p>\n<p>BERT\\({}_{\\textsc{BASE}}\\) was chosen to have the same model size as OpenAI GPT for comparison purposes. Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transforme"
+    },
+    {
+      "value": "\\(\\langle\\)",
+      "context": "ions</h4>\n\n<p>To make BERT handle a variety of down-stream tasks,\nour input representation is able to unambiguously represent both a single sentence and a pair of sentences (e.g., \\(\\langle\\) Question, Answer \\(\\rangle\\)) in one token sequence. Throughout this work, a “sentence” can be an arbitrary span of contiguous text, rather than an actual linguistic sentence. A “"
+    },
+    {
+      "value": "\\(\\rangle\\)",
+      "context": "ndle a variety of down-stream tasks,\nour input representation is able to unambiguously represent both a single sentence and a pair of sentences (e.g., \\(\\langle\\) Question, Answer \\(\\rangle\\)) in one token sequence. Throughout this work, a “sentence” can be an arbitrary span of contiguous text, rather than an actual linguistic sentence. A “sequence” refers to the input"
+    },
+    {
+      "value": "\\(E\\)",
+      "context": "e A or sentence B.\nAs shown in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S2.F1\">1</a>, we denote\ninput embedding as \\(E\\), the final hidden vector of the special [CLS] token as \\(C\\in\\mathbb{R}^{H}\\), and the final hidden vector for the \\(i^{\\rm th}\\) input token as \\(T_{i}\\in\\mathbb{R}^{H}\\).</p>\n<p"
+    },
+    {
+      "value": "\\(C\\in\\mathbb{R}^{H}\\)",
+      "context": "oreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S2.F1\">1</a>, we denote\ninput embedding as \\(E\\), the final hidden vector of the special [CLS] token as \\(C\\in\\mathbb{R}^{H}\\), and the final hidden vector for the \\(i^{\\rm th}\\) input token as \\(T_{i}\\in\\mathbb{R}^{H}\\).</p>\n<p>For a given token, its input representation is constructed by summing the cor"
+    },
+    {
+      "value": "\\(i^{\\rm th}\\)",
+      "context": "html/1810.04805#S2.F1\">1</a>, we denote\ninput embedding as \\(E\\), the final hidden vector of the special [CLS] token as \\(C\\in\\mathbb{R}^{H}\\), and the final hidden vector for the \\(i^{\\rm th}\\) input token as \\(T_{i}\\in\\mathbb{R}^{H}\\).</p>\n<p>For a given token, its input representation is constructed by summing the corresponding token, segment, and position embeddings.\n"
+    },
+    {
+      "value": "\\(T_{i}\\in\\mathbb{R}^{H}\\)",
+      "context": "we denote\ninput embedding as \\(E\\), the final hidden vector of the special [CLS] token as \\(C\\in\\mathbb{R}^{H}\\), and the final hidden vector for the \\(i^{\\rm th}\\) input token as \\(T_{i}\\in\\mathbb{R}^{H}\\).</p>\n<p>For a given token, its input representation is constructed by summing the corresponding token, segment, and position embeddings.\nA visualization of this construction can b"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "itigate this, we do not always replace “masked” words with the actual [MASK] token. The training data generator chooses 15% of the token positions at random for prediction. If the \\(i\\)-th token is chosen, we replace the \\(i\\)-th token with (1) the [MASK] token 80% of the time (2) a random token 10% of the time (3) the unchanged \\(i\\)-th token 10% of the time. Th"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "asked” words with the actual [MASK] token. The training data generator chooses 15% of the token positions at random for prediction. If the \\(i\\)-th token is chosen, we replace the \\(i\\)-th token with (1) the [MASK] token 80% of the time (2) a random token 10% of the time (3) the unchanged \\(i\\)-th token 10% of the time. Then, \\(T_{i}\\) will be used to predict the"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "andom for prediction. If the \\(i\\)-th token is chosen, we replace the \\(i\\)-th token with (1) the [MASK] token 80% of the time (2) a random token 10% of the time (3) the unchanged \\(i\\)-th token 10% of the time. Then, \\(T_{i}\\) will be used to predict the original token with cross entropy loss.\nWe compare variations of this procedure in Appendix&#160;<a rel=\"noop"
+    },
+    {
+      "value": "\\(T_{i}\\)",
+      "context": "token is chosen, we replace the \\(i\\)-th token with (1) the [MASK] token 80% of the time (2) a random token 10% of the time (3) the unchanged \\(i\\)-th token 10% of the time. Then, \\(T_{i}\\) will be used to predict the original token with cross entropy loss.\nWe compare variations of this procedure in Appendix&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" "
+    },
+    {
+      "value": "\\(C\\)",
+      "context": "entence from the corpus\n(labeled as NotNext).\nAs we show in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S2.F1\">1</a>, \\(C\\) is used for next sentence prediction (NSP).<sup>5</sup><sup>5</sup>\n                5\n                \n                \n                \n              The final model achieves 97%"
+    },
+    {
+      "value": "\\(C\\)",
+      "context": "ing towards this task is very beneficial to both QA and NLI.\n<sup>6</sup><sup>6</sup>\n                6\n                \n                \n                \n              The vector \\(C\\) is not a meaningful sentence representation without fine-tuning, since it was trained with NSP.\nThe NSP task is closely related to representation-learning objectives used in <a re"
+    },
+    {
+      "value": "\\(\\varnothing\\)",
+      "context": "aining are analogous to (1) sentence pairs in paraphrasing, (2) hypothesis-premise pairs in entailment, (3) question-passage pairs in question answering, and (4) a degenerate text-\\(\\varnothing\\) pair in text classification or sequence tagging. At the output, the token representations are fed into an output layer for token-level tasks, such as sequence tagging or question "
+    },
+    {
+      "value": "\\(C\\in\\mathbb{R}^{H}\\)",
+      "context": "ntence pairs) as described in Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S3\">3</a>, and use the final hidden vector \\(C\\in\\mathbb{R}^{H}\\) corresponding to the first input token ([CLS]) as the aggregate representation.\nThe only new parameters introduced during fine-tuning are classification layer weights \\(W\\in\\mathb"
+    },
+    {
+      "value": "\\(W\\in\\mathbb{R}^{K\\times H}\\)",
+      "context": "hbb{R}^{H}\\) corresponding to the first input token ([CLS]) as the aggregate representation.\nThe only new parameters introduced during fine-tuning are classification layer weights \\(W\\in\\mathbb{R}^{K\\times H}\\), where \\(K\\) is the number of labels. We compute a standard classification loss with \\(C\\) and \\(W\\), i.e., \\(\\log({\\rm softmax}(CW^{T}))\\).</p>\n<p>We use a batch size of 32 and f"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "t input token ([CLS]) as the aggregate representation.\nThe only new parameters introduced during fine-tuning are classification layer weights \\(W\\in\\mathbb{R}^{K\\times H}\\), where \\(K\\) is the number of labels. We compute a standard classification loss with \\(C\\) and \\(W\\), i.e., \\(\\log({\\rm softmax}(CW^{T}))\\).</p>\n<p>We use a batch size of 32 and fine-tune for "
+    },
+    {
+      "value": "\\(C\\)",
+      "context": " introduced during fine-tuning are classification layer weights \\(W\\in\\mathbb{R}^{K\\times H}\\), where \\(K\\) is the number of labels. We compute a standard classification loss with \\(C\\) and \\(W\\), i.e., \\(\\log({\\rm softmax}(CW^{T}))\\).</p>\n<p>We use a batch size of 32 and fine-tune for 3 epochs over the data for all GLUE tasks. For each task, we selected the best"
+    },
+    {
+      "value": "\\(W\\)",
+      "context": "d during fine-tuning are classification layer weights \\(W\\in\\mathbb{R}^{K\\times H}\\), where \\(K\\) is the number of labels. We compute a standard classification loss with \\(C\\) and \\(W\\), i.e., \\(\\log({\\rm softmax}(CW^{T}))\\).</p>\n<p>We use a batch size of 32 and fine-tune for 3 epochs over the data for all GLUE tasks. For each task, we selected the best fine-tuni"
+    },
+    {
+      "value": "\\(\\log({\\rm softmax}(CW^{T}))\\)",
+      "context": "-tuning are classification layer weights \\(W\\in\\mathbb{R}^{K\\times H}\\), where \\(K\\) is the number of labels. We compute a standard classification loss with \\(C\\) and \\(W\\), i.e., \\(\\log({\\rm softmax}(CW^{T}))\\).</p>\n<p>We use a batch size of 32 and fine-tune for 3 epochs over the data for all GLUE tasks. For each task, we selected the best fine-tuning learning rate (among 5e-5, 4e-5, 3e-"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "r 3 epochs over the data for all GLUE tasks. For each task, we selected the best fine-tuning learning rate (among 5e-5, 4e-5, 3e-5, and 2e-5) on the Dev set. Additionally, for BERT\\({}_{\\textsc{LARGE}}\\) we found that fine-tuning was sometimes unstable on small datasets, so we ran several random restarts and selected the best model on the Dev set. With random restarts, we use the "
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "           \n              \n            The GLUE data set distribution does not include the Test labels, and we only made a single GLUE evaluation server submission for each of BERT\\({}_{\\textsc{BASE}}\\) and BERT\\({}_{\\textsc{LARGE}}\\).</p>\n<p>Results are presented in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#footnote9"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "        The GLUE data set distribution does not include the Test labels, and we only made a single GLUE evaluation server submission for each of BERT\\({}_{\\textsc{BASE}}\\) and BERT\\({}_{\\textsc{LARGE}}\\).</p>\n<p>Results are presented in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#footnote9\">9</a>. Both BERT\\({}_{\\textsc{"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "xtsc{LARGE}}\\).</p>\n<p>Results are presented in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#footnote9\">9</a>. Both BERT\\({}_{\\textsc{BASE}}\\) and BERT\\({}_{\\textsc{LARGE}}\\) outperform all systems on all tasks by a substantial margin, obtaining 4.5% and 7.0% respective average accuracy improvement over the prior state o"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "are presented in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#footnote9\">9</a>. Both BERT\\({}_{\\textsc{BASE}}\\) and BERT\\({}_{\\textsc{LARGE}}\\) outperform all systems on all tasks by a substantial margin, obtaining 4.5% and 7.0% respective average accuracy improvement over the prior state of the art. Note that BERT\\({}_{\\"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "RGE}}\\) outperform all systems on all tasks by a substantial margin, obtaining 4.5% and 7.0% respective average accuracy improvement over the prior state of the art. Note that BERT\\({}_{\\textsc{BASE}}\\) and OpenAI GPT are nearly identical in terms of model architecture apart from the attention masking. For the largest and most widely reported GLUE task, MNLI, BERT obtains a 4.6% "
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "nt. On the official GLUE leaderboard<sup>11</sup><sup>11</sup>\n              11\n              \n              \n              \n            https://gluebenchmark.com/leaderboard,\nBERT\\({}_{\\textsc{LARGE}}\\) obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing.</p>\n<p>We find that BERT\\({}_{\\textsc{LARGE}}\\) significantly outperforms BERT\\({}_{"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "//gluebenchmark.com/leaderboard,\nBERT\\({}_{\\textsc{LARGE}}\\) obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing.</p>\n<p>We find that BERT\\({}_{\\textsc{LARGE}}\\) significantly outperforms BERT\\({}_{\\textsc{BASE}}\\) across all tasks, especially those with very little training data. The effect of model size is explored more thoroughly in Sec"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "GE}}\\) obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing.</p>\n<p>We find that BERT\\({}_{\\textsc{LARGE}}\\) significantly outperforms BERT\\({}_{\\textsc{BASE}}\\) across all tasks, especially those with very little training data. The effect of model size is explored more thoroughly in Section&#160;<a rel=\"noopener noreferrer nofollow\" targe"
+    },
+    {
+      "value": "\\(S\\in\\mathbb{R}^{H}\\)",
+      "context": "present the input question and passage as a single packed sequence, with the question using the A embedding and the passage using the B embedding. We only introduce a start vector \\(S\\in\\mathbb{R}^{H}\\) and an end vector \\(E\\in\\mathbb{R}^{H}\\) during fine-tuning.\nThe probability of word \\(i\\) being the start of the answer span is computed as a dot product between \\(T_{i}\\) and \\("
+    },
+    {
+      "value": "\\(E\\in\\mathbb{R}^{H}\\)",
+      "context": " a single packed sequence, with the question using the A embedding and the passage using the B embedding. We only introduce a start vector \\(S\\in\\mathbb{R}^{H}\\) and an end vector \\(E\\in\\mathbb{R}^{H}\\) during fine-tuning.\nThe probability of word \\(i\\) being the start of the answer span is computed as a dot product between \\(T_{i}\\) and \\(S\\) followed by a softmax over all of the"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "and the passage using the B embedding. We only introduce a start vector \\(S\\in\\mathbb{R}^{H}\\) and an end vector \\(E\\in\\mathbb{R}^{H}\\) during fine-tuning.\nThe probability of word \\(i\\) being the start of the answer span is computed as a dot product between \\(T_{i}\\) and \\(S\\) followed by a softmax over all of the words in the paragraph: \\(P_{i}=\\frac{e^{S{\\cdot}"
+    },
+    {
+      "value": "\\(T_{i}\\)",
+      "context": "\\mathbb{R}^{H}\\) and an end vector \\(E\\in\\mathbb{R}^{H}\\) during fine-tuning.\nThe probability of word \\(i\\) being the start of the answer span is computed as a dot product between \\(T_{i}\\) and \\(S\\) followed by a softmax over all of the words in the paragraph: \\(P_{i}=\\frac{e^{S{\\cdot}T_{i}}}{\\sum_{j}e^{S{\\cdot}T_{j}}}\\). The analogous formula is used for the end of"
+    },
+    {
+      "value": "\\(S\\)",
+      "context": "\\) and an end vector \\(E\\in\\mathbb{R}^{H}\\) during fine-tuning.\nThe probability of word \\(i\\) being the start of the answer span is computed as a dot product between \\(T_{i}\\) and \\(S\\) followed by a softmax over all of the words in the paragraph: \\(P_{i}=\\frac{e^{S{\\cdot}T_{i}}}{\\sum_{j}e^{S{\\cdot}T_{j}}}\\). The analogous formula is used for the end of the answe"
+    },
+    {
+      "value": "\\(P_{i}=\\frac{e^{S{\\cdot}T_{i}}}{\\sum_{j}e^{S{\\cdot}T_{j}}}\\)",
+      "context": "probability of word \\(i\\) being the start of the answer span is computed as a dot product between \\(T_{i}\\) and \\(S\\) followed by a softmax over all of the words in the paragraph: \\(P_{i}=\\frac{e^{S{\\cdot}T_{i}}}{\\sum_{j}e^{S{\\cdot}T_{j}}}\\). The analogous formula is used for the end of the answer span. The score of a candidate span from position \\(i\\) to position \\(j\\) is defined as \\(S{\\cdot}T_{i}+E{\\cdot}T_{j}\\), a"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "paragraph: \\(P_{i}=\\frac{e^{S{\\cdot}T_{i}}}{\\sum_{j}e^{S{\\cdot}T_{j}}}\\). The analogous formula is used for the end of the answer span. The score of a candidate span from position \\(i\\) to position \\(j\\) is defined as \\(S{\\cdot}T_{i}+E{\\cdot}T_{j}\\), and the maximum scoring span where \\(j\\geq i\\) is used as a prediction. The training objective is the sum of the l"
+    },
+    {
+      "value": "\\(j\\)",
+      "context": "=\\frac{e^{S{\\cdot}T_{i}}}{\\sum_{j}e^{S{\\cdot}T_{j}}}\\). The analogous formula is used for the end of the answer span. The score of a candidate span from position \\(i\\) to position \\(j\\) is defined as \\(S{\\cdot}T_{i}+E{\\cdot}T_{j}\\), and the maximum scoring span where \\(j\\geq i\\) is used as a prediction. The training objective is the sum of the log-likelihoods of "
+    },
+    {
+      "value": "\\(S{\\cdot}T_{i}+E{\\cdot}T_{j}\\)",
+      "context": "{i}}}{\\sum_{j}e^{S{\\cdot}T_{j}}}\\). The analogous formula is used for the end of the answer span. The score of a candidate span from position \\(i\\) to position \\(j\\) is defined as \\(S{\\cdot}T_{i}+E{\\cdot}T_{j}\\), and the maximum scoring span where \\(j\\geq i\\) is used as a prediction. The training objective is the sum of the log-likelihoods of the correct start and end positions. We fine-t"
+    },
+    {
+      "value": "\\(j\\geq i\\)",
+      "context": "r the end of the answer span. The score of a candidate span from position \\(i\\) to position \\(j\\) is defined as \\(S{\\cdot}T_{i}+E{\\cdot}T_{j}\\), and the maximum scoring span where \\(j\\geq i\\) is used as a prediction. The training objective is the sum of the log-likelihoods of the correct start and end positions. We fine-tune for 3 epochs with a learning rate of 5e-5 an"
+    },
+    {
+      "value": "\\(s_{\\tt null}=S{\\cdot}C+E{\\cdot}C\\)",
+      "context": "e probability space for the start and end answer span positions is extended to include the position of the [CLS] token. For prediction, we compare the score of the no-answer span: \\(s_{\\tt null}=S{\\cdot}C+E{\\cdot}C\\) to the score of the best non-null span \\(\\hat{s_{i,j}}\\) = \\({\\tt max}_{j\\geq i}S{\\cdot}T_{i}+E{\\cdot}T_{j}\\). We predict a non-null answer when \\(\\hat{s_{i,j}}&gt;s_{\\tt null}+\\t"
+    },
+    {
+      "value": "\\(\\hat{s_{i,j}}\\)",
+      "context": "to include the position of the [CLS] token. For prediction, we compare the score of the no-answer span: \\(s_{\\tt null}=S{\\cdot}C+E{\\cdot}C\\) to the score of the best non-null span \\(\\hat{s_{i,j}}\\) = \\({\\tt max}_{j\\geq i}S{\\cdot}T_{i}+E{\\cdot}T_{j}\\). We predict a non-null answer when \\(\\hat{s_{i,j}}&gt;s_{\\tt null}+\\tau\\), where the threshold \\(\\tau\\) is selected on the dev"
+    },
+    {
+      "value": "\\({\\tt max}_{j\\geq i}S{\\cdot}T_{i}+E{\\cdot}T_{j}\\)",
+      "context": "ion of the [CLS] token. For prediction, we compare the score of the no-answer span: \\(s_{\\tt null}=S{\\cdot}C+E{\\cdot}C\\) to the score of the best non-null span \\(\\hat{s_{i,j}}\\) = \\({\\tt max}_{j\\geq i}S{\\cdot}T_{i}+E{\\cdot}T_{j}\\). We predict a non-null answer when \\(\\hat{s_{i,j}}&gt;s_{\\tt null}+\\tau\\), where the threshold \\(\\tau\\) is selected on the dev set to maximize F1. We did not use TriviaQA data for"
+    },
+    {
+      "value": "\\(\\hat{s_{i,j}}&gt;s_{\\tt null}+\\tau\\)",
+      "context": "s_{\\tt null}=S{\\cdot}C+E{\\cdot}C\\) to the score of the best non-null span \\(\\hat{s_{i,j}}\\) = \\({\\tt max}_{j\\geq i}S{\\cdot}T_{i}+E{\\cdot}T_{j}\\). We predict a non-null answer when \\(\\hat{s_{i,j}}&gt;s_{\\tt null}+\\tau\\), where the threshold \\(\\tau\\) is selected on the dev set to maximize F1. We did not use TriviaQA data for this model. We fine-tuned for 2 epochs with a learning rate of 5e-5 and a"
+    },
+    {
+      "value": "\\(\\tau\\)",
+      "context": "non-null span \\(\\hat{s_{i,j}}\\) = \\({\\tt max}_{j\\geq i}S{\\cdot}T_{i}+E{\\cdot}T_{j}\\). We predict a non-null answer when \\(\\hat{s_{i,j}}&gt;s_{\\tt null}+\\tau\\), where the threshold \\(\\tau\\) is selected on the dev set to maximize F1. We did not use TriviaQA data for this model. We fine-tuned for 2 epochs with a learning rate of 5e-5 and a batch size of 48.</p>\n<p>The "
+    },
+    {
+      "value": "\\(C\\)",
+      "context": "iven sentence (sentence A) and a possible continuation (sentence B). The only task-specific parameters introduced is a vector whose dot product with the [CLS] token representation \\(C\\) denotes a score for each choice which is normalized with a softmax layer.</p>\n<p>We fine-tune the model for 3 epochs with a learning rate of 2e-5 and a batch size of 16. Results a"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "of 2e-5 and a batch size of 16. Results are presented in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S4.T4\">4</a>. BERT\\({}_{\\textsc{LARGE}}\\) outperforms the authors’ baseline ESIM+ELMo system by +27.1% and OpenAI GPT by 8.3%.</p>\n<figure>\n\n<figcaption>Table 4: SWAG Dev and Test accuracies.\n<sup>†</sup>Human performance"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": " importance of the deep bidirectionality of BERT by evaluating two pre-training objectives using exactly the same pre-training data, fine-tuning scheme, and hyperparameters as BERT\\({}_{\\textsc{BASE}}\\):</p>\n<p>No NSP: A bidirectional model which is trained using the “masked LM” (MLM) but without the “next sentence prediction” (NSP) task.\n<br>LTR &amp; No NSP: A left-context-only"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": " but using our larger training dataset, our input representation, and our fine-tuning scheme.</p>\n<figure>\n\n<figcaption>Table 5: Ablation over the pre-training tasks using the BERT\\({}_{\\textsc{BASE}}\\) architecture. “No NSP” is trained without the next sentence prediction task. “LTR &amp; No NSP” is trained as a left-to-right LM without the next sentence prediction, like OpenAI "
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": " A=2) with 235M parameters <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib2\">Al-Rfou et&#160;al. (2018)</a>. By contrast, BERT\\({}_{\\textsc{BASE}}\\) contains 110M parameters and BERT\\({}_{\\textsc{LARGE}}\\) contains 340M parameters.</p>\n<figure>\n\n<figcaption>Table 6:  Ablation over BERT model size. #L = the number of layers; #H"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "ofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib2\">Al-Rfou et&#160;al. (2018)</a>. By contrast, BERT\\({}_{\\textsc{BASE}}\\) contains 110M parameters and BERT\\({}_{\\textsc{LARGE}}\\) contains 340M parameters.</p>\n<figure>\n\n<figcaption>Table 6:  Ablation over BERT model size. #L = the number of layers; #H = hidden size; #A = number of attention heads. “LM (ppl)"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "he classification layer.</p>\n<p>Results are presented in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S5.T7\">7</a>. BERT\\({}_{\\textsc{LARGE}}\\) performs competitively with state-of-the-art methods. The best performing method concatenates the token representations from the top four hidden layers of the pre-trained Transfor"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "ttps://arxiv.org/html/1810.04805#bib.bib1\">Akbik et&#160;al. (2018)</a></td>\n<td>-</td>\n<td>93.1</td></tr>\n<tr>\n<td>Fine-tuning approach</td>\n<td></td>\n<td></td></tr>\n<tr>\n<td>BERT\\({}_{\\textsc{LARGE}}\\)</td>\n<td>96.6</td>\n<td>92.8</td></tr>\n<tr>\n<td>BERT\\({}_{\\textsc{BASE}}\\)</td>\n<td>96.4</td>\n<td>92.4</td></tr>\n<tr>\n<td>Feature-based approach (BERT\\({}_{\\textsc{BASE}}\\))</td>\n<"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": ">\n<td>-</td>\n<td>93.1</td></tr>\n<tr>\n<td>Fine-tuning approach</td>\n<td></td>\n<td></td></tr>\n<tr>\n<td>BERT\\({}_{\\textsc{LARGE}}\\)</td>\n<td>96.6</td>\n<td>92.8</td></tr>\n<tr>\n<td>BERT\\({}_{\\textsc{BASE}}\\)</td>\n<td>96.4</td>\n<td>92.4</td></tr>\n<tr>\n<td>Feature-based approach (BERT\\({}_{\\textsc{BASE}}\\))</td>\n<td></td>\n<td></td></tr>\n<tr>\n<td>Embeddings</td>\n<td>91.0</td>\n<td>-</td><"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "td>BERT\\({}_{\\textsc{LARGE}}\\)</td>\n<td>96.6</td>\n<td>92.8</td></tr>\n<tr>\n<td>BERT\\({}_{\\textsc{BASE}}\\)</td>\n<td>96.4</td>\n<td>92.4</td></tr>\n<tr>\n<td>Feature-based approach (BERT\\({}_{\\textsc{BASE}}\\))</td>\n<td></td>\n<td></td></tr>\n<tr>\n<td>Embeddings</td>\n<td>91.0</td>\n<td>-</td></tr>\n<tr>\n<td>Second-to-Last Hidden</td>\n<td>95.6</td>\n<td>-</td></tr>\n<tr>\n<td>Last Hidden</td>\n<"
+    },
+    {
+      "value": "\\(\\rightarrow\\)",
+      "context": "hich corresponding to hairy), our masking procedure\ncan be further illustrated by</p>\n<ul>\n<li>• \n<p>80% of the time: Replace the word with the [MASK] token, e.g., my dog is hairy \\(\\rightarrow\\) my dog is [MASK]</p></li>\n<li>• \n<p>10% of the time: Replace the word with a random word, e.g., my dog is hairy \\(\\rightarrow\\) my dog is apple</p></li>\n<li>• \n<p>10% of the time:"
+    },
+    {
+      "value": "\\(\\rightarrow\\)",
+      "context": "e word with the [MASK] token, e.g., my dog is hairy \\(\\rightarrow\\) my dog is [MASK]</p></li>\n<li>• \n<p>10% of the time: Replace the word with a random word, e.g., my dog is hairy \\(\\rightarrow\\) my dog is apple</p></li>\n<li>• \n<p>10% of the time: Keep the word unchanged, e.g., my dog is hairy \\(\\rightarrow\\) my dog is hairy. The purpose of this is to bias the representati"
+    },
+    {
+      "value": "\\(\\rightarrow\\)",
+      "context": "time: Replace the word with a random word, e.g., my dog is hairy \\(\\rightarrow\\) my dog is apple</p></li>\n<li>• \n<p>10% of the time: Keep the word unchanged, e.g., my dog is hairy \\(\\rightarrow\\) my dog is hairy. The purpose of this is to bias the representation towards the actual observed word.</p></li>\n</ul>\n\n<p>The advantage of this procedure is that the Transformer enc"
+    },
+    {
+      "value": "\\(\\displaystyle=\\text{\\tt{[CLS] the man went to [MASK] store [SEP]}}\\)",
+      "context": "tion>\n<h4>Next Sentence Prediction</h4>\n\n\n<p>The next sentence prediction task can be illustrated in the following examples.</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>Input </td>\n<td>\\(\\displaystyle=\\text{\\tt{[CLS] the man went to [MASK] store [SEP]}}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td></td>\n<td>       he bought a gallon [MASK] milk [SEP]</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>Label</td>\n<td>\\("
+    },
+    {
+      "value": "\\(\\displaystyle=\\text{\\tt{IsNext}}\\)",
+      "context": "\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td></td>\n<td>       he bought a gallon [MASK] milk [SEP]</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>Label</td>\n<td>\\(\\displaystyle=\\text{\\tt{IsNext}}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>Input </td>\n<td>\\(\\displaystyle=\\text{\\tt{[CLS] the man [MASK] to the store [SEP]}}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>"
+    },
+    {
+      "value": "\\(\\displaystyle=\\text{\\tt{[CLS] the man [MASK] to the store [SEP]}}\\)",
+      "context": "EP]</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>Label</td>\n<td>\\(\\displaystyle=\\text{\\tt{IsNext}}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>Input </td>\n<td>\\(\\displaystyle=\\text{\\tt{[CLS] the man [MASK] to the store [SEP]}}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td></td>\n<td>       penguin [MASK] are flight ##less birds [SEP]</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>Label</td"
+    },
+    {
+      "value": "\\(\\displaystyle=\\text{\\tt{NotNext}}\\)",
+      "context": "<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td></td>\n<td>       penguin [MASK] are flight ##less birds [SEP]</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>Label</td>\n<td>\\(\\displaystyle=\\text{\\tt{NotNext}}\\)</td>\n<td></td></tr></tbody>\n</table>\n\n</section>\n</section>\n<section>\n<h3>A.2 Pre-training Procedure</h3>\n\n<p>To generate each training input sequence, we sample two spans of text"
+    },
+    {
+      "value": "\\(\\leq\\)",
+      "context": " next sentence that follows A and 50% of the time it is a random sentence, which is done for the “next sentence prediction” task. They are sampled such that the combined length is \\(\\leq\\) 512 tokens. The LM masking is applied after WordPiece tokenization with a uniform masking rate of 15%, and no special consideration given to partial word pieces.</p>\n<p>We train w"
+    },
+    {
+      "value": "\\({\\beta}_{1}=0.9\\)",
+      "context": "(256 sequences * 512 tokens = 128,000 tokens/batch) for 1,000,000 steps, which is approximately 40 epochs over the 3.3 billion word corpus. We use Adam with learning rate of 1e-4, \\({\\beta}_{1}=0.9\\), \\({\\beta}_{2}=0.999\\), L2 weight decay of \\(0.01\\), learning rate warmup over the first 10,000 steps, and linear decay of the learning rate. We use a dropout probability of 0.1 o"
+    },
+    {
+      "value": "\\({\\beta}_{2}=0.999\\)",
+      "context": "tokens = 128,000 tokens/batch) for 1,000,000 steps, which is approximately 40 epochs over the 3.3 billion word corpus. We use Adam with learning rate of 1e-4, \\({\\beta}_{1}=0.9\\), \\({\\beta}_{2}=0.999\\), L2 weight decay of \\(0.01\\), learning rate warmup over the first 10,000 steps, and linear decay of the learning rate. We use a dropout probability of 0.1 on all layers. We use a "
+    },
+    {
+      "value": "\\(0.01\\)",
+      "context": "00 steps, which is approximately 40 epochs over the 3.3 billion word corpus. We use Adam with learning rate of 1e-4, \\({\\beta}_{1}=0.9\\), \\({\\beta}_{2}=0.999\\), L2 weight decay of \\(0.01\\), learning rate warmup over the first 10,000 steps, and linear decay of the learning rate. We use a dropout probability of 0.1 on all layers. We use a gelu activation <a rel=\"noope"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "han the standard relu, following OpenAI GPT. The training loss is the sum of the mean masked LM likelihood and the mean next sentence prediction likelihood.</p>\n<p>Training of BERT\\({}_{\\textsc{BASE}}\\) was performed on 4 Cloud TPUs in Pod configuration (16 TPU chips total).<sup>14</sup><sup>14</sup>\n              14\n              \n              \n              \n            https:"
+    },
+    {
+      "value": "\\({}_{\\textsc{LARGE}}\\)",
+      "context": "      \n              \n              \n            https://cloudplatform.googleblog.com/2018/06/Cloud-TPU-now-offers-preemptible-pricing-and-global-availability.html Training of BERT\\({}_{\\textsc{LARGE}}\\) was performed on 16 Cloud TPUs (64 TPU chips total). Each pre-training took 4 days to complete.</p>\n<p>Longer sequences are disproportionately expensive because attention is quadr"
+    },
+    {
+      "value": "\\(E\\)",
+      "context": "r, so a minimal number of parameters need to be learned from scratch. Among the tasks, (a) and (b) are sequence-level tasks while (c) and (d) are token-level tasks. In the figure, \\(E\\) represents the input embedding, \\(T_{i}\\) represents the contextual representation of token \\(i\\), [CLS] is the special symbol for classification output, and [SEP] is the special "
+    },
+    {
+      "value": "\\(T_{i}\\)",
+      "context": "eed to be learned from scratch. Among the tasks, (a) and (b) are sequence-level tasks while (c) and (d) are token-level tasks. In the figure, \\(E\\) represents the input embedding, \\(T_{i}\\) represents the contextual representation of token \\(i\\), [CLS] is the special symbol for classification output, and [SEP] is the special symbol to separate non-consecutive token s"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": " are sequence-level tasks while (c) and (d) are token-level tasks. In the figure, \\(E\\) represents the input embedding, \\(T_{i}\\) represents the contextual representation of token \\(i\\), [CLS] is the special symbol for classification output, and [SEP] is the special symbol to separate non-consecutive token sequences.</p>\n<figure>\n<figcaption>Figure 4: Illustratio"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "eferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#A3.F5\">5</a> presents MNLI Dev accuracy after fine-tuning from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-t"
+    },
+    {
+      "value": "\\(200\\)",
+      "context": "3.F5\">5</a> presents MNLI Dev accuracy after fine-tuning from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked "
+    },
+    {
+      "value": "\\(400\\)",
+      "context": "</a> presents MNLI Dev accuracy after fine-tuning from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT"
+    },
+    {
+      "value": "\\(600\\)",
+      "context": "esents MNLI Dev accuracy after fine-tuning from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\"
+    },
+    {
+      "value": "\\(800\\)",
+      "context": "MNLI Dev accuracy after fine-tuning from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{"
+    },
+    {
+      "value": "\\(1{,}000\\)",
+      "context": "v accuracy after fine-tuning from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (L"
+    },
+    {
+      "value": "\\(75\\)",
+      "context": "after fine-tuning from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to"
+    },
+    {
+      "value": "\\(76\\)",
+      "context": "fine-tuning from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right"
+    },
+    {
+      "value": "\\(77\\)",
+      "context": "uning from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<fig"
+    },
+    {
+      "value": "\\(78\\)",
+      "context": "from a checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaptio"
+    },
+    {
+      "value": "\\(79\\)",
+      "context": " checkpoint that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaption>Figu"
+    },
+    {
+      "value": "\\(80\\)",
+      "context": "point that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaption>Figure 5: "
+    },
+    {
+      "value": "\\(81\\)",
+      "context": "that has been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaption>Figure 5: Ablati"
+    },
+    {
+      "value": "\\(82\\)",
+      "context": "as been pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaption>Figure 5: Ablation ove"
+    },
+    {
+      "value": "\\(83\\)",
+      "context": "n pre-trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaption>Figure 5: Ablation over numb"
+    },
+    {
+      "value": "\\(84\\)",
+      "context": "trained for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaption>Figure 5: Ablation over number of "
+    },
+    {
+      "value": "\\(85\\)",
+      "context": "d for \\(k\\) steps. This allows us to answer the following questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaption>Figure 5: Ablation over number of traini"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": " questions:</p>\n<figure>\\(200\\)\\(400\\)\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaption>Figure 5: Ablation over number of training steps. This shows the MNLI accuracy after fine-tuning, starting from m"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "\\(600\\)\\(800\\)\\(1{,}000\\)\\(75\\)\\(76\\)\\(77\\)\\(78\\)\\(79\\)\\(80\\)\\(81\\)\\(82\\)\\(83\\)\\(84\\)\\(85\\)Pre-training Steps (Thousands)MNLI Dev AccuracyBERT\\({}_{\\textsc{BASE}}\\) (Masked LM)BERT\\({}_{\\textsc{BASE}}\\) (Left-to-Right)\n<figcaption>Figure 5: Ablation over number of training steps. This shows the MNLI accuracy after fine-tuning, starting from model parameters that have been pre-tra"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "-Right)\n<figcaption>Figure 5: Ablation over number of training steps. This shows the MNLI accuracy after fine-tuning, starting from model parameters that have been pre-trained for \\(k\\) steps. The x-axis is the value of \\(k\\).</figcaption>\n</figure>\n\n<ol>\n<li>1. \n<p>Question: Does BERT really need such a large amount of pre-training (128,000 words/batch * 1,000,0"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "ver number of training steps. This shows the MNLI accuracy after fine-tuning, starting from model parameters that have been pre-trained for \\(k\\) steps. The x-axis is the value of \\(k\\).</figcaption>\n</figure>\n\n<ol>\n<li>1. \n<p>Question: Does BERT really need such a large amount of pre-training (128,000 words/batch * 1,000,000 steps) to achieve high fine-tuning ac"
+    },
+    {
+      "value": "\\({}_{\\textsc{BASE}}\\)",
+      "context": "\n<li>1. \n<p>Question: Does BERT really need such a large amount of pre-training (128,000 words/batch * 1,000,000 steps) to achieve high fine-tuning accuracy? \n<br>Answer: Yes, BERT\\({}_{\\textsc{BASE}}\\) achieves almost 1.0% additional accuracy on MNLI when trained on 1M steps compared to 500k steps.</p></li>\n<li>2. \n<p>Question: Does MLM pre-training converge slower than LTR pre-"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>BERT’s model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib46\">Vaswani et&#160;al. (2017)</a> and released in the tensor2tensor library.<sup>1</sup><sup>1</sup>\n              1\n              \n              \n              \n            https://github.com/tensorflow/tensor2tensor Because the use of Transformers has become common and our implementation is almost identical to the original, we will omit an exhaustive background description of the model architecture and refer readers to <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib46\">Vaswani et&#160;al. (2017)</a> as well as excellent guides such as ‘‘The Annotated Transformer.’’<sup>2</sup><sup>2</sup>\n              2\n              \n              \n              \n            http://nlp.seas.harvard.edu/2018/04/03/atte"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>BERT’s model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib46\">Vaswani et&#160;al. (2017)</a> and released in the tensor2tensor library.<sup>1</sup><sup>1</sup>\n              1\n              \n              \n              \n            https://github.com/tensorflow/tensor2tensor Because the use of Transformers has become common and our implementation is almost identical to the original, we will omit an exhaustive background description of the model architecture and refer readers to <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib46\">Vaswani et&#160;al. (2017)</a> as well as excellent guides such as ‘‘The Annotated Transformer.’’<sup>2</sup><sup>2</sup>\n              2\n              \n              \n              \n            http://nlp.seas.harvard.edu/2018/04/03/atte"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>BERT’s model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib46\">Vaswani et&#160;al. (2017)</a> and released in the tensor2tensor library.<sup>1</sup><sup>1</sup>\n              1\n              \n              \n              \n            https://github.com/tensorflow/tensor2tensor Because the use of Transformers has become common and our implementation is almost identical to the original, we will omit an exhaustive background description of the model architecture and refer readers to <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib46\">Vaswani et&#160;al. (2017)</a> as well as excellent guides such as ‘‘The Annotated Transformer.’’<sup>2</sup><sup>2</sup>\n              2\n              \n              \n              \n            http://nlp.seas.harvard.edu/2018/04/03/atte"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>BERT’s model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib46\">Vaswani et&#160;al. (2017)</a> and released in the tensor2tensor library.<sup>1</sup><sup>1</sup>\n              1\n              \n              \n              \n            https://github.com/tensorflow/tensor2tensor Because the use of Transformers has become common and our implementation is almost identical to the original, we will omit an exhaustive background description of the model architecture and refer readers to <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib46\">Vaswani et&#160;al. (2017)</a> as well as excellent guides such as ‘‘The Annotated Transformer.’’<sup>2</sup><sup>2</sup>\n              2\n              \n              \n              \n            http://nlp.seas.harvard.edu/2018/04/03/atte"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>In this work, we denote the number of layers (i.e., Transformer blocks) as \\(L\\), the hidden size as \\(H\\), and the number of self-attention heads as \\(A\\).<sup>3</sup><sup>3</sup>\n              3\n              \n              \n              \n            In all cases we set the feed-forward/filter size to be \\(4H\\), i.e., 3072 for the \\(H=768\\) and 4096 for the \\(H=1024\\). We primarily report results on two model sizes: BERT\\({}_{\\textsc{BASE}}\\) (L=12, H=768, A=12, Total Parameters=110M) and BERT\\({}_{\\textsc{LARGE}}\\) (L=24, H=1024, A=16, Total Parameters=340M).</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>In this work, we denote the number of layers (i.e., Transformer blocks) as \\(L\\), the hidden size as \\(H\\), and the number of self-attention heads as \\(A\\).<sup>3</sup><sup>3</sup>\n              3\n              \n              \n              \n            In all cases we set the feed-forward/filter size to be \\(4H\\), i.e., 3072 for the \\(H=768\\) and 4096 for the \\(H=1024\\). We primarily report results on two model sizes: BERT\\({}_{\\textsc{BASE}}\\) (L=12, H=768, A=12, Total Parameters=110M) and BERT\\({}_{\\textsc{LARGE}}\\) (L=24, H=1024, A=16, Total Parameters=340M).</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>BERT\\({}_{\\textsc{BASE}}\\) was chosen to have the same model size as OpenAI GPT for comparison purposes. Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left.<sup>4</sup><sup>4</sup>\n              4\n              \n              \n              \n            We note that in the literature the bidirectional Transformer is often referred to as a “Transformer encoder” while the left-context-only version is referred to as a “Transformer decoder” since it can be used for text generation.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>BERT\\({}_{\\textsc{BASE}}\\) was chosen to have the same model size as OpenAI GPT for comparison purposes. Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left.<sup>4</sup><sup>4</sup>\n              4\n              \n              \n              \n            We note that in the literature the bidirectional Transformer is often referred to as a “Transformer encoder” while the left-context-only version is referred to as a “Transformer decoder” since it can be used for text generation.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<p>Many important downstream tasks such as Question Answering (QA) and Natural Language Inference (NLI) are based on understanding the relationship between two sentences, which is not directly captured by language modeling. In order to train a model that understands sentence relationships, we pre-train for a binarized next sentence prediction task that can be trivially generated from any monolingual corpus. Specifically, when choosing the sentences A and B for each pre-training example, 50% of the time B is the actual next sentence that follows A (labeled\nas IsNext), and 50% of the time it is a random sentence from the corpus\n(labeled as NotNext).\nAs we show in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S2.F1\">1</a>, \\(C\\) is used for next sentence prediction (NSP).<sup>5</sup><sup>5</sup>\n                5\n                \n                \n                \n              The final model achieves 97%-98% accuracy on NSP. Des"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<p>Many important downstream tasks such as Question Answering (QA) and Natural Language Inference (NLI) are based on understanding the relationship between two sentences, which is not directly captured by language modeling. In order to train a model that understands sentence relationships, we pre-train for a binarized next sentence prediction task that can be trivially generated from any monolingual corpus. Specifically, when choosing the sentences A and B for each pre-training example, 50% of the time B is the actual next sentence that follows A (labeled\nas IsNext), and 50% of the time it is a random sentence from the corpus\n(labeled as NotNext).\nAs we show in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S2.F1\">1</a>, \\(C\\) is used for next sentence prediction (NSP).<sup>5</sup><sup>5</sup>\n                5\n                \n                \n                \n              The final model achieves 97%-98% accuracy on NSP. Des"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<p>Many important downstream tasks such as Question Answering (QA) and Natural Language Inference (NLI) are based on understanding the relationship between two sentences, which is not directly captured by language modeling. In order to train a model that understands sentence relationships, we pre-train for a binarized next sentence prediction task that can be trivially generated from any monolingual corpus. Specifically, when choosing the sentences A and B for each pre-training example, 50% of the time B is the actual next sentence that follows A (labeled\nas IsNext), and 50% of the time it is a random sentence from the corpus\n(labeled as NotNext).\nAs we show in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S2.F1\">1</a>, \\(C\\) is used for next sentence prediction (NSP).<sup>5</sup><sup>5</sup>\n                5\n                \n                \n                \n              The final model achieves 97%-98% accuracy on NSP. Des"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<p>Many important downstream tasks such as Question Answering (QA) and Natural Language Inference (NLI) are based on understanding the relationship between two sentences, which is not directly captured by language modeling. In order to train a model that understands sentence relationships, we pre-train for a binarized next sentence prediction task that can be trivially generated from any monolingual corpus. Specifically, when choosing the sentences A and B for each pre-training example, 50% of the time B is the actual next sentence that follows A (labeled\nas IsNext), and 50% of the time it is a random sentence from the corpus\n(labeled as NotNext).\nAs we show in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S2.F1\">1</a>, \\(C\\) is used for next sentence prediction (NSP).<sup>5</sup><sup>5</sup>\n                5\n                \n                \n                \n              The final model achieves 97%-98% accuracy on NSP. Des"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<p>Compared to pre-training, fine-tuning is relatively inexpensive. All of the results in the paper can be replicated in at most 1 hour on a single Cloud TPU, or a few hours on a GPU, starting from the exact same pre-trained model.<sup>7</sup><sup>7</sup>\n              7\n              \n              \n              \n            For example, the BERT SQuAD model can be trained in around 30 minutes on a single Cloud TPU to achieve a Dev F1 score of 91.0%.\nWe describe the task-specific details in the corresponding subsections of Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S4\">4</a>.\nMore details can be found in Appendix&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#A1.SS5\">A.5</a>.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<p>Compared to pre-training, fine-tuning is relatively inexpensive. All of the results in the paper can be replicated in at most 1 hour on a single Cloud TPU, or a few hours on a GPU, starting from the exact same pre-trained model.<sup>7</sup><sup>7</sup>\n              7\n              \n              \n              \n            For example, the BERT SQuAD model can be trained in around 30 minutes on a single Cloud TPU to achieve a Dev F1 score of 91.0%.\nWe describe the task-specific details in the corresponding subsections of Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S4\">4</a>.\nMore details can be found in Appendix&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#A1.SS5\">A.5</a>.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "9",
+      "html": "<sup>9</sup>",
+      "context": "<figcaption>Table 1: GLUE Test results, scored by the evaluation server (<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://gluebenchmark.com/leaderboard\">https://gluebenchmark.com/leaderboard</a>). The number below each task denotes the number of training examples. The ‘‘Average’’ column is slightly different than the official GLUE score, since we exclude the problematic WNLI set.<sup>9</sup><sup>9</sup>\n              9\n              \n              \n              \n            See question 10 in <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://gluebenchmark.com/faq\">https://gluebenchmark.com/faq</a>.\nBERT and OpenAI GPT are single-model, single task. F1 scores are reported for QQP and MRPC, Spearman correlations are reported for STS-B, and accuracy scores are reported for\nthe other tasks. We exclude entries that use BERT as one of their components.</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "9",
+      "html": "<sup>9</sup>",
+      "context": "<figcaption>Table 1: GLUE Test results, scored by the evaluation server (<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://gluebenchmark.com/leaderboard\">https://gluebenchmark.com/leaderboard</a>). The number below each task denotes the number of training examples. The ‘‘Average’’ column is slightly different than the official GLUE score, since we exclude the problematic WNLI set.<sup>9</sup><sup>9</sup>\n              9\n              \n              \n              \n            See question 10 in <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://gluebenchmark.com/faq\">https://gluebenchmark.com/faq</a>.\nBERT and OpenAI GPT are single-model, single task. F1 scores are reported for QQP and MRPC, Spearman correlations are reported for STS-B, and accuracy scores are reported for\nthe other tasks. We exclude entries that use BERT as one of their components.</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "9",
+      "html": "<sup>9</sup>",
+      "context": "<section>\n<h3>3.2 Fine-tuning BERT</h3>\n\n<p>Fine-tuning is straightforward since the self-attention mechanism in the Transformer allows BERT to model many downstream tasks—whether they involve single text or text pairs—by swapping out the appropriate inputs and outputs.\nFor applications involving text pairs, a common pattern is to independently encode text pairs before applying bidirectional cross attention, such as&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib33\">Parikh et&#160;al. (2016)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib40\">Seo et&#160;al. (2017)</a>. BERT instead uses the self-attention mechanism to unify these two stages, as encoding\na concatenated text pair with self-attention effectively includes <em>bidirectional</em> cross attention between two sentences.</p>\n<p>For each task, we simply plug in the task-specific inputs and outputs into BERT and f"
+    },
+    {
+      "tag": "SUP",
+      "value": "9",
+      "html": "<sup>9</sup>",
+      "context": "<section>\n<h3>3.2 Fine-tuning BERT</h3>\n\n<p>Fine-tuning is straightforward since the self-attention mechanism in the Transformer allows BERT to model many downstream tasks—whether they involve single text or text pairs—by swapping out the appropriate inputs and outputs.\nFor applications involving text pairs, a common pattern is to independently encode text pairs before applying bidirectional cross attention, such as&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib33\">Parikh et&#160;al. (2016)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib40\">Seo et&#160;al. (2017)</a>. BERT instead uses the self-attention mechanism to unify these two stages, as encoding\na concatenated text pair with self-attention effectively includes <em>bidirectional</em> cross attention between two sentences.</p>\n<p>For each task, we simply plug in the task-specific inputs and outputs into BERT and f"
+    },
+    {
+      "tag": "SUP",
+      "value": "10",
+      "html": "<sup>10</sup>",
+      "context": "<p>We use a batch size of 32 and fine-tune for 3 epochs over the data for all GLUE tasks. For each task, we selected the best fine-tuning learning rate (among 5e-5, 4e-5, 3e-5, and 2e-5) on the Dev set. Additionally, for BERT\\({}_{\\textsc{LARGE}}\\) we found that fine-tuning was sometimes unstable on small datasets, so we ran several random restarts and selected the best model on the Dev set. With random restarts, we use the same pre-trained checkpoint but perform different fine-tuning data shuffling and classifier layer initialization.<sup>10</sup><sup>10</sup>\n              10\n              \n              \n              \n            The GLUE data set distribution does not include the Test labels, and we only made a single GLUE evaluation server submission for each of BERT\\({}_{\\textsc{BASE}}\\) and BERT\\({}_{\\textsc{LARGE}}\\).</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "10",
+      "html": "<sup>10</sup>",
+      "context": "<p>We use a batch size of 32 and fine-tune for 3 epochs over the data for all GLUE tasks. For each task, we selected the best fine-tuning learning rate (among 5e-5, 4e-5, 3e-5, and 2e-5) on the Dev set. Additionally, for BERT\\({}_{\\textsc{LARGE}}\\) we found that fine-tuning was sometimes unstable on small datasets, so we ran several random restarts and selected the best model on the Dev set. With random restarts, we use the same pre-trained checkpoint but perform different fine-tuning data shuffling and classifier layer initialization.<sup>10</sup><sup>10</sup>\n              10\n              \n              \n              \n            The GLUE data set distribution does not include the Test labels, and we only made a single GLUE evaluation server submission for each of BERT\\({}_{\\textsc{BASE}}\\) and BERT\\({}_{\\textsc{LARGE}}\\).</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "11",
+      "html": "<sup>11</sup>",
+      "context": "<p>Results are presented in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#footnote9\">9</a>. Both BERT\\({}_{\\textsc{BASE}}\\) and BERT\\({}_{\\textsc{LARGE}}\\) outperform all systems on all tasks by a substantial margin, obtaining 4.5% and 7.0% respective average accuracy improvement over the prior state of the art. Note that BERT\\({}_{\\textsc{BASE}}\\) and OpenAI GPT are nearly identical in terms of model architecture apart from the attention masking. For the largest and most widely reported GLUE task, MNLI, BERT obtains a 4.6% absolute accuracy improvement. On the official GLUE leaderboard<sup>11</sup><sup>11</sup>\n              11\n              \n              \n              \n            https://gluebenchmark.com/leaderboard,\nBERT\\({}_{\\textsc{LARGE}}\\) obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "11",
+      "html": "<sup>11</sup>",
+      "context": "<p>Results are presented in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#footnote9\">9</a>. Both BERT\\({}_{\\textsc{BASE}}\\) and BERT\\({}_{\\textsc{LARGE}}\\) outperform all systems on all tasks by a substantial margin, obtaining 4.5% and 7.0% respective average accuracy improvement over the prior state of the art. Note that BERT\\({}_{\\textsc{BASE}}\\) and OpenAI GPT are nearly identical in terms of model architecture apart from the attention masking. For the largest and most widely reported GLUE task, MNLI, BERT obtains a 4.6% absolute accuracy improvement. On the official GLUE leaderboard<sup>11</sup><sup>11</sup>\n              11\n              \n              \n              \n            https://gluebenchmark.com/leaderboard,\nBERT\\({}_{\\textsc{LARGE}}\\) obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "12",
+      "html": "<sup>12</sup>",
+      "context": "<p>Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S4.T2\">2</a> shows top leaderboard entries as well as results from top published systems&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib40\">Seo et&#160;al. (2017)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib11\">Clark and Gardner (2018)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib36\">Peters et&#160;al. (2018a)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib22\">Hu et&#160;al. (2018)</a>.\nThe top results from the SQuAD leaderboard do not have up-to-date public system descriptions available,<sup>12</sup><sup>12</sup>\n              12\n              \n              \n              \n            QANet is described in <a rel=\"noopener noreferrer nofollo"
+    },
+    {
+      "tag": "SUP",
+      "value": "12",
+      "html": "<sup>12</sup>",
+      "context": "<p>Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#S4.T2\">2</a> shows top leaderboard entries as well as results from top published systems&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib40\">Seo et&#160;al. (2017)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib11\">Clark and Gardner (2018)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib36\">Peters et&#160;al. (2018a)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib22\">Hu et&#160;al. (2018)</a>.\nThe top results from the SQuAD leaderboard do not have up-to-date public system descriptions available,<sup>12</sup><sup>12</sup>\n              12\n              \n              \n              \n            QANet is described in <a rel=\"noopener noreferrer nofollo"
+    },
+    {
+      "tag": "SUP",
+      "value": "13",
+      "html": "<sup>13</sup>",
+      "context": "<p>Our best performing system outperforms the top leaderboard system by +1.5 F1 in ensembling and +1.3 F1 as a single system. In fact, our single BERT model outperforms the top ensemble system in terms of F1 score. Without TriviaQA fine-tuning data, we only lose 0.1-0.4 F1, still outperforming all existing systems by a wide margin.<sup>13</sup><sup>13</sup>\n              13\n              \n              \n              \n            The TriviaQA data we used consists of paragraphs from TriviaQA-Wiki formed of the first 400 tokens in documents, that contain at least one of the provided possible answers.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "13",
+      "html": "<sup>13</sup>",
+      "context": "<p>Our best performing system outperforms the top leaderboard system by +1.5 F1 in ensembling and +1.3 F1 as a single system. In fact, our single BERT model outperforms the top ensemble system in terms of F1 score. Without TriviaQA fine-tuning data, we only lose 0.1-0.4 F1, still outperforming all existing systems by a wide margin.<sup>13</sup><sup>13</sup>\n              13\n              \n              \n              \n            The TriviaQA data we used consists of paragraphs from TriviaQA-Wiki formed of the first 400 tokens in documents, that contain at least one of the provided possible answers.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<figcaption>Table 4: SWAG Dev and Test accuracies.\n<sup>†</sup>Human performance is measured with 100 samples, as reported in the SWAG paper.</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "14",
+      "html": "<sup>14</sup>",
+      "context": "<p>Training of BERT\\({}_{\\textsc{BASE}}\\) was performed on 4 Cloud TPUs in Pod configuration (16 TPU chips total).<sup>14</sup><sup>14</sup>\n              14\n              \n              \n              \n            https://cloudplatform.googleblog.com/2018/06/Cloud-TPU-now-offers-preemptible-pricing-and-global-availability.html Training of BERT\\({}_{\\textsc{LARGE}}\\) was performed on 16 Cloud TPUs (64 TPU chips total). Each pre-training took 4 days to complete.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "14",
+      "html": "<sup>14</sup>",
+      "context": "<p>Training of BERT\\({}_{\\textsc{BASE}}\\) was performed on 4 Cloud TPUs in Pod configuration (16 TPU chips total).<sup>14</sup><sup>14</sup>\n              14\n              \n              \n              \n            https://cloudplatform.googleblog.com/2018/06/Cloud-TPU-now-offers-preemptible-pricing-and-global-availability.html Training of BERT\\({}_{\\textsc{LARGE}}\\) was performed on 16 Cloud TPUs (64 TPU chips total). Each pre-training took 4 days to complete.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "15",
+      "html": "<sup>15</sup>",
+      "context": "<p>Recognizing Textual Entailment is a binary entailment task similar to MNLI, but with much less training data&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib4\">Bentivogli et&#160;al. (2009)</a>.<sup>15</sup><sup>15</sup>\n                15\n                \n                \n                \n              Note that we only report single-task fine-tuning results in this paper. A multitask fine-tuning approach could potentially push\nthe performance even further. For example, we did observe substantial improvements on RTE from multi-task training with MNLI.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "15",
+      "html": "<sup>15</sup>",
+      "context": "<p>Recognizing Textual Entailment is a binary entailment task similar to MNLI, but with much less training data&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib4\">Bentivogli et&#160;al. (2009)</a>.<sup>15</sup><sup>15</sup>\n                15\n                \n                \n                \n              Note that we only report single-task fine-tuning results in this paper. A multitask fine-tuning approach could potentially push\nthe performance even further. For example, we did observe substantial improvements on RTE from multi-task training with MNLI.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "16",
+      "html": "<sup>16</sup>",
+      "context": "<p>Winograd NLI is a small natural language inference dataset <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib27\">Levesque et&#160;al. (2011)</a>. The GLUE webpage notes that there are issues with the construction of this dataset,&#160;<sup>16</sup><sup>16</sup>\n                16\n                \n                \n                \n              <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://gluebenchmark.com/faq\">https://gluebenchmark.com/faq</a> and every trained system that’s been submitted to GLUE has performed worse than the 65.1 baseline accuracy of predicting the majority class. We therefore exclude this set to be fair to OpenAI GPT. For our GLUE submission, we always predicted the majority class.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "16",
+      "html": "<sup>16</sup>",
+      "context": "<p>Winograd NLI is a small natural language inference dataset <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1810.04805#bib.bib27\">Levesque et&#160;al. (2011)</a>. The GLUE webpage notes that there are issues with the construction of this dataset,&#160;<sup>16</sup><sup>16</sup>\n                16\n                \n                \n                \n              <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://gluebenchmark.com/faq\">https://gluebenchmark.com/faq</a> and every trained system that’s been submitted to GLUE has performed worse than the 65.1 baseline accuracy of predicting the majority class. We therefore exclude this set to be fair to OpenAI GPT. For our GLUE submission, we always predicted the majority class.</p>"
+    }
+  ],
+  "headings": [
+    "1 Introduction",
+    "2 Related Work",
+    "2.1 Unsupervised Feature-based Approaches",
+    "2.2 Unsupervised Fine-tuning Approaches",
+    "2.3 Transfer Learning from Supervised Data",
+    "3 BERT",
+    "Model Architecture",
+    "Input/Output Representations",
+    "3.1 Pre-training BERT",
+    "Task #1: Masked LM",
+    "Task #2: Next Sentence Prediction (NSP)",
+    "3.2 Fine-tuning BERT",
+    "4 Experiments",
+    "4.1 GLUE",
+    "4.2 SQuAD v1.1",
+    "4.3 SQuAD v2.0",
+    "4.4 SWAG",
+    "5 Ablation Studies",
+    "5.1 Effect of Pre-training Tasks",
+    "5.2 Effect of Model Size",
+    "5.3 Feature-based Approach with BERT",
+    "6 Conclusion",
+    "References",
+    "Appendix A Additional Details for BERT",
+    "A.1 Illustration of the Pre-training Tasks",
+    "Masked LM and the Masking Procedure",
+    "Next Sentence Prediction",
+    "A.2 Pre-training Procedure",
+    "A.3 Fine-tuning Procedure",
+    "A.4 Comparison of BERT, ELMo ,and OpenAI GPT",
+    "A.5 Illustrations of Fine-tuning on Different Tasks",
+    "Appendix B Detailed Experimental Setup",
+    "B.1 Detailed Descriptions for the GLUE Benchmark Experiments.",
+    "MNLI",
+    "QQP",
+    "QNLI",
+    "SST-2",
+    "CoLA",
+    "STS-B",
+    "MRPC",
+    "RTE",
+    "WNLI",
+    "Appendix C Additional Ablation Studies",
+    "C.1 Effect of Number of Training Steps",
+    "C.2 Ablation for Different Masking Procedures"
+  ],
+  "images": []
+}

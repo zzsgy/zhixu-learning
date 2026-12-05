@@ -1,0 +1,56 @@
+31.2. CASCADE CONTROL                                                                                  2509
+
+    We may better compensate for these loads by installing a second temperature transmitter at the
+inlet duct of the dryer, with its own controller to adjust steam flow at the command of the primary
+controller:
+
+
+                                                                   TT
+                                                                   1a
+
+                            Wet feed in                   Dryer
+
+                                                                             Dry product
+                                                                                 out
+
+
+
+               Filter         Air                                                                PV
+
+                            blower                                TT                              TC
+                                                                                            SP
+                                                                  1b       Primary (master)
+                                                                                                  1a
+                                                                               controller
+                                                                                                 Out
+
+
+
+                                                    Out    TC
+                                                           1b     PV
+
+                        Steam                                SP
+                                                                Secondary (slave)
+                                                                  controller
+                                                                          remote setpoint
+
+
+
+    Now, if any of the loads related to incoming air flow or temperature vary, the secondary controller
+(TC-1b) will immediately sense the change in dryer inlet temperature and compensate by adjusting
+steam flow through the heat exchanger. Thus, the “slave” control loop (1b) helps stabilize the
+“master” control loop (1a) by reacting to load changes long before any effect might manifest at the
+dryer outlet.
+    A helpful way to think of this is to consider the slave controller as shielding the master
+controller from the loads previously mentioned (incoming air flow, ambient temperature, and steam
+temperature). Of course, these variables still act as loads to the slave controller, as it must
+continuously adjust the steam valve to compensate for changes in air flow, ambient air temperature,
+and steam temperature. However, so long as the slave controller does a good job of stabilizing the
+air temperature entering the dryer, the master controller will never “see” the effects of those load
+changes. Responsibility for incoming air temperature has been delegated to the slave controller, and
+as a result the master controller is conveniently isolated from the loads impacting that loop.
+    To re-emphasize an important point, one of the non-negotiable requirements for cascade control is
+that the secondary (slave) loop must be faster-responding than the primary (master) loop. Cascade
+control cannot function if this speed relationship is reversed. Temperature controller TC-1b is able
+to be a slave to controller TC-1a because the natural response time of the temperature at the dryer’s
+bottom is much shorter than at the dryer’s top with respect to any changes in steam valve position.

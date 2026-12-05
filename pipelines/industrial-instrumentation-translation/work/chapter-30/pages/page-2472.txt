@@ -1,0 +1,49 @@
+30.1. PROCESS CHARACTERISTICS                                                                                      2445
+
+   As an illustration of this point, the following circuit is incapable18 of self-oscillation. Its lone
+RC phase-shifting network cannot create the -180o phase shift necessary for the overall loop to have
+positive feedback and oscillate:
+
+                                                                 VCC
+
+                         This circuit cannot
+                              oscillate!
+
+                                                                                          Vout
+                              C
+
+
+                                  R
+
+
+
+
+    The RC phase-shift oscillator circuit design thus holds a very important lesson for us in PID
+loop tuning. It clearly illustrates how multiple orders of lag are a more significant obstacle to robust
+control than a single lag time of any magnitude. A purely first-order process will tolerate enormous
+amounts of controller gain without ever breaking into oscillations, because it lacks the phase shift
+necessary to self-oscillate. This means – barring any other condition limiting our use of high gain,
+such as process noise – we may use very aggressive proportional-only action (e.g. gain values of 20 or
+more) to achieve robust control on a first-order process19 . Multiple-order processes are less forgiving
+of high controller gains, because they are capable of generating enough phase shift to self-oscillate.
+
+
+
+
+   18 In its pure, theoretical form at least. In practice, even a single-lag circuit may oscillate given enough gain due
+
+to the unavoidable presence of parasitic capacitances and inductances in the wiring and components causing multiple
+orders of lag (and even some dead time). By the same token, even a “pure” first-order process will oscillate given
+enough controller gain due to unavoidable lags and dead times in the field instrumentation (especially the control
+valve). The point I am trying to make here is that there is more to the question of stability (or instability) than loop
+gain.
+   19 Truth be told, the same principle holds for purely integrating processes as well. A purely integrating process
+
+always exhibits a phase shift of −90o at any frequency, because that is the nature of integration in calculus. A purely
+first-order lag process will exhibit a phase shift anywhere from 0o to −90o depending on frequency, but never more
+lagging than −90o , which is not enough to turn negative feedback into positive feedback. In either case, so long as
+we don’t have process noise to deal with, we can increase the controller’s gain all the way to eleven. If that last
+sentence (a joke) does not make sense to you, be sure to watch the 1984 movie This is Spinal Tap as soon as possible.
+Seriously, I have used controller gains as high as 50 on low-noise, first-order processes such as furnace temperature
+control. With such high gain in the controller, response to setpoint and load changes is quite swift, and integral action
+is almost unnecessary because the offset is naturally so small.

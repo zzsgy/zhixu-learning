@@ -1,0 +1,45 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                 843
+
+Koyo “drum” instructions
+The drum instruction offered in Koyo PLCs is a model of simplicity itself. This instruction is
+practically self-explanatory, as shown in the following example:
+
+
+    Koyo CLICK PLC program
+
+        X001                                                                               Complete
+
+                                                 Drum (TimeBase:sec)
+                                                 Step Duration         1      2     3
+                                                   1       10
+                                                   2       15
+                                                   3       18
+                                                 Output      1=Y001
+                                                             2=Y002
+                                                             3=Y003
+                                                 New Step
+
+                                                 Current Step              DS1
+
+                                                 Elapsed Time              TD1
+
+
+
+
+    The three-by-three grid of squares represent steps in the sequence and bit states for each step.
+Rows represent steps, while columns represent output bits written by the drum instruction. In this
+particular example, a three-step sequence proceeds at the command of a single input (X001), and the
+drum instruction’s advance from one step to the next proceeds strictly on the basis of elapsed time
+(a time base orientation). When the input is active, the drum proceeds through its timed sequence.
+When the input is inactive, the drum halts wherever it left off, and resumes timing as soon as the
+input becomes active again.
+    Being based on time, each step in the drum instruction has a set time duration for completion.
+The first step in this particular example has a duration of 10 seconds, the second step 15 seconds,
+and the third step 18 seconds. At the first step, only output bit Y001 is set. In the second step, only
+output bit Y002 is set. In the third step, output bits Y002 and Y003 are set (1), while bit Y001 is
+reset (0). The colored versus uncolored boxes reveal which output bits are set and reset with each
+step. The current step number is held in memory register DS1, while the elapsed time (in seconds)
+is stored in timer register TD1. A “complete” bit is set at the conclusion of the three-step sequence.
+    Koyo drum instructions may be expanded to include more than three steps and more than three
+output bits, with each of those step times independently adjustable and each of the output bits
+arbitrarily assigned to any writable bit addresses in the PLC’s memory.

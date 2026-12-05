@@ -1,0 +1,23 @@
+842                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   Another practical application for a sequencer is to implement a Burner Management System
+(BMS), also called a flame safety system. Here, the sequencer manages the safe start-up of a
+combustion burner: beginning by “purging” the combustion chamber with fresh air to sweep out
+any residual fuel vapors, waiting for the command to light the fire, energizing a spark ignition system
+on command, and then continuously monitoring for presence of good flame and proper fuel supply
+pressure once the burner is lit.
+
+    In a general sense, the operation of a drum sequencer is that of a state machine: the output
+of the system depends on the condition of the machine’s internal state (the drum position), not
+just the conditions of the input signals. Digital computers are very adept at implementing state
+functions, and so the general function of a drum sequencer should be (and is) easy to implement in
+a PLC. Other PLC functions we have seen (“latches” and timers in particular) are similar, in that
+the PLC’s output at any given time is a function of both its present input condition(s) and its past
+input condition(s). Sequencing functions expand upon this concept to define a much larger number
+of possible states (“positions” of a “drum”), some of which may even be timed.
+    Unfortunately, despite the utility of drum sequence functions and their ease of implementation
+in digital form, there seems to be very little standardization between PLC manufacturers regarding
+sequencing instructions. Sadly, the IEC 61131-3 standard (at least at the time of this writing, in
+2009) does not specifically define a sequencing function suitable for Ladder Diagram programming.
+PLC manufacturers are left to invent sequencing instructions of their own design. What follows here
+is an exploration of some different sequencer instructions offered by PLC manufacturers.

@@ -1,0 +1,47 @@
+2494                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+30.6.1       Electrically simulating a process
+Thankfully, there is a relatively simple way to build your own “process” for PID tuning practice.
+First, you need to obtain an electronic single-loop PID controller40 and connect it to a resistor-
+capacitor network such as this:
+
+                         Single-loop
+                        PID controller
+
+                                          PV
+
+                                          SP
+                                          Out
+
+                         A
+                          /M
+
+
+
+                                                                 10 kΩ              10 kΩ
+
+                          Input      Output              250 Ω
+                                                                 1000 µF             1000 µF
+
+
+
+
+    The 250 Ω resistor converts the controller’s 4-20 mA signal into a 1-5 VDC signal, which then
+drives the passive integrator (lag) RC networks. The two stages of RC “lag” simulate a self-regulating
+process with a second-order lag and a steady-state gain of 1. The potentiometers establish the lag
+times for each stage, providing a convenient way to alter the process characteristics for more tuning
+practice. Feel free to extend the circuit with additional RC lag networks for even more delay (and
+an even harder-to-tune process!).
+    Since this simulated “process” is direct-acting (i.e. increasing manipulated variable signal results
+in an increasing process variable signal), the controller must be configured for reverse action (i.e.
+increasing process variable signal results in a decreasing manipulated variable signal) in order to
+achieve negative feedback. You are welcome to configure the controller for direct action just to see
+what the effects will be, but I assure you control will be impossible: the PV will saturate beyond
+100% or below 0% no matter how the PID values are set.
+  40 Many instrument manufacturers sell simple, single-loop controllers for reasonable prices, comparable to the price of
+
+a college textbook. You need to get one that accepts 1-5 VDC input signals and generates 4-20 mA output signals, and
+has a “manual” mode of operation in addition to automatic – these features are very important! Avoid controllers
+that can only accept thermocouple inputs, and/or only have time-proportioning (PWM) outputs. Additionally, I
+strongly recommend you take the time to experimentally learn the actions of proportional, integral, and derivative as
+outlined in section 29.16 beginning on page 2403 before you embark on any PID tuning exercises.

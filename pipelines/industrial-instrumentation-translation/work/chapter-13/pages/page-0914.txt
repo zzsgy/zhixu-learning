@@ -1,0 +1,44 @@
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                         887
+
+    Instead of deriving a single custom y = mx + b equation directly relating input (inches) to output
+(milliamps) for every instrument we encounter, we may use two simple and generic linear equations
+to do the calculation in two steps with “per unit” being the intermediate result. Expressed in general
+form, our linear equation is:
+
+                                             y = mx + b
+
+
+                                  Value = (Span)(Per unit) + LRV
+
+
+                              Value = (URV − LRV)(Per unit) + LRV
+    Thus, to find the per unit ratio we simply take the value given to us, subtract the LRV of its
+range, and divide by the span of its range. To find the corresponding value we take this per unit
+ratio, multiply by the span of the other range, and then add the LRV of the other range.
+
+
+    Example: Given a pressure transmitter with a measurement range of 150 to 400 PSI and a
+signal range of 4 to 20 milliamps, calculate the applied pressure corresponding to a signal of 10.6
+milliamps.
+    Solution: Take 10.6 milliamps and subtract the LRV (4 milliamps), then divide by the span (16
+milliamps) to arrive at 41.25% (0.4125 per unit). Take this number and multiply by the span of the
+pressure range (400 PSI − 150 PSI, or 250 PSI) and lastly add the LRV of the pressure range (150
+PSI) to arrive at a final answer of 253.125 PSI.
+
+
+    Example: Given a temperature transmitter with a measurement range of −88 degrees to +145
+degrees and a signal range of 4 to 20 milliamps, calculate the proper signal output at an applied
+temperature of +41 degrees.
+    Solution: Take 41 degrees and subtract the LRV (−88 degrees) which is the same as adding 88 to
+41, then divide by the span (145 degrees − (−88) degrees, or 233 degrees) to arrive at 55.36% (0.5536
+per unit). Take this number and multiply by the span of the current signal range (16 milliamps)
+and lastly add the LRV of the current signal range (4 milliamps) to arrive at a final answer of 12.86
+milliamps.
+
+
+    Example: Given a pH transmitter with a measurement range of 3 pH to 11 pH and a signal
+range of 4 to 20 milliamps, calculate the proper signal output at 9.32 pH.
+    Solution: Take 9.32 pH and subtract the LRV (3 pH), then divide by the span (11 pH − 3
+pH, or 8 pH) to arrive at 79% (0.79 per unit). Take this number and multiply by the span of the
+current signal range (16 milliamps) and lastly add the LRV of the current signal range (4 milliamps)
+to arrive at a final answer of 16.64 milliamps.

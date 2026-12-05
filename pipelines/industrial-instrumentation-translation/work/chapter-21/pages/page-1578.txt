@@ -1,0 +1,34 @@
+21.4. THERMOCOUPLES                                                                               1551
+
+21.4.7     Software compensation
+Previously, it was suggested that automatic compensation could be accomplished by intentionally
+inserting a temperature-dependent voltage source in series with the circuit, oriented in such a way
+as to oppose the reference junction’s voltage:
+
+                                Compensating for the effects of J2
+                             using a ‘‘reference junction compensation’’
+                              source to generate a counter-voltage
+
+                                                              Junction
+                                       Iron                      J2
+
+                                                                           Voltmeter
+                                                             Vrjc
+              Junction
+                 J1
+                                      Copper                             Copper
+
+
+                                     Vmeter = VJ1 − VJ2 + Vrjc
+    If the series voltage source Vrjc is exactly equal in magnitude to the reference junction’s voltage
+(VJ2 ), those two terms cancel out of the equation and lead to the voltmeter measuring only the
+voltage of the measurement junction J1 :
+
+                                          Vmeter = VJ1 + 0
+
+
+                                              Vmeter = VJ1
+    This technique is known as hardware compensation, and is employed in analog thermocouple
+temperature transmitter designs. Previously we saw an example of this called an ice point, the
+purpose of which was to electrically counter the reference junction voltage to render that junction’s
+voltage inconsequential as though that junction were immersed in a bath of ice-water.

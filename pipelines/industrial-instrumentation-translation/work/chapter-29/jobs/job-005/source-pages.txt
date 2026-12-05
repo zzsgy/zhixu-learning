@@ -1,0 +1,1627 @@
+=== SOURCE_PDF_PAGE 2418 ===
+29.14. PRACTICAL PID CONTROLLER FEATURES                                                          2391
+
+
+
+29.14.5      Security
+
+There is justifiable reason to prevent certain personnel from having access to certain parameters
+
+and configurations on PID controllers. Certainly, operations personnel need access to setpoint
+
+adjustments and automatic/manual mode controls, but it may be unwise to grant those same
+
+operators unlimited access to PID tuning constants and output limits. Similarly, instrument
+
+technicians may require access to a PID controller’s tuning parameters, but perhaps should be
+
+restricted from editing configuration programs maintained by the engineering staff.
+
+    Most digital PID controllers have some form of security access control, allowing for different
+
+levels of permission in altering PID controller parameters and configurations. Security may be crude
+
+(a hidden switch located on a printed circuit board, which only the maintenance personnel should
+
+know about), sophisticated (login names and passwords, like a multi-user computer system), or
+
+anything in between, depending on the level of development invested in the feature by the controller’s
+
+manufacturer.
+
+    An interesting solution to the problem of security in the days of analog control systems was
+
+the architecture of Foxboro’s SPEC 200 analog electronic control system. The controller displays,
+
+setpoint adjustments, and auto/manual mode controls were located on the control room panel where
+
+anyone could access them. All other adjustments (PID settings, alarm settings, limit settings) could
+
+be located in the nest area where all the analog circuit control cards resided. Since the “nest” racks
+
+could be physically located in a room separate from the control room, personnel access to the nest
+
+room served as access security to these system parameters.
+
+
+
+    At first, the concept of controller parameter security may seen distrustful and perhaps even
+
+insulting to those denied access, especially when the denied persons possess the necessary knowledge
+
+to understand the functions and consequences of those parameters. It is not uncommon for soft
+
+alarm values to be “locked out” from operator access despite the fact that operators understand
+
+very well the purpose and functions of these alarms. At some facilities, PID tuning is the exclusive
+
+domain of process engineers, with instrument technicians and operators alike barred from altering
+
+PID tuning constants even though some operators and many technicians may well understand PID
+
+controller tuning.
+
+    When considering security access, there is more to regard than just knowledge or ability. At
+
+a fundamental level, security is a task of limiting access commensurate with responsibility. In
+
+other words, security restrictions exist to exclude those not charged with particular responsibilities.
+
+Knowledge and ability are necessary conditions of responsibility (i.e. one cannot reasonably be held
+
+responsible for something beyond their knowledge or control), but they are not sufficient conditions
+
+of responsibility (i.e. knowing how to, and being able to perform a task does not confer responsibility
+
+for that task getting completed). An operator may very well understand how and why a soft alarm
+
+on a controller works, but the responsibility for altering the alarm value may reside with someone
+
+else whose job description it is to ensure the alarm values correspond to plant-wide policies.
+
+=== SOURCE_PDF_PAGE 2419 ===
+2392                                                          CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.15         Digital PID algorithms
+
+Instrument technicians should not have to concern themselves over the programming details internal
+
+to digital PID controllers. Ideally, a digital PID controller should simply perform the task of
+
+executing PID control with all the necessary features (setpoint tracking, output limiting, etc.)
+
+without the end-user having to know anything about those details. However, in my years of
+
+experience I have seen enough examples of poor PID implementation to warrant an explanatory
+
+section in this book, both so instrumentation professionals may recognize poor PID implementation
+
+when they see it, and also so those with the responsibility of designing PID algorithms may avoid
+
+some common mistakes.
+
+
+
+29.15.1       Introduction to pseudocode
+
+In order to show digital algorithms, I will use a form of notation called pseudocode: a text-
+
+based language instructing a digital computing device to implement step-by-step procedures.
+
+“Pseudocode” is written to be easily read and understood by human beings, yet similar enough
+
+in syntax and structure to real computer programming languages for a human programmer to be
+
+able to easily translate to a high-level programming language such as BASIC, C++, or Java. Since
+
+pseudocode is not a formal computer language, we may use it to very efficiently describe certain
+
+algorithms (procedures) without having to abide by strict “grammatical” rules as we would if writing
+
+in a formal language such as BASIC, C++, or Java.
+
+
+
+Program loops
+
+Each line of text in the following listing represents a command for the digital computer to follow,
+
+one by one, in order from top to bottom. The LOOP and ENDLOOP markers represent the boundaries
+
+of a program loop, where the same set of encapsulated commands are executed over and over again
+
+in cyclic fashion:
+
+
+
+    Pseudocode listing 47
+
+LOOP
+
+  PRINT ” H e l l o World ! ” // This l i n e p r i n t s t e x t t o t h e s c r e e n
+
+  OUTPUT a u d i b l e beep on t h e s p e a k e r // This l i n e b e e p s t h e s p e a k e r
+
+ENDLOOP
+
+
+
+
+
+   In this particular case, the result of this program’s execution is a continuous printing of the words
+
+“Hello World!” to the computer’s display with a single “beep” tone accompanying each printed line.
+
+The words following a double-slash (//) are called comments, and exist only to provide explanatory
+
+text for the human reader, not the computer. Admittedly, this example program would be both
+
+impractical and annoying to actually run in a computer, but it does serve to illustrate the basic
+
+concept of a program “loop” shown in pseudocode.
+
+   47 I have used a typesetting convention to help make my pseudocode easier for human beings to read: all formal
+
+
+
+commands appear in bold-faced blue type, while all comments appear in italicized red type. All other text appears as
+
+normal-faced black type. One should remember that the computer running any program cares not for how the text
+
+is typeset: all it cares is that the commands are properly used (i.e. no “grammatical” or “syntactical” errors).
+
+=== SOURCE_PDF_PAGE 2420 ===
+29.15. DIGITAL PID ALGORITHMS                                                                        2393
+
+
+
+Assigning values
+
+For another example of pseudocode, consider the following program. This code causes a variable (x)
+
+in the computer’s memory to alternate between two values of 0 and 2 indefinitely:
+
+
+
+   Pseudocode listing
+
+DECLARE x t o be an i n t e g e r v a r i a b l e
+
+SET x = 2 // I n i t i a l i z i n g t h e v a l u e o f x
+
+
+
+LOOP
+
+  // This SET command a l t e r n a t e s t h e v a l u e o f x w i t h each p a s s
+
+  SET x = 2 − x
+
+ENDLOOP
+
+
+
+
+
+    The first instruction in this listing declares the type of variable x will be. In this case, x will be
+
+an integer variable, which means it may only represent whole-number quantities and their negative
+
+counterparts – no other values (e.g. fractions, decimals) are possible. If we wished to limit the scope
+
+of x even further to represent just 0 or 1 (i.e. a single bit), we would have to declare it as a Boolean
+
+variable. If we required x to be able to represent fractional values as well, we would have to declare it
+
+as a floating-point variable. Variable declarations are important in computer programming because
+
+it instructs the computer how much space in its random-access memory to allocate to each variable,
+
+which necessarily limits the range of numbers each variable may represent.
+
+    The next instruction initializes x to a value of two. Like the declaration, this instruction need only
+
+happen once at the beginning of the program’s execution, and never again so long as the program
+
+continues to run. The single SET statement located between the LOOP and ENDLOOP markers, however,
+
+repeatedly executes as fast as the computer’s processor allows, causing x to rapidly alternate between
+
+the values of two and zero.
+
+    It should be noted that the “equals” sign (=) in computer programming often has a different
+
+meaning from that commonly implied in ordinary mathematics. When used in conjunction with the
+
+SET command, an “equals” sign assigns the value of the right-hand quantity to the left-hand variable.
+
+For example, the command SET x = 2 − x tells the computer to first calculate the quantity 2 − x
+
+and then set the variable x to this new value. It definitely does not mean to imply x is actually
+
+equal in value to 2 − x, which would be a mathematical contradiction. Thus, you should interpret
+
+the SET command to mean “set equal to . . .”
+
+=== SOURCE_PDF_PAGE 2421 ===
+2394                                                        CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+Testing values (conditional statements)
+
+If we mean to simply test for an equality between two quantities, we may use the same symbol (=)
+
+in the context of a different command, such as “IF”:
+
+
+
+   Pseudocode listing
+
+DECLARE x t o be an i n t e g e r v a r i a b l e
+
+
+
+LOOP
+
+
+
+   // ( o t h e r code m a n i p u l a t i n g t h e v a l u e o f x g o e s h e r e )
+
+
+
+  IF x = 5 THEN
+
+    PRINT ”The v a l u e o f t h e number i s 5”
+
+    OUTPUT a u d i b l e beep on t h e s p e a k e r
+
+  ENDIF
+
+ENDLOOP
+
+
+
+
+
+    This program repeatedly tests whether or not the variable x is equal to 5, printing a line of text
+
+and producing a “beep” on the computer’s speaker if that test evaluates as true. Here, the context
+
+of the IF command tells us the equals sign is a test for equality rather than a command to assign a
+
+new value to x. If the condition is met (x = 5) then all commands contained within the IF/ENDIF
+
+set are executed.
+
+    Some programming languages draw a more explicit distinction between the operations of equality
+
+test versus assignment by using different symbol combinations. In C and C++, for example, a single
+
+equals sign (=) represents assignment while a double set of equals signs (==) represents a test for
+
+equality. In Structured Text (ST) PLC programming, a single equals sign (=) represents a test
+
+for equality, while a colon plus equals sign (:=) represents assignment. The combination of an
+
+exclamation point and an equals sign (!=) represents “not equal to,” used as a test condition to
+
+check for inequality between two quantities.
+
+=== SOURCE_PDF_PAGE 2422 ===
+29.15. DIGITAL PID ALGORITHMS                                                                   2395
+
+
+
+Branching and functions
+
+A very important feature of any programming language is the ability for the path of execution to
+
+change (i.e. the program “flow” to branch in another direction) rather than take the exact same
+
+path every time. We saw shades of this with the IF statement in our previous example program:
+
+the computer would print some text and output a beep sound if the variable x happened to be equal
+
+to 5, but would completely skip the PRINT and OUTPUT commands if x happened to be any other
+
+value.
+
+   An elegant way to modularize a program into separate pieces involves writing portions of the
+
+program as separate functions which may be “called” as needed by the main program. Let us
+
+examine how to apply this concept to the following conditional program:
+
+
+
+   Pseudocode listing
+
+DECLARE x t o be an i n t e g e r v a r i a b l e
+
+
+
+LOOP
+
+
+
+   // ( o t h e r code m a n i p u l a t i n g t h e v a l u e o f x g o e s h e r e )
+
+
+
+  IF x = 5 THEN
+
+    PRINT ”The v a l u e o f         t h e number i s 5”
+
+    OUTPUT a u d i b l e beep        on t h e s p e a k e r
+
+  ELSEIF x = 7 THEN
+
+    PRINT ”The v a l u e o f         t h e number i s 7”
+
+    OUTPUT a u d i b l e beep        on t h e s p e a k e r
+
+  ELSEIF x = 11 THEN
+
+    PRINT ”The v a l u e o f         t h e number i s 11”
+
+    OUTPUT a u d i b l e beep        on t h e s p e a k e r
+
+  ENDIF
+
+ENDLOOP
+
+
+
+
+
+    This program takes action (printing and outputting beeps) if ever the variable x equals either 5,
+
+7, or 11, but not for any other values of x. The actions taken with each condition are quite similar:
+
+print the numerical value of x and output a single beep. In fact, one might argue this code is ugly
+
+because we have to keep repeating one of the commands verbatim: the OUTPUT command for each
+
+condition where we wish to computer to output a beep sound.
+
+=== SOURCE_PDF_PAGE 2423 ===
+2396                                                        CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    We may streamline this program by placing the PRINT and OUTPUT commands into their own
+
+separate “function” written outside the main loop, and then call that function whenever we need
+
+it. The boundaries of this function’s code are marked by the BEGIN and END labels shown near the
+
+bottom of the listing:
+
+
+
+   Pseudocode listing
+
+DECLARE n t o be an i n t e g e r v a r i a b l e
+
+DECLARE x t o be an i n t e g e r v a r i a b l e
+
+DECLARE PrintAndBeep t o be a f u n c t i o n
+
+
+
+LOOP
+
+
+
+   // ( o t h e r code m a n i p u l a t i n g t h e v a l u e o f x g o e s h e r e )
+
+
+
+  IF x = 5 OR x = 7 OR x = 11 THEN
+
+    CALL PrintAndBeep ( x )
+
+  ENDIF
+
+ENDLOOP
+
+
+
+
+
+BEGIN PrintAndBeep ( n )
+
+  PRINT ”The v a l u e o f t h e number i s ” ( n ) ” ! ”
+
+  OUTPUT a u d i b l e beep on t h e s p e a k e r
+
+  RETURN
+
+END PrintAndBeep
+
+
+
+
+
+    The main program loop is much shorter than before because the repetitive tasks of printing the
+
+value of x and outputting beep sounds has been moved to a separate function. In older computer
+
+languages, this was known as a subroutine, the concept being that flow through the main program
+
+(the “routine”) would branch to a separate sub-program (a “subroutine”) to do some specialized
+
+task and then return back to the main program when the sub-program was done with its task.
+
+    Note that the program execution flow never reaches the PrintAndBeep function unless x happens
+
+to equal 5, 7, or 11. If the value of x never matches any of those specific conditions, the program
+
+simply keeps looping between the LOOP and ENDLOOP markers.
+
+=== SOURCE_PDF_PAGE 2424 ===
+29.15. DIGITAL PID ALGORITHMS                                                                  2397
+
+
+
+    Note also how the value of x gets passed on to the PrintAndBeep function, then read inside
+
+that function under another variable name, n. This was not strictly necessary for the purpose of
+
+printing the value of x, since x is the only variable in the main program. However, the use of a
+
+separate (“local”) variable within the PrintAndBeep function enables us at some later date to use
+
+that function to act on other variables within the main program while avoiding conflict. Take this
+
+program for example:
+
+
+
+   Pseudocode listing
+
+DECLARE n t o be an i n t e g e r       variable
+
+DECLARE x t o be an i n t e g e r       variable
+
+DECLARE y t o be an i n t e g e r       variable
+
+DECLARE PrintAndBeep t o be             a function
+
+
+
+LOOP
+
+
+
+   // ( o t h e r code m a n i p u l a t i n g t h e v a l u e o f x and y g o e s h e r e )
+
+
+
+  IF x = 5 OR x = 7 OR x = 11 THEN
+
+    CALL PrintAndBeep ( x )
+
+  ENDIF
+
+  IF y = 0 OR y = 2 THEN
+
+    CALL PrintAndBeep ( y )
+
+  ENDIF
+
+ENDLOOP
+
+
+
+
+
+BEGIN PrintAndBeep ( n )
+
+  PRINT ”The v a l u e o f t h e number i s ” ( n ) ” ! ”
+
+  OUTPUT a u d i b l e beep on t h e s p e a k e r
+
+  RETURN
+
+END PrintAndBeep
+
+
+
+
+
+    Here, the PrintAndBeep function gets used to print certain values of x, then re-used to print
+
+certain values of y. If we had used x within the PrintAndBeep function instead of its own variable
+
+(n), the function would only be useful for printing the value of x. Being able to pass values to
+
+functions makes those functions more useful.
+
+
+
+    A final note on branching and functions: most computer languages allow a function to call itself
+
+if necessary. This concept is known as recursion in computer science.
+
+=== SOURCE_PDF_PAGE 2425 ===
+2398                                                CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.15.2     Position versus velocity algorithms
+
+The canonical “ideal” or “ISA” variety of PID equation takes the following form:
+
+                                                               
+
+                                               1             de
+
+                                                 Z
+
+                                m = Kp e +         e dt + τd
+
+                                              τi             dt
+
+Where,
+
+  m = Controller output
+
+  e = Error (SP − PV or PV − SP, depending on controller action being direct or reverse)
+
+  Kp = Controller gain
+
+  τi = Integral (reset) time constant
+
+  τd = Derivative (rate) time constant
+
+
+
+
+
+
+
+    The same equation may be written in terms of “gains” rather than “time constants” for the
+
+integral and derivative terms. This re-writing exhibits the advantage of consistency from the
+
+perspective of PID tuning, where each tuning constant has the same (increasing) effect as its
+
+numerical value grows larger:
+
+                                                             
+
+                                                           de
+
+                                               Z
+
+                               m = Kp e + Ki e dt + Kd
+
+                                                           dt
+
+Where,
+
+  m = Controller output
+
+  e = Error
+
+  Kp = Controller gain
+
+  Ki = Integral (reset) gain (repeats per unit time)
+
+  Kd = Derivative (rate) gain
+
+=== SOURCE_PDF_PAGE 2426 ===
+29.15. DIGITAL PID ALGORITHMS                                                                       2399
+
+
+
+    However the equation is written, there are two major ways in which it is commonly implemented
+
+in a digital computer. One way is the position algorithm, where the result of each pass through
+
+the program “loop” calculates the actual output value. If the final control element for the loop is a
+
+control valve, this value will be the position of that valve’s stem, hence the name position algorithm.
+
+The other way is the so-called velocity algorithm, where the result of each pass through the program
+
+“loop” calculates the amount the output value will change. Assuming a control valve for the final
+
+control element once again, the value calculated by this algorithm is the distance the valve stem will
+
+travel per scan of the program. In other words, the magnitude of this value describes how fast the
+
+valve stem will travel, hence the name velocity algorithm.
+
+    Mathematically, the distinction between the position and velocity algorithms is a matter of
+
+differentials: the position equation solves for the output value (m) directly while the velocity equation
+
+solves for small increments (differentials) of m, or dm.
+
+    A comparison of the position and velocity equations shows both the similarities and the
+
+differences:
+
+                                                         
+
+                                                      de
+
+                                        Z
+
+                      m = Kp e + Ki e dt + Kd                     Position equation
+
+                                                      dt
+
+
+
+                                                     d2 e
+
+                                                         
+
+                      dm = Kp de + Ki e dt + Kd                   Velocity equation
+
+                                                      dt
+
+    Of the two approaches to implementing PID control, the position algorithm makes the most
+
+intuitive sense and is the easiest to understand.
+
+
+
+    We will begin our exploration of both algorithms by examining their application to proportional-
+
+only control. This will be a simpler and “gentler” introduction than showing how to implement
+
+full PID control. The two respective proportional-only control equations we will consider are shown
+
+here:
+
+
+
+                     m = Kp e + Bias         Position equation for P-only control
+
+
+
+
+
+                       dm = Kp de          Velocity equation for P-only control
+
+    You will notice how a “bias” term is required in the position equation to keep track of the
+
+output’s “starting point” each time a new output value is calculated. No such term is required in
+
+the velocity equation, because the computer merely calculates how far the output moves from its
+
+last value rather than the output’s value from some absolute reference.
+
+=== SOURCE_PDF_PAGE 2427 ===
+2400                                                       CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   First, we will examine a simple pseudocode program for implementing the proportional-only
+
+equation in its “position” form:
+
+
+
+    Pseudocode listing for a “position algorithm” proportional-only controller
+
+DECLARE PV, SP , and Out t o be f l o a t i n g −p o i n t v a r i a b l e s
+
+DECLARE K p , Error , and B i a s t o be f l o a t i n g −p o i n t v a r i a b l e s
+
+DECLARE Action , and Mode t o be b o o l e a n v a r i a b l e s
+
+
+
+LOOP
+
+  SET PV = a n a l o g i n p u t c h a n n e l N // Update PV
+
+  SET K p = o p e r a t o r i n p u t c h a n n e l G a i n // From o p e r a t o r i n t e r f a c e
+
+
+
+   IF Action = 1 THEN
+
+     SET E r r o r = SP − PV                 // C a l c u l a t e e r r o r assuming r e v e r s e a c t i o n
+
+   ELSE THEN
+
+     SET E r r o r = PV − SP                 // C a l c u l a t e e r r o r assuming d i r e c t a c t i o n
+
+   ENDIF
+
+
+
+  IF Mode = 1 THEN                 // Automatic mode ( i f Mode = 1)
+
+    SET Out = K p ∗ E r r o r + B i a s
+
+    SET SP = o p e r a t o r i n p u t c h a n n e l S P      // From o p e r a t o r i n t e r f a c e
+
+  ELSE THEN                        // Manual mode ( i f Mode = 0)
+
+    SET Out = o p e r a t o r i n p u t c h a n n e l O u t // From o p e r a t o r i n t e r f a c e
+
+    SET SP = PV            // S e t p o i n t t r a c k i n g
+
+    SET B i a s = Out // Output t r a c k i n g
+
+  ENDIF
+
+ENDLOOP
+
+
+
+
+
+    The first SET instructions within the loop update the PV to whatever value is being measured
+
+by the computer’s analog input channel (channel N in this case), and the K p variable to whatever
+
+value is entered by the human operator through the use of a keypad, touch-screen interface, or
+
+networked computer. Next, a set of IF/THEN conditionals determines which way the error should
+
+be calculated: Error = SP − PV if the control action is “reverse” (Action = 1) and Error = PV −
+
+SP if the control action is “direct” (Action = 0).
+
+    The next set of conditional instructions determines what to do in automatic versus manual modes.
+
+In automatic mode (Mode = 1), the output value is calculated according to the position equation and
+
+the setpoint comes from a human operator’s input. In manual mode (Mode = 0), the output value
+
+is no longer calculated by an equation but rather is obtained from the human operator’s input, the
+
+setpoint is forced equal to the process variable, and the Bias value is continually made equal to the
+
+value of the output. Setting SP = PV provides the convenient feature of setpoint tracking, ensuring
+
+an initial error value of zero when the controller is switched back to automatic mode. Setting the
+
+Bias equal to the output provides the essential feature of output tracking, where the controller begins
+
+automatic operation at an output value precisely equal to the last manual-mode output value.
+
+=== SOURCE_PDF_PAGE 2428 ===
+29.15. DIGITAL PID ALGORITHMS                                                                             2401
+
+
+
+   Next, we will examine a simple pseudocode program for implementing the proportional-only
+
+equation in its “velocity” form:
+
+
+
+    Pseudocode listing for a “velocity algorithm” proportional-only controller
+
+DECLARE PV, SP , and Out t o be f l o a t i n g −p o i n t v a r i a b l e s
+
+DECLARE K p , Error , and l a s t E r r o r t o be f l o a t i n g −p o i n t v a r i a b l e s
+
+DECLARE Action , and Mode t o be b o o l e a n v a r i a b l e s
+
+
+
+LOOP
+
+  SET PV = a n a l o g i n p u t c h a n n e l N // Update PV
+
+  SET K p = o p e r a t o r i n p u t c h a n n e l G a i n // From o p e r a t o r i n t e r f a c e
+
+  SET l a s t E r r o r = E r r o r
+
+
+
+   IF Action = 1 THEN
+
+     SET E r r o r = SP − PV                // C a l c u l a t e e r r o r assuming r e v e r s e a c t i o n
+
+   ELSE THEN
+
+     SET E r r o r = PV − SP                // C a l c u l a t e e r r o r assuming d i r e c t a c t i o n
+
+   ENDIF
+
+
+
+  IF Mode = 1 THEN                 // Automatic mode ( i f Mode = 1)
+
+    SET Out = Out + ( K p ∗ ( E r r o r − l a s t E r r o r ) )
+
+    SET SP = o p e r a t o r i n p u t c h a n n e l S P    // From o p e r a t o r i n t e r f a c e
+
+  ELSE THEN                        // Manual mode ( i f Mode = 0)
+
+    SET Out = o p e r a t o r i n p u t c h a n n e l O u t // From o p e r a t o r i n t e r f a c e
+
+    SET SP = PV       // S e t p o i n t t r a c k i n g
+
+  ENDIF
+
+ENDLOOP
+
+
+
+
+
+    The code for the velocity algorithm is mostly identical to the code for the position algorithm,
+
+with just a few minor changes. The first difference we encounter in reading the code from top to
+
+bottom is that we calculate a new variable called “last Error” immediately prior to calculating a
+
+new value for Error. The reason for doing this is to provide a way to calculate the differential change
+
+in error (de) from scan to scan of the program. The variable “last Error” remembers the value of
+
+Error during the previous scan of the program. Thus, the expression “Error − last Error” is equal
+
+to the amount the error has changed from last scan to the present scan.
+
+    When the time comes to calculate the output value in automatic mode, we see the SET command
+
+calculating the change in output (K p multiplied by the change in error), then adding this change
+
+in output to the existing output value to calculate a new output value. This is how the program
+
+translates calculated output increments into an actual output value to drive a final control element.
+
+The mathematical expression “K p * (Error − last Error)” defines the incremental change in output
+
+value, and this increment is then added to the current output value to generate a new output value.
+
+
+
+   From a human operator’s point of view, the position algorithm and the velocity algorithm are
+
+identical with one exception: how each controller reacts to a sudden change in gain (K p). To
+
+understand this difference, let us perform a “thought experiment” where we imagine a condition of
+
+=== SOURCE_PDF_PAGE 2429 ===
+2402                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+constant error between PV and SP. Suppose the controller is operating in automatic mode, with a
+
+setpoint of 60% and a (steady) process variable value of 57%. We should not be surprised that a
+
+constant error might exist for a proportional-only controller, since we should be well aware of the
+
+phenomenon of proportional-only offset.
+
+    How will this controller react if the gain is suddenly increased in value while operating in
+
+automatic mode? If the controller executes the position algorithm, the result of a sudden gain
+
+change will be a sudden change in its output value, since output is a direct function of error and
+
+gain. However, if the controller executes the velocity algorithm, the result of a sudden gain change
+
+will be no change to the output at all, so long as the error remains constant. Only when the error
+
+begins to change will there be any noticeable difference in the controller’s behavior compared to how
+
+it acted before the gain change. This is because the velocity algorithm is a function of gain and
+
+change in error, not error directly.
+
+    Comparing the two responses, the velocity algorithm’s response to changes in gain is regarded
+
+as “better-mannered” than the position algorithm’s response to changes in gain. When tuning a
+
+controller, we would rather not have the controller’s output suddenly jump in response to simple gain
+
+changes48 , and so the velocity algorithm is generally preferred. If we allow the gain of the algorithm
+
+to be set by another process variable49 , the need for “stable” gain-change behavior becomes even
+
+more important.
+
+
+
+
+
+
+
+
+
+  48 It should be noted that this is precisely what happens when you change the gain in a pneumatic or an analog
+
+
+
+electronic controller, since all analog PID controllers implement the “position” equation. Although the choice between
+
+“position” and “velocity” algorithms in a digital controller is arbitrary, it is much easier to build an analog mechanism
+
+or circuit implementing the position algorithm than it is to build an analog “velocity” controller.
+
+  49 We call this an adaptive gain control system.
+
+=== SOURCE_PDF_PAGE 2430 ===
+29.16. NOTE TO STUDENTS                                                                                         2403
+
+
+
+29.16         Note to students
+
+PID control can be a frustrating subject for many students, even those with previous knowledge of
+
+calculus. At times it can seem like an impossibly abstract concept to master.
+
+    Thankfully, there is a relatively simple way to make PID control more “real,” and that is hands-on
+
+experience with a real PID controller. I advise you acquire an electronic single-loop PID controller50
+
+and set it up with an adjustable DC power supply and milliammeter as such:
+
+
+
+                                                         Single-loop
+
+                                                        PID controller
+
+
+
+                                                                                                       mA
+
+                                                                          PV
+
+
+
+                                                                                       V                   A
+
+                                                                          SP
+
+                                                                          Out
+
+                                                                                       V                   A
+
+                                                                                               OFF
+
+                                                         A
+
+                                                          /M
+
+                Adjustable DC                                                              A         COM
+
+                 power supply
+
+
+
+
+
+
+
+                                           wires
+
+                                                          Input      Output
+
+
+
+
+
+            (Keep between 1 and 5 volts)
+
+
+
+    Most electronic controllers input a 1 to 5 VDC signal for the process variable (often with a 250
+
+ohm resistor connected across the input terminals to generate a 1-5 VDC drop from a 4-20 mA
+
+current signal, which you will not need here). By adjusting the DC power supply between 1 and 5
+
+volts DC, you will simulate a transmitter signal to the controller’s input between 0% and 100%.
+
+    The milliammeter reads current output by the controller, 4 mA representing a 0% output signal
+
+and 20 mA representing a 100% output signal. With the power supply and milliammeter both
+
+connected to the appropriate terminals on the controller, you are all set to simulate input conditions
+
+and watch the controller’s output response.
+
+    This arrangement does not simulate a process, and so there will be no feedback for you to observe.
+
+The purpose of this setup is to simply learn how the controller is supposed to respond to different
+
+PV and SP conditions, so that you may gain an intuitive “feel” for the PID algorithm to supplement
+
+your theoretical understanding of it. Experimentation with a real process (or even a simulated
+
+process) comes later (see section 30.6 beginning on page 2493).
+
+
+
+  50 Many instrument manufacturers sell simple, single-loop controllers for reasonable prices, comparable to the price
+
+
+
+of a college textbook. You need to get one that accepts 1-5 VDC input signals and generates 4-20 mA output signals,
+
+and has a “manual” mode of operation in addition to automatic – these features are very important! Avoid controllers
+
+that can only accept thermocouple inputs, and/or only have time-proportioning (PWM) outputs.
+
+=== SOURCE_PDF_PAGE 2431 ===
+2404                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   Once you have all components connected, you should check to see that everything works:
+
+   • Set power supply to 1, 3, and then 5 volts DC. The controller’s PV display should read 0%,
+
+     50%, and 100%, respectively. The PV display should follow closely to the power supply voltage
+
+     signal over time. If the display seems to “lag” behind the power supply adjustment, then it
+
+     means the controller has damping configured for the input signal. You should keep the damping
+
+     set to the minimum possible value, so the controller is as responsive as it can be.
+
+   • Put the controller in manual mode and set the output to 0%, 50%, and then 100%. The
+
+     milliammeter should register 4 mA, 12 mA, and 20 mA, respectively.
+
+    After checking these basic functions, you may proceed to do the following experiments. For each
+
+experiment, I recommend setting the PV input signal to 3 volts DC (50%), and manually setting
+
+the output to 50% (12 mA on the milliammeter). When you are ready to test the P,I,D responses
+
+of the controller, place the controller into automatic mode and then observe the results.
+
+
+
+29.16.1     Proportional-only control action
+
+  1. Set the controller PV input to 50% (3 volts) and the output value to 50% in manual mode.
+
+  2. Configure the controller for reverse action (this is typically the default setting).
+
+  3. Configure the PID settings for proportional action only. This may be done by setting the gain
+
+     equal to 1 (P.B. = 100%), the integral setting to zero repeats per minute (maximum minutes
+
+     per repeat), and the derivative setting to zero minutes. Some controllers have the ability to
+
+     switch to a “proportional-only” algorithm – if your controller has that ability, this is the best
+
+     way to get set up for this exercise.
+
+  4. Switch the controller mode to “automatic.”
+
+  5. Adjust the PV signal to 75% (4 volts) and observe the output. How far does the output
+
+     signal move from its starting value of 50%? How does the magnitude of this step relate to the
+
+     magnitude of the PV step? Does the output signal drift or does it remain the same when you
+
+     stop changing the PV signal?
+
+  6. Adjust the PV signal to 25% (2 volts) and observe the output. How far does the output
+
+     signal move from its starting value of 50%? How does the magnitude of this step relate to the
+
+     magnitude of the PV step? Does the output signal drift or does it remain the same when you
+
+     stop changing the PV signal?
+
+  7. Change the controller’s gain setting to some different value and repeat the previous two steps.
+
+     How does the output step magnitude relate to the input step-changes in each case? Do you
+
+     see the relationship between controller gain and how the output responds to changes in the
+
+     input?
+
+  8. Smoothly vary the input signal back and forth between 0% and 100% (1 and 5 volts). How does
+
+     the output respond when you do this? Try changing the gain setting again and re-checking.
+
+  9. Switch the controller’s action from reverse to direct, then repeat the previous step. How does
+
+     the output respond now?
+
+=== SOURCE_PDF_PAGE 2432 ===
+29.16. NOTE TO STUDENTS                                                                              2405
+
+
+
+29.16.2     Integral-only control action
+
+  1. Set the controller PV input to 50% (3 volts) and the output value to 50% in manual mode.
+
+
+
+  2. Configure the controller for reverse action (this is typically the default setting).
+
+
+
+  3. Configure the PID settings for integral action only. If the controller has an “I-only” mode,
+
+     this is the best way to get set up for this exercise. If there is no way to completely turn off
+
+     proportional action, then I recommend setting the gain value to the minimum non-zero value
+
+     allowed, and setting the integral constant to an aggressive value (many repeats per minute,
+
+     or fractions of a minute per repeat). If your controller does have an integral-only option,
+
+     I recommend setting the integral time constant at 1 minute. Set derivative action at zero
+
+     minutes.
+
+
+
+  4. Switch the controller mode to “automatic.”
+
+
+
+  5. Adjust the PV signal to 75% (4 volts) and observe the output. Which way does the output
+
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+
+     the PV signal? How does this action compare with the proportional-only test?
+
+
+
+  6. Adjust the PV signal to 25% (2 volts) and observe the output. Which way does the output
+
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+
+     the PV signal? How does this action compare with the proportional-only test?
+
+
+
+  7. Change the controller’s integral setting to some different value and repeat the previous two
+
+     steps. How does the rate of output ramping relate to the input step-changes in each case? Do
+
+     you see the relationship between the integral time constant and how the output responds to
+
+     changes in the input?
+
+
+
+  8. Smoothly vary the input signal back and forth between 0% and 100% (1 and 5 volts). How does
+
+     the output respond when you do this? Try changing the integral setting again and re-checking.
+
+
+
+  9. Where must you adjust the input signal to get the output to stop moving? When the output
+
+     finally does settle, is its value consistent (i.e. does it always settle at the same value, or can it
+
+     settle at different values)?
+
+
+
+ 10. Switch the controller’s action from reverse to direct, then repeat the previous two steps. How
+
+     does the output respond now?
+
+=== SOURCE_PDF_PAGE 2433 ===
+2406                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.16.3     Proportional plus integral control action
+
+  1. Set the controller PV input to 50% (3 volts) and the output value to 50% in manual mode.
+
+
+
+  2. Configure the controller for reverse action (this is typically the default setting).
+
+
+
+  3. Configure the PID settings with a proportional (gain) value of 1 (P.B. = 100%) and an integral
+
+     value of 1 repeat per minute (or 1 minute per repeat). Set derivative action at zero minutes.
+
+
+
+  4. Switch the controller mode to “automatic.”
+
+
+
+  5. Adjust the PV signal to 75% (4 volts) and observe the output. Which way does the output
+
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+
+     the PV signal? How does this action compare with the proportional-only test and with the
+
+     integral-only test?
+
+
+
+  6. Adjust the PV signal to 25% (2 volts) and observe the output. Which way does the output
+
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+
+     the PV signal? How does this action compare with the proportional-only test and with the
+
+     integral-only test?
+
+
+
+  7. Change the controller’s gain setting to some different value and repeat the previous two steps.
+
+     Can you tell which aspect of the output signal’s response is due to proportional action and
+
+     which aspect is due to integral action?
+
+  8. Change the controller’s integral setting to some different value and repeat those same two
+
+     steps. Can you tell which aspect of the output signal’s response is due to proportional action
+
+     and which aspect is due to integral action?
+
+
+
+  9. Smoothly vary the input signal back and forth between 0% and 100% (1 and 5 volts). How
+
+     does the output respond when you do this? Try changing the gain and/or integral settings
+
+     again and re-checking.
+
+
+
+ 10. Switch the controller’s action from reverse to direct, then repeat the previous two steps. How
+
+     does the output respond now?
+
+=== SOURCE_PDF_PAGE 2434 ===
+29.16. NOTE TO STUDENTS                                                                        2407
+
+
+
+29.16.4     Proportional plus derivative control action
+
+  1. Set the controller PV input to 50% (3 volts) and the output value to 50% in manual mode.
+
+
+
+  2. Configure the controller for reverse action (this is typically the default setting).
+
+
+
+  3. Configure the PID settings with a proportional (gain) value of 1 (P.B. = 100%) and a derivative
+
+     value of 1 minute. Set integral action at zero repeats per minute (maximum number of minutes
+
+     per repeat).
+
+
+
+  4. Switch the controller mode to “automatic.”
+
+
+
+  5. Adjust the PV signal to 75% (4 volts) and observe the output. Which way does the output
+
+     signal move? How does the output signal value compare while you are adjusting the input
+
+     voltage versus after you reach 4 volts and take your hand off the adjustment knob? How does
+
+     this action compare with the proportional-only test?
+
+
+
+  6. Adjust the PV signal to 25% (2 volts) and observe the output. Which way does the output
+
+     signal move? How does the output signal value compare while you are adjusting the input
+
+     voltage versus after you reach 4 volts and take your hand off the adjustment knob? How does
+
+     this action compare with the proportional-only test?
+
+
+
+  7. Change the controller’s gain setting to some different value and repeat the previous two steps.
+
+     Can you tell which aspect of the output signal’s response is due to proportional action and
+
+     which aspect is due to derivative action?
+
+
+
+  8. Change the controller’s derivative setting to some different value and repeat those same two
+
+     steps. Can you tell which aspect of the output signal’s response is due to proportional action
+
+     and which aspect is due to derivative action?
+
+  9. Smoothly vary the input signal back and forth between 0% and 100% (1 and 5 volts). How
+
+     does the output respond when you do this? Try changing the derivative setting again and
+
+     re-checking.
+
+
+
+ 10. Switch the controller’s action from reverse to direct, then repeat the previous two steps. How
+
+     does the output respond now?
+
+=== SOURCE_PDF_PAGE 2435 ===
+2408                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.16.5     Full PID control action
+
+  1. Set the controller PV input to 50% (3 volts) and the output value to 50% in manual mode.
+
+
+
+  2. Configure the controller for reverse action (this is typically the default setting).
+
+
+
+  3. Configure the PID settings with a proportional (gain) value of 1 (P.B. = 100%), an integral
+
+     value of 1 repeat per minute (or 1 minute per repeat), and a derivative action of 1 minute.
+
+
+
+  4. Switch the controller mode to “automatic.”
+
+
+
+  5. Adjust the PV signal to 75% (4 volts) and observe the output. Which way does the output
+
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+
+     the PV signal? How does magnitude of the output signal compare while you are changing the
+
+     input voltage, versus when the input signal is steady?
+
+
+
+  6. Adjust the PV signal to 25% (2 volts) and observe the output. Which way does the output
+
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+
+     the PV signal? How does magnitude of the output signal compare while you are changing the
+
+     input voltage, versus when the input signal is steady?
+
+
+
+  7. Change the controller’s gain setting to some different value and repeat the previous two steps.
+
+     Can you tell which aspect of the output signal’s response is due to proportional action, which
+
+     aspect is due to integral action, and which aspect is due to derivative action?
+
+  8. Change the controller’s integral setting to some different value and repeat the same two steps.
+
+     Can you tell which aspect of the output signal’s response is due to proportional action, which
+
+     aspect is due to integral action, and which aspect is due to derivative action?
+
+
+
+  9. Change the controller’s derivative setting to some different value and repeat the same two
+
+     steps. Can you tell which aspect of the output signal’s response is due to proportional action,
+
+     which aspect is due to integral action, and which aspect is due to derivative action?
+
+
+
+ 10. Smoothly vary the input signal back and forth between 0% and 100% (1 and 5 volts). How
+
+     does the output respond when you do this? Try changing the gain, integral, and/or derivative
+
+     settings again and re-checking.
+
+
+
+ 11. Switch the controller’s action from reverse to direct, then repeat the previous two steps. How
+
+     does the output respond now?
+
+=== SOURCE_PDF_PAGE 2436 ===
+29.17. REVIEW OF FUNDAMENTAL PRINCIPLES                                                          2409
+
+
+
+29.17       Review of fundamental principles
+
+Shown here is a partial listing of principles applied in the subject matter of this chapter, given for
+
+the purpose of expanding the reader’s view of this chapter’s concepts and of their general inter-
+
+relationships with concepts elsewhere in the book. Your abilities as a problem-solver and as a
+
+life-long learner will be greatly enhanced by mastering the applications of these principles to a wide
+
+variety of topics, the more varied the better.
+
+
+
+   • Linear equations: any function represented by a straight line on a graph may be represented
+
+     symbolically by the slope-intercept formula y = mx + b. Relevant to proportional control
+
+     algorithms.
+
+
+
+   • Zero shift: any shift in the offset of an instrument is fundamentally additive, being represented
+
+     by the “intercept” (b) variable of the slope-intercept linear formula y = mx + b. Relevant to
+
+     controller tuning: adjusting the “bias” of a loop controller always adds to or subtracts from
+
+     its output signal.
+
+
+
+   • Span shift: any shift in the gain of an instrument is fundamentally multiplicative, being
+
+     represented by the “slope” (m) variable of the slope-intercept linear formula y = mx + b.
+
+     Relevant to controller tuning: adjusting the “gain” of a loop controller always multiplies or
+
+     divides the response of its output for a given input change.
+
+
+
+   • Negative feedback: when the output of a system is degeneratively fed back to the input of
+
+     that same system, the result is decreased (overall) gain and greater stability. Relevant to loop
+
+     controller action: in order for a control system to be stable, the feedback must be negative.
+
+
+
+   • Self-balancing pneumatic mechanisms: all self-balancing pneumatic instruments work
+
+     on the principle of negative feedback maintaining a nearly constant baffle-nozzle gap. Force-
+
+     balance mechanisms maintain this constant gap by balancing force against force with negligible
+
+     motion, like a tug-of-war. Motion-balance mechanisms maintain this constant gap by balancing
+
+     one motion with another motion, like two dancers moving in unison.
+
+
+
+   • Self-balancing opamp circuits: all self-balancing operational amplifier circuits work on
+
+     the principle of negative feedback maintaining a nearly zero differential input voltage to the
+
+     opamp. Making the “simplifying assumption” that the opamp’s differential input voltage is
+
+     exactly zero assists in circuit analysis, as does the assumption that the input terminals draw
+
+     negligible current.
+
+
+
+   • Amplification: the control of a relatively large signal by a relatively small signal. Relevant
+
+     to the role of loop controllers exerting influence over a process variable at the command of a
+
+     measurement signal. In behaving as amplifiers, loop controllers may oscillate if certain criteria
+
+     are met.
+
+
+
+   • Barkhausen criterion: is overall loop gain is unity (1) or greater, and phase shift is 360o ,
+
+     the loop will sustain oscillations. Relevant to control system stability, explaining why the loop
+
+     will “cycle” (oscillate) if gain is too high.
+
+
+
+   • Time constant: (τ ), defined as the amount of time it takes a system to change 63.2% of the
+
+     way from where it began to where it will eventually stabilize. The system will be within 1%
+
+=== SOURCE_PDF_PAGE 2437 ===
+2410                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+       of its final value after 5 time constants’ worth of time has passed (5τ ). Relevant to process
+
+       control loops, where natural lags contribute to time constants, usually of multiple order.
+
+
+
+
+
+
+
+References
+
+“FOUNDATION Fieldbus”, document L454 EN, Samson AG, Frankfurt, Germany, 2000.
+
+
+
+“Identification and Description of Instrumentation, Control, Safety, and Information Systems and
+
+Components Implemented in Nuclear Power Plants”, EPRI, Palo Alto, CA: 2001. 1001503.
+
+
+
+Kernighan, Brian W. and Ritchie, Dennis M., The C Programming Language, Bell Telephone
+
+Laboratories, Incorporated, Murray Hill, NJ, 1978.
+
+
+
+Lavigne, John R., Instrumentation Applications for the Pulp and Paper Industry, The Foxboro
+
+Company, Foxboro, MA, 1979.
+
+
+
+Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Control Volume II, Third Edition,
+
+CRC Press, Boca Raton, FL, 1999.
+
+
+
+Mollenkamp, Robert A., Introduction to Automatic Process Control, Instrument Society of America,
+
+Research Triangle Park, NC, 1984.
+
+
+
+“Moore 353 Process Automation Controller User’s Manual”, document UM353-1, Revision 11,
+
+Siemens Energy and Automation, 2003.
+
+
+
+Shinskey, Francis G., Energy Conservation through Control, Academic Press, New York, NY, 1978.
+
+
+
+Shinskey, Francis G., Process-Control Systems – Application / Design / Adjustment, Second Edition,
+
+McGraw-Hill Book Company, New York, NY, 1979.
+
+
+
+“SPEC 200 Systems”, technical information document TI 200-100, Foxboro, 1980.
+
+
+
+“SPEC 200 System Configuration”, technical information document TI 200-105, Foxboro, January
+
+1975.
+
+
+
+“SPEC 200 System Wiring”, technical information document TI 200-260, Foxboro, 1972.
+
+
+
+Ziegler, J. G., and Nichols, N. B., “Optimum Settings for Automatic Controllers”, Transactions of
+
+the American Society of Mechanical Engineers (ASME), Volume 64, pages 759-768, Rochester, NY,
+
+November 1942.

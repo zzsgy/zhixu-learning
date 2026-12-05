@@ -1,0 +1,2845 @@
+=== SOURCE_PDF_PAGE 2585 ===
+2558                                   CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    If the two time constant values are equal to each other (τlead = τlag ), then the circuit performs no
+
+dynamic compensation at all, simply passing the input signal to the output with no change except
+
+for some attenuation:
+
+
+
+
+
+                                        R1
+
+
+
+                                      Lead
+
+                  Vin                   C1                                       Vout
+
+
+
+                                                           Lag
+
+                                R1C1 = R2C2           R2             C2
+
+                                 τlead = τlag
+
+
+
+
+
+
+
+
+
+                               Vin
+
+
+
+
+
+                                        Vout
+
+
+
+
+
+                                               Time
+
+                                      Vin
+
+
+
+                               Vout
+
+
+
+
+
+
+
+
+
+                                               Time
+
+    A square wave signal entering this network will exit the network as a square wave. If the input
+
+signal is sinusoidal, the output will also be sinusoidal and in-phase with the input.
+
+=== SOURCE_PDF_PAGE 2586 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                        2559
+
+
+
+    If the lag time constant exceeds the lead time constant (τlag > τlead ), then the overall behavior
+
+of the circuit will be to introduce a first-order lag to the voltage signal:
+
+
+
+
+
+                                         R1               Lag-dominant
+
+
+
+                                     Lead
+
+                  Vin                  C1                                        Vout
+
+
+
+                                                           Lag
+
+                               R2C2 > R1C1           R2              C2
+
+                                τlag > τlead
+
+
+
+
+
+
+
+
+
+                               Vin
+
+
+
+
+
+                                           Vout
+
+
+
+
+
+                                              Time
+
+                                     Vin
+
+
+
+                                  Vout
+
+
+
+
+
+
+
+
+
+                                              Time
+
+    A square wave signal entering the network will exit the network as a sawtooth-shaped wave. A
+
+sinusoidal input will emerge sinusoidal, but with a lagging phase shift. This, in fact, is where the lag
+
+function gets its name: from the negative (“lagging”) phase shift it imparts to a sinusoidal input.
+
+=== SOURCE_PDF_PAGE 2587 ===
+2560                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    Conversely, if the lead time constant exceeds the lag time constant (τlead > τlag ), then the overall
+
+behavior of the circuit will be to introduce a first-order lead to the voltage signal (a step-change
+
+voltage input will cause the output to “spike” and then settle to a steady-state value):
+
+
+
+
+
+                                       R1                 Lead-dominant
+
+
+
+                                     Lead
+
+                  Vin                  C1                                        Vout
+
+
+
+                                                            Lag
+
+                                R1C1 > R2C2          R2              C2
+
+                                 τlead > τlag
+
+
+
+
+
+
+
+
+
+                               Vin
+
+
+
+
+
+                                       Vout
+
+
+
+
+
+                                              Time
+
+                                     Vin
+
+
+
+                            Vout
+
+
+
+
+
+
+
+
+
+                                              Time
+
+    A square wave signal entering the network will exit the network with sharp transients on each
+
+leading edge. A sinusoidal input will emerge sinusoidal, but with a leading phase shift. Not
+
+surprisingly, this is where the lead function gets its name: from the positive (“leading”) phase
+
+shift it imparts to a sinusoidal input.
+
+=== SOURCE_PDF_PAGE 2588 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                                                                                                  2561
+
+
+
+    This exact form of lead/lag circuit finds application in a context far removed from process control:
+
+compensation for coaxial cable capacitance in a ×10 oscilloscope probe. Such probes are used to
+
+extend the voltage measurement range of standard oscilloscopes, and/or to increase the impedance
+
+of the instrument for minimal loading effect on sensitive electronic circuits. Using a ×10 probe, an
+
+                                                1
+
+oscilloscope will display a waveform that is 10    the amplitude of the actual signal, and present ten
+
+times the normal impedance to the circuit under test.
+
+    If a 9 MΩ resistor is connected in series with a standard oscilloscope input (having an input
+
+impedance of 1 MΩ) to create a 10:1 voltage division ratio, problems will result from the cable
+
+capacitance connecting the probe to the oscilloscope input. What should display as a square-wave
+
+input instead looks “rounded” by the effect of capacitance in the coaxial cable and at the oscilloscope
+
+input:
+
+
+
+
+
+                                             Volts/Div A                                                                                          Sec/Div
+
+                                                                                                                                                                250 µ
+
+                                                       0.5 0.2 0.1                                                                                         1m           50 µ
+
+                                                  1                  50 m                                                                             5m                    10 µ
+
+                                             2                         20 m   Position                                                         25 m                           2.5 µ
+
+                                             5                         10 m                                                                   100 m                           0.5 µ
+
+
+
+                                             10                       5m                                                                      500 m                           0.1 µ
+
+                                                  20                 2m                                                                               1                    0.025 µ
+
+                                                                                                                                                          2.5       off
+
+                                                              DC Gnd AC
+
+                                                                                                                                                  X-Y
+
+                                                                                                                                                                        Position
+
+                                                 A B Alt Chop Add
+
+                  9 MΩ                                                                                                                    Triggering                      Level
+
+                                                                                                                                                 A
+
+                                                                                                                                                 B
+
+                                             Volts/Div B                                                                                         Alt                    Holdoff
+
+                                                       0.5 0.2 0.1
+
+                                                                     50 m                                                                        Line
+
+                                                  1                           Position
+
+                                                                       20 m                                                                      Ext.
+
+Square wave                                  2
+
+                                             5                         10 m
+
+                                                                                                                                                                  Ext. input
+
+ generator                                   10                       5m
+
+                                                                               Invert    Intensity    Focus    Beam find        Norm     AC
+
+                                                  20                 2m                                                         Auto     DC
+
+                                                              DC Gnd AC                  Off                                    Single                           LF Rej
+
+                                                                                                 Cal 1 V Gnd    Trace rot.      Reset     Slope
+
+                                                                                                                                                                 HF Rej
+
+
+
+
+
+
+
+
+
+   The reason for this is signal distortion the combined effect of the 9 MΩ resistor and the cable’s
+
+natural capacitance forming an RC network:
+
+
+
+
+
+                                          Coaxial probe cable
+
+                                                                                                                              Oscilloscope
+
+                             9 MΩ
+
+
+
+                                                                                                                             BNC connector
+
+
+
+
+
+                                                                     Ccable                                                              Rscope
+
+  Square wave
+
+   generator                                                                                                                             1 MΩ
+
+=== SOURCE_PDF_PAGE 2589 ===
+2562                                      CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    A simple solution to this problem is to build the 10:1 probe with a variable capacitor connected
+
+in parallel across the 9 MΩ resistor. The combination of the 9 MΩ resistor and this capacitor
+
+creates a lead network to cancel out the effects of the lag caused by the cable capacitance and 1 MΩ
+
+oscilloscope impedance in parallel. When the capacitor is properly adjusted, the oscilloscope will
+
+accurately show the shape of any waveform at the probe tip, including square waves:
+
+
+
+
+
+                                              Volts/Div A                                                                                         Sec/Div
+
+                                                                                                                                                                250 µ
+
+                                                         0.5 0.2 0.1                                                                                       1m           50 µ
+
+                                                    1                  50 m                                                                           5m                    10 µ
+
+                                               2                         20 m   Position                                                       25 m                           2.5 µ
+
+                                               5                         10 m                                                                 100 m                           0.5 µ
+
+
+
+                                               10                       5m                                                                    500 m                           0.1 µ
+
+              Compensated probe                     20                 2m                                                                             1
+
+                                                                                                                                                          2.5       off
+
+                                                                                                                                                                           0.025 µ
+
+
+
+                                                                DC Gnd AC
+
+                                                                                                                                                  X-Y
+
+                                                                                                                                                                        Position
+
+                                                   A B Alt Chop Add
+
+                   9 MΩ                                                                                                                   Triggering                      Level
+
+                                                                                                                                                 A
+
+                                                                                                                                                 B
+
+                                              Volts/Div B                                                                                        Alt                    Holdoff
+
+                                                         0.5 0.2 0.1
+
+                                                                       50 m                                                                      Line
+
+                                                    1
+
+                                                                                Position
+
+                                                                         20 m                                                                    Ext.
+
+Square wave                                    2
+
+                                               5                         10 m
+
+                                                                                                                                                                  Ext. input
+
+ generator                                     10                       5m
+
+                                                                                 Invert    Intensity    Focus    Beam find      Norm     AC
+
+                                                    20                 2m                                                       Auto     DC
+
+                                                                DC Gnd AC                  Off                                  Single                           LF Rej
+
+                                                                                                   Cal 1 V Gnd    Trace rot.    Reset    Slope
+
+                                                                                                                                                                 HF Rej
+
+
+
+
+
+
+
+
+
+                          Ccompensation
+
+
+
+
+
+                                              Coaxial probe cable
+
+                                                                                                                                Oscilloscope
+
+                            9 MΩ
+
+
+
+                                                                                                                               BNC connector
+
+
+
+
+
+                                                                             Ccable                                                       Rscope
+
+Square wave
+
+ generator                                                                                                                                1 MΩ
+
+=== SOURCE_PDF_PAGE 2590 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                        2563
+
+
+
+    If we re-draw this compensated probe circuit to show the resistor pair and the capacitor pair
+
+both working as 10:1 voltage dividers, it becomes clearer to see how the two divider circuits work
+
+in parallel with each other to provide the same 10:1 division ratio only if the component ratios are
+
+properly proportioned:
+
+
+
+
+
+        Vinput
+
+      (probe tip)
+
+                                                             Compensation is effective because
+
+                    9R                    C                        (9R)(C) = (R)(9C)
+
+                    (Rprobe)              (Ccompensation)
+
+                                                                        τ1 = τ2
+
+                                                            Vscope
+
+
+
+                      R                   9C
+
+                    (Rscope)              (Ccable)
+
+
+
+
+
+
+
+
+
+    The series resistor pair forms an obvious 10:1 division ratio, with the smaller of the two resistors
+
+being in parallel with the oscilloscope input. The upper resistor, being 9 times larger in resistance
+
+value, drops 90% of the voltage applied to the probe tip. The series capacitor pair forms a less
+
+obvious 10:1 division ratio, with the cable capacitance being the larger of the two. Recall that the
+
+reactance of a capacitor to an AC voltage signal is inversely related to capacitance: a larger capacitor
+
+will have fewer ohms of reactance for any given frequency according to the formula XC = 2πf1 C .
+
+Thus, the capacitive voltage divider network has the same 10:1 division ratio as the resistive voltage
+
+divider network, even though the capacitance ratios may look “backward” at first glance.
+
+=== SOURCE_PDF_PAGE 2591 ===
+2564                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    If the compensation capacitor is adjusted to an excessive value, the probe will overcompensate
+
+for lag (too much lead), resulting in a “spiked” waveform on the oscilloscope display with a perfect
+
+square-wave input:
+
+
+
+
+
+                                             Volts/Div A                                                                                       Sec/Div
+
+                                                                                                                                                             250 µ
+
+                                                       0.5 0.2 0.1                                                                                      1m           50 µ
+
+                                                                     50 m                                                                          5m                    10 µ
+
+                      Consequence of an      2
+
+                                                  1
+
+                                                                       20 m   Position                                                      25 m                           2.5 µ
+
+
+
+                     overcompensated probe   5                         10 m                                                                100 m                           0.5 µ
+
+
+
+                                             10                       5m                                                                   500 m                           0.1 µ
+
+                                                  20                 2m                                                                            1                    0.025 µ
+
+                                                                                                                                                       2.5       off
+
+                                                              DC Gnd AC
+
+                                                                                                                                               X-Y
+
+                                                                                                                                                                     Position
+
+                                                 A B Alt Chop Add
+
+                   9 MΩ                                                                                                                Triggering                      Level
+
+                                                                                                                                              A
+
+                                                                                                                                              B
+
+                                             Volts/Div B                                                                                      Alt                    Holdoff
+
+                                                       0.5 0.2 0.1
+
+                                                                     50 m                                                                     Line
+
+                                                  1
+
+                                                                              Position
+
+                                                                       20 m                                                                   Ext.
+
+Square wave                                  2
+
+                                             5                         10 m
+
+                                                                                                                                                               Ext. input
+
+ generator                                   10                       5m
+
+                                                                               Invert    Intensity    Focus    Beam find     Norm     AC
+
+                                                  20                 2m                                                      Auto     DC
+
+                                                              DC Gnd AC                  Off                                 Single                           LF Rej
+
+                                                                                                 Cal 1 V Gnd    Trace rot.   Reset    Slope
+
+                                                                                                                                                              HF Rej
+
+
+
+
+
+
+
+
+
+    With the probe’s compensating capacitor exhibiting an excessive amount of capacitance, the
+
+capacitive voltage divider network has a voltage division ratio less than 10:1. This is why the
+
+waveform “spikes” on the leading edges: the capacitive divider dominates the network’s response in
+
+the short term, producing a voltage pulse at the oscilloscope input greater than it should be (divided
+
+by some ratio less than 10). Soon after the leading edge of the square wave passes, the capacitors’
+
+effects will wane, leaving the resistors to establish the voltage division ratio on their own. Since the
+
+two resistors have the proper 10:1 ratio, this causes the oscilloscope’s signal to “settle” to its proper
+
+value over time. Thus, the waveform “spikes” too far at each leading edge and then decays to its
+
+proper amplitude over time.
+
+    While undesirable in the context of oscilloscope probes, this is precisely the effect we desire in
+
+a process control lead function. The purpose of a lead/lag function is to provide a signal gain that
+
+begins at some initial value, then “settles” at another value over time. This way, sudden changes
+
+in the feedforward signal will either be amplified or attenuated for a short duration to compensate
+
+for lags in other parts of the control system, while the steady-state gain of the feedforward loop
+
+remains at some other value necessary for long-term stability. For a lag function, the initial gain is
+
+less than the final gain; for a lead function, the initial gain exceeds the final gain. If the lead and
+
+lag time constants are set equal to each other, the initial and final gains will likewise be equal, with
+
+the function exhibiting a constant gain at all times.
+
+=== SOURCE_PDF_PAGE 2592 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                        2565
+
+
+
+    Although lead-lag functions for process control systems may be constructed from analog electronic
+
+components, modern systems implement the function arithmetically using digital microprocessors.
+
+A typical time-domain equation describing a digital lead/lag function block’s output response (y)
+
+to an input step-change from zero (0) to magnitude x over time (t) is as follows:
+
+                                                                !
+
+                                                   τlead − τlag
+
+                                      y =x 1+                t
+
+                                                    τlag e τlag
+
+    As you can see, if the two time constants are set equal to each other (τlead = τlag ), the second
+
+term inside the parentheses will have a value of zero at all times, reducing the equation to y = x.
+
+If the lead time constant exceeds the lag time constant (τlead > τlag ), then the fraction will begin
+
+with a positive value and decay to zero over time, giving us the “spike” response we expect from a
+
+lead function. Conversely, if the lag time constant exceeds the lead (τlag > τlead ), the fraction will
+
+begin with a negative value at time = 0 (the beginning of the step-change) and decay to zero over
+
+time, giving us the “sawtooth” response we expect from a lag function.
+
+    It should also be evident from an examination of this equation that the “decay” time of the
+
+lead/lag function is set by the lag time constant (τlag ). Even if we just need the function to produce
+
+a “lead” response, we must still properly set τlag in order for the lead response to decay at the
+
+correct rate for our control system. The intensity of the lead function (i.e. how far it “spikes” when
+
+presented with a step-change in input signal) varies with the ratio ττlead lag
+
+                                                                               , but the duration of the
+
+“settling” following that step-change is entirely set by τlag .
+
+=== SOURCE_PDF_PAGE 2593 ===
+2566                                CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+   To summarize the behavior of a lead/lag function:
+
+
+
+   • If τlead = τlag , the lead/lag function will simply pass the input signal through to the output
+
+     (no lead or lag action at all)
+
+
+
+   • If τlead = 0, the lead/lag function will provide a pure lag response with a final gain of unity
+
+     and a time constant of τlag
+
+   • If τlead = 2(τlag ), the lead/lag function will provide a lead response with an initial gain of 2,
+
+     a final gain of unity, and a time constant of τlag
+
+
+
+
+
+
+
+
+
+                               τlead = 0          In          Out
+
+                                                       Time
+
+
+
+
+
+
+
+
+
+                               τlead = 1/2 τlag   In          Out
+
+                                                       Time
+
+
+
+
+
+
+
+
+
+                               τlead = τlag       In          Out
+
+
+
+                                                       Time
+
+
+
+
+
+                                                              Out
+
+                               τlead = 3/2 τlag
+
+                                                  In
+
+
+
+                                                       Time
+
+
+
+
+
+
+
+                                                              Out
+
+
+
+                               τlead = 2τlag
+
+                                                  In
+
+
+
+                                                       Time
+
+=== SOURCE_PDF_PAGE 2594 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                       2567
+
+
+
+31.7        Limit, Selector, and Override controls
+
+Another category of control strategies involves the use of signal relays or function blocks with the
+
+ability to switch between different signal values, or re-direct signals to new pathways. Such functions
+
+are useful when we need a control system to choose between multiple signals of differing value in
+
+order to make the best control decisions.
+
+    The “building blocks” of such control strategies are special relays (or function blocks in a digital
+
+control system) shown here:
+
+
+
+
+
+            High selector                                                 Low selector
+
+
+
+        a                    Out                                      a                   Out
+
+
+
+                                            Rate limiter
+
+
+
+                  b                                                             b
+
+                                        a                   Out
+
+             High limit                                                    Low limit
+
+                                                 dx
+
+                                                 dt
+
+        a                    Out                                      a                   Out
+
+
+
+                  x                                                             x
+
+
+
+   High-select functions output whichever input signal has the greatest value. Low-select functions
+
+do just the opposite: output whichever input signal has the least value. “Greater-than” and “Less
+
+than” symbols mark these two selector functions, respectively, and each type may be equipped to
+
+receive more than two input signals.
+
+=== SOURCE_PDF_PAGE 2595 ===
+2568                                 CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    Sometimes you will see these relays represented in P&IDs simply by an inequality sign in the
+
+middle of the large bubble, rather than off to the side in a square. You should bear in mind that
+
+the location of the input lines has no relationship at all to the direction of the inequality symbol –
+
+e.g., it is not as though a high-select relay looks for the input on the left side to be greater than the
+
+input on the right. Note the examples shown below, complete with sample signal values:
+
+
+
+                                                                     58%
+
+
+
+
+
+                   37%                   45%             40%                    58%
+
+
+
+
+
+                              45%                                    32%
+
+
+
+
+
+
+
+                              73%
+
+
+
+
+
+                   71%                   66%             46%                    30%
+
+
+
+
+
+                              66%                                    30%
+
+=== SOURCE_PDF_PAGE 2596 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                        2569
+
+
+
+   High-limit and low-limit functions are similar to high- and low-select functions, but they only
+
+receive one input each, and the limit value is a parameter programmed into the function rather than
+
+received from another source. The purpose of these functions is to place a set limit on how high
+
+or how low a signal value is allowed to go before being passed on to another portion of the control
+
+system. If the signal value lies within the limit imposed by the function, the input signal value is
+
+simply passed on to the output with no modification.
+
+   Like the select functions, limit functions may appear in diagrams with nothing more than the
+
+limit symbol inside the bubble, rather than being drawn in a box off to the side:
+
+
+
+                                                                          32%
+
+
+
+
+
+                        39%                   24%                 50%
+
+
+
+                                   24%
+
+                                                                          32%
+
+
+
+
+
+
+
+
+
+                                                                          35%
+
+
+
+                       80%                    80%              31%
+
+
+
+                                   66%
+
+                                                                          35%
+
+    Rate limit functions place a maximum rate-of-change limit on the input signal, such that the
+
+output signal will follow the input signal precisely until and unless the input signal’s rate-of-change
+
+over time ( dx
+
+            dt ) exceeds the pre-configured limit value. In that case, the relay still produces a ramping
+
+output value, but the rate of that ramp remains fixed at the limit dx   dt value no matter how fast the
+
+input keeps changing. After the output value “catches up” with the input value, the function once
+
+again will output a value precisely matching the input unless the input begins to rise or fall at too
+
+fast a rate again.
+
+=== SOURCE_PDF_PAGE 2597 ===
+2570                                   CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+31.7.1     Limit controls
+
+A common application for select and limit functions is in cascade control strategies, where the output
+
+of one controller becomes the setpoint for another. It is entirely possible for the primary (master)
+
+controller to call for a setpoint that is unreasonable or unsafe for the secondary (slave) to attain.
+
+If this possibility exists, it is wise to place a limit function between the two controllers to limit the
+
+cascaded setpoint signal.
+
+    In the following example, a cascade control system regulates the temperature of molten metal
+
+in a furnace, the output of the master (metal temperature) controller becoming the setpoint of the
+
+slave (air temperature) controller. A high limit function limits the maximum value this cascaded
+
+setpoint can attain, thereby protecting the refractory brick of the furnace from being exposed to
+
+excessive air temperatures:
+
+
+
+          (Master)
+
+                     PV
+
+    LSP      TIC
+
+
+
+
+
+                                       PV
+
+
+
+                                     TIC (Slave)
+
+
+
+
+
+                                                                              Exhaust stack
+
+                          TY                                   Blower
+
+                                SP
+
+                            o
+
+                      1800 F           Output
+
+
+
+                                         Valve
+
+                                                 Air flow
+
+
+
+
+
+                                                      Refractory brick                        TT
+
+
+
+                          Burner
+
+
+
+
+
+
+
+
+
+                                                Molten metal                                  TT
+
+               Fuel gas
+
+                 inlet
+
+    It should be noted that although the different functions are drawn as separate bubbles in the
+
+P&ID, it is possible for multiple functions to exist within one physical control device. In this example,
+
+it is possible to find a controller able to perform the functions of both PID control blocks (master
+
+and slave) and the high limit function as well. It is also possible to use a distributed technology such
+
+as FOUNDATION Fieldbus to place all control functions inside field instruments, so only three field
+
+instruments exist in the loop: the air temperature transmitter, the metal temperature transmitter,
+
+and the control valve (with a Fieldbus positioner).
+
+=== SOURCE_PDF_PAGE 2598 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                                        2571
+
+
+
+   This same control strategy could have been implemented using a low select function block rather
+
+than a high limit:
+
+
+
+
+
+                       PV
+
+    LSP        TIC
+
+
+
+
+
+                                 <          PV
+
+
+
+
+
+
+
+
+
+                                                                                           Exhaust stack
+
+                            TY            TIC                         Blower
+
+                                     SP
+
+                                            Output
+
+              HIC
+
+                                                Valve
+
+                                                        Air flow
+
+
+
+
+
+                                                             Refractory brick                              TT
+
+
+
+                            Burner
+
+
+
+
+
+
+
+
+
+                                                     Molten metal                                          TT
+
+                 Fuel gas
+
+                   inlet
+
+
+
+    Here, the low-select function selects whichever signal value is lesser: the setpoint value sent by
+
+the master temperature controller, or the maximum air temperature limit value sent by the hand
+
+indicating controller (HIC – sometimes referred to as a manual loading station).
+
+    An advantage of this latter approach over the former might be ease of limit value changes.
+
+With a pre-configured limit value residing in a high-limit function, it might be that only qualified
+
+maintenance people have access to changing that value. If the decision of the operations department
+
+is to have the air temperature limit value easily adjusted by anyone, the latter control strategy’s use
+
+of a manual loading station would be better suited26 .
+
+
+
+    Another detail to note in this system is the possibility of integral windup in the master controller
+
+in the event that the high setpoint limit takes effect. Once the high-limit (or low-select) function
+
+secures the slave controller’s remote setpoint at a fixed value, the master controller’s output is no
+
+  26 I generally suggest keeping such limit values inaccessible to low-level operations personnel. This is especially true
+
+
+
+in cases such as this where the presence of a high temperature setpoint limit is intended for the longevity of the
+
+equipment. There is a strong tendency in manufacturing environments to “push the limits” of production beyond
+
+values considered safe or expedient by the engineers who designed the equipment. Limits are there for a reason, and
+
+should not be altered except by people with full understanding of and full responsibility over the consequences!
+
+=== SOURCE_PDF_PAGE 2599 ===
+2572                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+longer controlling anything: it has become decoupled from the process. If, when in this state of
+
+affairs, the metal temperature is still below setpoint, the master controller’s integral action will
+
+“wind up” the output value over time with absolutely no effect, since the slave controller is no
+
+longer following its output signal. If and when the metal temperature reaches setpoint, the master
+
+controller’s output will likely be saturated at 100% due to the time it spent winding up. This will
+
+cause the metal temperature to overshoot setpoint, as a positive error will be required for the master
+
+controller’s integral action to wind back down from saturation.
+
+    A relatively easy solution to this problem is to configure the master controller to stop integral
+
+action when the high limit relay engages. This is easiest to do if the master PID and high limit
+
+functions both reside in the same physical controller. Many digital limit function blocks generate
+
+a bit representing the state of that block (whether it is passing the input signal to the output or
+
+limiting the signal at the pre-configured value), and some PID function blocks have a boolean input
+
+used to disable integral action. If this is the case with the function blocks comprising the high-limit
+
+control strategy, it may be implemented like this:
+
+
+
+                                       One technique for mitigating
+
+                                     master controller integral wind-up
+
+                          LSP
+
+
+
+             Integral
+
+              control           PV
+
+                bit      TIC                                      From metal temp. transmitter
+
+
+
+                                                                  From air temp. transmitter
+
+
+
+
+
+                                                  PV
+
+
+
+                                     TY         TIC
+
+                                           SP
+
+                                                  Output
+
+
+
+                                                      Valve
+
+                                                              Air flow
+
+=== SOURCE_PDF_PAGE 2600 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                    2573
+
+
+
+    Another method used to prevent integral windup is to make use of the feedback input available on
+
+some PID function blocks. This is an input used to calculate the integral term of the PID equation.
+
+In the days of pneumatic PID controllers, this option used to be called external reset. Normally
+
+connected to the output of the PID block, if connected to the output of the high-limit function it
+
+will let the controller know whether or not any attempt to wind up the output is having an effect.
+
+If the output has been de-selected by the high-limit block, integral windup will cease:
+
+
+
+                                     Another technique for mitigating
+
+                                    master controller integral wind-up
+
+                         LSP
+
+
+
+
+
+            Feedback           PV
+
+              input      TIC                                     From metal temp. transmitter
+
+
+
+                                                                 From air temp. transmitter
+
+
+
+
+
+                                                 PV
+
+                                          SP
+
+                                TY             TIC
+
+                                                 Output
+
+
+
+                                                     Valve
+
+                                                             Air flow
+
+=== SOURCE_PDF_PAGE 2601 ===
+2574                                CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    Limit control strategies implemented in FOUNDATION Fieldbus instruments use the same
+
+principle, except that the concept of a “feedback” signal sending information backwards up the
+
+function block chain is an aggressively-applied design philosophy throughout the FOUNDATION
+
+Fieldbus standard. Nearly every function block in the Fieldbus suite provides a “back calculation”
+
+output, and nearly every function block accepts a “back calculation” input from a downstream
+
+block. The “Control Selector” (CS) function block specified in the FOUNDATION Fieldbus standard
+
+provides the limiting function we need between the master and slave controllers. The BKCAL OUT
+
+signal of this selector block connects to the master controller’s BKCAL IN input, making the master
+
+controller aware of its selection status. If ever the Control Selector function block de-selects the
+
+master controller’s output, the controller will immediately know to halt integral action:
+
+
+
+
+
+                           Mitigating master controller integral
+
+                           wind-up in a FOUNDATION Fieldbus
+
+                                high-limit control stragegy
+
+
+
+             (Master)                                                                (Slave)
+
+  BKCAL_IN              BKCAL_OUT                                         BKCAL_IN             BKCAL_OUT
+
+
+
+    CAS_IN                    BKCAL_IN                       OUT            CAS_IN
+
+
+
+    FF_VAL              OUT      SEL_1                       BKCAL_OUT1    FF_VAL              OUT
+
+
+
+        IN     PID               SEL_2       CS              BKCAL_OUT2         IN   PID
+
+  TRK_IN_D                       SEL_3                       BKCAL_OUT3   TRK_IN_D
+
+
+
+  TRK_VAL                                                                 TRK_VAL
+
+                                          OUT_HI_LIM
+
+                                         set for maximum
+
+                                          desired setpoint
+
+
+
+
+
+
+
+
+
+   This same “back calculation” philosophy – whereby the PID algorithm is aware of how another
+
+function is limiting or over-riding its output – is also found in some programmable logic controller
+
+(PLC) programming conventions. The Allen-Bradley Logix5000 series of PLCs, for example,
+
+provides a tieback variable to force the PID function’s output to track the overriding function.
+
+When the “tieback” variable is properly used, it allows the PID function to bumplessly transition
+
+from the “in-control” state to the “overridden” state.
+
+=== SOURCE_PDF_PAGE 2602 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                                  2575
+
+
+
+31.7.2      Selector controls
+
+In the broadest sense, a “selector” control strategy is where one signal is selected from multiple
+
+signals in a system to perform a measurement control function. In the context of this book and this
+
+chapter, I will use the term “selector” to reference automatic selection among multiple measurement
+
+or setpoint signals. Selection between multiple controller output signals will be explored in the next
+
+subsection, under the term “override” control.
+
+    Perhaps one of the simplest examples of a selector control strategy is where we must select
+
+a process variable signal from multiple transmitters. For example, consider this chemical reactor,
+
+where the control system must throttle the flow of coolant to keep the hottest measured temperature
+
+at setpoint, since the reaction happens to be exothermic (heat-releasing)27 :
+
+
+
+
+
+
+
+                                                                               TT
+
+                                                                               24a
+
+
+
+                                                                               TT
+
+                                                       Reactor                 24b
+
+
+
+                                                                               TT
+
+                                                                               24c
+
+
+
+
+
+
+
+
+
+                                                                                       >
+
+                                                          TIC                   TY
+
+                                                          24                    24
+
+
+
+
+
+
+
+   The high-select relay (TY-24) sends only the highest temperature signal from the three
+
+transmitters to the controller. The other two temperature transmitter signals are simply ignored.
+
+
+
+   Another use of selector relays (or function blocks) is for the determination of a median process
+
+measurement. This sort of strategy is often used on triple-redundant measurement systems, where
+
+three transmitters are installed to measure the exact same process variable, providing a valid
+
+measurement even in the event of transmitter failure.
+
+
+
+
+
+
+
+
+
+  27 Only the coolant flow control instruments and piping are shown in this diagram, for simplicity. In a real P&ID,
+
+
+
+there would be many more pipes, valves, and other apparatus shown surrounding this process vessel.
+
+=== SOURCE_PDF_PAGE 2603 ===
+2576                                      CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+   The median select function may be implemented one of two ways using high- and low-select
+
+function blocks:
+
+
+
+
+
+                               Two ways of obtaining a median signal
+
+                                 value from three redundant inputs
+
+
+
+
+
+   A                                                                                                           A
+
+
+
+   B                                            Median value of                                                B
+
+                                                  A, B, C
+
+   C                                                                                                           C
+
+
+
+
+
+
+
+
+
+    The left-hand selector strategy selects the highest value from each pair of signals (A and B, B
+
+and C, A and C), then selects the lowest value of those three primary selections. The right-hand
+
+strategy is exactly opposite – first selecting the lowest value from each input pair, then selecting the
+
+highest of those values – but it still accomplishes the same function. Either strategy outputs the
+
+middle value of the three input signals28 .
+
+    Although either of these methods of obtaining a median measurement requires four signal selector
+
+functions, it is quite common to find function blocks available in control systems ready to perform the
+
+median select function all in a single block. The median-select function is so common to redundant
+
+sensor control systems that many control system manufacturers provide it as a standard function
+
+unto itself:
+
+
+
+                                A
+
+
+
+                                                              Median value of
+
+                                B           Median
+
+                                                                A, B, C
+
+
+
+                                C
+
+
+
+
+
+
+
+
+
+  28 In order to understand how this works, I advise you try a “thought experiment” for each function block network
+
+
+
+whereby you arbitrarily assign three different numerical values for A, B, and C, then see for yourself which of those
+
+three values becomes the output value.
+
+=== SOURCE_PDF_PAGE 2604 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                      2577
+
+
+
+   This is certainly true in the FOUNDATION Fieldbus standard, where two standardized function
+
+blocks are capable of this function, the CS (Control Selector) and the ISEL (Input Selector) blocks:
+
+
+
+
+
+
+
+                                  Control Selector block
+
+
+
+                       BKCAL_IN                           OUT
+
+                                                                               Output signal
+
+                            SEL_1                         BKCAL_OUT1
+
+       Input A
+
+                            SEL_2           CS            BKCAL_OUT2
+
+       Input B
+
+                            SEL_3                         BKCAL_OUT3
+
+       Input C
+
+
+
+
+
+
+
+                                   Input Selector block
+
+
+
+                               IN_1
+
+       Input A
+
+                               IN_2                       OUT
+
+       Input B                                                                 Output signal
+
+                               IN_3
+
+       Input C
+
+                               IN_4
+
+
+
+                      DISABLE_1             ISEL
+
+                      DISABLE_2                           SELECTED
+
+
+
+                      DISABLE_3
+
+
+
+                      DISABLE_4
+
+
+
+                     OP_SELECT
+
+
+
+
+
+    Of these two Fieldbus function blocks, the latter (ISEL) is expressly designed for selecting
+
+transmitter signals, whereas the former (CS) is best suited for selecting controller outputs with
+
+its “back calculation” facilities designed to modify the response of all de-selected controllers. Using
+
+the terminology of this book section, the ISEL function block is best suited for selector strategies,
+
+while the CS function block is ideal for limit and override strategies (discussed in the next section).
+
+
+
+   If receiving three “good” inputs, the ISEL function block will output the middle (median) value
+
+=== SOURCE_PDF_PAGE 2605 ===
+2578                                      CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+of the three. If one of the inputs carries a “bad” status29 , the ISEL block outputs the averaged value
+
+of the remaining two (good) inputs. Note how this function block also possesses individual “disable”
+
+inputs, giving external boolean (on/off) signals the ability to disable any one of the transmitter
+
+inputs to this block. Thus, the ISEL function block may be configured to de-select a particular
+
+transmitter input based on some programmed condition other than internal diagnostics.
+
+    If receiving four “good” inputs, the ISEL function block normally outputs the average value of
+
+the two middle (median) signal values. If one of the four inputs becomes “bad” is disabled, the block
+
+behaves as a normal three-input median select.
+
+
+
+   A general design principle for redundant transmitters is that you never install exactly two
+
+transmitters to measure the same process variable. Instead, you should install three (minimum). The
+
+problem with having two transmitters is a lack of information for “voting” if the two transmitters
+
+happen to disagree. In a three-transmitter system, the function blocks may select the median signal
+
+value, or average the “best 2 out of 3.” If there are just two transmitters installed, and they do not
+
+substantially agree with one another, it is anyone’s guess which one should be trusted30 .
+
+
+
+
+
+
+
+
+
+   29 In FOUNDATION Fieldbus, each and every signal path not only carries the signal value, but also a “status”
+
+
+
+flag declaring it to be “Good,” “Bad,” or “Uncertain.” This status value gets propagated down the entire chain of
+
+connected function blocks, to alert dependent blocks of a possible signal integrity problem if one were to occur.
+
+   30 This principle holds true even for systems with no function blocks “voting” between the redundant transmitters.
+
+
+
+Perhaps the installation consists of two transmitters with remote indications for a human operator to view. If the two
+
+displays substantially disagree, which one should the operator trust? A set of three indicators would be much better,
+
+providing the operator with enough information to make an intelligent decision on which display(s) to trust.
+
+=== SOURCE_PDF_PAGE 2606 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                         2579
+
+
+
+    A classic example of selectors in industrial control systems is that of a cross-limited ratio control
+
+strategy for air/fuel mixture applications. Before we explore the use of selector functions in such a
+
+strategy, we will begin by analyzing a simplified version of that strategy, where we control air and
+
+fuel flows to a precise ratio with no selector action at all:
+
+
+
+
+
+
+
+                                                                 Firing command
+
+                                                                       signal
+
+                                                 Simple air/fuel ratio
+
+                                            SP    control system SP
+
+
+
+                                       FC                               FC
+
+                                 PV                                          PV
+
+
+
+                                      Out                              Out
+
+
+
+
+
+
+
+                    FT                                                            FT
+
+
+
+
+
+  From air                                                                                   From fuel
+
+   blower                                                                                      pump
+
+
+
+                                                 Air            Fuel
+
+
+
+                                                       Burner
+
+
+
+
+
+
+
+    Here, the fuel flow controller receives its setpoint directly from the firing command signal, which
+
+may originate from a human operator’s manual control or from the output of a temperature controller
+
+regulating temperature of the combustion-heated process. The air flow controller receives its setpoint
+
+from the fuel flow transmitter, with the calibrations of the air and fuel flow transmitters being
+
+appropriate to establish the proper air:fuel flow ratio when the transmitters register equally. From
+
+the perspective of the air flow controller, fuel flow is the wild flow while air flow is the captive flow.
+
+    There is a problem with this control system that may not be evident upon first inspection: the
+
+air:fuel ratio will tend to vary as the firing command signal increases or decreases in value over time.
+
+This is true even if the controllers are well-tuned and the air:fuel ratio remains well-controlled under
+
+steady-state conditions. The reason for this is linked to the roles of “wild” and “captive” flows,
+
+fuel and air flow respectively. Since the air flow controller receives its setpoint from the fuel flow
+
+transmitter, changes in air flow will always lag behind changes in fuel flow.
+
+    This sort of problem can be difficult to understand because it involves changes in multiple
+
+variables over time. A useful problem-solving technique to apply here is a “thought experiment,”
+
+coupled with a time-based graph to display the results. Our thought experiment consists of imagining
+
+what would happen if the firing command signal were to suddenly jump in value, then sketching the
+
+results on a graph.
+
+=== SOURCE_PDF_PAGE 2607 ===
+2580                                 CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    If the firing command signal suddenly increases, the fuel flow controller responds by opening up
+
+the fuel valve, which after a slight delay results in increased fuel flow to the burner. This increased
+
+fuel flow signal gets sent to the setpoint input of the air flow controller, which in turn opens up the
+
+air valve to increase air flow proportionately. If the firing command signal suddenly decreased, the
+
+same changes in flow would occur in reverse direction but in the same chronological sequence, since
+
+the fuel flow change still “leads” the subsequent air flow change:
+
+
+
+
+
+
+
+
+
+                                            Firing command signal
+
+
+
+
+
+
+
+
+
+                                                   Fuel flow                          Proper
+
+                                                                                      air:fuel
+
+        Proper                                                                          ratio
+
+        air:fuel
+
+         ratio
+
+                                                    Air flow
+
+
+
+
+
+
+
+                              Fuel flow exceeds     Time                   Air flow exceeds
+
+                                   air flow                                     fuel flow
+
+                             Burner runs rich                           Burner runs lean
+
+                            (explosion hazard)
+
+
+
+    Inevitable delays in controller response, valve response, and flow transmitter response conspire
+
+to upset the air:fuel ratio during the times immediately following a step-change in firing command
+
+signal. When the firing command steps up, the fuel flow increases before the air flow, resulting in a
+
+short time when the burner runs “rich” (too much fuel, not enough air). When the firing command
+
+steps down, the fuel flow decreases before the air flow, resulting in a short time when the burner runs
+
+“lean” (too much air, not enough fuel). The scenario problem is dangerous because it may result in
+
+an explosion if an accumulation of unburnt fuel collects in a pocket of the combustion chamber and
+
+then ignites. The second scenario is generally not a problem unless the flame burns so lean that it
+
+risks blowing out.
+
+
+
+    The solution to this vexing problem is to re-configure the control scheme so that the air flow
+
+controller “takes the lead” whenever the firing command signal rises, and that the fuel flow controller
+
+“takes the lead” whenever the firing command signal falls. This way, any upsets in air:fuel ratio
+
+resulting from changes in firing command will always err on the side of a lean burn rather than a
+
+rich burn.
+
+=== SOURCE_PDF_PAGE 2608 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                     2581
+
+
+
+   We may implement precisely this strategy by adding some signal selector functions to our ratio
+
+control system. The ratio is now cross-limited, where both measured flow rates serve as limiting
+
+variables to each other to ensure the air:fuel ratio can never be too rich:
+
+
+
+
+
+                                                                              >
+
+                                                                         FY
+
+
+
+                                                      Firing command
+
+                                                            signal
+
+                                                                              <
+
+                                                                         FY
+
+
+
+                                           Cross-limited air/fuel
+
+                                            ratio control system
+
+                                           SP                           SP
+
+
+
+
+
+
+
+                                      FC                                 FC
+
+                                PV                                            PV
+
+
+
+                                     Out                                Out
+
+
+
+
+
+
+
+                   FT                                                              FT
+
+
+
+
+
+ From air                                                                                 From fuel
+
+  blower                                                                                    pump
+
+
+
+                                                Air              Fuel
+
+
+
+                                                      Burner
+
+
+
+
+
+
+
+   Now, the air flow controller receives its setpoint either directly from the firing command signal
+
+or from the fuel flow transmitter, whichever signal is greater in value. The fuel flow controller
+
+receives its setpoint either directly from the firing command signal or from the air flow transmitter,
+
+whichever signal is least in value. Thus, the air flow controller “takes the lead” and makes fuel flow
+
+the “captive” variable when the firing command signal rises. Conversely, the fuel flow controller
+
+“takes the lead” and makes air flow the “captive” variable when the firing command signal falls.
+
+Instead of having the roles of “wild” and “captive” flows permanently assigned, these roles switch
+
+depending on which way the firing command signal changes.
+
+=== SOURCE_PDF_PAGE 2609 ===
+2582                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+   Examining the response of this cross-limited system to sudden changes in firing command signal,
+
+we see how the air flow controller takes the lead whenever the firing rate signal increases, and how
+
+the fuel flow controller takes the lead whenever the firing rate signal decreases:
+
+
+
+
+
+
+
+
+
+                                             Firing command signal
+
+
+
+
+
+
+
+
+
+                                                    Fuel flow                          Proper
+
+                                                                                       air:fuel
+
+        Proper                                                                           ratio
+
+        air:fuel
+
+         ratio
+
+                                                     Air flow
+
+
+
+
+
+
+
+                               Air flow exceeds      Time                   Air flow exceeds
+
+                                    fuel flow                                    fuel flow
+
+                             Burner runs lean                             Burner runs lean
+
+
+
+    In both transient scenarios, the mixture runs lean (safe) rather than rich (dangerous). Of course,
+
+care must be taken to ensure the firing rate signal never steps up or down so quickly that the
+
+flame runs lean enough to blow out (i.e. the mixture becomes much too lean during a transient
+
+“step-change” of the firing rate signal). If this is a problem, we may fix it by installing rate-limiting
+
+functions in the firing command signal path, so that the firing command signal can never rise or fall
+
+too rapidly.
+
+=== SOURCE_PDF_PAGE 2610 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                        2583
+
+
+
+    A realistic cross-limited ratio control system also incorporates a means to adjust the air:fuel
+
+ratio without having to re-range the air and/or fuel flow transmitters. Such ratio adjustment may
+
+be achieved by the insertion of a “multiplying” function between one of the selectors and a controller
+
+setpoint, plus a “dividing” function to return that scaled flow to a normalized value for cross-limiting.
+
+    The complete control strategy looks something like this, complete with cross-limiting of air and
+
+fuel flows, rate-limiting of the firing command signal, and adjustable air:fuel ratio:
+
+
+
+
+
+                                                                                 >
+
+                 Air:fuel             FFY                                   FY
+
+                  ratio
+
+                                              Firing
+
+                                            command
+
+                                              signal
+
+                                                             FY
+
+                                                                                 <
+
+                                                           rate limiter
+
+
+
+                   FFY                                                      FY
+
+
+
+                                          Cross-limited air/fuel
+
+                                           ratio control system
+
+                                         SP     with ratio     SP
+
+
+
+                                               adjustment
+
+                                       FC                        FC
+
+                                 PV                                              PV
+
+
+
+                                      Out                                  Out
+
+
+
+
+
+
+
+                   FT                                                                 FT
+
+
+
+
+
+  From air                                                                                   From fuel
+
+   blower                                                                                      pump
+
+
+
+                                               Air                  Fuel
+
+
+
+                                                       Burner
+
+=== SOURCE_PDF_PAGE 2611 ===
+2584                                          CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+31.7.3     Override controls
+
+An “override” control strategy involves a selection between two or more controller output signals,
+
+where only one controller at a time gets the opportunity to exert control over a process. All other
+
+“de-selected” controllers are thus overridden by the selected controller.
+
+
+
+    The general concept of override control is easily understood by appeal to a human example. Cargo
+
+truck drivers must monitor and make control decisions on a wide number of variables, including
+
+diesel engine operating parameters and road rules. A truck driver needs to keep a close watch on
+
+the exhaust gas temperature of the truck engine: a leading indicator of impending engine damage
+
+(if exhaust temperature exceeds a pre-determined limit established by the engine manufacturer).
+
+The same truck driver must also drive as fast as the law will allow on any given road in order to
+
+minimize shipping time and thereby maximize the amount of cargo transported over long periods
+
+of time. These two goals may become mutually exclusive when hauling heavy cargo loads up steep
+
+inclines, such as when ascending a mountain pass. The goal of avoiding engine damage necessarily
+
+overrides the goal of maintaining legal road speed in such conditions.
+
+    Imagine a diesel truck driver maintaining the legal speed limit on a highway, occasionally glancing
+
+at the EGT (Exhaust Gas Temperature) indicator in the instrument panel. Under normal operating
+
+conditions, the EGT should be well below the danger threshold for the engine. However, after pulling
+
+a full load up a mountain pass and noticing the EGT approach the high operating limit, the truck
+
+driver makes the decision to regulate the engine’s power based on EGT rather than road speed. In
+
+other words, the legal speed limit is no longer the “setpoint” to control to, and EGT now is.
+
+    If we were to model the truck driver’s decision-making processes in industrial instrumentation
+
+terms, it would look something like this:
+
+
+
+                                   Exhaust gas                  Road speed
+
+                              temperature transmitter           transmitter
+
+
+
+                                               TT                   ST
+
+
+
+
+
+
+
+                                               TIC                  SIC
+
+                        1350 oF                                               65 MPH
+
+               (Maximum recommended exhaust                                   (Legal speed limit)
+
+                  temperature for engine)
+
+
+
+
+
+                                                                <
+
+                                                       Low
+
+                                                       select
+
+
+
+
+
+
+
+
+
+                                      Engine power command (pedal position)
+
+   Which ever control decision calls for the least engine power output, “wins the vote” to control
+
+the engine’s power.
+
+=== SOURCE_PDF_PAGE 2612 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                                  2585
+
+
+
+    As is the case with limit and selector control strategies, a “select” function is used to choose one
+
+signal from multiple signals. The difference here is that the signals being selected are both controller
+
+outputs rather than transmitter (measurement) or setpoint signals. Both controllers are still active,
+
+but only one at a time will have any actual control over the process.
+
+    This model maps well to the truck driver analogy. Despite having “overridden” the goal of
+
+maintaining legal road speed in favor of maintaining a safe engine exhaust temperature, the driver
+
+is still thinking about road speed. In fact, if the driver happens to be behind schedule, you can be
+
+absolutely sure the goal of maintaining the highway speed limit has not been forgotten! In fact, the
+
+driver may become impatient as the long incline wears on, eager to make up lost time as soon as the
+
+opportunity allows. This is a potential problem for all override control systems: making sure the
+
+de-selected controller does not “wind up” (with integral action still active) while it has no control
+
+over the process.
+
+
+
+   An municipal example of override control is seen in this water pumping system, where a water
+
+pump is driven by a variable-speed31 electric motor to draw water from a well and provide constant
+
+water pressure to a customer:
+
+
+
+
+
+                                                         Discharge                       Pressurized water
+
+                                 Suction                                                   to customer
+
+
+
+                                                                           PT
+
+
+
+
+
+
+
+                                           Motor
+
+
+
+
+
+   Well
+
+                                                                           PC
+
+
+
+
+
+
+
+
+
+    Incidentally, this is an excellent application for a variable-speed motor as the final control element
+
+rather than a control valve. Reducing pump speed in low-flow conditions will save a lot of energy
+
+over time compared to the energy that would be wasted by a constant-speed pump and control valve.
+
+    A potential problem with this system is the pump running “dry” if the water level in the well gets
+
+too low, as might happen during summer months when rainfall is low and customer demand is high.
+
+If the pump runs for too long with no water passing through it, the seals will become damaged. This
+
+will necessitate a complete shut-down and costly rebuild of the pump, right at the time customers
+
+need it the most.
+
+  31 In most applications this takes the form of an AC induction motor receiving power from a Variable Frequency
+
+
+
+Drive or VFD. Since the rotational speed of an induction motor is a function of frequency, the VFD achieves motor
+
+speed control by electronically converting the fixed-frequency line power into variable-frequency power to drive the
+
+motor.
+
+=== SOURCE_PDF_PAGE 2613 ===
+2586                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+   One solution to this problem would be to install a level switch in the well, sensing water level
+
+and shutting off the electric motor driving the pump if the water level ever gets too low:
+
+
+
+
+
+                                                 Discharge                  Pressurized water
+
+                            Suction                                           to customer
+
+
+
+                                                                 PT
+
+                  LSL
+
+
+
+
+
+                                       Motor
+
+
+
+
+
+  Well
+
+                                                                 PC
+
+
+
+
+
+
+
+
+
+   This may be considered a kind of “override” strategy, because the low-level switch over-rides the
+
+pressure controller’s command for the pump to turn. It is also a crude solution to the problem, for
+
+while it protects the pump from damage, it does so at the cost of completely shutting off water to
+
+customers. One way to describe this control strategy would be to call it a hard override system,
+
+suggesting the uncompromising action it will take to protect the pump.
+
+=== SOURCE_PDF_PAGE 2614 ===
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                      2587
+
+
+
+    A better solution to the dilemma would be to have the pump merely slow down as the well water
+
+level approaches a low-level condition. This way at least the pump could be kept running (and some
+
+amount of pressure maintained), decreasing demand on the well while maintaining curtailed service
+
+to customers and still protecting the pump from dry-running. This would be termed a soft override
+
+system.
+
+    We may create just such a control strategy by replacing the well water level switch with a level
+
+transmitter, connecting the level transmitter to a level controller, and using a low-select relay or
+
+function block to select the lowest-valued output between the pressure and level controllers. The
+
+level controller’s setpoint will be set at some low level above the acceptable limit for continuous
+
+pump operation:
+
+
+
+
+
+                                                     Discharge                 Pressurized water
+
+                             Suction                                             to customer
+
+
+
+                                                                        PT
+
+                   LT
+
+
+
+
+
+                                       Motor
+
+
+
+                                               <
+
+  Well
+
+                                        PY                              PC
+
+
+
+
+
+
+
+
+
+                                        LC             SP
+
+                                                   (set to some value
+
+                                                   safe for the pump)
+
+
+
+
+
+    If ever the well’s water level goes below this setpoint, the level controller will command the pump
+
+to slow down, even if the pressure controller is calling for a higher speed. The level controller will
+
+have overridden the pressure controller, prioritizing pump longevity over customer demand.
+
+    Bear in mind that the concept of a low-level switch completely shutting off the pump is not
+
+an entirely bad idea. In fact, it might be prudent to integrate such a “hard” shutdown control in
+
+the override control system, just in case something goes wrong with the level controller (e.g. an
+
+improperly adjusted setpoint or poor tuning) or the low-select function.
+
+=== SOURCE_PDF_PAGE 2615 ===
+2588                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+   With two layers of safety control for the pump, this system provides both a “soft constraint”
+
+providing moderated action and a “hard constraint” providing aggressive action to protect the pump
+
+from dry operation:
+
+
+
+
+
+                                                      Discharge                        Pressurized water
+
+                            Suction                                                      to customer
+
+
+
+                                                                           PT
+
+                  LT
+
+
+
+
+
+                                       Motor
+
+                    LAL
+
+                                               <
+
+  Well
+
+                                        PY                                 PC
+
+
+
+
+
+
+
+
+
+                                        LC             SP
+
+                                                    (set to some value above the
+
+                                                   pump’s limit for low water level)
+
+
+
+
+
+   In order that these two levels of pump protection work in the proper order, the level controller’s
+
+(LC) setpoint needs to be set to a higher value than the low level alarm’s (LAL) trip point.
+
+
+
+    A very important consideration for any override control strategy is how to manage integral
+
+windup. Any time a controller with any integral (reset) action at all is de-selected by the selector
+
+function, the integral term of the controller will have the tendency to wind up (or wind down) over
+
+time. With the output of that controller de-coupled from the final control element, it can have
+
+no effect on the process variable. Thus, integral control action – the purpose of which being to
+
+constantly drive the output signal in the direction necessary to achieve equality between process
+
+variable and setpoint – will work in vain to eliminate an error it cannot influence. If and when
+
+control is handed back to that controller, the integral action will have to spend time “winding” the
+
+other way to un-do what it did while it was de-selected.
+
+    Thus, override controls demand some form of integral windup limits that engage when a controller
+
+is de-selected. Methods of accomplishing this function are discussed in an earlier section on limit
+
+controls (section 31.7.1 beginning on page 2572).
+
+=== SOURCE_PDF_PAGE 2616 ===
+31.8. TECHNIQUES FOR ANALYZING CONTROL STRATEGIES                                                 2589
+
+
+
+31.8        Techniques for analyzing control strategies
+
+Control strategies such as cascade, ratio, feedforward, and those containing limit and selector
+
+functions can be quite daunting to analyze, especially for students new to the subject. As a teacher,
+
+I have seen first-hand where students tend to get confused on these topics, and have seen how certain
+
+problem-solving techniques work well to overcome these conceptual barriers. This section explores
+
+some of these techniques and the reasons why they work.
+
+
+
+31.8.1      Explicitly denoting controller actions
+
+The direction of action for a loop controller – either direct or reverse – at first seems like a very
+
+simple concept. It certainly is fundamental to the comprehension of any control strategy containing
+
+PID loop controllers, but this seemingly simple concept harbors an easy-to-overlook fact causing
+
+much confusion for students as they begin to analyze any control strategy where a loop controller
+
+receives a remote setpoint signal from some other device, most notably in cascade and ratio control
+
+strategies.
+
+    A direct-acting loop controller is defined as one where the output signal increases as the process
+
+variable signal increases. A reverse-acting controller is defined as one where the output signal
+
+decreases as the process variable signal increases. Both types of action are shown here:
+
+
+
+
+
+
+
+              Direct-acting controller                          Reverse-acting controller
+
+
+
+       PV                                Output           PV                             Output
+
+                    Proportional                                       Proportional
+
+                     controller                                         controller
+
+
+
+
+
+
+
+
+
+                        SP                                                 SP
+
+          Output = Gain(PV - SP) + Bias                      Output = Gain (SP - PV) + Bias
+
+=== SOURCE_PDF_PAGE 2617 ===
+2590                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    Let us apply this concept to a realistic application, in this case the control of temperature in a
+
+steam-heated chemical reactor vessel:
+
+
+
+                                 Feed in
+
+
+
+                              ATO
+
+         Steam
+
+
+
+                        TV
+
+
+
+                                                    Reactor
+
+            Reverse-acting
+
+                              TIC
+
+                  Setpoint
+
+
+
+
+
+
+
+
+
+                                                                                  Condensate
+
+
+
+                                      TT
+
+                                                                       Product out
+
+
+
+    As the reactor vessel’s temperature increases, we need the temperature controller (TIC) to reduce
+
+the amount of hot steam entering the jacket in order to stabilize that temperature. Since the
+
+steam control valve is air-to-open (ATO), this means we need the controller to output a decreasing
+
+signal as the process variable (temperature) signal increases. This, by definition, is a reverse-acting
+
+controller. This example also showcases the utility of the problem-solving technique known as a
+
+“thought experiment,” whereby we imagine a certain condition changing (in this case, the reactor
+
+temperature increasing) and then we mentally model the desired response of the system (in this
+
+case, closing the steam valve) in order to determine the necessary controller action.
+
+    So far, this example poses no confusion. But suppose we were to perform another thought
+
+experiment, this time supposing the setpoint signal increases rather than the reactor temperature
+
+increases. How will the controller respond now?
+
+    Many students will conclude that the controller’s output signal will once again decrease, because
+
+we have determined this controller’s action to be reverse, and “reverse” implies the output will go
+
+the opposite direction as the input. However, this is not the case: the controller output will actually
+
+increase if its setpoint signal is increased. This, in fact, is precisely how any reverse-acting controller
+
+should respond to an increase in setpoint.
+
+=== SOURCE_PDF_PAGE 2618 ===
+31.8. TECHNIQUES FOR ANALYZING CONTROL STRATEGIES                                                      2591
+
+
+
+    The reason for this is evident if we take a close look at the characteristic equation for a reverse-
+
+acting proportional controller. Note how the gain is multiplied by the difference between setpoint
+
+and process variable. Note how the process variable has a negative sign in front of it, while setpoint
+
+does not.
+
+
+
+                                           Reverse-acting controller
+
+
+
+                                PV                                 Output
+
+                                                 Proportional
+
+                                                  controller
+
+
+
+
+
+
+
+
+
+                                                     SP
+
+                                    Output = Gain (SP - PV) + Bias
+
+
+
+
+
+                 Direct effect on Output                                    Reverse effect on Output
+
+
+
+
+
+   An increase in process variable (PV) causes the quantity inside the parentheses to become more
+
+negative, or less positive, causing the output to decrease toward 0%. Conversely, an increase in
+
+setpoint (SP) causes the quantity inside the parentheses to become more positive, causing the
+
+output to increase toward 100%. This is precisely how any loop controller should respond: with the
+
+setpoint having the opposite effect of the process variable, because those two quantities are always
+
+being subtracted from one another in the proportional controller’s equation.
+
+   Where students get confused is the single label of either “direct” or “reverse” describing a
+
+controller’s action. We define a controller as being either “direct-acting” or “reverse-acting” based
+
+on how it responds to changes in process variable, but it is easy to overlook the fact that the
+
+controller’s setpoint input must necessarily have the opposite effect. What we really need is a way
+
+to more clearly denote the respective actions of a controller’s two inputs than a single word.

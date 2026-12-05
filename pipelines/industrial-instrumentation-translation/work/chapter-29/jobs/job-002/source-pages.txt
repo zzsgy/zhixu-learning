@@ -1,0 +1,2628 @@
+=== SOURCE_PDF_PAGE 2322 ===
+29.6. INTEGRAL (RESET) CONTROL                                                                                  2295
+
+
+
+     Instead of characterizing this control system as proportional, we call it integral 4 in honor of the
+
+calculus principle (“integration”) whereby small quantities are accumulated over some span to form
+
+a total. Don’t let the word “calculus” scare you! You are probably already familiar with the concept
+
+of numerical integration even though you may have never heard of the term before.
+
+     Calculus is a form of mathematics dealing with changing variables, and how rates of change
+
+relate between different variables. When we “integrate” a variable with respect to time, what we
+
+are doing is accumulating that variable’s value as time progresses. Perhaps the simplest example
+
+of this is a vehicle odometer, accumulating the total distance traveled by the vehicle over a certain
+
+time period. This stands in contrast to a speedometer, indicating the rate of distance traveled per
+
+unit of time.
+
+     Imagine a car moving along at exactly 30 miles per hour. How far will this vehicle travel after 1
+
+hour of driving this speed? Obviously, it will travel 30 miles. Now, how far will this vehicle travel
+
+if it continues for another 2 hours at the exact same speed? Obviously, it will travel 60 more miles,
+
+for a total distance of 90 miles since it began moving. If the car’s speed is a constant, calculating
+
+total distance traveled is a simple matter of multiplying that speed by the travel time.
+
+     The odometer mechanism that keeps track of the mileage traveled by the car may be thought of
+
+as integrating the speed of the car with respect to time. In essence, it is multiplying speed times
+
+time continuously to keep a running total of how far the car has gone. When the car is traveling
+
+at a high speed, the odometer “integrates” at a faster rate. When the car is traveling slowly, the
+
+odometer “integrates” slowly.
+
+     If the car travels in reverse, the odometer will decrement (count down) rather than increment
+
+(count up) because it sees a negative quantity for speed5 . The rate at which the odometer decrements
+
+depends on how fast the car travels in reverse. When the car is stopped (zero speed), the odometer
+
+holds its reading and neither increments nor decrements.
+
+
+
+    Now let us return to the context of an automated process to see how this calculus principle works
+
+inside a process controller. Integration is provided either by a pneumatic mechanism, an electronic
+
+opamp circuit, or by a microprocessor executing a digital integration algorithm. The variable being
+
+integrated is error (the difference between PV and SP) over time. Thus the integral mode of the
+
+controller ramps the output either up or down over time in response to the amount of error existing
+
+between PV and SP, and the sign of that error. We saw this “ramping” action in the behavior of
+
+the liquid level control system using a motor-driven control valve commanded by a float-positioned
+
+potentiometer: the valve stem continuously moves so long as the liquid level deviates from setpoint.
+
+The reason for this ramping action is to increase or decrease the output as far as it is necessary in
+
+order to completely eliminate any error and force the process variable to precisely equal setpoint.
+
+Unlike proportional action, which simply moves the output an amount proportional to any change
+
+in PV or SP, integral control action never stops moving the output until all error is eliminated.
+
+
+
+
+
+
+
+
+
+    4 An older term for this mode of control is floating, which I happen to think is particularly descriptive. With a
+
+
+
+“floating” controller, the final control element continually “floats” to whatever value it must in order to completely
+
+eliminate offset.
+
+    5 At least the old-fashioned mechanical odometers would. Modern cars use a pulse detector on the driveshaft which
+
+
+
+cannot tell the difference between forward and reverse, and therefore their odometers always increment. Shades of
+
+the movie Ferris Bueller’s Day Off.
+
+=== SOURCE_PDF_PAGE 2323 ===
+2296                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    If proportional action is defined by the error telling the output how far to move, integral action
+
+is defined by the error telling the output how fast to move. One might think of integral as being how
+
+“impatient” the controller is, with integral action constantly ramping the output as far as it needs
+
+to go in order to eliminate error. Once the error is zero (PV = SP), of course, the integral action
+
+stops ramping, leaving the controller output (valve position) at its last value just like a stopped car’s
+
+odometer holds a constant value.
+
+    If we add an integral term to the controller equation, we get something that looks like this6 :
+
+
+
+                                                    1
+
+                                                       Z
+
+                                        m = Kp e +        e dt + b
+
+                                                    τi
+
+Where,
+
+  m = Controller output
+
+  e = Error (difference between PV and SP)
+
+  Kp = Proportional gain
+
+  τi = Integral time constant (minutes)
+
+  t = Time
+
+  b = Bias
+
+
+
+  R The most confusing portion of this equation for those new to calculus is the part that says
+
+“ e dt”. The integration symbol (looks like an elongated letter “S”) tells us the controller will
+
+accumulate (“sum”) multiple products of error (e) over tiny slices of time (dt). Quite literally, the
+
+controller multiplies error by time (for very short segments of time, dt) and continuously adds up
+
+all those products to contribute to the output signal which then drives the control valve (or other
+
+final control element). The integral time constant (τi ) is a value set by the technician or engineer
+
+configuring the controller, proportioning this cumulative action to make it more or less aggressive
+
+over time.
+
+
+
+    To see how this works in a practical sense, let’s imagine how a proportional + integral controller
+
+would respond to the scenario of a heat exchanger whose inlet temperature suddenly dropped. As
+
+we saw with proportional-only control, an inevitable offset occurs between PV and SP with changes
+
+in load, because an error must develop if the controller is to generate the different output signal
+
+value necessary to halt further change in PV. We called this effect proportional-only offset.
+
+    Once this error develops, though, integral action begins to work. Over time, a larger and larger
+
+quantity accumulates in the integral mechanism (or register) of the controller due to the persistent
+
+error between PV and SP. That accumulated value adds to the controller’s output, driving the
+
+steam control valve further and further open. This, of course, adds heat at a faster rate to the
+
+heat exchanger, which causes the outlet temperature to rise. As the temperature re-approaches
+
+setpoint, the error becomes smaller and thus the integral action proceeds at a slower rate (like a
+
+car’s odometer incrementing at a slower rate as the car’s speed decreases). So long as the PV is
+
+below SP (the outlet temperature is still too cool), the controller will continue to integrate upwards,
+
+driving the control valve further and further open. Only when the PV rises to exactly meet SP does
+
+   6 The equation for a proportional + integral controller is often written without the bias term (b), because the
+
+
+
+presence of integral action makes it unnecessary. In fact, if we let the integral term completely replace the bias term,
+
+we may consider the integral term to be a self-resetting bias. This, in fact, is the meaning of the word “reset” in the
+
+context of PID controller action: the “reset” term of the controller acts to eliminate offset by continuously adjusting
+
+(resetting) the bias as necessary.
+
+=== SOURCE_PDF_PAGE 2324 ===
+29.6. INTEGRAL (RESET) CONTROL                                                                                        2297
+
+
+
+integral action finally rest, holding the valve at a steady position. Integral action tirelessly works
+
+to eliminate any offset between PV and SP, thus neatly eliminating the offset problem experienced
+
+with proportional-only control action.
+
+
+
+    As with proportional action, there are (unfortunately) two completely opposite ways to specify
+
+the degree of integral action offered by a controller. One way is to specify integral action in terms
+
+of minutes or minutes per repeat. A large value of “minutes” for a controller’s integral action means
+
+a less aggressive integral action over time, just as a large value for proportional band means a less
+
+aggressive proportional action. The other way to specify integral action is the inverse: how many
+
+repeats per minute, equivalent to specifying proportional action in terms of gain (large value means
+
+aggressive action). For this reason, you will sometimes see the integral term of a PID equation
+
+written differently:
+
+
+
+                            τi = minutes per repeat             Ki = repeats per minute
+
+                                    1
+
+                                       R                                  R
+
+                                    τi   e dt                          Ki e dt
+
+    Many modern digital electronic controllers allow the user to select the unit they wish to use
+
+for integral action, just as they allow a choice between specifying proportional action as gain or as
+
+proportional band.
+
+
+
+    Integral is a highly effective mode of process control. In fact, some processes respond so well
+
+to integral controller action that it is possible to operate the control loop on integral action alone,
+
+without proportional. Typically, though, process controllers implement some form of proportional
+
+plus integral (“PI”) control.
+
+    Just as too much proportional gain will cause a process control system to oscillate, too much
+
+integral action (i.e. an integral time constant that is too short) will also cause oscillation. If the
+
+integration happens at too fast a rate, the controller’s output will “saturate” either high or low
+
+before the process variable can make it back to setpoint. Once this happens, the only condition that
+
+will “unwind” the accumulated integral quantity is for an error to develop of the opposite sign, and
+
+remain that way long enough for a canceling quantity to accumulate. Thus, the PV must cross over
+
+the SP, guaranteeing at least another half-cycle of oscillation.
+
+
+
+    A similar problem called reset windup (or integral windup) happens when external conditions
+
+make it impossible for the controller to achieve setpoint. Imagine what would happen in the heat
+
+exchanger system if the steam boiler suddenly stopped producing steam. As outlet temperature
+
+dropped, the controller’s proportional action would open up the control valve in a futile effort to
+
+raise temperature. If and when steam service is restored, proportional action would just move the
+
+valve back to its original position as the process variable returned to its original value (before the
+
+boiler died). This is how a proportional-only controller would respond to a steam “outage”: nice
+
+and predictably. If the controller had integral action, however, a much worse condition would result.
+
+All the time spent with the outlet temperature below setpoint causes the controller’s integral term
+
+to “wind up” in a futile attempt to admit more steam to the heat exchanger. This accumulated
+
+quantity can only be un-done by the process variable rising above setpoint for an equal error-time
+
+product7 , which means when the steam supply resumes, the temperature will rise well above setpoint
+
+   7 Since integration is fundamentally a process of multiplication followed by addition, the units of measurement are
+
+
+
+always the product (multiplication) of the function’s variables. In the case of reset (integral) control, we are multiplying
+
+=== SOURCE_PDF_PAGE 2325 ===
+2298                                                           CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+until the integral action finally “unwinds” and brings the control valve back to a same position again.
+
+
+
+    Various techniques exist to manage integral windup. Controllers may be built with limits to
+
+restrict how far the integral term can accumulate under adverse conditions. In some controllers,
+
+integral action may be turned off completely if the error exceeds a certain value. The surest fix for
+
+integral windup is human operator intervention, by placing the controller in manual mode. This
+
+typically resets the integral accumulator to a value of zero and loads a new value into the bias term
+
+of the equation to set the valve position wherever the operator decides. Operators usually wait until
+
+the process variable has returned at or near setpoint before releasing the controller into automatic
+
+mode again.
+
+    While it might appear that operator intervention is again a problem to be avoided (as it was
+
+in the case of having to correct for proportional-only offset), it is noteworthy to consider that
+
+the conditions leading to integral windup usually occur only during shut-down conditions. It is
+
+customary for human operators to run the process manually anyway during a shutdown, and so the
+
+switch to manual mode is something they would do anyway and the potential problem of windup
+
+often never manifests itself.
+
+
+
+    Integral control action has the unfortunate tendency to create loop oscillations (“cycling”) if the
+
+final control element exhibits hysteresis, such as the case with a “sticky” control valve. Imagine for a
+
+moment our steam-heated heat exchanger system where the steam control valve possesses excessive
+
+packing friction and therefore refuses to move until the applied air pressure changes far enough to
+
+overcome that friction, at which point the valve “jumps” to a new position and then “sticks” in that
+
+new position. If the valve happens to stick at a stem position resulting in the product temperature
+
+settling slightly below setpoint, the controller’s integral action will continually increase the output
+
+signal going to the valve in an effort to correct this error (as it should). However, when that output
+
+signal has risen far enough to overcome valve friction and move the stem further open, it is very likely
+
+the stem will once again “stick” but this time do so at a position making the product temperature
+
+settle above setpoint. The controller’s integral action will then ramp downward in an effort to correct
+
+this new error, but due to the valve’s friction making precise positioning impossible, the controller
+
+can never achieve setpoint and therefore it cyclically “hunts” above and below setpoint.
+
+    The best solution to this “reset cycling” phenomenon, of course, is to correct the hysteresis in
+
+the final control element. Eliminating friction in the control valve will permit precise positioning
+
+and allow the controller’s integral action to achieve setpoint as designed. Since it is practically
+
+impossible to eliminate all friction from a control valve, however, other solutions to this problem
+
+exist. One of them is to program the controller to stop integrating whenever the error is less than
+
+some pre-configured value (sometimes referred to as the “integral deadband” or “reset deadband”
+
+of the controller). By activating reset control action only for significant error values, the controller
+
+ignores small errors rather than “compulsively” trying to correct for any detected error no matter
+
+how small.
+
+
+
+
+
+
+
+
+
+controller error (the difference between PV and SP, usually expressed in percent) by time (usually expressed in minutes
+
+or seconds). Therefore the result will be an “error-time” product. In order for an integral controller to self-recover
+
+following windup, the error must switch signs and the error-time product accumulate to a sufficient value to cancel
+
+out the error-time product accumulated during the windup period.
+
+=== SOURCE_PDF_PAGE 2326 ===
+29.7. DERIVATIVE (RATE) CONTROL                                                                     2299
+
+
+
+29.7      Derivative (rate) control
+
+The final element of PID control is the “D” term, which stands for derivative. This is a calculus
+
+concept like integral, except most people consider it easier to understand. Simply put, derivative is
+
+the expression of a variable’s rate-of-change with respect to another variable. Finding the derivative
+
+of a function (differentiation) is the inverse operation of integration. With integration, we calculated
+
+accumulated value of some variable’s product with time. With derivative, we calculate the ratio of a
+
+variable’s change per unit of time. Whereas integration is fundamentally a multiplicative operation
+
+(products), differentiation always involves division (ratios).
+
+    A controller with derivative (or rate) action looks at how fast the process variable changes per
+
+unit of time, and takes action proportional to that rate of change. In contrast to integral (reset)
+
+action which represents the “impatience” of the controller, derivative (rate) action represents the
+
+“caution” of the controller.
+
+    If the process variable starts to change at a high rate of speed, the job of derivative action is to
+
+move the final control element in such a direction as to counteract this rapid change, and thereby
+
+moderate the speed at which the process variable changes. In simple terms, derivative action works
+
+to limit how fast the error can change.
+
+    What this will do is make the controller “cautious” with regard to rapid changes in process
+
+variable. If the process variable is headed toward the setpoint value at a rapid rate, the derivative
+
+term of the equation will diminish the output signal, thus tempering the controller’s response
+
+and slowing the process variable’s approach toward setpoint. This is analogous to a truck driver
+
+preemptively applying the brakes to slow the approach to an intersection, knowing that the heavy
+
+truck doesn’t “stop on a dime.” The heavier the truck’s load, the sooner a cautious driver will apply
+
+the brakes, to avoid “overshoot” beyond the stop sign and into the intersection. For this reason,
+
+derivative control action is also called pre-act in addition to being called rate, because it acts “ahead
+
+of time” to avoid overshoot.
+
+    If we modify the controller equation to incorporate differentiation, it will look something like
+
+this:
+
+                                                  1             de
+
+                                                    Z
+
+                                     m = Kp e +        e dt + τd + b
+
+                                                 τi             dt
+
+Where,
+
+  m = Controller output
+
+  e = Error (difference between PV and SP)
+
+  Kp = Proportional gain
+
+  τi = Integral time constant (minutes)
+
+  τd = Derivative time constant (minutes)
+
+  t = Time
+
+  b = Bias
+
+
+
+    The de
+
+         dt term of the equation expresses the rate of change of error (e) over time (t). The lower-case
+
+letter “d” symbols represent the calculus concept of differentials which may be thought of in this
+
+context as very tiny increments of the following variables. In other words, de     dt refers to the ratio
+
+of a very small change in error (de) over a very small increment of time (dt). On a graph, this is
+
+interpreted as the slope of a curve at a specific point (slope being defined as rise over run).
+
+=== SOURCE_PDF_PAGE 2327 ===
+2300                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    It is also possible to build a controller with proportional and derivative actions, but lacking
+
+integral action. These are most commonly used in applications prone to wind-up8 , and where the
+
+elimination of offset is not critical:
+
+                                                                de
+
+                                               m = Kp e + τ d      +b
+
+                                                                dt
+
+
+
+    Many PID controllers offer the option of calculating derivative response based on rates of change
+
+for the process variable (PV) only, rather than the error (PV − SP or SP − PV). This avoids huge
+
+“spikes” in the output of the controller if ever a human operator makes a sudden change in setpoint9 .
+
+The mathematical expression for such a controller would look like this10 :
+
+                                                1              dPV
+
+                                                   Z
+
+                                 m = Kp e +          e dt + τd     +b
+
+                                                τi              dt
+
+    Even when derivative control action is calculated on PV alone (rather than on error), it is still
+
+useful for controlling processes dominated by large lag times. The presence of derivative control
+
+action in a PID controller generally means the proportional (P) and integral (I) terms may be
+
+adjusted more aggressively than before, since derivative (D) will act to limit overshoot. In other
+
+words, the judicious presence of derivative action in a PID controller lets us “get away” with using
+
+a bit more P and I action than we ordinarily could, resulting in faster approach to setpoint with
+
+minimal overshoot.
+
+
+
+    It should be mentioned that derivative mode should be used with caution. Since it acts on rates
+
+of change, derivative action will “go crazy” if it sees substantial noise in the PV signal. Even small
+
+amounts of noise possess extremely large rates of change (defined as percent PV change per minute
+
+of time) owing to the relatively high frequency of noise compared to the timescale of physical process
+
+changes.
+
+    Ziegler and Nichols, the engineers who wrote the ground-breaking paper entitled “Optimum
+
+Settings for Automatic Controllers” had these words to say regarding “pre-act” control (page 762
+
+of the November 1942 Transactions of the A.S.M.E.):
+
+
+
+       The latest control effect made its appearance under the trade name “Pre-Act.” On
+
+       some control applications, the addition of pre-act response made such a remarkable
+
+       improvement that it appeared to be in embodiment of mythical “anticipatory”
+
+       controllers. On other applications it appeared to be worse than useless. Only the
+
+       difficulty of predicting the usefulness and adjustment of this response has kept it from
+
+       being more widely used.
+
+
+
+   8 An example of such an application is where the output of a loop controller may be “de-selected” or otherwise
+
+
+
+“over-ridden” by some other control function. This sort of control strategy is often used in energy-conserving controls,
+
+where multiple controllers monitoring different process variables selectively command a single FCE.
+
+    9 It should not be assumed that such spikes are always undesirable. In processes characterized by long lag times,
+
+
+
+such a response may be quite helpful in overcoming that lag for the purpose of rapidly achieving new setpoint values.
+
+Slave (secondary) controllers in cascaded systems – where the controller receives its setpoint signal from the output
+
+of another (primary, or master) controller – may similarly benefit from derivative action calculated on error instead
+
+of just PV. As usual, the specific needs of the application dictate the ideal controller configuration.
+
+  10 The expression shown is valid for a direct-acting controller. A reverse-acting controller with derivative action on
+
+
+
+PV rather than error must subtract the derivative term rather than add it to the output value.
+
+=== SOURCE_PDF_PAGE 2328 ===
+29.8. SUMMARY OF PID CONTROL TERMS                                                               2301
+
+
+
+29.8      Summary of PID control terms
+
+PID control can be a confusing concept to understand. Here, a brief summary of each term within
+
+PID (P. I, and D) is presented for your learning benefit.
+
+
+
+29.8.1     Proportional control mode (P)
+
+Proportional – sometimes called gain or sensitivity – is a control action reproducing changes in
+
+input as changes in output. Proportional controller action responds to present changes in input
+
+by generating immediate and commensurate changes in output. When you think of “proportional
+
+action” (P), think prompt: this control action works immediately (never too soon or too late) to
+
+match changes in the input signal.
+
+
+
+   Mathematically defined, proportional action is the ratio of output change to input change. This
+
+may be expressed as a quotient of differences, or as a derivative (a rate of change, using calculus
+
+notation):
+
+                                                     ∆Output
+
+                                      Gain value =
+
+                                                     ∆Input
+
+                                                  dOutput   dm
+
+                                   Gain value =           =
+
+                                                   dInput   de
+
+    For example, if the PV input of a proportional-only process controller with a gain of 2 suddenly
+
+changes (“steps”) by 5 percent, and the output will immediately jump by 10 percent (∆Output =
+
+Gain × ∆Input). The direction of this output jump in relation to the direction of the input jump
+
+depends on whether the controller is configured for direct or reverse action.
+
+    A legacy term used to express this same concept is proportional band : the mathematical reciprocal
+
+of gain. “Proportional band” is defined as the amount of input change necessary to evoke full-
+
+scale (100%) output change in a proportional controller. Incidentally, it is always expressed as a
+
+percentage, never as fraction or as a per unit value:
+
+                                                            ∆Input
+
+                               Proportional Band value =
+
+                                                            ∆Output
+
+                                                          dInput   de
+
+                            Proportional Band value =            =
+
+                                                         dOutput   dm
+
+     Using the same example of a proportional controller exhibiting an output “step” of 10% in
+
+response to a PV “step” of 5%, the proportional band would be 50%: the reciprocal of its gain
+
+( 21 = 50%). Another way of saying this is that a 50% input “step” would be required to change the
+
+output of this controller by a full 100%, since its gain is set to a value of 2.
+
+=== SOURCE_PDF_PAGE 2329 ===
+2302                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.8.2     Integral control mode (I)
+
+Integral – sometimes called reset or floating control – is a control action causing the output signal
+
+to change over time at a rate proportional to the amount of error (the difference between PV and
+
+SP values). Integral controller action responds to error accumulated over time, ramping the output
+
+signal are far as it needs to go to completely eliminate error. If proportional (P) action tells the
+
+output how far to move when an error appears, integral (I) action tells the output how fast to move
+
+when an error appears. If proportional (P) action acts on the present, integral (I) action acts on
+
+the past. Thus, how far the output signal gets driven by integral action depends on the history of
+
+the error over time: how much error existed, and for how long. When you think of “integral action”
+
+(I), think impatience: this control action drives the output further and further the longer PV fails
+
+to match SP.
+
+
+
+   Mathematically defined, integral action is the ratio of output velocity to input error:
+
+                                                               Output velocity
+
+                       Integral value (repeats per minute) =
+
+                                                                Input error
+
+                                                                      dm
+
+                                                                      dt
+
+                              Integral value (repeats per minute) =
+
+                                                                      e
+
+    An alternate way to express integral action is to use the reciprocal unit of “minutes per repeat.”
+
+If we define integral action in these terms, the defining equations must be reciprocated:
+
+                                                                       Input error
+
+                Integral time constant (minutes per repeat) = τi =
+
+                                                                      Output velocity
+
+                                                                           e
+
+                       Integral time constant (minutes per repeat) = τi = dm
+
+                                                                              dt
+
+
+
+    For example, if an error of 5% appears between PV and SP on an integral-only process controller
+
+with an integral value of 3 repeats per minute (i.e. an integral time constant of 0.333 minutes per
+
+repeat), the output will begin ramping at a rate of 15% per minute ( dm    dt = Integral value × e, or
+
+dm      e
+
+ dt =  τi ). In most PI and PID  controllers, integral response is also multiplied by proportional gain,
+
+so the same conditions applied to a PI controller that happened to also have a gain of 2 would
+
+result in an output ramping rate of 30% per minute ( dm   dt = Gain value × Integral value × e, or dt
+
+                                                                                                     dm
+
+                   e
+
+= Gain value × τi ). The direction of this ramping in relation to the direction (sign) of the error
+
+depends on whether the controller is configured for direct or reverse action.
+
+=== SOURCE_PDF_PAGE 2330 ===
+29.9. P, I, AND D RESPONSES GRAPHED                                                                 2303
+
+
+
+29.8.3     Derivative control mode (D)
+
+Derivative – sometimes called rate or pre-act – is a control action causing the output signal to be
+
+offset by an amount proportional to the rate at which the input is changing. Derivative controller
+
+action responds to how quickly the input changes over time, biasing the output signal commensurate
+
+with that rate of input change. If proportional (P) action tells the output how far to move when
+
+an error appears, derivative (D) action tells the output how far to move when the input ramps. If
+
+proportional (P) action acts on the present and integral (I) action acts on the past, derivative (D)
+
+action acts on the future: it effectively “anticipates” overshoot by tempering the output response
+
+according to how fast the process variable is rising or falling. When you think of “derivative action”
+
+(D), think discretion: this control action is cautious and prudent, working against change.
+
+
+
+   Mathematically defined, derivative action is the ratio of output offset to input velocity:
+
+                                                                   Output offset
+
+                     Derivative time constant (minutes) = τd =
+
+                                                                   Input velocity
+
+                                                                      ∆Output
+
+                        Derivative time constant (minutes) = τd =         de
+
+                                                                          dt
+
+
+
+   For example, if the PV signal begins to ramp at a rate of 5% per minute on a process controller
+
+with a derivative time constant of 4 minutes, the output will immediately become offset by 20%
+
+(∆Output = Derivative value × de  dt ). In most PD and PID controllers, derivative response is also
+
+multiplied by proportional gain, so the same conditions applied to a PD controller that happened
+
+to also have a gain of 2 would result in an immediate offset of 40% (∆Output = Gain value ×
+
+Derivative value × de
+
+                    dt ). The direction (sign) of this offset in relation to the direction of the input
+
+ramping depends on whether the controller is configured for direct or reverse action.
+
+
+
+
+
+
+
+29.9      P, I, and D responses graphed
+
+A very helpful method for understanding the operation of proportional, integral, and derivative
+
+control terms is to analyze their respective responses to the same input conditions over time. This
+
+section is divided into subsections showing P, I, and D responses for several different input conditions,
+
+in the form of graphs. In each graph, the controller is assumed to be direct-acting (i.e. an increase
+
+in process variable results in an increase in output).
+
+    It should be noted that these graphic illustrations are all qualitative, not quantitative. There
+
+is too little information given in each case to plot exact responses. The illustrations of P, I, and D
+
+actions focus only on the shapes of the responses, not their exact numerical values.
+
+    In order to quantitatively predict PID controller responses, one would have to know the values of
+
+all PID settings, as well as the original starting value of the output before an input change occurred
+
+and a time index of when the change(s) occurred.
+
+=== SOURCE_PDF_PAGE 2331 ===
+2304                                                        CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.9.1      Responses to a single step-change
+
+                100
+
+                 95
+
+                 90
+
+                 85                   Derivative response
+
+                 80
+
+                 75
+
+                 70
+
+                 65                   Integral response
+
+                 60
+
+                 55
+
+             % 50
+
+                 45
+
+                 40                   Proportional response
+
+                 35
+
+                 30
+
+                 25            PV
+
+                 20
+
+                 15                   SP
+
+                 10
+
+                  5
+
+                  0
+
+
+
+                                                   Time
+
+
+
+   Proportional action directly mimics the shape of the input change (a step). Integral action ramps
+
+at a rate proportional to the magnitude of the input step. Since the input step holds a constant
+
+value, the integral action ramps at a constant rate (a constant slope). Derivative action interprets
+
+the step as an infinite rate of change, and so generates a “spike11 ” driving the output to saturation.
+
+   When combined into one PID output, the three actions produce this response:
+
+
+
+                100
+
+                 95
+
+                 90
+
+                 85
+
+                 80
+
+                 75
+
+                 70
+
+                 65
+
+                 60
+
+                 55                      PID response
+
+             % 50
+
+                 45
+
+                 40
+
+                 35
+
+                 30
+
+                 25            PV
+
+                 20
+
+                 15                   SP
+
+                 10
+
+                  5
+
+                  0
+
+
+
+                                                   Time
+
+
+
+  11 This is the meaning of the vertical-pointing arrowheads shown on the trend graph: momentary saturation of the
+
+
+
+output all the way up to 100%.
+
+=== SOURCE_PDF_PAGE 2332 ===
+29.9. P, I, AND D RESPONSES GRAPHED                                                                         2305
+
+
+
+29.9.2      Responses to a momentary step-and-return
+
+                100
+
+                 95
+
+                 90
+
+                 85                   Derivative response
+
+                 80
+
+                 75
+
+                 70
+
+                 65                   Integral response
+
+                 60
+
+                 55
+
+             % 50
+
+                 45
+
+                 40                   Proportional response
+
+                 35
+
+                 30
+
+                 25            PV
+
+                 20
+
+                 15                       SP
+
+                 10
+
+                  5
+
+                  0
+
+
+
+                                                   Time
+
+   Proportional action directly mimics the shape of the input change (an up-and-down step).
+
+Integral action ramps at a rate proportional to the magnitude of the input step, for as long as
+
+the PV is unequal to the SP. Once PV = SP again, integral action stops ramping and simply holds
+
+the last value12 . Derivative action interprets both steps as infinite rates of change, and so generates
+
+“spikes13 ” at the leading and at the trailing edges of the step. Note how the leading (rising) edge
+
+causes derivative action to saturate high, while the trailing (falling) edge causes it to saturate low.
+
+
+
+
+
+
+
+
+
+  12 This is a good example of how integral controller action represents the history of the PV − SP error. The
+
+
+
+continued offset of integral action from its starting point “remembers” the area accumulated under the rectangular
+
+“step” between PV and SP. This offset will go away only if a negative error appears having the same percent-minute
+
+product (area) as the positive error step.
+
+  13 This is the meaning of the vertical-pointing arrowheads shown on the trend graph: momentary saturation of the
+
+
+
+output all the way up to 100% (or down to 0%).
+
+=== SOURCE_PDF_PAGE 2333 ===
+2306                                              CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   When combined into one PID output, the three actions produce this response:
+
+
+
+             100
+
+              95
+
+              90
+
+              85
+
+              80
+
+              75              PID response
+
+              70
+
+              65
+
+              60
+
+              55
+
+          % 50
+
+              45
+
+              40
+
+              35
+
+              30
+
+              25         PV
+
+              20
+
+              15                  SP
+
+              10
+
+              5
+
+              0
+
+
+
+                                          Time
+
+=== SOURCE_PDF_PAGE 2334 ===
+29.9. P, I, AND D RESPONSES GRAPHED                                                            2307
+
+
+
+29.9.3     Responses to two momentary steps-and-returns
+
+              100
+
+               95
+
+               90
+
+               85                Derivative response
+
+               80
+
+               75
+
+               70
+
+               65                Integral response
+
+               60
+
+               55
+
+           % 50
+
+               45
+
+               40                Proportional response
+
+               35
+
+               30
+
+               25
+
+               20          PV
+
+               15                    SP
+
+               10
+
+               5
+
+               0
+
+
+
+                                             Time
+
+
+
+    Proportional action directly mimics the shape of all input changes. Integral action ramps at a
+
+rate proportional to the magnitude of the input step, for as long as the PV is unequal to the SP.
+
+Once PV = SP again, integral action stops ramping and simply holds the last value. Derivative
+
+action interprets each step as an infinite rate of change, and so generates a “spike” at the leading
+
+and at the trailing edges of each step. Note how a leading (rising) edge causes derivative action to
+
+saturate high, while a trailing (falling) edge causes it to saturate low.
+
+    When combined into one PID output, the three actions produce this response:
+
+
+
+              100
+
+               95
+
+               90
+
+               85
+
+               80
+
+               75
+
+               70               PID response
+
+               65
+
+               60
+
+               55
+
+           % 50
+
+               45
+
+               40
+
+               35
+
+               30
+
+               25
+
+               20          PV
+
+               15                    SP
+
+               10
+
+               5
+
+               0
+
+
+
+                                             Time
+
+=== SOURCE_PDF_PAGE 2335 ===
+2308                                                 CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.9.4     Responses to a ramp-and-hold
+
+              100
+
+               95
+
+               90
+
+               85                Derivative response
+
+               80
+
+               75
+
+               70
+
+               65                Integral response
+
+               60
+
+               55
+
+           % 50
+
+               45
+
+               40                Proportional response
+
+               35
+
+               30
+
+               25                     PV
+
+               20
+
+               15                       SP
+
+               10
+
+               5
+
+               0
+
+
+
+                                             Time
+
+   Proportional action directly mimics the ramp-and-hold shape of the input. Integral action ramps
+
+slowly at first (when the error is small) but increases ramping rate as error increases. When error
+
+stabilizes, integral rate likewise stabilizes. Derivative action offsets the output according to the
+
+input’s ramping rate.
+
+   When combined into one PID output, the three actions produce this response:
+
+
+
+              100
+
+               95
+
+               90
+
+               85
+
+               80
+
+               75
+
+               70
+
+               65
+
+               60
+
+               55                PID response
+
+           % 50
+
+               45
+
+               40
+
+               35
+
+               30
+
+               25                     PV
+
+               20
+
+               15                       SP
+
+               10
+
+               5
+
+               0
+
+
+
+                                             Time
+
+=== SOURCE_PDF_PAGE 2336 ===
+29.9. P, I, AND D RESPONSES GRAPHED                                                              2309
+
+
+
+29.9.5     Responses to an up-and-down ramp
+
+               100
+
+               95
+
+               90
+
+               85                 Derivative response
+
+               80
+
+               75
+
+               70
+
+               65                 Integral response
+
+               60
+
+               55
+
+           % 50
+
+               45
+
+               40                 Proportional response
+
+               35
+
+               30
+
+               25                     PV
+
+               20
+
+               15                       SP
+
+               10
+
+                5
+
+                0
+
+
+
+                                              Time
+
+   Proportional action directly mimics the up-and-down ramp shape of the input. Integral action
+
+ramps slowly at first (when the error is small) but increases ramping rate as error increases, then
+
+ramps slower as error decreases back to zero. Once PV = SP again, integral action stops ramping
+
+and simply holds the last value. Derivative action offsets the output according to the input’s ramping
+
+rate: first positive then negative.
+
+   When combined into one PID output, the three actions produce this response:
+
+
+
+               100
+
+               95
+
+               90
+
+               85
+
+               80
+
+               75
+
+               70
+
+               65
+
+               60
+
+               55
+
+           % 50                   PID response
+
+               45
+
+               40
+
+               35
+
+               30
+
+               25                     PV
+
+               20
+
+               15                       SP
+
+               10
+
+                5
+
+                0
+
+
+
+                                              Time
+
+=== SOURCE_PDF_PAGE 2337 ===
+2310                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.9.6     Responses to a multi-slope ramp
+
+               100
+
+               95
+
+               90
+
+               85
+
+               80                 Derivative response
+
+               75
+
+               70
+
+               65                 Integral response
+
+               60
+
+               55
+
+           % 50
+
+               45
+
+               40                 Proportional response
+
+               35
+
+               30
+
+               25
+
+               20                           PV
+
+               15                                     SP
+
+               10
+
+                5
+
+                0
+
+
+
+                                              Time
+
+    Proportional action directly mimics the ramp shape of the input. Integral action ramps slowly
+
+at first (when the error is small) but increases ramping rate as error increases, then accelerates its
+
+increase as the PV ramps even steeper. Once PV = SP again, integral action stops ramping and
+
+simply holds the last value. Derivative action offsets the output according to the input’s ramping
+
+rate: first positive, then more positive, then it spikes negative when the PV suddenly returns to SP.
+
+    When combined into one PID output, the three actions produce this response:
+
+
+
+               100
+
+               95
+
+               90
+
+               85
+
+               80
+
+               75
+
+               70
+
+               65                 PID response
+
+               60
+
+               55
+
+           % 50
+
+               45
+
+               40
+
+               35
+
+               30
+
+               25
+
+               20                           PV
+
+               15                                     SP
+
+               10
+
+                5
+
+                0
+
+
+
+                                              Time
+
+=== SOURCE_PDF_PAGE 2338 ===
+29.9. P, I, AND D RESPONSES GRAPHED                                                           2311
+
+
+
+29.9.7    Responses to a multiple ramps and steps
+
+              100
+
+               95
+
+               90                Derivative response
+
+               85
+
+               80
+
+               75
+
+               70
+
+               65         Integral response
+
+               60
+
+               55
+
+           % 50
+
+               45
+
+               40
+
+               35                    Proportional response
+
+               30
+
+               25
+
+               20                      PV
+
+               15                               SP
+
+               10
+
+               5
+
+               0
+
+
+
+                                             Time
+
+   Proportional action directly mimics the ramp-and-step shape of the input. Integral action ramps
+
+slowly at first (when the error is small) but increases ramping rate as error increases. Which each
+
+higher ramp-and-step in PV, integral action winds up at an ever-increasing rate. Since PV never
+
+equals SP again, integral action never stops ramping upward. Derivative action steps with each
+
+ramp of the PV.
+
+   When combined into one PID output, the three actions produce this response:
+
+
+
+              100
+
+               95
+
+               90
+
+               85
+
+               80
+
+               75
+
+               70
+
+               65
+
+               60
+
+               55
+
+                              PID response
+
+           % 50
+
+               45
+
+               40
+
+               35
+
+               30
+
+               25
+
+               20                      PV
+
+               15                               SP
+
+               10
+
+               5
+
+               0
+
+
+
+                                             Time
+
+=== SOURCE_PDF_PAGE 2339 ===
+2312                                                          CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.9.8      Responses to a sine wavelet
+
+                 100
+
+                  95
+
+                  90
+
+                 85                    Derivative response
+
+                 80
+
+                  75
+
+                  70
+
+                  65                   Integral response
+
+                  60
+
+                  55
+
+             % 50
+
+                  45
+
+                  40                   Proportional response
+
+                  35
+
+                  30
+
+                  25                        PV
+
+                  20
+
+                 15                         SP
+
+                 10
+
+                  5
+
+                  0
+
+
+
+                                                     Time
+
+    As always, proportional action directly mimics the shape of the input. The 90o phase shift seen
+
+in the integral and derivative responses, compared to the PV wavelet, is no accident or coincidence.
+
+The derivative of a sinusoidal function is always a cosine function, which is mathematically identical
+
+to a sine function with the angle advanced by 90o :
+
+                                        d
+
+                                          (sin x) = cos x = sin(x + 90o )
+
+                                       dx
+
+  Conversely, the integral of a sine function is always a negative cosine function14 , which is
+
+mathematically identical to a sine function with the angle retarded by 90o :
+
+                                Z
+
+                                   sin x dx = − cos x = sin(x − 90o )
+
+
+
+    In summary, the derivative operation always adds a positive (leading) phase shift to a sinusoidal
+
+input waveform, while the integral operation always adds a negative (lagging) phase shift to a
+
+sinusoidal input waveform.
+
+
+
+
+
+
+
+
+
+  14 In this example, I have omitted the constant of integration (C) to keep things simple. The actual integral is as
+
+       R
+
+such:    sin x dx = − cos x + C = sin(x − 90o ) + C. This constant value is essential to explaining why the integral
+
+response does not immediately “step” like the derivative response does at the beginning of the PV sine wavelet.
+
+=== SOURCE_PDF_PAGE 2340 ===
+29.9. P, I, AND D RESPONSES GRAPHED                                                                2313
+
+
+
+    When combined into one PID output, these particular integral and derivative actions mostly
+
+cancel, since they happen to be sinusoidal wavelets of equal amplitude and opposite phase. Thus,
+
+the only way that the final (PID) output differs from proportional-only action in this particular case
+
+is the “steps” caused by derivative action responding to the input’s sudden rise at the beginning
+
+and end of the wavelet:
+
+
+
+               100
+
+                95
+
+                90
+
+               85
+
+               80
+
+                75
+
+                70                PID response
+
+                65
+
+                60
+
+                55
+
+            % 50
+
+                45
+
+                40
+
+                35
+
+                30
+
+                25                     PV
+
+                20
+
+               15                      SP
+
+               10
+
+                5
+
+                0
+
+
+
+                                               Time
+
+    If the I and D tuning parameters were such that the integral and derivative responses were not
+
+equal in amplitude, their effects would not completely cancel. Rather, the resultant of P, I, and D
+
+actions would be a sine wavelet having a phase shift somewhere between −90o and +90o exclusive,
+
+depending on the relative strengths of the P, I, and D actions.
+
+    The 90 degree phase shifts associated with the integral and derivative operations are useful to
+
+understand when tuning PID controllers. If one is familiar with these phase shift relationships, it
+
+is relatively easy to analyze the response of a PID controller to a sinusoidal input (such as when a
+
+process oscillates following a sudden load or setpoint change) to determine if the controller’s response
+
+is dominated by any one of the three actions. This may be helpful in “de-tuning” an over-tuned
+
+(overly aggressive) PID controller, if an excess of P, I, or D action may be identified from a phase
+
+comparison of PV and output waveforms.
+
+=== SOURCE_PDF_PAGE 2341 ===
+2314                                                     CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.9.9     Note to students regarding quantitative graphing
+
+A common exercise for students learning the function of PID controllers is to practice graphing a
+
+controller’s output given input (PV and SP) conditions, either qualitatively or quantitatively. This
+
+can be a frustrating experience for some students, as they struggle to accurately combine the effects
+
+of P, I, and/or D responses into a single output trend. Here, I will present a way to ease the pain.
+
+    Suppose for example you were tasked with graphing the response of a PD (proportional +
+
+derivative) controller to the following PV and SP inputs over time. You are told the controller has
+
+a gain of 1, a derivative time constant of 0.3 minutes, and is reverse-acting:
+
+
+
+               100
+
+               95
+
+               90
+
+               85
+
+               80
+
+               75
+
+               70                    PV
+
+               65
+
+               60
+
+
+
+           %
+
+               55                    SP
+
+               50
+
+               45
+
+               40    Output
+
+               35
+
+               30
+
+               25
+
+               20
+
+               15
+
+               10
+
+                5
+
+                0
+
+
+
+                      0:15   0:30   0:45   1:00   1:15   1:30   1:45   2:00   2:15   2:30   2:45
+
+
+
+                                              Time (min:sec)
+
+=== SOURCE_PDF_PAGE 2342 ===
+29.9. P, I, AND D RESPONSES GRAPHED                                                             2315
+
+
+
+    My first recommendation is to qualitatively sketch the individual P and D responses. Simply
+
+draw two different trends, each one right above or below the given PV/SP trends, showing the shapes
+
+of each response over time. You might even find it easier to do if you re-draw the original PV and
+
+SP trends on a piece of non-graph paper with the qualitative P and D trends also sketched on the
+
+same piece of non-graph paper. The purpose of the qualitative sketches is to separate the task of
+
+determining shapes from the task of determining numerical values, in order to simplify the process.
+
+    After sketching the separate P and D trends, label each one of the “features” (changes either up
+
+or down) in these qualitative trends. This will allow you to more easily combine the effects into one
+
+output trend later:
+
+
+
+                                    PV
+
+
+
+                                    SP
+
+
+
+
+
+         P-only           P1                      P2     P3                 P4
+
+
+
+
+
+
+
+
+
+                                      D3          D4            D7          D8
+
+
+
+         D-only
+
+                          D1          D2                 D5          D6
+
+=== SOURCE_PDF_PAGE 2343 ===
+2316                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   Now, you may qualitatively sketch an output trend combining each of these “features” into one
+
+graph. Be sure to label each ramp or step originating with the separate P or D trends, so you know
+
+where each “feature” of the combined output graph originates from:
+
+
+
+                                   PV
+
+
+
+                                    SP
+
+
+
+
+
+         P-only           P1                     P2     P3                P4
+
+
+
+
+
+
+
+
+
+                                      D3         D4           D7          D8
+
+
+
+         D-only
+
+                         D1          D2                 D5          D6
+
+
+
+
+
+
+
+
+
+                                      P2         D4           P4          D8
+
+
+
+
+
+          P+D
+
+                         D1           D3                D5          D7
+
+
+
+
+
+
+
+                          P1         D2                 P3          D6
+
+
+
+
+
+
+
+
+
+   Once the general shape of the output has been qualitatively determined, you may go back to the
+
+separate P and D trends to calculate numerical values for each of the labeled “features.”
+
+
+
+    Note that each of the PV ramps is 15% in height, over a time of 15 seconds (one-quarter of a
+
+minute). With a controller gain of 1, the proportional response to each of these ramps will also be
+
+a ramp that is 15% in height.
+
+    Taking our given derivative time constant of 0.3 minutes and multiplying that by the PV’s
+
+rate-of-change ( dPV
+
+                  dt ) during each of its ramping periods (15% per one-quarter minute, or 60%
+
+per minute) yields a derivative response of 18% during each of the ramping periods. Thus, each
+
+derivative response “step” will be 18% in height.
+
+=== SOURCE_PDF_PAGE 2344 ===
+29.9. P, I, AND D RESPONSES GRAPHED                                                           2317
+
+
+
+    Going back to the qualitative sketches of P and D actions, and to the combined (qualitative)
+
+output sketch, we may apply the calculated values of 15% for each proportional ramp and 18% for
+
+each derivative step to the labeled “features.” We may also label the starting value of the output
+
+trend as given in the original problem (35%), to calculate actual output values at different points
+
+in time. Calculating output values at specific points in the graph becomes as easy as cumulatively
+
+adding and subtracting the P and D “feature” values to the starting output value:
+
+
+
+                                   PV
+
+
+
+                                    SP
+
+
+
+
+
+         P-only           P1                       P2    P3                       P4
+
+                         15%                       15%   15%                  15%
+
+
+
+
+
+                                    18%            18%         18%            18%
+
+                                      D3           D4          D7                 D8
+
+
+
+         D-only
+
+                         D1          D2                  D5            D6
+
+                        18%         18%                  18%           18%
+
+
+
+                                             53%                            53%
+
+                                    15%            18%         15%            18%
+
+                                      P2           D4           P4                D8
+
+
+
+              35%
+
+                                    18% 38% 35%                38%            35%
+
+          P+D            D1           D3                 D5            D7
+
+                        18% 17% 20%                      18% 17%       18%
+
+
+
+                          P1         D2                  P3            D6
+
+                        15%         18%                  15%           18%
+
+                                  2%                                 2%
+
+=== SOURCE_PDF_PAGE 2345 ===
+2318                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   Now that we know the output values at all the critical points, we may quantitatively sketch the
+
+output trend on the original graph:
+
+
+
+               100
+
+               95
+
+               90
+
+               85
+
+               80
+
+               75
+
+               70                   PV
+
+               65
+
+               60
+
+
+
+           %
+
+               55                   SP
+
+               50
+
+               45
+
+               40    Output
+
+               35
+
+               30
+
+               25
+
+               20
+
+               15
+
+               10
+
+                5
+
+                0
+
+
+
+                     0:15   0:30   0:45   1:00   1:15   1:30   1:45   2:00   2:15   2:30   2:45
+
+
+
+                                             Time (min:sec)
+
+
+
+
+
+29.10       Different PID equations
+
+For better or worse, there are no fewer than three different forms of PID equations implemented in
+
+modern PID controllers: the parallel, ideal, and series. Some controllers offer the choice of more
+
+than one equation, while others implement just one. It should be noted that more variations of PID
+
+equation exist than these three, but that these are the three major variations.
+
+=== SOURCE_PDF_PAGE 2346 ===
+29.10. DIFFERENT PID EQUATIONS                                                                                 2319
+
+
+
+29.10.1       Parallel PID equation
+
+The equation used to describe PID control so far in this chapter is the simplest form, sometimes
+
+called the parallel equation, because each action (P, I, and D) occurs in separate terms of the
+
+equation, with the combined effect being a simple sum:
+
+                            1            de
+
+                              Z
+
+               m = Kp e +       e dt + τd + b             Parallel PID equation
+
+                           τi            dt
+
+    In the parallel equation, each action parameter (Kp , τi , τd ) is independent of the others. At first,
+
+this may seem to be an advantage, for it means each adjustment made to the controller should only
+
+affect one aspect of its action. However, there are times when it is better to have the gain parameter
+
+affect all three control actions (P, I, and D)15 .
+
+    We may show the independence of the three actions mathematically, by breaking the equation
+
+up into three different parts, each one describing its contribution to the output (∆m):
+
+
+
+                                   ∆m = Kp ∆e               Proportional action
+
+
+
+                                            1
+
+                                                 Z
+
+                                    ∆m =             e dt      Integral action
+
+                                            τi
+
+                                           de
+
+                                     ∆m = τd        Derivative action
+
+                                           dt
+
+   As you can see, the three portions of this PID equation are completely separate, with each tuning
+
+parameter (Kp , τi , and τd ) acting independently within its own term of the equation.
+
+
+
+
+
+
+
+
+
+   15 An example of a case where it is better for gain (K ) to influence all three control modes is when a technician
+
+                                                         p
+
+re-ranges a transmitter to have a larger or smaller span than before, and must re-tune the controller to maintain the
+
+same loop gain as before. If the controller’s PID equation takes the parallel form, the technician must adjust the P,
+
+I, and D tuning parameters proportionately. If the controller’s PID equation uses Kp as a factor in all three modes,
+
+the technician need only adjust Kp to re-stabilize the loop.
+
+=== SOURCE_PDF_PAGE 2347 ===
+2320                                                     CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.10.2      Ideal PID equation
+
+An alternate version of the PID equation designed such that the gain (Kp ) affects all three actions
+
+is called the Ideal or ISA equation:
+
+                                           
+
+                          1              de
+
+                             Z
+
+            m = Kp e +         e dt + τd      +b         Ideal or ISA PID equation
+
+                          τi             dt
+
+    Here, the gain constant (Kp ) is distributed to all terms within the parentheses, equally affecting
+
+all three control actions. Increasing Kp in this style of PID controller makes the P, the I, and the D
+
+actions equally more aggressive.
+
+    We may show this mathematically, by breaking the “ideal” equation up into three different parts,
+
+each one describing its contribution to the output (∆m):
+
+
+
+                               ∆m = Kp ∆e             Proportional action
+
+
+
+                                      Kp
+
+                                           Z
+
+                               ∆m =            e dt       Integral action
+
+                                      τi
+
+                                           de
+
+                               ∆m = Kp τd           Derivative action
+
+                                           dt
+
+   As you can see, all three portions of this PID equation are influenced by the gain (Kp )
+
+owing to algebraic distribution, but the integral and derivative tuning parameters (τi and τd ) act
+
+independently within their own terms of the equation.
+
+=== SOURCE_PDF_PAGE 2348 ===
+29.10. DIFFERENT PID EQUATIONS                                                                                2321
+
+
+
+29.10.3       Series PID equation
+
+A third version, with origins in the peculiarities of pneumatic controller mechanisms and analog
+
+electronic circuits, is called the Series or Interacting equation:
+
+
+
+                                           
+
+                   τd       1              de
+
+                               Z
+
+     m = Kp           +1 e+      e dt + τd      +b              Series or Interacting PID equation
+
+                   τi       τi             dt
+
+
+
+    Here, the gain constant (Kp ) affects all three actions (P, I, and D) just as with the “ideal”
+
+equation. The difference, though, is the fact that both the integral and derivative constants have an
+
+effect on proportional action as well! That is to say, adjusting either τi or τd does not merely adjust
+
+those actions, but also influences the aggressiveness of proportional action16 .
+
+    We may show this mathematically, by breaking the “series” equation up into three different
+
+parts, each one describing its contribution to the output (∆m):
+
+                                                 
+
+                                            τd
+
+                            ∆m = Kp            + 1 ∆e           Proportional action
+
+                                            τi
+
+
+
+                                            Kp
+
+                                                 Z
+
+                                   ∆m =               e dt     Integral action
+
+                                            τi
+
+
+
+                                                     de
+
+                                   ∆m = Kp τd                Derivative action
+
+                                                     dt
+
+    As you can see, all three portions of this PID equation are influenced by the gain (Kp ) owing to
+
+algebraic distribution. However, the proportional term is also affected by the values of the integral
+
+and derivative tuning parameters (τi and τd ). Therefore, adjusting τi affects both the I and P
+
+actions, adjusting τd affects both the D and P actions, and adjusting Kp affects all three actions.
+
+    This “interacting” equation is an artifact of certain pneumatic and electronic controller designs.
+
+Back when these were the dominant technologies, and PID controllers were modularly designed
+
+such that integral and derivative actions were separate hardware modules included in a controller
+
+at additional cost beyond proportional-only action, the easiest way to implement the integral and
+
+derivative actions was in a way that just happened to have an interactive effect on controller gain.
+
+In other words, this odd equation form was a sort of compromise made for the purpose of simplifying
+
+the physical design of the controller.
+
+    Interestingly enough, many digital PID controllers are programmed to implement the
+
+“interacting” PID equation even though it is no longer an artifact of controller hardware. The
+
+rationale for this programming is to have the digital controller behave identically to the legacy
+
+analog electronic or pneumatic controller it is replacing. This way, the proven tuning parameters
+
+of the old controller may be plugged into the new digital controller, yielding the same results. In
+
+essence, this is a form of “backward compatibility” between digital PID control and analog (electronic
+
+or pneumatic) PID control.
+
+ 16 This becomes especially apparent when using derivative action with low values of τ (aggressive integral action).
+
+                                                                                      i
+
+                           τ
+
+The error-multiplying term τd + 1 may become quite large if τi is small, even with modest τd values.
+
+                             i
+
+=== SOURCE_PDF_PAGE 2349 ===
+2322                                                 CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.11       Pneumatic PID controllers
+
+A pneumatic controller receives a process variable (PV) signal as a variable air pressure, compares
+
+that signal against a desired setpoint (SP) value, and then mechanically generates another air
+
+pressure signal as the output, driving a final control element.
+
+   Throughout this section I will make reference to a pneumatic controller mechanism of my own
+
+design. This mechanism does not directly correspond to any particular manufacturer or model of
+
+pneumatic controller, but shares characteristics common to many. This design is shown here for
+
+the purpose of illustrating the development of P, I, and D control actions in as simple a context as
+
+possible.
+
+=== SOURCE_PDF_PAGE 2350 ===
+29.11. PNEUMATIC PID CONTROLLERS                                                                             2323
+
+
+
+29.11.1      Proportional control action
+
+Many pneumatic PID controllers use the force-balance principle. One or more input signals (in the
+
+form of pneumatic pressures) exert a force on a beam by acting through diaphragms, bellows, and/or
+
+bourdon tubes, which is then counter-acted by the force exerted on the same beam by an output
+
+air pressure acting through a diaphragm, bellows, or bourdon tube. The self-balancing mechanical
+
+system “tries” to keep the beam motionless through an exact balancing of forces, the beam’s position
+
+precisely detected by a nozzle/baffle mechanism:
+
+
+
+
+
+                                                                                        Setpoint signal
+
+                                                                                         (3-15 PSI)
+
+                                        Pneumatic proportional
+
+                                             controller
+
+                                                  These short diagonal lines
+
+                                                  represent a fixed anchor point
+
+
+
+
+
+                             Baffle
+
+
+
+                Nozzle
+
+                                                                              Lever
+
+
+
+                                                                              Fulcrum
+
+
+
+                                                                    Spring
+
+                                                                (pulls down on lever)
+
+          Output
+
+     (to control valve)
+
+                                        Orifice
+
+                                                                                   Process variable signal
+
+                                                                                        (3-15 PSI)
+
+
+
+                          Air supply
+
+
+
+    The action of this particular controller is direct, since an increase in process variable signal
+
+(pressure) results in an increase in output signal (pressure). Increasing process variable (PV) pressure
+
+attempts to push the right-hand end of the beam up, causing the baffle to approach the nozzle. This
+
+blockage of the nozzle causes the nozzle’s pneumatic backpressure to increase, thus increasing the
+
+amount of force applied by the output feedback bellows on the left-hand end of the beam and
+
+returning the flapper (very nearly) to its original position. If we wished to reverse the controller’s
+
+action, all we would need to do is swap the pneumatic signal connections between the input bellows,
+
+so that the PV pressure was applied to the upper bellows and the SP pressure to the lower bellows.
+
+    Any factor influencing the ratio of input pressure(s) to output pressure may be exploited as a
+
+gain (proportional band) adjustment in this mechanism. Changing bellows area (either both the
+
+PV and SP bellows equally, or the output bellows by itself) would influence this ratio, as would a
+
+change in output bellows position (such that it pressed against the beam at some difference distance

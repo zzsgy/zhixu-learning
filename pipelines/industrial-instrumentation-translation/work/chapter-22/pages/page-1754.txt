@@ -1,0 +1,53 @@
+22.7. TRUE MASS FLOWMETERS                                                                                         1727
+
+Density and temperature measurement
+The tubes within a Coriolis flowmeter are shaken at their mechanical resonant frequency to maximize
+their shaking motion while minimizing electrical power applied to the force coil. The electronics
+module uses a feedback loop71 between the sensor coils and the shaker coil to maintain the tubes
+in a continuous state of resonant oscillation. This resonant frequency changes with process fluid
+density, since the effective mass of the fluid-filled tubes changes with process fluid density72 , and
+mass is one of the variables influencing the mechanical resonant frequency of any elastic structure.
+Note the “mass” term in the following formula, describing the resonant frequency of a tensed string:
+                                                      s
+                                                    1   FT
+                                            f=
+                                                   2L    µ
+Where,
+  f = Fundamental resonant frequency of string (Hertz)
+  L = String length (meters)
+  FT = String tension (newtons)
+  µ = Unit mass of string (kilograms per meter)
+
+   A fluid-filled tube is a close analogue to a tensed string, with tube stiffness analogous to string
+tension and liquid density analogous to unit mass. So long as the spring constant (tube stiffness) is
+known, the resonant frequency of the tubes’ vibration serves to indicate the unit mass of the tubes,
+which in turn represents fluid density given the known internal volume of the tubes.
+   Temperature changes have the potential to interfere with this density measurement, because
+temperature affects the elasticity of metal (Young’s modulus) as well as the tubes’ physical
+dimensions. This is why all Coriolis flowmeters are equipped with RTD temperature sensors to
+continuously monitor the temperature of the vibrating tubes. The flowmeter’s microprocessor
+takes this tube temperature measurement and uses it to compensate for the resulting elasticity
+and dimensional changes based on a prior modeling of the tube metal characteristics. In other
+words, the flowmeter’s microprocessor continuously updates the force variable (FT ) representing
+tube stiffness in the resonant frequency equation so that the frequency will always be a reliable
+indicator of unit mass (fluid density). This temperature measurement happens to be accessible as
+an auxiliary output signal, which means a Coriolis flowmeter may double as a (very expensive!)
+temperature73 transmitter in addition to measuring mass flow rate and fluid density.
+   The ability to simultaneously measure three process variables (mass flow rate, temperature, and
+density) makes the Coriolis flowmeter a very versatile instrument indeed. This is especially true
+  71 This usually takes the form of a simple analog oscillator circuit, using the tubes and sensors as feedback elements.
+
+It is not unlike a crystal oscillator circuit where the mechanical resonance of a quartz crystal stabilizes the circuit’s
+frequency at one value. The feedback system naturally finds and maintains resonance, just as a crystal oscillator circuit
+naturally finds and maintains the resonant frequency of the quartz crystal when provided with ample regenerative
+(positive) feedback. As fluid density inside the tubes changes, the tubes’ mass changes accordingly, thus altering the
+resonant frequency of the system. The analog nature of this mechanical oscillator explains why some early versions
+of Coriolis flowmeters sometimes required a minor shake or tap to the flowtubes to start their oscillation!
+  72 If you consider each tube as a container with a fixed volume capacity, a change in fluid density (e.g. pounds per
+
+cubic foot) must result in a change in mass for each tube.
+  73 An important caveat is that the RTD sensing tube temperature in a Coriolis flowmeter really senses the tubes’
+
+outside skin temperature, which may not be exactly the same as the temperature of the fluid inside the tube. If the
+ambient temperature near the flowmeter differs substantially from the fluid’s temperature, the tube skin temperature
+reading may not be accurate enough for the flowmeter to double as a fluid temperature transmitter.

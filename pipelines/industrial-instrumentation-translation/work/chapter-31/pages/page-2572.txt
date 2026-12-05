@@ -1,0 +1,52 @@
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                                               2545
+
+   Dynamic response could be greatly improved with the addition of feedforward control to this
+system:
+
+
+
+                           Flocculant                                                      Lime
+                      Screw conveyor                                                      Screw conveyor
+          Motor                                                                                               Motor
+
+
+
+                   Motor                Belt conveyor                     Belt conveyor               Motor
+
+
+                                                                Motor                                                 Σ
+                  Raw water
+                   influent                                                                 AIC                AY
+
+
+         HIC
+
+
+                                                                                          pH
+
+                                                                                 AT
+                                                        Mixing agitator
+
+                                       Gain+Bias                               Pre-treated
+                                                                                 effluent
+                            HY
+
+
+    Here, the hand controller’s signal gets added to the pH controller’s output signal to directly
+influence lime feed rate in addition to acting as a control signal to the flocculant screw conveyor
+motor drive. If an operator changes the flocculant feed rate, the lime feed rate will immediately
+adjust to compensate, before any change in pH value takes place in the water. Ideally, the pH
+controller need only make minor “trim” adjustments to lime feed rate, while the feedforward signal
+does most of the work in maintaining a steady pH value. The proper proportioning and offset
+between flocculant and lime feed rates is established in the gain/bias function, which is “tuned”19
+to ensure the feedforward signal does not over- or under-react, calling for too much (or too little)
+lime to compensate.
+    Even if all components in the feedforward system have been calibrated and configured properly,
+however, a potential problem still lurks in this system which can cause the pH value to temporarily
+deviate from setpoint following flocculant feed rate changes. This problem is the transport delay –
+otherwise known as dead time – inherent to the two belt conveyors transporting both flocculant and
+lime powder from their respective screw conveyors to the mixing vessel. If the rotational speed of a
+  19 Tuning this gain/bias block is done with the pH controller in manual mode with its output at 50%. The gain
+
+value is adjusted such that step-changes in flocculant feed rate have little long-term effect on pH. The bias value is
+adjusted until the pH approaches setpoint (even with the pH controller in manual mode).

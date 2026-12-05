@@ -1,0 +1,75 @@
+2496                     CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+   You must build your own variable-speed drive (VSD) circuit to convert the controller’s 4-20 mA
+output signal into a DC voltage powerful enough to drive the motor. This same circuit should also
+contain components for “scaling” and filtering the tachogenerator’s DC voltage signal so it may be
+read by the controller’s input. Fortunately, the following circuit is a proven and simple design for
+doing just that:
+
+
+                                                                              Gnd +24 V supply
+
+
+
+
+                         PWM motor drive circuit                                                              Load on
+
+                         (2010) Tony R. Kuphaldt
+                                                                                                 In             Gnd
+                                                                                  TP4                  LM7812
+
+                                                                 TP3                                   Out
+
+                                                                                                             +12 V
+
+
+                                       TP5                  10 kΩ              1 kΩ                     Vcc           RST
+               10 kΩ
+                          Ref adj                           (each)                                                                         10 µF
+                                                                                      1 kΩ                    555
+                                                                                                      Disch              Out
+                                             +
+                                             1
+                                                                                                      Thresh
+                                                 /4 LM339
+                         +5 V ref            −                                                                           Ctrl
+       TP1                                                                                            Trig
+                1 kΩ                                                                  0.33 µF
+       10 µF                                 +                                                                Gnd
+               (each)
+                                             1
+                                                 /4 LM339                                                                                                 Load
+                                             −                                                                                                          terminals
+                         +1 V ref
+
+                         1 kΩ                                                         This circuit inputs either a 4-20 mADC or
+                                             +
+                                                                                      a 1-5 VDC analog signal and generates a
+                                             1
+                                                 /4 LM339                             0-100% duty cycle PWM pulse to trigger a
+                                             −                                        power MOSFET to drive a DC load.
+   Sig in
+                                                                 Dir/Rev
+               Cur/Vol                                                                                                              IRF530
+     Gnd                                     −
+                                             1
+                                                 /4 LM339                   TP2
+                                             +
+                                                              TP0 = Ground
+                              1 kΩ
+                              (each)                          TP1 = +5.0 volt reference (adjust "Ref adj")
+                                                              TP2 = PWM output signal to MOSFET gate (high = power on to load)
+                                                              TP3 = +12.0 volt power supply rail (for IC chips)
+                                                              TP4 = Unregulated +V power supply rail
+                                                              TP5 = Sawtooth oscillator waveform (peaks at +1.0 V and +5.0 V)
+                                                                                                                                                           Tach in
+ Tach out                                                                                                                          10 kΩ
+                                                                                                                        Tach adj                   Tachogenerator
+                                                                                                                                                     terminals
+     Gnd       TP0                                                                                    10 µF                                                 Gnd
+
+
+
+
+   Diodes included in this design protect against reverse-polarity power supply connections and
+inductive “kickback” resulting from de-energizing inductive loads.

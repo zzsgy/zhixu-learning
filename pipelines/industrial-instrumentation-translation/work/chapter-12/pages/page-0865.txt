@@ -1,0 +1,50 @@
+838                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   An example showing the use of such instructions is shown here, converting a temperature
+measurement in units of degrees Fahrenheit to units of degrees Celsius. In this particular case, the
+program inputs a temperature measurement of 138 o F and calculates the equivalent temperature of
+58.89 o C:
+
+
+        PLC program
+
+          Always_ON                                                              Always_ON
+
+
+
+
+          Always_ON
+
+
+
+
+          Always_ON
+
+                                                                EN          ENO
+                                                                   SUB
+                                                     IN_deg_F   IN1         OUT    X
+                                                        138                        106
+                                                                     IN1 - IN2
+
+
+                                                        32      IN2
+
+          Always_ON
+
+                                                                EN          ENO
+                                                                      DIV
+                                                           X    IN1         OUT    OUT_deg_C
+                                                       106                         58.89
+                                                                     IN1 ÷ IN2
+
+
+                                                        1.8     IN2
+
+
+
+   Note how two separate math instructions were required to perform this simple calculation, as
+well as a dedicated variable (X) used to store the intermediate calculation between the subtraction
+and the division “boxes.”
+
+   Although not specified in the IEC 61131-3 standard, many programmable logic controllers
+support Ladder Diagram math instructions allowing the direct entry of arbitrary equations. Rockwell

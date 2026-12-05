@@ -1,0 +1,49 @@
+18.5. LRV AND URV SETTINGS, DIGITAL TRIM (DIGITAL TRANSMITTERS)                                                 1275
+
+actual applied pressure of 100 PSI generates a signal that the analog-to-digital converter interprets
+as only 96 PSI5 . Assuming everything else in the transmitter is in perfect condition, with perfect
+calibration, the output signal will still be in error:
+
+
+
+
+                                            "Smart" pressure transmitter
+
+
+                                                       Range adjustments
+                                               LRV      URV
+                              Trim adjustments 0 PSI  100 PSI Trim adjustments
+                        96 PSI Low      High      Damping       Low     High
+                      (equivalent)
+                     analog signal
+
+                                       Analog-to-                                   Digital-to
+                     Sensor
+     100 PSI                                                  Micro-
+      applied                           Digital                                      Analog         19.36 mA
+                                                            processor
+     pressure                          Converter                                    Converter
+                                        (ADC)       96.00 PSI       19.36 mA          (DAC)
+                                                    digital value   digital value
+                              Error!                   (PV)            (AO)
+
+
+
+
+    As the saying goes, “a chain is only as strong as its weakest link.” Here we see how the calibration
+of the most sophisticated pressure transmitter may be corrupted despite perfect calibration of
+both analog/digital converter circuits, and perfect range settings in the microprocessor. The
+microprocessor “thinks” the applied pressure is only 96 PSI, and it responds accordingly with a
+19.36 mA output signal. The only way anyone would ever know this transmitter was inaccurate at
+100 PSI is to actually apply a known value of 100 PSI fluid pressure to the sensor and note the
+incorrect response. The lesson here should be clear: digitally setting a smart instrument’s LRV and
+URV points does not constitute a legitimate calibration of the instrument.
+    For this reason, smart instruments always provide a means to calibrate both the ADC and DAC
+circuits, to ensure the microprocessor “sees” the correct representation of the applied stimulus and to
+ensure the microprocessor’s output signal gets accurately converted into a DC current, respectively.
+This calibration function is called digital trim.
+   5 A 4% calibration error caused by sensor aging is enormous for any modern digital transmitter, and should be
+
+understood as an exaggeration presented only for the sake of illustrating how sensor error affects overall calibration
+in a smart transmitter. A more realistic amount of sensor error due to aging would be expressed in small fractions of
+a percent.

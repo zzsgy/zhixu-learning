@@ -1,0 +1,33 @@
+2582                                  CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+   Examining the response of this cross-limited system to sudden changes in firing command signal,
+we see how the air flow controller takes the lead whenever the firing rate signal increases, and how
+the fuel flow controller takes the lead whenever the firing rate signal decreases:
+
+
+
+
+                                             Firing command signal
+
+
+
+
+                                                    Fuel flow                          Proper
+                                                                                       air:fuel
+        Proper                                                                           ratio
+        air:fuel
+         ratio
+                                                     Air flow
+
+
+
+                               Air flow exceeds      Time                   Air flow exceeds
+                                    fuel flow                                    fuel flow
+                             Burner runs lean                             Burner runs lean
+
+    In both transient scenarios, the mixture runs lean (safe) rather than rich (dangerous). Of course,
+care must be taken to ensure the firing rate signal never steps up or down so quickly that the
+flame runs lean enough to blow out (i.e. the mixture becomes much too lean during a transient
+“step-change” of the firing rate signal). If this is a problem, we may fix it by installing rate-limiting
+functions in the firing command signal path, so that the firing command signal can never rise or fall
+too rapidly.

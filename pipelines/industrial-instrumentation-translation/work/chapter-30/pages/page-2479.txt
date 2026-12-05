@@ -1,0 +1,56 @@
+2452                  CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+   Applied to an integrating process such as liquid level control, the same type of test reveals the
+control valve’s hysteresis by the largest step-change that does not alter the PV’s slope:
+
+                100
+                95
+                90
+                                                    PV slope should
+                85
+                                                    have changed!
+                80
+                75                PV
+                70
+                65
+                60
+                55
+            %   50
+                45
+                40
+                35
+                30
+                25
+                20               Output                       Control valve
+                15                                             hysteresis
+                10
+                 5
+                 0
+
+                                                  Time
+
+   It is not as simple to perform this test on a process with slow lag or dead times, of course, or on
+a process possessing a “runaway” (rather than self-regulating or integrating) characteristic, in which
+case a better test for valve hysteresis would be to monitor valve stem position rather than the PV
+when executing the step-changes.
+
+    Hysteresis is a problem in feedback control because it essentially acts like a variable dead time.
+Recall that “dead time” was defined as a period of time during which a change in manipulated
+variable produces no effect in the process variable: the process appears “dead” for some amount of
+time before showing a response. If a change in controller output (manipulated variable) is insufficient
+to overcome the hysteresis inherent to a control valve or other component in a loop, the process
+variable will not respond to that output signal change at all. Only when the manipulated variable
+signal continues to change sufficiently to overcome hysteresis will there be a response from the
+process variable, and the time required for that to take place depends on how soon the controller’s
+output happens to reach that critical value. If the controller’s output moves quickly, the “dead time”
+caused by hysteresis will be short. If the controller’s output changes slowly over time, the “dead
+time” caused by hysteresis will be longer.
+    Another problem caused by hysteresis in a feedback loop occurs in combination with integral
+action, whether it be programmed into the controller or is inherent to the process (i.e. an integrating
+process). It is highly unlikely that a “sticky” control valve will happen to “stick” at exactly the
+right stem position required to equalize PV and SP. Therefore, the probability at any time of an
+error developing between PV and SP, or of an offset developing between the valve position and the
+equilibrium position required by an integrating process, is very great. This leads to a condition of
+guaranteed instability. For a self-regulating process with integral action in the controller, the almost
+guaranteed existence of PV − SP error means the controller output will ceaselessly ramp up and
+down as the valve first slips and sticks to give a positive error, then slips and sticks to give a negative

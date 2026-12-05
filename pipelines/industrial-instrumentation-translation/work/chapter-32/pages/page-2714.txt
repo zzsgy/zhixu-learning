@@ -1,0 +1,36 @@
+32.6. SAFETY INSTRUMENTED FUNCTIONS AND SYSTEMS                                                                       2687
+
+legacy with standard control platforms. Triconex and ICS-Triplex are two such manufacturers,
+producing triple-modular redundant (TMR) control systems implementing 2oo3 voting at the
+hardware level, with redundant signal conditioning I/O circuits, redundant processors, and
+redundant communication channels between all components. The nuclear power industry boasts
+a wide array of application-specific digital control systems, with triple (or greater!) component
+redundancy for extreme reliability. An example of this is Toshiba’s TOSMAP system for boiling-
+water nuclear power reactors, the digital controller and electro-hydraulic steam turbine valve
+actuator subsystem having a stated MTBF44 of over 1000 years!
+
+32.6.3       SIS final control elements
+When a dangerous condition in a volatile process is sensed by process transmitters (or process
+switches), triggering a shutdown response from the logic solver, the final control elements must
+move with decisive and swift action. Such positive response may be obtained from a standard
+regulatory control valve (such as a globe-type throttling valve), but for more critical applications a
+rotary ball or plug valve may be more suitable. If the valve in question is used for safety shutdown
+purposes only and not regulation, it is often referred to as a chopper valve for its ability to “chop”
+(shut off quickly and securely) the process fluid flow. A more formal term for this is an Emergency
+Isolation Valve, or EIV.
+    Some process applications may tolerate the over-loading of both control and safety functions in
+a single valve, using the valve to regulate fluid flow during normal operation and fully stroke (either
+open or closed depending on the application) during a shutdown condition. A common method of
+achieving this dual functionality is to install a solenoid valve in-line with the actuating air pressure
+line, such that the valve’s normal pneumatic signal may be interrupted at any moment, immediately
+driving the valve to a fail-safe position at the command of a discrete “trip” signal.
+
+
+
+
+   44 MTBF stands for Mean Time Between Failure, and represents the reliability of a large collection of components
+
+or systems. For any large batch of identical components or systems constantly subjected to ordinary stresses, MTBF
+is the theoretical length of time it will take for 63.2% of them to fail based on ordinary failure rates within the lifetime
+of those components or systems. Thus, MTBF may be thought of as the “time constant” (τ ) for failure within a batch
+of identical components or systems.

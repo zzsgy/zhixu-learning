@@ -1,0 +1,31 @@
+2422                 CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+    This one detail completely alters the fundamental characteristic of a process from integrating to
+self-regulating, and therefore changes the necessary controller parameters. Self-regulation guarantees
+at least some integral controller action is necessary to attain new setpoint values. A purely
+integrating process, by contrast, requires no integral controller action at all to achieve new setpoints,
+and in fact is guaranteed to suffer overshoot following setpoint changes if the controller is programmed
+with any integral action at all! Both types of processes, however, need some amount of integral action
+in the controller in order to recover from load changes.
+
+Summary:
+
+   • Integrating processes are characterized by a ramping of the process variable in response to a
+     step-change in the control element value or load(s).
+
+   • This integration occurs as a result of either mass flow imbalance or energy flow imbalance in
+     and out of the process.
+
+   • Integrating processes are ideally controllable with proportional controller action alone.
+
+   • Integral controller action guarantees setpoint overshoot in a purely integrating process.
+
+   • Some integral controller action will be required in integrating processes to compensate for load
+     changes.
+
+   • The amount of proportional controller action tolerable in an integrating process depends on
+     the degree of time lag and process noise in the system. Too much proportional action will
+     result in oscillation (time lags) and/or erratic control element motion (noise).
+
+   • An integrating process will become self-regulating if sufficient negative feedback is naturally
+     introduced. This usually takes the form of loads varying with the process variable.

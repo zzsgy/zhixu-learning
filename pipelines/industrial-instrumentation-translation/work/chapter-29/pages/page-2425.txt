@@ -1,0 +1,33 @@
+2398                                                CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.15.2     Position versus velocity algorithms
+The canonical “ideal” or “ISA” variety of PID equation takes the following form:
+                                                               
+                                               1             de
+                                                 Z
+                                m = Kp e +         e dt + τd
+                                              τi             dt
+Where,
+  m = Controller output
+  e = Error (SP − PV or PV − SP, depending on controller action being direct or reverse)
+  Kp = Controller gain
+  τi = Integral (reset) time constant
+  τd = Derivative (rate) time constant
+
+
+
+    The same equation may be written in terms of “gains” rather than “time constants” for the
+integral and derivative terms. This re-writing exhibits the advantage of consistency from the
+perspective of PID tuning, where each tuning constant has the same (increasing) effect as its
+numerical value grows larger:
+                                                             
+                                                           de
+                                               Z
+                               m = Kp e + Ki e dt + Kd
+                                                           dt
+Where,
+  m = Controller output
+  e = Error
+  Kp = Controller gain
+  Ki = Integral (reset) gain (repeats per unit time)
+  Kd = Derivative (rate) gain

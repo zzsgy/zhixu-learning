@@ -1,0 +1,68 @@
+824                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+12.4.2    Counters
+A counter is a PLC instruction that either increments (counts up) or decrements (counts down)
+an integer number value when prompted by the transition of a bit from 0 to 1 (“false” to “true”).
+Counter instructions come in three basic types: up counters, down counters, and up/down counters.
+Both “up” and “down” counter instructions have single inputs for triggering counts, whereas
+“up/down” counters have two trigger inputs: one to make the counter increment and one to make
+the counter decrement.
+   To illustrate the use of a counter instruction, we will analyze a PLC-based system designed to
+count objects as they pass down a conveyor belt:
+
+                                                             Processor       Input       Output
+                                            Power                            0       4    0       4
+
+                                            supply                           1
+                                                                             2
+                                                                             3
+                                                                                     5
+                                                                                     6
+                                                                                     7
+                                                                                          1
+                                                                                          2
+                                                                                          3
+                                                                                                  5
+                                                                                                  6
+                                                                                                  7
+
+
+
+                                                                             IN0         VAC 1
+                                                                             IN1         OUT0
+                                                                             IN2         OUT1
+                                                                             IN3         OUT2
+                                                                             IN4         OUT3
+                                                                             IN5         VAC 2
+                                            L1                               IN6         OUT4
+         To 120 VAC                                                          IN7         OUT5
+         power source                       L2/N
+                                                                             COM         OUT6
+                                            Gnd                              COM         OUT7
+
+
+
+
+                                                                                               Count
+                                                                                              indicator
+                     Light source                               Light sensor                    lamp
+
+
+
+             L1 L2                                   L1 L2
+
+
+
+
+                                                             "Reset count"
+                                                              pushbutton
+
+
+
+
+    In this system, a continuous (unbroken) light beam causes the light sensor to close its output
+contact, energizing discrete channel IN4. When an object on the conveyor belt interrupts the
+light beam from source to sensor, the sensor’s contact opens, interrupting power to input IN4. A
+pushbutton switch connected to activate discrete input IN5 when pressed will serve as a manual
+“reset” of the count value. An indicator lamp connected to one of the discrete output channels will
+serve as an indicator of when the object count value has exceeded some pre-set limit.

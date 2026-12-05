@@ -1,0 +1,51 @@
+2464                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+   Ziegler and Nichols were careful to qualify quarter-wave damping as less than optimal for some
+applications. In their own words (page 761):
+
+       “The statement that a sensitivity setting of one half the ultimate with attendant 25
+       per cent amplitude ratio gives optimum control must be modified in some cases. For
+       example, the actual level maintained by a liquid-level controller might not be nearly as
+       important as the effect of sudden valve movements on further portions of the process. In
+       this case the sensitivity should be lowered to reduce the amplitude ratio even though the
+       offset is increased by so doing. On the other hand, a pressure-control application giving
+       oscillations with very short period could be set to give an 80 or 90 per cent amplitude
+       ratio. Due to the short period, a disturbance would die out in reasonable time, even
+       though there were quite a few oscillations. The offset would be reduced somewhat though
+       it should be kept in mind that it can never be reduced to less than one half of the amount
+       given at our previously defined optimum sensitivity of one half the ultimate.”
+
+    Some would argue (myself included) that quarter-wave damping exercises the control valve
+needlessly, causing undue stem packing wear and consuming large quantities of compressed air over
+time. Given the fact that all modern process controllers have integral (reset) capability, unlike the
+simple pneumatic controllers of Ziegler and Nichols’ day, there is really no need to tolerate prolonged
+offset (failure of the process variable to exactly equalize with setpoint over time) as a necessary cost
+of avoiding valve oscillation.
+    If the controller in question has integral (reset) action in addition to proportional, Ziegler and
+Nichols’ recommendation is to set the controller gain to slightly less than one-half the value of the
+ultimate sensitivity, and to set the integral time constant27 to a value slightly less than the ultimate
+period:
+
+                                                   Kp = 0.45Ku
+
+                                                             Pu
+                                                      τi =
+                                                             1.2
+Where,
+    Kp = Controller gain value that you should enter into the controller for good performance
+    Ku = “Ultimate” gain determined by increasing controller gain until self-sustaining oscillations
+are achieved
+    τi = Controller integral setting that you should enter into the controller for good performance
+(minutes per repeat)
+    Pu = “Ultimate” period of self-sustaining oscillations determined when the controller gain was
+set to Ku (minutes)
+
+
+
+
+  27 Either minutes per repeat or seconds per repeat. If the controller’s integral rate is expressed in units of repeats
+
+per minute (or second), the formula would be Ki = 1.2
+                                                    P
+                                                       .
+                                                       u

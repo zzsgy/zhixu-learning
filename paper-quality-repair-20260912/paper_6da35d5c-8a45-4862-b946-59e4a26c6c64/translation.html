@@ -1,0 +1,294 @@
+<p>KyungHyun Cho　Yoshua Bengio <sup>†</sup><sup>†</sup>作者注：CIFAR 高级研究员<br>所属机构：蒙特利尔大学</p><h2>摘要</h2><p>神经机器翻译是近期提出的一种机器翻译方法。与传统的统计机器翻译不同，神经机器翻译旨在构建一个可通过联合调优来最大限度提升翻译性能的单一神经网络。近期提出的神经机器翻译模型通常属于编码器–解码器这一类模型，它们将源句子编码为一个固定长度的向量，再由解码器根据该向量生成译文。本文推测，使用固定长度的向量是提升这种基本编码器–解码器架构性能的瓶颈，并提出对其进行扩展，使模型能够自动对源句子中与预测目标词相关的部分进行（软）搜索，而不必显式地将这些部分划分为硬性片段。采用这一新方法，我们在英语到法语的翻译任务上取得了与现有最先进的基于短语的系统相当的翻译性能。此外，定性分析表明，模型发现的（软）对齐与我们的直觉十分吻合。</p><h2>1 引言</h2><p>神经机器翻译是一种新兴的机器翻译方法，近期由 Kalchbrenner and Blunsom (2013)、Sutskever et al. (2014) 和 Cho et al. (2014b) 提出。传统的基于短语的翻译系统由许多分别调优的小型子组件构成（例如，参见 Koehn et al., 2003），而神经机器翻译则尝试构建并训练一个单一的大型神经网络，使其读取一个句子并输出正确的译文。</p><p>已提出的神经机器翻译模型大多属于编码器–解码器这一类模型（Sutskever et al., 2014；Cho et al., 2014a），为各语言配备编码器和解码器；另一类模型则对每个句子应用相应语言专用的编码器，然后比较这些编码器的输出（Hermann and Blunsom, 2014）。编码器神经网络读取源句子，并将其编码为一个固定长度的向量。随后，解码器根据这个编码向量输出译文。整个编码器–解码器系统由一个语言对所对应的编码器和解码器构成，通过联合训练，最大化给定源句子时生成正确译文的概率。</p><p>这种编码器–解码器方法的一个潜在问题是，神经网络需要能够将源句子中所有必要的信息压缩到一个固定长度的向量中。这可能使神经网络难以处理长句，尤其是那些比训练语料中的句子更长的句子。Cho et al. (2014b) 表明，随着输入句子长度的增加，基本编码器–解码器的性能确实会迅速下降。</p><p>为解决这一问题，我们引入了编码器–解码器模型的一种扩展，使其联合学习对齐和翻译。所提出的模型每次在译文中生成一个词时，都会对源句子中最相关信息集中的一组位置进行（软）搜索。随后，模型根据与这些源句位置相关联的上下文向量，以及此前已生成的所有目标词，预测一个目标词。</p><p>这种方法与基本编码器–解码器最重要的区别在于，它不试图将整个输入句子编码为单个固定长度的向量，而是将输入句子编码为一个向量序列，并在解码生成译文的过程中自适应地选择其中一部分向量。这样，神经翻译模型就不必将源句子的所有信息，无论句子多长，都压缩到一个固定长度的向量中。我们表明，这使模型能够更好地处理长句。</p><p>本文表明，所提出的联合学习对齐和翻译的方法，相较于基本编码器–解码器方法，显著提升了翻译性能。这种改进在较长的句子上更加明显，但在任何长度的句子上都能观察到。在英语到法语的翻译任务上，所提出的方法仅使用单个模型，就取得了与传统的基于短语的系统相当或接近的翻译性能。此外，定性分析表明，所提出的模型能够在源句子与对应的目标句子之间找到在语言学上合理的（软）对齐。</p><h2>2 背景：神经机器翻译</h2>
+<p>从概率的角度看，翻译等价于寻找一个目标句子 \(\mathbf{y}\)，使得在给定源句子 \(\mathbf{x}\) 的条件下，\(\mathbf{y}\) 的条件概率最大，即 \(\argmax_{\mathbf{y}}p(\mathbf{y}\mid\mathbf{x})\)。在神经机器翻译中，我们使用平行训练语料库拟合一个参数化模型，使句子对的条件概率最大化。一旦翻译模型学得了这一条件分布，对于给定的源句子，就可以通过搜索使条件概率最大的句子来生成相应的译文。</p>
+<p>最近，多篇论文提出使用神经网络直接学习这一条件分布（例如，参见 Kalchbrenner and Blunsom, 2013；Cho et al., 2014a；Sutskever et al., 2014；Cho et al., 2014b；Forcada and Ñeco, 1997）。这种神经机器翻译方法通常由两个组件构成：第一个组件对源句子 \(\mathbf{x}\) 进行编码，第二个组件则解码生成目标句子 \(\mathbf{y}\)。例如，Cho et al.（2014a）和 Sutskever et al.（2014）使用两个循环神经网络（RNN），将变长的源句子编码为一个定长向量，再将该向量解码为变长的目标句子。</p>
+<p>尽管神经机器翻译是一种相当新的方法，但它已经展现出令人期待的结果。Sutskever et al.（2014）报告称，在英译法任务上，基于采用长短期记忆（LSTM）单元的 RNN 的神经机器翻译，取得了接近传统基于短语的机器翻译系统最先进水平的性能。<sup>1</sup><sup>1</sup></p>
+<p><sup>1</sup> 这里所说的最先进性能，是指未使用任何基于神经网络的组件的传统基于短语的系统所达到的性能。</p>
+<p>在现有翻译系统中加入神经网络组件，例如对短语表中的短语对进行评分（Cho et al., 2014a），或对候选译文进行重新排序（Sutskever et al., 2014），已经使系统超越了此前的最先进性能水平。</p>
+<h3>2.1 RNN 编码器–解码器</h3>
+<p>这里，我们简要介绍由 Cho et al.（2014a）和 Sutskever et al.（2014）提出的基础框架，称为 RNN 编码器–解码器（RNN Encoder–Decoder）。我们在此基础上构建了一种能够同时学习对齐与翻译的新架构。</p>
+<p>在编码器–解码器框架中，编码器读入由向量序列 \(\mathbf{x}=\left(x_{1},\cdots,x_{T_{x}}\right)\) 表示的输入句子，并将其编码为向量 \(c\)。<sup>2</sup><sup>2</sup></p>
+<p><sup>2</sup> 尽管以往大多数研究（例如，参见 Cho et al., 2014a；Sutskever et al., 2014；Kalchbrenner and Blunsom, 2013）将变长输入句子编码为定长向量，但这并非必要；使用变长向量甚至可能更有益，我们将在后文展示这一点。</p>
+<p>最常见的方法是使用 RNN，使得</p>
+<table><tbody><tr><td></td><td>\(\displaystyle h_{t}=f\left(x_{t},h_{t-1}\right)\)</td><td></td><td>(1)</td></tr></tbody></table>
+<p>并且</p>
+<table><tbody><tr><td></td><td>\(\displaystyle c=q\left(\left\{h_{1},\cdots,h_{T_{x}}\right\}\right),\)</td><td></td></tr></tbody></table>
+<p>其中，\(h_{t}\in\mathbb{R}^{n}\) 是时刻 \(t\) 的隐藏状态，\(c\) 是根据隐藏状态序列生成的向量。\(f\) 和 \(q\) 是某些非线性函数。例如，Sutskever et al.（2014）使用 LSTM 作为 \(f\)，并令 \(q\left(\left\{h_{1},\cdots,h_{T}\right\}\right)=h_{T}\)。</p>
+<p>解码器通常经过训练，在给定上下文向量 \(c\) 和所有先前预测的词 \(\left\{y_{1},\cdots,y_{t^{\prime}-1}\right\}\) 的条件下，预测下一个词 \(y_{t^{\prime}}\)。换言之，解码器通过将联合概率分解为有序的条件概率，定义译文 \(\mathbf{y}\) 的概率：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle p(\mathbf{y})=\prod_{t=1}^{T}p(y_{t}\mid\left\{y_{1},\cdots,y_{t-1}\right\},c),\)</td><td></td><td>(2)</td></tr></tbody></table>
+<p>其中 \(\mathbf{y}=\left(y_{1},\cdots,y_{T_{y}}\right)\)。使用 RNN 时，每个条件概率建模为</p>
+<table><tbody><tr><td></td><td>\(\displaystyle p(y_{t}\mid\left\{y_{1},\cdots,y_{t-1}\right\},c)=g(y_{t-1},s_{t},c),\)</td><td></td><td>(3)</td></tr></tbody></table>
+<p>其中，\(g\) 是一个可能具有多层结构的非线性函数，输出 \(y_{t}\) 的概率，而 \(s_{t}\) 是 RNN 的隐藏状态。需要指出的是，也可以使用其他架构，例如 RNN 与反卷积神经网络的混合架构（Kalchbrenner and Blunsom, 2013）。</p>
+<h2>3 学习对齐与翻译</h2>
+<p>本节提出一种新的神经机器翻译架构。该架构由一个作为编码器的双向 RNN（第 3.2 节），以及一个在译文解码过程中模拟搜索源句的解码器（第 3.1 节）组成。</p>
+<h3>3.1 解码器：总体描述</h3>
+<p>图 1：所提出模型的示意图，展示了模型如何在给定源句 \((x_{1},x_{2},\dots,x_{T})\) 的条件下，尝试生成第 \(t\) 个目标词 \(y_{t}\)。</p>
+<p>在新的模型架构中，我们将式 (2) 中的每个条件概率定义为：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle p(y_{i}|y_{1},\ldots,y_{i-1},\mathbf{x})=g(y_{i-1},s_{i},c_{i}),\)</td><td></td><td>(4)</td></tr></tbody></table>
+<p>其中，\(s_{i}\) 是时刻 \(i\) 的 RNN 隐藏状态，计算方式为</p>
+<table><tbody><tr><td></td><td>\[s_{i}=f(s_{i-1},y_{i-1},c_{i}).\]</td><td></td></tr></tbody></table>
+<p>需要指出的是，与现有的编码器–解码器方法（见式 (2)）不同，这里的概率以每个目标词 \(y_{i}\) 各自对应的上下文向量 \(c_{i}\) 为条件。</p>
+<p>上下文向量 \(c_{i}\) 依赖于一个注释向量序列 \((h_{1},\cdots,h_{T_{x}})\)，编码器将输入句子映射为该序列。每个注释向量 \(h_{i}\) 都包含整个输入序列的信息，同时重点关注输入序列中第 \(i\) 个词周围的部分。下一节将详细解释这些注释向量的计算方式。</p>
+<p>随后，上下文向量 \(c_{i}\) 计算为这些注释向量 \(h_{i}\) 的加权和：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle c_{i}=\sum_{j=1}^{T_{x}}\alpha_{ij}h_{j}.\)</td><td></td><td>(5)</td></tr></tbody></table>
+<p>每个注释向量 \(h_{j}\) 的权重 \(\alpha_{ij}\) 计算如下</p>
+<table><tbody><tr><td></td><td>\(\displaystyle\alpha_{ij}=\frac{\exp\left(e_{ij}\right)}{\sum_{k=1}^{T_{x}}\exp\left(e_{ik}\right)},\)</td><td></td><td>(6)</td></tr></tbody></table>
+<p>其中</p>
+<table><tbody><tr><td></td><td>\[e_{ij}=a(s_{i-1},h_{j})\]</td><td></td></tr></tbody></table>
+<p>是一个对齐模型，用于对位置 \(j\) 周围的输入与位置 \(i\) 处的输出之间的匹配程度进行评分。该分数基于 RNN 隐藏状态 \(s_{i-1}\)（即生成 \(y_{i}\) 之前的状态，见式 (4)）以及输入句子的第 \(j\) 个注释向量 \(h_{j}\)。</p>
+<p>我们将对齐模型 \(a\) 参数化为一个前馈神经网络，并将其与所提出系统的所有其他组件联合训练。请注意，与传统机器翻译不同，这里的对齐不被视为潜变量。相反，对齐模型直接计算软对齐，从而允许代价函数的梯度通过该模型反向传播。该梯度可用于联合训练对齐模型和整个翻译模型。</p>
+<p>对所有注释向量求加权和的方法，可以理解为计算注释向量的期望，其中期望是对所有可能的对齐求取的。令 \(\alpha_{ij}\) 表示目标词 \(y_{i}\) 与源词 \(x_{j}\) 对齐或由其翻译而来的概率。那么，第 \(i\) 个上下文向量 \(c_{i}\) 就是按照概率 \(\alpha_{ij}\) 对所有注释向量求得的期望。</p>
+<p>概率 \(\alpha_{ij}\) 或其对应的能量 \(e_{ij}\)，反映了在决定下一个状态 \(s_{i}\) 并生成 \(y_{i}\) 时，标注 \(h_{j}\) 相对于前一个隐藏状态 \(s_{i-1}\) 的重要性。直观地说，这在解码器中实现了一种注意力机制。解码器决定应关注源句子的哪些部分。通过赋予解码器注意力机制，我们减轻了编码器必须将源句子中的全部信息编码到一个固定长度向量中的负担。采用这种新方法，信息可以分布在整个标注序列中，解码器则可以按需选择性地提取这些信息。</p>
+<h3>3.2 编码器：用于序列标注的双向 RNN</h3>
+<p>式（1）中描述的常规 RNN 按顺序读取输入序列 \(\mathbf{x}\)，从第一个符号 \(x_{1}\) 开始，直到最后一个符号 \(x_{T_{x}}\)。然而，在所提出的方案中，我们希望每个词的标注不仅概括其前面的词，也概括其后面的词。因此，我们提出使用双向 RNN（Schuster and Paliwal, 1997；BiRNN），它最近已成功应用于语音识别（例如，参见 Graves et al., 2013）。</p>
+<p>BiRNN 由前向 RNN 和后向 RNN 组成。前向 RNN \(\overrightarrow{f}\) 按输入序列的原始顺序（从 \(x_{1}\) 到 \(x_{T_{x}}\)）读取序列，并计算前向隐藏状态序列 \((\overrightarrow{h}_{1},\cdots,\overrightarrow{h}_{T_{x}})\)。后向 RNN \(\overleftarrow{f}\) 按相反顺序（从 \(x_{T_{x}}\) 到 \(x_{1}\)）读取序列，得到后向隐藏状态序列 \((\overleftarrow{h}_{1},\cdots,\overleftarrow{h}_{T_{x}})\)。</p>
+<p>我们通过拼接前向隐藏状态 \(\overrightarrow{h}_{j}\) 和后向隐藏状态 \(\overleftarrow{h}_{j}\)，获得每个词 \(x_{j}\) 的标注，即 \(h_{j}=\left[\overrightarrow{h}_{j}^{\top};\overleftarrow{h}_{j}^{\top}\right]^{\top}\)。这样，标注 \(h_{j}\) 同时包含了前面的词和后面的词的概括信息。由于 RNN 往往能更好地表示最近的输入，标注 \(h_{j}\) 将侧重于 \(x_{j}\) 周围的词。随后，解码器和对齐模型会使用这一标注序列来计算上下文向量（式（5）—（6））。</p>
+<p>所提出模型的图示见图 1。</p>
+<h2>4 实验设置</h2>
+<p>我们在英语到法语的翻译任务上评估所提出的方法。我们使用 ACL WMT ’14 提供的双语平行语料库。<sup>3</sup><sup>3</sup> 3 http://www.statmt.org/wmt14/translation-task.html 作为对比，我们还报告了 Cho et al. (2014a) 最近提出的 RNN 编码器—解码器的性能。两个模型使用相同的训练流程和相同的数据集。<sup>4</sup><sup>4</sup> 4 实现代码可在 https://github.com/lisa-groundhog/GroundHog 获取。</p>
+<p>图 2：测试集上生成译文的 BLEU 分数随句子长度的变化。结果基于完整测试集，其中包含带有模型未知词的句子。</p>
+<h3>4.1 数据集</h3>
+<p>WMT ’14 包含以下英法平行语料库：Europarl（61M 词）、新闻评论（5.5M 词）、联合国（421M 词），以及两个通过网络抓取获得的语料库，分别包含 90M 和 272.5M 词，总计 850M 词。按照 Cho et al. (2014a) 描述的流程，我们使用 Axelrod et al. (2011) 的数据选择方法，将合并后的语料库缩减至 348M 词。<sup>5</sup><sup>5</sup> 5 可在线获取：http://www-lium.univ-lemans.fr/~schwenk/cslm_joint_paper/。除上述平行语料库外，我们不使用任何单语数据，尽管也许可以使用规模大得多的单语语料库来预训练编码器。我们将 news-test-2012 和 news-test-2013 合并为开发（验证）集，并在 WMT ’14 的测试集（news-test-2014）上评估模型；该测试集包含 3003 个未出现在训练数据中的句子。</p>
+<p>在进行常规分词之后<sup>6</sup><sup>6</sup>（脚注 6：我们使用了开源机器翻译软件包 Moses 中的分词脚本），我们使用每种语言中最常见的 30,000 个词构成限定词表来训练模型。任何未包含在限定词表中的词都会被映射为一个特殊标记（\(\left[\mbox{UNK}\right]\)）。我们不对数据进行任何其他特殊预处理，例如转为小写或词干提取。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/1409.0473v7/EEA.png"></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/1409.0473v7/1511.png"></p>
+<p>(a)</p>
+<p>(b)</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/1409.0473v7/2799.png"></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/1409.0473v7/374.png"></p>
+<p>(c)</p>
+<p>(d)</p>
+<p>图 3：RNNsearch-50 得到的四个对齐示例。每幅图的 x 轴和 y 轴分别对应源句子（英语）和生成译文（法语）中的词。每个像素以灰度显示：对于第 \(i\) 个目标词，第 \(j\) 个源词的标注所对应的权重 \(\alpha_{ij}\)（见公式 (6)；\(0\)：黑色，\(1\)：白色）。(a) 一个任意选取的句子。(b–d) 从测试集中不含任何未知词且长度在 10 到 20 个词之间的句子中随机选取的三个样本。</p>
+<h3>4.2 模型</h3>
+<p>我们训练两类模型。第一类是 RNN 编码器–解码器（Cho et al., 2014a，RNNencdec），另一类是本文提出的模型，我们将其称为 RNNsearch。每个模型都训练两次：首先使用长度不超过 30 个词的句子（RNNencdec-30、RNNsearch-30），然后使用长度不超过 50 个词的句子（RNNencdec-50、RNNsearch-50）。</p>
+<p>RNNencdec 的编码器和解码器各有 1000 个隐藏单元。<sup>7</sup><sup>7</sup>（脚注 7：在本文中，“隐藏单元”始终指门控隐藏单元，见附录 A.1.1。）RNNsearch 的编码器由前向和后向循环神经网络（RNN）组成，每个网络各有 1000 个隐藏单元。其解码器有 1000 个隐藏单元。在这两类模型中，我们都使用一个包含单个 maxout（Goodfellow et al., 2013）隐藏层的多层网络来计算每个目标词的条件概率（Pascanu et al., 2014）。</p>
+<p>我们使用小批量随机梯度下降（SGD）算法，并结合 Adadelta（Zeiler, 2012）来训练各个模型。每次 SGD 更新的方向都使用一个包含 80 个句子的小批量来计算。每个模型的训练时间约为 5 天。</p>
+<p>模型训练完成后，我们使用束搜索来寻找近似最大化条件概率的译文（例如，参见 Graves, 2012；Boulanger-Lewandowski et al., 2013）。Sutskever et al. (2014) 使用了这种方法，从他们的神经机器翻译模型中生成译文。</p>
+<p>有关实验中所用模型架构和训练过程的更多细节，请参见附录 A 和 B。</p>
+<h2>5 结果</h2>
+<h3>5.1 定量结果</h3>
+<p>表 1：训练后的模型在测试集上的 BLEU 分数。第二列和第三列分别展示全部句子的分数，以及源句子本身和参考译文均不含任何未知词的句子的分数。请注意，RNNsearch-50<sup>⋆</sup> 的训练时间长得多，一直训练到开发集上的性能不再改善为止。（\(\circ\)）当仅评估不含未知词的句子时（最后一列），我们禁止模型生成 [UNK] 标记。</p>
+<p>在表 1 中，我们列出了以 BLEU 分数衡量的翻译性能。从表中可以清楚地看出，在所有情况下，本文提出的 RNNsearch 都优于传统的 RNNencdec。更重要的是，当仅考虑由已知词组成的句子时，RNNsearch 的性能与传统的基于短语的翻译系统（Moses）相当。考虑到 Moses 除了使用我们训练 RNNsearch 和 RNNencdec 所用的平行语料库之外，还使用了一个独立的单语语料库（4.18 亿个词），这是一项显著的成果。</p>
+<p>提出本方法的动机之一，是基本编码器–解码器方法使用了固定长度的上下文向量。我们推测，这一限制可能使基本编码器–解码器方法在处理长句时表现不佳。从图 2 可以看出，随着句子长度增加，RNNencdec 的性能急剧下降。相比之下，RNNsearch-30 和 RNNsearch-50 对句子长度都更为稳健。尤其是 RNNsearch-50，即使面对长度为 50 或更长的句子，也没有出现性能下降。RNNsearch-30 甚至优于 RNNencdec-50（见表 1），这一事实进一步证实了所提出模型相对于基本编码器–解码器的优势。</p>
+<h3>5.2 定性分析</h3>
+<h4>5.2.1 对齐</h4>
+<p>所提出的方法提供了一种直观的方式，用于检查生成译文中的词与源句中的词之间的（软）对齐关系。具体做法是将式（6）中的注释权重 \(\alpha_{ij}\) 可视化，如图 3 所示。每幅图中的矩阵的每一行都表示与各注释相关联的权重。由此，我们可以看出生成目标词时，源句中的哪些位置被认为更为重要。</p>
+<p>从图 3 的对齐关系可以看出，英语与法语之间的词对齐大体上是单调的。每个矩阵的对角线附近都有较大的权重。然而，我们也观察到一些并非显而易见的非单调对齐。法语与英语中的形容词和名词通常具有不同的排列顺序，图 3（a）展示了一个例子。从图中可以看出，模型将短语 [European Economic Area] 正确翻译为 [zone économique européen]。RNNsearch 能够跳过两个词（[European] 和 [Economic]），将 [zone] 与 [Area] 正确对齐，随后每次向前回看一个词，完成整个短语 [zone économique européenne] 的翻译。</p>
+<p>例如，图 3（d）清楚地体现了软对齐相对于硬对齐的优势。考虑被翻译为 [l’ homme] 的源短语 [the man]。任何硬对齐都会将 [the] 映射到 [l’]，将 [man] 映射到 [homme]。这对翻译并无帮助，因为必须考虑 [the] 后面的词，才能确定应将其翻译为 [le]、[la]、[les] 还是 [l’]。我们的软对齐通过让模型同时关注 [the] 和 [man]，自然地解决了这一问题。在这个例子中，可以看到模型能够将 [the] 正确翻译为 [l’]。在图 3 展示的所有例子中，我们都观察到了类似的行为。软对齐还有一个好处：它可以自然地处理长度不同的源短语和目标短语，无需采用将某些词映射到空项（[NULL]）或从空项映射到某些词这种违背直觉的方式（参见 Koehn, 2010，例如其中第 4 章和第 5 章）。</p>
+<h4>5.2.2 长句</h4>
+<p>从图 2 可以清楚地看出，所提出的模型（RNNsearch）在翻译长句时远优于传统模型（RNNencdec）。这很可能是因为 RNNsearch 不需要将一个长句完美地编码到一个固定长度的向量中，而只需准确编码输入句子中某个特定词周围的部分。</p>
+<p>例如，考虑测试集中的这个源句：</p>
+<blockquote>
+<p>An admitting privilege is the right of a doctor to admit a patient to a hospital or a medical centre to carry out a diagnosis or a procedure, based on his status as a health care worker at a hospital.</p>
+<p>收治权是指医生基于其作为医院医护人员的身份，将患者收治到医院或医疗中心，以进行诊断或医疗操作的权利。</p>
+</blockquote>
+<p>RNNencdec-50 将这个句子翻译为：</p>
+<blockquote>
+<p>Un privilège d’admission est le droit d’un médecin de reconnaître un patient à l’hôpital ou un centre médical d’un diagnostic ou de prendre un diagnostic en fonction de son état de santé.</p>
+<p>收治权是指医生在医院或医疗中心辨认患者、进行诊断或根据其健康状况作出诊断的权利。</p>
+</blockquote>
+<p>RNNencdec-50 在译到 [a medical center] 之前都正确地翻译了源句。然而，从那里开始（下划线部分），译文偏离了源句的原意。例如，它将源句中的 [based on his status as a health care worker at a hospital]（基于其作为医院医护人员的身份）替换成了 [en fonction de son état de santé]（“根据其健康状况”）。</p>
+<p>相比之下，RNNsearch-50 生成了下面的正确译文，保留了输入句子的完整含义，没有遗漏任何细节：</p>
+<blockquote>
+<p>Un privilège d’admission est le droit d’un médecin d’admettre un patient à un hôpital ou un centre médical pour effectuer un diagnostic ou une procédure, selon son statut de travailleur des soins de santé à l’hôpital.</p>
+<p>收治权是指医生根据其作为医院医护人员的身份，将患者收治到医院或医疗中心，以进行诊断或医疗操作的权利。</p>
+</blockquote>
+<p>让我们再看测试集中的另一个句子：</p>
+<blockquote><p>他补充说，这种体验是迪士尼为“延长其系列作品的生命周期，并通过日益重要的数字平台与受众建立新的联系”所做努力的一部分。</p></blockquote><p>RNNencdec-50 的译文为：</p><blockquote><p>这种体验是迪士尼为“延长其新闻的生命周期，并与变得更加复杂的数字读者发展联系所采取的举措的一部分。</p></blockquote><p>与前一个例子一样，RNNencdec 在生成约 30 个词后开始偏离源句的实际含义（见带下划线的短语）。在此之后，翻译质量下降，出现了缺少闭引号之类的基本错误。</p><p>RNNsearch-50 再次成功地正确翻译了这个长句：</p><blockquote><p>他补充说，这种体验是迪士尼为“延长其系列作品的生命周期，并通过日益重要的数字平台与受众建立新的联系”所做努力的一部分。</p></blockquote><p>结合前面给出的定量结果，这些定性观察证实了我们的假设：与标准的 RNNencdec 模型相比，RNNsearch 架构能够更可靠地翻译长句。</p><p>在附录 C 中，我们提供了更多由 RNNencdec-50、RNNsearch-50 和 Google Translate 对长源句生成的翻译示例，以及相应的参考译文。</p><h2>6 相关工作</h2><h3>6.1 学习对齐</h3><p>Graves (2013) 最近在手写合成任务中提出了一种类似的方法，将输出符号与输入符号对齐。手写合成要求模型针对给定的字符序列生成手写文字。在他的工作中，他使用高斯核的混合来计算注释表示的权重，其中每个核的位置、宽度和混合系数都由对齐模型预测。更具体地说，他对对齐过程施加了限制，使预测的位置单调递增。</p><p>与我们的方法相比，主要区别在于 Graves (2013) 中注释表示权重的峰值只能沿一个方向移动。在机器翻译中，这是一个严重的限制，因为生成语法正确的译文往往需要进行（长距离）语序调整（例如，从英语翻译成德语）。</p><p>另一方面，我们的方法需要针对译文中的每个词，计算源句中每个词的注释表示权重。对于翻译任务而言，这一缺点并不严重，因为大多数输入和输出句子的长度只有 15–40 个词。然而，这可能会限制所提出方案在其他任务中的适用性。</p><h3>6.2 用于机器翻译的神经网络</h3><p>自 Bengio 等人 (2003) 提出神经概率语言模型以来，神经网络已被广泛用于机器翻译。该语言模型使用神经网络，对给定固定数量的前文词时某个词的条件概率进行建模。然而，神经网络的作用在很大程度上仍局限于为现有统计机器翻译系统提供单个特征，或对现有系统给出的候选译文列表进行重新排序。</p><p>例如，Schwenk (2012) 提出使用前馈神经网络计算源短语与目标短语对的得分，并将该得分作为基于短语的统计机器翻译系统中的附加特征。最近，Kalchbrenner and Blunsom (2013) 以及 Devlin 等人 (2014) 报告了将神经网络作为现有翻译系统的子组件加以成功应用的工作。传统上，训练为目标端语言模型的神经网络被用于对候选译文列表重新评分或重新排序（例如，见 Schwenk 等人，2006）。</p><p>尽管上述方法已被证明能够在最先进的机器翻译系统的基础上提高翻译性能，但我们更感兴趣的是一个更具雄心的目标：设计一个完全基于神经网络的全新翻译系统。因此，本文所考虑的神经机器翻译方法与这些早期工作有着根本区别。我们的模型独立运行，直接根据源句生成译文，而不是将神经网络用作现有系统的一部分。</p><h2>7 结论</h2>
+<p>神经机器翻译的传统方法称为编码器–解码器方法，它将整个输入句子编码为一个固定长度的向量，再从该向量中解码出译文。根据 Cho et al. (2014b) 和 Pouget-Abadie et al. (2014) 最近报告的实证研究，我们推测，使用固定长度的上下文向量会给长句翻译带来问题。</p><p>本文提出了一种解决这一问题的新架构。我们扩展了基本的编码器–解码器，使模型在生成每个目标词时，能够对一组输入词或编码器计算出的相应注释表示进行（软）搜索。这使模型不再需要将整个源句子编码为一个固定长度的向量，同时也使模型能够只关注与生成下一个目标词相关的信息。这显著提升了神经机器翻译系统在较长句子上取得良好结果的能力。与传统机器翻译系统不同，该翻译系统的所有组成部分，包括对齐机制，都通过联合训练来提高生成正确译文的对数概率。</p><p>我们在英语到法语的翻译任务上测试了所提出的模型 RNNsearch。实验表明，无论句子长度如何，所提出的 RNNsearch 都显著优于传统的编码器–解码器模型（RNNencdec），而且对源句子长度的变化具有更强的鲁棒性。我们通过定性分析考察了 RNNsearch 生成的（软）对齐，由此得出结论：模型在生成正确译文时，能够将每个目标词与源句子中的相关词或其注释表示正确对齐。</p><p>也许更重要的是，所提出的方法取得了与现有基于短语的统计机器翻译相当的翻译性能。考虑到所提出的架构，乃至整个神经机器翻译方法家族，都是直到今年才刚刚提出的，这一结果十分引人注目。我们相信，本文提出的架构是朝着改进机器翻译以及更好地理解自然语言这一总体目标迈出的充满希望的一步。</p><p>未来仍需解决的挑战之一是更好地处理未知词或稀有词。要使该模型得到更广泛的应用，并在所有情境下达到当前最先进机器翻译系统的性能，就必须解决这一问题。</p><h2>致谢</h2><p>作者感谢 Theano 的开发者（Bergstra et al., 2010；Bastien et al., 2012）。我们感谢以下机构提供的研究经费和计算支持：NSERC、Calcul Québec、Compute Canada、Canada Research Chairs 和 CIFAR。Bahdanau 感谢 Planet Intelligent Systems GmbH 的支持。我们还感谢 Felix Hill、Bart van Merriénboer、Jean Pouget-Abadie、Coline Devin 和 Tae-Ho Kim。</p><h2>参考文献</h2>
+<ul>
+<li>Axelrod et al. (2011)
+<p>Axelrod, A., He, X., and Gao, J. (2011).</p>
+<p>Domain adaptation via pseudo in-domain data selection.</p>
+<p>In Proceedings of the ACL Conference on Empirical Methods in Natural Language Processing (EMNLP), pages 355–362. Association for Computational Linguistics.</p></li>
+<li>Bastien et al. (2012)
+<p>Bastien, F., Lamblin, P., Pascanu, R., Bergstra, J., Goodfellow, I. J., Bergeron, A., Bouchard, N., and Bengio, Y. (2012).</p>
+<p>Theano: new features and speed improvements.</p>
+<p>Deep Learning and Unsupervised Feature Learning NIPS 2012 Workshop.</p></li>
+<li>Bengio et al. (1994)
+<p>Bengio, Y., Simard, P., and Frasconi, P. (1994).</p>
+<p>Learning long-term dependencies with gradient descent is difficult.</p>
+<p>IEEE Transactions on Neural Networks, 5(2), 157–166.</p></li>
+<li>Bengio et al. (2003)
+<p>Bengio, Y., Ducharme, R., Vincent, P., and Janvin, C. (2003).</p>
+<p>A neural probabilistic language model.</p>
+<p>J. Mach. Learn. Res., 3, 1137–1155.</p></li>
+<li>Bergstra et al. (2010)
+<p>Bergstra, J., Breuleux, O., Bastien, F., Lamblin, P., Pascanu, R., Desjardins, G., Turian, J., Warde-Farley, D., and Bengio, Y. (2010).</p>
+<p>Theano: a CPU and GPU math expression compiler.</p>
+<p>In Proceedings of the Python for Scientific Computing Conference (SciPy).</p>
+<p>Oral Presentation.</p></li>
+<li>Boulanger-Lewandowski et al. (2013)
+<p>Boulanger-Lewandowski, N., Bengio, Y., and Vincent, P. (2013).</p>
+<p>Audio chord recognition with recurrent neural networks.</p>
+<p>In ISMIR.</p></li>
+<li>Cho et al. (2014a)
+<p>Cho, K., van Merrienboer, B., Gulcehre, C., Bougares, F., Schwenk, H., and Bengio, Y. (2014a).</p>
+<p>Learning phrase representations using RNN encoder-decoder for statistical machine translation.</p>
+<p>In Proceedings of the Empiricial Methods in Natural Language Processing (EMNLP 2014).</p>
+<p>to appear.</p></li>
+<li>Cho et al. (2014b)
+<p>Cho, K., van Merriënboer, B., Bahdanau, D., and Bengio, Y. (2014b).</p>
+<p>On the properties of neural machine translation: Encoder–Decoder approaches.</p>
+<p>In Eighth Workshop on Syntax, Semantics and Structure in Statistical Translation.</p>
+<p>to appear.</p></li>
+<li>Devlin et al. (2014)
+<p>Devlin, J., Zbib, R., Huang, Z., Lamar, T., Schwartz, R., and Makhoul, J. (2014).</p>
+<p>Fast and robust neural network joint models for statistical machine translation.</p>
+<p>In Association for Computational Linguistics.</p></li>
+<li>Forcada and Ñeco (1997)
+<p>Forcada, M. L. and Ñeco, R. P. (1997).</p>
+<p>Recursive hetero-associative memories for translation.</p>
+<p>In J. Mira, R. Moreno-Díaz, and J. Cabestany, editors, Biological and Artificial Computation: From Neuroscience to Technology, volume 1240 of Lecture Notes in Computer Science, pages 453–462. Springer Berlin Heidelberg.</p></li>
+<li>Goodfellow et al. (2013)
+<p>Goodfellow, I., Warde-Farley, D., Mirza, M., Courville, A., and Bengio, Y. (2013).</p>
+<p>Maxout networks.</p>
+<p>In Proceedings of The 30th International Conference on Machine Learning, pages 1319–1327.</p></li>
+<li>Graves (2012)
+<p>Graves, A. (2012).</p>
+<p>Sequence transduction with recurrent neural networks.</p>
+<p>In Proceedings of the 29th International Conference on Machine Learning (ICML 2012).</p></li>
+<li>Graves (2013)
+<p>Graves, A. (2013).</p>
+<p>Generating sequences with recurrent neural networks.</p>
+<p>arXiv:1308.0850 [cs.NE].</p></li>
+<li>Graves et al. (2013)
+<p>Graves, A., Jaitly, N., and Mohamed, A.-R. (2013).</p>
+<p>Hybrid speech recognition with deep bidirectional LSTM.</p>
+<p>In Automatic Speech Recognition and Understanding (ASRU), 2013 IEEE Workshop on, pages 273–278.</p></li>
+<li>Hermann and Blunsom (2014)
+<p>Hermann, K. and Blunsom, P. (2014).</p>
+<p>Multilingual distributed representations without word alignment.</p>
+<p>In Proceedings of the Second International Conference on Learning Representations (ICLR 2014).</p></li>
+<li>Hochreiter (1991)
+<p>Hochreiter, S. (1991).</p>
+<p>Untersuchungen zu dynamischen neuronalen Netzen. Diploma thesis, Institut für Informatik, Lehrstuhl Prof. Brauer, Technische Universität München.</p></li>
+<li>Hochreiter and Schmidhuber (1997)
+<p>Hochreiter, S. and Schmidhuber, J. (1997).</p>
+<p>Long short-term memory.</p>
+<p>Neural Computation, 9(8), 1735–1780.</p></li>
+<li>Kalchbrenner and Blunsom (2013)
+<p>Kalchbrenner, N. and Blunsom, P. (2013).</p>
+<p>Recurrent continuous translation models.</p>
+<p>In Proceedings of the ACL Conference on Empirical Methods in Natural Language Processing (EMNLP), pages 1700–1709. Association for Computational Linguistics.</p></li>
+<li>Koehn (2010)
+<p>Koehn, P. (2010).</p>
+<p>Statistical Machine Translation.</p>
+<p>Cambridge University Press, New York, NY, USA.</p></li>
+<li>Koehn et al. (2003)
+<p>Koehn, P., Och, F. J., and Marcu, D. (2003).</p>
+<p>Statistical phrase-based translation.</p>
+<p>In Proceedings of the 2003 Conference of the North American Chapter of the Association for Computational Linguistics on Human Language Technology - Volume 1, NAACL ’03, pages 48–54, Stroudsburg, PA, USA. Association for Computational Linguistics.</p></li>
+<li>Pascanu et al. (2013a)
+<p>Pascanu, R., Mikolov, T., and Bengio, Y. (2013a).</p>
+<p>On the difficulty of training recurrent neural networks.</p>
+<p>In ICML’2013.</p></li>
+<li>Pascanu et al. (2013b)
+<p>Pascanu, R., Mikolov, T., and Bengio, Y. (2013b).</p>
+<p>On the difficulty of training recurrent neural networks.</p>
+<p>In Proceedings of the 30th International Conference on Machine Learning (ICML 2013).</p></li>
+<li>Pascanu et al. (2014)
+<p>Pascanu, R., Gulcehre, C., Cho, K., and Bengio, Y. (2014).</p>
+<p>How to construct deep recurrent neural networks.</p>
+<p>In Proceedings of the Second International Conference on Learning Representations (ICLR 2014).</p></li>
+<li>Pouget-Abadie et al. (2014)
+<p>Pouget-Abadie, J., Bahdanau, D., van Merriënboer, B., Cho, K., and Bengio, Y. (2014).</p>
+<p>Overcoming the curse of sentence length for neural machine translation using automatic segmentation.</p>
+<p>In Eighth Workshop on Syntax, Semantics and Structure in Statistical Translation.</p>
+<p>to appear.</p></li>
+<li>Schuster and Paliwal (1997)
+<p>Schuster, M. and Paliwal, K. K. (1997).</p>
+<p>Bidirectional recurrent neural networks.</p>
+<p>Signal Processing, IEEE Transactions on, 45(11), 2673–2681.</p></li>
+<li>Schwenk (2012)
+<p>Schwenk, H. (2012).</p>
+<p>Continuous space translation models for phrase-based statistical machine translation.</p>
+<p>In M. Kay and C. Boitet, editors, Proceedings of the 24th International Conference on Computational Linguistics (COLIN), pages 1071–1080. Indian Institute of Technology Bombay.</p></li>
+<li>Schwenk et al. (2006)
+<p>Schwenk, H., Dchelotte, D., and Gauvain, J.-L. (2006).</p>
+<p>Continuous space language models for statistical machine translation.</p>
+<p>In Proceedings of the COLING/ACL on Main conference poster sessions, pages 723–730. Association for Computational Linguistics.</p></li>
+<li>Sutskever et al. (2014)
+<p>Sutskever, I., Vinyals, O., and Le, Q. (2014).</p>
+<p>Sequence to sequence learning with neural networks.</p>
+<p>In Advances in Neural Information Processing Systems (NIPS 2014).</p></li>
+<li>Zeiler (2012)
+<p>Zeiler, M. D. (2012).</p>
+<p>ADADELTA: An adaptive learning rate method.</p>
+<p>arXiv:1212.5701 [cs.LG].</p></li>
+</ul>
+<h2>附录 A 模型架构</h2>
+<h3>A.1 架构选择</h3>
+<p>第 3 节提出的方案是一个通用框架，可以自由定义其中的组成部分，例如循环神经网络（RNN）的激活函数 \(f\) 和对齐模型 \(a\)。这里，我们介绍本文实验中所采用的具体选择。</p>
+<h4>A.1.1 循环神经网络</h4>
+<p>对于 RNN 的激活函数 \(f\)，我们采用 Cho 等人（2014a）最近提出的门控隐藏单元。门控隐藏单元可以替代传统的简单单元，例如逐元素的 \(\tanh\)。这种门控单元与 Hochreiter 和 Schmidhuber（1997）较早提出的长短期记忆（LSTM）单元相似，两者都能够更好地建模和学习长期依赖关系。这是因为展开后的 RNN 中存在导数乘积接近 1 的计算路径。这些路径使梯度能够轻松地反向传播，而不会受到过于严重的梯度消失效应影响（Hochreiter, 1991；Bengio et al., 1994；Pascanu et al., 2013a）。因此，也可以用 LSTM 单元替代这里描述的门控隐藏单元，正如 Sutskever 等人（2014）在类似情境中所做的那样。</p>
+<p>采用 \(n\) 个门控隐藏单元的 RNN 的新状态 \(s_{i}\)<sup>8</sup><sup>8</sup>（8：这里给出的是解码器的公式。只需忽略上下文向量 \(c_{i}\) 及相关项，同一公式也可用于编码器。）按下式计算：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle s_{i}=f(s_{i-1},y_{i-1},c_{i})=(1-z_{i})\circ s_{i-1}+z_{i}\circ\tilde{s}_{i},\)</td><td></td></tr></tbody></table>
+<p>其中，\(\circ\) 表示逐元素乘法，\(z_{i}\) 是更新门的输出（见下文）。候选更新状态 \(\tilde{s}_{i}\) 按下式计算：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle\tilde{s}_{i}=\tanh\left(We(y_{i-1})+U\left[r_{i}\circ s_{i-1}\right]+Cc_{i}\right),\)</td><td></td></tr></tbody></table>
+<p>其中，\(e(y_{i-1})\in\mathbb{R}^{m}\) 是词 \(y_{i-1}\) 的 \(m\) 维嵌入，\(r_{i}\) 是重置门的输出（见下文）。当 \(y_{i}\) 表示为 \(1\)-of-\(K\) 向量时，\(e(y_{i})\) 就是嵌入矩阵 \(E\in\mathbb{R}^{m\times K}\) 的一列。为使公式更简洁，我们尽可能省略偏置项。</p>
+<p>更新门 \(z_{i}\) 使每个隐藏单元能够保持其先前的激活值，而重置门 \(r_{i}\) 则控制应重置前一状态中多少信息以及哪些信息。它们按下式计算：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle z_{i}\)</td><td>\(\displaystyle=\sigma\left(W_{z}e(y_{i-1})+U_{z}s_{i-1}+C_{z}c_{i}\right),\)</td><td></td></tr></tbody><tbody><tr><td></td><td>\(\displaystyle r_{i}\)</td><td>\(\displaystyle=\sigma\left(W_{r}e(y_{i-1})+U_{r}s_{i-1}+C_{r}c_{i}\right),\)</td><td></td></tr></tbody></table>
+<p>其中，\(\sigma\left(\cdot\right)\) 是 logistic sigmoid 函数。</p>
+<p>在解码器的每一步，我们使用一个多层函数来计算输出概率（式（4））（Pascanu et al., 2014）。我们采用由 maxout 单元组成的单个隐藏层（Goodfellow et al., 2013），并使用 softmax 函数对输出概率（每个词对应一个概率）进行归一化（见式（6））。</p>
+<h4>A.1.2 对齐模型</h4>
+<p>设计对齐模型时，应考虑到：对于每个长度分别为 \(T_{x}\) 和 \(T_{y}\) 的句子对，该模型需要计算 \(T_{x}\times T_{y}\) 次。为了减少计算量，我们采用具有单个隐藏层的多层感知机，具体如下：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle a(s_{i-1},h_{j})=v_{a}^{\top}\tanh\left(W_{a}s_{i-1}+U_{a}h_{j}\right),\)</td><td></td></tr></tbody></table>
+<p>其中，\(W_{a}\in\mathbb{R}^{n\times n},U_{a}\in\mathbb{R}^{n\times 2n}\) 和 \(v_{a}\in\mathbb{R}^{n}\) 是权重矩阵。由于 \(U_{a}h_{j}\) 不依赖于 \(i\)，我们可以预先计算它，以尽量降低计算开销。</p>
+<h3>A.2 模型的详细描述</h3>
+<h4>A.2.1 编码器</h4>
+<p>本节详细介绍实验中使用的所提模型（RNNsearch）的架构（见第 4–5 节）。下文为提高可读性，省略所有偏置项。</p>
+<p>模型以由 1-of-K 编码词向量组成的源句子作为输入：</p>
+<table><tbody><tr><td></td><td>\[\mathbf{x}=(x_{1},\ldots,x_{T_{x}}),\mbox{ }x_{i}\in\mathbb{R}^{K_{x}}\]</td><td></td></tr></tbody></table>
+<p>并输出由 1-of-K 编码词向量组成的译文句子：</p>
+<table><tbody><tr><td></td><td>\[\mathbf{y}=(y_{1},\ldots,y_{T_{y}}),\mbox{ }y_{i}\in\mathbb{R}^{K_{y}},\]</td><td></td></tr></tbody></table>
+<p>其中，\(K_{x}\) 和 \(K_{y}\) 分别为源语言和目标语言的词表大小。\(T_{x}\) 和 \(T_{y}\) 分别表示源句子和目标句子的长度。</p>
+<p>首先，计算双向循环神经网络（BiRNN）的前向状态：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle\overrightarrow{h}_{i}=\)</td><td>\(\displaystyle\begin{cases}(1-\overrightarrow{z}_{i})\circ\overrightarrow{h}_{i-1}+\overrightarrow{z}_{i}\circ\overrightarrow{\underline{h}}_{i}&amp;\mbox{, if }i&gt;0\\
+0&amp;\mbox{, if }i=0\end{cases}\)</td><td></td></tr></tbody></table>
+<p>其中：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle\overrightarrow{\underline{h}}_{i}=\)</td><td>\(\displaystyle\tanh\left(\overrightarrow{W}\overline{E}x_{i}+\overrightarrow{U}\left[\overrightarrow{r}_{i}\circ\overrightarrow{h}_{i-1}\right]\right)\)</td><td></td></tr></tbody><tbody><tr><td></td><td>\(\displaystyle\overrightarrow{z}_{i}=\)</td><td>\(\displaystyle\sigma\left(\overrightarrow{W}_{z}\overline{E}x_{i}+\overrightarrow{U}_{z}\overrightarrow{h}_{i-1}\right)\)</td><td></td></tr></tbody><tbody><tr><td></td><td>\(\displaystyle\overrightarrow{r}_{i}=\)</td><td>\(\displaystyle\sigma\left(\overrightarrow{W}_{r}\overline{E}x_{i}+\overrightarrow{U}_{r}\overrightarrow{h}_{i-1}\right).\)</td><td></td></tr></tbody></table>
+<p>\(\overline{E}\in\mathbb{R}^{m\times K_{x}}\) 为词嵌入矩阵。\(\overrightarrow{W},\overrightarrow{W}_{z},\overrightarrow{W}_{r}\in\mathbb{R}^{n\times m}\)、\(\overrightarrow{U},\overrightarrow{U}_{z},\overrightarrow{U}_{r}\in\mathbb{R}^{n\times n}\) 为权重矩阵。\(m\) 和 \(n\) 分别为词嵌入维度和隐藏单元数。\(\sigma(\cdot)\) 与通常一样，为逻辑 sigmoid 函数。</p>
+<p>后向状态 \((\overleftarrow{h}_{1},\cdots,\overleftarrow{h}_{T_{x}})\) 以类似方式计算。前向和后向 RNN 共享词嵌入矩阵 \(\overline{E}\)，但不共享权重矩阵。</p>
+<p>我们将前向和后向状态拼接起来，得到标注向量 \((h_{1},h_{2},\cdots,h_{T_{x}})\)，其中：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle h_{i}=\left[\begin{array}[]{c}\overrightarrow{h}_{i}\\
+\overleftarrow{h}_{i}\end{array}\right]\)</td><td></td></tr></tbody></table>
+<h4>A.2.2 解码器</h4>
+<p>给定编码器生成的标注向量，解码器的隐藏状态 \(s_{i}\) 按下式计算：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle s_{i}=\)</td><td>\(\displaystyle(1-z_{i})\circ s_{i-1}+z_{i}\circ\tilde{s}_{i},\)</td><td></td></tr></tbody></table>
+<p>其中：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle\tilde{s}_{i}=\)</td><td>\(\displaystyle\tanh\left(WEy_{i-1}+U\left[r_{i}\circ s_{i-1}\right]+Cc_{i}\right)\)</td><td></td></tr></tbody><tbody><tr><td></td><td>\(\displaystyle z_{i}=\)</td><td>\(\displaystyle\sigma\left(W_{z}Ey_{i-1}+U_{z}s_{i-1}+C_{z}c_{i}\right)\)</td><td></td></tr></tbody><tbody><tr><td></td><td>\(\displaystyle r_{i}=\)</td><td>\(\displaystyle\sigma\left(W_{r}Ey_{i-1}+U_{r}s_{i-1}+C_{r}c_{i}\right)\)</td><td></td></tr></tbody></table>
+<p>\(E\) 为目标语言的词嵌入矩阵。\(W,W_{z},W_{r}\in\mathbb{R}^{n\times m}\)、\(U,U_{z},U_{r}\in\mathbb{R}^{n\times n}\) 和 \(C,C_{z},C_{r}\in\mathbb{R}^{n\times 2n}\) 为权重。同样，\(m\) 和 \(n\) 分别为词嵌入维度和隐藏单元数。初始隐藏状态 \(s_{0}\) 由 \(s_{0}=\tanh\left(W_{s}\overleftarrow{h}_{1}\right),\) 计算，其中 \(W_{s}\in\mathbb{R}^{n\times n}\)。</p>
+<p>上下文向量 \(c_{i}\) 在每一步都由对齐模型重新计算：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle c_{i}=\)</td><td>\(\displaystyle\sum_{j=1}^{T_{x}}\alpha_{ij}h_{j},\)</td><td></td></tr></tbody></table>
+<p>其中：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle\alpha_{ij}=\)</td><td>\(\displaystyle\frac{\exp\left(e_{ij}\right)}{\sum_{k=1}^{T_{x}}\exp\left(e_{ik}\right)}\)</td><td></td></tr></tbody><tbody><tr><td></td><td>\(\displaystyle e_{ij}=\)</td><td>\(\displaystyle v_{a}^{\top}\tanh\left(W_{a}s_{i-1}+U_{a}h_{j}\right),\)</td><td></td></tr></tbody></table>
+<p>且 \(h_{j}\) 为源句子中的第 \(j\) 个标注向量（见式（A.2.1））。\(v_{a}\in\mathbb{R}^{n^{\prime}},W_{a}\in\mathbb{R}^{n^{\prime}\times n}\) 和 \(U_{a}\in\mathbb{R}^{n^{\prime}\times 2n}\) 为权重矩阵。注意，如果将 \(c_{i}\) 固定为 \(\overrightarrow{h}_{T_{x}}\)，该模型就变为 RNN Encoder–Decoder（Cho et al., 2014a）。</p>
+<p>利用解码器状态 \(s_{i-1}\)、上下文 \(c_{i}\) 以及上一个生成的词 \(y_{i-1}\)，我们将目标词 \(y_{i}\) 的概率定义为：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle p(y_{i}|s_{i},y_{i-1},c_{i})\propto\)</td><td>\(\displaystyle\exp\left(y_{i}^{\top}W_{o}t_{i}\right),\)</td><td></td></tr></tbody></table>
+<p>其中：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle t_{i}=\)</td><td>\(\displaystyle\left[\max\left\{\tilde{t}_{i,2j-1},\tilde{t}_{i,2j}\right\}\right]_{j=1,\ldots,l}^{\top}\)</td><td></td></tr></tbody></table>
+<p>且 \(\tilde{t}_{i,k}\) 为向量 \(\tilde{t}_{i}\) 的第 \(k\) 个元素，该向量按下式计算：</p>
+<table><tbody><tr><td></td><td>\(\displaystyle\tilde{t}_{i}=\)</td><td>\(\displaystyle U_{o}s_{i-1}+V_{o}Ey_{i-1}+C_{o}c_{i}.\)</td><td></td></tr></tbody></table>
+<p>\(W_{o}\in\mathbb{R}^{K_{y}\times l}\)、\(U_{o}\in\mathbb{R}^{2l\times n}\)、\(V_{o}\in\mathbb{R}^{2l\times m}\) 和 \(C_{o}\in\mathbb{R}^{2l\times 2n}\) 是权重矩阵。这可以理解为采用了一个带有单个 maxout 隐藏层（Goodfellow et al., 2013）的深层输出结构（Pascanu et al., 2014）。</p>
+<h4>A.2.3 模型规模</h4>
+<p>对于本文使用的所有模型，隐藏层的大小 \(n\) 为 1000，词嵌入维度 \(m\) 为 620，深层输出中 maxout 隐藏层的大小 \(l\) 为 500。对齐模型中的隐藏单元数量 \(n^{\prime}\) 为 1000。</p>
+<table>
+<tbody>
+<tr><td>模型</td><td>更新次数（\(\times 10^{5}\)）</td><td>训练轮数</td><td>小时数</td><td>GPU</td><td>训练集 NLL</td><td>开发集 NLL</td></tr>
+<tr><td>RNNenc-30</td><td>8.46</td><td>6.4</td><td>109</td><td>TITAN BLACK</td><td>28.1</td><td>53.0</td></tr>
+<tr><td>RNNenc-50</td><td>6.00</td><td>4.5</td><td>108</td><td>Quadro K-6000</td><td>44.0</td><td>43.6</td></tr>
+<tr><td>RNNsearch-30</td><td>4.71</td><td>3.6</td><td>113</td><td>TITAN BLACK</td><td>26.7</td><td>47.2</td></tr>
+<tr><td>RNNsearch-50</td><td>2.88</td><td>2.2</td><td>111</td><td>Quadro K-6000</td><td>40.7</td><td>38.1</td></tr>
+<tr><td>RNNsearch-50<sup>⋆</sup></td><td>6.67</td><td>5.0</td><td>252</td><td>Quadro K-6000</td><td>36.7</td><td>35.2</td></tr>
+</tbody>
+</table>
+<p>表 2：学习统计数据及相关信息。每次更新对应于使用一个小批量对参数进行一次更新。一个训练轮次指遍历训练集一次。NLL 是训练集或开发集中句子的平均条件对数概率。请注意，句子的长度各不相同。</p>
+<h2>附录 B 训练流程</h2>
+<h3>B.1 参数初始化</h3>
+<p>我们将循环权重矩阵 \(U,U_{z},U_{r},\overleftarrow{U},\overleftarrow{U}_{z},\overleftarrow{U}_{r},\overrightarrow{U},\overrightarrow{U}_{z}\) 和 \(\overrightarrow{U}_{r}\) 初始化为随机正交矩阵。对于 \(W_{a}\) 和 \(U_{a}\)，我们从均值为 \(0\)、方差为 \(0.001^{2}\) 的高斯分布中采样每个元素，以进行初始化。\(V_{a}\) 的所有元素以及所有偏置向量均初始化为零。其余所有权重矩阵均通过从均值为 \(0\)、方差为 \(0.01^{2}\) 的高斯分布中采样进行初始化。</p>
+<h3>B.2 训练</h3>
+<p>我们采用了随机梯度下降（SGD）算法，并使用 Adadelta（Zeiler, 2012）自动调整每个参数的学习率（\(\epsilon=10^{-6}\) 和 \(\rho=0.95\)）。每当代价函数梯度的 \(L_{2}\) 范数大于预定义阈值 \(1\) 时，我们都显式地对梯度进行归一化，使其范数不超过该阈值（Pascanu et al., 2013b）。每次 SGD 的更新方向均使用包含 80 个句子的小批量计算。</p>
+<p>在每次更新中，我们的实现所需的时间与小批量中最长句子的长度成正比。因此，为了尽量减少计算浪费，我们每进行 20 次更新之前，取出 1600 个句对，按长度排序，然后将其划分为 20 个小批量。训练数据在训练开始前随机打乱一次，随后以这种方式按顺序遍历。</p>
+<p>表 2 给出了实验中使用的所有模型的训练相关统计数据。</p>
+<h2>附录 C 长句翻译</h2>
+<table><tbody><tr><td>源句</td><td>收治权是指医生基于其作为医院医护人员的身份，将患者收入医院或医疗中心以进行诊断或医疗操作的权利。</td></tr><tr><td>参考译文</td><td>收治权是指医生凭借其作为医院医护人员的身份，将患者收入医院或医疗中心，以便在其中进行诊断或治疗的权利。</td></tr><tr><td>RNNenc-50</td><td>收治权是指医生在医院或某个诊断的医疗中心识别患者，或根据其健康状况作出诊断的权利。</td></tr><tr><td>RNNsearch-50</td><td>收治权是指医生根据其作为医院医护工作者的身份，将患者收入医院或医疗中心以进行诊断或医疗操作的权利。</td></tr><tr><td>Google Translate</td><td>收治特权是指医生基于其作为医院医护工作者的身份，将患者收入医院或医疗中心以进行诊断或医疗操作的权利。</td></tr><tr><td></td></tr><tr><td>源句</td><td>他补充说，这种体验是迪士尼为“延长其系列节目的生命周期，并通过日益重要的数字平台与观众建立新的关系”而作出的努力的一部分。</td></tr><tr><td>参考译文</td><td>他补充说，这种体验属于迪士尼为“延长其系列节目的生命周期，并借助日益重要的数字平台与其观众建立新的关系”而作出的努力。</td></tr><tr><td>RNNenc-50</td><td>这种体验是迪士尼各项举措的一部分，旨在“延长其新闻的生命周期，并与变得更加复杂的数字读者建立联系。</td></tr><tr><td>RNNsearch-50</td><td>他补充说，这种体验是迪士尼为“延长其系列节目的生命周期，并通过日益重要的数字平台与各类观众建立新的关系”而作出的努力的一部分。</td></tr><tr><td>Google Translate</td><td>他补充说，这种体验是迪士尼为“延长其系列节目的生命周期，并通过日益重要的数字平台与公众建立新的关系”而作出的努力的一部分。</td></tr><tr><td></td></tr><tr><td>源句</td><td>在周四的新闻发布会上，布莱尔先生表示，这段视频中没有任何内容可能构成对市长提出刑事指控的“合理理由”。</td></tr><tr><td>参考译文</td><td>在周四的新闻发布会上，布莱尔先生断言，这段视频中没有任何内容能够构成对市长提出刑事指控的“合理依据”。</td></tr><tr><td>RNNenc-50</td><td>在周四的新闻发布会上，布莱尔先生说，这段视频中没有任何内容可能构成导致对市长提出刑事指控的“合理动机”。</td></tr><tr><td>RNNsearch-50</td><td>在周四的一场新闻发布会上，布莱尔先生表示，这段视频中没有任何内容可能构成导致对市长提出刑事指控的“合理理由”。</td></tr><tr><td>Google Translate</td><td>在周四的一场新闻发布会上，布莱尔先生表示，这段视频中没有任何内容可能构成导致对市长提出刑事指控的“合理理由”。</td></tr></tbody></table><p>表 3：RNNenc-50 和 RNNsearch-50 对从测试集中选取的较长源句（30 个词或以上）生成的译文。对于每个源句，我们还展示了金标准译文。Google Translate 的译文生成于 2014 年 8 月 27 日。</p>

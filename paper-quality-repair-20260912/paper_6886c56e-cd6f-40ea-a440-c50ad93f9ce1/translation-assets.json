@@ -1,0 +1,815 @@
+{
+  "formulas": [
+    {
+      "value": "\\(100000^{10}-1=10^{50}-1\\)",
+      "context": "神经网络、分布式表示、维数灾难</p><h2>1. 引言</h2><p>使语言建模及其他学习问题变得困难的一个根本问题是维数灾难。当人们希望对许多离散随机变量（例如句子中的词，或数据挖掘任务中的离散属性）之间的联合分布进行建模时，这一点尤为明显。例如，如果希望对自然语言中连续 10 个词的联合分布进行建模，而词表 V 的规模为 100,000，那么可能存在 \\(100000^{10}-1=10^{50}-1\\) 个自由参数。在对连续变量建模时，我们更容易实现泛化（例如使用多层神经网络或高斯混合模型等平滑函数类），因为可以预期要学习的函数具有某些局部平滑性质。对于离散空间，泛化结构并不那么明显：这些离散变量的任何变化都可能对待估计函数的值产生剧烈影响；</p>\n<p>而且，当每个离散变量可取的值很多时，在汉明距离意义下，大多数观测对象彼此之间的距离几乎都达到最大值。"
+    },
+    {
+      "value": "\\(\\hat P(w_1^T)=\\prod_{t=1}^{T}\\hat P(w_t\\mid w_1^{t-1})\\)",
+      "context": "量，如何被分配到一个更大的空间中，通常是分配到训练点周围某种形式的邻域内。在高维空间中，至关重要的是将概率质量分配到真正重要的位置，而不是在每个训练点周围沿所有方向均匀分配。本文将说明，这里提出的方法所采用的泛化方式，与此前最先进的统计语言建模方法所采用的泛化方式有着根本区别。语言的统计模型可以表示为：在给定此前所有词的条件下，下一个词出现的条件概率，因为 \\(\\hat P(w_1^T)=\\prod_{t=1}^{T}\\hat P(w_t\\mid w_1^{t-1})\\)，其中 w t 是第 t 个词，并将子序列记作 \\(w_i^j=(w_i,w_{i+1},\\ldots,w_{j-1},w_j)\\)。这类统计语言模型已被证明可用于许多涉及自然语言的技术应用，例如语音识别、语言翻译和信息检索。因此，统计语言模型的改进可能会对这些应用产生重大影响。在构建自然语言的统计模型时，可以利用词序以及词序列中时间上更接近的词在统计上具有"
+    },
+    {
+      "value": "\\(w_i^j=(w_i,w_{i+1},\\ldots,w_{j-1},w_j)\\)",
+      "context": "均匀分配。本文将说明，这里提出的方法所采用的泛化方式，与此前最先进的统计语言建模方法所采用的泛化方式有着根本区别。语言的统计模型可以表示为：在给定此前所有词的条件下，下一个词出现的条件概率，因为 \\(\\hat P(w_1^T)=\\prod_{t=1}^{T}\\hat P(w_t\\mid w_1^{t-1})\\)，其中 w t 是第 t 个词，并将子序列记作 \\(w_i^j=(w_i,w_{i+1},\\ldots,w_{j-1},w_j)\\)。这类统计语言模型已被证明可用于许多涉及自然语言的技术应用，例如语音识别、语言翻译和信息检索。因此，统计语言模型的改进可能会对这些应用产生重大影响。在构建自然语言的统计模型时，可以利用词序以及词序列中时间上更接近的词在统计上具有更强依赖关系这一事实，显著降低这一建模问题的难度。因此，n-gram 模型会针对大量上下文中的每一种上下文——即最后 n−1 个词的"
+    },
+    {
+      "value": "\\(\\hat P(w_t\\mid w_1^{t-1})\\approx\\hat P(w_t\\mid w_{t-n+1}^{t-1})\\)",
+      "context": "多涉及自然语言的技术应用，例如语音识别、语言翻译和信息检索。因此，统计语言模型的改进可能会对这些应用产生重大影响。在构建自然语言的统计模型时，可以利用词序以及词序列中时间上更接近的词在统计上具有更强依赖关系这一事实，显著降低这一建模问题的难度。因此，n-gram 模型会针对大量上下文中的每一种上下文——即最后 n−1 个词的组合——构建下一个词的条件概率表：\\(\\hat P(w_t\\mid w_1^{t-1})\\approx\\hat P(w_t\\mid w_{t-n+1}^{t-1})\\)。我们只考虑那些实际出现在训练语料库中，或出现频率足够高的连续词组合。当一个由 n 个词构成、但未曾在训练语料库中出现的新组合出现时，会发生什么？我们不希望为这类情况赋予零概率，因为这类新组合很可能出现，而且上下文长度越大，它们出现得越频繁。一种简单的解决办法是考察使用较小上下文长度预测出的概率，回退三元模型（Katz, 1987）以及平滑（或插值）三元模型"
+    },
+    {
+      "value": "\\[\\hat P(Z_1=z_1,\\ldots,Z_n=z_n)=\\prod_i\\hat P(Z_i=z_i\\mid g_i(Z_{i-1}=z_{i-1},\\ldots,Z_1=z_1))\\]",
+      "context": "列表示）。</p><h3>1.2 与既有工作的关系</h3><p>使用神经网络对高维离散分布进行建模的思想，已经被证明可有效用于学习一组随机变量 Z<sub>1</sub>⋯Z<sub>n</sub> 的联合概率，其中每个变量可能具有不同的性质（Bengio and Bengio, 2000a,b）。在该模型中，联合概率被分解为条件概率的乘积：</p><p>\\[\\hat P(Z_1=z_1,\\ldots,Z_n=z_n)=\\prod_i\\hat P(Z_i=z_i\\mid g_i(Z_{i-1}=z_{i-1},\\ldots,Z_1=z_1))\\]</p><p>其中，g(.) 是由具有特殊从左到右架构的神经网络表示的函数；第 i 个输出块 g<sub>i</sub>() 计算用于表达 Z<sub>i</sub> 条件分布的参数，该分布以此前各个 Z 的取值为条件，而这些 Z 按某种任意顺序排列。在四个 UCI 数据集上的实验表明，与其他方法相比，这种方法表现非常出色（Bengio and Bengio"
+    },
+    {
+      "value": "\\[f(i,w_{t-1},\\ldots,w_{t-n+1})=g(i,C(w_{t-1}),\\ldots,C(w_{t-n+1}))\\]",
+      "context": " (C(w<sub>t−n+1</sub>), ···, C(w<sub>t−1</sub>)) 映射为 V 中下一个词 w<sub>t</sub> 的条件概率分布。g 的输出是一个向量，其第 i 个元素估计概率 P̂(w<sub>t</sub> = i | w<sub>1</sub><sup>t−1</sup>)，如图 1 所示。</li></ol><p>\\[f(i,w_{t-1},\\ldots,w_{t-n+1})=g(i,C(w_{t-1}),\\ldots,C(w_{t-n+1}))\\]</p><p>函数 f 是这两个映射（C 和 g）的复合，其中 C 在上下文的所有词之间共享。这两部分各自关联一些参数。</p><figure class=\"paper-source-figure\">\n  <img src=\"https://embedded.zhixu.invalid/7c96ee37cda7af7476e1850b296f258eac70"
+    },
+    {
+      "value": "\\[L=\\frac{1}{T}\\sum_t\\log f(w_t,w_{t-1},\\ldots,w_{t-n+1};\\theta)+R(\\theta)\\]",
+      "context": "输出概率。</blockquote><p>映射 C 的参数就是特征向量本身，它们由一个 |V| × m 的矩阵 C 表示，其中第 i 行是词 i 的特征向量 C(i)。函数 g 可以由前馈神经网络、循环神经网络或其他参数化函数实现，其参数为 ω。完整的参数集合为 θ = (C, ω)。训练通过寻找使训练语料库的惩罚对数似然最大化的 θ 来完成：</p><p>\\[L=\\frac{1}{T}\\sum_t\\log f(w_t,w_{t-1},\\ldots,w_{t-n+1};\\theta)+R(\\theta)\\]</p><p>其中 R(θ) 是正则化项。例如，在我们的实验中，R 是仅施加于神经网络权重和 C 矩阵、而不施加于偏置的权重衰减惩罚。<sup>3</sup></p><p>在上述模型中，自由参数的数量相对于词汇表中的词数 V 仅呈线性增长。它相对于阶数 n 也仅呈线性增长：如果引入更多的共享结构，例如使用时延神经网络、循环神经网络或二者的组合，则可以将该增长"
+    },
+    {
+      "value": "\\[\\hat P(w_t\\mid w_{t-1},\\ldots,w_{t-n+1})=\\frac{e^{y_{w_t}}}{\\sum_i e^{y_i}}\\]",
+      "context": "/p><p>在下文的大多数实验中，除了词特征映射之外，神经网络还包含一个隐藏层，并可选择性地包含从词特征到输出的直接连接。因此，实际上存在两个隐藏层：共享的词特征层 C，它不含非线性变换（因为这不会增添任何有用的能力）；以及普通的双曲正切隐藏层。更确切地说，该神经网络使用 softmax 输出层计算以下函数，从而保证所有概率均为正且总和为 1：</p><p>\\[\\hat P(w_t\\mid w_{t-1},\\ldots,w_{t-n+1})=\\frac{e^{y_{w_t}}}{\\sum_i e^{y_i}}\\]</p><p><sup>3</sup> 偏置（biases）是神经网络中的加性参数，例如下文公式 1 中的 b 和 d。</p>\n<p>对于每个输出词 i，其未归一化对数概率由参数 b、W、U、d 和 H 计算：</p>\n<p>\\[y=b+Wx+U\\tanh(d+Hx)\\tag{1}\\]</p>\n<p>双曲正切函数按元素应用；W 可以设为零（无直接连接）。词"
+    },
+    {
+      "value": "\\[y=b+Wx+U\\tanh(d+Hx)\\tag{1}\\]",
+      "context": "mid w_{t-1},\\ldots,w_{t-n+1})=\\frac{e^{y_{w_t}}}{\\sum_i e^{y_i}}\\]</p><p><sup>3</sup> 偏置（biases）是神经网络中的加性参数，例如下文公式 1 中的 b 和 d。</p>\n<p>对于每个输出词 i，其未归一化对数概率由参数 b、W、U、d 和 H 计算：</p>\n<p>\\[y=b+Wx+U\\tanh(d+Hx)\\tag{1}\\]</p>\n<p>双曲正切函数按元素应用；W 可以设为零（无直接连接）。词特征层激活向量为：</p>\n<p>\\[x=(C(w_{t-1}),C(w_{t-2}),\\ldots,C(w_{t-n+1}))\\]</p>\n<p>令 h 为隐藏单元数、m 为每个词的特征数。模型参数包括输出偏置 b、隐藏层偏置 d、隐藏层到输出层权重 U、词特征到输出层权重 W、隐藏层"
+    },
+    {
+      "value": "\\[x=(C(w_{t-1}),C(w_{t-2}),\\ldots,C(w_{t-n+1}))\\]",
+      "context": "p> 偏置（biases）是神经网络中的加性参数，例如下文公式 1 中的 b 和 d。</p>\n<p>对于每个输出词 i，其未归一化对数概率由参数 b、W、U、d 和 H 计算：</p>\n<p>\\[y=b+Wx+U\\tanh(d+Hx)\\tag{1}\\]</p>\n<p>双曲正切函数按元素应用；W 可以设为零（无直接连接）。词特征层激活向量为：</p>\n<p>\\[x=(C(w_{t-1}),C(w_{t-2}),\\ldots,C(w_{t-n+1}))\\]</p>\n<p>令 h 为隐藏单元数、m 为每个词的特征数。模型参数包括输出偏置 b、隐藏层偏置 d、隐藏层到输出层权重 U、词特征到输出层权重 W、隐藏层权重 H，以及词特征矩阵 C：</p>\n<p>\\[\\theta=(b,d,W,U,H,C)\\]</p>\n<p>自由参数总数为 \\(|V|(1+nm+h)+h(1+(n-1)m)\\)，主导项为 \\(|V|("
+    },
+    {
+      "value": "\\[\\theta=(b,d,W,U,H,C)\\]",
+      "context": "以设为零（无直接连接）。词特征层激活向量为：</p>\n<p>\\[x=(C(w_{t-1}),C(w_{t-2}),\\ldots,C(w_{t-n+1}))\\]</p>\n<p>令 h 为隐藏单元数、m 为每个词的特征数。模型参数包括输出偏置 b、隐藏层偏置 d、隐藏层到输出层权重 U、词特征到输出层权重 W、隐藏层权重 H，以及词特征矩阵 C：</p>\n<p>\\[\\theta=(b,d,W,U,H,C)\\]</p>\n<p>自由参数总数为 \\(|V|(1+nm+h)+h(1+(n-1)m)\\)，主导项为 \\(|V|(nm+h)\\)。若只对 W 和 H 而不对 C 施加权重衰减，理论上 W、H 可能趋近于零而 C 增大；实验中未观察到这种现象。</p>\n<p>在呈现训练语料库第 t 个词后，随机梯度上升执行：</p>\n<p>\\[\\theta\\leftarrow\\t"
+    },
+    {
+      "value": "\\(|V|(1+nm+h)+h(1+(n-1)m)\\)",
+      "context": "t-1}),C(w_{t-2}),\\ldots,C(w_{t-n+1}))\\]</p>\n<p>令 h 为隐藏单元数、m 为每个词的特征数。模型参数包括输出偏置 b、隐藏层偏置 d、隐藏层到输出层权重 U、词特征到输出层权重 W、隐藏层权重 H，以及词特征矩阵 C：</p>\n<p>\\[\\theta=(b,d,W,U,H,C)\\]</p>\n<p>自由参数总数为 \\(|V|(1+nm+h)+h(1+(n-1)m)\\)，主导项为 \\(|V|(nm+h)\\)。若只对 W 和 H 而不对 C 施加权重衰减，理论上 W、H 可能趋近于零而 C 增大；实验中未观察到这种现象。</p>\n<p>在呈现训练语料库第 t 个词后，随机梯度上升执行：</p>\n<p>\\[\\theta\\leftarrow\\theta+\\varepsilon\\frac{\\partial\\log\\hat P(w_"
+    },
+    {
+      "value": "\\(|V|(nm+h)\\)",
+      "context": "1}))\\]</p>\n<p>令 h 为隐藏单元数、m 为每个词的特征数。模型参数包括输出偏置 b、隐藏层偏置 d、隐藏层到输出层权重 U、词特征到输出层权重 W、隐藏层权重 H，以及词特征矩阵 C：</p>\n<p>\\[\\theta=(b,d,W,U,H,C)\\]</p>\n<p>自由参数总数为 \\(|V|(1+nm+h)+h(1+(n-1)m)\\)，主导项为 \\(|V|(nm+h)\\)。若只对 W 和 H 而不对 C 施加权重衰减，理论上 W、H 可能趋近于零而 C 增大；实验中未观察到这种现象。</p>\n<p>在呈现训练语料库第 t 个词后，随机梯度上升执行：</p>\n<p>\\[\\theta\\leftarrow\\theta+\\varepsilon\\frac{\\partial\\log\\hat P(w_t\\mid w_{t-1},\\ldot"
+    },
+    {
+      "value": "\\[\\theta\\leftarrow\\theta+\\varepsilon\\frac{\\partial\\log\\hat P(w_t\\mid w_{t-1},\\ldots,w_{t-n+1})}{\\partial\\theta}\\]",
+      "context": "heta=(b,d,W,U,H,C)\\]</p>\n<p>自由参数总数为 \\(|V|(1+nm+h)+h(1+(n-1)m)\\)，主导项为 \\(|V|(nm+h)\\)。若只对 W 和 H 而不对 C 施加权重衰减，理论上 W、H 可能趋近于零而 C 增大；实验中未观察到这种现象。</p>\n<p>在呈现训练语料库第 t 个词后，随机梯度上升执行：</p>\n<p>\\[\\theta\\leftarrow\\theta+\\varepsilon\\frac{\\partial\\log\\hat P(w_t\\mid w_{t-1},\\ldots,w_{t-n+1})}{\\partial\\theta}\\]</p>\n<p>其中 \\(\\varepsilon\\) 为学习率。每个样本之后，只需更新输入窗口中实际出现词的特征向量。</p>\n<h3>模型混合</h3>\n<p>实验中，将神经网络预测与插值三元模型组合可进一步改善性能。组合权重可以固定为 0.5、在验证集上用最大似然学习，或根据上下文频率条件化。</p><h2>3. 并行实现</h2><p>尽管参数数量具有"
+    },
+    {
+      "value": "\\(\\varepsilon\\)",
+      "context": "增大；实验中未观察到这种现象。</p>\n<p>在呈现训练语料库第 t 个词后，随机梯度上升执行：</p>\n<p>\\[\\theta\\leftarrow\\theta+\\varepsilon\\frac{\\partial\\log\\hat P(w_t\\mid w_{t-1},\\ldots,w_{t-n+1})}{\\partial\\theta}\\]</p>\n<p>其中 \\(\\varepsilon\\) 为学习率。每个样本之后，只需更新输入窗口中实际出现词的特征向量。</p>\n<h3>模型混合</h3>\n<p>实验中，将神经网络预测与插值三元模型组合可进一步改善性能。组合权重可以固定为 0.5、在验证集上用最大似然学习，或根据上下文频率条件化。</p><h2>3. 并行实现</h2><p>尽管参数数量具有良好的扩展性，即随输入窗口大小和词汇表大小线性增长，"
+    },
+    {
+      "value": "\\[\\frac{|V|(1+(n-1)m+h)}{|V|(1+(n-1)m+h)+h(1+(n-1)m)+(n-1)m}=99.7\\%\\]",
+      "context": "：词表大小为 |V| = 17,964，隐藏单元数为 h = 60，模型阶数为 n = 6，词特征数为 m = 100。处理单个训练样本所需的数值运算总数约为 |V|(1 + nm + h) + h(1 + nm) + nm（各项分别对应输出单元、隐藏单元和词的计算）。</p>\n<p>在本例中，计算输出单元加权和所需的计算量占总计算量的比例约为</p><p>\\[\\frac{|V|(1+(n-1)m+h)}{|V|(1+(n-1)m+h)+h(1+(n-1)m)+(n-1)m}=99.7\\%\\]</p><p>这一计算只是近似值，因为不同操作实际耗费的 CPU 时间并不相同，但它表明，对输出单元的计算进行并行化通常是有利的。所有 CPU 都会重复执行一小部分计算，但在这里所寻求的并行化规模（即几十个处理器）下，这不会影响总计算时间。如果隐藏单元数量很大，对其计算进行并行化也会变得有利，但我们没有在实验中研究这种方法。</p><p>这一策略是在一个由 "
+    },
+    {
+      "value": "\\(\\varepsilon_0=10^{-3}\\)",
+      "context": "同样是一个约含 100 万（963,071）个词的文本流。原始数据包含 148,721 个不同的词（包括标点符号）；通过仅保留最高频的词（并保留标点符号）、将大写字母映射为小写字母、将数值形式映射为特殊符号、将低频词映射为一个特殊符号以及将专有名词映射为另一个特殊符号，将词表大小缩减为 |V| = 17,964。</p><p>训练神经网络时，初始学习率设为 \\(\\varepsilon_0=10^{-3}\\)（在一个小型数据集上进行了若干次试验后确定），随后按照以下方案逐渐降低：\\(\\varepsilon_t=\\varepsilon_0/(1+rt)\\)，其中 t 表示已经执行的参数更新次数，r 是通过启发式方法选取的衰减因子，设为 \\(r=10^{-8}\\)。</p><h3>4.1 N-Gram 模型</h3><p>用于与神经网络比较的第一个基准是插值或平滑三"
+    },
+    {
+      "value": "\\(\\varepsilon_t=\\varepsilon_0/(1+rt)\\)",
+      "context": "保留最高频的词（并保留标点符号）、将大写字母映射为小写字母、将数值形式映射为特殊符号、将低频词映射为一个特殊符号以及将专有名词映射为另一个特殊符号，将词表大小缩减为 |V| = 17,964。</p><p>训练神经网络时，初始学习率设为 \\(\\varepsilon_0=10^{-3}\\)（在一个小型数据集上进行了若干次试验后确定），随后按照以下方案逐渐降低：\\(\\varepsilon_t=\\varepsilon_0/(1+rt)\\)，其中 t 表示已经执行的参数更新次数，r 是通过启发式方法选取的衰减因子，设为 \\(r=10^{-8}\\)。</p><h3>4.1 N-Gram 模型</h3><p>用于与神经网络比较的第一个基准是插值或平滑三元模型（Jelinek and Mercer, 1980）。令 q<sub>t</sub> = l(freq(w<sub>t−1</sub>, w<"
+    },
+    {
+      "value": "\\(r=10^{-8}\\)",
+      "context": "缩减为 |V| = 17,964。</p><p>训练神经网络时，初始学习率设为 \\(\\varepsilon_0=10^{-3}\\)（在一个小型数据集上进行了若干次试验后确定），随后按照以下方案逐渐降低：\\(\\varepsilon_t=\\varepsilon_0/(1+rt)\\)，其中 t 表示已经执行的参数更新次数，r 是通过启发式方法选取的衰减因子，设为 \\(r=10^{-8}\\)。</p><h3>4.1 N-Gram 模型</h3><p>用于与神经网络比较的第一个基准是插值或平滑三元模型（Jelinek and Mercer, 1980）。令 q<sub>t</sub> = l(freq(w<sub>t−1</sub>, w<sub>t−2</sub>)) 表示输入上下文 (w<sub>t−1</sub>, w<sub>t−2</s"
+    },
+    {
+      "value": "\\[\\hat P(w_t\\mid w_{t-1},w_{t-2})=\\alpha_0(q_t)p_0+\\alpha_1(q_t)p_1(w_t)+\\alpha_2(q_t)p_2(w_t\\mid w_{t-1})+\\alpha_3(q_t)p_3(w_t\\mid w_{t-1},w_{t-2})\\]",
+      "context": "模型（Jelinek and Mercer, 1980）。令 q<sub>t</sub> = l(freq(w<sub>t−1</sub>, w<sub>t−2</sub>)) 表示输入上下文 (w<sub>t−1</sub>, w<sub>t−2</sub>) 出现频率的离散化值。<sup>4</sup>于是，条件概率估计具有条件混合的形式：</p><p>\\[\\hat P(w_t\\mid w_{t-1},w_{t-2})=\\alpha_0(q_t)p_0+\\alpha_1(q_t)p_1(w_t)+\\alpha_2(q_t)p_2(w_t\\mid w_{t-1})+\\alpha_3(q_t)p_3(w_t\\mid w_{t-1},w_{t-2})\\]</p><p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i |"
+    },
+    {
+      "value": "\\[E(w_{t-n+1},\\ldots,w_t)=v^{\\mathsf T}\\tanh(d+Hx)+\\sum_{i=0}^{n-1}b_{w_{t-i}}\\]",
+      "context": "输出词之间的语义或句法相似性并未得到利用。在这里描述的变体中，输出词也由其特征向量表示。网络以一个词子序列（映射为各自的特征向量）作为输入，并输出一个能量函数 <em>E</em>；当这些词构成可能性较高的子序列时，<em>E</em> 较低，而当该子序列不太可能出现时，<em>E</em> 较高。</p><p>例如，网络输出如下“能量”函数：</p><p>\\[E(w_{t-n+1},\\ldots,w_t)=v^{\\mathsf T}\\tanh(d+Hx)+\\sum_{i=0}^{n-1}b_{w_{t-i}}\\]</p><p>其中，<em>b</em> 是偏置向量（对应于无条件概率），<em>d</em> 是隐藏单元偏置向量，<em>v</em> 是输出权重向量，<em>H</em> 是隐藏层权重矩阵。与前一个模型不同，输入词和输出词都会对 <em>x</em> 作出贡献：</p><p>\\[x=(C(w_t),C(w_{t-1}),C(w_{t-2}),\\ldots"
+    },
+    {
+      "value": "\\[x=(C(w_t),C(w_{t-1}),C(w_{t-2}),\\ldots,C(w_{t-n+1}))\\]",
+      "context": "tanh(d+Hx)+\\sum_{i=0}^{n-1}b_{w_{t-i}}\\]</p><p>其中，<em>b</em> 是偏置向量（对应于无条件概率），<em>d</em> 是隐藏单元偏置向量，<em>v</em> 是输出权重向量，<em>H</em> 是隐藏层权重矩阵。与前一个模型不同，输入词和输出词都会对 <em>x</em> 作出贡献：</p><p>\\[x=(C(w_t),C(w_{t-1}),C(w_{t-2}),\\ldots,C(w_{t-n+1}))\\]</p><p>能量函数 <em>E</em>(w<sub>t−n+1</sub>, …, w<sub>t</sub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</s"
+    },
+    {
+      "value": "\\[\\hat P(w_t\\mid w_{t-1},\\ldots,w_{t-n+1})=\\frac{e^{-E(w_{t-n+1},\\ldots,w_t)}}{\\sum_i e^{-E(w_{t-n+1},\\ldots,w_{t-1},i)}}\\]",
+      "context": "ub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>)，只需对 w<sub>t</sub> 的所有可能取值进行归一化（但代价较高），如下所示：</p><p>\\[\\hat P(w_t\\mid w_{t-1},\\ldots,w_{t-n+1})=\\frac{e^{-E(w_{t-n+1},\\ldots,w_t)}}{\\sum_i e^{-E(w_{t-n+1},\\ldots,w_{t-1},i)}}\\]</p><p>请注意，总计算量与前面介绍的架构相当；如果参数 <em>v</em> 按目标词（w<sub>t</sub>）的标识进行索引，参数数量也可以与前一架构保持一致。还应注意，经过上述 softmax 归一化后，仅有 b<sub>w<sub>t</sub></sub> 保留下来（对于 i &gt; 0，w<sub>t−i</sub> 的任何线性函数都会"
+    },
+    {
+      "value": "\\(w_{t-n+1}^{t-1}\\)",
+      "context": "采样的神经网络训练加速技术，可实现 100 倍的加速（Bengio and Senécal, 2003）。</p><h3>未登录词</h3><p>与前一种架构相比，这种架构可以自然处理未登录词，甚至为其分配概率。首先，用可能出现在相同上下文中的其他词特征向量的加权凸组合，估计新词的初始特征向量；权重与这些词的条件概率成正比。</p>\n<p>假设网络在上下文 \\(w_{t-n+1}^{t-1}\\) 中为 \\(i\\in V\\) 分配概率 \\(\\hat P(i\\mid w_{t-n+1}^{t-1})\\)，并观察到新词 \\(j\\notin V\\)，则：</p>\n<p>\\[C(j)\\leftarrow\\sum_{i\\in V}C(i)\\hat P(i\\mid w_{t-n+1}^{t-1})\\]</p>\n<p>随后可将 j 纳入词表 V，并对扩大的词表重新"
+    },
+    {
+      "value": "\\(i\\in V\\)",
+      "context": "的加速（Bengio and Senécal, 2003）。</p><h3>未登录词</h3><p>与前一种架构相比，这种架构可以自然处理未登录词，甚至为其分配概率。首先，用可能出现在相同上下文中的其他词特征向量的加权凸组合，估计新词的初始特征向量；权重与这些词的条件概率成正比。</p>\n<p>假设网络在上下文 \\(w_{t-n+1}^{t-1}\\) 中为 \\(i\\in V\\) 分配概率 \\(\\hat P(i\\mid w_{t-n+1}^{t-1})\\)，并观察到新词 \\(j\\notin V\\)，则：</p>\n<p>\\[C(j)\\leftarrow\\sum_{i\\in V}C(i)\\hat P(i\\mid w_{t-n+1}^{t-1})\\]</p>\n<p>随后可将 j 纳入词表 V，并对扩大的词表重新归一化。新得到的 C(j) "
+    },
+    {
+      "value": "\\(\\hat P(i\\mid w_{t-n+1}^{t-1})\\)",
+      "context": "enécal, 2003）。</p><h3>未登录词</h3><p>与前一种架构相比，这种架构可以自然处理未登录词，甚至为其分配概率。首先，用可能出现在相同上下文中的其他词特征向量的加权凸组合，估计新词的初始特征向量；权重与这些词的条件概率成正比。</p>\n<p>假设网络在上下文 \\(w_{t-n+1}^{t-1}\\) 中为 \\(i\\in V\\) 分配概率 \\(\\hat P(i\\mid w_{t-n+1}^{t-1})\\)，并观察到新词 \\(j\\notin V\\)，则：</p>\n<p>\\[C(j)\\leftarrow\\sum_{i\\in V}C(i)\\hat P(i\\mid w_{t-n+1}^{t-1})\\]</p>\n<p>随后可将 j 纳入词表 V，并对扩大的词表重新归一化。新得到的 C(j) 也可在预测其后续词时作为输入上下文特征使用。</p><h2>5.2 其他未来工"
+    },
+    {
+      "value": "\\(j\\notin V\\)",
+      "context": "比，这种架构可以自然处理未登录词，甚至为其分配概率。首先，用可能出现在相同上下文中的其他词特征向量的加权凸组合，估计新词的初始特征向量；权重与这些词的条件概率成正比。</p>\n<p>假设网络在上下文 \\(w_{t-n+1}^{t-1}\\) 中为 \\(i\\in V\\) 分配概率 \\(\\hat P(i\\mid w_{t-n+1}^{t-1})\\)，并观察到新词 \\(j\\notin V\\)，则：</p>\n<p>\\[C(j)\\leftarrow\\sum_{i\\in V}C(i)\\hat P(i\\mid w_{t-n+1}^{t-1})\\]</p>\n<p>随后可将 j 纳入词表 V，并对扩大的词表重新归一化。新得到的 C(j) 也可在预测其后续词时作为输入上下文特征使用。</p><h2>5.2 其他未来工作</h2><p>要继续推进这项工作，前方"
+    },
+    {
+      "value": "\\[C(j)\\leftarrow\\sum_{i\\in V}C(i)\\hat P(i\\mid w_{t-n+1}^{t-1})\\]",
+      "context": "率。首先，用可能出现在相同上下文中的其他词特征向量的加权凸组合，估计新词的初始特征向量；权重与这些词的条件概率成正比。</p>\n<p>假设网络在上下文 \\(w_{t-n+1}^{t-1}\\) 中为 \\(i\\in V\\) 分配概率 \\(\\hat P(i\\mid w_{t-n+1}^{t-1})\\)，并观察到新词 \\(j\\notin V\\)，则：</p>\n<p>\\[C(j)\\leftarrow\\sum_{i\\in V}C(i)\\hat P(i\\mid w_{t-n+1}^{t-1})\\]</p>\n<p>随后可将 j 纳入词表 V，并对扩大的词表重新归一化。新得到的 C(j) 也可在预测其后续词时作为输入上下文特征使用。</p><h2>5.2 其他未来工作</h2><p>要继续推进这项工作，前方仍有许多挑战。短期内，需要设计并评估加快训练和识别的方法。从更长远来看，除了本文利用的两种主要方式之外，还应引入更多的泛化方式。以下是我们计划探索的一"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "′",
+      "html": "<sup>′</sup>",
+      "context": "<p>本文中的许多运算采用矩阵记法：小写的 <em>v</em> 表示列向量，<em>v</em><sup>′</sup> 表示其转置，<em>A</em><sub>j</sub> 表示矩阵 <em>A</em> 的第 <em>j</em> 行，并且 <em>x</em>·<em>y</em> = <em>x</em><sup>′</sup><em>y</em>。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "j",
+      "html": "<sub>j</sub>",
+      "context": "<p>本文中的许多运算采用矩阵记法：小写的 <em>v</em> 表示列向量，<em>v</em><sup>′</sup> 表示其转置，<em>A</em><sub>j</sub> 表示矩阵 <em>A</em> 的第 <em>j</em> 行，并且 <em>x</em>·<em>y</em> = <em>x</em><sup>′</sup><em>y</em>。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "′",
+      "html": "<sup>′</sup>",
+      "context": "<p>本文中的许多运算采用矩阵记法：小写的 <em>v</em> 表示列向量，<em>v</em><sup>′</sup> 表示其转置，<em>A</em><sub>j</sub> 表示矩阵 <em>A</em> 的第 <em>j</em> 行，并且 <em>x</em>·<em>y</em> = <em>x</em><sup>′</sup><em>y</em>。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "m",
+      "html": "<sup>m</sup>",
+      "context": "<li>为词汇表中的每个词关联一个分布式词特征向量（即 <em>R</em><sup>m</sup> 中的实值向量）；</li>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>特征向量表示词的不同方面：每个词都与向量空间中的一个点相关联。特征数量（例如实验中的 <em>m</em> = 30、60 或 100）远小于词汇表的大小（例如 17,000）。概率函数表示为：在给定前面若干词的条件下，下一个词的条件概率之乘积（例如在实验中，使用多层神经网络根据前面的词预测下一个词）。该函数含有一些参数，可以通过迭代调整这些参数，使训练数据的对数似然或某个正则化准则最大化，例如加入权重衰减惩罚。<sup>2</sup> 与每个词相关联的特征向量是通过学习得到的，但也可以利用关于语义特征的先验知识对其进行初始化。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p><sup>1</sup> 不过，已有研究报告了最高取 <em>n</em> = 5 的 <em>n</em>-gram（即包含 4 个词的上下文）；但由于数据稀缺，大多数预测实际上使用的上下文要短得多。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p><sup>2</sup> 与岭回归类似，对参数的平方范数施加惩罚。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<p>使用神经网络对高维离散分布进行建模的思想，已经被证明可有效用于学习一组随机变量 Z<sub>1</sub>⋯Z<sub>n</sub> 的联合概率，其中每个变量可能具有不同的性质（Bengio and Bengio, 2000a,b）。在该模型中，联合概率被分解为条件概率的乘积：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "n",
+      "html": "<sub>n</sub>",
+      "context": "<p>使用神经网络对高维离散分布进行建模的思想，已经被证明可有效用于学习一组随机变量 Z<sub>1</sub>⋯Z<sub>n</sub> 的联合概率，其中每个变量可能具有不同的性质（Bengio and Bengio, 2000a,b）。在该模型中，联合概率被分解为条件概率的乘积：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>其中，g(.) 是由具有特殊从左到右架构的神经网络表示的函数；第 i 个输出块 g<sub>i</sub>() 计算用于表达 Z<sub>i</sub> 条件分布的参数，该分布以此前各个 Z 的取值为条件，而这些 Z 按某种任意顺序排列。在四个 UCI 数据集上的实验表明，与其他方法相比，这种方法表现非常出色（Bengio and Bengio, 2000a,b）。这里必须处理句子这样长度可变的数据，因此需要对上述方法进行调整。另一个重要区别在于，此处所有 Z<sub>i</sub>（第 i 个位置上的词）均指同一种类型的对象（词）。因此，本文提出的模型引入了跨时间的参数共享——即在不同时间使用相同的 g<sub>i</sub>——并且还在不同位置的输入词之间共享参数。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>其中，g(.) 是由具有特殊从左到右架构的神经网络表示的函数；第 i 个输出块 g<sub>i</sub>() 计算用于表达 Z<sub>i</sub> 条件分布的参数，该分布以此前各个 Z 的取值为条件，而这些 Z 按某种任意顺序排列。在四个 UCI 数据集上的实验表明，与其他方法相比，这种方法表现非常出色（Bengio and Bengio, 2000a,b）。这里必须处理句子这样长度可变的数据，因此需要对上述方法进行调整。另一个重要区别在于，此处所有 Z<sub>i</sub>（第 i 个位置上的词）均指同一种类型的对象（词）。因此，本文提出的模型引入了跨时间的参数共享——即在不同时间使用相同的 g<sub>i</sub>——并且还在不同位置的输入词之间共享参数。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>其中，g(.) 是由具有特殊从左到右架构的神经网络表示的函数；第 i 个输出块 g<sub>i</sub>() 计算用于表达 Z<sub>i</sub> 条件分布的参数，该分布以此前各个 Z 的取值为条件，而这些 Z 按某种任意顺序排列。在四个 UCI 数据集上的实验表明，与其他方法相比，这种方法表现非常出色（Bengio and Bengio, 2000a,b）。这里必须处理句子这样长度可变的数据，因此需要对上述方法进行调整。另一个重要区别在于，此处所有 Z<sub>i</sub>（第 i 个位置上的词）均指同一种类型的对象（词）。因此，本文提出的模型引入了跨时间的参数共享——即在不同时间使用相同的 g<sub>i</sub>——并且还在不同位置的输入词之间共享参数。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>其中，g(.) 是由具有特殊从左到右架构的神经网络表示的函数；第 i 个输出块 g<sub>i</sub>() 计算用于表达 Z<sub>i</sub> 条件分布的参数，该分布以此前各个 Z 的取值为条件，而这些 Z 按某种任意顺序排列。在四个 UCI 数据集上的实验表明，与其他方法相比，这种方法表现非常出色（Bengio and Bengio, 2000a,b）。这里必须处理句子这样长度可变的数据，因此需要对上述方法进行调整。另一个重要区别在于，此处所有 Z<sub>i</sub>（第 i 个位置上的词）均指同一种类型的对象（词）。因此，本文提出的模型引入了跨时间的参数共享——即在不同时间使用相同的 g<sub>i</sub>——并且还在不同位置的输入词之间共享参数。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "T",
+      "html": "<sub>T</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "t−1",
+      "html": "<sup>t−1</sup>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "t−1",
+      "html": "<sup>t−1</sup>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "t−1",
+      "html": "<sup>t−1</sup>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i=1",
+      "html": "<sub>i=1</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "|V|",
+      "html": "<sup>|V|</sup>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−1",
+      "html": "<sub>t−1</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<p>训练集是由词 w<sub>1</sub> ··· w<sub>T</sub> 构成的序列，其中 w<sub>t</sub> ∈ V，词汇表 V 是一个很大但有限的集合。目标是学习一个良好的模型 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>)，即使其在样本外数据上具有较高的似然。下文报告 1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值，也称为困惑度（perplexity）；它也等于平均负对数似然的指数。对模型的唯一约束是：对于 w<sub>1</sub><sup>t−1</sup> 的任意取值，∑<sub>i=1</sub><sup>|V|</sup> f(i, w<sub>t−1</sub>, ···, w<sub>t−n+1</sub>) = 1，且 f &gt; 0。将这些条件概率相乘，即可得到词序列联合概率的模型。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>我们将函数 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 分解为两部分：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<p>我们将函数 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 分解为两部分：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>我们将函数 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 分解为两部分：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<p>我们将函数 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 分解为两部分：</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "t−1",
+      "html": "<sup>t−1</sup>",
+      "context": "<p>我们将函数 f(w<sub>t</sub>, ···, w<sub>t−n+1</sub>) = P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 分解为两部分：</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "m",
+      "html": "<sup>m</sup>",
+      "context": "<li>一个映射 C，它将 V 中的任意元素 i 映射到实向量 C(i) ∈ R<sup>m</sup>。它表示与词汇表中每个词相关联的分布式特征向量。在实践中，C 由一个 |V| × m 的自由参数矩阵表示。</li>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<li>用 C 表达的词概率函数：函数 g 将上下文中词的特征向量输入序列 (C(w<sub>t−n+1</sub>), ···, C(w<sub>t−1</sub>)) 映射为 V 中下一个词 w<sub>t</sub> 的条件概率分布。g 的输出是一个向量，其第 i 个元素估计概率 P̂(w<sub>t</sub> = i | w<sub>1</sub><sup>t−1</sup>)，如图 1 所示。</li>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−1",
+      "html": "<sub>t−1</sub>",
+      "context": "<li>用 C 表达的词概率函数：函数 g 将上下文中词的特征向量输入序列 (C(w<sub>t−n+1</sub>), ···, C(w<sub>t−1</sub>)) 映射为 V 中下一个词 w<sub>t</sub> 的条件概率分布。g 的输出是一个向量，其第 i 个元素估计概率 P̂(w<sub>t</sub> = i | w<sub>1</sub><sup>t−1</sup>)，如图 1 所示。</li>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<li>用 C 表达的词概率函数：函数 g 将上下文中词的特征向量输入序列 (C(w<sub>t−n+1</sub>), ···, C(w<sub>t−1</sub>)) 映射为 V 中下一个词 w<sub>t</sub> 的条件概率分布。g 的输出是一个向量，其第 i 个元素估计概率 P̂(w<sub>t</sub> = i | w<sub>1</sub><sup>t−1</sup>)，如图 1 所示。</li>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<li>用 C 表达的词概率函数：函数 g 将上下文中词的特征向量输入序列 (C(w<sub>t−n+1</sub>), ···, C(w<sub>t−1</sub>)) 映射为 V 中下一个词 w<sub>t</sub> 的条件概率分布。g 的输出是一个向量，其第 i 个元素估计概率 P̂(w<sub>t</sub> = i | w<sub>1</sub><sup>t−1</sup>)，如图 1 所示。</li>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<li>用 C 表达的词概率函数：函数 g 将上下文中词的特征向量输入序列 (C(w<sub>t−n+1</sub>), ···, C(w<sub>t−1</sub>)) 映射为 V 中下一个词 w<sub>t</sub> 的条件概率分布。g 的输出是一个向量，其第 i 个元素估计概率 P̂(w<sub>t</sub> = i | w<sub>1</sub><sup>t−1</sup>)，如图 1 所示。</li>"
+    },
+    {
+      "tag": "SUP",
+      "value": "t−1",
+      "html": "<sup>t−1</sup>",
+      "context": "<li>用 C 表达的词概率函数：函数 g 将上下文中词的特征向量输入序列 (C(w<sub>t−n+1</sub>), ···, C(w<sub>t−1</sub>)) 映射为 V 中下一个词 w<sub>t</sub> 的条件概率分布。g 的输出是一个向量，其第 i 个元素估计概率 P̂(w<sub>t</sub> = i | w<sub>1</sub><sup>t−1</sup>)，如图 1 所示。</li>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>其中 R(θ) 是正则化项。例如，在我们的实验中，R 是仅施加于神经网络权重和 C 矩阵、而不施加于偏置的权重衰减惩罚。<sup>3</sup></p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p><sup>3</sup> 偏置（biases）是神经网络中的加性参数，例如下文公式 1 中的 b 和 d。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>尽管参数数量具有良好的扩展性，即随输入窗口大小和词汇表大小线性增长，但获得输出概率所需的计算量远大于 n-gram 模型。主要原因是，对于 n-gram 模型，获得某个特定的 P(w<sub>t</sub> | w<sub>t−1</sub>, ..., w<sub>t−n+1</sub>) 并不需要计算词汇表中所有词的概率，这是因为相对频率的线性组合能够方便地进行归一化（在模型训练时完成）。神经网络实现中的主要计算瓶颈是输出层激活值的计算。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−1",
+      "html": "<sub>t−1</sub>",
+      "context": "<p>尽管参数数量具有良好的扩展性，即随输入窗口大小和词汇表大小线性增长，但获得输出概率所需的计算量远大于 n-gram 模型。主要原因是，对于 n-gram 模型，获得某个特定的 P(w<sub>t</sub> | w<sub>t−1</sub>, ..., w<sub>t−n+1</sub>) 并不需要计算词汇表中所有词的概率，这是因为相对频率的线性组合能够方便地进行归一化（在模型训练时完成）。神经网络实现中的主要计算瓶颈是输出层激活值的计算。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<p>尽管参数数量具有良好的扩展性，即随输入窗口大小和词汇表大小线性增长，但获得输出概率所需的计算量远大于 n-gram 模型。主要原因是，对于 n-gram 模型，获得某个特定的 P(w<sub>t</sub> | w<sub>t−1</sub>, ..., w<sub>t−n+1</sub>) 并不需要计算词汇表中所有词的概率，这是因为相对频率的线性组合能够方便地进行归一化（在模型训练时完成）。神经网络实现中的主要计算瓶颈是输出层激活值的计算。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<p>这一策略是在一个由 1.2 GHz Athlon 处理器（32×2 个 CPU）组成的集群上实现的；处理器通过 Myrinet 网络（一种低延迟的千兆局域网）连接，并使用 MPI（Message Passing Interface，消息传递接口）库（Dongarra et al., 1995）实现并行化例程。下面概述该并行算法。对于单个样本 (w<sub>t−n+1</sub>, …, w<sub>t</sub>)，该算法由包含 M 个处理器的集群中的 CPU i 并行执行。CPU i（i 从 0 到 M−1）负责一块输出单元，该块从编号 start<sub>i</sub> = i×⌈|V|/M⌉ 开始，长度为 min(⌈|V|/M⌉, |V|−start<sub>i</sub>)。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>这一策略是在一个由 1.2 GHz Athlon 处理器（32×2 个 CPU）组成的集群上实现的；处理器通过 Myrinet 网络（一种低延迟的千兆局域网）连接，并使用 MPI（Message Passing Interface，消息传递接口）库（Dongarra et al., 1995）实现并行化例程。下面概述该并行算法。对于单个样本 (w<sub>t−n+1</sub>, …, w<sub>t</sub>)，该算法由包含 M 个处理器的集群中的 CPU i 并行执行。CPU i（i 从 0 到 M−1）负责一块输出单元，该块从编号 start<sub>i</sub> = i×⌈|V|/M⌉ 开始，长度为 min(⌈|V|/M⌉, |V|−start<sub>i</sub>)。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>这一策略是在一个由 1.2 GHz Athlon 处理器（32×2 个 CPU）组成的集群上实现的；处理器通过 Myrinet 网络（一种低延迟的千兆局域网）连接，并使用 MPI（Message Passing Interface，消息传递接口）库（Dongarra et al., 1995）实现并行化例程。下面概述该并行算法。对于单个样本 (w<sub>t−n+1</sub>, …, w<sub>t</sub>)，该算法由包含 M 个处理器的集群中的 CPU i 并行执行。CPU i（i 从 0 到 M−1）负责一块输出单元，该块从编号 start<sub>i</sub> = i×⌈|V|/M⌉ 开始，长度为 min(⌈|V|/M⌉, |V|−start<sub>i</sub>)。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>这一策略是在一个由 1.2 GHz Athlon 处理器（32×2 个 CPU）组成的集群上实现的；处理器通过 Myrinet 网络（一种低延迟的千兆局域网）连接，并使用 MPI（Message Passing Interface，消息传递接口）库（Dongarra et al., 1995）实现并行化例程。下面概述该并行算法。对于单个样本 (w<sub>t−n+1</sub>, …, w<sub>t</sub>)，该算法由包含 M 个处理器的集群中的 CPU i 并行执行。CPU i（i 从 0 到 M−1）负责一块输出单元，该块从编号 start<sub>i</sub> = i×⌈|V|/M⌉ 开始，长度为 min(⌈|V|/M⌉, |V|−start<sub>i</sub>)。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p><strong>(d)</strong> 计算 S = ∑<sub>i</sub>s<sub>i</sub>，并在各处理器之间共享。使用 MPI Allreduce 操作即可轻松完成；该操作能够高效地计算并共享这个总和。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p><strong>(d)</strong> 计算 S = ∑<sub>i</sub>s<sub>i</sub>，并在各处理器之间共享。使用 MPI Allreduce 操作即可轻松完成；该操作能够高效地计算并共享这个总和。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p><strong>(f)</strong> 更新对数似然。如果 w<sub>t</sub> 落在 CPU i（i&gt;0）所负责的块中，则 CPU i 将 p<sub>w_t</sub> 发送给 CPU 0。CPU 0 计算 L = log p<sub>w_t</sub>，并记录总对数似然。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "w_t",
+      "html": "<sub>w_t</sub>",
+      "context": "<p><strong>(f)</strong> 更新对数似然。如果 w<sub>t</sub> 落在 CPU i（i&gt;0）所负责的块中，则 CPU i 将 p<sub>w_t</sub> 发送给 CPU 0。CPU 0 计算 L = log p<sub>w_t</sub>，并记录总对数似然。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "w_t",
+      "html": "<sub>w_t</sub>",
+      "context": "<p><strong>(f)</strong> 更新对数似然。如果 w<sub>t</sub> 落在 CPU i（i&gt;0）所负责的块中，则 CPU i 将 p<sub>w_t</sub> 发送给 CPU 0。CPU 0 计算 L = log p<sub>w_t</sub>，并记录总对数似然。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "j",
+      "html": "<sub>j</sub>",
+      "context": "<p>前向阶段的指数运算可能出现数值问题：所有 p<sub>j</sub> 在数值上都可能为零，或者其中某个值可能大到无法计算其指数（上面的步骤 1(c)iii）。为避免这一问题，通常的做法是在 softmax 中求指数之前，先减去所有 y<sub>j</sub> 的最大值。因此，我们增加了一次额外的 Allreduce 操作，以便在计算 p<sub>j</sub> 中的指数之前，在 M 个处理器之间共享 y<sub>j</sub> 的最大值。令 q<sub>i</sub> 为第 i 块中 y<sub>j</sub> 的最大值。随后以协同方式计算总体最大值 Q = max<sub>i</sub> q<sub>i</sub>，并在 M 个处理器之间共享。之后按如下方式计算指数：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "j",
+      "html": "<sub>j</sub>",
+      "context": "<p>前向阶段的指数运算可能出现数值问题：所有 p<sub>j</sub> 在数值上都可能为零，或者其中某个值可能大到无法计算其指数（上面的步骤 1(c)iii）。为避免这一问题，通常的做法是在 softmax 中求指数之前，先减去所有 y<sub>j</sub> 的最大值。因此，我们增加了一次额外的 Allreduce 操作，以便在计算 p<sub>j</sub> 中的指数之前，在 M 个处理器之间共享 y<sub>j</sub> 的最大值。令 q<sub>i</sub> 为第 i 块中 y<sub>j</sub> 的最大值。随后以协同方式计算总体最大值 Q = max<sub>i</sub> q<sub>i</sub>，并在 M 个处理器之间共享。之后按如下方式计算指数：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "j",
+      "html": "<sub>j</sub>",
+      "context": "<p>前向阶段的指数运算可能出现数值问题：所有 p<sub>j</sub> 在数值上都可能为零，或者其中某个值可能大到无法计算其指数（上面的步骤 1(c)iii）。为避免这一问题，通常的做法是在 softmax 中求指数之前，先减去所有 y<sub>j</sub> 的最大值。因此，我们增加了一次额外的 Allreduce 操作，以便在计算 p<sub>j</sub> 中的指数之前，在 M 个处理器之间共享 y<sub>j</sub> 的最大值。令 q<sub>i</sub> 为第 i 块中 y<sub>j</sub> 的最大值。随后以协同方式计算总体最大值 Q = max<sub>i</sub> q<sub>i</sub>，并在 M 个处理器之间共享。之后按如下方式计算指数：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "j",
+      "html": "<sub>j</sub>",
+      "context": "<p>前向阶段的指数运算可能出现数值问题：所有 p<sub>j</sub> 在数值上都可能为零，或者其中某个值可能大到无法计算其指数（上面的步骤 1(c)iii）。为避免这一问题，通常的做法是在 softmax 中求指数之前，先减去所有 y<sub>j</sub> 的最大值。因此，我们增加了一次额外的 Allreduce 操作，以便在计算 p<sub>j</sub> 中的指数之前，在 M 个处理器之间共享 y<sub>j</sub> 的最大值。令 q<sub>i</sub> 为第 i 块中 y<sub>j</sub> 的最大值。随后以协同方式计算总体最大值 Q = max<sub>i</sub> q<sub>i</sub>，并在 M 个处理器之间共享。之后按如下方式计算指数：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>前向阶段的指数运算可能出现数值问题：所有 p<sub>j</sub> 在数值上都可能为零，或者其中某个值可能大到无法计算其指数（上面的步骤 1(c)iii）。为避免这一问题，通常的做法是在 softmax 中求指数之前，先减去所有 y<sub>j</sub> 的最大值。因此，我们增加了一次额外的 Allreduce 操作，以便在计算 p<sub>j</sub> 中的指数之前，在 M 个处理器之间共享 y<sub>j</sub> 的最大值。令 q<sub>i</sub> 为第 i 块中 y<sub>j</sub> 的最大值。随后以协同方式计算总体最大值 Q = max<sub>i</sub> q<sub>i</sub>，并在 M 个处理器之间共享。之后按如下方式计算指数：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "j",
+      "html": "<sub>j</sub>",
+      "context": "<p>前向阶段的指数运算可能出现数值问题：所有 p<sub>j</sub> 在数值上都可能为零，或者其中某个值可能大到无法计算其指数（上面的步骤 1(c)iii）。为避免这一问题，通常的做法是在 softmax 中求指数之前，先减去所有 y<sub>j</sub> 的最大值。因此，我们增加了一次额外的 Allreduce 操作，以便在计算 p<sub>j</sub> 中的指数之前，在 M 个处理器之间共享 y<sub>j</sub> 的最大值。令 q<sub>i</sub> 为第 i 块中 y<sub>j</sub> 的最大值。随后以协同方式计算总体最大值 Q = max<sub>i</sub> q<sub>i</sub>，并在 M 个处理器之间共享。之后按如下方式计算指数：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>前向阶段的指数运算可能出现数值问题：所有 p<sub>j</sub> 在数值上都可能为零，或者其中某个值可能大到无法计算其指数（上面的步骤 1(c)iii）。为避免这一问题，通常的做法是在 softmax 中求指数之前，先减去所有 y<sub>j</sub> 的最大值。因此，我们增加了一次额外的 Allreduce 操作，以便在计算 p<sub>j</sub> 中的指数之前，在 M 个处理器之间共享 y<sub>j</sub> 的最大值。令 q<sub>i</sub> 为第 i 块中 y<sub>j</sub> 的最大值。随后以协同方式计算总体最大值 Q = max<sub>i</sub> q<sub>i</sub>，并在 M 个处理器之间共享。之后按如下方式计算指数：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>前向阶段的指数运算可能出现数值问题：所有 p<sub>j</sub> 在数值上都可能为零，或者其中某个值可能大到无法计算其指数（上面的步骤 1(c)iii）。为避免这一问题，通常的做法是在 softmax 中求指数之前，先减去所有 y<sub>j</sub> 的最大值。因此，我们增加了一次额外的 Allreduce 操作，以便在计算 p<sub>j</sub> 中的指数之前，在 M 个处理器之间共享 y<sub>j</sub> 的最大值。令 q<sub>i</sub> 为第 i 块中 y<sub>j</sub> 的最大值。随后以协同方式计算总体最大值 Q = max<sub>i</sub> q<sub>i</sub>，并在 M 个处理器之间共享。之后按如下方式计算指数：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "j",
+      "html": "<sub>j</sub>",
+      "context": "<p>以此替代步骤 1(c)iii，从而保证至少有一个 p<sub>j</sub> 在数值上非零，并且指数函数的自变量最大值为 0（相应的最大指数值为 1）。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>用于与神经网络比较的第一个基准是插值或平滑三元模型（Jelinek and Mercer, 1980）。令 q<sub>t</sub> = l(freq(w<sub>t−1</sub>, w<sub>t−2</sub>)) 表示输入上下文 (w<sub>t−1</sub>, w<sub>t−2</sub>) 出现频率的离散化值。<sup>4</sup>于是，条件概率估计具有条件混合的形式：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−1",
+      "html": "<sub>t−1</sub>",
+      "context": "<p>用于与神经网络比较的第一个基准是插值或平滑三元模型（Jelinek and Mercer, 1980）。令 q<sub>t</sub> = l(freq(w<sub>t−1</sub>, w<sub>t−2</sub>)) 表示输入上下文 (w<sub>t−1</sub>, w<sub>t−2</sub>) 出现频率的离散化值。<sup>4</sup>于是，条件概率估计具有条件混合的形式：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−2",
+      "html": "<sub>t−2</sub>",
+      "context": "<p>用于与神经网络比较的第一个基准是插值或平滑三元模型（Jelinek and Mercer, 1980）。令 q<sub>t</sub> = l(freq(w<sub>t−1</sub>, w<sub>t−2</sub>)) 表示输入上下文 (w<sub>t−1</sub>, w<sub>t−2</sub>) 出现频率的离散化值。<sup>4</sup>于是，条件概率估计具有条件混合的形式：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−1",
+      "html": "<sub>t−1</sub>",
+      "context": "<p>用于与神经网络比较的第一个基准是插值或平滑三元模型（Jelinek and Mercer, 1980）。令 q<sub>t</sub> = l(freq(w<sub>t−1</sub>, w<sub>t−2</sub>)) 表示输入上下文 (w<sub>t−1</sub>, w<sub>t−2</sub>) 出现频率的离散化值。<sup>4</sup>于是，条件概率估计具有条件混合的形式：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−2",
+      "html": "<sub>t−2</sub>",
+      "context": "<p>用于与神经网络比较的第一个基准是插值或平滑三元模型（Jelinek and Mercer, 1980）。令 q<sub>t</sub> = l(freq(w<sub>t−1</sub>, w<sub>t−2</sub>)) 表示输入上下文 (w<sub>t−1</sub>, w<sub>t−2</sub>) 出现频率的离散化值。<sup>4</sup>于是，条件概率估计具有条件混合的形式：</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>用于与神经网络比较的第一个基准是插值或平滑三元模型（Jelinek and Mercer, 1980）。令 q<sub>t</sub> = l(freq(w<sub>t−1</sub>, w<sub>t−2</sub>)) 表示输入上下文 (w<sub>t−1</sub>, w<sub>t−2</sub>) 出现频率的离散化值。<sup>4</sup>于是，条件概率估计具有条件混合的形式：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "i",
+      "html": "<sub>i</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "0",
+      "html": "<sub>0</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "2",
+      "html": "<sub>2</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "3",
+      "html": "<sub>3</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−1",
+      "html": "<sub>t−1</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−2",
+      "html": "<sub>t−2</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "3",
+      "html": "<sub>3</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "2",
+      "html": "<sub>2</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "0",
+      "html": "<sub>0</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>其中条件权重 α<sub>i</sub>(q<sub>t</sub>) ≥ 0，∑<sub>i</sub> α<sub>i</sub>(q<sub>t</sub>) = 1。基础预测器如下：p<sub>0</sub> = 1/|V|；p<sub>1</sub>(i) 是一元模型（词 i 在训练集中的相对频率）；p<sub>2</sub>(i | j) 是二元模型（当前一个词为 j 时词 i 的相对频率）；p<sub>3</sub>(i | j, k) 是三元模型（前两个词为 j 和 k 时词 i 的相对频率）。其动机在于：当 (w<sub>t−1</sub>, w<sub>t−2</sub>) 的频率较高时，p<sub>3</sub> 最可靠；而当其频率较低时，较低阶的统计量 p<sub>2</sub>、p<sub>1</sub>，甚至 p<sub>0</sub> 更可靠。q<sub>t</sub> 的每个离散值（即上下文频率分箱）都有一组不同的混合权重 α。它们可以很容易地进行估计。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p><sup>4</sup> 我们使用 l(x) = ⌊−log((1 + x)/T)⌋，其中 freq(w<sub>t−1</sub>, w<sub>t−2</sub>) 是输入上下文的出现频率，T 是训练语料库的规模。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−1",
+      "html": "<sub>t−1</sub>",
+      "context": "<p><sup>4</sup> 我们使用 l(x) = ⌊−log((1 + x)/T)⌋，其中 freq(w<sub>t−1</sub>, w<sub>t−2</sub>) 是输入上下文的出现频率，T 是训练语料库的规模。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−2",
+      "html": "<sub>t−2</sub>",
+      "context": "<p><sup>4</sup> 我们使用 l(x) = ⌊−log((1 + x)/T)⌋，其中 freq(w<sub>t−1</sub>, w<sub>t−2</sub>) 是输入上下文的出现频率，T 是训练语料库的规模。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>下面给出了不同模型 P̂ 在测试集上的困惑度度量（1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值）。对于 Brown 语料库，随机梯度上升过程大约在 10 至 20 个 epoch 后达到表观收敛。在 AP News 语料库上，我们未能在验证集上观察到过拟合的迹象，这可能是因为我们只运行了 5 个 epoch（使用 40 个 CPU，历时超过 3 周）。我们采用了基于验证集的提前停止，但只有在 Brown 实验中才有必要使用。Brown 实验采用 10<sup>−4</sup> 的权重衰减惩罚，AP News 实验采用 10<sup>−5</sup> 的权重衰减；这些值通过少量试验并依据验证集困惑度选定。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "1",
+      "html": "<sub>1</sub>",
+      "context": "<p>下面给出了不同模型 P̂ 在测试集上的困惑度度量（1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值）。对于 Brown 语料库，随机梯度上升过程大约在 10 至 20 个 epoch 后达到表观收敛。在 AP News 语料库上，我们未能在验证集上观察到过拟合的迹象，这可能是因为我们只运行了 5 个 epoch（使用 40 个 CPU，历时超过 3 周）。我们采用了基于验证集的提前停止，但只有在 Brown 实验中才有必要使用。Brown 实验采用 10<sup>−4</sup> 的权重衰减惩罚，AP News 实验采用 10<sup>−5</sup> 的权重衰减；这些值通过少量试验并依据验证集困惑度选定。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "t−1",
+      "html": "<sup>t−1</sup>",
+      "context": "<p>下面给出了不同模型 P̂ 在测试集上的困惑度度量（1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值）。对于 Brown 语料库，随机梯度上升过程大约在 10 至 20 个 epoch 后达到表观收敛。在 AP News 语料库上，我们未能在验证集上观察到过拟合的迹象，这可能是因为我们只运行了 5 个 epoch（使用 40 个 CPU，历时超过 3 周）。我们采用了基于验证集的提前停止，但只有在 Brown 实验中才有必要使用。Brown 实验采用 10<sup>−4</sup> 的权重衰减惩罚，AP News 实验采用 10<sup>−5</sup> 的权重衰减；这些值通过少量试验并依据验证集困惑度选定。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "−4",
+      "html": "<sup>−4</sup>",
+      "context": "<p>下面给出了不同模型 P̂ 在测试集上的困惑度度量（1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值）。对于 Brown 语料库，随机梯度上升过程大约在 10 至 20 个 epoch 后达到表观收敛。在 AP News 语料库上，我们未能在验证集上观察到过拟合的迹象，这可能是因为我们只运行了 5 个 epoch（使用 40 个 CPU，历时超过 3 周）。我们采用了基于验证集的提前停止，但只有在 Brown 实验中才有必要使用。Brown 实验采用 10<sup>−4</sup> 的权重衰减惩罚，AP News 实验采用 10<sup>−5</sup> 的权重衰减；这些值通过少量试验并依据验证集困惑度选定。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "−5",
+      "html": "<sup>−5</sup>",
+      "context": "<p>下面给出了不同模型 P̂ 在测试集上的困惑度度量（1/P̂(w<sub>t</sub> | w<sub>1</sub><sup>t−1</sup>) 的几何平均值）。对于 Brown 语料库，随机梯度上升过程大约在 10 至 20 个 epoch 后达到表观收敛。在 AP News 语料库上，我们未能在验证集上观察到过拟合的迹象，这可能是因为我们只运行了 5 个 epoch（使用 40 个 CPU，历时超过 3 周）。我们采用了基于验证集的提前停止，但只有在 Brown 实验中才有必要使用。Brown 实验采用 10<sup>−4</sup> 的权重衰减惩罚，AP News 实验采用 10<sup>−5</sup> 的权重衰减；这些值通过少量试验并依据验证集困惑度选定。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<p>能量函数 <em>E</em>(w<sub>t−n+1</sub>, …, w<sub>t</sub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>)，只需对 w<sub>t</sub> 的所有可能取值进行归一化（但代价较高），如下所示：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>能量函数 <em>E</em>(w<sub>t−n+1</sub>, …, w<sub>t</sub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>)，只需对 w<sub>t</sub> 的所有可能取值进行归一化（但代价较高），如下所示：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<p>能量函数 <em>E</em>(w<sub>t−n+1</sub>, …, w<sub>t</sub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>)，只需对 w<sub>t</sub> 的所有可能取值进行归一化（但代价较高），如下所示：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>能量函数 <em>E</em>(w<sub>t−n+1</sub>, …, w<sub>t</sub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>)，只需对 w<sub>t</sub> 的所有可能取值进行归一化（但代价较高），如下所示：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>能量函数 <em>E</em>(w<sub>t−n+1</sub>, …, w<sub>t</sub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>)，只需对 w<sub>t</sub> 的所有可能取值进行归一化（但代价较高），如下所示：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−1",
+      "html": "<sub>t−1</sub>",
+      "context": "<p>能量函数 <em>E</em>(w<sub>t−n+1</sub>, …, w<sub>t</sub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>)，只需对 w<sub>t</sub> 的所有可能取值进行归一化（但代价较高），如下所示：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<p>能量函数 <em>E</em>(w<sub>t−n+1</sub>, …, w<sub>t</sub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>)，只需对 w<sub>t</sub> 的所有可能取值进行归一化（但代价较高），如下所示：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>能量函数 <em>E</em>(w<sub>t−n+1</sub>, …, w<sub>t</sub>) 可以解释为 (w<sub>t−n+1</sub>, …, w<sub>t</sub>) 联合出现的未归一化对数概率。为了得到条件概率 P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>)，只需对 w<sub>t</sub> 的所有可能取值进行归一化（但代价较高），如下所示：</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>请注意，总计算量与前面介绍的架构相当；如果参数 <em>v</em> 按目标词（w<sub>t</sub>）的标识进行索引，参数数量也可以与前一架构保持一致。还应注意，经过上述 softmax 归一化后，仅有 b<sub>w<sub>t</sub></sub> 保留下来（对于 i &gt; 0，w<sub>t−i</sub> 的任何线性函数都会被 softmax 归一化抵消）。与之前一样，可以通过对 log P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>) 进行随机梯度上升来调整模型参数，并采用相似的计算过程。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "wt",
+      "html": "<sub>w<sub>t</sub></sub>",
+      "context": "<p>请注意，总计算量与前面介绍的架构相当；如果参数 <em>v</em> 按目标词（w<sub>t</sub>）的标识进行索引，参数数量也可以与前一架构保持一致。还应注意，经过上述 softmax 归一化后，仅有 b<sub>w<sub>t</sub></sub> 保留下来（对于 i &gt; 0，w<sub>t−i</sub> 的任何线性函数都会被 softmax 归一化抵消）。与之前一样，可以通过对 log P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>) 进行随机梯度上升来调整模型参数，并采用相似的计算过程。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<sub>w<sub>t</sub></sub>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−i",
+      "html": "<sub>t−i</sub>",
+      "context": "<p>请注意，总计算量与前面介绍的架构相当；如果参数 <em>v</em> 按目标词（w<sub>t</sub>）的标识进行索引，参数数量也可以与前一架构保持一致。还应注意，经过上述 softmax 归一化后，仅有 b<sub>w<sub>t</sub></sub> 保留下来（对于 i &gt; 0，w<sub>t−i</sub> 的任何线性函数都会被 softmax 归一化抵消）。与之前一样，可以通过对 log P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>) 进行随机梯度上升来调整模型参数，并采用相似的计算过程。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t",
+      "html": "<sub>t</sub>",
+      "context": "<p>请注意，总计算量与前面介绍的架构相当；如果参数 <em>v</em> 按目标词（w<sub>t</sub>）的标识进行索引，参数数量也可以与前一架构保持一致。还应注意，经过上述 softmax 归一化后，仅有 b<sub>w<sub>t</sub></sub> 保留下来（对于 i &gt; 0，w<sub>t−i</sub> 的任何线性函数都会被 softmax 归一化抵消）。与之前一样，可以通过对 log P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>) 进行随机梯度上升来调整模型参数，并采用相似的计算过程。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−1",
+      "html": "<sub>t−1</sub>",
+      "context": "<p>请注意，总计算量与前面介绍的架构相当；如果参数 <em>v</em> 按目标词（w<sub>t</sub>）的标识进行索引，参数数量也可以与前一架构保持一致。还应注意，经过上述 softmax 归一化后，仅有 b<sub>w<sub>t</sub></sub> 保留下来（对于 i &gt; 0，w<sub>t−i</sub> 的任何线性函数都会被 softmax 归一化抵消）。与之前一样，可以通过对 log P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>) 进行随机梯度上升来调整模型参数，并采用相似的计算过程。</p>"
+    },
+    {
+      "tag": "SUB",
+      "value": "t−n+1",
+      "html": "<sub>t−n+1</sub>",
+      "context": "<p>请注意，总计算量与前面介绍的架构相当；如果参数 <em>v</em> 按目标词（w<sub>t</sub>）的标识进行索引，参数数量也可以与前一架构保持一致。还应注意，经过上述 softmax 归一化后，仅有 b<sub>w<sub>t</sub></sub> 保留下来（对于 i &gt; 0，w<sub>t−i</sub> 的任何线性函数都会被 softmax 归一化抵消）。与之前一样，可以通过对 log P̂(w<sub>t</sub> | w<sub>t−1</sub>, …, w<sub>t−n+1</sub>) 进行随机梯度上升来调整模型参数，并采用相似的计算过程。</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<p>在模型架构、计算效率以及先验知识的利用方面，可能还有许多工作可以用来改进该模型。未来研究的一项重要优先任务应当是改进加速技术<sup>5</sup>，并探索在不过多增加训练时间的情况下提高模型容量的方法（以处理包含数亿乃至更多词的语料库）。一种利用时间结构并扩大输入窗口、使其可能涵盖整个段落（同时不过多增加参数数量或计算时间）的简单思路，是使用时延神经网络，并且还可使用循环神经网络。</p>"
+    }
+  ],
+  "headings": [
+    "一种神经概率语言模型",
+    "摘要",
+    "1. 引言",
+    "1.1 使用分布式表示对抗维数灾难",
+    "1.2 与既有工作的关系",
+    "2. 神经模型",
+    "模型混合",
+    "3. 并行实现",
+    "3.1 数据并行处理",
+    "3.2 参数并行处理",
+    "处理器 i 对样本 t 的计算",
+    "1. 前向阶段",
+    "2. 反向传播／更新阶段，学习率为 ε",
+    "4. 实验结果",
+    "4.1 N-Gram 模型",
+    "4.2 结果",
+    "5. 扩展与未来工作",
+    "5.1 能量最小化网络",
+    "未登录词",
+    "5.2 其他未来工作",
+    "6. 结论",
+    "致谢",
+    "参考文献"
+  ],
+  "images": [
+    {
+      "src": "https://embedded.zhixu.invalid/7c96ee37cda7af7476e1850b296f258eac705b40f8fcb193f347f52802e5a7db.png",
+      "alt": "神经概率语言模型架构：词查找表、tanh 隐藏层和 softmax 输出层"
+    }
+  ]
+}

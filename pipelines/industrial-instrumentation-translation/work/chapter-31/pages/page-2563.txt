@@ -1,0 +1,47 @@
+2536                                              CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+31.5.2     Proportioning feedforward action
+Feedforward control works by directly modulating the manipulated variable in a control system
+according to changes sensed in the load(s). In order for feedforward to function optimally, it must
+adjust the manipulated variable in a manner that is proportionate to the need: no more, and no less.
+At this juncture it is appropriate to ask the question, “how do we know the amount of feedforward
+action that will be adequate for a process, and how do we adjust it if it is too much or too little?”
+    In processes where the feedforward control strategy attempts to achieve direct mass- or energy-
+balance, the question of adequate feedforward action is answered in the mathematics of measuring
+the incoming and outgoing flows. Consider the following mass-balance level control system where
+the combined sum of three inlet flows is routed to the setpoint of the exit flow control loop. In
+this diagram, the portions of the control strategy implemented as function blocks (algorithms in
+software) appear inside a yellow-colored bounded area, while all real physical instruments appear
+outside the yellow area:
+
+
+
+
+                                                                              FT
+
+                                         WA                                                A
+                              Σ
+                          Qtotal                     WB
+                                        FY                                    FT
+
+              Function blocks
+              inside controller
+                                         WC                                                B
+
+                           SP
+                                                                              FT
+                        Output                       Moto
+                                        LC            r                                    C
+               Σ
+                                             PV
+                     LY
+
+                                        LT
+                SP
+                                   PV
+                     FC
+                                                            Mixing agitator
+               Output
+
+
+                                         FT

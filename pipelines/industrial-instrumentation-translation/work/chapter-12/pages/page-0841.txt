@@ -1,0 +1,28 @@
+814                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+a human being reads sentences and paragraphs written in English. However, according to the IEC
+61131-3 standard, a PLC program must evaluate (read) all inputs (contacts) to a function before
+determining the status of a function’s output (coil or coils). In other words, the PLC does not make
+any decision on how to set the state of a coil until all contacts providing power to that coil have been
+read. Once a coil’s status has been written to memory, any contacts bearing the same tag name will
+update with that status on subsequent rungs in the program.
+    Step 5 in the previous sequence is particularly illustrative. When the human operator presses
+the “Stop” pushbutton, the input channel for IN switch Stop becomes activated, which “opens”
+the normally-closed virtual contact IN switch Stop. Upon the next scan of this program rung,
+the PLC evaluates all input contacts (IN switch Start, IN switch Stop, and OUT contactor)
+to check their status before deciding what status to write to the OUT contactor coil. Seeing
+that the IN switch Stop contact has been forced open by the activation of its respective discrete
+input channel, the PLC writes a “0” (or “False”) state to the OUT contactor coil. However, the
+OUT contactor feedback contact does not update until the next scan, which is why you still see it
+color-highlighted during step 5.
+
+    A potential problem with this system as it is designed is that the human operator loses control of
+the motor in the event of an “open” wiring failure in either pushbutton switch circuit. For instance,
+if a wire fell off a screw contact for the “Start” pushbutton switch circuit, the motor could not
+be started if it was already stopped. Similarly, if a wire fell off a screw contact for the “Stop”
+pushbutton switch circuit, the motor could not be stopped if it was already running. In either case,
+a broken wire connection acts the same as the pushbutton switch’s “normal” status, which is to
+keep the motor in its present state. In some applications, this failure mode would not be a severe
+problem. In many applications, though, it is quite dangerous to have a running motor that cannot
+be stopped. For this reason, it is customary to design motor start/stop systems a bit differently
+from what has been shown here.

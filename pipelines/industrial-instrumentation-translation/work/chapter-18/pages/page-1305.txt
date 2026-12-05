@@ -1,0 +1,31 @@
+1278                                                CHAPTER 18. INSTRUMENT CALIBRATION
+
+    Sadly, I have witnessed technicians attempt to use the LRV and URV settings in a manner
+not unlike the zero and span adjustments on an analog transmitter to correct errors such as these.
+While it may be possible to get an out-of-calibration transmitter to yield correct output current
+signal values over its calibrated range of input values by skewing the LRV and URV settings, it
+defeats the purpose of having separate “trim” and “range” settings inside the transmitter. Also, it
+causes confusion if ever the control system connected to the transmitter interrogates process variable
+values digitally rather than interpreting it via the 4-20 mA loop current signal. Finally, “calibrating”
+a transmitter by programming it with skewed LRV/URV settings corrupts the accuracy of any
+intentionally nonlinear functions such as square-root characterization (used for flow measurement
+applications) or strapping tables (used for liquid level measurement applications in vessels where
+the cross-sectional area varies with liquid height).
+    Once digital trims have been performed on both input and output converters, of course, the
+technician is free to re-range the microprocessor as many times as desired without re-calibration.
+This capability is particularly useful when re-ranging is desired for special conditions, such as process
+start-up and shut-down when certain process variables drift into uncommon regions. An instrument
+technician may use a hand-held HART communicator device to re-set the LRV and URV range
+values to whatever new values are desired by operations staff without having to re-check calibration
+by applying known physical stimuli to the instrument. So long as the ADC and DAC trims are
+both correct, the overall accuracy of the instrument will still be good with the new range. With
+analog instruments, the only way to switch to a different measurement range was to change the
+zero and span adjustments, which necessitated the re-application of physical stimuli to the device
+(a full re-calibration). Here and here alone we see where calibration is not necessary for a smart
+instrument. If overall measurement accuracy must be verified, however, there is no substitute for
+an actual physical calibration, and this entails both ADC and DAC “trim” procedures for a smart
+instrument.
+
+   Completely digital (“Fieldbus”) transmitters are similar to “smart” analog-output transmitters
+with respect to distinct trim and range adjustments. For an explanation of calibration and ranging
+on FOUNDATION Fieldbus transmitters, refer to section 16.5.3 beginning on page 1194.

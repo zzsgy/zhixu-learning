@@ -1,0 +1,23 @@
+830                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    Similar to an “up” counter, the on-delay timer’s elapsed time (ET) value increments once per
+second until the preset time (PT) is reached, at which time its output (Q) activates. In this program,
+the preset time value is 10 seconds, which means the Q output will not activate until the “Start”
+switch has been depressed for 10 seconds. The alarm siren output, which is not activated by the
+timer, energizes immediately when the “Start” pushbutton is pressed.
+    An important detail regarding this particular timer’s operation is that it be non-retentive. This
+means the timer instruction should not retain its elapsed time value when the input is de-activated.
+Instead, the elapsed time value should reset back to zero every time the input de-activates. This
+ensures the timer resets itself when the operator releases the “Start” pushbutton. A retentive on-
+delay timer, by contrast, maintains its elapsed time value even when the input is de-activated. This
+makes it useful for keeping “running total” times for some event.
+    Most PLCs provide retentive and non-retentive versions of on-delay timer instructions, such
+that the programmer may choose the proper form of on-delay timer for any particular application.
+The IEC 61131-3 programming standard, however, addresses the issue of retentive versus non-
+retentive timers a bit differently. According to the IEC 61131-3 standard, a timer instruction may
+be specified with an additional enable input (EN) that causes the timer instruction to behave non-
+retentively when activated, and retentively when de-activated. The general concept of the enable
+(EN) input is that the instruction behaves “normally” so long as the enable input is active (in this
+case, non-retentive timing action is considered “normal” according to the IEC 61131-3 standard),
+but the instruction “freezes” all execution whenever the enable input de-activates. This “freezing” of
+operation has the effect of retaining the current time (CT) value even if the input signal de-activates.

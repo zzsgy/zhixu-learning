@@ -1,0 +1,40 @@
+806                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+the ability to color-highlight those virtual “components” in the virtual “circuit” ready to “conduct”
+virtual “power.” In this particular editor, the color used to indicate “conduction” is light blue.
+Another form of status indication seen in this PLC program is the values of certain variables in the
+PLC’s memory, shown in red text.
+    For example, you can see coil T2 energized at the upper-right corner of the screen (filled with light
+blue coloring), while coil T3 is not. Correspondingly, each normally-open T2 contact appears colored,
+indicating its “closed” status, while each normally-closed T2 contact is uncolored. By contrast, each
+normally-open T3 contact is uncolored (since coil T3 is unpowered) while each normally-closed T3
+contact is shown colored to indicate its conductive status. Likewise, the current count values of
+timers T2 and T3 are shown as 193 and 0, respectively. The output value of the math instruction
+box happens to be 2400, also shown in red text.
+    Color-highlighting of Ladder Diagram components only works, of course, when the computer
+running the program editing software is connected to the PLC and the PLC is in the “run” mode
+(and the “show status” feature of the editing software is enabled). Otherwise, the Ladder Diagram is
+nothing more than black symbols on a white background. Not only is status highlighting very useful
+in de-bugging PLC programs, but it also serves an invaluable diagnostic purpose when a technician
+analyzes a PLC program to check the status of real-world input and output devices connected to the
+PLC. This is especially true when the program’s status is viewed remotely over a computer network,
+allowing maintenance staff to investigate system problems without even being near the PLC!
+
+12.4.1     Contacts and coils
+The most elementary objects in Ladder Diagram programming are contacts and coils, intended
+to mimic the contacts and coils of electromechanical relays. Contacts and coils are discrete
+programming elements, dealing with Boolean (1 and 0; on and off; true and false) variable states.
+Each contact in a Ladder Diagram PLC program represents the reading of a single bit in memory,
+while each coil represents the writing of a single bit in memory.
+    Discrete input signals to the PLC from real-world switches are read by a Ladder Diagram program
+by contacts referenced to those input channels. In legacy PLC systems, each discrete input channel
+has a specific address which must be applied to the contact(s) within that program. In modern PLC
+systems, each discrete input channel has a tag name created by the programmer which is applied to
+the contact(s) within the program. Similarly, discrete output channels – referenced by coil symbols
+in the Ladder Diagram – must also bear some form of address or tag name label.
+    To illustrate, we will imagine the construction and programming of a redundant flame-sensing
+system to monitor the status of a burner flame using three sensors. The purpose of this system will
+be to indicate a “lit” burner if at least two out of the three sensors indicate flame. If only one sensor
+indicates flame (or if no sensors indicate flame), the system will declare the burner to be un-lit. The
+burner’s status will be visibly indicated by a lamp that human operators can readily see inside the
+control room area.

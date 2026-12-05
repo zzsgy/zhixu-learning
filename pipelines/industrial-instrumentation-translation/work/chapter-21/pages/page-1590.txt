@@ -1,0 +1,23 @@
+21.4. THERMOCOUPLES                                                                            1563
+
+    The following photograph shows the display of a modern thermocouple calibration device (a
+Fluke model 744 documenting process calibrator) being used to generate a thermocouple signal. In
+this particular example, the thermocouple type is set to type “S” (Platinum-Rhodium/Platinum)
+at a temperature of 2650 degrees Fahrenheit:
+
+
+
+
+    The ITS-90 thermocouple standard declares a millivoltage signal value of 15.032 mV for a type
+S thermocouple junction at 2650 degrees F (with a reference junction temperature of 32 degrees
+F). Note how the calibrator does not output 15.032 mV even though the simulated temperature
+has been set to 2650 degrees F. Instead, it outputs 14.910 mV, which is 0.122 mV less than 15.032
+mV. This offset of 0.122 mV corresponds to the calibrator’s local temperature of 70.8 degrees F
+(according to the ITS-90 standard for type S thermocouples).
+    When the calibrator’s 14.910 mV signal reaches the thermocouple instrument being calibrated
+(be it an indicator, transmitter, or even a controller equipped with a type S thermocouple input),
+the instrument’s own internal reference junction compensation will add 0.122 mV to the received
+signal of 14.910 mV, “thinking” it needs to compensate for a real reference junction. The result
+will be a perceived measurement junction signal of 15.032 mV, which is exactly what we want the
+instrument to “think” it sees if our goal is to simulate connection to a real type S thermocouple at
+a temperature of 2650 degrees F.

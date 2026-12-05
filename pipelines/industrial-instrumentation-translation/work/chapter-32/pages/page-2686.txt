@@ -1,0 +1,44 @@
+32.4. HIGH-RELIABILITY SYSTEMS                                                                    2659
+
+    One may construct a watchdog timer circuit using a pair of solid-state timing relays connected
+to the pulse output channel of the microprocessor device:
+
+
+                                             On-delay timer
+                                                                                    Circuit opens
+                                                                                    in a detected
+                                                                                   fault condition
+
+
+
+
+   Microprocessor
+       device                                Off-delay timer
+          Pulse out
+
+
+
+
+               Gnd
+
+
+
+    Both the on-delay and off-delay timers receive the same pulse signal from the microprocessor,
+their inputs connected directly in parallel with the microprocessor’s pulse output. The off-delay
+timer immediately actuates upon receiving a “high” signal, and begins to time when the pulse signal
+goes “low.” The on-delay timer begins to time during a “high” signal, but immediately de-actuates
+whenever the pulse signal goes “low.” So long as the time settings for the on-delay and off-delay timer
+relays are greater than the “high” and “low” durations of the watchdog pulse signal, respectively,
+neither relay contact will open as long as the pulse signal continues in its regular pattern.
+    When the microprocessor is behaving normally, outputting a regular watchdog pulse signal, the
+off-delay timer’s contact will hold in a closed state because it keeps getting energized with each
+“high” signal and never has enough time to drop out during each “low” signal. Likewise, the on-
+delay timer’s contact will remain in its normally closed state because it never has enough time to
+pick up during each “high” signal before being de-actuated with each “low” signal. Both timing
+relay contacts will be in a closed state when all is well.
+    However, if the microprocessor’s pulse output signal happens to freeze in the “low” state (or
+skip a “high” pulse), the off-delay timer will de-actuate, opening its contact and signaling a fault.
+Conversely, if the microprocessor’s pulse signal happens to freeze in the “high” state (or skip a “low”
+pulse), the on-delay timer will actuate, opening its contact and signaling a fault. Either timing relay
+opening its contact signals an interruption or cessation of the watchdog pulse signal, indicating a
+serious microprocessor fault.

@@ -1,0 +1,63 @@
+2476                             CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+   Integral and derivative actions, however, introduce phase shift between the PV waveform and
+the output waveform. The direction of phase shift will reveal which time-based action (either I or
+D) dominates the controller’s response and is therefore most likely the cause of oscillation.
+   For example, the following trend graph shows the PV and output signals for a loop controller
+with integral-dominant response. Both direct- and reverse-acting versions are shown:
+
+
+                    Integral-dominant, direct action                                          Integral-dominant, reverse action
+     100                                                                        100
+     95                                                                         95
+     90                                                                         90
+     85                                                                         85
+     80                                                                         80
+     75
+           PV                                                                   75
+                                                                                      PV
+     70                                                                         70
+     65                                                                         65
+     60                                                                         60
+     55    SP                                                                   55    SP
+ %                                            90o                           %                                         90o
+     50                                     lagging                             50                                  lagging
+     45                                                                         45
+     40                                                                         40
+     35         Output                                                          35
+                                                                                           Output
+     30                                                                         30
+     25                                                                         25             Positive peaks of PV would be perfectly in-phase with
+                   Positive peaks would be perfectly in-phase for a
+     20                                                                         20             negative peaks of Output for a reverse-acting,
+                   direct-acting, proportional-only controller; therefore
+     15                                                                         15             proportional-only controller; therefore we concentrate
+                   we concentrate on the phase shift between the
+     10                                                                         10             on the phase shift between opposite peaks of PV and
+                   same peaks of PV and Output to determine shift
+      5                                                                          5             Output to determine shift.
+      0                                                                          0
+
+                                      Time                                                                    Time
+
+
+    Here, the output waveform is phase-shifted 90o behind (lagging) the PV waveform compared
+to what it would be by proportional action alone. This −90o phase shift is most difficult to see
+for reverse-acting controllers, since the natural 180o phase shift caused by reverse action makes the
+additional −90o shift look like a +90o shift (i.e. a −270o shift). One method I use for discerning the
+direction of phase shift for reverse acting controllers is to imagine what the output waveform would
+look like for a proportional-only controller, and compare to that. Another method is to perform a
+“thought experiment” looking at the PV waveform, noting the velocity of the controller’s output
+at points of maximum error (when integral action would be expected to move the output signal
+fastest). In the previous example of an integral-dominant reverse-acting controller, we see that the
+output signal is indeed descending at its most rapid pace when the PV is highest above setpoint
+(greatest positive error), which is exactly what we would expect reverse-acting integration to do.
+    Mathematically, this makes sense as well. Integration of a sine function results in a negative
+cosine waveform:
+                                                     Z
+                                           − cos t = sin t dt
+
+     Another way of stating this is to say integration always adds a −90o phase shift:
+                                                       Z
+                                                  o
+                                        sin(t − 90 ) = sin t dt

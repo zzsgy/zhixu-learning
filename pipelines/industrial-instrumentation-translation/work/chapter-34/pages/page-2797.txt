@@ -1,0 +1,32 @@
+2770                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+    Here we see the power and utility of working a problem “backwards”: it reveals to us the reason
+why things are the way they are. Without this understanding, problem-solving is nothing more than
+rote recall of algorithms, and limited in application. Any problem becomes simpler to solve once we
+fully understand its rationale.
+
+    Once we realize the purpose for reversals in a Manchester waveform, it becomes obvious to see
+that these reversals always fall between the bit transitions, and thus are always out of step with the
+frequency of the bits. Those edge transitions representing real data bits must always fall along a
+regular timed interval, with reversals being “half-steps” in between those intervals. We need only
+to look for the widest-spaced intervals in a Manchester waveform to distinguish those pulse edges
+representing real data bits, and then we know to ignore any pulse edges out of step with them.
+    Returning to our sample problem, where we were given a Manchester waveform and asked to
+decode it:
+
+
+
+
+   First, we identify the real data bit edges by widest spacing:
+
+
+
+
+                                  Data bit frequency (spacing)
+   Now that we know which pulse edges represent bits, we may ignore those that do not (the
+reversals), and decode the waveform:
+
+
+
+
+                 0     1      0      0    1      1     0     0      0     1      0

@@ -1,0 +1,47 @@
+12.3. LOGIC PROGRAMMING                                                                                            795
+
+    If the process vessel experiences a high pressure (> 270 PSI), the pressure switch will actuate,
+closing its normally-open contact. This will energize input X4 on the PLC, which will “close” the
+virtual contact X4 in the ladder program. This sends virtual power to the virtual “coil” Y5, which
+in turn latches itself on through virtual contact Y59 and also energizes the real discrete output Y5
+to energize the warning lamp:
+
+
+                                                  120 VAC "line" power
+                                                     L1                      L2
+
+
+         Alarm reset pushbutton                                                                  High pressure
+                                               X1                                 Y1              alarm lamp
+                                                       L1                   L2
+           (NO contacts)                       X2                                 Y2
+                     Trip point = 270 PSI      X3                                 Y3
+                       Com    NC    NO
+                                               X4             PLC                 Y4
+                    Pressure switch
+                                               X5                                 Y5
+                                               X6                                 Y6
+                                                             Programming
+  Impulse tube connects                      Common                         Source
+    to process vessel                                           port
+
+
+    > 270 PSI
+
+
+                                                  X4                   X1         Y5
+                                                                                            Personal
+                                                                                            computer
+                                                  Y5                                        display
+                                                                                           (Ladder Diagram program)
+
+
+
+
+   9 It is worth noting the legitimacy of referencing virtual contacts to output bits (e.g. contact Y5), and not just to
+
+input bits. A “virtual contact” inside a PLC program is nothing more than an instruction to the PLC’s processor
+to read the status of a bit in memory. It matters not whether that bit is associated with a physical input channel,
+a physical output channel, or some abstract bit in the PLC’s memory. It would, however, be wrong to associate
+a virtual coil with an input bit, as coil instructions write bit values to memory, and input bits are supposed to be
+controlled solely by the energization states of their physical input channels.

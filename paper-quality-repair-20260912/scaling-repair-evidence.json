@@ -1,0 +1,1540 @@
+{
+  "source": "https://arxiv.org/html/2512.08296v3",
+  "sourceStructure": {
+    "imageCount": 23,
+    "uniqueImageCount": 14,
+    "tableCount": 16,
+    "headingCount": 81,
+    "formulaCount": 630,
+    "semanticSubscriptCount": 0,
+    "semanticSuperscriptCount": 24,
+    "declaredFigureCount": 22,
+    "figureCaptionCount": 22,
+    "imageFigureCount": 8,
+    "tableFigureCount": 16,
+    "emptyFigureCount": 0,
+    "sourceKind": "arxiv-html",
+    "contentScope": "fulltext",
+    "structureFidelity": "complete"
+  },
+  "translationStructure": {
+    "imageCount": 23,
+    "uniqueImageCount": 14,
+    "tableCount": 16,
+    "headingCount": 89,
+    "formulaCount": 633,
+    "semanticSubscriptCount": 0,
+    "semanticSuperscriptCount": 36,
+    "declaredFigureCount": 22,
+    "figureCaptionCount": 22,
+    "imageFigureCount": 8,
+    "tableFigureCount": 16,
+    "emptyFigureCount": 0
+  },
+  "structureValidation": {
+    "fidelity": "complete",
+    "message": "图片、公式、表格和章节结构已通过完整性校验。",
+    "translation": {
+      "imageCount": 23,
+      "uniqueImageCount": 14,
+      "tableCount": 16,
+      "headingCount": 89,
+      "formulaCount": 633,
+      "semanticSubscriptCount": 0,
+      "semanticSuperscriptCount": 36,
+      "declaredFigureCount": 22,
+      "figureCaptionCount": 22,
+      "imageFigureCount": 8,
+      "tableFigureCount": 16,
+      "emptyFigureCount": 0
+    },
+    "missing": []
+  },
+  "figures": [
+    {
+      "figure": 1,
+      "images": [
+        "https://arxiv.org/html/2512.08296v3/agent-scaling_main_v7.png"
+      ],
+      "caption": "图 1|不同模型智能水平与系统拓扑下的智能体规模扩展。在五种智能体架构下,三个 LLM 系列(OpenAI、Google 和 Anthropic)在六个智能体基准上的平均性能(%)均随模型智能指数(Intelligence Index,见附录 A)的提高而持续改善。单智能体系统(SAS)作为参考轨迹,而多智能体系统(MAS)的各变体(集中式、去中心化式、独立式和混合式)呈现出不同的规模扩展行为(架构比较见表 2)。图中标注的所有百分比变化,均表示在相同智能指数下,性能最佳的 MAS 变体相对于 SAS 基线的性能相对变化。"
+    },
+    {
+      "figure": 2,
+      "images": [
+        "https://arxiv.org/html/2512.08296v3/boxplots_v4.png"
+      ],
+      "caption": "图 2|智能体系统在六个智能体基准上的性能比较揭示了高度依赖任务的规模扩展动态。箱线图展示了性能分布(0–100%)。百分比标注表示相对于 SAS 基线的相对提升或下降:\\((\\text{mean}_{\\text{MAS}}-\\text{mean}_{\\text{SAS}})/\\text{mean}_{\\text{SAS}}\\times 100\\%\\)。SAS 作为参考基线(不标注百分比)。(a) BrowseComp-Plus 的结果呈现两极分化:独立式智能体相对于 SAS 的性能出现灾难性下降(-35%),而更有组织的协调则取得了适度提升。(b) Finance Agent 展现出最显著的多智能体收益,所有 MAS 架构均大幅优于 SAS(从 +57% 到 +80.8%)。(c) PlanCraft 在所有 MAS 变体中均出现性能下降(从 -70% 到 -39%)。(d) Workbench 的变化幅度较小(从 -11% 到 +6%)。(e) SWE-bench Verified 在所有 MAS 架构中均出现轻微下降(从 -15% 到 -2%),这与大多数模型较高的单智能体基线(>45%)相一致。(f) Terminal-Bench 的结果有好有坏:独立式架构取得小幅提升(+2%),而中心化式架构则出现下降(-19%),反映出在工具数量较少(2 种工具)的情况下,协调开销较难获得合理回报。"
+    },
+    {
+      "figure": 3,
+      "images": [
+        "https://arxiv.org/html/2512.08296v3/cost_performance.png"
+      ],
+      "caption": "图 3|不同模型家族与架构之间的成本—性能权衡。数据来自 BrowseComp-Plus、Finance Agent、PlanCraft 和 Workbench(180 种具有完整成本跟踪记录的配置;SWE-bench Verified 和 Terminal-Bench 使用基于 Docker 的评估,其成本结构有所不同)。本图对三个大语言模型(LLM)家族中的单智能体架构与多智能体架构进行了比较分析;多智能体架构包括独立式、去中心化式、中心化式和混合式。每个点表示平均智能体性能(%)与每次实验的归一化成本(美元)之间的关系,水平和垂直误差条分别表示成本和性能的均值标准误(SEM)。最优协调模式因模型家族而异:OpenAI 模型在中心化和混合式多智能体系统(MAS)配置下表现出稳定的性能提升,尽管成本更高,这表明其通信对齐能力更强;Google 模型的 MAS 改进幅度有限,但呈现出明显的效率平台期,说明轻量级协调下存在收益递减;Anthropic 模型则表现出更高的方差,且 MAS 偶尔表现不佳,反映出其对协调开销的敏感性。这些跨家族差异意味着,多智能体协调的有效性取决于各模型家族内在的通信带宽与推理对齐能力。总体而言,这些结果确立了一项依赖于模型家族的扩展原则,将协调结构、经济效率与涌现性能联系起来。"
+    },
+    {
+      "figure": 4,
+      "images": [
+        "https://arxiv.org/html/2512.08296v3/heterogeneous.svg"
+      ],
+      "caption": "图 4 | 智能体异质性对多智能体性能的影响。在 BrowseComp-Plus 基准上,比较三个 LLM 家族的集中式(协调器—子智能体)与去中心化(同伴辩论并投票)多智能体架构的性能。高能力模型包括 GPT-5、Claude Sonnet 4.5 和 Gemini-2.5 Pro;低能力模型包括 GPT-5 nano、Claude Sonnet 3.7 和 Gemini-2.0 Flash。(1)在集中式架构中,只有 Anthropic 模型受益于异质混合配置,其中低能力协调器搭配高能力子智能体的性能(0.42)比同质高能力配置(0.32)高出 31%,而 OpenAI 和 Gemini 在异质集中式配置下均出现性能下降。(2)去中心化的混合能力方法相较于同质高能力基线,取得了接近最优或更优的性能(OpenAI:0.53 对 0.50;Anthropic:0.47 对 0.37;Gemini:0.42 对 0.43),表明即使存在能力不对称,也能涌现出有效的协作。(3)在集中式架构中,所有模型家族中配备高能力子智能体的配置都优于配备高能力协调器的配置,表明子智能体的能力比协调器的能力更为重要。"
+    },
+    {
+      "figure": 5,
+      "images": [
+        "https://arxiv.org/html/2512.08296v3/architecture_comparison_combined.svg"
+      ],
+      "caption": "图 5 | 智能体数量的扩展揭示了因模型而异的协调极限。Gemini-2.0 Flash(a)和 Gemini-2.5 Pro(b)在不同智能体数量(na ∈ {1,3,5,7,9})下采用多智能体架构时的性能。两个模型最初均能从多智能体协调中获益,但其扩展模式存在差异:Gemini-2.0 Flash 在 7 个智能体时达到明显的最优点,此后性能下降;而 Gemini-2.5 Pro 的去中心化架构尽管具有更高的单智能体基线,却更早达到峰值。集中式架构在 Flash 上表现出更稳定的扩展性,但在 Pro 上,智能体数量超过 5 个后收益递减。虚线表示单智能体基线性能。结果表明,最优智能体数量同时取决于模型能力和协调策略,协调开销最终会超过并行化带来的收益。"
+    },
+    {
+      "figure": 6,
+      "images": [
+        "https://arxiv.org/html/2512.08296v3/main_exp.png"
+      ],
+      "caption": "图 6|智能体规模化动态随模型能力的变化。六个基准上的性能展示了按智能指数(Intelligence Index)衡量的、表现最佳的多智能体系统与单智能体基线的对比。OpenAI 和 Google 在结构化任务(Finance Agent、Workbench)中表现出协作规模化收益。Anthropic 模型在开放式环境(PlanCraft、BrowseComp-Plus)中表现出收益递减或负收益。SWE-bench Verified 和 Terminal-Bench 呈现出与能力饱和阈值一致的模式:SWE-bench 的单智能体系统(SAS)基线较高,多智能体系统(MAS)的增益有限;而 Terminal-Bench 的基线较低,结果有好有坏,工具数量较少限制了协调收益。"
+    }
+  ],
+  "tables": [
+    {
+      "table": 1,
+      "sourceRows": 7,
+      "translationRows": 7,
+      "copiedCells": 0,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 2,
+      "sourceRows": 9,
+      "translationRows": 9,
+      "copiedCells": 26,
+      "sourceImages": 5,
+      "translationImages": 5
+    },
+    {
+      "table": 3,
+      "sourceRows": 5,
+      "translationRows": 5,
+      "copiedCells": 18,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 4,
+      "sourceRows": 24,
+      "translationRows": 24,
+      "copiedCells": 82,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 5,
+      "sourceRows": 9,
+      "translationRows": 9,
+      "copiedCells": 47,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 6,
+      "sourceRows": 13,
+      "translationRows": 13,
+      "copiedCells": 108,
+      "sourceImages": 12,
+      "translationImages": 12
+    },
+    {
+      "table": 7,
+      "sourceRows": 8,
+      "translationRows": 8,
+      "copiedCells": 11,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 8,
+      "sourceRows": 9,
+      "translationRows": 9,
+      "copiedCells": 51,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 9,
+      "sourceRows": 7,
+      "translationRows": 7,
+      "copiedCells": 18,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 10,
+      "sourceRows": 4,
+      "translationRows": 4,
+      "copiedCells": 10,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 11,
+      "sourceRows": 7,
+      "translationRows": 7,
+      "copiedCells": 7,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 12,
+      "sourceRows": 14,
+      "translationRows": 14,
+      "copiedCells": 26,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 13,
+      "sourceRows": 4,
+      "translationRows": 4,
+      "copiedCells": 11,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 14,
+      "sourceRows": 7,
+      "translationRows": 7,
+      "copiedCells": 12,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 15,
+      "sourceRows": 6,
+      "translationRows": 6,
+      "copiedCells": 15,
+      "sourceImages": 0,
+      "translationImages": 0
+    },
+    {
+      "table": 16,
+      "sourceRows": 21,
+      "translationRows": 21,
+      "copiedCells": 90,
+      "sourceImages": 0,
+      "translationImages": 0
+    }
+  ],
+  "notes": [
+    "Table 1 span-based 7x3 matrix converted to a semantic table; no data or expected assets removed.",
+    "Section 3 rebuilt against HTML source; action/state subscripts, sets, policies, histories and agentic-task inequality restored in place.",
+    "Section 4.3 rebuilt against source blocks 129--155, with every source formula restored, including all seven lines and 20 coefficients of equation (1).",
+    "All 67 bibliographic entries restored individually from the primary source; original citation text and links retained."
+  ],
+  "displayChecks": [
+    {
+      "sourceBlock": 167,
+      "restored": true
+    },
+    {
+      "sourceBlock": 171,
+      "restored": true
+    },
+    {
+      "sourceBlock": 304,
+      "restored": true
+    },
+    {
+      "sourceBlock": 306,
+      "restored": true
+    }
+  ],
+  "promotedHeadings": [
+    "多智能体系统(MAS)与单智能体系统(SAS)",
+    "独立式 MAS：",
+    "集中式 MAS：",
+    "去中心化式 MAS：",
+    "混合式 MAS：",
+    "RQ1. 哪些因素决定智能体系统的性能(例如模型能力、协调架构、任务属性及其相互作用)?",
+    "RQ2. 在什么条件下,智能体间的协调会提高或降低智能体系统的性能?",
+    "RQ3. 我们能否推导出定量的规模扩展原则,根据可测量的属性预测给定任务的最佳智能体架构?",
+    "基准测试。",
+    "LLM 与智能水平扩展。",
+    "智能体架构与复杂度。",
+    "指标与验证。",
+    "MAS 表现出领域依赖性,且随架构而变化。",
+    "领域复杂度调节协调效能。",
+    "架构与 LLM 家族之间的交互揭示了厂商特有的协调机制。",
+    "错误吸收机制。",
+    "错误分类揭示了架构特有的失败模式。",
+    "信息增益(IG)可预测低复杂度领域中的 MAS 收益。",
+    "协调模式的跨领域一致性。",
+    "经济效率与模型家族特有的成本收益权衡。",
+    "LLM 家族特有的部署特征与模型—架构匹配。",
+    "聚类稳健推断。",
+    "多重比较校正。",
+    "能力指标敏感性。",
+    "跨领域泛化。",
+    "定性发现的验证。",
+    "模型家族差异。",
+    "架构选择准确性。",
+    "Finance Agent。",
+    "BrowseComp Plus。",
+    "WorkBench。",
+    "Plancraft。",
+    "SWE-bench Verified。",
+    "Terminal-Bench。",
+    "API 集成。",
+    "工具环境。",
+    "架构参数。",
+    "异构模型。",
+    "数据集集成。",
+    "样本量。",
+    "限制与控制。"
+  ],
+  "substitutions": [
+    {
+      "tex": "R^{2}{=}0.373",
+      "original": "R2 = 0.373",
+      "context": "资源,分离出架构本身的影响。所得模型在全部六个基准上的交叉验证 R2 = 0.373(采用基于任务的能力度量时,R2=0.413)。我们发现了稳健的"
+    },
+    {
+      "tex": "R^{2}{=}0.413",
+      "original": "R2=0.413",
+      "context": "准上的交叉验证 R2 = 0.373(采用基于任务的能力度量时,R2=0.413)。我们发现了稳健的能力饱和效应,以及其他一些规律:(1)当单智"
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8%",
+      "context": "误。相较于单智能体基线,相对性能变化从可分解的金融推理任务中的 +80.8%,到序列规划任务中的 −70.0% 不等,表明架构与任务的匹配程"
+    },
+    {
+      "tex": "{-}70.0\\%",
+      "original": "−70.0% ",
+      "context": "化从可分解的金融推理任务中的 +80.8%,到序列规划任务中的 −70.0% 不等,表明架构与任务的匹配程度决定了协作能否成功。该框架在 87"
+    },
+    {
+      "tex": "\\tau^{2}",
+      "original": "τ2",
+      "context": "已经出现了一些智能体式基准(例如 SWE-Bench [20]、τ2-Bench [24]、Terminal-Bench [25])"
+    },
+    {
+      "tex": "N{=}260",
+      "original": "N=260 ",
+      "context": "任务(Terminal-Bench [25])。在计算量匹配的 N=260 种受控配置中,我们推导出一项适用于所测试领域的扩展原则,量化系统"
+    },
+    {
+      "tex": "R^{2}{=}0.373",
+      "original": "R2=0.373",
+      "context": "不使用数据集特定参数的情况下,该框架在全部六项基准上的交叉验证 R2=0.373(采用基于任务的能力指标时,R2=0.413)。关键的是,该框架"
+    },
+    {
+      "tex": "R^{2}{=}0.413",
+      "original": "R2=0.413",
+      "context": "项基准上的交叉验证 R2=0.373(采用基于任务的能力指标时,R2=0.413)。关键的是,该框架能够在有限意义上泛化到拟合所用配置之外:它能"
+    },
+    {
+      "tex": "\\beta{=}{-}0.096",
+      "original": "β=−0.096",
+      "context": "我们的分析识别出三种扩展模式。第一,工具与协调之间存在权衡(β=−0.096,p=0.002):大量使用工具的任务(例如涉及 16 种工具的"
+    },
+    {
+      "tex": "p{=}0.002",
+      "original": "p=0.002",
+      "context": "出三种扩展模式。第一,工具与协调之间存在权衡(β=−0.096,p=0.002):大量使用工具的任务(例如涉及 16 种工具的业务工作流)会受"
+    },
+    {
+      "tex": "\\beta{=}{-}0.236",
+      "original": "β=−0.236",
+      "context": "响,且随着环境复杂性增加,效率损失不断累积。第二,存在能力上限(β=−0.236,p=0.004):对于单智能体表现已超过 45% 准确率的任务"
+    },
+    {
+      "tex": "p{=}0.004",
+      "original": "p=0.004",
+      "context": "性增加,效率损失不断累积。第二,存在能力上限(β=−0.236,p=0.004):对于单智能体表现已超过 45% 准确率的任务,增加智能体会带"
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8%",
+      "context": "合前拦截错误,将这一放大倍数限制在 4.4 倍。表现变化范围为 +80.8%"
+    },
+    {
+      "tex": "{-}70.0\\%",
+      "original": "−70.0% ",
+      "context": "相对提升(集中式协调下的结构化金融推理)到 −70.0% 的性能下降(独立协调下的顺序规划),这表明,决定协作成功的是架构"
+    },
+    {
+      "tex": "{+}9.2\\%",
+      "original": "+9.2%",
+      "context": "去中心化协调有利于需要并行探索高熵搜索空间的任务(动态网页导航:+9.2%);而在需要顺序满足约束的任务中,所有多智能体变体都会导致性能下"
+    },
+    {
+      "tex": "{-}39\\%",
+      "original": "−39% ",
+      "context": "要顺序满足约束的任务中,所有多智能体变体都会导致性能下降(规划:−39% 至 −70%),因为在固定计算预算下,协调开销会使推理能力碎片化"
+    },
+    {
+      "tex": "{-}70\\%",
+      "original": "−70%",
+      "context": "的任务中,所有多智能体变体都会导致性能下降(规划:−39% 至 −70%),因为在固定计算预算下,协调开销会使推理能力碎片化。我们将这些"
+    },
+    {
+      "tex": "E_{c}",
+      "original": "Ec",
+      "context": "定量扩展原则与架构匹配:我们利用经验性协调指标——效率(Ec)、轨迹级错误放大(Aetrace)和冗余度(ρ)——推导出一个"
+    },
+    {
+      "tex": "A_{e}^{\\text{trace}}",
+      "original": "Aetrace",
+      "context": "构匹配:我们利用经验性协调指标——效率(Ec)、轨迹级错误放大(Aetrace)和冗余度(ρ)——推导出一个回归模型(在全部六个基准上,R2 "
+    },
+    {
+      "tex": "\\rho",
+      "original": "ρ",
+      "context": "指标——效率(Ec)、轨迹级错误放大(Aetrace)和冗余度(ρ)——推导出一个回归模型(在全部六个基准上,R2 = 0.373"
+    },
+    {
+      "tex": "R^{2}{=}0.373",
+      "original": "R2 = 0.373",
+      "context": "ace)和冗余度(ρ)——推导出一个回归模型(在全部六个基准上,R2 = 0.373;采用基于任务的能力指标时,R2=0.413),用于量化推理能力"
+    },
+    {
+      "tex": "R^{2}{=}0.413",
+      "original": "R2=0.413",
+      "context": "全部六个基准上,R2 = 0.373;采用基于任务的能力指标时,R2=0.413),用于量化推理能力与任务属性之间的相互作用如何产生性能表现。该"
+    },
+    {
+      "tex": "\\beta{=}{-}0.096",
+      "original": "β = −0.096",
+      "context": "表现。该框架识别出协调的根本限制,具体包括工具与协调之间的权衡(β = −0.096),即工具密集型工作流会受到协调成本的拖累;以及安全界限,即集中"
+    },
+    {
+      "tex": "17.2\\times",
+      "original": "17.2× ",
+      "context": "协调成本的拖累;以及安全界限,即集中式验证可将轨迹级错误放大从 17.2× 降至 4.4×。利用这些机制,我们证明,架构选择取决于可测量的任"
+    },
+    {
+      "tex": "4.4\\times",
+      "original": "4.4×",
+      "context": "及安全界限,即集中式验证可将轨迹级错误放大从 17.2× 降至 4.4×。利用这些机制,我们证明,架构选择取决于可测量的任务特征(例如可"
+    },
+    {
+      "tex": "=0.88",
+      "original": "=0.88",
+      "context": " [15] 识别出 14 种失效模式(Cohen’s Kappa=0.88);Zhang 等人 [43] 通过动态架构搜索,以 6–45%"
+    },
+    {
+      "tex": "\\times",
+      "original": "× ",
+      "context": "ft 和 Workbench 各包含 45 种配置(9 个模型 × 5 种架构);SWE-bench Verified 和 Term"
+    },
+    {
+      "tex": "\\times",
+      "original": "× ",
+      "context": "Terminal-Bench 各包含 40 种配置(8 个模型 × 5 种架构,因为 Claude Sonnet 3.7 已弃用)。"
+    },
+    {
+      "tex": "\\{2,3,4,5,7,16\\}",
+      "original": "2, 3, 4, 5, 7, 16}",
+      "context": "例的子集(自助法置信区间见表 16)。六个基准的工具数量涵盖 {2, 3, 4, 5, 7, 16}。BrowseComp-Plus 在不同实验配置之间表现出最高的"
+    },
+    {
+      "tex": "\\sigma/\\mu=0.32",
+      "original": "σ/μ = 0.32",
+      "context": "-Plus 在不同实验配置之间表现出最高的性能变异性(变异系数 σ/μ = 0.32,该值基于涵盖不同架构和模型系列的全部 45 次 BrowseC"
+    },
+    {
+      "tex": "\\sigma",
+      "original": "σ ",
+      "context": "nthropic 模型由于绝对性能较低,对方差有较大贡献;其中 σ 为成功率的标准差,μ 为平均成功率)。相比之下,Workbenc"
+    },
+    {
+      "tex": "\\mu",
+      "original": "μ ",
+      "context": "由于绝对性能较低,对方差有较大贡献;其中 σ 为成功率的标准差,μ 为平均成功率)。相比之下,Workbench(CV = 0.12"
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8%",
+      "context": "体收益,所有 MAS 架构均大幅优于 SAS(从 +57% 到 +80.8%)。(c) PlanCraft 在所有 MAS 变体中均出现性能"
+    },
+    {
+      "tex": "{-}70\\%",
+      "original": "-70% ",
+      "context": " PlanCraft 在所有 MAS 变体中均出现性能下降(从 -70% 到 -39%)。(d) Workbench 的变化幅度较小(从 "
+    },
+    {
+      "tex": "{-}39\\%",
+      "original": "-39%",
+      "context": "aft 在所有 MAS 变体中均出现性能下降(从 -70% 到 -39%)。(d) Workbench 的变化幅度较小(从 -11% 到"
+    },
+    {
+      "tex": "&gt;",
+      "original": ">",
+      "context": "(从 -15% 到 -2%),这与大多数模型较高的单智能体基线(>45%)相一致。(f) Terminal-Bench 的结果有好"
+    },
+    {
+      "tex": "\\kappa",
+      "original": "κ ",
+      "context": "(i) 通过领域专用验证器测量的事实错误率 E(Cohen’s κ [59]:Finance Agent=0.91,Workbenc"
+    },
+    {
+      "tex": "=0.91",
+      "original": "=0.91",
+      "context": "率 E(Cohen’s κ [59]:Finance Agent=0.91,Workbench=0.89,PlanCraft=0.87,B"
+    },
+    {
+      "tex": "=0.89",
+      "original": "=0.89",
+      "context": "59]:Finance Agent=0.91,Workbench=0.89,PlanCraft=0.87,BrowseComp-Plus="
+    },
+    {
+      "tex": "=0.87",
+      "original": "=0.87",
+      "context": "nt=0.91,Workbench=0.89,PlanCraft=0.87,BrowseComp-Plus=0.88;均超过 0.80,表"
+    },
+    {
+      "tex": "=0.88",
+      "original": "=0.88",
+      "context": "9,PlanCraft=0.87,BrowseComp-Plus=0.88;均超过 0.80,表明评分者间信度较高);(ii) 根据协调前"
+    },
+    {
+      "tex": "\\Delta\\mathcal{I}",
+      "original": "ΔI",
+      "context": "较高);(ii) 根据协调前后的不确定性代理指标计算的信息增益 ΔI(见公式 2);(iii) 智能体推理依据之间的 token 重"
+    },
+    {
+      "tex": "&lt;0.3",
+      "original": "<0.3",
+      "context": "更多智能体中)或矛盾(当断言对之间的 BERTScore 相似度<0.3,即 1−BERTScore>0.7 时,判定检测到语义对立;这"
+    },
+    {
+      "tex": "1-\\text{BERTScore}&gt;0.7",
+      "original": "1−BERTScore>0.7 ",
+      "context": "或矛盾(当断言对之间的 BERTScore 相似度<0.3,即 1−BERTScore>0.7 时,判定检测到语义对立;这一判定遵循 Zhang 等人 [60]"
+    },
+    {
+      "tex": "r&gt;0.92",
+      "original": "r > 0.92",
+      "context": "已纳入指标呈现高度共线性的指标(例如,总消息数与开销的相关系数 r > 0.92)。方差膨胀因子(VIF)分析确认,保留的预测变量之间不存在严重"
+    },
+    {
+      "tex": "&lt;5",
+      "original": "< 5",
+      "context": "析确认,保留的预测变量之间不存在严重的多重共线性(所有 VIF < 5)。具体如下:"
+    },
+    {
+      "tex": "E_{c}=S/(T/T_{\\text{SAS}})",
+      "original": "Ec = S/(T/TSAS)",
+      "context": "协调效率 Ec = S/(T/TSAS)(按相对轮次数归一化的成功率):按成本对成功率进行归一化,为部署"
+    },
+    {
+      "tex": "A_{e}^{\\text{trace}}",
+      "original": "Aetrace",
+      "context": "错误放大 Aetrace(轨迹级错误传播因子,通过执行轨迹的 token 分析估计):量"
+    },
+    {
+      "tex": "A_{e}^{\\text{task}}=E_{\\text{MAS}}/E_{\\text{SAS}}",
+      "original": "Aetask = EMAS/ESAS ",
+      "context": "化协调失败如何通过智能体交互逐步累积放大。与之互补的任务级指标 Aetask = EMAS/ESAS 在第 3 节中定义。"
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8%",
+      "context": ",MAS 取得了显著提升:Centralized(集中式)达到 +80.8%(平均值为 0.631,而 SAS 为 0.349),Decen"
+    },
+    {
+      "tex": "{+}9.2\\%",
+      "original": "+9.2%",
+      "context": "-Plus 上,提升仍然有限:Decentralized 达到 +9.2%(0.347,而 SAS 为 0.318),Centralize"
+    },
+    {
+      "tex": "-50.3",
+      "original": "−50.3",
+      "context": "体架构的性能都出现了下降。Centralized 的变化幅度为 −50.3%(0.282,而 SAS 为 0.568),Decentral"
+    },
+    {
+      "tex": "-41.5",
+      "original": "−41.5",
+      "context": ",而 SAS 为 0.568),Decentralized 为 −41.5%(0.332),Hybrid 为 −39.1%(0.346),"
+    },
+    {
+      "tex": "-39.1",
+      "original": "−39.1",
+      "context": "alized 为 −41.5%(0.332),Hybrid 为 −39.1%(0.346),Independent(独立式)为 −70.0"
+    },
+    {
+      "tex": "{-}70.0\\%",
+      "original": "−70.0%",
+      "context": "−39.1%(0.346),Independent(独立式)为 −70.0%(0.170)。为理解 Finance Agent 上的增益与 "
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8% ",
+      "context": "如收入、成本和市场因素可以独立分析,这与协调结构相契合,带来了 +80.8% 的提升。这些轨迹模式揭示了领域依赖性的机制基础:当协调复杂度超过"
+    },
+    {
+      "tex": "-2.1\\%",
+      "original": "−2.1%",
+      "context": "为 0.522),所有 MAS 架构均出现小幅性能下降:混合式 −2.1%(0.511)、集中式 −3.1%(0.506)、去中心化式 −"
+    },
+    {
+      "tex": "-3.1\\%",
+      "original": "−3.1%",
+      "context": "构均出现小幅性能下降:混合式 −2.1%(0.511)、集中式 −3.1%(0.506)、去中心化式 −5.4%(0.494),以及独立式"
+    },
+    {
+      "tex": "-5.4\\%",
+      "original": "−5.4%",
+      "context": "%(0.511)、集中式 −3.1%(0.506)、去中心化式 −5.4%(0.494),以及独立式 −14.9%(0.444)。这与能力"
+    },
+    {
+      "tex": "-14.9\\%",
+      "original": "−14.9%",
+      "context": "0.506)、去中心化式 −5.4%(0.494),以及独立式 −14.9%(0.444)。这与能力饱和阈值一致:大多数模型的单智能体基线表"
+    },
+    {
+      "tex": "+1.7\\%",
+      "original": "+1.7%",
+      "context": "均值为 0.344,低于该阈值),结果好坏参半:独立式略有提升(+1.7%,0.350),而集中式则显著下降(−19.2%,0.278),"
+    },
+    {
+      "tex": "-19.2\\%",
+      "original": "−19.2%",
+      "context": ":独立式略有提升(+1.7%,0.350),而集中式则显著下降(−19.2%,0.278),这表明工具数量较少(2 个工具)限制了高度依赖编"
+    },
+    {
+      "tex": "-0.3",
+      "original": "−0.3",
+      "context": "汇总全部六个基准测试及各架构后,MAS 的总体平均提升为 −0.3%(95% 置信区间:[−58.7%, +77.2%]),反映出"
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": "部六个基准测试及各架构后,MAS 的总体平均提升为 −0.3%(95% 置信区间:[−58.7%, +77.2%]),反映出显著的性能异"
+    },
+    {
+      "tex": "-58.7",
+      "original": "−58.7",
+      "context": "构后,MAS 的总体平均提升为 −0.3%(95% 置信区间:[−58.7%, +77.2%]),反映出显著的性能异质性和较高的变异程度("
+    },
+    {
+      "tex": "+77.2",
+      "original": "+77.2",
+      "context": "总体平均提升为 −0.3%(95% 置信区间:[−58.7%, +77.2%]),反映出显著的性能异质性和较高的变异程度(σ=37.5%)"
+    },
+    {
+      "tex": "\\sigma=37.5",
+      "original": "σ=37.5",
+      "context": "%, +77.2%]),反映出显著的性能异质性和较高的变异程度(σ=37.5%)。各 MAS 变体的性能变化范围从 −70.0%(PlanC"
+    },
+    {
+      "tex": "{-}70.0\\%",
+      "original": "−70.0%",
+      "context": "的变异程度(σ=37.5%)。各 MAS 变体的性能变化范围从 −70.0%(PlanCraft 独立式)到 +80.8%(Finance "
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8%",
+      "context": "的性能变化范围从 −70.0%(PlanCraft 独立式)到 +80.8%(Finance 集中式),表明 MAS 并不带来普遍收益,而是"
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8%",
+      "context": "方差,并支持综合局部解,从而产生较大的性能提升(Finance:+80.8%)。相反,在高复杂度的顺序性领域中(PlanCraft),用于约"
+    },
+    {
+      "tex": "-39.0\\%",
+      "original": "−39.0% ",
+      "context": "推理资源、降低推理质量,并产生显著的负收益(PlanCraft:−39.0% 至 −70.0%)。"
+    },
+    {
+      "tex": "{-}70.0\\%",
+      "original": "−70.0%",
+      "context": "质量,并产生显著的负收益(PlanCraft:−39.0% 至 −70.0%)。"
+    },
+    {
+      "tex": "D\\in[0,1]",
+      "original": "D∈[0,1]",
+      "context": "我们使用领域复杂度分数 D∈[0,1](附录 C)来表征每个基准测试,衡量其顺序相互依赖程度与实证难度"
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8% ",
+      "context": " Agent(D = 0.41)凭借可并行化的子任务结构实现了 +80.8% 的增益;相比之下,尽管复杂度得分相近,PlanCraft(D ="
+    },
+    {
+      "tex": "\\Delta\\mathcal{I}",
+      "original": "ΔI ",
+      "context": "决定协调可行性的是顺序上的相互依赖,而非仅仅是复杂度。信息增益 ΔI 与这一模式相关:Finance Agent(结构化领域)表现出较"
+    },
+    {
+      "tex": "r=0.71",
+      "original": "r = 0.71",
+      "context": "ance Agent(结构化领域)表现出较强的信息—价值收敛性(r = 0.71,p < 0.001),而 PlanCraft(顺序约束)的相关"
+    },
+    {
+      "tex": "p&lt;0.001",
+      "original": "p < 0.001",
+      "context": "t(结构化领域)表现出较强的信息—价值收敛性(r = 0.71,p < 0.001),而 PlanCraft(顺序约束)的相关性较弱(r = 0."
+    },
+    {
+      "tex": "r=0.18",
+      "original": "r = 0.18",
+      "context": " 0.001),而 PlanCraft(顺序约束)的相关性较弱(r = 0.18,p = 0.22),说明在高复杂度领域中,由于固有的顺序依赖和"
+    },
+    {
+      "tex": "p=0.22",
+      "original": "p = 0.22",
+      "context": " PlanCraft(顺序约束)的相关性较弱(r = 0.18,p = 0.22),说明在高复杂度领域中,由于固有的顺序依赖和状态空间歧义,智能"
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8%",
+      "context": "Finance Agent 从 Centralized(集中式,+80.8%)和 Decentralized(去中心化式,+74.5%)中获"
+    },
+    {
+      "tex": "{+}9.2\\%",
+      "original": "+9.2%",
+      "context": "eComp-Plus 则从 MAS-Decentralized(+9.2%)中获益最多。在性能下降的领域中,架构选择变成了寻找损失最小方案"
+    },
+    {
+      "tex": "-39.1",
+      "original": "-39.1",
+      "context": "方案的优化问题:对于 PlanCraft,Hybrid(混合式,-39.1%)相较于 MAS-Centralized(-50.3%)和 M"
+    },
+    {
+      "tex": "-50.3",
+      "original": "-50.3",
+      "context": "(混合式,-39.1%)相较于 MAS-Centralized(-50.3%)和 MAS-Independent(独立式,-70.0%)表"
+    },
+    {
+      "tex": "{-}70.0\\%",
+      "original": "-70.0%",
+      "context": "ed(-50.3%)和 MAS-Independent(独立式,-70.0%)表现相对最好。"
+    },
+    {
+      "tex": "E_{c}=0.466",
+      "original": "Ec = 0.466 ",
+      "context": "rkbench 上,多智能体开销更难以承受(效率从 SAS 的 Ec = 0.466 降至 Hybrid 的 Ec = 0.074,是所有基准中相对降"
+    },
+    {
+      "tex": "E_{c}=0.074",
+      "original": "Ec = 0.074",
+      "context": "率从 SAS 的 Ec = 0.466 降至 Hybrid 的 Ec = 0.074,是所有基准中相对降幅最大的),Anthropic 的最佳变体("
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": "\\beta}_{E_{c}\\times T}=-0.096\\)（95% 置信区间：\\([-0.154,-0.037]\\)，\\(p=0.0"
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": "{\\beta}_{R\\times n_{a}}=0.024\\)，95% 置信区间：\\([0.002,0.047]\\)，\\(p=0.034"
+    },
+    {
+      "tex": "N{=}260",
+      "original": "N=260",
+      "context": "提高预测能力。所有模型均采用以实验为单位留出的 5 折交叉验证(N=260,六个基准)。包含交互项的完整模型取得了最佳交叉验证拟合效果(R"
+    },
+    {
+      "tex": "R^{2}_{\\text{CV}}=0.373",
+      "original": "R2CV=0.373",
+      "context": "0,六个基准)。包含交互项的完整模型取得了最佳交叉验证拟合效果(R2CV=0.373)和 AIC(−236.3),表明经验协调指标能够解释仅靠基础预"
+    },
+    {
+      "tex": "-236.3",
+      "original": "−236.3",
+      "context": "型取得了最佳交叉验证拟合效果(R2CV=0.373)和 AIC(−236.3),表明经验协调指标能够解释仅靠基础预测变量无法解释的有意义的变"
+    },
+    {
+      "tex": "R^{2}_{\\text{train}}=0.463",
+      "original": "R2train = 0.463",
+      "context": "能与智能水平、任务属性及实证协调指标联系起来的完整扩展原则系数(R2train = 0.463,R2CV = 0.373,N = 260 个配置,涵盖六项基准"
+    },
+    {
+      "tex": "R^{2}_{\\text{CV}}=0.373",
+      "original": "R2CV = 0.373",
+      "context": "指标联系起来的完整扩展原则系数(R2train = 0.463,R2CV = 0.373,N = 260 个配置,涵盖六项基准,AIC = −236.3"
+    },
+    {
+      "tex": "N{=}260",
+      "original": "N = 260 ",
+      "context": "系数(R2train = 0.463,R2CV = 0.373,N = 260 个配置,涵盖六项基准,AIC = −236.3)。采用基于任务的"
+    },
+    {
+      "tex": "-236.3",
+      "original": "−236.3",
+      "context": " 0.373,N = 260 个配置,涵盖六项基准,AIC = −236.3)。采用基于任务的 ACI 可将拟合效果提高至 R2CV = 0"
+    },
+    {
+      "tex": "R^{2}_{\\text{CV}}=0.413",
+      "original": "R2CV = 0.413",
+      "context": "= −236.3)。采用基于任务的 ACI 可将拟合效果提高至 R2CV = 0.413(表 13)。智能水平经过均值中心化(\\(\\bar{I}=57."
+    },
+    {
+      "tex": "I^{2}",
+      "original": "I2 ",
+      "context": "均值中心化(\\(\\bar{I}=57.5\\)),以解决 I 与 I2 之间的多重共线性(VIF 从 200 降至 1.1)。模型采用五"
+    },
+    {
+      "tex": "p&gt;0.05",
+      "original": "p > 0.05",
+      "context": " 从 200 降至 1.1)。模型采用五折交叉验证。不显著的项(p > 0.05)以 † 标示。"
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": "95% 置信区间"
+    },
+    {
+      "tex": "N{=}260",
+      "original": "N = 260 ",
+      "context": "表 5|不同架构和系列的协调指标(N = 260 个配置,涵盖六项基准)。指标值是通过执行轨迹分析测得的架构层面常"
+    },
+    {
+      "tex": "\\mu=4,800",
+      "original": "μ = 4,800",
+      "context": "准。所有系统的推理 token 总量均保持匹配(每次试验的均值 μ = 4,800)。错误放大(Atracee)通过执行轨迹 token 分析在轨"
+    },
+    {
+      "tex": "A_{e}^{\\text{trace}}",
+      "original": "Atracee",
+      "context": "总量均保持匹配(每次试验的均值 μ = 4,800)。错误放大(Atracee)通过执行轨迹 token 分析在轨迹层面测量;作为补充的任务层"
+    },
+    {
+      "tex": "A_{e}^{\\text{task}}",
+      "original": "Ataske ",
+      "context": "行轨迹 token 分析在轨迹层面测量;作为补充的任务层面指标 Ataske 在第 3 节中定义。"
+    },
+    {
+      "tex": "&gt;1",
+      "original": "> 1",
+      "context": "),反映出依赖于拓扑结构的通信模式。这一超线性指数(1.724 > 1)反映了二次消息复杂度(潜在的全互连通信)受到实际带宽限制的制约"
+    },
+    {
+      "tex": "b=0.76",
+      "original": "b = 0.76",
+      "context": "数扩展规律存在根本差异(例如,Kaplan 等人报告密集模型的 b = 0.76)。实证结果表明,Hybrid 系统所需轮次数为 SAS 的 6"
+    },
+    {
+      "tex": "t(178)=16.8",
+      "original": "t(178) = 16.8",
+      "context": "需轮次数为 SAS 的 6.2 倍(44.3 轮对 7.2 轮;t(178) = 16.8,p < 0.001),而 Centralized 为 3.8 "
+    },
+    {
+      "tex": "p&lt;0.001",
+      "original": "p < 0.001",
+      "context": "2 倍(44.3 轮对 7.2 轮;t(178) = 16.8,p < 0.001),而 Centralized 为 3.8 倍(27.7 轮),"
+    },
+    {
+      "tex": "c=0",
+      "original": "c = 0 ",
+      "context": "在具有通信机制的 MAS 架构中(不包括 c = 0 的配置),成功率与消息密度之间近似呈对数关系:\\[S=0.73+"
+    },
+    {
+      "tex": "c^{*}=0.39",
+      "original": "c* = 0.39 ",
+      "context": "dependent 配置由于消息密度为零,未纳入此拟合。性能在 c* = 0.39 条消息/轮附近趋于平台期(Decentralized 和 Cen"
+    },
+    {
+      "tex": "T=44.3",
+      "original": "T = 44.3",
+      "context": "加消息带来的收益递减:Hybrid 系统(协调开销为 515%,T = 44.3)相较于 Centralized(开销为 285%,T = 27"
+    },
+    {
+      "tex": "T=27.7",
+      "original": "T = 27.7",
+      "context": "= 44.3)相较于 Centralized(开销为 285%,T = 27.7)表现为 -2.4%,差异为 1.1%,且不具有统计显著性(t("
+    },
+    {
+      "tex": "t(178)=0.61",
+      "original": "t(178) = 0.61",
+      "context": ".7)表现为 -2.4%,差异为 1.1%,且不具有统计显著性(t(178) = 0.61,p = 0.542)。这种饱和反映的是开放式推理中信息量的根本"
+    },
+    {
+      "tex": "p=0.542",
+      "original": "p = 0.542",
+      "context": "异为 1.1%,且不具有统计显著性(t(178) = 0.61,p = 0.542)。这种饱和反映的是开放式推理中信息量的根本限制,而非机制失效:"
+    },
+    {
+      "tex": "\\approx 1.8",
+      "original": "≈ 1.8 ",
+      "context": "运行呈现出趋于收敛的 token 重叠(共享 token:均值 ≈ 1.8 比特;与表现较差的运行相比,p < 0.001),这表明消息已达"
+    },
+    {
+      "tex": "p&lt;0.001",
+      "original": "p < 0.001",
+      "context": "共享 token:均值 ≈ 1.8 比特;与表现较差的运行相比,p < 0.001),这表明消息已达成共识;进一步增加消息只会增加冗余,而不会带来"
+    },
+    {
+      "tex": "\\text{Absorb}=(E_{\\text{SAS}}-E_{\\text{MAS}})/E_{\\text{SAS}}",
+      "original": "Absorb = (ESAS − EMAS)/ESAS",
+      "context": "我们将错误吸收形式化定义为 Absorb = (ESAS − EMAS)/ESAS,其中 E 为事实错误率。吸收机制通过迭代验证发挥作用:在 Ce"
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": "疑—回应交互提供类似的验证。这些架构平均将错误减少 22.7%(95% 置信区间:[20.1%, 25.3%]),其中 Finance "
+    },
+    {
+      "tex": "[20.1\\%,25.3\\%]",
+      "original": "[20.1%, 25.3%]",
+      "context": "似的验证。这些架构平均将错误减少 22.7%(95% 置信区间:[20.1%, 25.3%]),其中 Finance Agent 的错误减少幅度最高,达到 "
+    },
+    {
+      "tex": "+4.6\\%",
+      "original": "+4.6%",
+      "context": "Independent MAS 未表现出错误纠正效果(错误放大 +4.6%),原因在于缺乏"
+    },
+    {
+      "tex": "&lt;0.3",
+      "original": "< 0.3",
+      "context": "或更多智能体中);(iii)矛盾(语义对立,BERTScore < 0.3)。高性能运行表现出:(i)共享词元熵增大(Finance Ag"
+    },
+    {
+      "tex": "\\approx 1.8",
+      "original": "≈ 1.8 ",
+      "context": "现出:(i)共享词元熵增大(Finance Agent 的均值 ≈ 1.8 比特;与低性能运行相比,p < 0.001);(ii)矛盾内容占"
+    },
+    {
+      "tex": "p&lt;0.001",
+      "original": "p < 0.001",
+      "context": "nce Agent 的均值 ≈ 1.8 比特;与低性能运行相比,p < 0.001);(ii)矛盾内容占比显著降低(成功运行的中位数为 2.3%,"
+    },
+    {
+      "tex": "R&gt;0.50",
+      "original": "R > 0.50",
+      "context": "逐渐收敛为彼此一致的子证明,而非自我强化的错误。然而,高冗余度(R > 0.50)与成功率呈负相关(r = −0.136,p = 0.004),"
+    },
+    {
+      "tex": "r=-0.136",
+      "original": "r = −0.136",
+      "context": "强化的错误。然而,高冗余度(R > 0.50)与成功率呈负相关(r = −0.136,p = 0.004),意味着涌现出一种多样性与效率之间的权衡:"
+    },
+    {
+      "tex": "p{=}0.004",
+      "original": "p = 0.004",
+      "context": "余度(R > 0.50)与成功率呈负相关(r = −0.136,p = 0.004),意味着涌现出一种多样性与效率之间的权衡:当消息重叠在共同依据"
+    },
+    {
+      "tex": "R\\approx 0.41",
+      "original": "R ≈ 0.41",
+      "context": "和信息多样性之间取得平衡时,集体能力达到峰值;最优冗余度出现在 R ≈ 0.41(集中式架构的中位数),在信息融合与推理独立性之间取得平衡。"
+    },
+    {
+      "tex": "n_{a}\\in\\{1,3,5,7,9\\}",
+      "original": "na ∈ {1,3,5,7,9}",
+      "context": "h(a)和 Gemini-2.5 Pro(b)在不同智能体数量(na ∈ {1,3,5,7,9})下采用多智能体架构时的性能。两个模型最初均能从多智能体协调中获"
+    },
+    {
+      "tex": "O&lt;100\\%",
+      "original": "O < 100%",
+      "context": "这些模式揭示了三种实际运行中的协调区间:(i)协调不足(开销 O < 100%):准确率提升极小(ΔS ≈ +2–4%),协调机制尚未发挥作用"
+    },
+    {
+      "tex": "\\Delta S\\approx+2",
+      "original": "ΔS ≈ +2",
+      "context": "区间:(i)协调不足(开销 O < 100%):准确率提升极小(ΔS ≈ +2–4%),协调机制尚未发挥作用;(ii)最优区间(开销 200%"
+    },
+    {
+      "tex": "200\\%&lt;O&lt;300\\%",
+      "original": "200% < O < 300%",
+      "context": "≈ +2–4%),协调机制尚未发挥作用;(ii)最优区间(开销 200% < O < 300%):成功率与成本之比最高(Ec ≈ 0.16),主要由集中式和去"
+    },
+    {
+      "tex": "E_{c}\\approx 0.16",
+      "original": "Ec ≈ 0.16",
+      "context": "(开销 200% < O < 300%):成功率与成本之比最高(Ec ≈ 0.16),主要由集中式和去中心化式架构占据,具有很强的错误吸收能力;("
+    },
+    {
+      "tex": "O&gt;400\\%",
+      "original": "O > 400%",
+      "context": "化式架构占据,具有很强的错误吸收能力;(iii)过度协调(开销 O > 400%):混合式运行效率降低(Ec ≈ 0.11),协议复杂性引入了协"
+    },
+    {
+      "tex": "E_{c}\\approx 0.11",
+      "original": "Ec ≈ 0.11",
+      "context": "iii)过度协调(开销 O > 400%):混合式运行效率降低(Ec ≈ 0.11),协议复杂性引入了协调失败模式。错误放大分析证实:独立式架构将"
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": "。错误放大分析证实:独立式架构将错误传播至基线的 17.2 倍(95% 置信区间:[14.3,20.1];无纠错机制),而集中式通过受监"
+    },
+    {
+      "tex": "\\Delta\\mathcal{I}",
+      "original": "ΔI",
+      "context": "定性代理指标(基于关键变量的贝叶斯后验方差缩减)来计算信息增益 ΔI。在结构化领域(Finance Agent、Workbench)"
+    },
+    {
+      "tex": "\\Delta\\mathcal{I}",
+      "original": "ΔI ",
+      "context": "结构化领域(Finance Agent、Workbench)中,ΔI 与 MAS–SAS 的性能差距高度相关(r=0.71,p <0."
+    },
+    {
+      "tex": "r=0.71",
+      "original": "r=0.71",
+      "context": "kbench)中,ΔI 与 MAS–SAS 的性能差距高度相关(r=0.71,p <0.001),表明智能体能够成功交换高价值信息,并将其综"
+    },
+    {
+      "tex": "p&lt;0.001",
+      "original": "p <0.001",
+      "context": "中,ΔI 与 MAS–SAS 的性能差距高度相关(r=0.71,p <0.001),表明智能体能够成功交换高价值信息,并将其综合为更优的解决方案"
+    },
+    {
+      "tex": "\\Delta\\mathcal{I}",
+      "original": "ΔI ",
+      "context": "方案。具体而言,在 Finance Agent 中,成功试验的 ΔI 为 0.8–2.1 比特(均值 1.4),失败试验则为 0.2–"
+    },
+    {
+      "tex": "\\Delta\\mathcal{I}",
+      "original": "ΔI ",
+      "context": "4)。相反,在开放世界领域(BrowseComp-Plus)中,ΔI 的预测能力较弱且不显著,表明由于世界本身具有模糊性,智能体消息所"
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8%",
+      "context": "值的 Finance Agent 中,集中式架构的提升最高可达 +80.8%;在世界模糊性限制验证的 BrowseComp-Plus 中,去"
+    },
+    {
+      "tex": "{+}9.2\\%",
+      "original": "+9.2%",
+      "context": "BrowseComp-Plus 中,去中心化架构的提升最高可达 +9.2%。"
+    },
+    {
+      "tex": "\\tau=0.89",
+      "original": "τ=0.89",
+      "context": "各架构的排名在不同领域中保持稳定(Kendall τ=0.89,各架构的变异系数均 <0.1),表明协调原则超越了具体的任务结"
+    },
+    {
+      "tex": "&lt;0.1",
+      "original": "<0.1",
+      "context": "域中保持稳定(Kendall τ=0.89,各架构的变异系数均 <0.1),表明协调原则超越了具体的任务结构。通过拟合的幂律外推至更大规"
+    },
+    {
+      "tex": "n{=}6",
+      "original": "n=6 ",
+      "context": "超越了具体的任务结构。通过拟合的幂律外推至更大规模的团队,预测 n=6 时约需 69 轮,n=10 时约需 157 轮(由指数不确定性得"
+    },
+    {
+      "tex": "n{=}10",
+      "original": "n=10 ",
+      "context": "拟合的幂律外推至更大规模的团队,预测 n=6 时约需 69 轮,n=10 时约需 157 轮(由指数不确定性得到的 95% 置信区间分别为"
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": " 69 轮,n=10 时约需 157 轮(由指数不确定性得到的 95% 置信区间分别为 [64, 74] 和 [143, 172]),相"
+    },
+    {
+      "tex": "&lt;5",
+      "original": "<5",
+      "context": "gle 模型展现出一致的跨架构效率(不同拓扑之间的性能差异范围 <5%)。这些模式可能反映了模型家族在指令遵循、上下文利用、轮次间一"
+    },
+    {
+      "tex": "N{=}260",
+      "original": "N=260",
+      "context": "我们对包含 6 个基准的回归分析(N=260)进行了三项稳健性检验,分别针对伪重复、多重性和能力指标敏感性。"
+    },
+    {
+      "tex": "G=6",
+      "original": "G=6",
+      "context": "我们使用聚类稳健标准误重新估计了回归模型(按数据集聚类,G=6,采用 CR1 校正及 t5 临界值)。主要在数据集层面变化的预"
+    },
+    {
+      "tex": "t_{5}",
+      "original": "t5 ",
+      "context": "重新估计了回归模型(按数据集聚类,G=6,采用 CR1 校正及 t5 临界值)。主要在数据集层面变化的预测变量(包括 log_tool"
+    },
+    {
+      "tex": "p{=}0.004",
+      "original": "p=0.004",
+      "context": ",而非已确认的效应。single_agent_baseline(p=0.004)和 error_x_baseline(p=0.030)在聚类稳"
+    },
+    {
+      "tex": "p=0.030",
+      "original": "p=0.030",
+      "context": "line(p=0.004)和 error_x_baseline(p=0.030)在聚类稳健推断下仍具有显著性,证实能力饱和这一发现是获得最稳健"
+    },
+    {
+      "tex": "r=0.45",
+      "original": "r=0.45",
+      "context": "在全部六个基准上的平均单智能体性能。这两个指标仅呈中等程度相关(r=0.45),印证了静态基准综合指标与动态智能体性能存在偏离这一担忧。AC"
+    },
+    {
+      "tex": "R^{2}_{\\text{CV}}",
+      "original": "R2CV",
+      "context": "动态智能体性能存在偏离这一担忧。ACI 提高了交叉验证拟合优度(R2CV:0.373→0.413),且没有任何研究发现发生反转,因此我们"
+    },
+    {
+      "tex": "0.373\\to 0.413",
+      "original": "0.373→0.413",
+      "context": "性能存在偏离这一担忧。ACI 提高了交叉验证拟合优度(R2CV:0.373→0.413),且没有任何研究发现发生反转,因此我们建议今后将 ACI 作为"
+    },
+    {
+      "tex": "\\times",
+      "original": "×",
+      "context": "fied 和 Terminal-Bench 的全部 16 种模型×基准配置中,能力饱和阈值(约 45%)的匹配率达到 94%,进一"
+    },
+    {
+      "tex": "p&lt;0.001",
+      "original": "p<0.001",
+      "context": " 45%)的匹配率达到 94%,进一步支持了这一阈值(二项检验 p<0.001)。"
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": "ench 所使用的 50–100 个实例)。Bootstrap 95% 置信区间(10,000 次重采样)在每个单元格中的典型宽度为 ±"
+    },
+    {
+      "tex": "\\pm",
+      "original": "±",
+      "context": " 置信区间(10,000 次重采样)在每个单元格中的典型宽度为 ±20 个百分点;尽管在 n=20 时,单独的成对比较统计功效不足"
+    },
+    {
+      "tex": "n=20",
+      "original": "n=20 ",
+      "context": "次重采样)在每个单元格中的典型宽度为 ±20 个百分点;尽管在 n=20 时,单独的成对比较统计功效不足,但跨 8 个模型 × 2 个基准"
+    },
+    {
+      "tex": "\\times",
+      "original": "× ",
+      "context": "在 n=20 时,单独的成对比较统计功效不足,但跨 8 个模型 × 2 个基准的总体趋势仍然稳健(例如,45% 阈值达到 94% 的"
+    },
+    {
+      "tex": "p&lt;0.001",
+      "original": "p <0.001",
+      "context": "势仍然稳健(例如,45% 阈值达到 94% 的匹配率,二项检验 p <0.001)。所有单元格的 bootstrap 置信区间均在表 16 中报"
+    },
+    {
+      "tex": "G=6",
+      "original": "G=6",
+      "context": "(vii) 我们的回归分析在数据集层面进行聚类(G=6)。当聚类数量较少时,聚类稳健标准误已知较为保守,而且若干在朴素"
+    },
+    {
+      "tex": "p{=}0.004",
+      "original": "p=0.004",
+      "context": "45% 时,协调带来的收益递减;这一发现同时得到了聚类稳健推断(p=0.004)和 Holm–Bonferroni 多重比较校正(pHolm="
+    },
+    {
+      "tex": "p_{\\text{Holm}}=0.018",
+      "original": "pHolm=0.018",
+      "context": "=0.004)和 Holm–Bonferroni 多重比较校正(pHolm=0.018)的确认。另外两种方向性模式在全部六个基准中一致出现:一是工具与"
+    },
+    {
+      "tex": "4.4\\times",
+      "original": "4.4×",
+      "context": "务会受到协调开销的影响;二是依赖架构的轨迹级错误放大,其幅度从 4.4×(集中式)到 17.2×(独立式)不等。性能增益随任务结构而显著"
+    },
+    {
+      "tex": "17.2\\times",
+      "original": "17.2×",
+      "context": ";二是依赖架构的轨迹级错误放大,其幅度从 4.4×(集中式)到 17.2×(独立式)不等。性能增益随任务结构而显著变化,从 Finance"
+    },
+    {
+      "tex": "{+}80.8\\%",
+      "original": "+80.8% ",
+      "context": "增益随任务结构而显著变化,从 Finance Agent 上的 +80.8% 到 PlanCraft 上的 −70.0%,表明协调的收益取决于"
+    },
+    {
+      "tex": "{-}70.0\\%",
+      "original": "−70.0%",
+      "context": " Agent 上的 +80.8% 到 PlanCraft 上的 −70.0%,表明协调的收益取决于任务的可分解性,而非团队规模。"
+    },
+    {
+      "tex": "R^{2}{=}0.373",
+      "original": "R2=0.373",
+      "context": "我们推导了一个预测模型(在全部六个基准上 R2=0.373;采用基于任务的能力指标时 R2=0.413),在为留出配置选择"
+    },
+    {
+      "tex": "R^{2}{=}0.413",
+      "original": "R2=0.413",
+      "context": "(在全部六个基准上 R2=0.373;采用基于任务的能力指标时 R2=0.413),在为留出配置选择最优架构时达到了 87% 的准确率。对于在 "
+    },
+    {
+      "tex": "a_{i}",
+      "original": "ai",
+      "context": "alBench [25](https://www.tbench.ai/,86 个实例,使用前 20 个实例)。全部 260 种实验配"
+    },
+    {
+      "tex": "a_{i}",
+      "original": "ai",
+      "context": "gents.\n\nNote: https://cognition.ai/blog/dont-build-multi-agentsAcc"
+    },
+    {
+      "tex": "a_{i}",
+      "original": "ai",
+      "context": "智能指数(https://artificialanalysis.ai/evaluations/artificial-analysis"
+    },
+    {
+      "tex": "\\tau^{2}",
+      "original": "τ2",
+      "context": "-LCR [67]、Terminal-Bench Hard 和 τ2-Bench Telecom [24]),并采用了严谨的标准化、"
+    },
+    {
+      "tex": "\\pm 1\\%",
+      "original": "±1%",
+      "context": "综合指标;(iv) 展现出较高的统计可靠性(报告的置信区间小于 ±1%)。因此,它适合作为研究智能体性能如何随底层模型能力扩展的基础维"
+    },
+    {
+      "tex": "&gt;",
+      "original": "> ",
+      "context": "emini-3.0 Flash 呈现相反模式:集中式(0.48)> 去中心化(0.40)。"
+    },
+    {
+      "tex": "&gt;",
+      "original": "> ",
+      "context": "而 BrowseComp 模式(去中心化 > 集中式)则因模型家族而异。"
+    },
+    {
+      "tex": "P_{\\text{SA}}=0.45",
+      "original": "PSA = 0.45",
+      "context": "数均为 75,单智能体性能仍存在显著差异:GPT-5.2 达到 PSA = 0.45,而 Gemini-3.0 Pro 和 Gemini-3.0 F"
+    },
+    {
+      "tex": "\\hat{P}_{\\text{Hybrid}}=0.560",
+      "original": "P̂Hybrid = 0.560",
+      "context": "扩展方程预测混合式架构对三个模型均为最优(P̂Hybrid = 0.560),但实证结果显示,集中式和去中心化架构取得了更优性能。这一差异"
+    },
+    {
+      "tex": "\\hat{\\beta}_{I}=0.126",
+      "original": "β̂I = 0.126",
+      "context": "取得了更优性能。这一差异反映了两个因素:(1) 对智能水平效应(β̂I = 0.126)进行了超出训练范围的线性外推;(2) 该模型未能捕捉混合式架构"
+    },
+    {
+      "tex": "+37.0\\%",
+      "original": "+37.0%",
+      "context": "成比例的开销惩罚。该方程系统性地高估混合式架构的性能(平均误差 +37.0%),而对集中式(平均误差 +3.0%)和去中心化架构(带符号平均"
+    },
+    {
+      "tex": "+3.0\\%",
+      "original": "+3.0%",
+      "context": "合式架构的性能(平均误差 +37.0%),而对集中式(平均误差 +3.0%)和去中心化架构(带符号平均误差 +8.8%)的预测校准较为合理"
+    },
+    {
+      "tex": "+8.8\\%",
+      "original": "+8.8%",
+      "context": "对集中式(平均误差 +3.0%)和去中心化架构(带符号平均误差 +8.8%)的预测校准较为合理。这些结果表明,尽管扩展"
+    },
+    {
+      "tex": "D\\in[0,1]",
+      "original": "D ∈ [0,1] ",
+      "context": "我们使用有序评分 D ∈ [0,1] 来表征领域复杂度,该评分反映所评估基准中的顺序相互依赖程度和实测"
+    },
+    {
+      "tex": "D\\in[0,1]",
+      "original": "D ∈ [0,1] ",
+      "context": "领域复杂度 D ∈ [0,1] 根据以下三项实测任务属性赋值,每项属性均归一化至 [0,1]:"
+    },
+    {
+      "tex": "D\\approx 0.40",
+      "original": "D ≈ 0.40",
+      "context": "我们的分析发现,复杂度的临界阈值为 D ≈ 0.40。低于该阈值时,多智能体架构通过有效的任务分解和并行推理产生净正"
+    },
+    {
+      "tex": "a_{i}",
+      "original": "ai",
+      "context": "现使用 LiteLLM(https://www.litellm.ai/)统一访问不同模型提供商的 API,并使用 LangChain"
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": "估环境计算成本较高;表 16 报告了自助法(bootstrap)95% 置信区间。实例选择确保对每个基准中的任务类型和难度级别具有代表性"
+    },
+    {
+      "tex": "\\Delta\\mathcal{I}",
+      "original": "ΔI ",
+      "context": "信息增益 ΔI 用于量化通过智能体协调实现的任务不确定性降低程度。我们通过贝叶斯"
+    },
+    {
+      "tex": "Y\\in\\{0,1\\}",
+      "original": "Y ∈ {0, 1} ",
+      "context": "其中,Y ∈ {0, 1} 是任务成功指示变量,spre 是协调前智能体的状态表示(初始推理"
+    },
+    {
+      "tex": "\\mathbf{s}_{\\text{pre}}",
+      "original": "spre ",
+      "context": "其中,Y ∈ {0, 1} 是任务成功指示变量,spre 是协调前智能体的状态表示(初始推理轨迹),spost 是协调后的"
+    },
+    {
+      "tex": "\\mathbf{s}_{\\text{post}}",
+      "original": "spost ",
+      "context": "功指示变量,spre 是协调前智能体的状态表示(初始推理轨迹),spost 是协调后的状态(最终汇总输出)。方差通过蒙特卡洛采样估计:我们使"
+    },
+    {
+      "tex": "\\tau=0.7",
+      "original": "τ = 0.7",
+      "context": "的状态(最终汇总输出)。方差通过蒙特卡洛采样估计:我们使用温度 τ = 0.7,为每个状态生成 K = 10 条推理轨迹,并计算预测成功概率的"
+    },
+    {
+      "tex": "K=10",
+      "original": "K = 10 ",
+      "context": "蒙特卡洛采样估计:我们使用温度 τ = 0.7,为每个状态生成 K = 10 条推理轨迹,并计算预测成功概率的经验方差。对于二元结果,该式简化"
+    },
+    {
+      "tex": "\\hat{p}(\\mathbf{s})",
+      "original": "p̂(s) ",
+      "context": "其中,p̂(s) 是各个样本的平均预测成功概率。"
+    },
+    {
+      "tex": "\\Delta",
+      "original": "Δ",
+      "context": "相对较强模型同构配置的差值 Δ"
+    },
+    {
+      "tex": "N{=}260",
+      "original": "N = 260",
+      "context": " | 使用不同能力指标时的回归拟合结果(包含 6 个基准的模型,N = 260)。智能体能力指数(Agentic Capability Ind"
+    },
+    {
+      "tex": "N{=}260",
+      "original": "N=260",
+      "context": "关键预测变量的朴素 p 值与聚类稳健 p 值(6 个基准的模型,N=260,G=6 个聚类)。在数据集层面变化的预测变量,在聚类稳健推断下"
+    },
+    {
+      "tex": "G=6",
+      "original": "G=6 ",
+      "context": "的朴素 p 值与聚类稳健 p 值(6 个基准的模型,N=260,G=6 个聚类)。在数据集层面变化的预测变量,在聚类稳健推断下表现出显著"
+    },
+    {
+      "tex": "\\alpha=0.05",
+      "original": "α=0.05",
+      "context": "5|Holm–Bonferroni 多重比较校正(19 个假设,α=0.05)。三个预测变量在族错误率校正后仍显著。"
+    },
+    {
+      "tex": "95\\%",
+      "original": "95% ",
+      "context": "erified 和 Terminal-Bench 的解决率及其 95% 自助法置信区间(n=20 个实例,10,000 次重采样)。数值"
+    },
+    {
+      "tex": "n=20",
+      "original": "n=20 ",
+      "context": "rminal-Bench 的解决率及其 95% 自助法置信区间(n=20 个实例,10,000 次重采样)。数值表示为点估计 [下限, 上"
+    }
+  ],
+  "mathErrors": [],
+  "equationAudit": [
+    {
+      "sourceBlock": 36,
+      "label": "Agent action-observation-history update",
+      "expressions": [
+        {
+          "source": "\\alpha_{i,t}=\\pi_{i}(h_{i,t}),\\quad o_{i,t}=E(\\alpha_{i,t}),\\quad h_{i,t+1}=f_{i}(h_{i,t},\\alpha_{i,t},o_{i,t}),",
+          "presentAtRelevantSection": true
+        }
+      ]
+    },
+    {
+      "sourceBlock": 64,
+      "label": "Agentic-task performance criterion",
+      "expressions": [
+        {
+          "source": "\\frac{\\max_{\\pi}\\mathbb{E}[R(\\tau)]-\\max_{g}\\mathbb{E}[R(g(x))]}{\\max_{\\pi}\\mathbb{E}[R(\\tau)]}&gt;\\delta,",
+          "presentAtRelevantSection": true
+        }
+      ]
+    },
+    {
+      "sourceBlock": 135,
+      "label": "Equation (1): complete scaling regression",
+      "expressions": [
+        {
+          "source": "\\displaystyle P={\\color[rgb]{0.8008,0,0}\\beta_{0}}",
+          "presentAtRelevantSection": true
+        },
+        {
+          "source": "\\displaystyle+{\\color[rgb]{0,0.3984,0.8008}\\beta_{1}(I-\\bar{I})}+\\beta_{2}(I-\\bar{I})^{2}+{\\color[rgb]{0.8008,0,0}\\beta_{3}\\log(1+T)}+\\beta_{4}\\log(1+n_{a})",
+          "presentAtRelevantSection": true
+        },
+        {
+          "source": "\\displaystyle+\\beta_{5}\\log(1+O\\%)+\\beta_{6}c+\\beta_{7}R+\\beta_{8}E_{c}+\\beta_{9}\\log(1+A_{e}^{\\text{trace}})",
+          "presentAtRelevantSection": true
+        },
+        {
+          "source": "\\displaystyle+{\\color[rgb]{0,0.3984,0.8008}\\beta_{10}P_{\\text{SA}}}+\\beta_{11}(I\\times E_{c})+{\\color[rgb]{0,0.3984,0.8008}\\beta_{12}(A_{e}^{\\text{trace}}\\times P_{\\text{SA}})}",
+          "presentAtRelevantSection": true
+        },
+        {
+          "source": "\\displaystyle+\\beta_{13}(O\\%\\times T)+{\\color[rgb]{0,0.3984,0.8008}\\beta_{14}(R\\times n_{a})}+\\beta_{15}(c\\times I)",
+          "presentAtRelevantSection": true
+        },
+        {
+          "source": "\\displaystyle+{\\color[rgb]{0,0.3984,0.8008}\\beta_{16}(E_{c}\\times T)}+{\\color[rgb]{0,0.3984,0.8008}\\beta_{17}(P_{\\text{SA}}\\times\\log(1+n_{a}))}",
+          "presentAtRelevantSection": true
+        },
+        {
+          "source": "\\displaystyle+\\beta_{18}(I\\times\\log(1+T))+\\beta_{19}(A_{e}^{\\text{trace}}\\times T)+\\varepsilon,",
+          "presentAtRelevantSection": true
+        }
+      ]
+    },
+    {
+      "sourceBlock": 150,
+      "label": "Redundancy contribution",
+      "expressions": [
+        {
+          "source": "\\Delta P_{\\text{redundancy}}=0.024\\times 0.50\\times 4=0.048,",
+          "presentAtRelevantSection": true
+        }
+      ]
+    },
+    {
+      "sourceBlock": 154,
+      "label": "Single/multi-agent decision boundary",
+      "expressions": [
+        {
+          "source": "P_{\\text{SA}}^{*}=-\\frac{\\hat{\\beta}_{4}}{\\hat{\\beta}_{17}}\\approx\\frac{0.040}{0.236}=0.170\\quad\\text{(in standardized units)},",
+          "presentAtRelevantSection": true
+        }
+      ]
+    },
+    {
+      "sourceBlock": 167,
+      "label": "Turn-count power law",
+      "expressions": [
+        {
+          "source": "T=2.72\\times(n+0.5)^{1.724},\\quad R^{2}=0.974,\\quad 95\\%\\text{ CI on exponent}:[1.685,1.763],\\quad p&lt;0.001.",
+          "presentAtRelevantSection": true
+        }
+      ]
+    },
+    {
+      "sourceBlock": 171,
+      "label": "Message-density logarithmic fit",
+      "expressions": [
+        {
+          "source": "S=0.73+0.28\\ln(c),\\quad R^{2}=0.68,\\quad p&lt;0.001,",
+          "presentAtRelevantSection": true
+        }
+      ]
+    },
+    {
+      "sourceBlock": 304,
+      "label": "Equation (2): Bayesian information gain",
+      "expressions": [
+        {
+          "source": "\\Delta\\mathcal{I}=\\frac{1}{2}\\log\\frac{\\text{Var}[Y|\\mathbf{s}_{\\text{pre}}]}{\\text{Var}[Y|\\mathbf{s}_{\\text{post}}]},",
+          "presentAtRelevantSection": true
+        }
+      ]
+    },
+    {
+      "sourceBlock": 306,
+      "label": "Equation (3): Bernoulli variance",
+      "expressions": [
+        {
+          "source": "\\text{Var}[Y|\\mathbf{s}]=\\hat{p}(\\mathbf{s})(1-\\hat{p}(\\mathbf{s})),",
+          "presentAtRelevantSection": true
+        }
+      ]
+    }
+  ],
+  "essentialEquationsComplete": true,
+  "numberedReferencesComplete": true,
+  "referenceCount": 67,
+  "sectionLabels": [
+    "迈向智能体系统规模扩展的科学",
+    "1. 引言",
+    "2. 相关工作",
+    "多智能体系统(MAS)与单智能体系统(SAS)",
+    "智能体任务与基准",
+    "扩展定律与协调机制",
+    "3. 智能体系统与任务",
+    "3.1. 系统定义",
+    "单智能体系统（SAS）。",
+    "多智能体系统（MAS）。",
+    "独立式 MAS：",
+    "集中式 MAS：",
+    "去中心化式 MAS：",
+    "混合式 MAS：",
+    "通信与协调。",
+    "3.2. 智能体任务与基准",
+    "环境反馈为何重要。",
+    "基准设计原则。",
+    "4. 实验与结果",
+    "RQ1. 哪些因素决定智能体系统的性能(例如模型能力、协调架构、任务属性及其相互作用)?",
+    "RQ2. 在什么条件下,智能体间的协调会提高或降低智能体系统的性能?",
+    "RQ3. 我们能否推导出定量的规模扩展原则,根据可测量的属性预测给定任务的最佳智能体架构?",
+    "4.1. 实验设置",
+    "基准测试。",
+    "LLM 与智能水平扩展。",
+    "智能体架构与复杂度。",
+    "指标与验证。",
+    "4.2. 主要结果",
+    "MAS 表现出领域依赖性,且随架构而变化。",
+    "领域复杂度调节协调效能。",
+    "架构与 LLM 家族之间的交互揭示了厂商特有的协调机制。",
+    "4.3. 扩展原则",
+    "回归模型实现交叉验证 \\(R^{2}{=}0.413\\)（ACI）/ \\(R^{2}{=}0.373\\)（智能指数）。",
+    "效率—工具交互呈现一致的方向性模式（\\(\\hat{\\beta}=-0.096\\)、\\(p=0.002\\)）。",
+    "错误放大呈现依赖于架构的灾难性失效模式。",
+    "开销通过 \\(O\\%\\times T\\) 交互随任务复杂度呈非线性扩展。",
+    "智能水平呈现线性正效应（\\(\\hat{\\beta}_{I}=0.126\\)、\\(p=0.008\\)）。",
+    "冗余在规模扩大时带来小幅收益（\\(\\hat{\\beta}_{R\\times n_{a}}=0.024\\)、\\(p=0.034\\)）。",
+    "扩展原则支持定量选择架构。",
+    "4.4. 协调效率、错误动态与信息传递",
+    "轮次数随智能体数量呈幂律扩展。",
+    "消息密度与性能之间呈现对数饱和关系。",
+    "错误吸收机制。",
+    "错误分类揭示了架构特有的失败模式。",
+    "信息增益(IG)可预测低复杂度领域中的 MAS 收益。",
+    "协调模式的跨领域一致性。",
+    "经济效率与模型家族特有的成本收益权衡。",
+    "LLM 家族特有的部署特征与模型—架构匹配。",
+    "4.5. 稳健性与敏感性分析",
+    "聚类稳健推断。",
+    "多重比较校正。",
+    "能力指标敏感性。",
+    "跨领域泛化。",
+    "5. 局限性",
+    "6. 结论",
+    "数据可用性",
+    "代码可用性",
+    "参考文献",
+    "附录 A. 模型智能指数",
+    "扩展 Artificial Analysis 评测的覆盖范围",
+    "B. 样本外验证",
+    "定性发现的验证。",
+    "模型家族差异。",
+    "架构选择准确性。",
+    "C. 领域复杂度",
+    "C.1. 复杂度评分的赋值",
+    "C.2. 领域特征描述",
+    "C.3. 临界阈值",
+    "D. 数据集",
+    "Finance Agent。",
+    "BrowseComp Plus。",
+    "WorkBench。",
+    "Plancraft。",
+    "SWE-bench Verified。",
+    "Terminal-Bench。",
+    "E. 实现细节",
+    "E.1. 技术基础设施",
+    "API 集成。",
+    "工具环境。",
+    "E.2. 智能体配置",
+    "架构参数。",
+    "异构模型。",
+    "E.3. 提示编译系统",
+    "数据集集成。",
+    "E.4. 评估方法",
+    "样本量。",
+    "限制与控制。",
+    "E.5. 信息增益计算",
+    "F. SWE-bench Verified 和 Terminal-Bench 结果"
+  ],
+  "remainingHangul": 0,
+  "representationNotes": [
+    "Source 9 equation-layout tables were converted to display blocks without removing any of their 15 LaTeX expressions; source table 1 span matrix was restored as an actual 7x3 table.",
+    "All 6 numbered figure captions remain in Chinese; the 5 architecture diagrams and all 12 model-logo references are at their corresponding table cells.",
+    "Inline arrow glyphs in execution examples remain Unicode arrows; Chinese multipliers such as 倍 and prose 约 remain valid textual equivalents of source math; formulas are not appended as a detached collection.",
+    "Source and translation have different inline token and superscript boundaries; counts are diagnostic and supplemented by exact main-equation, table-matrix, figure-label, heading and bibliography checks.",
+    "Original source inconsistencies in claims or cross-references were not silently rewritten."
+  ],
+  "hashes": {
+    "sourceSha256": "5c91f175130e2549c0fd560f78becc1de8b5924c7a784f45796bddf095f283de",
+    "translationSha256": "65be483980e570fbadd66ad4215a0251b1f02131e7460ca3e30c01db751a0068"
+  },
+  "status": "ready-for-root-application"
+}

@@ -1,0 +1,1983 @@
+=== SOURCE_PDF_PAGE 2650 ===
+32.2. CONCEPTS OF PROBABILITY                                                                                        2623
+
+
+
+   Another, similar application of the Boolean AND function to probability is the calculation of
+
+system reliability (R) based on the individual reliability values of components necessary for the
+
+system’s function. If we know the reliability values for several essential15 system components,
+
+and we also know those reliability values are based on independent (unrelated) failure modes, the
+
+overall system reliability will be the product (Boolean AND) of those component reliabilities. This
+
+mathematical expression is known as Lusser’s product law of reliabilities:
+
+
+
+                                       Rsystem = R1 × R2 × R3 × · · · × Rn
+
+    As simple as this law is, it is surprisingly unintuitive. Lusser’s Law tells us that any system
+
+depending on the performance of several essential components will be less reliable than the least-
+
+reliable of those components. This is akin to saying that a chain will be weaker than its weakest
+
+link!
+
+    To give an illustrative example, suppose a complex system depended on the reliable operation
+
+of six key components in order to function, with the individual reliabilities of those six components
+
+being 91%, 92%, 96%, 95%, 93%, and 92%, respectively. Given individual component reliabilities
+
+all greater than 90%, one might be inclined to think the overall reliability would be quite good.
+
+However, following Lusser’s Law we find the reliability of this system (as a whole) is only 65.3%
+
+because 0.91 × 0.92 × 0.96 × 0.95 × 0.93 × 0.92 = 0.653.
+
+    In his excellent text Reliability Theory and Practice, author Igor Bazovsky recounts the German
+
+V1 missile project during World War Two, and how early assumptions of system reliability were
+
+grossly inaccurate16 . Once these faulty assumptions of reliability were corrected, development of
+
+the V1 missile resulted in greatly increased reliability until a system reliability of 75% (three out of
+
+four) was achieved.
+
+
+
+
+
+
+
+
+
+  15 Here, “essential” means the system will fail if any of these identified components fails. Thus, Lusser’s Law implies
+
+
+
+a logical “AND” relationship between the components’ reliability values and the overall system reliability.
+
+  16 According to Bazovsky (pp. 275-276), the first reliability principle adopted by the design team was that the
+
+
+
+system could be no more reliable than its least-reliable (weakest) component. While this is technically true, the
+
+mistake was to assume that the system would be as reliable as its weakest component (i.e. the “chain” would be
+
+exactly as strong as its weakest link). This proved to be too optimistic, as the system would still fail due to the failure
+
+of “stronger” components even when the “weaker” components happened to survive. After noting the influence of
+
+“stronger” components’ unreliabilities on overall system reliability, engineers somehow reached the bizarre conclusion
+
+that system reliability was equal to the mathematical average of the components’ reliabilities. Not surprisingly, this
+
+proved even less accurate than the “weakest link” principle. Finally, the designers were assisted by the mathematician
+
+Erich Pieruschka, who helped formulate Lusser’s Law.
+
+=== SOURCE_PDF_PAGE 2651 ===
+2624                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+The logical “OR” function
+
+The OR function regards probabilities of two or more redundant events (i.e. where the outcome of
+
+interest happens if any one of the events happen). Another example using a die is the probability
+
+of rolling a “four” on the first toss or on the second toss. It should be intuitively obvious that the
+
+probability of rolling a “four” on either toss will be more probable (i.e. more likely) than rolling a
+
+“four” on a single toss. The shaded field of possibilities (36 in all) demonstrate the likelihood of this
+
+either/or result compared to the likelihood of either value on either toss:
+
+
+
+
+
+
+
+
+
+       P(4, first toss)
+
+                                            P(4 on first or second toss)
+
+                              OR
+
+   P(4, second toss)
+
+
+
+
+
+
+
+
+
+    As you can see, there are eleven outcomes matching the specific criteria out of 36 total possible
+
+outcomes (the outcome with two “four” rolls counts as a single trial matching the stated criteria, just
+
+as all the other trials containing only one “four” roll count as single trials). This yields a probability
+
+                                11
+
+value of eleven-in-thirty six ( 36 ) for the specified combination. This result may defy your intuition,
+
+if you assumed the OR function would be the simple sum of individual probabilities ( 61 + 16 = 26 or
+
+1                                                                   1    1      1
+
+3 ), as opposed to the AND function’s product of probabilities ( 6 × 6 = 36 ). In truth, there is an
+
+application of the OR function where the probability is the simple sum, but that will come later in
+
+this presentation.
+
+    As with the logical “AND” function, the logical “OR” function assumes the events in question
+
+are independent from each other. That is to say, the events lack a common cause, and are not
+
+contingent upon one another in any way.
+
+=== SOURCE_PDF_PAGE 2652 ===
+32.2. CONCEPTS OF PROBABILITY                                                                     2625
+
+
+
+    For now, a way to understand why we get a probability value of 1136 for our OR function with two
+
+1
+
+6  input probabilities is to derive the OR function from other functions whose probability laws we
+
+already know with certainty. From Boolean algebra, DeMorgan’s Theorem tells us an OR function
+
+is equivalent to an AND function with all inputs and outputs inverted (A + B = A B):
+
+
+
+                                (Equivalent logic functions)
+
+
+
+                           OR                                AND
+
+
+
+
+
+   We already know the complement (inversion) of a probability is the value of that probability
+
+subtracted from one (P = 1 − P ). This gives us a way to symbolically express the DeMorgan’s
+
+Theorem definition of an OR function in terms of an AND function with three inversions:
+
+
+
+
+
+                                                            P(A)
+
+                                                                    P(A) × P(B)
+
+
+
+     P(A)                                      P(A)
+
+                 OR         P(A or B)                              AND                P(A or B)
+
+     P(B)                                      P(B)
+
+
+
+
+
+                                                            P(B)              P(A) × P(B)
+
+
+
+   Knowing that P (A) = 1 − P (A) and P (B) = 1 − P (B), we may substitute these inversions into
+
+the triple-inverted AND function to arrive at an expression for the OR function in simple terms of
+
+P (A) and P (B):
+
+
+
+                                      P (A or B) = P (A) × P (B)
+
+
+
+
+
+                                 P (A or B) = (1 − P (A))(1 − P (B))
+
+
+
+
+
+                              P (A or B) = 1 − [(1 − P (A))(1 − P (B))]
+
+    Distributing terms on the right side of the equation:
+
+
+
+                          P (A or B) = 1 − [1 − P (B) − P (A) + P (A)P (B)]
+
+
+
+
+
+                              P (A or B) = P (B) + P (A) − P (A)P (B)
+
+    This, then, is our third law of probability:
+
+
+
+                             P (A or B) = P (B) + P (A) − P (A) × P (B)
+
+=== SOURCE_PDF_PAGE 2653 ===
+2626                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+   Inserting our example probabilities of 16 for both P (A) and P (B), we obtain the following
+
+probability for the OR function:
+
+                                                        
+
+                                              1 1      1     1
+
+                                 P (A or B) = + −
+
+                                              6 6      6     6
+
+                                                       
+
+                                                  2     1
+
+                                     P (A or B) = −
+
+                                                  6    36
+
+                                                       12   1
+
+                                        P (A or B) =      −
+
+                                                       36 36
+
+                                                          11
+
+                                           P (A or B) =
+
+                                                          36
+
+    This confirms our previous conclusion of there being an 11 36 probability of rolling a “four” on the
+
+first or second rolls of a die.
+
+    We may return to our example of a double-block valve assembly for a practical application of OR
+
+probability. When illustrating the AND probability function, we focused on the probability of both
+
+block valves failing to shut off when needed, since both valve 1 and valve 2 would have to fail open in
+
+order for the double-block assembly to fail in shutting off flow. Now, we will focus on the probability
+
+of either block valve failing to open when needed. While the AND scenario was an exploration of
+
+the system’s un-dependability (i.e. the probability it might fail to stop a dangerous condition), this
+
+scenario is an exploration of the system’s un-security (i.e. the probability it might fail to resume
+
+normal operation).
+
+
+
+                         Block valve #1                     Block valve #2
+
+
+
+                                 S                                 S
+
+
+
+
+
+
+
+                      P(fail shut) = 0.0003              P(fail shut) = 0.0001
+
+
+
+   Each block valve is designed to be able to shut off flow independently, so that the flow of
+
+(potentially) dangerous process fluid will be halted if either or both valves shut off. The probability
+
+that process fluid flow may be impeded by the failure of either valve to open is thus a simple
+
+(non-exclusive) OR function:
+
+
+
+
+
+P (assembly fail) = P (valve 1 fail shut)+P (valve 2 fail shut)−P (valve 1 fail shut)×P (valve 2 fail shut)
+
+
+
+
+
+                       P (assembly fail) = 0.0003 + 0.0001 − (0.0003 × 0.0001)
+
+
+
+                           P (assembly fail) = 0.0003997 = 3.9997 × 10−4
+
+=== SOURCE_PDF_PAGE 2654 ===
+32.2. CONCEPTS OF PROBABILITY                                                                   2627
+
+
+
+    A similar application of the OR function is seen when we are dealing with exclusive events. For
+
+instance, we could calculate the probability of rolling either a “three” or a “four” in a single toss
+
+of a die. Unlike the previous example where we had two opportunities to roll a “four,” and two
+
+sequential rolls of “four” counted as a single successful trial, here we know with certainty that the
+
+die cannot land on “three” and “four” in the same roll. Therefore, the exclusive OR probability (XOR)
+
+is much simpler to determine than a regular OR function:
+
+
+
+
+
+
+
+
+
+                                                                   P(3 or 4 on first toss)
+
+                 P(4, first toss)
+
+                                             XOR
+
+                 P(3, first toss)
+
+
+
+
+
+
+
+
+
+    This is the only type of scenario where the function probability is the simple sum of the input
+
+probabilities. In cases where the input probabilities are mutually exclusive (i.e. they cannot occur
+
+simultaneously or in a specific sequence), the probability of one or the other happening is the sum
+
+of the individual probabilities. This leads us to our fourth probability law:
+
+
+
+                                    P (A exclusively or B) = P (A) + P (B)
+
+=== SOURCE_PDF_PAGE 2655 ===
+2628                               CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    A practical example of the exclusive-or (XOR) probability function may be found in the failure
+
+analysis of a single block valve. If we consider the probability this valve may fail in either condition
+
+(stuck open or stuck shut), and we have data on the probabilities of the valve failing open and failing
+
+shut, we may use the XOR function to model the system’s general unreliability17 . We know that the
+
+exclusive-or function is the appropriate one to use here because the two “input” scenarios (failing
+
+open versus failing shut) absolutely cannot occur at the same time:
+
+
+
+                                                 Block valve
+
+
+
+                                                       S
+
+
+
+
+
+
+
+                                          P(fail open) = 0.0002
+
+                                          P(fail shut) = 0.0003
+
+
+
+
+
+                         P (valve fail) = P (valve fail open) + P (valve fail shut)
+
+
+
+
+
+                                      P (valve fail) = 0.0002 + 0.0003
+
+
+
+                                     P (valve fail) = 0.0005 = 5 × 10−4
+
+     If the intended safety function of this block valve is to shut off the flow of fluid if a dangerous
+
+condition is detected, then the probability of this valve’s failure to shut when needed is a measure
+
+of its undependability. Conversely, the probability of this valve’s failure to open under normal (safe)
+
+operating conditions is a measure of its unsecurity. The XOR of the valve’s undependability and its
+
+unsecurity therefore represents its unreliability. The complement of this value will be the valve’s
+
+reliability: 1 − 0.0005 = 0.9995. This reliability value tells us we can expect the valve to operate as
+
+it’s called to 99.95% of the time, and we should expect 5 failures out of every 10,000 calls for action.
+
+
+
+
+
+
+
+
+
+ 17 Here we have an example where dependability and security are lumped together into one “reliability” quantity.
+
+=== SOURCE_PDF_PAGE 2656 ===
+32.2. CONCEPTS OF PROBABILITY                                                                 2629
+
+
+
+Summary of probability laws
+
+
+
+
+
+The complement (inversion) of a probability:
+
+
+
+                                        P (A) = 1 − P (A)
+
+
+
+
+
+
+
+The probability of coincidental events (where both must happen either simultaneously or in specific
+
+sequence) for the result of interest to occur:
+
+
+
+                                   P (A and B) = P (A) × P (B)
+
+
+
+
+
+
+
+The probability of redundant events (where either or both may happen) for the result of interest to
+
+occur:
+
+
+
+                           P (A or B) = P (B) + P (A) − P (A) × P (B)
+
+
+
+
+
+
+
+The probability of exclusively redundant events (where either may happen, but not simultaneously
+
+or in specific sequence) for the result of interest to occur:
+
+
+
+                        P (A exclusively or B exclusively) = P (A) + P (B)
+
+=== SOURCE_PDF_PAGE 2657 ===
+2630                                    CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+32.2.3       Applying probability laws to real systems
+
+The relatively simple concepts of AND and OR Boolean functions become surprisingly complicated
+
+when applying them to real-life measures of component reliability, mainly because reliability is
+
+measured in multiple ways. As we have already seen, dependability (D) and security (S) are related
+
+concepts in that they both describe the probability of a system or system component functioning
+
+properly, but defy simple correlation because they imply different failure modes. “Dependability”
+
+for any safety-related system or component is the probability that it will perform its safety function
+
+when called upon in an emergency. “Security” by contrast is the probability that the system or
+
+component in question will maintain normal operation when there is no emergency.
+
+    To illustrate, we will examine the overpressure protection features of a “knock-out drum” used
+
+to collect small amounts of liquid entrained in a gas stream. This particular vessel is equipped with
+
+two pressure-safety valves (PSV-11 and PSV-12) designed to open and vent gas to atmosphere in
+
+the event of an overpressure condition (over 410 PSIG):
+
+
+
+                                          Vent stacks 20’ above grade
+
+
+
+
+
+
+
+
+
+                                                  PSV                 PSV
+
+                                                   11                  12
+
+                                                                                 PG
+
+                                                                                 131
+
+                                              Set @               Set @
+
+                                             410 PSIG            410 PSIG
+
+
+
+
+
+
+
+                                  12"                   4"                  4"     1/2"      12"
+
+
+
+
+
+
+
+
+
+                                                             Knock-out drum
+
+
+
+
+
+
+
+
+
+   Suppose each of these pressure safety valves has a dependability (D) rating of 0.9992, which
+
+means each one has a 99.92% chance of opening up to relieve excess pressure when a high-pressure
+
+condition exists. Let us also suppose each of these PSVs has a security (S)18 rating of 0.995,
+
+which means each one has a 99.5% chance of remaining in the shut condition when no overpressure
+
+condition exists. Furthermore, assume each of the two pressure safety valves individually has a high
+
+enough flow capacity to adequately vent the vessel during an overpressure condition.
+
+
+
+  18 An easy way to remember what each of these terms mean in the context of a protective system is to associate
+
+
+
+D (Dependability) with a dangerous scenario and S (Security) with a safe scenario: D expresses what the system or
+
+component will do when a dangerous condition presents itself to the protective system and it needs to act; S expresses
+
+what the system or component will do when conditions are safe and there is no need to act.
+
+=== SOURCE_PDF_PAGE 2658 ===
+32.2. CONCEPTS OF PROBABILITY                                                                    2631
+
+
+
+   How might we calculate the overall dependability and security ratings of this dual-PSV
+
+overpressure protection system? Clearly, we must use Boolean functions to combine the two valves’
+
+D ratings into a Dsystem rating, and likewise with the two valves’ S ratings, but which logical
+
+function should we use to calculate each measure of reliability? The choice between AND and OR
+
+functions may not be obvious at first inspection.
+
+   One way to analyze logical functions is in terms of what state (0 or 1) at any input will guarantee
+
+a certain output state. For an AND function, any 0 state in guarantees a 0 state out. For an OR
+
+function, any 1 state in guarantees a 1 state out. These facts are useful when selecting logical
+
+functions for a variety of purposes, and they will serve us well in this application of probability
+
+values too.
+
+
+
+    A useful problem-solving technique for this application is called limiting cases, where we take
+
+some quantity to its extreme limits in an effort to simply the problem at hand. To begin, we will
+
+assume that one of the two pressure safety valves in this system has a D rating of 1, which means it
+
+is perfectly reliable when called to open by a high-pressure condition. A D rating of 1 is a “limiting
+
+case” of the pressure safety valve’s dependability: a perfectly dependable PSV. If this were true,
+
+would it guarantee the whole overpressure protection system is dependable, or not? Since we know
+
+each valve is sized large enough to protect the vessel on its own (without need of the second PSV
+
+opening), then the answer to this question is “yes”: a single PSV with a D rating of 1 guarantees
+
+a Dsystem rating of 1. All we need is for one of these PSVs to vent when it senses a high-pressure
+
+condition to protect the vessel from overpressure damage. Therefore, the proper Boolean function
+
+to calculate Dsystem from the valves’ individual D ratings is the OR function, because given the
+
+choices of AND and OR only the OR function guarantees a certain output state with any “1” input.
+
+Calculating system dependability using both valves’ D ratings:
+
+
+
+                     DPSV11 = 0.9992
+
+                                                        Dsystem = 0.99999936
+
+                     DPSV12 = 0.9992
+
+
+
+
+
+
+
+    The numerical results shown here should make sense: in an overpressure protection system where
+
+we only need one of the two valves to vent gas during an overpressure condition, having two valves
+
+increases the probability that the vessel will be adequately protected.
+
+
+
+   Now we will apply this same problem-solving strategy to the system’s security (S). Taking the
+
+high limiting-case value of either PSV’s S rating, we ask ourselves the question “Does any one
+
+perfectly secure PSV (S = 1) make the system secure?” In other words, if one of these valves was
+
+guaranteed not to vent when no overpressure condition exists, would that mean the entire system
+
+was guaranteed not to vent when it didn’t need to? The answer here is “no”, since the presence of
+
+two pressure safety valves increases the chance of unnecessary leakage. This tells us we cannot use
+
+the OR function for security, because a perfectly secure PSV (S = 1) does not guarantee a perfectly
+
+secure system.
+
+   At this point we may conclude that the proper Boolean function for system security in this
+
+application is the AND, by process of elimination. However, we may also consider a different limiting-
+
+case scenario to verify this conclusion. Let us suppose one of the pressure safety valves failed in
+
+=== SOURCE_PDF_PAGE 2659 ===
+2632                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+such a way that it had zero security, meaning there was no chance at all it would remain shut when
+
+no overpressure condition existed (i.e. a security rating of S = 0 means it is guaranteed to vent
+
+when it shouldn’t). Would one PSV in this state guarantee a certain system security state? We see
+
+here that this is true: any one PSV with an S rating of zero means the system as a whole has a
+
+zero S rating as well, because all it takes is one PSV to unnecessarily vent to make the system as a
+
+whole unnecessarily vent. Since we know the Boolean AND function guarantees a zero output for any
+
+zero input, this is the function we should use when calculating system security. Calculating system
+
+security using both valves’ S ratings::
+
+
+
+                      SPSV11 = 0.995
+
+                                                         Ssystem = 0.990025
+
+                      SPSV12 = 0.995
+
+
+
+
+
+
+
+    These numerical results should make sense as well: in an overpressure protection system where
+
+a leak in one valve is enough to constitute a problem, the presence of multiple valves is a liability
+
+and therefore reduces the over-all security.
+
+
+
+    It is worth noting that a simple change in parameters may strongly impact our reliability
+
+calculations. In this scenario we were told each pressure safety valve was sized large enough to
+
+adequately vent the vessel on its own, without the help of the other PSV, in the event of an
+
+overpressure condition. What if the PSVs were undersized, and both of them would be required
+
+to vent in order to protect the vessel from overpressure damage? How would this alteration impact
+
+our reliability calculations?
+
+    It should be obvious that this change will have no effect whatsoever on the system’s security,
+
+because it still takes just one PSV to leak in order to make the whole system unsecure. However,
+
+dependability will definitely be affected by this change because now a single PSV with a D = 1
+
+rating is not enough to guarantee a protected system. With undersized PSVs, both valves must
+
+be dependable in order to guarantee dependable overpressure protection. Conversely, if only one
+
+of the PSVs fails in such a way as to be completely undependable (D = 0, meaning the valve is
+
+guaranteed to fail in the shut condition when faced with high pressure), it makes the whole system
+
+undependable because the other valve on its own is not enough to adequately vent the excess gas.
+
+From this analysis we can see that the proper Boolean function for dependability will now be AND,
+
+because any zero into an AND function guarantees a 0 output. Re-calculating dependability for
+
+undersized PSVs:
+
+
+
+                    DPSV11 = 0.9992
+
+                                                       Dsystem = 0.99840064
+
+                    DPSV12 = 0.9992
+
+=== SOURCE_PDF_PAGE 2660 ===
+32.3. PRACTICAL MEASURES OF RELIABILITY                                                            2633
+
+
+
+32.3      Practical measures of reliability
+
+In reliability engineering, it is important to be able to quantity the reliability (or conversely, the
+
+probability of failure) for common components, and for systems comprised of those components.
+
+As such, special terms and mathematical models have been developed to describe probability as it
+
+applies to component and system reliability.
+
+
+
+32.3.1     Failure rate and MTBF
+
+Perhaps the first and most fundamental measure of (un)reliability is the failure rate of a component
+
+or system of components, symbolized by the Greek letter lambda (λ). The definition of “failure
+
+rate” for a group of components undergoing reliability tests is the instantaneous rate of failures per
+
+number of surviving components:
+
+                                     dNf
+
+                                      dt                       dNf 1
+
+                                λ=              or        λ=
+
+                                     Ns                         dt Ns
+
+Where,
+
+  λ = Failure rate
+
+  Nf = Number of components failed during testing period
+
+  Ns = Number of components surviving during testing period
+
+  t = Time
+
+
+
+   The unit of measurement for failure rate (λ) is inverted time units (e.g. “per hour” or “per year”).
+
+An alternative expression for failure rate sometimes seen in reliability literature is the acronym FIT
+
+(“Failures In Time”), in units of 10−9 failures per hour. Using a unit with a built-in multiplier such
+
+as 10−9 makes it easier for human beings to manage the very small λ values normally associated
+
+with high-reliability industrial components and systems.
+
+
+
+    Failure rate may also be applied to discrete-switching (on/off) components and systems of
+
+discrete-switching components on the basis of the number of on/off cycles rather than clock time.
+
+In such cases, we define failure rate in terms of cycles (c) instead of in terms of minutes, hours, or
+
+any other measure of time (t):
+
+                                     dNf
+
+                                      dc                       dNf 1
+
+                                λ=              or        λ=
+
+                                     Ns                         dc Ns
+
+    One of the conceptual difficulties inherent to the definition of lambda (λ) is that it is
+
+                                                                                  dN
+
+fundamentally a rate of failure over time. This is why the calculus notation dtf is used to define
+
+lambda: a “derivative” in calculus always expresses a rate of change. However, a failure rate is not
+
+the same thing as the number of devices failed in a test, nor is it the same thing as the probability of
+
+failure for one or more of those devices. Failure rate (λ) has more in common with the time constant
+
+of an resistor-capacitor circuit (τ ) than anything else.
+
+=== SOURCE_PDF_PAGE 2661 ===
+2634                                 CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    An illustrative example is helpful here: if we were to test a large batch of identical components
+
+for proper operation over some extended period of time with no maintenance or other intervention,
+
+the number of failed components in that batch would gradually accumulate while the number of
+
+surviving components in the batch would gradually decline. The reason for this is obvious: every
+
+component that fails remains failed (with no repair), leaving one fewer surviving component to
+
+function. If we limit the duration of this test to a time-span much shorter than the expected lifetime
+
+of the components, any failures that occur during the test must be due to random causes (“Acts of
+
+God”) rather than component wear-out.
+
+    This scenario is analogous to another random process: rolling a large set of dice, counting any
+
+“1” roll as a “fail” and any other rolled number as a “survive.” Imagine rolling the whole batch
+
+of dice at once, setting aside any dice landing on “1” aside (counting them as “failed” components
+
+in the batch), then only rolling the remaining dice the next time. If we maintain this protocol –
+
+setting aside “failed” dice after each roll and only continuing to roll “surviving” dice the next time
+
+– we will find ourselves rolling fewer and fewer “surviving” dice in each successive roll of the batch.
+
+Even though each of the six-sided die has a fixed failure probability of 16 , the population of “failed”
+
+dice keeps growing over time while the population of “surviving” dice keeps dwindling over time.
+
+    Not only does the number of surviving components in such a test dwindle over time, but that
+
+number dwindles at an ever-decreasing rate. Likewise with the number of failures: the number of
+
+components failing (dice coming up “1”) is greatest at first, but then tapers off after the population
+
+of surviving components gets smaller and smaller. Plotted over time, the graph looks something like
+
+this:
+
+
+
+                   100%
+
+
+
+                                               Failed
+
+
+
+
+
+                                              (Assuming no components repaired or
+
+           Number of                           replaced for the entire test duration)
+
+          components
+
+
+
+                                              Surviving
+
+
+
+
+
+                     0%
+
+                     Start of test                 Time                                   ∞
+
+    Rapid changes in the failed and surviving component populations occurs at the start of the test
+
+when there is the greatest number of functioning components “in play.” As components fail due to
+
+random events, the smaller and smaller number of surviving components results in a slower approach
+
+for both curves, simply because there are fewer surviving components remaining to fail.
+
+=== SOURCE_PDF_PAGE 2662 ===
+32.3. PRACTICAL MEASURES OF RELIABILITY                                                            2635
+
+
+
+   These curves are precisely identical to those seen in RC (resistor-capacitor) charging circuits,
+
+with voltage and current tracing complementary paths: one climbing to 100% and the other falling
+
+to 0%, but both of them doing so at ever-decreasing rates. Despite the asymptotic approach of
+
+both curves, however, we can describe their approaches in an RC circuit with a constant value τ ,
+
+otherwise known as the time constant for the RC circuit. Failure rate (λ) plays a similar role in
+
+describing the failed/surviving curves of a batch of tested components:
+
+
+
+                         Nsurviving = No e−λt        Nf ailed = No 1 − e−λt
+
+                                                                              
+
+
+
+Where,
+
+  Nsurviving = Number of components surviving at time t
+
+  Nf ailed = Number of components failed at time t
+
+  No = Total number of components in test batch
+
+  e = Euler’s constant (≈ 2.71828)
+
+  λ = Failure rate (assumed to be a constant during the useful life period)
+
+
+
+   Following these formulae, we see that 63.2% of the components will fail (36.8% will survive) when
+
+λt = 1 (i.e. after one “time constant” has elapsed).
+
+
+
+    Unfortunately, this definition for lambda doesn’t make much intuitive sense. There is a way,
+
+however, to model failure rate in a way that not only makes more immediate sense, but is also more
+
+realistic to industrial applications. Imagine a different testing protocol where we maintain a constant
+
+sample quantity of components over the entire testing period by immediately replacing each failed
+
+device with a working substitute as soon as it fails. Now, the number of functioning devices under
+
+test will remain constant rather than declining as components fail. Imagine counting the number
+
+of “fails” (dice falling on a “1”) for each batch roll, and then rolling all the dice in each successive
+
+trial rather than setting aside the “failed” dice and only rolling those remaining. If we did this, we
+
+would expect a constant fraction 16 of the six-sided dice to “fail” with each and every roll. The
+
+                                        
+
+
+
+number of failures per roll divided by the total number of dice would be the failure rate (lambda, λ)
+
+for these dice. We do not see a curve over time because we do not let the failed components remain
+
+failed, and thus we see a constant number of failures with each period of time (with each group-roll).
+
+=== SOURCE_PDF_PAGE 2663 ===
+2636                                               CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    We may mathematically express this using a different formula:
+
+                                                         Nf
+
+                                                          t                              Nf 1
+
+                                                   λ=                  or       λ=
+
+                                                         No                               t No
+
+Where,
+
+  λ = Failure rate
+
+  Nf = Number of components failed during testing period
+
+  No = Number of components under test (maintained constant) during testing period by
+
+immediate replacement of failed components
+
+  t = Time
+
+
+
+    An alternative way of expressing the failure rate for a component or system is the reciprocal of
+
+lambda ( λ1 ), otherwise known as Mean Time Between Failures (MTBF). If the component or system
+
+in question is repairable, the expression Mean Time To Failure (MTTF) is often used instead19 .
+
+Whereas failure rate (λ) is measured in reciprocal units of time (e.g. “per hour” or “per year”),
+
+MTBF is simply expressed in units of time (e.g. “hours” or “years”).
+
+    For non-maintained tests where the number of failed components accumulates over time (and the
+
+number of survivors dwindles), MTBF is precisely equivalent to “time constant” in an RC circuit:
+
+MTBF is the amount of time it will take for 63.2% of the components to fail due to random causes,
+
+leaving 36.8% of the component surviving. For maintained tests where the number of functioning
+
+components remains constant due to swift repairs or replacement of failed components, MTBF (or
+
+MTTF) is the amount of time it will take for the total number of tested components to fail20 .
+
+
+
+
+
+                     No repair or replacement of failed components                         Failed components immediately repaired/replaced
+
+
+
+   100% = No                                                                 100% = No
+
+
+
+                                                      Failed = Nf                             Failed = Nf
+
+       63.2% of No
+
+
+
+
+
+  Number of                                                                  Number of
+
+ components                                                                 components
+
+
+
+                                                    Surviving = Ns
+
+
+
+
+
+           0%                                                                      0%
+
+                                                                       ∞                                                                      ∞
+
+                                     MTBF                                                                   MTBF
+
+           Start of test                    Time                                   Start of test                   Time
+
+
+
+                     MTBF = Amount of time required for 63.2% of the                        MTBF = Amount of time required for a number of
+
+                            original components to fail                                            accumulated failures equal to the number
+
+                                                                                                   of components maintained for the test
+
+
+
+
+
+
+
+
+
+   It should be noted that these definitions for lambda and MTBF are idealized, and do not
+
+necessarily represent all the complexity we see in real-life applications. The task of calculating
+
+  19 Since most high-quality industrial devices and systems are repairable for most faults, MTBF and MTTF are
+
+
+
+interchangeable terms.
+
+  20 This does not mean the amount of time for all components to fail, but rather the amount of time to log a total
+
+
+
+number of failures equal to the total number of components tested. Some of those failures may be multiple for single
+
+components, while some other components in the batch might never fail within the MTBF time.
+
+=== SOURCE_PDF_PAGE 2664 ===
+32.3. PRACTICAL MEASURES OF RELIABILITY                                                           2637
+
+
+
+lambda or MTBF for any real component sample can be quite complex, involving statistical
+
+techniques well beyond the scope of instrument technician work.
+
+
+
+Simple calculation example: transistor failure rate
+
+Problem: Suppose a semiconductor manufacturer creates a microprocessor “chip” containing
+
+2500000 transistors, each of which is virtually identical to the next in terms of ruggedness and
+
+exposure to degrading factors such as heat. The architecture of this microprocessor is such that
+
+there is enough redundancy to allow continued operation despite the failure of some of its transistors.
+
+This integrated circuit is continuously tested for a period of 1000 days (24000 hours), after which
+
+the circuit is examined to count the number of failed transistors. This testing period is well within
+
+the useful life of the microprocessor chip, so we know none of the failures will be due to wear-out,
+
+but rather to random causes.
+
+   Supposing several tests are run on identical chips, with an average of 3.4 transistors failing per
+
+1000-day test. Calculate the failure rate (λ) and the MTBF for these transistors.
+
+
+
+Solution: The testing scenario is one where failed components are not replaced, which means both
+
+the number of failed transistors and the number of surviving transistors changes over time like
+
+voltage and current in an RC charging circuit. Thus, we must calculate lambda by solving for it in
+
+the exponential formula.
+
+    Using the appropriate formula, relating number of failed components to the total number of
+
+components:
+
+
+
+                                       Nf ailed = No 1 − e−λt
+
+                                                                
+
+
+
+
+
+                                    3.4 = 2500000 1 − e−24000λ
+
+                                                                    
+
+
+
+
+
+                                     1.36 × 10−6 = 1 − e−24000λ
+
+
+
+                                     e−24000λ = 1 − 1.36 × 10−6
+
+
+
+                                   −24000λ = ln(1 − 1.36 × 10−6 )
+
+
+
+                                  −24000λ = −1.360000925 × 10−6
+
+
+
+                          λ = 5.66667 × 10−11 per hour = 0.0566667 FIT
+
+    Failure rate may be expressed in units of “per hour,” “Failures In Time” (FIT, which means
+
+failures per 109 hours), or “per year” (pa).
+
+                                 1
+
+                      MTBF =        = 1.7647 × 1010 hours = 2.0145 × 106 years
+
+                                 λ
+
+   Recall that Mean Time Between Failures (MTBF) is essentially the “time constant” for this
+
+decaying collection of transistors inside each microprocessor chip.
+
+=== SOURCE_PDF_PAGE 2665 ===
+2638                                CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+Simple calculation example: control valve failure rate
+
+Problem: Suppose a control valve manufacturer produces a large number of valves, which are then
+
+sold to customers and used in comparable process applications. After a period of 5 years, data is
+
+collected on the number of failures these valves experienced. Five years is well within the useful
+
+life of these control valves, so we know none of the failures will be due to wear-out, but rather to
+
+random causes.
+
+     Supposing customers report an average of 15 failures for every 200 control valves in service over
+
+the 5-year period, calculate the failure rate (λ) and the MTTF for these control valves.
+
+
+
+Solution: The testing scenario is one where failures are repaired in a short amount of time, since
+
+these are working valves being maintained in a real process environment. Thus, we may calculate
+
+lambda as a simple fraction of failed components to total components.
+
+   Using the appropriate formula, relating number of failed components to the total number of
+
+components:
+
+                                                        Nf 1
+
+                                                   λ=
+
+                                                         t No
+
+                                                         15 1
+
+                                                  λ=
+
+                                                        5 yr 200
+
+                                                          3
+
+                                                   λ=
+
+                                                        200 yr
+
+
+
+                            λ = 0.015 per year (pa) = 1.7123 × 10−6 per hour
+
+   With this value for lambda being so much larger than the microprocessor’s transistors, it is not
+
+necessary to use a unit such as FIT to conveniently represent it.
+
+                                            1
+
+                                MTTF =        = 66.667 years = 584000 hours
+
+                                            λ
+
+    Recall that Mean Time To Failure (MTTF) is the amount of time it would take21 to log a number
+
+of failures equal to the total number of valves in service, given the observed rate of failure due to
+
+random causes. Note that MTTF is largely synonymous with MTBF. The only technical difference
+
+between MTBF and MTTF is that MTTF more specifically relates to situations where components
+
+are repairable, which is the scenario we have here with well-maintained control valves.
+
+
+
+
+
+
+
+
+
+  21 The typically large values we see for MTBF and MTTF can be misleading, as they represent a theoretical time
+
+
+
+based on the failure rate seen over relatively short testing times where all components are “young.” In reality, the
+
+wear-out time of a component will be less than its MTBF. In the case of these control valves, they would likely all
+
+“die” of old age and wear long before reaching an age of 66.667 years!
+
+=== SOURCE_PDF_PAGE 2666 ===
+32.3. PRACTICAL MEASURES OF RELIABILITY                                                             2639
+
+
+
+32.3.2     The “bathtub” curve
+
+Failure rate tends to be constant during a component’s useful lifespan where the major cause of failure
+
+is random events (“Acts of God”). However, lambda does not remain constant over the entire life
+
+of the component or system. A common graphical expression of failure rate is the so-called bathtub
+
+curve showing the typical failure rate profile over time from initial manufacture (brand-new) to
+
+wear-out:
+
+
+
+
+
+                                                      "Bathtub" curve
+
+
+
+                  Burn-in
+
+                  period
+
+                                                                                Wear-out
+
+                                                Useful life period               period
+
+
+
+
+
+    Failure
+
+   rate (λ)
+
+                                                  1
+
+                               λuseful life =
+
+                                                 MTBF
+
+
+
+
+
+
+
+              0     tburn-in                         Time               twear-out          tmean life
+
+                     (tb)                                                 (tw)               (tm)
+
+
+
+    This curve profiles the failure rate of a large sample of components (or a large sample of systems)
+
+as they age. Failure rate begins at a relatively high value starting at time zero due to defects in
+
+manufacture. Failure rate drops off rapidly during a period of time called the burn-in period where
+
+defective components experience an early death. After the burn-in period, failure rate remains
+
+relatively constant over the useful life of the components, and this is where we typically define and
+
+apply the failure rate (λ). Any failures occurring during this “useful life” period are due to random
+
+mishaps (“Acts of God”). Toward the end of the components’ working lives when the components
+
+enter the wear-out period, failure rate begins to rise until all components eventually fail. The mean
+
+(average) life of a component (tm ) is the time required for one-half of the components surviving up
+
+until the wear-out time (tw ) to fail, the other half failing after the mean life time.
+
+    Several important features are evident in this “bathtub” curve. First, component reliability
+
+is greatest between the times of burn-in and wear-out. For this reason, many manufacturers of
+
+high-reliability components and systems perform their own burn-in testing prior to sale, so that the
+
+customers are purchasing products that have already passed the burn-in phase of their lives. To
+
+express this using colloquial terms, we may think of “burnt-in” components as those having already
+
+passed through their “growing pains,” and are now “mature” enough to face demanding applications.
+
+    Another important measure of reliability is the mean life. This is an expression of a component’s
+
+(or system’s) operating lifespan. At first this may sound synonymous with MTBF, but it is not.
+
+=== SOURCE_PDF_PAGE 2667 ===
+2640                                 CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+MTBF – and by extension lambda, since MTBF is the reciprocal of failure rate – is an expression
+
+of susceptibility to random (“chance”) failures. Both MTBF and λusef ul are quite independent of
+
+mean life22 . In practice, values for MTBF often greatly exceed values for mean life.
+
+     To cite a practical example, the Rosemount model 3051C differential pressure transmitter has
+
+a suggested useful lifetime of 50 years (based on the expected service life of tantalum electrolytic
+
+capacitors used in its circuitry), while its demonstrated MTBF is 136 years. The larger value of 136
+
+years is a projection based on the failure rate of large samples of these transmitters when they are
+
+all “young,” which is why one should never confuse MTBF for service life. In reality, components
+
+within the instrument will begin to suffer accelerated failure rates as they reach their end of useful
+
+lifetime, as the instrument approaches the right-hand end of the “bathtub” curve.
+
+     When determining the length of time any component should be allowed to function in a high-
+
+reliability system, the mean life (or even better, the wear-out time) should be used as a guide, not
+
+the MTBF. This is not to suggest the MTBF is a useless figure – far from it. MTBF simply serves
+
+a different purpose, and that is to predict the rate of random failures during the useful life span of
+
+a large number of components or systems, whereas mean life predicts the service life period where
+
+the component’s failure rate remains relatively constant.
+
+
+
+
+
+
+
+
+
+  22 One could even imagine some theoretical component immune to wear-out, but still having finite values for failure
+
+
+
+rate and MTBF. Remember, λusef ul and MTBF refer to chance failures, not the normal failures associated with age
+
+and extended use.
+
+=== SOURCE_PDF_PAGE 2668 ===
+32.3. PRACTICAL MEASURES OF RELIABILITY                                                           2641
+
+
+
+32.3.3     Reliability
+
+Reliability (R) is the probability a component or system will perform as designed. Like all probability
+
+figures, reliability ranges in value from 0 to 1, inclusive. Given the tendency of manufactured devices
+
+to fail over time, reliability decreases with time. During the useful life of a component or system,
+
+reliability is related to failure rate by a simple exponential function:
+
+
+
+                                                R = e−λt
+
+Where,
+
+  R = Reliability as a function of time (sometimes shown as R(t))
+
+  e = Euler’s constant (≈ 2.71828)
+
+  λ = Failure rate (assumed to be a constant during the useful life period)
+
+  t = Time
+
+
+
+   Knowing that failure rate is the mathematical reciprocal of mean time between failures (MTBF),
+
+we may re-write this equation in terms of MTBF as a “time constant” (τ ) for random failures during
+
+the useful life period:
+
+                                           −t                    −t
+
+                                   R = e M T BF     or     R=eτ
+
+     This inverse-exponential function mathematically explains the scenario described earlier where
+
+we tested a large batch of components, counting the number of failed components and the number
+
+of surviving components over time. Like the dice experiment where we set aside each “failed” die
+
+and then rolled only the remaining “survivors” for the next trial in the test, we end up with a
+
+diminishing number of “survivors” as the test proceeds.
+
+     The same exponential function for calculating reliability applies to single components as well.
+
+Imagine a single component functioning within its useful life period, subject only to random failures.
+
+The longer this component is relied upon, the more time it has to succumb to random faults, and
+
+therefore the less likely it is to function perfectly over the duration of its test. To illustrate by
+
+example, a pressure transmitter installed and used for a period of 1 year has a greater chance
+
+of functioning perfectly over that service time than an identical pressure transmitter pressed into
+
+service for 5 years, simply because the one operating for 5 years has five times more opportunity to
+
+fail. In other words, the reliability of a component over a specified time is a function of time, and
+
+not just the failure rate (λ).
+
+=== SOURCE_PDF_PAGE 2669 ===
+2642                              CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    Using dice once again to illustrate, it is as if we rolled a single six-sided die over and over, waiting
+
+for it to “fail” (roll a “1”). The more times we roll this single die, the more likely it will eventually
+
+“fail” (eventually roll a “1”). With each roll, the probability of failure is 61 , and the probability of
+
+survival is 56 . Since survival over multiple rolls necessitates surviving the first roll and and next roll
+
+and the next roll, all the way to the last surviving roll, the probability function we should apply
+
+here is the “AND” (multiplication) of survival probability. Therefore, the survival probability after a
+
+                                                                                 2
+
+single roll is 65 , while the survival probability for two successive rolls is 56 , the survival probability
+
+                                   3
+
+for three successive rolls is 65 , and so on.
+
+    The following table shows the probabilities of “failure” and “survival” for this die with an
+
+increasing number of rolls:
+
+
+
+
+
+  Number of rolls          Probability of failure (1)         Probability of survival (2, 3, 4, 5, 6)
+
+       1                        1 / 6 = 0.16667                         5 / 6 = 0.83333
+
+       2                       11 / 36 = 0.30556                       25 / 36 = 0.69444
+
+       3                      91 / 216 = 0.42129                      125 / 216 = 0.57870
+
+       4                     671 / 1296 = 0.51775                   625 / 1296 = 0.48225
+
+                                           n                                       5 n
+
+       n                            1 − 65                                         6
+
+=== SOURCE_PDF_PAGE 2670 ===
+32.3. PRACTICAL MEASURES OF RELIABILITY                                                          2643
+
+
+
+   A practical example of this equation in use would be the reliability calculation for a Rosemount
+
+model 1151 analog differential pressure transmitter (with a demonstrated MTBF value of 226 years
+
+as published by Rosemount) over a service life of 5 years following burn-in:
+
+                                                     −5
+
+                                              R = e 226
+
+
+
+
+
+                                        R = 0.9781 = 97.81%
+
+     Another way to interpret this reliability value is in terms of a large batch of transmitters. If
+
+three hundred Rosemount model 1151 transmitters were continuously used for five years following
+
+burn-in (assuming no replacement of failed units), we would expect approximately 293 of them to
+
+still be working (i.e. 6.564 random-cause failures) during that five-year period:
+
+                                                           −t
+
+                                       Nsurviving = No e M T BF
+
+                                                             −5 
+
+                    Number of surviving transmitters = (300) e 226 = 293.436
+
+                                                          −t
+
+                                                                
+
+                                     Nf ailed = No 1 − e M T BF
+
+                                                               −5
+
+                                                                   
+
+                      Number of failed transmitters = 300 1 − e 226 = 6.564
+
+
+
+   It should be noted that the calculation will be linear rather than inverse-exponential if we assume
+
+immediate replacement of failed transmitters (maintaining the total number of functioning units at
+
+                                                                               1
+
+300). If this is the case, the number of random-cause failures is simply 226     per year, or 0.02212
+
+per transmitter over a 5-year period. For a collection of 300 (maintained) Rosemount model 1151
+
+transmitters, this would equate to 6.637 failed units over the 5-year testing span:
+
+                                                                     
+
+                                                                   5
+
+                       Number of failed transmitters = (300)            = 6.637
+
+                                                                  226
+
+=== SOURCE_PDF_PAGE 2671 ===
+2644                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+32.3.4     Probability of failure on demand (PFD)
+
+Reliability, as previously defined, is the probability a component or system will perform as designed.
+
+Like all probability values, reliability is expressed a number ranging between 0 and 1, inclusive. A
+
+reliability value of zero (0) means the component or system is totally unreliable (i.e. it is guaranteed
+
+to fail). Conversely, a reliability value of one (1) means the component or system is completely
+
+reliable (i.e. guaranteed to properly function). In the context of dependability (i.e. the probability
+
+that a safety component or system will function when called upon to act), the unreliability of that
+
+component or system is referred to as PFD, an acronym standing for Probability of Failure on
+
+Demand. Like dependability, this is also a probability value ranging from 0 to 1, inclusive. A PFD
+
+value of zero (0) means there is no probability of failure (i.e. it is 100% dependable – guaranteed to
+
+properly perform when needed), while a PFD value of one (1) means it is completely undependable
+
+(i.e. guaranteed to fail when activated). Thus:
+
+
+
+                                      Dependability + PFD = 1
+
+
+
+
+
+                                      PFD = 1 − Dependability
+
+
+
+
+
+                                      Dependability = 1 − PFD
+
+    Obviously, a system designed for high dependability should exhibit a small PFD value (very
+
+nearly 0). Just how low the PFD needs to be is a function of how critical the component or system
+
+is to the fulfillment of our human needs.
+
+    The degree to which a system must be dependable in order to fulfill our modern expectations is
+
+often surprisingly high. Suppose someone were to tell you the reliability of seatbelts in a particular
+
+automobile was 99.9 percent (0.999). This sounds rather good, doesn’t it? However, when you
+
+actually consider the fact that this degree of probability would mean an average of one failed
+
+seatbelt for every 1000 collisions, the results are seen to be rather poor (at least to modern American
+
+standards of expectation). If the dependability of seatbelts is 0.999, then the PFD is 0.001:
+
+
+
+                                      PFD = 1 − Dependability
+
+
+
+
+
+                                           PFD = 1 − 0.999
+
+
+
+
+
+                                             PFD = 0.001
+
+=== SOURCE_PDF_PAGE 2672 ===
+32.4. HIGH-RELIABILITY SYSTEMS                                                                                    2645
+
+
+
+   Let’s suppose an automobile manufacturer sets a goal of only 1 failed seatbelt in any of its cars
+
+during a 1 million unit production run, assuming each and every one of these cars were to crash.
+
+                                                      1
+
+Assuming four seatbelts per car, this equates to a 4000000 PFD. The necessary dependability of this
+
+manufacturer’s seatbelts must therefore be:
+
+
+
+                                                                     1
+
+                          Dependability = 1 − PFD = 1 −                   = 0.99999975
+
+                                                                  4000000
+
+   Thus, the dependability of these seatbelts must be 99.999975% in order to fulfill the goal of only
+
+1 (potential) seatbelt failure out of 4 million seatbelts produced.
+
+
+
+    A common order-of-magnitude expression of desired reliability is the number of “9” digits in the
+
+reliability value. A reliability value of 99.9% would be expressed as “three nine’s” and a reliability
+
+value of 99.99% as “four nine’s.” Expressed thusly, the seatbelt dependability must be “six nine’s”
+
+in order to achieve the automobile manufacturer’s goal.
+
+
+
+
+
+32.4        High-reliability systems
+
+As discussed at the beginning of this chapter, instrumentation safety may be broadly divided into
+
+two categories: the safety hazards posed by malfunctioning instruments, and special instrument
+
+systems designed to reduce safety hazards of industrial processes. This section regards the first
+
+category.
+
+    All methods of reliability improvement incur some extra cost on the operation, whether it be
+
+capital expense (initial purchase/installation cost) or continuing expense (labor or consumables).
+
+The choice to improve system reliability is therefore very much an economic one. One of the
+
+human challenges associated with reliability improvement is continually justifying this cost over
+
+time. Ironically, the more successful a reliability improvement program has been, the less important
+
+that program seems. The manager of an operation suffering from reliability problems does not need
+
+to be convinced of the economic benefit of reliability improvement as much as the manager of a
+
+trouble-free facility. Furthermore, the people most aware of the benefits of reliability improvement
+
+are usually those tasked with reliability-improving duties (such as preventive maintenance), while the
+
+people least aware of the same benefits are usually those managing budgets. If ever a disagreement
+
+erupts between the two camps, pleas for continued financial support of reliability improvement
+
+programs may be seen as nothing more than self-interest, further escalating tensions23 .
+
+    A variety of methods exist to improve the reliability of systems. The following subsections
+
+investigate several of them.
+
+  23 Preventive maintenance is not the only example of such a dynamic.         Modern society is filled with monetarily
+
+expensive programs and institutions existing for the ultimate purpose of avoiding greater costs, monetary and
+
+otherwise. Public education, health care, and national militaries are just a few that come to my mind. Not only is it a
+
+challenge to continue justifying the expense of a well-functioning cost-avoidance program, but it is also a challenge to
+
+detect and remove unnecessary expenses (waste) within that program. To extend the preventive maintenance example,
+
+an appeal by maintenance personnel to continue (or further) the maintenance budget may happen to be legitimate,
+
+but a certain degree of self-interest will always be present in the argument. Just because preventive maintenance is
+
+actually necessary to avoid greater expense due to failure, does not mean all preventive maintenance demands are
+
+economically justified! Proper funding of any such program depends on the financiers being fair in their judgment and
+
+the executors being honest in their requests. So long as both parties are human, this territory will remain contentious.
+
+=== SOURCE_PDF_PAGE 2673 ===
+2646                                CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+32.4.1      Design and selection for reliability
+
+Many workable designs may exist for electronic and mechanical systems alike, but not all are equal
+
+in terms of reliability. A major factor in machine reliability, for example, is balance. A well-balanced
+
+machine will operate with little vibration, whereas an ill-balanced machine will tend to shake itself
+
+(and other devices mechanically coupled to it) apart over time24 .
+
+    Electronic circuit reliability is strongly influenced by design as well as by component choice.
+
+An historical example of reliability-driven design is found in the Foxboro SPEC 200 analog control
+
+system. The reliability of the SPEC 200 control system is legendary, with a proven record of minimal
+
+failures over many years of industrial use. According to Foxboro technical literature, several design
+
+guidelines were developed following application experience with Foxboro electronic field instruments
+
+(most notably the “E” and “H” model lines), among them the following:
+
+
+
+   • All critical switches should spend most of their time in the closed state
+
+
+
+   • Avoid the use of carbon composition resistors – use wirewound or film-type resistors instead
+
+
+
+   • Avoid the use of plastic-cased semiconductors – use glass-cased or hermetically sealed instead
+
+
+
+   • Avoid the use of electrolytic capacitors wherever possible – use polycarbonate or tantalum
+
+     instead
+
+
+
+    Each of these design guidelines is based on minimization of component failure. Having switches
+
+spend most of their lives in the closed state means their contact surfaces will be less exposed to
+
+air and therefore less susceptible to corrosion over time (leading to an “open” fault). Wirewound
+
+resistors are better able to tolerate vibration and physical abuse than brittle carbon-composition
+
+designs. Glass-cased and hermetically-sealed semiconductors are better at sealing out moisture than
+
+plastic-cased semiconductors. Electrolytic capacitors are famously unreliable compared to other
+
+capacitor types such as polycarbonate, and so their avoidance is wise.
+
+    In addition to high-quality component characteristics and excellent design practices, components
+
+used in these lines of Foxboro instruments were “burned in” prior to circuit board assembly, thus
+
+avoiding many “early failures” due to components “burning in” during actual service.
+
+
+
+
+
+
+
+
+
+  24 Sustained vibrations can do really strange things to equipment. It is not uncommon to see threaded fasteners
+
+
+
+undone slowly over time by vibrations, as well as cracks forming in what appear to be extremely strong supporting
+
+elements such as beams, pipes, etc. Vibration is almost never good for mechanical (or electrical!) equipment, so it
+
+should be eliminated wherever reliability is a concern.

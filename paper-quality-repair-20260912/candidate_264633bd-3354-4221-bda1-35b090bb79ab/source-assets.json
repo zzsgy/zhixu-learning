@@ -1,0 +1,1248 @@
+{
+  "formulas": [
+    {
+      "value": "\\({}_{\\textsc{32b}}\\)",
+      "context": "anges with the introduction of instruction tuning (second and third scenario), used independently or in conjunction with task-specific finetuning.\nOur most powerful model, Flan-MoE\\({}_{\\textsc{32b}}\\), surpasses the performance of Flan-PaLM\\({}_{\\textsc{62b}}\\) on four benchmark tasks, while using only a third of the FLOPs. The advancements embodied by Flan-MoE inspire a reeval"
+    },
+    {
+      "value": "\\({}_{\\textsc{62b}}\\)",
+      "context": " third scenario), used independently or in conjunction with task-specific finetuning.\nOur most powerful model, Flan-MoE\\({}_{\\textsc{32b}}\\), surpasses the performance of Flan-PaLM\\({}_{\\textsc{62b}}\\) on four benchmark tasks, while using only a third of the FLOPs. The advancements embodied by Flan-MoE inspire a reevaluation of the design principles of large-scale, high-performa"
+    },
+    {
+      "value": "\\(E\\)",
+      "context": "the best two experts for each token of an input sequence. During inference, the learned gating network dynamically picks the two best experts for each token. For an MoE layer with \\(E\\) experts, this essentially provides a collection of \\(O(E^{2})\\) different combinations of feed-forward networks instead of one in the classic Transformer architecture, enabling gr"
+    },
+    {
+      "value": "\\(O(E^{2})\\)",
+      "context": " During inference, the learned gating network dynamically picks the two best experts for each token. For an MoE layer with \\(E\\) experts, this essentially provides a collection of \\(O(E^{2})\\) different combinations of feed-forward networks instead of one in the classic Transformer architecture, enabling greater computational flexibility.\nThe final learned representatio"
+    },
+    {
+      "value": "\\(2,048\\)",
+      "context": "b28\">28</a>].\nEach Flan-MoE will inherit the auxiliary loss setting during pre-training.\nAll the model parameters will be updated.\nWe adapt the sequence length of each Flan-MoE to \\(2,048\\) for input and \\(512\\) for output based on the relative position embedding.\nThe dropout rate is \\(0.05\\) and the expert dropout rate is \\(0.2\\).\nThe learning rate is \\(1e^{-4}\\).\nT"
+    },
+    {
+      "value": "\\(512\\)",
+      "context": "MoE will inherit the auxiliary loss setting during pre-training.\nAll the model parameters will be updated.\nWe adapt the sequence length of each Flan-MoE to \\(2,048\\) for input and \\(512\\) for output based on the relative position embedding.\nThe dropout rate is \\(0.05\\) and the expert dropout rate is \\(0.2\\).\nThe learning rate is \\(1e^{-4}\\).\nThe optimizer setting f"
+    },
+    {
+      "value": "\\(0.05\\)",
+      "context": "rameters will be updated.\nWe adapt the sequence length of each Flan-MoE to \\(2,048\\) for input and \\(512\\) for output based on the relative position embedding.\nThe dropout rate is \\(0.05\\) and the expert dropout rate is \\(0.2\\).\nThe learning rate is \\(1e^{-4}\\).\nThe optimizer setting follows&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://a"
+    },
+    {
+      "value": "\\(0.2\\)",
+      "context": "equence length of each Flan-MoE to \\(2,048\\) for input and \\(512\\) for output based on the relative position embedding.\nThe dropout rate is \\(0.05\\) and the expert dropout rate is \\(0.2\\).\nThe learning rate is \\(1e^{-4}\\).\nThe optimizer setting follows&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib4\">4<"
+    },
+    {
+      "value": "\\(1e^{-4}\\)",
+      "context": "E to \\(2,048\\) for input and \\(512\\) for output based on the relative position embedding.\nThe dropout rate is \\(0.05\\) and the expert dropout rate is \\(0.2\\).\nThe learning rate is \\(1e^{-4}\\).\nThe optimizer setting follows&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib4\">4</a>].</p>\n</section>\n</section>\n<s"
+    },
+    {
+      "value": "\\(5_{\\textsc{small}}\\)",
+      "context": "td rowspan=\"2\">Norm. Avg.</td></tr>\n<tr>\n<td>per token</td>\n<td># Params</td>\n<td>Direct</td>\n<td>CoT</td>\n<td>Direct</td>\n<td>CoT</td>\n<td>CoT</td>\n<td>Direct</td></tr>\n<tr>\n<td>T\\(5_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>80M</td>\n<td>26.7</td>\n<td>7.2</td>\n<td>26.7</td>\n<td>5.6</td>\n<td>10.3</td>\n<td>33.8</td>\n<td>26.3</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{small}}\\)</td>\n<t"
+    },
+    {
+      "value": "\\(5_{\\textsc{small}}\\)",
+      "context": "r>\n<td>T\\(5_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>80M</td>\n<td>26.7</td>\n<td>7.2</td>\n<td>26.7</td>\n<td>5.6</td>\n<td>10.3</td>\n<td>33.8</td>\n<td>26.3</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>80M</td>\n<td>28.7</td>\n<td>12.1</td>\n<td>29.1</td>\n<td>19.2</td>\n<td>15.0</td>\n<td>40.9</td>\n<td>28.7 (+2.4)</td></tr>\n<tr>\n<td>T\\(5_{\\textsc{base}}\\)</td>"
+    },
+    {
+      "value": "\\(5_{\\textsc{base}}\\)",
+      "context": "an-T\\(5_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>80M</td>\n<td>28.7</td>\n<td>12.1</td>\n<td>29.1</td>\n<td>19.2</td>\n<td>15.0</td>\n<td>40.9</td>\n<td>28.7 (+2.4)</td></tr>\n<tr>\n<td>T\\(5_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>250M</td>\n<td>25.7</td>\n<td>14.1</td>\n<td>27.7</td>\n<td>14.6</td>\n<td>14.7</td>\n<td>35.3</td>\n<td>26.2</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{base}}\\)</td>\n<"
+    },
+    {
+      "value": "\\(5_{\\textsc{base}}\\)",
+      "context": ">\n<td>T\\(5_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>250M</td>\n<td>25.7</td>\n<td>14.1</td>\n<td>27.7</td>\n<td>14.6</td>\n<td>14.7</td>\n<td>35.3</td>\n<td>26.2</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>250M</td>\n<td>35.6</td>\n<td>33.3</td>\n<td>30.3</td>\n<td>26.8</td>\n<td>16.4</td>\n<td>48.8</td>\n<td>33.9 (+7.7)</td></tr>\n<tr>\n<td>T\\(5_{\\textsc{large}}\\)</td"
+    },
+    {
+      "value": "\\(5_{\\textsc{large}}\\)",
+      "context": "lan-T\\(5_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>250M</td>\n<td>35.6</td>\n<td>33.3</td>\n<td>30.3</td>\n<td>26.8</td>\n<td>16.4</td>\n<td>48.8</td>\n<td>33.9 (+7.7)</td></tr>\n<tr>\n<td>T\\(5_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>780M</td>\n<td>25.1</td>\n<td>15.3</td>\n<td>27.7</td>\n<td>16.2</td>\n<td>11.9</td>\n<td>36.4</td>\n<td>25.7</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{large}}\\)</td>\n"
+    },
+    {
+      "value": "\\(5_{\\textsc{large}}\\)",
+      "context": "\n<td>T\\(5_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>780M</td>\n<td>25.1</td>\n<td>15.3</td>\n<td>27.7</td>\n<td>16.2</td>\n<td>11.9</td>\n<td>36.4</td>\n<td>25.7</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>780M</td>\n<td>44.7</td>\n<td>38.9</td>\n<td>34.7</td>\n<td>28.5</td>\n<td>22.2</td>\n<td>64.6</td>\n<td>42.0 (+16.3)</td></tr>\n<tr>\n<td>T\\(5_{\\textsc{xl}}\\)</td>\n"
+    },
+    {
+      "value": "\\(5_{\\textsc{xl}}\\)",
+      "context": "n-T\\(5_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>780M</td>\n<td>44.7</td>\n<td>38.9</td>\n<td>34.7</td>\n<td>28.5</td>\n<td>22.2</td>\n<td>64.6</td>\n<td>42.0 (+16.3)</td></tr>\n<tr>\n<td>T\\(5_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>3B</td>\n<td>25.3</td>\n<td>14.1</td>\n<td>27.4</td>\n<td>19.3</td>\n<td>14.2</td>\n<td>38.2</td>\n<td>25.9</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{xl}}\\)</td>\n<td>3"
+    },
+    {
+      "value": "\\(5_{\\textsc{xl}}\\)",
+      "context": "\n<tr>\n<td>T\\(5_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>3B</td>\n<td>25.3</td>\n<td>14.1</td>\n<td>27.4</td>\n<td>19.3</td>\n<td>14.2</td>\n<td>38.2</td>\n<td>25.9</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>3B</td>\n<td>50.3</td>\n<td>46.1</td>\n<td>40.2</td>\n<td>35.9</td>\n<td>33.9</td>\n<td>74.1</td>\n<td>48.0 (+22.1)</td></tr>\n<tr>\n<td>T\\(5_{\\textsc{xxl}}\\)</td>\n<"
+    },
+    {
+      "value": "\\(5_{\\textsc{xxl}}\\)",
+      "context": "d>Flan-T\\(5_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>3B</td>\n<td>50.3</td>\n<td>46.1</td>\n<td>40.2</td>\n<td>35.9</td>\n<td>33.9</td>\n<td>74.1</td>\n<td>48.0 (+22.1)</td></tr>\n<tr>\n<td>T\\(5_{\\textsc{xxl}}\\)</td>\n<td>13.9G</td>\n<td>11B</td>\n<td>26.1</td>\n<td>19.1</td>\n<td>29.5</td>\n<td>19.3</td>\n<td>21.4</td>\n<td>47.4</td>\n<td>27.7</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{xxl}}\\)</td>\n<t"
+    },
+    {
+      "value": "\\(5_{\\textsc{xxl}}\\)",
+      "context": "r>\n<td>T\\(5_{\\textsc{xxl}}\\)</td>\n<td>13.9G</td>\n<td>11B</td>\n<td>26.1</td>\n<td>19.1</td>\n<td>29.5</td>\n<td>19.3</td>\n<td>21.4</td>\n<td>47.4</td>\n<td>27.7</td></tr>\n<tr>\n<td>Flan-T\\(5_{\\textsc{xxl}}\\)</td>\n<td>13.9G</td>\n<td>11B</td>\n<td>52.6</td>\n<td>47.9</td>\n<td>45.6</td>\n<td>41.6</td>\n<td>46.3</td>\n<td>80.4</td>\n<td>51.7 (+24.0)</td></tr>\n<tr>\n<td>PaLM</td>\n<td>12.6G</td>\n<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "r>\n<tr>\n<td>Flan-PaLM</td>\n<td>847G</td>\n<td>540B</td>\n<td>73.5</td>\n<td>70.9</td>\n<td>57.9</td>\n<td>66.3</td>\n<td>76.5</td>\n<td>89.9</td>\n<td>70.3 (+4.1)</td></tr>\n<tr>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>3.5B</td>\n<td>28.3</td>\n<td>13.6</td>\n<td>0.1</td>\n<td>1.4</td>\n<td>5.2</td>\n<td>35.8</td>\n<td>20.2</td></tr>\n<tr>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "itch\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>3.5B</td>\n<td>28.3</td>\n<td>13.6</td>\n<td>0.1</td>\n<td>1.4</td>\n<td>5.2</td>\n<td>35.8</td>\n<td>20.2</td></tr>\n<tr>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>3.5B</td>\n<td>38.0</td>\n<td>34.2</td>\n<td>33.2</td>\n<td>29.4</td>\n<td>18.6</td>\n<td>58.0</td>\n<td>36.8 (+16.6)</td></tr>\n<tr>\n<td>Switch\\({}_{\\textsc{large}"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "{}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>3.5B</td>\n<td>38.0</td>\n<td>34.2</td>\n<td>33.2</td>\n<td>29.4</td>\n<td>18.6</td>\n<td>58.0</td>\n<td>36.8 (+16.6)</td></tr>\n<tr>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>26B</td>\n<td>24.0</td>\n<td>23.1</td>\n<td>0.2</td>\n<td>7.2</td>\n<td>12.4</td>\n<td>33.7</td>\n<td>17.7</td></tr>\n<tr>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "tch\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>26B</td>\n<td>24.0</td>\n<td>23.1</td>\n<td>0.2</td>\n<td>7.2</td>\n<td>12.4</td>\n<td>33.7</td>\n<td>17.7</td></tr>\n<tr>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>26B</td>\n<td>46.1</td>\n<td>40.3</td>\n<td>36.3</td>\n<td>28.0</td>\n<td>25.3</td>\n<td>66.5</td>\n<td>43.5 (+25.8)</td></tr>\n<tr>\n<td>Switch\\({}_{\\textsc{xxl}}\\)"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "{}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>26B</td>\n<td>46.1</td>\n<td>40.3</td>\n<td>36.3</td>\n<td>28.0</td>\n<td>25.3</td>\n<td>66.5</td>\n<td>43.5 (+25.8)</td></tr>\n<tr>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>13.9G</td>\n<td>395B</td>\n<td>24.6</td>\n<td>15.1</td>\n<td>0.0</td>\n<td>6.7</td>\n<td>9.2</td>\n<td>32.5</td>\n<td>17.8</td></tr>\n<tr>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "itch\\({}_{\\textsc{xxl}}\\)</td>\n<td>13.9G</td>\n<td>395B</td>\n<td>24.6</td>\n<td>15.1</td>\n<td>0.0</td>\n<td>6.7</td>\n<td>9.2</td>\n<td>32.5</td>\n<td>17.8</td></tr>\n<tr>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>13.9G</td>\n<td>395B</td>\n<td>55.6</td>\n<td>50.1</td>\n<td>47.9</td>\n<td>43.5</td>\n<td>46.6</td>\n<td>78.8</td>\n<td>54.2 (+36.4)</td></tr>\n<tr>\n<td>GS\\({}_{\\textsc{small}}\\)"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "ch\\({}_{\\textsc{xxl}}\\)</td>\n<td>13.9G</td>\n<td>395B</td>\n<td>55.6</td>\n<td>50.1</td>\n<td>47.9</td>\n<td>43.5</td>\n<td>46.6</td>\n<td>78.8</td>\n<td>54.2 (+36.4)</td></tr>\n<tr>\n<td>GS\\({}_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>0.3B</td>\n<td>23.9</td>\n<td>0.0</td>\n<td>0.2</td>\n<td>0.8</td>\n<td>0.8</td>\n<td>24.1</td>\n<td>16.7</td></tr>\n<tr>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "\n<td>GS\\({}_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>0.3B</td>\n<td>23.9</td>\n<td>0.0</td>\n<td>0.2</td>\n<td>0.8</td>\n<td>0.8</td>\n<td>24.1</td>\n<td>16.7</td></tr>\n<tr>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>0.3B</td>\n<td>32.6</td>\n<td>26.9</td>\n<td>29.6</td>\n<td>20.9</td>\n<td>16.1</td>\n<td>48.9</td>\n<td>31.8 (+15.1)</td></tr>\n<tr>\n<td>GS\\({}_{\\textsc{base}}\\)<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "\\({}_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>0.3B</td>\n<td>32.6</td>\n<td>26.9</td>\n<td>29.6</td>\n<td>20.9</td>\n<td>16.1</td>\n<td>48.9</td>\n<td>31.8 (+15.1)</td></tr>\n<tr>\n<td>GS\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>25.0</td>\n<td>15.9</td>\n<td>0.0</td>\n<td>4.8</td>\n<td>3.8</td>\n<td>26.8</td>\n<td>17.6</td></tr>\n<tr>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">\n<td>GS\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>25.0</td>\n<td>15.9</td>\n<td>0.0</td>\n<td>4.8</td>\n<td>3.8</td>\n<td>26.8</td>\n<td>17.6</td></tr>\n<tr>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>39.9</td>\n<td>33.6</td>\n<td>33.7</td>\n<td>25.1</td>\n<td>22.0</td>\n<td>57.9</td>\n<td>38.3 (+20.7)</td></tr>\n<tr>\n<td>GS\\({}_{\\textsc{large}}\\)<"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "GS\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>39.9</td>\n<td>33.6</td>\n<td>33.7</td>\n<td>25.1</td>\n<td>22.0</td>\n<td>57.9</td>\n<td>38.3 (+20.7)</td></tr>\n<tr>\n<td>GS\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>9.2B</td>\n<td>26.4</td>\n<td>12.8</td>\n<td>0.2</td>\n<td>14.3</td>\n<td>13.0</td>\n<td>31.9</td>\n<td>19.2</td></tr>\n<tr>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "td>GS\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>9.2B</td>\n<td>26.4</td>\n<td>12.8</td>\n<td>0.2</td>\n<td>14.3</td>\n<td>13.0</td>\n<td>31.9</td>\n<td>19.2</td></tr>\n<tr>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>9.2B</td>\n<td>47.8</td>\n<td>40.8</td>\n<td>35.0</td>\n<td>29.2</td>\n<td>27.6</td>\n<td>69.5</td>\n<td>44.5 (+25.3)</td></tr>\n<tr>\n<td>GS\\({}_{\\textsc{xl}}\\)</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "S\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>9.2B</td>\n<td>47.8</td>\n<td>40.8</td>\n<td>35.0</td>\n<td>29.2</td>\n<td>27.6</td>\n<td>69.5</td>\n<td>44.5 (+25.3)</td></tr>\n<tr>\n<td>GS\\({}_{\\textsc{xl}}\\)</td>\n<td>03.6G</td>\n<td>17.4B</td>\n<td>25.7</td>\n<td>10.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>10.4</td>\n<td>35.0</td>\n<td>18.7</td></tr>\n<tr>\n<td>Flan-GS\\({}_{\\textsc{xl}}\\)</td>\n<"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "\n<td>GS\\({}_{\\textsc{xl}}\\)</td>\n<td>03.6G</td>\n<td>17.4B</td>\n<td>25.7</td>\n<td>10.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>10.4</td>\n<td>35.0</td>\n<td>18.7</td></tr>\n<tr>\n<td>Flan-GS\\({}_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>17.4B</td>\n<td>51.1</td>\n<td>42.3</td>\n<td>40.1</td>\n<td>31.4</td>\n<td>34.3</td>\n<td>73.9</td>\n<td>48.7 (+30.0)</td></tr>\n<tr>\n<td>EC\\({}_{\\textsc{small}}\\)"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "-GS\\({}_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>17.4B</td>\n<td>51.1</td>\n<td>42.3</td>\n<td>40.1</td>\n<td>31.4</td>\n<td>34.3</td>\n<td>73.9</td>\n<td>48.7 (+30.0)</td></tr>\n<tr>\n<td>EC\\({}_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>0.3B</td>\n<td>25.3</td>\n<td>1.2</td>\n<td>0.1</td>\n<td>2.3</td>\n<td>0.8</td>\n<td>36.0</td>\n<td>18.1</td></tr>\n<tr>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "\n<td>EC\\({}_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>0.3B</td>\n<td>25.3</td>\n<td>1.2</td>\n<td>0.1</td>\n<td>2.3</td>\n<td>0.8</td>\n<td>36.0</td>\n<td>18.1</td></tr>\n<tr>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>0.3B</td>\n<td>34.1</td>\n<td>25.1</td>\n<td>29.2</td>\n<td>22.1</td>\n<td>16.6</td>\n<td>58.1</td>\n<td>33.1 (+15.0)</td></tr>\n<tr>\n<td>EC\\({}_{\\textsc{base}}\\)<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "\\({}_{\\textsc{small}}\\)</td>\n<td>0.06G</td>\n<td>0.3B</td>\n<td>34.1</td>\n<td>25.1</td>\n<td>29.2</td>\n<td>22.1</td>\n<td>16.6</td>\n<td>58.1</td>\n<td>33.1 (+15.0)</td></tr>\n<tr>\n<td>EC\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>25.0</td>\n<td>25.9</td>\n<td>0.0</td>\n<td>1.4</td>\n<td>14.3</td>\n<td>35.7</td>\n<td>18.5</td></tr>\n<tr>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "\n<td>EC\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>25.0</td>\n<td>25.9</td>\n<td>0.0</td>\n<td>1.4</td>\n<td>14.3</td>\n<td>35.7</td>\n<td>18.5</td></tr>\n<tr>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>42.7</td>\n<td>33.0</td>\n<td>34.0</td>\n<td>26.7</td>\n<td>22.2</td>\n<td>61.5</td>\n<td>40.3 (+21.8)</td></tr>\n<tr>\n<td>EC\\({}_{\\textsc{large}}\\)<"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "EC\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>42.7</td>\n<td>33.0</td>\n<td>34.0</td>\n<td>26.7</td>\n<td>22.2</td>\n<td>61.5</td>\n<td>40.3 (+21.8)</td></tr>\n<tr>\n<td>EC\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>9.2B</td>\n<td>23.4</td>\n<td>12.6</td>\n<td>0.0</td>\n<td>8.6</td>\n<td>6.7</td>\n<td>40.1</td>\n<td>17.3</td></tr>\n<tr>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "\n<td>EC\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>9.2B</td>\n<td>23.4</td>\n<td>12.6</td>\n<td>0.0</td>\n<td>8.6</td>\n<td>6.7</td>\n<td>40.1</td>\n<td>17.3</td></tr>\n<tr>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>9.2B</td>\n<td>48.3</td>\n<td>44.5</td>\n<td>37.9</td>\n<td>32.0</td>\n<td>32.2</td>\n<td>73.1</td>\n<td>46.4 (+29.1)</td></tr>\n<tr>\n<td>EC\\({}_{\\textsc{xl}}\\)</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "C\\({}_{\\textsc{large}}\\)</td>\n<td>1.0G</td>\n<td>9.2B</td>\n<td>48.3</td>\n<td>44.5</td>\n<td>37.9</td>\n<td>32.0</td>\n<td>32.2</td>\n<td>73.1</td>\n<td>46.4 (+29.1)</td></tr>\n<tr>\n<td>EC\\({}_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>17.4B</td>\n<td>26.7</td>\n<td>11.0</td>\n<td>0.0</td>\n<td>1.9</td>\n<td>12.4</td>\n<td>34.2</td>\n<td>19.4</td></tr>\n<tr>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": ">\n<td>EC\\({}_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>17.4B</td>\n<td>26.7</td>\n<td>11.0</td>\n<td>0.0</td>\n<td>1.9</td>\n<td>12.4</td>\n<td>34.2</td>\n<td>19.4</td></tr>\n<tr>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>17.4B</td>\n<td>52.1</td>\n<td>41.4</td>\n<td>40.3</td>\n<td>33.2</td>\n<td>38.1</td>\n<td>74.3</td>\n<td>49.4 (+30.0)</td></tr>\n<tr>\n<td>ST\\({}_{\\textsc{base}}\\)<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>3.6G</td>\n<td>17.4B</td>\n<td>52.1</td>\n<td>41.4</td>\n<td>40.3</td>\n<td>33.2</td>\n<td>38.1</td>\n<td>74.3</td>\n<td>49.4 (+30.0)</td></tr>\n<tr>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>25.2</td>\n<td>17.7</td>\n<td>0.0</td>\n<td>14.0</td>\n<td>12.6</td>\n<td>25.7</td>\n<td>18.1</td></tr>\n<tr>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>25.2</td>\n<td>17.7</td>\n<td>0.0</td>\n<td>14.0</td>\n<td>12.6</td>\n<td>25.7</td>\n<td>18.1</td></tr>\n<tr>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>42.4</td>\n<td>35.5</td>\n<td>34.9</td>\n<td>26.4</td>\n<td>22.5</td>\n<td>61.5</td>\n<td>40.4 (+21.8)</td></tr>\n<tr>\n<td>ST\\({}_{\\textsc{32B}}\\)</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "ST\\({}_{\\textsc{base}}\\)</td>\n<td>0.3G</td>\n<td>1.3B</td>\n<td>42.4</td>\n<td>35.5</td>\n<td>34.9</td>\n<td>26.4</td>\n<td>22.5</td>\n<td>61.5</td>\n<td>40.4 (+21.8)</td></tr>\n<tr>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>32.1G</td>\n<td>259B</td>\n<td>25.5</td>\n<td>15.1</td>\n<td>0.0</td>\n<td>5.5</td>\n<td>9.8</td>\n<td>32.1</td>\n<td>18.4</td></tr>\n<tr>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>32.1G</td>\n<td>259B</td>\n<td>25.5</td>\n<td>15.1</td>\n<td>0.0</td>\n<td>5.5</td>\n<td>9.8</td>\n<td>32.1</td>\n<td>18.4</td></tr>\n<tr>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>32.1G</td>\n<td>259B</td>\n<td>65.4</td>\n<td>63.0</td>\n<td>54.4</td>\n<td>47.4</td>\n<td>66.3</td>\n<td>63.9</td>\n<td>63.6 (+45.2)</td></tr>\n</table>\n<p></p>\n<figcaption>Table"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "Direct.\nThe MMLU and BBH evaluation benchmarks are held-out (not included in the finetuning data.) while the Reasoning and QA evaluation benchmarks are held-in.\n(Noted that Flan-ST\\({}_{\\textsc{32B}}\\) outperforms Flan-PaLM\\({}_{\\textsc{62B}}\\) while being &lt;30% of the FLOPS.)\n</figcaption>\n</figure>\n<p>We study Flan-MoE in the context of instruction-tuning.\nWe first perform a"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "rks are held-out (not included in the finetuning data.) while the Reasoning and QA evaluation benchmarks are held-in.\n(Noted that Flan-ST\\({}_{\\textsc{32B}}\\) outperforms Flan-PaLM\\({}_{\\textsc{62B}}\\) while being &lt;30% of the FLOPS.)\n</figcaption>\n</figure>\n<p>We study Flan-MoE in the context of instruction-tuning.\nWe first perform a controlled comparison of Flan-MoE to an eq"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "\"https://arxiv.org/html/2305.14705v2#S3.SS3\">3.3</a> that scaling up our model, referred to as Flan-MoE, can attain remarkable performance levels. Our most extensive model, Flan-ST\\({}_{\\textsc{32B}}\\), surpasses the performance of Flan-PaLM\\({}_{\\textsc{62B}}\\) while utilizing less than 30% of FLOPs per token.\nWe further ablate the various design decisions in the next Section.<"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "ling up our model, referred to as Flan-MoE, can attain remarkable performance levels. Our most extensive model, Flan-ST\\({}_{\\textsc{32B}}\\), surpasses the performance of Flan-PaLM\\({}_{\\textsc{62B}}\\) while utilizing less than 30% of FLOPs per token.\nWe further ablate the various design decisions in the next Section.</p>\n<section>\n<h3>3.1 Settings</h3>\n\n<section>\n<h4>Traning Da"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "rategies, token-choice&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib23\">23</a>] which lets the token select the top-\\(K\\) experts, and expert-choice&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib55\">55</a>] which lets the experts select t"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "s, and expert-choice&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib55\">55</a>] which lets the experts select the top-\\(K\\) tokens.</p>\n<p>We presented a detailed study about how different routing decisions affect the instruct fine-tuning performance in Figure&#160;<a rel=\"noopener noreferrer nofollow\""
+    },
+    {
+      "value": "\\(\\textsc{ST}_{\\textsc{32B}}\\)",
+      "context": "in comparison to dense models of equivalent capacity. The advantages are amplified even further for larger MoE models. For instance, instruction-tuning enhances the performance of \\(\\textsc{ST}_{\\textsc{32B}}\\) by a substantial 45.2%, while the improvement observed for Flan-PaLM\\({}_{\\textsc{62B}}\\) is comparatively modest at around 6.6%.</p>\n<p>Furthermore, the Flan-EC strategy consiste"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": " larger MoE models. For instance, instruction-tuning enhances the performance of \\(\\textsc{ST}_{\\textsc{32B}}\\) by a substantial 45.2%, while the improvement observed for Flan-PaLM\\({}_{\\textsc{62B}}\\) is comparatively modest at around 6.6%.</p>\n<p>Furthermore, the Flan-EC strategy consistently outshines the Flan-GS approach for the given model across various scales and tasks.\nI"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "Flan-MoE</h3>\n\n<p>We increase the architecture size to assess the performance of Flan-MoE in the large-scale regime.\nAs discussed above, we instruction fine-tune the largest ST-MoE\\({}_{\\textsc{32B}}\\)&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib56\">56</a>] model with 12 expert layers in encoder, and decoder, respe"
+    },
+    {
+      "value": "\\(K=2\\)",
+      "context": "xiv.org/html/2305.14705v2#bib.bib56\">56</a>] model with 12 expert layers in encoder, and decoder, respectively; these are non-uniformly distributed, with 64 experts per layer, and \\(K=2\\) activated per token.\nIt was trained at a batch size of 32 and sequence length of 2048 for 200k steps. We average checkpoints towards the end of training.\nThe model Flan-ST\\({}_{\\t"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": " \\(K=2\\) activated per token.\nIt was trained at a batch size of 32 and sequence length of 2048 for 200k steps. We average checkpoints towards the end of training.\nThe model Flan-ST\\({}_{\\textsc{32B}}\\), comprising a total of 32 billion parameters, only utilizes 32.1 GFLOPs per token, which amounts to merely one-third of the computational power required by a Flan-PaLM\\({}_{\\texts"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "xtsc{32B}}\\), comprising a total of 32 billion parameters, only utilizes 32.1 GFLOPs per token, which amounts to merely one-third of the computational power required by a Flan-PaLM\\({}_{\\textsc{62B}}\\) model. Additionally, all the routers combined account for less than 4 million parameters. Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "lank\" href=\"https://arxiv.org/html/2305.14705v2#S3.T1\">1</a> illustrates the performance of this model alongside current state-of-the-art instruct fine-tuned models.</p>\n<p>Flan-ST\\({}_{\\textsc{32B}}\\) achieves a 65.4% few-shot MMLU benchmark accuracy and a 54.4% few-shot BBH benchmark accuracy, with a relatively modest architectural size and training count.\nNotably, Flan-ST\\({}"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "}}\\) achieves a 65.4% few-shot MMLU benchmark accuracy and a 54.4% few-shot BBH benchmark accuracy, with a relatively modest architectural size and training count.\nNotably, Flan-ST\\({}_{\\textsc{32B}}\\) surpasses the performance of Flan-PaLM\\({}_{\\textsc{62B}}\\), which consumes nearly triple the compute resources, by a substantial margin across all four benchmarks. However, it is"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": " 54.4% few-shot BBH benchmark accuracy, with a relatively modest architectural size and training count.\nNotably, Flan-ST\\({}_{\\textsc{32B}}\\) surpasses the performance of Flan-PaLM\\({}_{\\textsc{62B}}\\), which consumes nearly triple the compute resources, by a substantial margin across all four benchmarks. However, it is important to acknowledge the considerable performance gap t"
+    },
+    {
+      "value": "\\({}_{\\textsc{540B}}\\)",
+      "context": " resources, by a substantial margin across all four benchmarks. However, it is important to acknowledge the considerable performance gap that persists between the largest Flan-PaLM\\({}_{\\textsc{540B}}\\) and Flan-ST\\({}_{\\textsc{32B}}\\) models.</p>\n</section>\n</section>\n<section>\n<h2>4 Discussion</h2>\n\n<section>\n<h3>4.1 Finetuing Strategy</h3>\n\n<p>Sparse models have performed rema"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "n across all four benchmarks. However, it is important to acknowledge the considerable performance gap that persists between the largest Flan-PaLM\\({}_{\\textsc{540B}}\\) and Flan-ST\\({}_{\\textsc{32B}}\\) models.</p>\n</section>\n</section>\n<section>\n<h2>4 Discussion</h2>\n\n<section>\n<h3>4.1 Finetuing Strategy</h3>\n\n<p>Sparse models have performed remarkably well in the regime of larg"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": " about how different factors impact the instruct finetuning performance of Flan-MoE and offer a practical recipe.\nAll the discussion here is based on instruction finetuning Flan-EC\\({}_{\\textsc{base}}\\)/Flan-ST\\({}_{\\textsc{base}}\\) for 100k steps.</p>\n<figure>\n\n<figcaption>Figure 5: Average few-shot performance of Flan-MoE with different finetuning strategy.</figcaption>\n</figur"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "mpact the instruct finetuning performance of Flan-MoE and offer a practical recipe.\nAll the discussion here is based on instruction finetuning Flan-EC\\({}_{\\textsc{base}}\\)/Flan-ST\\({}_{\\textsc{base}}\\) for 100k steps.</p>\n<figure>\n\n<figcaption>Figure 5: Average few-shot performance of Flan-MoE with different finetuning strategy.</figcaption>\n</figure>\n<section>\n<h4>Auxiliary Los"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": ">Finetuning</td>\n<td>MMLU</td>\n<td>BBH</td>\n<td>GSM8K</td>\n<td rowspan=\"2\">Avg.</td></tr>\n<tr>\n<td>Strategy</td>\n<td>Direct</td>\n<td>Direct</td>\n<td>CoT</td></tr>\n<tr>\n<td>Baseline\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>40.0</td>\n<td>33.2</td>\n<td>6.6</td>\n<td>37.7</td></tr>\n<tr>\n<td>Freeze-Gate\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>40.2</td>\n<td>33.9</td>\n<td>6.6</td>\n<td>38"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": ">\n<td>Direct</td>\n<td>CoT</td></tr>\n<tr>\n<td>Baseline\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>40.0</td>\n<td>33.2</td>\n<td>6.6</td>\n<td>37.7</td></tr>\n<tr>\n<td>Freeze-Gate\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>40.2</td>\n<td>33.9</td>\n<td>6.6</td>\n<td>38.0</td></tr>\n<tr>\n<td>Freeze-Expert\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>38.3</td>\n<td>32.5</td>\n<td>5.4</td>\n<td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": "td>6.6</td>\n<td>37.7</td></tr>\n<tr>\n<td>Freeze-Gate\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>40.2</td>\n<td>33.9</td>\n<td>6.6</td>\n<td>38.0</td></tr>\n<tr>\n<td>Freeze-Expert\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>38.3</td>\n<td>32.5</td>\n<td>5.4</td>\n<td>36.2</td></tr>\n<tr>\n<td>Freeze-MoE\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>38.4</td>\n<td>32.2</td>\n<td>5.3</td>\n<td>36."
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": "<td>6.6</td>\n<td>38.0</td></tr>\n<tr>\n<td>Freeze-Expert\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>38.3</td>\n<td>32.5</td>\n<td>5.4</td>\n<td>36.2</td></tr>\n<tr>\n<td>Freeze-MoE\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>38.4</td>\n<td>32.2</td>\n<td>5.3</td>\n<td>36.2</td></tr>\n<tr>\n<td>Z-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>38.9</td>\n<td>32.8</td>\n<td>5.7</td>\n<td>36.8</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": "5</td>\n<td>5.4</td>\n<td>36.2</td></tr>\n<tr>\n<td>Freeze-MoE\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>38.4</td>\n<td>32.2</td>\n<td>5.3</td>\n<td>36.2</td></tr>\n<tr>\n<td>Z-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>38.9</td>\n<td>32.8</td>\n<td>5.7</td>\n<td>36.8</td></tr>\n<tr>\n<td>Balance-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>40.8</td>\n<td>33.4</td>\n<td>7.1</td>\n<td>3"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)",
+      "context": "/td>\n<td>5.3</td>\n<td>36.2</td></tr>\n<tr>\n<td>Z-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>38.9</td>\n<td>32.8</td>\n<td>5.7</td>\n<td>36.8</td></tr>\n<tr>\n<td>Balance-loss\\({}_{\\textsc{Flan-EC}_{\\textsc{base}}}\\)</td>\n<td>40.8</td>\n<td>33.4</td>\n<td>7.1</td>\n<td>38.3</td></tr>\n</table>\n<p></p></td>\n<td>\n<p>\n</p><table>\n<tr>\n<td>Finetuning</td>\n<td>MMLU</td>\n<td>BBH</td>\n<td>GSM8K</td>\n<td "
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": ">Finetuning</td>\n<td>MMLU</td>\n<td>BBH</td>\n<td>GSM8K</td>\n<td rowspan=\"2\">Avg.</td></tr>\n<tr>\n<td>Strategy</td>\n<td>Direct</td>\n<td>Direct</td>\n<td>CoT</td></tr>\n<tr>\n<td>Baseline\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>40.1</td>\n<td>33.3</td>\n<td>6.4</td>\n<td>37.8</td></tr>\n<tr>\n<td>Freeze-Gate\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>40.6</td>\n<td>33.5</td>\n<td>6.4</td>\n<td>38"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": ">\n<td>Direct</td>\n<td>CoT</td></tr>\n<tr>\n<td>Baseline\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>40.1</td>\n<td>33.3</td>\n<td>6.4</td>\n<td>37.8</td></tr>\n<tr>\n<td>Freeze-Gate\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>40.6</td>\n<td>33.5</td>\n<td>6.4</td>\n<td>38.2</td></tr>\n<tr>\n<td>Freeze-Expert\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>39.6</td>\n<td>32.9</td>\n<td>4.5</td>\n<td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": "td>6.4</td>\n<td>37.8</td></tr>\n<tr>\n<td>Freeze-Gate\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>40.6</td>\n<td>33.5</td>\n<td>6.4</td>\n<td>38.2</td></tr>\n<tr>\n<td>Freeze-Expert\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>39.6</td>\n<td>32.9</td>\n<td>4.5</td>\n<td>37.3</td></tr>\n<tr>\n<td>Freeze-MoE\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>39.2</td>\n<td>32.9</td>\n<td>3.6</td>\n<td>36."
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": "<td>6.4</td>\n<td>38.2</td></tr>\n<tr>\n<td>Freeze-Expert\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>39.6</td>\n<td>32.9</td>\n<td>4.5</td>\n<td>37.3</td></tr>\n<tr>\n<td>Freeze-MoE\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>39.2</td>\n<td>32.9</td>\n<td>3.6</td>\n<td>36.9</td></tr>\n<tr>\n<td>Z-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>40.6</td>\n<td>33.4</td>\n<td>6.5</td>\n<td>38.1</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": "9</td>\n<td>4.5</td>\n<td>37.3</td></tr>\n<tr>\n<td>Freeze-MoE\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>39.2</td>\n<td>32.9</td>\n<td>3.6</td>\n<td>36.9</td></tr>\n<tr>\n<td>Z-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>40.6</td>\n<td>33.4</td>\n<td>6.5</td>\n<td>38.1</td></tr>\n<tr>\n<td>Balance-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>38.8</td>\n<td>31.3</td>\n<td>3.6</td>\n<td>3"
+    },
+    {
+      "value": "\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)",
+      "context": "/td>\n<td>3.6</td>\n<td>36.9</td></tr>\n<tr>\n<td>Z-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>40.6</td>\n<td>33.4</td>\n<td>6.5</td>\n<td>38.1</td></tr>\n<tr>\n<td>Balance-loss\\({}_{\\textsc{Flan-ST}_{\\textsc{base}}}\\)</td>\n<td>38.8</td>\n<td>31.3</td>\n<td>3.6</td>\n<td>36.2</td></tr>\n</table>\n<p></p></td></tr>\n</table>\n<figcaption>Table 2: Ablations on different finetuning strategies of Flan-EC\\("
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "\\)</td>\n<td>38.8</td>\n<td>31.3</td>\n<td>3.6</td>\n<td>36.2</td></tr>\n</table>\n<p></p></td></tr>\n</table>\n<figcaption>Table 2: Ablations on different finetuning strategies of Flan-EC\\({}_{\\textsc{base}}\\) and Flan-ST\\({}_{\\textsc{base}}\\).\n</figcaption>\n</figure>\n</section>\n<section>\n<h4>Hyperparameter Sensitivity.</h4>\n\n<p>Following ST-MoE&#160;[<a rel=\"noopener noreferrer nofollo"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">\n<td>3.6</td>\n<td>36.2</td></tr>\n</table>\n<p></p></td></tr>\n</table>\n<figcaption>Table 2: Ablations on different finetuning strategies of Flan-EC\\({}_{\\textsc{base}}\\) and Flan-ST\\({}_{\\textsc{base}}\\).\n</figcaption>\n</figure>\n</section>\n<section>\n<h4>Hyperparameter Sensitivity.</h4>\n\n<p>Following ST-MoE&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://a"
+    },
+    {
+      "value": "\\(0.0,0.1,0.5\\)",
+      "context": "llowing ST-MoE&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib56\">56</a>], we further experiment with expert dropout (\\(0.0,0.1,0.5\\)), varying the learning rate (\\(1e^{-4},5e^{-4},1e^{-3}\\)) and batch size (\\(16,32,64\\)) to examine the hyperparameter sensitivity of Flan-MoE. We found that the performance varies"
+    },
+    {
+      "value": "\\(1e^{-4},5e^{-4},1e^{-3}\\)",
+      "context": "rer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib56\">56</a>], we further experiment with expert dropout (\\(0.0,0.1,0.5\\)), varying the learning rate (\\(1e^{-4},5e^{-4},1e^{-3}\\)) and batch size (\\(16,32,64\\)) to examine the hyperparameter sensitivity of Flan-MoE. We found that the performance varies in different tasks but not significantly with all the hy"
+    },
+    {
+      "value": "\\(16,32,64\\)",
+      "context": "rxiv.org/html/2305.14705v2#bib.bib56\">56</a>], we further experiment with expert dropout (\\(0.0,0.1,0.5\\)), varying the learning rate (\\(1e^{-4},5e^{-4},1e^{-3}\\)) and batch size (\\(16,32,64\\)) to examine the hyperparameter sensitivity of Flan-MoE. We found that the performance varies in different tasks but not significantly with all the hyperparameters, but lower learn"
+    },
+    {
+      "value": "\\(\\textsc{Flan-EC}_{\\textsc{base}}\\)",
+      "context": "dual experts, which can lead to heightened sensitivity to noise and limited generalization capabilities when exposed to unseen data.</p>\n<figure>\n\n<p>\n</p><figure>\n<figcaption>(a) \\(\\textsc{Flan-EC}_{\\textsc{base}}\\) v.s. \\(\\textsc{Flan-T5}_{\\textsc{base}}\\)</figcaption>\n</figure><p></p><p>\n</p><figure>\n<figcaption>(b) \\(\\textsc{Flan-EC}_{\\textsc{large}}\\) v.s. \\(\\textsc{Flan-T5}_{\\textsc{larg"
+    },
+    {
+      "value": "\\(\\textsc{Flan-T5}_{\\textsc{base}}\\)",
+      "context": " sensitivity to noise and limited generalization capabilities when exposed to unseen data.</p>\n<figure>\n\n<p>\n</p><figure>\n<figcaption>(a) \\(\\textsc{Flan-EC}_{\\textsc{base}}\\) v.s. \\(\\textsc{Flan-T5}_{\\textsc{base}}\\)</figcaption>\n</figure><p></p><p>\n</p><figure>\n<figcaption>(b) \\(\\textsc{Flan-EC}_{\\textsc{large}}\\) v.s. \\(\\textsc{Flan-T5}_{\\textsc{large}}\\)</figcaption>\n</figure><p></p>\n<figca"
+    },
+    {
+      "value": "\\(\\textsc{Flan-EC}_{\\textsc{large}}\\)",
+      "context": "ure>\n\n<p>\n</p><figure>\n<figcaption>(a) \\(\\textsc{Flan-EC}_{\\textsc{base}}\\) v.s. \\(\\textsc{Flan-T5}_{\\textsc{base}}\\)</figcaption>\n</figure><p></p><p>\n</p><figure>\n<figcaption>(b) \\(\\textsc{Flan-EC}_{\\textsc{large}}\\) v.s. \\(\\textsc{Flan-T5}_{\\textsc{large}}\\)</figcaption>\n</figure><p></p>\n<figcaption>Figure 6: Flan-MoE Outperforms MoE on Single-Task Finetuning. We compare single-task finetuned"
+    },
+    {
+      "value": "\\(\\textsc{Flan-T5}_{\\textsc{large}}\\)",
+      "context": "extsc{Flan-EC}_{\\textsc{base}}\\) v.s. \\(\\textsc{Flan-T5}_{\\textsc{base}}\\)</figcaption>\n</figure><p></p><p>\n</p><figure>\n<figcaption>(b) \\(\\textsc{Flan-EC}_{\\textsc{large}}\\) v.s. \\(\\textsc{Flan-T5}_{\\textsc{large}}\\)</figcaption>\n</figure><p></p>\n<figcaption>Figure 6: Flan-MoE Outperforms MoE on Single-Task Finetuning. We compare single-task finetuned MoE, single-task finetuned Flan-MoE, and d"
+    },
+    {
+      "value": "\\({}_{\\textsc{32b}}\\)",
+      "context": "ctively process and generate content in multiple languages.\nWe found all the Flan-MoE perform poorly on multi-lingual benchmarks including TyDiQA and MGSM.\nEven the largest Flan-ST\\({}_{\\textsc{32b}}\\) only achieves 15.5% on MGSM and 25.1% on TyDiQA, which is only comparable to the vanilla PaLM\\({}_{\\textsc{62B}}\\) with 18.2% on MSGM, and PaLM\\({}_{\\textsc{8B}}\\) with 25.0% on T"
+    },
+    {
+      "value": "\\({}_{\\textsc{62B}}\\)",
+      "context": "al benchmarks including TyDiQA and MGSM.\nEven the largest Flan-ST\\({}_{\\textsc{32b}}\\) only achieves 15.5% on MGSM and 25.1% on TyDiQA, which is only comparable to the vanilla PaLM\\({}_{\\textsc{62B}}\\) with 18.2% on MSGM, and PaLM\\({}_{\\textsc{8B}}\\) with 25.0% on TyDiQA. It also underperform Flan-PaLMvariants.\nWe hypotheses that\nthis issue may stes from the model’s over-optimiz"
+    },
+    {
+      "value": "\\({}_{\\textsc{8B}}\\)",
+      "context": "largest Flan-ST\\({}_{\\textsc{32b}}\\) only achieves 15.5% on MGSM and 25.1% on TyDiQA, which is only comparable to the vanilla PaLM\\({}_{\\textsc{62B}}\\) with 18.2% on MSGM, and PaLM\\({}_{\\textsc{8B}}\\) with 25.0% on TyDiQA. It also underperform Flan-PaLMvariants.\nWe hypotheses that\nthis issue may stes from the model’s over-optimization towards the specificities of the English la"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "ectively activating only the relevant portions of the model, based on input-dependent factors.\nMoE models leverage a learned gating mechanism that triggers only a select subset of \\(k\\) experts out of a total of \\(E\\) for a given input. This approach allows an input to either select all experts&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"htt"
+    },
+    {
+      "value": "\\(E\\)",
+      "context": "evant portions of the model, based on input-dependent factors.\nMoE models leverage a learned gating mechanism that triggers only a select subset of \\(k\\) experts out of a total of \\(E\\) for a given input. This approach allows an input to either select all experts&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>87.5</td>\n<td>62.5</td>\n<td>62.5</td>\n<td>62.5</td>\n<td>81.8</td>\n<td>63.6</td>\n<td>36.4</td>\n<td>63.6</td>\n<td>86.4</td>\n<td>86.4</td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>9.1</td>\n<td>18.2</td>\n<td>14.3</td>\n<td>21.4</td>\n<td>43.8</td>\n<td>31.2</td>\n<td>36.4</td>\n<td>0.0</td>\n<td>10.3</td>\n<td>10.3</td>\n<td>37.5</td>\n<td>37.5</td>\n<td>37.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "3</td>\n<td>37.5</td>\n<td>37.5</td>\n<td>37.5</td>\n<td>50.0</td>\n<td>36.4</td>\n<td>0.0</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>40.9</td>\n<td>0.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>18.2</td>\n<td>27.3</td>\n<td>28.6</td>\n<td>50.0</td>\n<td>43.8</td>\n<td>37.5</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>31.0</td>\n<td>24.1</td>\n<td>31.2</td>\n<td>6.2</td>\n<td>37."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "1</td>\n<td>31.2</td>\n<td>6.2</td>\n<td>37.5</td>\n<td>12.5</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>36.4</td>\n<td>22.7</td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>27.3</td>\n<td>9.1</td>\n<td>35.7</td>\n<td>21.4</td>\n<td>12.5</td>\n<td>31.2</td>\n<td>18.2</td>\n<td>0.0</td>\n<td>24.1</td>\n<td>27.6</td>\n<td>31.2</td>\n<td>31.2</td>\n<td>12.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "6</td>\n<td>31.2</td>\n<td>31.2</td>\n<td>12.5</td>\n<td>50.0</td>\n<td>9.1</td>\n<td>0.0</td>\n<td>18.2</td>\n<td>27.3</td>\n<td>22.7</td>\n<td>45.5</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>35.7</td>\n<td>35.7</td>\n<td>37.5</td>\n<td>25.0</td>\n<td>36.4</td>\n<td>45.5</td>\n<td>48.3</td>\n<td>41.4</td>\n<td>43.8</td>\n<td>37.5</td>\n<td>12"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".4</td>\n<td>43.8</td>\n<td>37.5</td>\n<td>12.5</td>\n<td>37.5</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>27.3</td>\n<td>9.1</td>\n<td>54.5</td>\n<td>50.0</td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>18.2</td>\n<td>0.0</td>\n<td>7.1</td>\n<td>50.0</td>\n<td>18.8</td>\n<td>6.2</td>\n<td>45.5</td>\n<td>0.0</td>\n<td>10.3</td>\n<td>6.9</td>\n<td>18.8</td>\n<td>6.2</td>\n<td>37.5</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "9</td>\n<td>18.8</td>\n<td>6.2</td>\n<td>37.5</td>\n<td>12.5</td>\n<td>45.5</td>\n<td>18.2</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>9.1</td>\n<td>22.7</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>45.5</td>\n<td>9.1</td>\n<td>42.9</td>\n<td>42.9</td>\n<td>56.2</td>\n<td>56.2</td>\n<td>54.5</td>\n<td>45.5</td>\n<td>55.2</td>\n<td>44.8</td>\n<td>68.8</td>\n<td>56.2</td>\n<td>0.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "8</td>\n<td>68.8</td>\n<td>56.2</td>\n<td>0.0</td>\n<td>12.5</td>\n<td>45.5</td>\n<td>27.3</td>\n<td>36.4</td>\n<td>27.3</td>\n<td>54.5</td>\n<td>36.4</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>35.7</td>\n<td>35.7</td>\n<td>12.5</td>\n<td>18.8</td>\n<td>27.3</td>\n<td>9.1</td>\n<td>31.0</td>\n<td>34.5</td>\n<td>25.0</td>\n<td>12.5</td>\n<td>25."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "5</td>\n<td>25.0</td>\n<td>12.5</td>\n<td>25.0</td>\n<td>12.5</td>\n<td>36.4</td>\n<td>9.1</td>\n<td>9.1</td>\n<td>18.2</td>\n<td>50.0</td>\n<td>27.3</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>50.0</td>\n<td>35.7</td>\n<td>50.0</td>\n<td>18.8</td>\n<td>45.5</td>\n<td>63.6</td>\n<td>41.4</td>\n<td>34.5</td>\n<td>43.8</td>\n<td>18.8</td>\n<td>12"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td>\n<td>43.8</td>\n<td>18.8</td>\n<td>12.5</td>\n<td>0.0</td>\n<td>36.4</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>27.3</td>\n<td>50.0</td>\n<td>45.5</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>35.7</td>\n<td>35.7</td>\n<td>56.2</td>\n<td>50.0</td>\n<td>45.5</td>\n<td>27.3</td>\n<td>51.7</td>\n<td>37.9</td>\n<td>43.8</td>\n<td>43.8</td>\n<td>25"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>43.8</td>\n<td>43.8</td>\n<td>25.0</td>\n<td>12.5</td>\n<td>54.5</td>\n<td>36.4</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>59.1</td>\n<td>50.0</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>18.2</td>\n<td>9.1</td>\n<td>35.7</td>\n<td>28.6</td>\n<td>31.2</td>\n<td>18.8</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>34.5</td>\n<td>31.0</td>\n<td>31.2</td>\n<td>12.5</td>\n<td>37."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "0</td>\n<td>31.2</td>\n<td>12.5</td>\n<td>37.5</td>\n<td>0.0</td>\n<td>54.5</td>\n<td>0.0</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>40.9</td>\n<td>22.7</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>50.0</td>\n<td>42.9</td>\n<td>43.8</td>\n<td>37.5</td>\n<td>27.3</td>\n<td>45.5</td>\n<td>48.3</td>\n<td>24.1</td>\n<td>37.5</td>\n<td>43.8</td>\n<td>0."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td>\n<td>37.5</td>\n<td>43.8</td>\n<td>0.0</td>\n<td>12.5</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>36.4</td>\n<td>31.8</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>9.1</td>\n<td>36.4</td>\n<td>35.7</td>\n<td>28.6</td>\n<td>50.0</td>\n<td>43.8</td>\n<td>63.6</td>\n<td>63.6</td>\n<td>51.7</td>\n<td>55.2</td>\n<td>43.8</td>\n<td>50.0</td>\n<td>0.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": ".2</td>\n<td>43.8</td>\n<td>50.0</td>\n<td>0.0</td>\n<td>12.5</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>27.3</td>\n<td>36.4</td>\n<td>72.7</td>\n<td>45.5</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>17.7</td>\n<td>18.3</td>\n<td>35.2</td>\n<td>36.1</td>\n<td>37.0</td>\n<td>27.8</td>\n<td>45.0</td>\n<td>44.0</td>\n<td>58.1</td>\n<td>43.6</td>\n<td>49.5</td>\n<td>37.7</td>\n<td>-0"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "43.6</td>\n<td>49.5</td>\n<td>37.7</td>\n<td>-0.5</td>\n<td>38.0</td>\n<td>45.0</td>\n<td>36.4</td>\n<td>17.7</td>\n<td>10.1</td>\n<td>58.6</td>\n<td>49.6</td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>7.1</td>\n<td>21.4</td>\n<td>31.2</td>\n<td>12.5</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>10.3</td>\n<td>6.9</td>\n<td>12.5</td>\n<td>37.5</td>\n<td>25.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">6.9</td>\n<td>12.5</td>\n<td>37.5</td>\n<td>25.0</td>\n<td>37.5</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>9.1</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>11.5</td>\n<td>9.1</td>\n<td>45.3</td>\n<td>28.6</td>\n<td>21.1</td>\n<td>31.2</td>\n<td>47.9</td>\n<td>36.4</td>\n<td>47.2</td>\n<td>31.0</td>\n<td>27.4</td>\n<td>37.5</td>\n<td>52."
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">31.0</td>\n<td>27.4</td>\n<td>37.5</td>\n<td>52.4</td>\n<td>25.0</td>\n<td>56.9</td>\n<td>18.2</td>\n<td>20.6</td>\n<td>18.2</td>\n<td>56.9</td>\n<td>22.7</td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>35.7</td>\n<td>0.0</td>\n<td>37.5</td>\n<td>18.8</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>27.6</td>\n<td>6.9</td>\n<td>12.5</td>\n<td>25.0</td>\n<td>37.5<"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d>6.9</td>\n<td>12.5</td>\n<td>25.0</td>\n<td>37.5</td>\n<td>25.0</td>\n<td>18.2</td>\n<td>9.1</td>\n<td>18.2</td>\n<td>0.0</td>\n<td>13.6</td>\n<td>18.2</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>50.0</td>\n<td>71.4</td>\n<td>68.8</td>\n<td>81.2</td>\n<td>72.7</td>\n<td>81.8</td>\n<td>79.3</td>\n<td>65.5</td>\n<td>87.5</td>\n<td>68.8</td>\n<td>25"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>58.5</td>\n<td>70.7</td>\n<td>42.9</td>\n<td>57.1</td>\n<td>60.0</td>\n<td>70.0</td>\n<td>71.9</td>\n<td>71.9</td>\n<td>68.2</td>\n<td>40.9</td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>9.1</td>\n<td>9.1</td>\n<td>18.2</td>\n<td>9.1</td>\n<td>23.1</td>\n<td>26.9</td>\n<td>16.7</td>\n<td>0.0</td>\n<td>43.8</td>\n<td>50.0</td>\n<td>26.8</td>\n<td>17.1</td>\n<td>28.6</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "0</td>\n<td>26.8</td>\n<td>17.1</td>\n<td>28.6</td>\n<td>0.0</td>\n<td>30.0</td>\n<td>10.0</td>\n<td>12.5</td>\n<td>25.0</td>\n<td>31.8</td>\n<td>0.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>42.3</td>\n<td>42.3</td>\n<td>16.7</td>\n<td>25.0</td>\n<td>31.2</td>\n<td>31.2</td>\n<td>9.8</td>\n<td>31.7</td>\n<td>35."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ".2</td>\n<td>9.8</td>\n<td>31.7</td>\n<td>35.7</td>\n<td>7.1</td>\n<td>30.0</td>\n<td>20.0</td>\n<td>25.0</td>\n<td>18.8</td>\n<td>22.7</td>\n<td>18.2</td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>27.3</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>30.8</td>\n<td>26.9</td>\n<td>25.0</td>\n<td>25.0</td>\n<td>18.8</td>\n<td>0.0</td>\n<td>26.8</td>\n<td>24.4</td>\n<td>7.1"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td>\n<td>26.8</td>\n<td>24.4</td>\n<td>7.1</td>\n<td>28.6</td>\n<td>30.0</td>\n<td>10.0</td>\n<td>37.5</td>\n<td>25.0</td>\n<td>22.7</td>\n<td>36.4</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>63.6</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>42.3</td>\n<td>26.9</td>\n<td>41.7</td>\n<td>25.0</td>\n<td>37.5</td>\n<td>31.2</td>\n<td>43.9</td>\n<td>19.5</td>\n<td>35"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "2</td>\n<td>43.9</td>\n<td>19.5</td>\n<td>35.7</td>\n<td>42.9</td>\n<td>20.0</td>\n<td>30.0</td>\n<td>40.6</td>\n<td>43.8</td>\n<td>27.3</td>\n<td>13.6</td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>9.1</td>\n<td>9.1</td>\n<td>18.2</td>\n<td>9.1</td>\n<td>26.9</td>\n<td>19.2</td>\n<td>25.0</td>\n<td>0.0</td>\n<td>31.2</td>\n<td>31.2</td>\n<td>22.0</td>\n<td>14.6</td>\n<td>21.4</"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".2</td>\n<td>22.0</td>\n<td>14.6</td>\n<td>21.4</td>\n<td>14.3</td>\n<td>10.0</td>\n<td>0.0</td>\n<td>21.9</td>\n<td>0.0</td>\n<td>36.4</td>\n<td>9.1</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>36.4</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>57.7</td>\n<td>50.0</td>\n<td>25.0</td>\n<td>33.3</td>\n<td>37.5</td>\n<td>43.8</td>\n<td>39.0</td>\n<td>39.0</td>\n<td>21"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>39.0</td>\n<td>39.0</td>\n<td>21.4</td>\n<td>35.7</td>\n<td>60.0</td>\n<td>20.0</td>\n<td>71.9</td>\n<td>46.9</td>\n<td>22.7</td>\n<td>36.4</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>9.1</td>\n<td>9.1</td>\n<td>23.1</td>\n<td>11.5</td>\n<td>25.0</td>\n<td>33.3</td>\n<td>25.0</td>\n<td>25.0</td>\n<td>41.5</td>\n<td>31.7</td>\n<td>28.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td>\n<td>41.5</td>\n<td>31.7</td>\n<td>28.6</td>\n<td>21.4</td>\n<td>40.0</td>\n<td>40.0</td>\n<td>28.1</td>\n<td>21.9</td>\n<td>18.2</td>\n<td>18.2</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>63.6</td>\n<td>45.5</td>\n<td>18.2</td>\n<td>27.3</td>\n<td>23.1</td>\n<td>23.1</td>\n<td>41.7</td>\n<td>33.3</td>\n<td>18.8</td>\n<td>25.0</td>\n<td>22.0</td>\n<td>14.6</td>\n<td>35"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>22.0</td>\n<td>14.6</td>\n<td>35.7</td>\n<td>35.7</td>\n<td>40.0</td>\n<td>40.0</td>\n<td>25.0</td>\n<td>18.8</td>\n<td>13.6</td>\n<td>27.3</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>54.5</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>30.8</td>\n<td>38.5</td>\n<td>41.7</td>\n<td>50.0</td>\n<td>43.8</td>\n<td>50.0</td>\n<td>29.3</td>\n<td>34.1</td>\n<td>50"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>29.3</td>\n<td>34.1</td>\n<td>50.0</td>\n<td>14.3</td>\n<td>40.0</td>\n<td>20.0</td>\n<td>50.0</td>\n<td>43.8</td>\n<td>18.2</td>\n<td>18.2</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>72.7</td>\n<td>27.3</td>\n<td>63.6</td>\n<td>27.3</td>\n<td>26.9</td>\n<td>15.4</td>\n<td>25.0</td>\n<td>16.7</td>\n<td>25.0</td>\n<td>6.2</td>\n<td>17.1</td>\n<td>31.7</td>\n<td>21."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>17.1</td>\n<td>31.7</td>\n<td>21.4</td>\n<td>7.1</td>\n<td>30.0</td>\n<td>40.0</td>\n<td>34.4</td>\n<td>12.5</td>\n<td>31.8</td>\n<td>40.9</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>63.6</td>\n<td>27.3</td>\n<td>27.3</td>\n<td>27.3</td>\n<td>38.5</td>\n<td>38.5</td>\n<td>33.3</td>\n<td>25.0</td>\n<td>37.5</td>\n<td>18.8</td>\n<td>24.4</td>\n<td>26.8</td>\n<td>35"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>24.4</td>\n<td>26.8</td>\n<td>35.7</td>\n<td>28.6</td>\n<td>40.0</td>\n<td>20.0</td>\n<td>21.9</td>\n<td>25.0</td>\n<td>13.6</td>\n<td>18.2</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>36.4</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>46.2</td>\n<td>34.6</td>\n<td>33.3</td>\n<td>33.3</td>\n<td>37.5</td>\n<td>31.2</td>\n<td>36.6</td>\n<td>36.6</td>\n<td>35"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "2</td>\n<td>36.6</td>\n<td>36.6</td>\n<td>35.7</td>\n<td>14.3</td>\n<td>30.0</td>\n<td>40.0</td>\n<td>53.1</td>\n<td>50.0</td>\n<td>27.3</td>\n<td>22.7</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>54.0</td>\n<td>47.3</td>\n<td>35.9</td>\n<td>37.4</td>\n<td>41.8</td>\n<td>26.3</td>\n<td>41.2</td>\n<td>24.3</td>\n<td>37.0</td>\n<td>30.9</td>\n<td>50.7</td>\n<td>20.7</td>\n<td>13"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "30.9</td>\n<td>50.7</td>\n<td>20.7</td>\n<td>13.8</td>\n<td>43.1</td>\n<td>49.5</td>\n<td>31.0</td>\n<td>52.6</td>\n<td>45.0</td>\n<td>17.7</td>\n<td>14.4</td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>9.1</td>\n<td>45.5</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>26.9</td>\n<td>15.4</td>\n<td>25.0</td>\n<td>0.0</td>\n<td>31.2</td>\n<td>25.0</td>\n<td>14.6</td>\n<td>26.8</td>\n<td>35.7"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "25.0</td>\n<td>14.6</td>\n<td>26.8</td>\n<td>35.7</td>\n<td>14.3</td>\n<td>10.0</td>\n<td>10.0</td>\n<td>21.9</td>\n<td>6.2</td>\n<td>40.9</td>\n<td>27.3</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>47.9</td>\n<td>18.2</td>\n<td>11.5</td>\n<td>18.2</td>\n<td>29.3</td>\n<td>38.5</td>\n<td>44.1</td>\n<td>25.0</td>\n<td>46.1</td>\n<td>37.5</td>\n<td>26.8</td>\n<td>34.1</td>\n<td>52"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">37.5</td>\n<td>26.8</td>\n<td>34.1</td>\n<td>52.4</td>\n<td>28.6</td>\n<td>62.4</td>\n<td>40.0</td>\n<td>30.5</td>\n<td>21.9</td>\n<td>16.0</td>\n<td>40.9</td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>54.5</td>\n<td>0.0</td>\n<td>27.3</td>\n<td>27.3</td>\n<td>23.1</td>\n<td>42.3</td>\n<td>41.7</td>\n<td>0.0</td>\n<td>31.2</td>\n<td>12.5</td>\n<td>24.4</td>\n<td>12.2</td>\n<td>21.4"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "12.5</td>\n<td>24.4</td>\n<td>12.2</td>\n<td>21.4</td>\n<td>0.0</td>\n<td>50.0</td>\n<td>20.0</td>\n<td>15.6</td>\n<td>12.5</td>\n<td>13.6</td>\n<td>22.7</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>45.5</td>\n<td>65.4</td>\n<td>57.7</td>\n<td>58.3</td>\n<td>58.3</td>\n<td>62.5</td>\n<td>68.8</td>\n<td>51.2</td>\n<td>65.9</td>\n<td>50"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>31.0</td>\n<td>44.8</td>\n<td>100.0</td>\n<td>88.5</td>\n<td>5.9</td>\n<td>29.4</td>\n<td>93.3</td>\n<td>93.3</td>\n<td>69.6</td>\n<td>47.8</td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>33.3</td>\n<td>0.0</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>38.1</td>\n<td>28.6</td>\n<td>37.2</td>\n<td>11.6</td>\n<td>37.9</td>\n<td>3.4</td>\n<td>26.9</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "6</td>\n<td>37.9</td>\n<td>3.4</td>\n<td>26.9</td>\n<td>23.1</td>\n<td>17.6</td>\n<td>17.6</td>\n<td>25.0</td>\n<td>8.3</td>\n<td>34.8</td>\n<td>34.8</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>44.4</td>\n<td>55.6</td>\n<td>50.0</td>\n<td>38.9</td>\n<td>59.1</td>\n<td>68.2</td>\n<td>61.9</td>\n<td>42.9</td>\n<td>37.2</td>\n<td>32.6</td>\n<td>20.7</td>\n<td>6.9</td>\n<td>57."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "6</td>\n<td>20.7</td>\n<td>6.9</td>\n<td>57.7</td>\n<td>42.3</td>\n<td>29.4</td>\n<td>29.4</td>\n<td>60.0</td>\n<td>35.0</td>\n<td>26.1</td>\n<td>39.1</td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>22.2</td>\n<td>33.3</td>\n<td>27.8</td>\n<td>16.7</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>9.5</td>\n<td>33.3</td>\n<td>25.6</td>\n<td>30.2</td>\n<td>10.3</td>\n<td>24.1</td>\n<td>34."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>10.3</td>\n<td>24.1</td>\n<td>34.6</td>\n<td>38.5</td>\n<td>41.2</td>\n<td>17.6</td>\n<td>21.7</td>\n<td>15.0</td>\n<td>13.0</td>\n<td>26.1</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>33.3</td>\n<td>55.6</td>\n<td>61.1</td>\n<td>27.8</td>\n<td>72.7</td>\n<td>54.5</td>\n<td>66.7</td>\n<td>61.9</td>\n<td>46.5</td>\n<td>46.5</td>\n<td>27.6</td>\n<td>13.8</td>\n<td>65"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".5</td>\n<td>27.6</td>\n<td>13.8</td>\n<td>65.4</td>\n<td>46.2</td>\n<td>5.9</td>\n<td>23.5</td>\n<td>68.3</td>\n<td>55.0</td>\n<td>52.2</td>\n<td>39.1</td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>44.4</td>\n<td>0.0</td>\n<td>27.8</td>\n<td>27.8</td>\n<td>18.2</td>\n<td>27.3</td>\n<td>52.4</td>\n<td>4.8</td>\n<td>20.9</td>\n<td>16.3</td>\n<td>41.4</td>\n<td>0.0</td>\n<td>23.1<"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".3</td>\n<td>41.4</td>\n<td>0.0</td>\n<td>23.1</td>\n<td>0.0</td>\n<td>17.6</td>\n<td>5.9</td>\n<td>15.0</td>\n<td>13.3</td>\n<td>43.5</td>\n<td>26.1</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>55.6</td>\n<td>44.4</td>\n<td>72.2</td>\n<td>72.2</td>\n<td>72.7</td>\n<td>81.8</td>\n<td>85.7</td>\n<td>76.2</td>\n<td>62.8</td>\n<td>48.8</td>\n<td>34.5</td>\n<td>20.7</td>\n<td>53"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>34.5</td>\n<td>20.7</td>\n<td>53.8</td>\n<td>53.8</td>\n<td>23.5</td>\n<td>29.4</td>\n<td>85.0</td>\n<td>78.3</td>\n<td>39.1</td>\n<td>34.8</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>22.2</td>\n<td>0.0</td>\n<td>33.3</td>\n<td>16.7</td>\n<td>50.0</td>\n<td>27.3</td>\n<td>38.1</td>\n<td>23.8</td>\n<td>30.2</td>\n<td>27.9</td>\n<td>24.1</td>\n<td>10.3</td>\n<td>23."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td>\n<td>24.1</td>\n<td>10.3</td>\n<td>23.1</td>\n<td>34.6</td>\n<td>23.5</td>\n<td>41.2</td>\n<td>38.3</td>\n<td>28.3</td>\n<td>21.7</td>\n<td>30.4</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>44.4</td>\n<td>11.1</td>\n<td>50.0</td>\n<td>38.9</td>\n<td>50.0</td>\n<td>54.5</td>\n<td>52.4</td>\n<td>38.1</td>\n<td>34.9</td>\n<td>23.3</td>\n<td>20.7</td>\n<td>17.2</td>\n<td>46"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>20.7</td>\n<td>17.2</td>\n<td>46.2</td>\n<td>15.4</td>\n<td>58.8</td>\n<td>17.6</td>\n<td>46.7</td>\n<td>35.0</td>\n<td>39.1</td>\n<td>34.8</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>44.4</td>\n<td>22.2</td>\n<td>61.1</td>\n<td>27.8</td>\n<td>72.7</td>\n<td>59.1</td>\n<td>81.0</td>\n<td>76.2</td>\n<td>41.9</td>\n<td>32.6</td>\n<td>27.6</td>\n<td>31.0</td>\n<td>61"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>27.6</td>\n<td>31.0</td>\n<td>61.5</td>\n<td>50.0</td>\n<td>29.4</td>\n<td>41.2</td>\n<td>80.0</td>\n<td>66.7</td>\n<td>30.4</td>\n<td>34.8</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>44.4</td>\n<td>11.1</td>\n<td>33.3</td>\n<td>22.2</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>42.9</td>\n<td>38.1</td>\n<td>30.2</td>\n<td>18.6</td>\n<td>27.6</td>\n<td>13.8</td>\n<td>19"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td>\n<td>27.6</td>\n<td>13.8</td>\n<td>19.2</td>\n<td>15.4</td>\n<td>23.5</td>\n<td>23.5</td>\n<td>46.7</td>\n<td>30.0</td>\n<td>39.1</td>\n<td>21.7</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>44.4</td>\n<td>22.2</td>\n<td>61.1</td>\n<td>22.2</td>\n<td>63.6</td>\n<td>59.1</td>\n<td>57.1</td>\n<td>42.9</td>\n<td>44.2</td>\n<td>37.2</td>\n<td>31.0</td>\n<td>31.0</td>\n<td>50"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>31.0</td>\n<td>31.0</td>\n<td>50.0</td>\n<td>42.3</td>\n<td>29.4</td>\n<td>17.6</td>\n<td>63.3</td>\n<td>56.7</td>\n<td>26.1</td>\n<td>30.4</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>66.7</td>\n<td>44.4</td>\n<td>61.1</td>\n<td>22.2</td>\n<td>77.3</td>\n<td>86.4</td>\n<td>57.1</td>\n<td>57.1</td>\n<td>37.2</td>\n<td>37.2</td>\n<td>27.6</td>\n<td>27.6</td>\n<td>50"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "2</td>\n<td>27.6</td>\n<td>27.6</td>\n<td>50.0</td>\n<td>53.8</td>\n<td>41.2</td>\n<td>17.6</td>\n<td>83.3</td>\n<td>75.0</td>\n<td>30.4</td>\n<td>30.4</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>55.1</td>\n<td>57.7</td>\n<td>71.7</td>\n<td>29.4</td>\n<td>81.3</td>\n<td>53.9</td>\n<td>80.5</td>\n<td>62.2</td>\n<td>55.3</td>\n<td>47.4</td>\n<td>20.2</td>\n<td>14.9</td>\n<td>64"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "47.4</td>\n<td>20.2</td>\n<td>14.9</td>\n<td>64.9</td>\n<td>47.5</td>\n<td>17.1</td>\n<td>23.7</td>\n<td>91.2</td>\n<td>56.5</td>\n<td>38.6</td>\n<td>40.6</td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>33.3</td>\n<td>0.0</td>\n<td>33.3</td>\n<td>11.1</td>\n<td>18.2</td>\n<td>0.0</td>\n<td>47.6</td>\n<td>28.6</td>\n<td>18.6</td>\n<td>30.2</td>\n<td>44.8</td>\n<td>24.1</td>\n<td>19.2"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "30.2</td>\n<td>44.8</td>\n<td>24.1</td>\n<td>19.2</td>\n<td>0.0</td>\n<td>29.4</td>\n<td>17.6</td>\n<td>15.0</td>\n<td>23.3</td>\n<td>26.1</td>\n<td>34.8</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>58.0</td>\n<td>33.3</td>\n<td>63.5</td>\n<td>55.6</td>\n<td>61.5</td>\n<td>36.4</td>\n<td>54.8</td>\n<td>57.1</td>\n<td>32.6</td>\n<td>27.9</td>\n<td>30.0</td>\n<td>31.0</td>\n<td>60"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">27.9</td>\n<td>30.0</td>\n<td>31.0</td>\n<td>60.1</td>\n<td>46.2</td>\n<td>31.8</td>\n<td>35.3</td>\n<td>64.1</td>\n<td>51.7</td>\n<td>24.1</td>\n<td>39.1</td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>11.1</td>\n<td>0.0</td>\n<td>27.8</td>\n<td>16.7</td>\n<td>31.8</td>\n<td>13.6</td>\n<td>23.8</td>\n<td>28.6</td>\n<td>32.6</td>\n<td>23.3</td>\n<td>24.1</td>\n<td>3.4</td>\n<td>23.1"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "23.3</td>\n<td>24.1</td>\n<td>3.4</td>\n<td>23.1</td>\n<td>15.4</td>\n<td>23.5</td>\n<td>11.8</td>\n<td>26.7</td>\n<td>10.0</td>\n<td>13.0</td>\n<td>17.4</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>66.7</td>\n<td>66.7</td>\n<td>77.8</td>\n<td>77.8</td>\n<td>95.5</td>\n<td>81.8</td>\n<td>95.2</td>\n<td>90.5</td>\n<td>76.7</td>\n<td>69.8</td>\n<td>37.9</td>\n<td>41.4</td>\n<td>76"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>81.8</td>\n<td>81.8</td>\n<td>72.2</td>\n<td>66.7</td>\n<td>45.5</td>\n<td>54.5</td>\n<td>81.8</td>\n<td>90.9</td>\n<td>84.0</td>\n<td>84.0</td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>11.5</td>\n<td>0.0</td>\n<td>34.8</td>\n<td>4.3</td>\n<td>58.3</td>\n<td>0.0</td>\n<td>46.2</td>\n<td>7.7</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>27.8</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ".7</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>27.8</td>\n<td>0.0</td>\n<td>27.3</td>\n<td>9.1</td>\n<td>54.5</td>\n<td>27.3</td>\n<td>32.0</td>\n<td>8.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>50.0</td>\n<td>36.4</td>\n<td>46.2</td>\n<td>19.2</td>\n<td>47.8</td>\n<td>47.8</td>\n<td>25.0</td>\n<td>25.0</td>\n<td>46.2</td>\n<td>30.8</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>55"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>55.6</td>\n<td>50.0</td>\n<td>18.2</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>54.5</td>\n<td>68.0</td>\n<td>56.0</td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>31.8</td>\n<td>31.8</td>\n<td>11.5</td>\n<td>23.1</td>\n<td>21.7</td>\n<td>30.4</td>\n<td>0.0</td>\n<td>33.3</td>\n<td>38.5</td>\n<td>30.8</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>22."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>27.3</td>\n<td>18.2</td>\n<td>22.2</td>\n<td>27.8</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>27.3</td>\n<td>32.0</td>\n<td>16.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>59.1</td>\n<td>36.4</td>\n<td>42.3</td>\n<td>50.0</td>\n<td>47.8</td>\n<td>60.9</td>\n<td>41.7</td>\n<td>33.3</td>\n<td>61.5</td>\n<td>53.8</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>66"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ".8</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>66.7</td>\n<td>50.0</td>\n<td>9.1</td>\n<td>18.2</td>\n<td>72.7</td>\n<td>72.7</td>\n<td>80.0</td>\n<td>76.0</td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>13.6</td>\n<td>31.8</td>\n<td>30.8</td>\n<td>26.9</td>\n<td>26.1</td>\n<td>8.7</td>\n<td>16.7</td>\n<td>8.3</td>\n<td>7.7</td>\n<td>0.0</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>27.8</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "0</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>27.8</td>\n<td>22.2</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>27.3</td>\n<td>20.0</td>\n<td>0.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>68.2</td>\n<td>59.1</td>\n<td>65.4</td>\n<td>61.5</td>\n<td>52.2</td>\n<td>69.6</td>\n<td>66.7</td>\n<td>41.7</td>\n<td>100.0</td>\n<td>76.9</td>\n<td>27.3</td>\n<td>27.3</td>\n<td>7"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>27.3</td>\n<td>27.3</td>\n<td>77.8</td>\n<td>66.7</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>63.6</td>\n<td>72.7</td>\n<td>92.0</td>\n<td>80.0</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>50.0</td>\n<td>27.3</td>\n<td>38.5</td>\n<td>19.2</td>\n<td>30.4</td>\n<td>30.4</td>\n<td>16.7</td>\n<td>25.0</td>\n<td>30.8</td>\n<td>30.8</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>38"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>38.9</td>\n<td>33.3</td>\n<td>45.5</td>\n<td>9.1</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>64.0</td>\n<td>40.0</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>54.5</td>\n<td>36.4</td>\n<td>57.7</td>\n<td>34.6</td>\n<td>34.8</td>\n<td>34.8</td>\n<td>66.7</td>\n<td>66.7</td>\n<td>46.2</td>\n<td>46.2</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>61"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>61.1</td>\n<td>61.1</td>\n<td>9.1</td>\n<td>27.3</td>\n<td>36.4</td>\n<td>45.5</td>\n<td>64.0</td>\n<td>52.0</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>59.1</td>\n<td>36.4</td>\n<td>65.4</td>\n<td>34.6</td>\n<td>56.5</td>\n<td>39.1</td>\n<td>58.3</td>\n<td>41.7</td>\n<td>76.9</td>\n<td>61.5</td>\n<td>18.2</td>\n<td>9.1</td>\n<td>55."
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": ".5</td>\n<td>18.2</td>\n<td>9.1</td>\n<td>55.6</td>\n<td>55.6</td>\n<td>9.1</td>\n<td>27.3</td>\n<td>54.5</td>\n<td>63.6</td>\n<td>76.0</td>\n<td>68.0</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>27.3</td>\n<td>31.8</td>\n<td>50.0</td>\n<td>30.8</td>\n<td>21.7</td>\n<td>26.1</td>\n<td>50.0</td>\n<td>25.0</td>\n<td>30.8</td>\n<td>30.8</td>\n<td>36.4</td>\n<td>9.1</td>\n<td>44."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "8</td>\n<td>36.4</td>\n<td>9.1</td>\n<td>44.4</td>\n<td>27.8</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>54.5</td>\n<td>27.3</td>\n<td>32.0</td>\n<td>64.0</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>72.7</td>\n<td>27.3</td>\n<td>57.7</td>\n<td>26.9</td>\n<td>52.2</td>\n<td>43.5</td>\n<td>25.0</td>\n<td>41.7</td>\n<td>76.9</td>\n<td>53.8</td>\n<td>45.5</td>\n<td>36.4</td>\n<td>77"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>45.5</td>\n<td>36.4</td>\n<td>77.8</td>\n<td>61.1</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>76.0</td>\n<td>48.0</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>68.2</td>\n<td>45.5</td>\n<td>65.4</td>\n<td>38.5</td>\n<td>56.5</td>\n<td>60.9</td>\n<td>41.7</td>\n<td>50.0</td>\n<td>61.5</td>\n<td>23.1</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>66"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "1</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>66.7</td>\n<td>55.6</td>\n<td>36.4</td>\n<td>18.2</td>\n<td>72.7</td>\n<td>72.7</td>\n<td>80.0</td>\n<td>68.0</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>76.8</td>\n<td>38.4</td>\n<td>61.0</td>\n<td>50.7</td>\n<td>73.4</td>\n<td>60.9</td>\n<td>66.2</td>\n<td>35.2</td>\n<td>68.7</td>\n<td>53.7</td>\n<td>45.0</td>\n<td>47.1</td>\n<td>71"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "53.7</td>\n<td>45.0</td>\n<td>47.1</td>\n<td>71.7</td>\n<td>51.9</td>\n<td>26.8</td>\n<td>19.7</td>\n<td>72.2</td>\n<td>73.1</td>\n<td>95.5</td>\n<td>78.1</td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>13.6</td>\n<td>31.8</td>\n<td>30.8</td>\n<td>19.2</td>\n<td>26.1</td>\n<td>13.0</td>\n<td>41.7</td>\n<td>41.7</td>\n<td>7.7</td>\n<td>0.0</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>27.8<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "d>0.0</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>27.8</td>\n<td>22.2</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>45.5</td>\n<td>24.0</td>\n<td>0.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>75.1</td>\n<td>54.5</td>\n<td>63.9</td>\n<td>46.2</td>\n<td>37.2</td>\n<td>34.8</td>\n<td>44.1</td>\n<td>50.0</td>\n<td>63.9</td>\n<td>46.2</td>\n<td>29.7</td>\n<td>36.4</td>\n<td>46"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d>46.2</td>\n<td>29.7</td>\n<td>36.4</td>\n<td>46.8</td>\n<td>61.1</td>\n<td>29.7</td>\n<td>9.1</td>\n<td>38.8</td>\n<td>36.4</td>\n<td>66.4</td>\n<td>60.0</td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>31.8</td>\n<td>9.1</td>\n<td>26.9</td>\n<td>11.5</td>\n<td>34.8</td>\n<td>13.0</td>\n<td>33.3</td>\n<td>25.0</td>\n<td>0.0</td>\n<td>15.4</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>22.2"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "5.4</td>\n<td>27.3</td>\n<td>18.2</td>\n<td>22.2</td>\n<td>22.2</td>\n<td>27.3</td>\n<td>27.3</td>\n<td>54.5</td>\n<td>18.2</td>\n<td>12.0</td>\n<td>16.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>81.8</td>\n<td>81.8</td>\n<td>84.6</td>\n<td>84.6</td>\n<td>73.9</td>\n<td>78.3</td>\n<td>66.7</td>\n<td>50.0</td>\n<td>92.3</td>\n<td>100.0</td>\n<td>72.7</td>\n<td>81.8</td>\n<td>8"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>79.4</td>\n<td>79.4</td>\n<td>82.9</td>\n<td>77.1</td>\n<td>64.5</td>\n<td>61.3</td>\n<td>60.6</td>\n<td>54.7</td>\n<td>90.3</td>\n<td>77.4</td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>45.5</td>\n<td>18.2</td>\n<td>25.6</td>\n<td>17.4</td>\n<td>7.9</td>\n<td>2.6</td>\n<td>24.0</td>\n<td>5.0</td>\n<td>30.3</td>\n<td>27.3</td>\n<td>29.4</td>\n<td>8.8</td>\n<td>11.4</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "7.3</td>\n<td>29.4</td>\n<td>8.8</td>\n<td>11.4</td>\n<td>28.6</td>\n<td>19.4</td>\n<td>0.0</td>\n<td>24.1</td>\n<td>0.0</td>\n<td>35.5</td>\n<td>0.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>36.4</td>\n<td>45.5</td>\n<td>41.9</td>\n<td>47.7</td>\n<td>36.8</td>\n<td>34.2</td>\n<td>32.0</td>\n<td>33.0</td>\n<td>48.5</td>\n<td>27.3</td>\n<td>38.2</td>\n<td>29.4</td>\n<td>40"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td>\n<td>38.2</td>\n<td>29.4</td>\n<td>40.0</td>\n<td>31.4</td>\n<td>19.4</td>\n<td>32.3</td>\n<td>26.5</td>\n<td>17.1</td>\n<td>29.0</td>\n<td>38.7</td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>0.0</td>\n<td>9.1</td>\n<td>27.9</td>\n<td>24.4</td>\n<td>26.3</td>\n<td>21.1</td>\n<td>22.0</td>\n<td>20.0</td>\n<td>21.2</td>\n<td>21.2</td>\n<td>29.4</td>\n<td>11.8</td>\n<td>48.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td>\n<td>29.4</td>\n<td>11.8</td>\n<td>48.6</td>\n<td>22.9</td>\n<td>32.3</td>\n<td>32.3</td>\n<td>27.6</td>\n<td>4.1</td>\n<td>16.1</td>\n<td>19.4</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>54.5</td>\n<td>54.5</td>\n<td>53.5</td>\n<td>59.3</td>\n<td>47.4</td>\n<td>28.9</td>\n<td>24.0</td>\n<td>23.0</td>\n<td>60.6</td>\n<td>30.3</td>\n<td>41.2</td>\n<td>35.3</td>\n<td>42"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "3</td>\n<td>41.2</td>\n<td>35.3</td>\n<td>42.9</td>\n<td>60.0</td>\n<td>38.7</td>\n<td>25.8</td>\n<td>36.5</td>\n<td>25.3</td>\n<td>51.6</td>\n<td>38.7</td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>36.4</td>\n<td>27.3</td>\n<td>22.1</td>\n<td>26.7</td>\n<td>18.4</td>\n<td>0.0</td>\n<td>21.0</td>\n<td>24.0</td>\n<td>15.2</td>\n<td>15.2</td>\n<td>35.3</td>\n<td>38.2</td>\n<td>20."
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "/td>\n<td>35.3</td>\n<td>38.2</td>\n<td>20.0</td>\n<td>25.7</td>\n<td>32.3</td>\n<td>29.0</td>\n<td>25.3</td>\n<td>22.9</td>\n<td>19.4</td>\n<td>25.8</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>90.9</td>\n<td>100.0</td>\n<td>70.9</td>\n<td>67.4</td>\n<td>63.2</td>\n<td>50.0</td>\n<td>27.0</td>\n<td>25.0</td>\n<td>66.7</td>\n<td>60.6</td>\n<td>61.8</td>\n<td>58.8</td>\n<td>5"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>61.8</td>\n<td>58.8</td>\n<td>57.1</td>\n<td>54.3</td>\n<td>41.9</td>\n<td>41.9</td>\n<td>48.8</td>\n<td>38.2</td>\n<td>41.9</td>\n<td>35.5</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>36.4</td>\n<td>27.3</td>\n<td>32.6</td>\n<td>25.6</td>\n<td>42.1</td>\n<td>50.0</td>\n<td>29.0</td>\n<td>25.0</td>\n<td>45.5</td>\n<td>54.5</td>\n<td>20.6</td>\n<td>23.5</td>\n<td>34"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td>\n<td>20.6</td>\n<td>23.5</td>\n<td>34.3</td>\n<td>28.6</td>\n<td>29.0</td>\n<td>35.5</td>\n<td>31.2</td>\n<td>22.4</td>\n<td>22.6</td>\n<td>12.9</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>54.5</td>\n<td>63.6</td>\n<td>46.5</td>\n<td>46.5</td>\n<td>44.7</td>\n<td>39.5</td>\n<td>27.0</td>\n<td>25.0</td>\n<td>45.5</td>\n<td>30.3</td>\n<td>38.2</td>\n<td>47.1</td>\n<td>34"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>38.2</td>\n<td>47.1</td>\n<td>34.3</td>\n<td>25.7</td>\n<td>16.1</td>\n<td>19.4</td>\n<td>24.7</td>\n<td>24.7</td>\n<td>45.2</td>\n<td>25.8</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>81.8</td>\n<td>72.7</td>\n<td>66.3</td>\n<td>61.6</td>\n<td>31.6</td>\n<td>42.1</td>\n<td>35.0</td>\n<td>28.0</td>\n<td>48.5</td>\n<td>51.5</td>\n<td>55.9</td>\n<td>52.9</td>\n<td>51"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>55.9</td>\n<td>52.9</td>\n<td>51.4</td>\n<td>34.3</td>\n<td>19.4</td>\n<td>29.0</td>\n<td>34.7</td>\n<td>20.0</td>\n<td>54.8</td>\n<td>29.0</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>9.1</td>\n<td>45.5</td>\n<td>38.4</td>\n<td>39.5</td>\n<td>39.5</td>\n<td>44.7</td>\n<td>30.0</td>\n<td>17.0</td>\n<td>48.5</td>\n<td>54.5</td>\n<td>14.7</td>\n<td>29.4</td>\n<td>31."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td>\n<td>14.7</td>\n<td>29.4</td>\n<td>31.4</td>\n<td>17.1</td>\n<td>16.1</td>\n<td>32.3</td>\n<td>27.1</td>\n<td>24.1</td>\n<td>38.7</td>\n<td>22.6</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>45.5</td>\n<td>54.5</td>\n<td>52.3</td>\n<td>53.5</td>\n<td>36.8</td>\n<td>28.9</td>\n<td>24.0</td>\n<td>17.0</td>\n<td>48.5</td>\n<td>36.4</td>\n<td>41.2</td>\n<td>41.2</td>\n<td>48"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>41.2</td>\n<td>41.2</td>\n<td>48.6</td>\n<td>34.3</td>\n<td>29.0</td>\n<td>22.6</td>\n<td>31.2</td>\n<td>20.0</td>\n<td>41.9</td>\n<td>25.8</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>63.6</td>\n<td>72.7</td>\n<td>67.4</td>\n<td>65.1</td>\n<td>36.8</td>\n<td>39.5</td>\n<td>25.0</td>\n<td>23.0</td>\n<td>57.6</td>\n<td>42.4</td>\n<td>47.1</td>\n<td>47.1</td>\n<td>51"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "4</td>\n<td>47.1</td>\n<td>47.1</td>\n<td>51.4</td>\n<td>45.7</td>\n<td>29.0</td>\n<td>35.5</td>\n<td>32.9</td>\n<td>25.9</td>\n<td>41.9</td>\n<td>38.7</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>90.4</td>\n<td>56.4</td>\n<td>68.1</td>\n<td>60.7</td>\n<td>52.1</td>\n<td>31.4</td>\n<td>24.5</td>\n<td>25.7</td>\n<td>66.2</td>\n<td>32.3</td>\n<td>55.4</td>\n<td>35.5</td>\n<td>59"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "32.3</td>\n<td>55.4</td>\n<td>35.5</td>\n<td>59.5</td>\n<td>61.4</td>\n<td>35.0</td>\n<td>27.8</td>\n<td>43.6</td>\n<td>26.2</td>\n<td>41.4</td>\n<td>40.6</td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>26.7</td>\n<td>20.9</td>\n<td>15.8</td>\n<td>0.0</td>\n<td>23.0</td>\n<td>0.0</td>\n<td>24.2</td>\n<td>12.1</td>\n<td>29.4</td>\n<td>5.9</td>\n<td>17.1</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>12.1</td>\n<td>29.4</td>\n<td>5.9</td>\n<td>17.1</td>\n<td>5.7</td>\n<td>35.5</td>\n<td>6.5</td>\n<td>23.5</td>\n<td>1.2</td>\n<td>19.4</td>\n<td>29.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>47.9</td>\n<td>54.5</td>\n<td>41.9</td>\n<td>50.0</td>\n<td>31.3</td>\n<td>36.8</td>\n<td>22.4</td>\n<td>25.0</td>\n<td>44.8</td>\n<td>36.4</td>\n<td>40.6</td>\n<td>50.0</td>\n<td>45"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">36.4</td>\n<td>40.6</td>\n<td>50.0</td>\n<td>45.3</td>\n<td>28.6</td>\n<td>21.8</td>\n<td>16.1</td>\n<td>31.2</td>\n<td>25.3</td>\n<td>47.6</td>\n<td>32.3</td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>18.2</td>\n<td>0.0</td>\n<td>27.9</td>\n<td>36.0</td>\n<td>36.8</td>\n<td>2.6</td>\n<td>29.0</td>\n<td>0.0</td>\n<td>24.2</td>\n<td>36.4</td>\n<td>14.7</td>\n<td>11.8</td>\n<td>14.3<"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d>36.4</td>\n<td>14.7</td>\n<td>11.8</td>\n<td>14.3</td>\n<td>25.7</td>\n<td>25.8</td>\n<td>9.7</td>\n<td>24.7</td>\n<td>7.1</td>\n<td>22.6</td>\n<td>3.2</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>90.9</td>\n<td>90.9</td>\n<td>84.9</td>\n<td>82.6</td>\n<td>65.8</td>\n<td>52.6</td>\n<td>31.0</td>\n<td>32.0</td>\n<td>81.8</td>\n<td>75.8</td>\n<td>70.6</td>\n<td>58.8</td>\n<td>71"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>\n<td>95.5</td>\n<td>90.9</td>\n<td>100.0</td>\n<td>100.0</td>\n<td>50.0</td>\n<td>44.4</td>\n<td>89.5</td>\n<td>89.5</td>\n<td>73.5</td>\n<td>70.9</td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>34.8</td>\n<td>13.0</td>\n<td>16.7</td>\n<td>16.7</td>\n<td>25.9</td>\n<td>0.0</td>\n<td>27.3</td>\n<td>13.6</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>22.2</td>\n<td>5.6</td>\n<td>36.8"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>27.3</td>\n<td>13.6</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>22.2</td>\n<td>5.6</td>\n<td>36.8</td>\n<td>26.3</td>\n<td>28.3</td>\n<td>13.6</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>42.0</td>\n<td>39.1</td>\n<td>50.0</td>\n<td>50.0</td>\n<td>18.5</td>\n<td>22.2</td>\n<td>68.2</td>\n<td>72.7</td>\n<td>63.6</td>\n<td>45.5</td>\n<td>44.4</td>\n<td>33.3</td>\n<td>42"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td>\n<td>68.2</td>\n<td>72.7</td>\n<td>63.6</td>\n<td>45.5</td>\n<td>44.4</td>\n<td>33.3</td>\n<td>42.1</td>\n<td>52.6</td>\n<td>38.0</td>\n<td>34.1</td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>23.2</td>\n<td>17.4</td>\n<td>33.3</td>\n<td>16.7</td>\n<td>33.3</td>\n<td>22.2</td>\n<td>22.7</td>\n<td>31.8</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>33.3</td>\n<td>11.1</td>\n<td>15"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>22.7</td>\n<td>31.8</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>33.3</td>\n<td>11.1</td>\n<td>15.8</td>\n<td>26.3</td>\n<td>24.0</td>\n<td>23.1</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>58.0</td>\n<td>46.4</td>\n<td>41.7</td>\n<td>25.0</td>\n<td>51.9</td>\n<td>48.1</td>\n<td>72.7</td>\n<td>54.5</td>\n<td>63.6</td>\n<td>54.5</td>\n<td>44.4</td>\n<td>44.4</td>\n<td>57"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "1</td>\n<td>72.7</td>\n<td>54.5</td>\n<td>63.6</td>\n<td>54.5</td>\n<td>44.4</td>\n<td>44.4</td>\n<td>57.9</td>\n<td>73.7</td>\n<td>46.0</td>\n<td>40.3</td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>26.1</td>\n<td>17.4</td>\n<td>16.7</td>\n<td>25.0</td>\n<td>29.6</td>\n<td>3.7</td>\n<td>22.7</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>27.8</td>\n<td>16.7</td>\n<td>26."
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "/td>\n<td>22.7</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>18.2</td>\n<td>27.8</td>\n<td>16.7</td>\n<td>26.3</td>\n<td>15.8</td>\n<td>24.6</td>\n<td>15.1</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>65.2</td>\n<td>62.3</td>\n<td>50.0</td>\n<td>50.0</td>\n<td>66.7</td>\n<td>55.6</td>\n<td>90.9</td>\n<td>63.6</td>\n<td>81.8</td>\n<td>90.9</td>\n<td>55.6</td>\n<td>44.4</td>\n<td>84"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>90.9</td>\n<td>63.6</td>\n<td>81.8</td>\n<td>90.9</td>\n<td>55.6</td>\n<td>44.4</td>\n<td>84.2</td>\n<td>78.9</td>\n<td>55.6</td>\n<td>50.1</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>31.9</td>\n<td>26.1</td>\n<td>58.3</td>\n<td>33.3</td>\n<td>37.0</td>\n<td>44.4</td>\n<td>54.5</td>\n<td>54.5</td>\n<td>36.4</td>\n<td>45.5</td>\n<td>44.4</td>\n<td>38.9</td>\n<td>31"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td>\n<td>54.5</td>\n<td>54.5</td>\n<td>36.4</td>\n<td>45.5</td>\n<td>44.4</td>\n<td>38.9</td>\n<td>31.6</td>\n<td>31.6</td>\n<td>32.5</td>\n<td>26.8</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>50.7</td>\n<td>42.0</td>\n<td>41.7</td>\n<td>33.3</td>\n<td>29.6</td>\n<td>40.7</td>\n<td>63.6</td>\n<td>40.9</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>55.6</td>\n<td>50.0</td>\n<td>42"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>63.6</td>\n<td>40.9</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>55.6</td>\n<td>50.0</td>\n<td>42.1</td>\n<td>36.8</td>\n<td>39.9</td>\n<td>33.6</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>62.3</td>\n<td>53.6</td>\n<td>50.0</td>\n<td>50.0</td>\n<td>25.9</td>\n<td>33.3</td>\n<td>72.7</td>\n<td>50.0</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>38.9</td>\n<td>27.8</td>\n<td>52"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>72.7</td>\n<td>50.0</td>\n<td>45.5</td>\n<td>45.5</td>\n<td>38.9</td>\n<td>27.8</td>\n<td>52.6</td>\n<td>68.4</td>\n<td>47.8</td>\n<td>40.8</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>31.9</td>\n<td>31.9</td>\n<td>33.3</td>\n<td>25.0</td>\n<td>33.3</td>\n<td>29.6</td>\n<td>45.5</td>\n<td>50.0</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>33.3</td>\n<td>16.7</td>\n<td>21"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td>\n<td>45.5</td>\n<td>50.0</td>\n<td>36.4</td>\n<td>36.4</td>\n<td>33.3</td>\n<td>16.7</td>\n<td>21.1</td>\n<td>26.3</td>\n<td>34.1</td>\n<td>25.1</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>52.2</td>\n<td>39.1</td>\n<td>33.3</td>\n<td>25.0</td>\n<td>40.7</td>\n<td>25.9</td>\n<td>54.5</td>\n<td>36.4</td>\n<td>54.5</td>\n<td>36.4</td>\n<td>50.0</td>\n<td>44.4</td>\n<td>63"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>54.5</td>\n<td>36.4</td>\n<td>54.5</td>\n<td>36.4</td>\n<td>50.0</td>\n<td>44.4</td>\n<td>63.2</td>\n<td>36.8</td>\n<td>42.7</td>\n<td>33.0</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>52.2</td>\n<td>52.2</td>\n<td>50.0</td>\n<td>58.3</td>\n<td>40.7</td>\n<td>25.9</td>\n<td>77.3</td>\n<td>68.2</td>\n<td>63.6</td>\n<td>54.5</td>\n<td>55.6</td>\n<td>55.6</td>\n<td>73"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "9</td>\n<td>77.3</td>\n<td>68.2</td>\n<td>63.6</td>\n<td>54.5</td>\n<td>55.6</td>\n<td>55.6</td>\n<td>73.7</td>\n<td>68.4</td>\n<td>48.3</td>\n<td>43.4</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>61.8</td>\n<td>47.6</td>\n<td>49.5</td>\n<td>24.9</td>\n<td>51.4</td>\n<td>47.9</td>\n<td>85.9</td>\n<td>55.5</td>\n<td>81.3</td>\n<td>56.2</td>\n<td>49.5</td>\n<td>43.4</td>\n<td>67"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "47.9</td>\n<td>85.9</td>\n<td>55.5</td>\n<td>81.3</td>\n<td>56.2</td>\n<td>49.5</td>\n<td>43.4</td>\n<td>67.9</td>\n<td>74.9</td>\n<td>52.1</td>\n<td>41.4</td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>26.1</td>\n<td>15.9</td>\n<td>16.7</td>\n<td>16.7</td>\n<td>29.6</td>\n<td>3.7</td>\n<td>31.8</td>\n<td>31.8</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>33.3</td>\n<td>27.8</td>\n<td>15.8"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">3.7</td>\n<td>31.8</td>\n<td>31.8</td>\n<td>27.3</td>\n<td>0.0</td>\n<td>33.3</td>\n<td>27.8</td>\n<td>15.8</td>\n<td>31.6</td>\n<td>25.2</td>\n<td>17.7</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>44.4</td>\n<td>34.8</td>\n<td>60.7</td>\n<td>41.7</td>\n<td>32.0</td>\n<td>40.7</td>\n<td>43.3</td>\n<td>27.3</td>\n<td>47.9</td>\n<td>36.4</td>\n<td>41.3</td>\n<td>38.9</td>\n<td>44"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": ">40.7</td>\n<td>43.3</td>\n<td>27.3</td>\n<td>47.9</td>\n<td>36.4</td>\n<td>41.3</td>\n<td>38.9</td>\n<td>44.5</td>\n<td>42.1</td>\n<td>42.4</td>\n<td>35.5</td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>34.8</td>\n<td>11.6</td>\n<td>8.3</td>\n<td>33.3</td>\n<td>25.9</td>\n<td>18.5</td>\n<td>27.3</td>\n<td>4.5</td>\n<td>18.2</td>\n<td>27.3</td>\n<td>16.7</td>\n<td>16.7</td>\n<td>26.3"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "18.5</td>\n<td>27.3</td>\n<td>4.5</td>\n<td>18.2</td>\n<td>27.3</td>\n<td>16.7</td>\n<td>16.7</td>\n<td>26.3</td>\n<td>26.3</td>\n<td>25.5</td>\n<td>15.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>72.5</td>\n<td>63.8</td>\n<td>50.0</td>\n<td>58.3</td>\n<td>70.4</td>\n<td>55.6</td>\n<td>90.9</td>\n<td>86.4</td>\n<td>100.0</td>\n<td>100.0</td>\n<td>44.4</td>\n<td>44.4</td>\n<td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>29.2</td>\n<td>23.6</td>\n<td>62.4</td>\n<td>52.8</td>\n<td>40.0</td>\n<td>43.6</td>\n<td>67.6</td>\n<td>88.8</td>\n<td>54.4</td>\n<td>52.4</td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>2.7</td>\n<td>10.7</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>1.6</td>\n<td>0.0</td>\n<td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>1.6</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.8</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>51.2</td>\n<td>42.8</td>\n<td>55.1</td>\n<td>55.6</td>\n<td>18.8</td>\n<td>18.4</td>\n<td>63.6</td>\n<td>53.6</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>56.8</td>\n<td>54.8</td>\n<td>9.6<"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "53.6</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>56.8</td>\n<td>54.8</td>\n<td>9.6</td>\n<td>8.8</td>\n<td>64.8</td>\n<td>62.0</td>\n<td>34.8</td>\n<td>22.0</td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>0.0</td>\n<td>26.0</td>\n<td>5.3</td>\n<td>5.3</td>\n<td>0.0</td>\n<td>10.8</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>15.2</td>\n<td>0.0</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>15.2</td>\n<td>0.0</td>\n<td>8.4</td>\n<td>0.0</td>\n<td>48.4</td>\n<td>0.0</td>\n<td>0.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>54.0</td>\n<td>22.0</td>\n<td>56.7</td>\n<td>50.8</td>\n<td>25.2</td>\n<td>24.0</td>\n<td>67.2</td>\n<td>59.2</td>\n<td>0.8</td>\n<td>0.0</td>\n<td>54.8</td>\n<td>43.6</td>\n<td>11.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "59.2</td>\n<td>0.8</td>\n<td>0.0</td>\n<td>54.8</td>\n<td>43.6</td>\n<td>11.6</td>\n<td>3.6</td>\n<td>56.8</td>\n<td>30.0</td>\n<td>47.2</td>\n<td>28.0</td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>0.0</td>\n<td>3.2</td>\n<td>0.0</td>\n<td>37.4</td>\n<td>0.0</td>\n<td>2.4</td>\n<td>0.0</td>\n<td>8.8</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>21.6</td>\n<td>0.0</td>\n<td"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "<td>8.8</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>21.6</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>30.4</td>\n<td>0.0</td>\n<td>0.4</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>56.2</td>\n<td>57.3</td>\n<td>65.5</td>\n<td>61.4</td>\n<td>60.9</td>\n<td>55.3</td>\n<td>70.4</td>\n<td>66.4</td>\n<td>0.8</td>\n<td>0.4</td>\n<td>57.3</td>\n<td>47.7</td>\n<td>12.8"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "6.4</td>\n<td>0.8</td>\n<td>0.4</td>\n<td>57.3</td>\n<td>47.7</td>\n<td>12.8</td>\n<td>8.8</td>\n<td>58.1</td>\n<td>58.0</td>\n<td>61.2</td>\n<td>54.9</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>60.0</td>\n<td>46.0</td>\n<td>51.9</td>\n<td>50.8</td>\n<td>21.2</td>\n<td>21.6</td>\n<td>30.4</td>\n<td>28.4</td>\n<td>1.2</td>\n<td>0.0</td>\n<td>54.8</td>\n<td>35.2</td>\n<td>9.6<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "8.4</td>\n<td>1.2</td>\n<td>0.0</td>\n<td>54.8</td>\n<td>35.2</td>\n<td>9.6</td>\n<td>12.4</td>\n<td>56.0</td>\n<td>0.0</td>\n<td>21.6</td>\n<td>16.4</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>48.0</td>\n<td>34.0</td>\n<td>53.5</td>\n<td>51.9</td>\n<td>27.6</td>\n<td>11.2</td>\n<td>65.2</td>\n<td>26.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>53.2</td>\n<td>51.6</td>\n<td>9.6<"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "6.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>53.2</td>\n<td>51.6</td>\n<td>9.6</td>\n<td>18.4</td>\n<td>59.6</td>\n<td>1.2</td>\n<td>35.6</td>\n<td>20.4</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>46.8</td>\n<td>41.2</td>\n<td>53.5</td>\n<td>50.8</td>\n<td>5.6</td>\n<td>37.2</td>\n<td>68.8</td>\n<td>66.0</td>\n<td>2.0</td>\n<td>0.0</td>\n<td>51.2</td>\n<td>12.4</td>\n<td>19.2<"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": ".0</td>\n<td>2.0</td>\n<td>0.0</td>\n<td>51.2</td>\n<td>12.4</td>\n<td>19.2</td>\n<td>12.8</td>\n<td>54.0</td>\n<td>50.8</td>\n<td>47.6</td>\n<td>28.4</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>59.6</td>\n<td>39.2</td>\n<td>49.7</td>\n<td>53.5</td>\n<td>21.6</td>\n<td>17.2</td>\n<td>34.0</td>\n<td>36.4</td>\n<td>1.2</td>\n<td>0.0</td>\n<td>54.4</td>\n<td>45.6</td>\n<td>9.6<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "36.4</td>\n<td>1.2</td>\n<td>0.0</td>\n<td>54.4</td>\n<td>45.6</td>\n<td>9.6</td>\n<td>0.4</td>\n<td>58.0</td>\n<td>0.4</td>\n<td>20.4</td>\n<td>23.2</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>57.6</td>\n<td>43.6</td>\n<td>50.3</td>\n<td>50.8</td>\n<td>34.4</td>\n<td>24.8</td>\n<td>67.6</td>\n<td>34.4</td>\n<td>0.8</td>\n<td>0.0</td>\n<td>53.6</td>\n<td>17.2</td>\n<td>9.6<"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "4.4</td>\n<td>0.8</td>\n<td>0.0</td>\n<td>53.6</td>\n<td>17.2</td>\n<td>9.6</td>\n<td>7.6</td>\n<td>72.0</td>\n<td>44.0</td>\n<td>33.6</td>\n<td>24.0</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>58.8</td>\n<td>48.0</td>\n<td>58.8</td>\n<td>50.8</td>\n<td>35.6</td>\n<td>43.2</td>\n<td>69.2</td>\n<td>70.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>53.2</td>\n<td>30.8</td>\n<td>4.8<"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": ">70.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>53.2</td>\n<td>30.8</td>\n<td>4.8</td>\n<td>5.6</td>\n<td>68.4</td>\n<td>52.8</td>\n<td>41.6</td>\n<td>21.6</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>54.3</td>\n<td>49.7</td>\n<td>59.9</td>\n<td>56.2</td>\n<td>48.4</td>\n<td>37.4</td>\n<td>69.0</td>\n<td>32.9</td>\n<td>-1.3</td>\n<td>0.4</td>\n<td>53.0</td>\n<td>50.0</td>\n<td>9.9"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>32.9</td>\n<td>-1.3</td>\n<td>0.4</td>\n<td>53.0</td>\n<td>50.0</td>\n<td>9.9</td>\n<td>4.0</td>\n<td>61.2</td>\n<td>40.1</td>\n<td>50.4</td>\n<td>38.9</td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>0.0</td>\n<td>9.2</td>\n<td>0.0</td>\n<td>35.8</td>\n<td>0.0</td>\n<td>14.4</td>\n<td>0.0</td>\n<td>0.8</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>52.8</td>\n<td>0.0</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>\n<td>0.8</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>52.8</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>18.8</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>48.0</td>\n<td>49.3</td>\n<td>59.6</td>\n<td>54.1</td>\n<td>11.6</td>\n<td>36.1</td>\n<td>66.1</td>\n<td>64.2</td>\n<td>1.0</td>\n<td>0.0</td>\n<td>50.0</td>\n<td>44.2</td>\n<td>19.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "td>64.2</td>\n<td>1.0</td>\n<td>0.0</td>\n<td>50.0</td>\n<td>44.2</td>\n<td>19.5</td>\n<td>12.1</td>\n<td>51.4</td>\n<td>49.9</td>\n<td>49.6</td>\n<td>21.4</td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>32.8</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>1.2</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>6.4</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>63.6</td>\n<td>67.6</td>\n<td>67.9</td>\n<td>65.8</td>\n<td>66.4</td>\n<td>62.0</td>\n<td>70.8</td>\n<td>74.8</td>\n<td>15.2</td>\n<td>0.0</td>\n<td>58.8</td>\n<td>42.0</td>\n<td>22."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td>\n<td>68.4</td>\n<td>78.0</td>\n<td>54.0</td>\n<td>88.8</td>\n<td>55.5</td>\n<td>72.6</td>\n<td>66.4</td>\n<td>82.4</td>\n<td>81.2</td>\n<td>68.0</td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>1.2</td>\n<td>0.0</td>\n<td>3.6</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>6.4</td>\n<td>0.0</td>\n<td>0.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>38.4</td>\n<td>23.2</td>\n<td>47.2</td>\n<td>41.6</td>\n<td>41.6</td>\n<td>33.2</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>59.2</td>\n<td>54.0</td>\n<td>30.8</td>\n<td>18.4</td>\n<td>34.9"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td>\n<td>59.2</td>\n<td>54.0</td>\n<td>30.8</td>\n<td>18.4</td>\n<td>34.9</td>\n<td>19.9</td>\n<td>36.8</td>\n<td>24.8</td>\n<td>12.4</td>\n<td>10.4</td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>1"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>17.8</td>\n<td>0.0</td>\n<td>4.0</td>\n<td>0.0</td>\n<td>0.4</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>44.8</td>\n<td>22.8</td>\n<td>57.2</td>\n<td>42.0</td>\n<td>61.2</td>\n<td>47.2</td>\n<td>0.4</td>\n<td>0.8</td>\n<td>45.6</td>\n<td>43.2</td>\n<td>41.6</td>\n<td>33.2</td>\n<td>38.4"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "8</td>\n<td>45.6</td>\n<td>43.2</td>\n<td>41.6</td>\n<td>33.2</td>\n<td>38.4</td>\n<td>29.5</td>\n<td>42.0</td>\n<td>32.4</td>\n<td>11.6</td>\n<td>10.8</td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>4.0</td>\n<td>0.0</td>\n<td>1.2</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>1.6</td>\n<td>0.0</td>\n<td>6"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": ">\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>1.6</td>\n<td>0.0</td>\n<td>6.8</td>\n<td>0.0</td>\n<td>2.0</td>\n<td>0.0</td>\n<td>2.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>61.1</td>\n<td>46.9</td>\n<td>80.6</td>\n<td>70.6</td>\n<td>58.5</td>\n<td>54.1</td>\n<td>1.5</td>\n<td>0.4</td>\n<td>58.4</td>\n<td>58.2</td>\n<td>47.2</td>\n<td>40.3</td>\n<td>47.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>58.4</td>\n<td>58.2</td>\n<td>47.2</td>\n<td>40.3</td>\n<td>47.6</td>\n<td>44.2</td>\n<td>62.8</td>\n<td>55.7</td>\n<td>66.4</td>\n<td>50.4</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>16.8</td>\n<td>12.4</td>\n<td>33.6</td>\n<td>34.4</td>\n<td>42.8</td>\n<td>13.2</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>62.4</td>\n<td>40.0</td>\n<td>20.0</td>\n<td>9.2</td>\n<td>13.0<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ".4</td>\n<td>62.4</td>\n<td>40.0</td>\n<td>20.0</td>\n<td>9.2</td>\n<td>13.0</td>\n<td>15.8</td>\n<td>25.6</td>\n<td>19.2</td>\n<td>9.2</td>\n<td>6.4</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>36.0</td>\n<td>17.2</td>\n<td>48.4</td>\n<td>35.6</td>\n<td>54.0</td>\n<td>47.2</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>61.2</td>\n<td>53.6</td>\n<td>27.2</td>\n<td>29.6</td>\n<td>29.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>61.2</td>\n<td>53.6</td>\n<td>27.2</td>\n<td>29.6</td>\n<td>29.5</td>\n<td>20.5</td>\n<td>34.0</td>\n<td>24.4</td>\n<td>10.8</td>\n<td>14.0</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>46.8</td>\n<td>26.0</td>\n<td>60.8</td>\n<td>34.4</td>\n<td>45.2</td>\n<td>39.6</td>\n<td>1.6</td>\n<td>0.4</td>\n<td>57.6</td>\n<td>44.8</td>\n<td>36.0</td>\n<td>21.6</td>\n<td>31.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</td>\n<td>57.6</td>\n<td>44.8</td>\n<td>36.0</td>\n<td>21.6</td>\n<td>31.5</td>\n<td>25.3</td>\n<td>25.6</td>\n<td>32.4</td>\n<td>29.6</td>\n<td>32.4</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>14.8</td>\n<td>12.8</td>\n<td>33.6</td>\n<td>29.6</td>\n<td>40.4</td>\n<td>36.0</td>\n<td>0.8</td>\n<td>0.4</td>\n<td>64.4</td>\n<td>57.6</td>\n<td>19.6</td>\n<td>4.0</td>\n<td>13.7<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ".4</td>\n<td>64.4</td>\n<td>57.6</td>\n<td>19.6</td>\n<td>4.0</td>\n<td>13.7</td>\n<td>17.8</td>\n<td>21.6</td>\n<td>18.8</td>\n<td>8.8</td>\n<td>8.0</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>35.2</td>\n<td>24.0</td>\n<td>50.8</td>\n<td>34.8</td>\n<td>24.8</td>\n<td>34.0</td>\n<td>0.4</td>\n<td>0.4</td>\n<td>62.0</td>\n<td>50.4</td>\n<td>32.8</td>\n<td>24.8</td>\n<td>31.5"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td>\n<td>62.0</td>\n<td>50.4</td>\n<td>32.8</td>\n<td>24.8</td>\n<td>31.5</td>\n<td>26.0</td>\n<td>33.2</td>\n<td>26.0</td>\n<td>18.0</td>\n<td>15.2</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>50.0</td>\n<td>22.8</td>\n<td>57.2</td>\n<td>30.0</td>\n<td>50.8</td>\n<td>45.2</td>\n<td>0.0</td>\n<td>0.8</td>\n<td>58.8</td>\n<td>59.6</td>\n<td>38.4</td>\n<td>31.2</td>\n<td>33.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "8</td>\n<td>58.8</td>\n<td>59.6</td>\n<td>38.4</td>\n<td>31.2</td>\n<td>33.6</td>\n<td>27.4</td>\n<td>34.4</td>\n<td>39.6</td>\n<td>20.0</td>\n<td>26.4</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>53.4</td>\n<td>48.6</td>\n<td>60.8</td>\n<td>56.5</td>\n<td>48.6</td>\n<td>38.4</td>\n<td>66.7</td>\n<td>35.1</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>53.6</td>\n<td>49.2</td>\n<td>11.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>35.1</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>53.6</td>\n<td>49.2</td>\n<td>11.0</td>\n<td>4.5</td>\n<td>61.4</td>\n<td>40.3</td>\n<td>53.0</td>\n<td>37.9</td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>0.0</td>\n<td>13.2</td>\n<td>0.0</td>\n<td>28.8</td>\n<td>0.0</td>\n<td>4.0</td>\n<td>0.0</td>\n<td>1.6</td>\n<td>0.0</td>\n<td>42.0</td>\n<td>0.0</td>\n<td>6.4</td>\n<td>0.0</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>\n<td>1.6</td>\n<td>0.0</td>\n<td>42.0</td>\n<td>0.0</td>\n<td>6.4</td>\n<td>0.0</td>\n<td>15.8</td>\n<td>0.0</td>\n<td>6.4</td>\n<td>0.0</td>\n<td>0.8</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>43.5</td>\n<td>22.7</td>\n<td>53.7</td>\n<td>42.6</td>\n<td>42.9</td>\n<td>33.9</td>\n<td>0.4</td>\n<td>0.4</td>\n<td>48.1</td>\n<td>47.2</td>\n<td>33.1</td>\n<td>31.6</td>\n<td>35.0"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d>0.4</td>\n<td>48.1</td>\n<td>47.2</td>\n<td>33.1</td>\n<td>31.6</td>\n<td>35.0</td>\n<td>27.7</td>\n<td>40.0</td>\n<td>40.7</td>\n<td>18.9</td>\n<td>21.0</td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>0.0</td>\n<td>1.6</td>\n<td>0.0</td>\n<td>20.8</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.4</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>3.2</td>\n<td>0.0</td>\n<td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "/td>\n<td>0.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>3.2</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>10.4</td>\n<td>0.0</td>\n<td>0.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>62.4</td>\n<td>44.8</td>\n<td>90.8</td>\n<td>79.6</td>\n<td>69.6</td>\n<td>66.0</td>\n<td>0.8</td>\n<td>0.4</td>\n<td>63.2</td>\n<td>48.0</td>\n<td>52.4</td>\n<td>49.6</td>\n<td>61.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td>\n<td>21.6</td>\n<td>38.0</td>\n<td>32.4</td>\n<td>71.6</td>\n<td>62.4</td>\n<td>100.0</td>\n<td>32.0</td>\n<td>33.2</td>\n<td>57.9</td>\n<td>66.3</td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>13.6</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ">\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.1</td>\n<td>1.4</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>27.2</td>\n<td>25.6</td>\n<td>39.3</td>\n<td>39.9</td>\n<td>53.2</td>\n<td>54.4</td>\n<td>10.4</td>\n<td>15.6</td>\n<td>11.6</td>\n<td>13.2</td>\n<td>14.4</td>\n<td>14.4</td>\n<td>32"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ".2</td>\n<td>14.4</td>\n<td>14.4</td>\n<td>32.0</td>\n<td>33.6</td>\n<td>49.6</td>\n<td>53.2</td>\n<td>2.4</td>\n<td>1.2</td>\n<td>33.2</td>\n<td>29.4</td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>45.5</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>6.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ">\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>4.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.2</td>\n<td>7.2</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>27.6</td>\n<td>8.8</td>\n<td>52.8</td>\n<td>52.8</td>\n<td>57.2</td>\n<td>54.4</td>\n<td>18.4</td>\n<td>14.8</td>\n<td>12.4</td>\n<td>12.8</td>\n<td>8.4</td>\n<td>10.8</td>\n<td>33.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "12.8</td>\n<td>8.4</td>\n<td>10.8</td>\n<td>33.6</td>\n<td>30.4</td>\n<td>51.2</td>\n<td>48.0</td>\n<td>4.0</td>\n<td>0.4</td>\n<td>36.4</td>\n<td>28.0</td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>0.0</td>\n<td>6.8</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>12.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>39.6</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>6.7</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>51.7</td>\n<td>41.1</td>\n<td>81.1</td>\n<td>74.3</td>\n<td>68.8</td>\n<td>74.3</td>\n<td>40.0</td>\n<td>36.4</td>\n<td>19.5</td>\n<td>18.0</td>\n<td>21.0</td>\n<td>14.0</td>\n<td>20"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": ".0</td>\n<td>21.0</td>\n<td>14.0</td>\n<td>20.8</td>\n<td>25.7</td>\n<td>50.3</td>\n<td>49.7</td>\n<td>8.3</td>\n<td>4.7</td>\n<td>47.9</td>\n<td>43.4</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>20.8</td>\n<td>0.0</td>\n<td>46.6</td>\n<td>37.1</td>\n<td>54.0</td>\n<td>52.8</td>\n<td>22.4</td>\n<td>22.4</td>\n<td>23.6</td>\n<td>18.0</td>\n<td>12.4</td>\n<td>8.8</td>\n<td>34.4"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ".0</td>\n<td>12.4</td>\n<td>8.8</td>\n<td>34.4</td>\n<td>32.0</td>\n<td>51.6</td>\n<td>32.0</td>\n<td>2.4</td>\n<td>0.0</td>\n<td>29.6</td>\n<td>20.9</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>23.2</td>\n<td>0.0</td>\n<td>47.8</td>\n<td>35.4</td>\n<td>56.4</td>\n<td>52.8</td>\n<td>22.8</td>\n<td>19.2</td>\n<td>12.4</td>\n<td>15.6</td>\n<td>8.4</td>\n<td>10.8</td>\n<td>32.4"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ".6</td>\n<td>8.4</td>\n<td>10.8</td>\n<td>32.4</td>\n<td>34.8</td>\n<td>50.0</td>\n<td>52.8</td>\n<td>3.6</td>\n<td>0.4</td>\n<td>33.7</td>\n<td>25.1</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>16.8</td>\n<td>14.8</td>\n<td>61.8</td>\n<td>53.9</td>\n<td>59.2</td>\n<td>55.2</td>\n<td>12.4</td>\n<td>20.8</td>\n<td>12.4</td>\n<td>5.6</td>\n<td>8.4</td>\n<td>5.6</td>\n<td>34.0<"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": ">5.6</td>\n<td>8.4</td>\n<td>5.6</td>\n<td>34.0</td>\n<td>19.2</td>\n<td>52.4</td>\n<td>56.0</td>\n<td>3.2</td>\n<td>1.6</td>\n<td>35.0</td>\n<td>29.2</td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>23.2</td>\n<td>3.6</td>\n<td>48.3</td>\n<td>23.6</td>\n<td>54.0</td>\n<td>54.4</td>\n<td>17.6</td>\n<td>23.6</td>\n<td>24.8</td>\n<td>18.8</td>\n<td>11.6</td>\n<td>14.0</td>\n<td>30."
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "8</td>\n<td>11.6</td>\n<td>14.0</td>\n<td>30.0</td>\n<td>28.8</td>\n<td>50.8</td>\n<td>30.8</td>\n<td>2.8</td>\n<td>0.0</td>\n<td>29.2</td>\n<td>22.2</td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>22.4</td>\n<td>13.2</td>\n<td>41.6</td>\n<td>44.4</td>\n<td>57.2</td>\n<td>54.0</td>\n<td>16.0</td>\n<td>11.2</td>\n<td>14.4</td>\n<td>14.8</td>\n<td>8.0</td>\n<td>10.0</td>\n<td>34."
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": ".8</td>\n<td>8.0</td>\n<td>10.0</td>\n<td>34.0</td>\n<td>34.0</td>\n<td>53.2</td>\n<td>52.4</td>\n<td>2.8</td>\n<td>1.2</td>\n<td>34.0</td>\n<td>26.6</td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>42.0</td>\n<td>15.6</td>\n<td>55.6</td>\n<td>56.7</td>\n<td>59.2</td>\n<td>58.4</td>\n<td>19.6</td>\n<td>20.8</td>\n<td>12.4</td>\n<td>12.8</td>\n<td>8.4</td>\n<td>9.2</td>\n<td>33.6"
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": ">12.8</td>\n<td>8.4</td>\n<td>9.2</td>\n<td>33.6</td>\n<td>32.0</td>\n<td>54.4</td>\n<td>49.2</td>\n<td>3.6</td>\n<td>2.8</td>\n<td>37.9</td>\n<td>32.0</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>38.6</td>\n<td>21.2</td>\n<td>64.0</td>\n<td>53.7</td>\n<td>63.2</td>\n<td>59.2</td>\n<td>16.6</td>\n<td>22.4</td>\n<td>13.2</td>\n<td>17.0</td>\n<td>8.6</td>\n<td>8.6</td>\n<td>26.8"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "<td>17.0</td>\n<td>8.6</td>\n<td>8.6</td>\n<td>26.8</td>\n<td>28.1</td>\n<td>50.8</td>\n<td>48.8</td>\n<td>6.8</td>\n<td>2.3</td>\n<td>40.3</td>\n<td>33.2</td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>0.0</td>\n<td>10.8</td>\n<td>0.0</td>\n<td>44.4</td>\n<td>0.0</td>\n<td>47.2</td>\n<td>0.0</td>\n<td>2.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>21.2</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>14.0</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>13.3</td>\n<td>11.6</td>\n<td>61.0</td>\n<td>58.1</td>\n<td>56.0</td>\n<td>52.2</td>\n<td>18.4</td>\n<td>20.2</td>\n<td>12.2</td>\n<td>12.3</td>\n<td>7.9</td>\n<td>12.2</td>\n<td>33."
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "<td>12.3</td>\n<td>7.9</td>\n<td>12.2</td>\n<td>33.9</td>\n<td>34.5</td>\n<td>52.5</td>\n<td>48.6</td>\n<td>3.3</td>\n<td>2.2</td>\n<td>34.7</td>\n<td>26.6</td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>0.0</td>\n<td>10.4</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.4</td>\n<td>0.0</td>\n<td>18.0</td>\n<td>0.0</td>\n<td>9.2</td>\n<td>0.0</td>\n<td"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "td>\n<td>18.0</td>\n<td>0.0</td>\n<td>9.2</td>\n<td>0.0</td>\n<td>32.8</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>0.0</td>\n<td>5.5</td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>57.6</td>\n<td>52.8</td>\n<td>88.2</td>\n<td>86.0</td>\n<td>73.2</td>\n<td>75.6</td>\n<td>75.6</td>\n<td>44.8</td>\n<td>27.2</td>\n<td>18.4</td>\n<td>28.0</td>\n<td>19.6</td>\n<td>21"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>47.7</td>\n<td></td></tr>\n<tr>\n<td>540B</td>\n<td>Flan-PaLM</td>\n<td>73.0</td>\n<td>77.7</td>\n<td>83.0</td>\n<td>72.2</td>\n<td>76.5</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>0.6</td>\n<td>1.0</td>\n<td>17.5</td>\n<td>1.5</td>\n<td>5.2</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>6.4</td>\n<td>8.4</td>\n<td>53.3<"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "></td></tr>\n<tr>\n<td>250M</td>\n<td>Switch\\({}_{\\textsc{base}}\\)</td>\n<td>0.6</td>\n<td>1.0</td>\n<td>17.5</td>\n<td>1.5</td>\n<td>5.2</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>6.4</td>\n<td>8.4</td>\n<td>53.3</td>\n<td>6.3</td>\n<td>18.6</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>1.9</td>\n<td>2.4</td>\n<td>43.2"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "</td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>6.4</td>\n<td>8.4</td>\n<td>53.3</td>\n<td>6.3</td>\n<td>18.6</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>1.9</td>\n<td>2.4</td>\n<td>43.2</td>\n<td>2.0</td>\n<td>12.4</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>12.7</td>\n<td>19.0</td>\n<td>5"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "/td></tr>\n<tr>\n<td>780M</td>\n<td>Switch\\({}_{\\textsc{large}}\\)</td>\n<td>1.9</td>\n<td>2.4</td>\n<td>43.2</td>\n<td>2.0</td>\n<td>12.4</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>12.7</td>\n<td>19.0</td>\n<td>56.3</td>\n<td>13.0</td>\n<td>25.3</td>\n<td></td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>0.2</td>\n<td>0.4</td>\n<td>36.2"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "d></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>12.7</td>\n<td>19.0</td>\n<td>56.3</td>\n<td>13.0</td>\n<td>25.3</td>\n<td></td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>0.2</td>\n<td>0.4</td>\n<td>36.2</td>\n<td>0.1</td>\n<td>9.2</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>27.0</td>\n<td>47.8</td>\n<td>70.1"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "td></td></tr>\n<tr>\n<td>11B</td>\n<td>Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>0.2</td>\n<td>0.4</td>\n<td>36.2</td>\n<td>0.1</td>\n<td>9.2</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>27.0</td>\n<td>47.8</td>\n<td>70.1</td>\n<td>41.7</td>\n<td>46.6</td>\n<td></td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>3.7</td>\n<td>5.0</td>\n<td>5"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "td></tr>\n<tr>\n<td></td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>27.0</td>\n<td>47.8</td>\n<td>70.1</td>\n<td>41.7</td>\n<td>46.6</td>\n<td></td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>3.7</td>\n<td>5.0</td>\n<td>53.3</td>\n<td>3.3</td>\n<td>16.1</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>11.1</td>\n<td>13.9</td>\n<td>53"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>3.7</td>\n<td>5.0</td>\n<td>53.3</td>\n<td>3.3</td>\n<td>16.1</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>11.1</td>\n<td>13.9</td>\n<td>53.7</td>\n<td>9.9</td>\n<td>22.2</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>16.7</td>\n<td>22.2</td>\n<td"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "d></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>11.1</td>\n<td>13.9</td>\n<td>53.7</td>\n<td>9.9</td>\n<td>22.2</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>16.7</td>\n<td>22.2</td>\n<td>54.6</td>\n<td>17.0</td>\n<td>27.6</td>\n<td></td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>5.2</td>\n<td>5.6</td>\n<td>5"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>16.7</td>\n<td>22.2</td>\n<td>54.6</td>\n<td>17.0</td>\n<td>27.6</td>\n<td></td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>5.2</td>\n<td>5.6</td>\n<td>53.3</td>\n<td>5.4</td>\n<td>16.6</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>10.7</td>\n<td>13.7</td>\n<td>53"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "/td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>5.2</td>\n<td>5.6</td>\n<td>53.3</td>\n<td>5.4</td>\n<td>16.6</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>10.7</td>\n<td>13.7</td>\n<td>53.3</td>\n<td>10.5</td>\n<td>22.0</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>15.9</td>\n<td>25.7</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>10.7</td>\n<td>13.7</td>\n<td>53.3</td>\n<td>10.5</td>\n<td>22.0</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>15.9</td>\n<td>25.7</td>\n<td>65.5</td>\n<td>21.7</td>\n<td>32.2</td>\n<td></td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>21.3</td>\n<td>33.6</td>\n<td>67."
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "d></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>15.9</td>\n<td>25.7</td>\n<td>65.5</td>\n<td>21.7</td>\n<td>32.2</td>\n<td></td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>21.3</td>\n<td>33.6</td>\n<td>67.2</td>\n<td>30.3</td>\n<td>38.1</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>2.0</td>\n<td>1.9</td>\n<td>45.0</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "\n<td></td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>21.3</td>\n<td>33.6</td>\n<td>67.2</td>\n<td>30.3</td>\n<td>38.1</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>2.0</td>\n<td>1.9</td>\n<td>45.0</td>\n<td>1.3</td>\n<td>12.6</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>11.2</td>\n<td>11.1</td>\n<td>59.8</"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>ST\\({}_{\\textsc{base}}\\)</td>\n<td>2.0</td>\n<td>1.9</td>\n<td>45.0</td>\n<td>1.3</td>\n<td>12.6</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>11.2</td>\n<td>11.1</td>\n<td>59.8</td>\n<td>8.0</td>\n<td>22.5</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>2.7</td>\n<td>18.4</td>\n<td>1.7</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>11.2</td>\n<td>11.1</td>\n<td>59.8</td>\n<td>8.0</td>\n<td>22.5</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>2.7</td>\n<td>18.4</td>\n<td>1.7</td>\n<td>16.2</td>\n<td>9.8</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>51.1</td>\n<td>65.3</td>\n<td>80.8</t"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "2.5</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>2.7</td>\n<td>18.4</td>\n<td>1.7</td>\n<td>16.2</td>\n<td>9.8</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>51.1</td>\n<td>65.3</td>\n<td>80.8</td>\n<td>68.1</td>\n<td>66.3</td>\n<td></td></tr>\n</tbody>\n</table>\n</figure>\n<p>The four reasoning tasks are held-in, which means we perfo"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": ".3</td>\n<td></td></tr>\n<tr>\n<td>540B</td>\n<td>Flan-PaLM</td>\n<td>92.7</td>\n<td>95.2</td>\n<td>88.7</td>\n<td>83.0</td>\n<td>89.9</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>48.1</td>\n<td>61.4</td>\n<td>43.2</td>\n<td>79.3</td>\n<td>58.0</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>50.3</td>\n<td>70.3</td"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "tr>\n<td>250M</td>\n<td>Flan-Switch\\({}_{\\textsc{base}}\\)</td>\n<td>48.1</td>\n<td>61.4</td>\n<td>43.2</td>\n<td>79.3</td>\n<td>58.0</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>50.3</td>\n<td>70.3</td>\n<td>61.7</td>\n<td>83.8</td>\n<td>66.5</td>\n<td></td></tr>\n<tr>\n<td>11B</td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>60.2</td>\n<td>73.7</td>\n<"
+    },
+    {
+      "value": "\\({}_{\\textsc{xxl}}\\)",
+      "context": "tr>\n<td>780M</td>\n<td>Flan-Switch\\({}_{\\textsc{large}}\\)</td>\n<td>50.3</td>\n<td>70.3</td>\n<td>61.7</td>\n<td>83.8</td>\n<td>66.5</td>\n<td></td></tr>\n<tr>\n<td>11B</td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>60.2</td>\n<td>73.7</td>\n<td>91.7</td>\n<td>89.7</td>\n<td>78.8</td>\n<td></td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>39.0</td>\n<td>48.5</td>\n<td"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "</tr>\n<tr>\n<td>11B</td>\n<td>Flan-Switch\\({}_{\\textsc{xxl}}\\)</td>\n<td>60.2</td>\n<td>73.7</td>\n<td>91.7</td>\n<td>89.7</td>\n<td>78.8</td>\n<td></td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>39.0</td>\n<td>48.5</td>\n<td>36.0</td>\n<td>72.0</td>\n<td>48.9</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>43.9</td>\n<td>59.3</td>\n<td"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "></tr>\n<tr>\n<td>80M</td>\n<td>Flan-GS\\({}_{\\textsc{small}}\\)</td>\n<td>39.0</td>\n<td>48.5</td>\n<td>36.0</td>\n<td>72.0</td>\n<td>48.9</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>43.9</td>\n<td>59.3</td>\n<td>45.9</td>\n<td>82.5</td>\n<td>57.9</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>53.7</td>\n<td>69.4</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "></tr>\n<tr>\n<td>250M</td>\n<td>Flan-GS\\({}_{\\textsc{base}}\\)</td>\n<td>43.9</td>\n<td>59.3</td>\n<td>45.9</td>\n<td>82.5</td>\n<td>57.9</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>53.7</td>\n<td>69.4</td>\n<td>66.7</td>\n<td>88.2</td>\n<td>69.5</td>\n<td></td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>37.4</td>\n<td>61.4</td>\n<td"
+    },
+    {
+      "value": "\\({}_{\\textsc{small}}\\)",
+      "context": "></tr>\n<tr>\n<td>780M</td>\n<td>Flan-GS\\({}_{\\textsc{large}}\\)</td>\n<td>53.7</td>\n<td>69.4</td>\n<td>66.7</td>\n<td>88.2</td>\n<td>69.5</td>\n<td></td></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>37.4</td>\n<td>61.4</td>\n<td>50.0</td>\n<td>83.4</td>\n<td>58.1</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>51.2</td>\n<td>61.4</td>\n<td"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "></tr>\n<tr>\n<td>80M</td>\n<td>Flan-EC\\({}_{\\textsc{small}}\\)</td>\n<td>37.4</td>\n<td>61.4</td>\n<td>50.0</td>\n<td>83.4</td>\n<td>58.1</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>51.2</td>\n<td>61.4</td>\n<td>50.0</td>\n<td>83.4</td>\n<td>61.5</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>59.3</td>\n<td>71.8</td>\n<t"
+    },
+    {
+      "value": "\\({}_{\\textsc{large}}\\)",
+      "context": "></tr>\n<tr>\n<td>250M</td>\n<td>Flan-EC\\({}_{\\textsc{base}}\\)</td>\n<td>51.2</td>\n<td>61.4</td>\n<td>50.0</td>\n<td>83.4</td>\n<td>61.5</td>\n<td></td></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>59.3</td>\n<td>71.8</td>\n<td>71.3</td>\n<td>90.1</td>\n<td>73.1</td>\n<td></td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>60.1</td>\n<td>71.8</td>\n<td>75."
+    },
+    {
+      "value": "\\({}_{\\textsc{xl}}\\)",
+      "context": "d></tr>\n<tr>\n<td>780M</td>\n<td>Flan-EC\\({}_{\\textsc{large}}\\)</td>\n<td>59.3</td>\n<td>71.8</td>\n<td>71.3</td>\n<td>90.1</td>\n<td>73.1</td>\n<td></td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>60.1</td>\n<td>71.8</td>\n<td>75.3</td>\n<td>90.1</td>\n<td>74.3</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>47.2</td>\n<td>58.3</td>\n<td"
+    },
+    {
+      "value": "\\({}_{\\textsc{base}}\\)",
+      "context": "</td></tr>\n<tr>\n<td>3B</td>\n<td>Flan-EC\\({}_{\\textsc{xl}}\\)</td>\n<td>60.1</td>\n<td>71.8</td>\n<td>75.3</td>\n<td>90.1</td>\n<td>74.3</td>\n<td></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>47.2</td>\n<td>58.3</td>\n<td>57.7</td>\n<td>82.6</td>\n<td>61.5</td>\n<td></td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>31.7</td>\n<td>25.8</td>\n<td>30.1</"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d></td></tr>\n<tr>\n<td>250M</td>\n<td>Flan-ST\\({}_{\\textsc{base}}\\)</td>\n<td>47.2</td>\n<td>58.3</td>\n<td>57.7</td>\n<td>82.6</td>\n<td>61.5</td>\n<td></td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>31.7</td>\n<td>25.8</td>\n<td>30.1</td>\n<td>40.6</td>\n<td>32.1</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>69.9</td>\n<td>99.2</td>\n<td>90.8"
+    },
+    {
+      "value": "\\({}_{\\textsc{32B}}\\)",
+      "context": "d>\n<td></td></tr>\n<tr>\n<td>32B</td>\n<td>ST\\({}_{\\textsc{32B}}\\)</td>\n<td>31.7</td>\n<td>25.8</td>\n<td>30.1</td>\n<td>40.6</td>\n<td>32.1</td>\n<td></td></tr>\n<tr>\n<td></td>\n<td>Flan-ST\\({}_{\\textsc{32B}}\\)</td>\n<td>69.9</td>\n<td>99.2</td>\n<td>90.8</td>\n<td>92.1</td>\n<td>88.0</td>\n<td></td></tr>\n</tbody>\n</table>\n</figure>\n</section>\n</section>\n</article>"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "§*",
+      "html": "<sup>§*</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "§",
+      "html": "<sup>§</sup>",
+      "context": "<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<article>\n<h2>Mixture-of-Experts Meets Instruction Tuning: \n<br>A Winning Combination for Large Language Models</h2>\n<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>\n\nAbstract"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<article>\n<h2>Mixture-of-Experts Meets Instruction Tuning: \n<br>A Winning Combination for Large Language Models</h2>\n<p>\n  \nHyung Won Chung<sup>†</sup>&#160;&#160;&#160;&#160;Barret Zoph<sup>†</sup>&#160;&#160;&#160;&#160;William Fedus<sup>†</sup>&#160;&#160;&#160;&#160;Xinyun Chen<sup>†</sup>&#160;&#160;&#160;&#160;Tu VuYuexin Wu<sup>†</sup>&#160;&#160;&#160;&#160;Wuyang Chen<sup>§*</sup>&#160;&#160;&#160;&#160;Albert Webson<sup>†</sup>&#160;&#160;&#160;&#160;Yunxuan Li<sup>†</sup>&#160;&#160;&#160;&#160;Vincent Zhao<sup>†</sup>&#160;&#160;&#160;&#160;Hongkun Yu<sup>†</sup>\n\n  \nKurt Keutzer&#160;&#160;&#160;&#160;Trevor Darrell&#160;&#160;&#160;&#160;Denny Zhou<sup>†</sup>\n\n  \n<sup>†</sup>Google&#160;&#160;&#160;&#160;&#160;&#160;University of California, Berkeley&#160;&#160;&#160;&#160;&#160;&#160;Massachusetts Institute of Technology\n\n\nAffiliation:&#160;University of Massachusetts Amherst&#160;&#160;&#160;&#160;&#160;&#160;<sup>§</sup>The University of Texas at Austin\n</p>\n\nAbstract"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<figcaption>Figure 2: Average zero performance of Flan-MoE models versus Flan-T5 dense models for similar effective FLOPs per token over the 57 MMLU tasks and 23 BBH tasks.<sup>†</sup><sup>†</sup>footnotemark: \n                \n                \n              </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<figcaption>Figure 2: Average zero performance of Flan-MoE models versus Flan-T5 dense models for similar effective FLOPs per token over the 57 MMLU tasks and 23 BBH tasks.<sup>†</sup><sup>†</sup>footnotemark: \n                \n                \n              </figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>We instruction finetune a range of Flan-MoE models at batch size 32 and sequence length 2048 for 200k steps.\nThis matches the number of training examples used for Flan-T5&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib4\">4</a>].\nWe re-finetuning our own Flan-T5 variants for fair comparisons.\n<sup>†</sup><sup>†</sup>footnotetext: We use 64 experts for small, base, 32b, xl and 128 experts for all the other model sizes following&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib12\">12</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib55\">55</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib56\">56</a>]</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>We instruction finetune a range of Flan-MoE models at batch size 32 and sequence length 2048 for 200k steps.\nThis matches the number of training examples used for Flan-T5&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib4\">4</a>].\nWe re-finetuning our own Flan-T5 variants for fair comparisons.\n<sup>†</sup><sup>†</sup>footnotetext: We use 64 experts for small, base, 32b, xl and 128 experts for all the other model sizes following&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib12\">12</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib55\">55</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2305.14705v2#bib.bib56\">56</a>]</p>"
+    }
+  ],
+  "headings": [
+    "Mixture-of-Experts Meets Instruction Tuning: \nA Winning Combination for Large Language Models",
+    "1 Introduction",
+    "2 Method",
+    "2.1 Model Architecture",
+    "2.2 Instruction Fine-tuning Recipe",
+    "3 Experiment",
+    "3.1 Settings",
+    "Traning Data.",
+    "Evaluations.",
+    "3.2 Controlled study across scales",
+    "Dense Model Size.",
+    "Expert Number.",
+    "Routing Strategy",
+    "3.3 Scaling up Flan-MoE",
+    "4 Discussion",
+    "4.1 Finetuing Strategy",
+    "Auxiliary Loss.",
+    "Expert/Gating Freeze.",
+    "Hyperparameter Sensitivity.",
+    "Finetuning v.s. Instruction Finetuning.",
+    "4.2 Additional Analysis",
+    "Expert Specialization.",
+    "Failure Cases.",
+    "5 Related Work",
+    "Instruction Tuning.",
+    "Sparse Mixture of Experts models.",
+    "6 Conclusion",
+    "References",
+    "Appendix A Full Experiment Results",
+    "A.1 MMLU",
+    "A.2 BBSH",
+    "A.3 Reasoning",
+    "A.4 QA"
+  ],
+  "images": []
+}

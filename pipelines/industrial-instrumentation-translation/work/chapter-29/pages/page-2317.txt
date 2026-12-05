@@ -1,0 +1,48 @@
+2290                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+   Another “thought experiment” may be helpful to illustrate the phenomenon of proportional-
+only offset. Imagine building your own cruise control system for your automobile based on the
+proportional-only equation: the engine’s throttle position is a function of the difference between PV
+(road speed) and SP (the desired “target” speed). Let us further suppose that you carefully adjust
+the bias value of your cruise control system to achieve PV = SP on level ground at a speed of 70
+miles per hour (70% on a 0 to 100 MPH speedometer scale), with the throttle at a position of 40%,
+and a gain (Kp ) of 2:
+
+                                        m = Kp (SP − PV) + b
+
+
+                                       40% = 2(70 − 70) + 40%
+    Imagine now that after cruising precisely at setpoint (70% = 70 MPH), the road begins to
+incline uphill for several miles. This, obviously, is a load on the cruise control system. With the
+cruise control disengaged, the automobile would slow down because the same throttle position (40%)
+sufficient to maintain setpoint (70 MPH) on level ground is not enough power to maintain that same
+setpoint on an incline.
+    With the cruise control engaged, the engine throttle will automatically open further as speed
+drops. At a speed of 69 MPH, the throttle opens up to 42%. At a speed of 68 MPH, the throttle
+opens up to 44%. Every drop in speed of 1 MPH results in a 2% further-open throttle to send more
+power to the wheels.
+    Suppose the demands of this particular inclined road require a 50% throttle position for this
+automobile to maintain a constant speed. In order for your proportional-only cruise control system
+to deliver this necessary 50% throttle position, the speed will have to “droop” by 5 MPH below
+setpoint:
+
+                                        m = Kp (SP − PV) + b
+
+
+                                       50% = 2(70 − 65) + 40%
+    There is simply no other way for your proportional-only controller to automatically achieve the
+requisite 50% throttle position aside from letting the speed sag below setpoint by 5% (5 MPH). Given
+this fact, the only way the proportional-only cruise control will ever return the speed to setpoint (70
+MPH) is if and when the load conditions change to allow for a lesser throttle position of 40%. So
+long as the load demands a different throttle position than the bias value, the speed must deviate
+from the setpoint value of 70 MPH.
+
+    This necessary error developing between PV and SP is called proportional-only offset, sometimes
+called droop. The amount of droop depends on how severe the load change is, and how aggressive
+the controller responds (i.e. how much gain it has). The term “droop” is very misleading, as it
+is possible for the error to develop the other way (i.e. the PV might rise above SP due to a load
+change!). Imagine the opposite load-change scenario in our steam heat exchanger process, where the
+incoming feed temperature suddenly rises instead of falls. If the controller was controlling exactly
+at setpoint before this upset, the final result will be an outlet temperature that settles at some point
+above setpoint, enough so the controller is able to pinch the steam valve far enough closed to stop
+any further rise in temperature.

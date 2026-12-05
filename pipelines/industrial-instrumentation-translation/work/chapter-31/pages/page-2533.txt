@@ -1,0 +1,39 @@
+2506                                     CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+31.2        Cascade control
+A simple control system drawn in block diagram form looks like this:
+
+                                                   Decides
+
+                                                 Controller
+
+
+                  Senses                                                           Influences
+
+                        Measuring                                        Final control
+                         device                                             device
+                                                   Reacts
+
+
+
+                                               The Process
+
+
+
+
+   Information from the measuring device (e.g. transmitter) goes to the controller, then to the final
+control device (e.g. control valve), influencing the process which is sensed again by the measuring
+device. The controller’s task is to inject the proper amount of negative feedback such that the
+process variable stabilizes over time. This flow of information is collectively referred to as a feedback
+control loop.
+   To cascade controllers means to connect the output signal of one controller to the setpoint of
+another controller, with each controller sensing a different aspect of the same process. The first
+controller (called the primary, or master ) essentially “gives orders” to the second controller (called
+the secondary or slave) via a remote setpoint signal.
+
+
+
+
+lumber mill where logs were cut into lumber not only according to minimum waste, but also according to the real-time
+market value of different board types and stored inventory. The joke was, if the market value of wooden toothpicks
+suddenly spiked up, the control system would shred every log into toothpicks in an attempt to maximize profit!

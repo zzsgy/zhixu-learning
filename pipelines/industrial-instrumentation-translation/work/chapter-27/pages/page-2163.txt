@@ -1,0 +1,49 @@
+2136                                                                  CHAPTER 27. CONTROL VALVES
+
+the answer should be to act in such a way that the valve will default to its fail-safe position (wide
+open) in the event of the most likely input signal fault.
+    Stepping “backward” through the control system from the valve to the temperature sensor, the
+next instrument we encounter is the I/P transducer. Its job, of course, is to convert a 4-20 mA
+current signal into a corresponding pneumatic pressure that the valve actuator can use. Since we
+know that the valve’s failure mode is based on a loss of actuating air pressure, we want the I/P to
+be configured in such a way that it outputs minimum pressure in the event of an electrical fault in
+its 4-20 mA input signal wiring. Whether the wiring fails shorted or fails open, the result will be
+0 milliamps at the I/P input terminals. Thus, the configuration of the I/P transducer should be
+direct, such that a 4 to 20 mA input signal produces a 3 to 15 PSI output pressure, respectively (i.e.
+minimum input current yields minimum output pressure).
+    The next instrument in the loop is the controller. Here, we want the most likely input signal
+failure to result in a minimum output signal, so the valve will (once again) default to its “fail safe”
+position. Consequently, we should configure the controller for direct action just like we did with
+the I/P transducer (i.e. a decreasing PV signal from a broken wire or loose connection in the input
+circuit results in a decreasing output signal).
+    Finally, we come to the last instrument in the control loop: the temperature transmitter (TT).
+As with most instruments, we have the option of configuring it for direct or reverse action. Should we
+choose direct (i.e. hotter engine = more mA output) or reverse (hotter engine = less mA output)?
+Here, our choice needs to be made in such a way that the overall effect of the control system is
+negative feedback. In other words, we need to configure the transmitter such that a hotter engine
+results in increased coolant flow (a wider-open control valve). Since we know the rest of the system
+has been designed so a minimum signal anywhere tends to drive the valve to its fail-safe mode
+(wide open), we must choose a reverse-acting transmitter, so a hotter engine results in a decreased
+milliamp signal from the transmitter. If the transmitter has a sensor “burnout” mode switch, we
+should flip this switch into the low-scale burnout position, so a burned-out sensor will result in 4 mA
+output (low end of the 4-20 mA scale), thus driving the valve into its safest (wide-open) position.
+    Such a configuration – with its air-to-close control valve and a reverse-acting transmitter – may
+seem strange and counter-intuitive, but it is the safest design for this engine cooling system. We
+arrived at this “odd” configuration of instruments by first choosing the safest control valve failure
+mode, then choosing instrument actions in such a way that the most likely signal-path failures
+anywhere in the system would result in the same, consistent valve response. Of course it should go
+without saying that accurate documentation in the form of a loop diagram with instrument actions
+clearly shown is an absolutely essential piece of the whole system. If the safety of a control system
+depends on using any “non-standard” instrument configurations, those configurations had better be
+documented so those maintaining the system in the future will know what to expect!
+
+    Another important detail in this system is to configure the controller such that the operator
+display for the output signal still registers in an intuitive way: 0% should still represent a shut
+control valve, while 100% should still represent a wide-open valve. With the valve being air-to-close
+(signal-to-close from the controller’s perspective), this means the controller should be configured
+for reverse indication 12 on the output display, so that an output of 4 mA (wide-open valve) reads
+100% open, and an output of 20 mA (fully shut valve) reads 0%. As confusing as this might be for
+  12 Note that reverse indication is not the same thing as reverse action for a loop controller. Reverse indication
+
+simply means the output display shows 100% valve position at 4 mA output, and 0% valve position at 20 mA output.
+Reverse action means the output decreases when the input (process variable) increases.

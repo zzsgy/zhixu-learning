@@ -1,0 +1,61 @@
+29.13. DIGITAL PID CONTROLLERS                                                                                                2385
+
+   The analog input (AI) block must reside in the transmitter, and the analog output (AO) block
+must reside in the valve positioner, since those blocks necessarily relate to the measured and
+controlled variables, respectively. However, the PID block may reside in either field device:
+
+
+
+
+                                     OUT_D         BKCAL_IN            BKCAL_OUT            CAS_IN          BKCAL_OUT
+
+                                                     CAS_IN
+                           AI        OUT                                                              AO    OUT
+                                                    FF_VAL             OUT
+
+                                                         IN    PID
+                                                   TRK_IN_D
+
+                                                   TRK_VAL
+
+
+
+
+                                                                           Either this . . .
+
+
+
+
+                                                                                   Positioner
+                             Flow transmitter
+
+
+
+
+                                                                           Flow
+
+
+                                                    . . . or this!
+
+
+
+
+                                           OUT_D        BKCAL_IN             BKCAL_OUT           CAS_IN           BKCAL_OUT
+                                                          CAS_IN
+                                AI         OUT                                                             AO     OUT
+                                                          FF_VAL             OUT
+
+                                                              IN     PID
+                                                        TRK_IN_D
+
+                                                         TRK_VAL
+
+
+
+
+  Practical reasons do exist for choosing one location of the PID function block over the other,
+most notably the difference in communication loading between the two options41 . However, there
+   41 With the PID function block programmed in the flow transmitter, there will be twice as many scheduled
+
+communication events per macrocycle than if the function block is programmed into the valve positioner. This
+is evident by the number of signal lines connecting circled block(s) to circled block(s) in the above illustration.

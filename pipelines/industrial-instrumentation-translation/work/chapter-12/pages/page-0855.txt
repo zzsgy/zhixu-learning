@@ -1,0 +1,52 @@
+828                                      CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   A Ladder Diagram PLC program designed to interpret the quadrature pulse signals is shown
+here, making use of negative-transition contacts as well as standard contacts:
+
+
+                 IN_sensor_A      IN_sensor_B
+
+                                        N                      CU
+                                                                   CTUD
+                 IN_sensor_B      IN_sensor_A                                     OUT_counts_reached
+
+                                        N                      CD           QU
+
+               IN_switch_reset
+
+                                                               R            QD
+
+
+
+                                                               LD
+
+
+
+                                                       25      PV           CV       0    parts_counted
+
+
+   The counter will increment (count up) when sensor B de-energizes only if sensor A is already in
+the de-energized state (i.e. light beam A breaks before B). The counter will decrement (count down)
+when sensor A de-energizes only if sensor B is already in the de-energized state (i.e. light beam B
+breaks before A).
+
+    Note that the up/down counter has both a “reset” (R) input and a “load” input (“LD”) to force
+the current value. Activating the reset input forces the counter’s current value (CV) to zero, just
+as we saw with the “up” counter instruction. Activating the load input forces the counter’s current
+value to the preset value (PV), just as we saw with the “down” counter instruction. In the case of
+an up/down counter, there are two Q outputs: a QU (output up) to indicate when the current value
+is equal to or greater than the preset value, and a QD (output down) to indicate when the current
+value is equal to or less than zero.
+    Note how the current value (CV) of each counter shown is associated with a tag name of its own,
+in this case parts counted. The integer number of a counter’s current value (CV) is a variable in
+the PLC’s memory just like boolean values such as IN sensor A and IN switch reset, and may be
+associated with a tag name or symbolic address just the same24 . This allows other instructions in a
+PLC program to read (and sometimes write!) values from and to that memory location.
+   24 This represents the IEC 61131-3 standard, where each variable within an instruction may be “connected” to
+
+its own arbitrary tag name. Other programming conventions may differ somewhat. The Allen-Bradley Logix5000
+series of controllers is one of those that differs, following a convention reminiscent of structure element addressing
+in the C programming language: each counter is given a tag name, and variables in each counter are addressed as
+elements within that structure. For example, a Logix5000 counter instruction might be named parts count, with
+the accumulated count value (equivalent to the IEC’s “current value”) addressed as parts count.ACC (each element
+within the counter specified as a suffix to the counter’s tag name).

@@ -1,0 +1,835 @@
+<article>
+
+<p>
+  
+Zhiyuan Ji
+
+Affiliation:&#160; School of Information, Renmin University of China, Beijing, China
+
+  
+Yuchen Feng
+
+Affiliation:&#160; Institute for Advanced Algorithms Research, Shanghai, China
+
+  
+Pengnian Qi
+
+Affiliation:&#160; Institute for Advanced Algorithms Research, Shanghai, China
+
+  
+Simin Niu
+
+Affiliation:&#160; School of Information, Renmin University of China, Beijing, China
+
+  
+Bo Tang
+
+Affiliation:&#160; Institute for Advanced Algorithms Research, Shanghai, China
+
+  
+Feiyu Xiong
+
+  
+Zhiyu Li
+<sup>†</sup><sup>†</sup>thanks: Corresponding author: lizy@iaar.ac.cn</p>
+
+Abstract
+    
+<p>While Retrieval-Augmented Generation (RAG) has emerged as a promising paradigm for boosting large language models (LLMs) in knowledge-intensive tasks, it often overlooks the crucial aspect of text chunking within its workflow. This paper proposes the Meta-Chunking framework, which specifically enhances chunking quality through a dual strategy that identifies optimal segmentation points and preserves global information. Initially, breaking limitations of similarity-based chunking, we design two adaptive chunking techniques based on uncertainty, namely Perplexity Chunking and Margin Sampling Chunking, by utilizing the logical perception capabilities of LLMs. Given the inherent complexity across different texts, we integrate meta-chunk with dynamic merging, striking a balance between fine-grained and coarse-grained text chunking. Furthermore, we establish the global information compensation mechanism, encompassing a two-stage hierarchical summary generation process and a three-stage text chunk rewriting procedure focused on missing reflection, refinement, and completion. These components collectively strengthen the semantic integrity and contextual coherence of chunks. Extensive experiments demonstrate that Meta-Chunking effectively addresses challenges of the chunking task within the RAG system, providing LLMs with more logically coherent text chunks. Additionally, our methodology validates the feasibility of implementing high-quality chunking tasks with smaller-scale models, thereby eliminating the reliance on robust instruction-following capabilities. Our code is available at <a rel="noopener noreferrer nofollow" target="_blank" href="https://github.com/IAAR-Shanghai/Meta-Chunking">https://github.com/IAAR-Shanghai/Meta-Chunking</a>.</p>
+  
+
+<section>
+<h2>1 Introduction</h2>
+
+<p>Retrieval-augmented generation (RAG), as a technical paradigm that integrates information retrieval with generative models, effectively mitigates inherent limitations of large language models (LLMs), such as data freshness [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib1">1</a>], hallucinations [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib2">2</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib3">3</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib4">4</a>], and the lack of domain-specific knowledge [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib5">5</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib6">6</a>]. As the core architecture for knowledge-intensive tasks [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib7">7</a>], its efficacy is fundamentally constrained by the optimization boundary of the synergistic retrieval-generation mechanism, because the quality of retrieved text chunks directly determines the performance ceiling [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib8">8</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib9">9</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib10">10</a>], and the foundation of this process lies in the text chunking. Optimally segmenting documents into semantically complete and coherent chunks not only enhances the generation accuracy of LLM by concentrating information and reducing redundancy [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib11">11</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib12">12</a>], but also significantly improves the processing efficiency of the system while reducing computational resource consumption [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib13">13</a>].</p>
+<p>As a preprocessing unit within the RAG system, this process is often overlooked and has consequently received insufficient in-depth investigation [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib14">14</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib15">15</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib16">16</a>]. Current mainstream methods primarily rely on rules or semantic similarity [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib17">17</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib18">18</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib19">19</a>]. Although these approaches are engineering-friendly, they typically fail to capture the nuanced logical dependencies between sentences. As illustrated in Figures <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A1.F3">3</a> and <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A2.F4">4</a>, chunks with logical progression are often incorrectly segmented due to low cosine similarity, leading to retrieval results deviating from the core semantic unit. Recently proposed LumberChunker [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib20">20</a>], while invoking LLM APIs to more accurately identify content divergence points, requires models with advanced instruction-following capabilities, thereby incurring substantial resource costs. This raises a practical question: How can we fully utilize the powerful reasoning capabilities of LLMs while efficiently accomplishing the text chunking task at a lower cost?</p>
+<p>Inspired by these observations, this paper proposes the Meta-Chunking framework, which synergistically optimizes the logical perception capabilities of LLMs with information integrity constraints to specifically address the issue of logical discontinuities in text chunking. We design two uncertainty-based adaptive boundary detection algorithms: Perplexity (PPL) Chunking and Margin Sampling (MSP) Chunking. These algorithms leverage the implicit and explicit evaluation capabilities of LLMs for logical coherence, respectively, to identify chunk boundaries. Meanwhile, the resulting meta-chunks are treated as independent logical units, and a dynamic merging strategy is introduced to achieve a balance between fine-grained and coarse-grained segmentation. On the other hand, to further enhance the cognitive completeness of text chunks, we construct an information compensation pipeline: (1) Implementing a missing-aware rewriting mechanism during the post-chunking phase, which systematically repairs semantic discontinuities caused by segmentation through a three-stage optimization process of missing reflection, refinement, and completion. (2) Adopting a two-layer summarization technique for each text chunk, we extract core knowledge anchors from both the document-level macro themes and the paragraph-level micro semantics, thereby further improving the global recall rate of chunks. It is noteworthy that due to the scarcity of relevant datasets in the chunking domain, we carefully prepare training data for aforementioned methods and fine-tune small language models (SLMs) to achieve efficient application.</p>
+
+<p>We summarize contributions of this work as follows:</p>
+<ul>
+<li>• 
+<p>Through lightweight chunking algorithm design, the logical analysis capability of LLMs is decoupled into computable the PPL features and MSP indicators, achieving identification of textual logical boundaries and dynamic balance of chunking granularity.</p></li>
+<li>• 
+<p>We establish a information compensation mechanism that collaboratively executes through a three-stage missing-aware rewriting process and a two-stage context-aware summary generation, repairing the semantic discontinuities in text chunks.</p></li>
+<li>• 
+<p>To verify the effectiveness of our proposed Meta-Chunking framework, we conduct multidimensional experiments and analyses using five datasets. The results indicate that this framework delivers more logically coherent text chunks to the RAG system, demonstrating the feasibility of achieving high-quality chunking tasks on SLMs.</p></li>
+</ul>
+
+</section>
+<section>
+<h2>2 Related Works</h2>
+
+<section>
+<h3>2.1 Text Chunking in RAG</h3>
+
+<p>By expanding the input space of LLMs through introducing retrieved text chunks [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib21">21</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib22">22</a>], RAG significantly improves the performance of knowledge-intensive tasks [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib23">23</a>]. Text chunking plays a crucial role in RAG, as ineffective chunking strategies can lead to incomplete contexts or excessive irrelevant information, thereby hurting the performance of question answering (QA) systems [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib24">24</a>]. Besides typical granularity levels like sentences or paragraphs [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib19">19</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib25">25</a>], there are other advanced methods available. [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib26">26</a>] introduced a novel retrieval granularity called Proposition, which is the smallest text unit that conveys a single fact. This method excels in fact-based texts like Wikipedia. However, it may not perform ideally when dealing with content that relies on flow and contextual continuity, such as narrative texts, leading to the loss of critical information. Meanwhile, LumberChunker [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib20">20</a>] iteratively harnesses LLMs to identify potential segmentation points within a continuous sequence of textual content, showing some potential for LLMs chunking. However, this method demands a profound capability of LLMs to follow instructions and entails substantial consumption when employing the Gemini model.</p>
+</section>
+<section>
+<h3>2.2 Uncertainty Theory of LLMs</h3>
+
+<p>Quantifying uncertainty in LLMs is currently an active research direction in the field of artificial intelligence [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib27">27</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib28">28</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib29">29</a>]. Information theory provides a solid theoretical foundation and a suite of mathematical tools to measure the inherent degree of uncertainty in probability distributions or signals. For instance, Entropy is employed to gauge the randomness of a model’s prediction for the next token [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib30">30</a>]. Semantic Entropy further extends this concept to encompass clusters of semantically similar generated sequences [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib31">31</a>]. Perplexity [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib32">32</a>], a classic metric for evaluating LLMs, indirectly reflects the strength of logical relationships between sentences by measuring the model’s surprise regarding sequential data. Additionally, Mutual Information is capable of quantifying the amount of information shared between different random variables, making it useful for assessing cognitive uncertainty among various outputs of different models [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib33">33</a>].</p>
+</section>
+</section>
+<section>
+<h2>3 Methodology</h2>
+
+<section>
+<h3>3.1 Text Chunking of Meta-Chunking</h3>
+
+<p>Our approach is grounded in a core principle: allowing variability in chunk size to more effectively capture and maintain the logical integrity of content. This dynamic adjustment of granularity ensures that each segmented chunk contains a complete and independent expression of ideas, thereby avoiding breaks in the logical chain during the segmentation process. This not only enhances the relevance of document retrieval but also improves content clarity.</p>
+<p>As illustrated in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S3.F1">1</a>, our method integrates the advantages of traditional text segmentation strategies, such as adhering to preset chunk length constraints and ensuring sentence structural integrity, while enhancing the ability to guarantee logical coherence during the segmentation process. We refer to each text chunk obtained through segmentation as a Meta-Chunk, which consists of a collection of sequentially arranged sentences within a paragraph. These sentences not only have semantic relevance but, more importantly, also contain profound linguistic logical connections, including but not limited to general-specific, parallel, sequential, and illustrative relationships, as shown in Figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A2.F4">4</a>. Through observation, it is found that there are often tight logical connections between consecutive sentences within a meta-chunk. However, these sentences exhibit low semantic similarity due to their divergent content representations. As mentioned in [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib34">34</a>], semantic chunking has failed to demonstrate advantages across multiple experimental paradigms. We believe that this phenomenon is closely related to the original theoretical modeling intentions of semantic similarity algorithms. These methods essentially model the degree of semantic overlap between texts to quantify the correlation between two paragraphs or between a sentence and a paragraph. Nevertheless, sentences at the micro level that have logical associations but express different content limit their applicability. The detailed analysis is presented in Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A2">B</a>. In order to address the aforementioned issue, we implement the following strategies based on the uncertainty theory in LLMs.</p>
+<section>
+<h4>3.1.1 Perplexity Chunking</h4>
+
+
+<p>Given a text, the initial step involves segmenting it into a collection of sentences denoted as \((x_{1},x_{2},\dots,x_{n})\), with the ultimate goal being to further partition these sentences into several chunks, forming a new set \((X_{1},X_{2},\dots,X_{k})\), where each chunk comprises a coherent grouping of the original sentences. We split the text into sentences and use the model to calculate the PPL of each sentence \(x_{i}\) based on the preceding sentences:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle\text{PPL}_{M}(x_{i})=\frac{{\textstyle\sum_{k=1}^{K}}\text{PPL}_{M}(t_{k}^{i}|t_{&lt;k}^{i},t_{&lt;i})}{K}\)</td>
+<td></td>
+<td rowspan="1">(1)</td></tr></tbody>
+</table>
+<p>where \(K\) represents the total number of tokens in \(x_{i}\), \(t_{k}^{i}\) denotes the \(k\)-th token in \(x_{i}\), and \(t_{&lt;i}\) signifies all tokens that precede \(x_{i}\). To locate the key points of text segmentation, the algorithm further analyzes the distribution characteristics of \(\text{PPL}_{seq}=(\text{PPL}_{M}(x_{1}),\text{PPL}_{M}(x_{2}),\dots,\text{PPL}_{M}(x_{n}))\), particularly focusing on identifying minima.</p>
+
+<p>Our primary focus is on two types of minimum points: when the PPL on both sides of a point are higher than at that point, and the difference on at least one side exceeds the preset threshold \(\theta\); or when the difference between the left point and the point is greater than \(\theta\) and the right point equals the point value. These minima are regarded as potential chunk boundaries. If the text exceeds the processing range of LLMs or device, we strategically introduce a key-value (KV) caching mechanism. Specifically, the text is first divided into several parts according to tokens, forming multiple subsequences. As the PPL calculation progresses, when the GPU memory is about to exceed the server configuration or the maximum context length of LLMs, the algorithm appropriately removes KV pairs of previous partial text, thus not sacrificing too much contextual coherence.</p>
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/2410.12788v3/pic/kuangjia.png">
+<figcaption>Figure 1: Overview of the entire process of Meta-Chunking. Each circle represents a complete sentence, and the sentence lengths are not consistent. The vertical lines indicate where to segment. Circles with the same background color represent a meta-chunk, which is dynamically combined to make the final chunk length meet user needs.</figcaption>
+</figure>
+</section>
+<section>
+<h4>3.1.2 Margin Sampling Chunking</h4>
+
+
+<p>It is noteworthy that LumberChunker [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib20">20</a>] encounters difficulties when applied to smaller models, primarily due to its requirement for generating text in a specified format and subsequent regular expression extraction. To address this limitation, we introduce the MSP strategy that analyzes the marginal probability distribution during model decision-making to determine whether chunking should be performed. The method can be formulated as:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle\text{Margin}_{M}(x_{i})=P_{M}\left(y=k_{1}|\text{Prompt}(x_{i},X^{{}^{\prime}})\right)-P_{M}\left(y=k_{2}|\text{Prompt}(x_{i},X^{{}^{\prime}})\right)\)</td>
+<td></td>
+<td rowspan="1">(2)</td></tr></tbody>
+</table>
+<p>where \((k_{1},k_{2})\) indicates a binary decision between \(yes\) or \(no\) for a segmentation judgment. \(\text{Prompt}(x_{i},X^{{}^{\prime}})\) represents forming an instruction between \(x_{i}\in\{x_{l}\}_{l=1}^{n}\) and \(X^{{}^{\prime}}\), regarding whether they should be merged, where \(X^{{}^{\prime}}\) encompasses either a single sentence or multiple sentences. Through the probability \(P_{M}\) obtained by model \(M\), we can derive the probability difference \(\text{Margin}_{M}(x_{i})\) between the two options. Subsequently, by contrasting \(\text{Margin}_{M}(x_{i})\) with the threshold \(\theta\), a conclusion can be drawn regarding whether the two sentences should be segmented. Moreover, setting a threshold for decision criteria is a common requirement across all strategies, and we bring in a dynamic threshold mechanism.
+Specifically, in the initialization phase of the \(\theta\), we assign it a starting value of 0. Subsequently, we fine-tune \(\theta\) by keeping track of historical \(\text{Margin}_{M}(x_{i})\) values and computing their mean, thereby enabling more flexible adjustment of chunking.</p>
+
+</section>
+<section>
+<h4>3.1.3 Dynamic Merging</h4>
+
+<p>To address diverse chunking needs of users, merely adjusting the threshold to control chunk size sometimes leads to uneven chunking sizes as the threshold increases, as shown in Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A6">F</a>. Therefore, we propose a strategy combining meta-Chunk with dynamic merging, aiming to flexibly respond to varied chunking requirements. Firstly, we employ either PPL Chunking or MSP chunking to partition the document into a series of meta-chunks, denoted as \((c_{1},c_{2},\dots,c_{\alpha})\). Traditional chunking methods treat sentences as independent logical units, whereas we adopt meta-chunks as independent logical units. Subsequently, according to the user-specified chunk length \(L\), we iteratively merge adjacent meta-chunks until the total length satisfies or approximates the requirement. Specifically, if \(\text{len}(c_{1},c_{2},c_{3})=L\) or \(\text{len}(c_{1},c_{2},c_{3})&lt;L\) while \(\text{len}(c_{1},c_{2},c_{3},c_{4})&gt;L\), then \(c_{1},c_{2},c_{3}\) are regarded as a complete chunk.</p>
+</section>
+</section>
+<section>
+<h3>3.2 Semantic Completion of Meta-Chunking</h3>
+
+<p>To address the semantic gap issue arising from the loss of contextual information in text chunking, we propose a globally enhanced text rewriting and summary generation mechanism. Specifically, we leverage a LLM as a discriminator to examine whether each chunk suffers from semantic deficiencies, and if so, initiate the rewriting process in Section <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S3.SS2.SSS1">3.2.1</a>. After handling these deficiencies, we perform the summary generation in Section <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S3.SS2.SSS2">3.2.2</a> on all chunks to further improve recall, laying a solid foundation for ultimately enhancing QA performance. The detailed design scheme is elaborated in Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A3">C</a>.</p>
+<section>
+<h4>3.2.1 Globally Augmented Text Chunk Rewriting</h4>
+
+<p>Preprocessing (Optional) For extremely long documents that present challenges for full ingestion by LLM, an inter-chunk relevance analysis leveraging semantic embeddings is employed.
+This process involves generating vector representations for each chunk using a semantic similarity model and quantifying the strength of their semantic associations by calculating the cosine similarity between these vectors. Such an approach facilitates the identification of potential contextual information pertinent to the current chunk.</p>
+<p>Stage 1 (Missing Reflection) Utilizing an LLM, and incorporating the potentially relevant information identified during the preprocessing phase, each chunk undergoes an in-depth reflective analysis. The core task is to explicitly identify which premises, backgrounds, related facts, or conclusive statements are missing from the current chunk. The LLM should comprehensively list the areas where information is missing and specify the information that needs to be supplemented.</p>
+<p>Stage 2 (Missing Refinement) This phase is dedicated to score and filter the potentially missing information detected in the previous stage. We aim to prevent the introduction of irrelevant or erroneous supplementary content, thereby ensuring the precision of the augmentation process.</p>
+<p>Stage 3 (Missing Completion) Based on the refined omission loci and the requisite information confirmed in the preceding stage, the LLM is prompted to integrate these informational segments with the current text chunk. The goal is to generate a new chunk that is contextually seamless, semantically natural, and effectively achieves robust inter-chunk information fusion.</p>
+</section>
+<section>
+<h4>3.2.2 Context-Aware Summary Generation</h4>
+
+
+<p>The primary objective of this part is to generate a concise summary, enriched with global information, for each text chunk, thereby further augmenting the contextual awareness of the chunk.</p>
+<ol>
+<li>(1) 
+<p>The model utilizes global information to generate a supplementary summary for the target text chunk. This process is designed to compensate for the discourse background and external relational information that the chunk may lack due to segmentation.</p></li>
+<li>(2) 
+<p>With respect to the content of the chunk itself, the model independently generates a local summary that encapsulates its core viewpoint. Subsequently, the aforementioned two summaries are fused and refined into an enhanced summary sentence that can articulate the content of the chunk from a global perspective.</p></li>
+</ol>
+
+<p>To support the proposed rewriting and summary generation components, we construct 20,000 training data samples for each of them, adhering to the process described above. Meanwhile, we opt for full fine-tuning of the SLM. For an input sequence \(X\) and a target output sequence \(Y=(y_{1},y_{2},...,y_{T})\), the loss function is defined as:</p>
+
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[L(\theta)=-\frac{1}{N}\sum_{t=1}^{T}\log P(y_{t}|y_{&lt;t},X;\theta)\]</td>
+<td></td>
+<td rowspan="1">(3)</td></tr></tbody>
+</table>
+<p>where \(P(y_{t}|y_{&lt;t},X;\theta)\) represents the probability that the model predicts the true target token \(y_{t}\) given the input \(X\) and the previously generated prefix \(y_{&lt;t}\), \(\theta\) denotes the model parameters, and \(N\) is the number of samples in a batch. Detailed information on the dataset construction and hyperparameter configurations for fine-tuning can be found in Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A3">C</a>.</p>
+
+</section>
+</section>
+<section>
+<h3>3.3 Theoretical Analysis of PPL Chunking</h3>
+
+
+<p>LLMs are designed to learn a distribution \(Q\) that approximates the empirical distribution \(P\) from sample texts. To quantify the closeness between these two distributions, cross-entropy is typically employed as a metric. Under the discrete scenario, cross-entropy of \(Q\) relative to \(P\) is formally defined as follows:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle H(P,Q)=\mathrm{E}_{p}[-logQ]=-\sum_{x}P(x)\log{Q(x)}=H(P)+D_{KL}(P||Q)\)</td>
+<td></td>
+<td rowspan="1">(4)</td></tr></tbody>
+</table>
+<p>where \(H(P)\) represents the empirical entropy, and \(D_{KL}(P||Q)\) is the Kullback-Leibler (KL) divergence between \(Q\) and \(P\). The PPL of LLMs, mathematically speaking, is defined as:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle\text{PPL}(P,Q)=2^{H(P,Q)}\)</td>
+<td></td>
+<td rowspan="1">(5)</td></tr></tbody>
+</table>
+<p>It is essential to notice that, since \(H(p)\) is unoptimizable and bounded as shown in Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A1">A</a>, what truly impacts the discrepancy in PPL calculations across different LLMs is the KL divergence, which serves as a metric to assess the difference between distributions. The greater the KL divergence is, the larger the disparity between two distributions signifies. Furthermore, high PPL indicates the cognitive hallucination of LLMs towards the real content, and such portions should not be segmented.</p>
+
+
+<p>On the other hand, [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib35">35</a>] approximates the entropy of any language through a function</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle G_{K}=\)</td>
+<td>\(\displaystyle-\sum_{T_{k}}P(T_{k})\log_{2}{P(t_{k}|T_{k-1})}\)</td>
+<td></td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle-\sum_{T_{k}}P(T_{k})\log_{2}{P(T_{k})}+\sum_{T_{k-1}}P(T_{k-1})\log_{2}{P(T_{k-1})}\)</td>
+<td></td>
+<td rowspan="1">(6)</td></tr></tbody>
+</table>
+<p>where \(T_{k}\) represents \(k\) consecutive tokens \((t_{1},t_{2},\dots,t_{k})\) in a text sequence, entropy can then be expressed as</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle H(P)=\lim_{K\to\infty}G_{K}\)</td>
+<td></td>
+<td rowspan="1">(7)</td></tr></tbody>
+</table>
+<p>Then, based on the proof in Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A1">A</a> that \(G_{K+1}\leq G_{K}\) for all \(K\geq 1\), we can derive</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle G_{1}\geq G_{2}\geq\dots\geq\lim_{K\to\infty}G_{K}=H(P)\)</td>
+<td></td>
+<td rowspan="1">(8)</td></tr></tbody>
+</table>
+<p>By combining equation (<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S3.E4">4</a>) and (<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S3.E8">8</a>), we observe that for large-scale text processing tasks, increasing the context length tends to reduce the cross-entropy or PPL, a phenomenon that reflects the ability of LLMs to make more effective logical inferences and semantic understandings after capturing broader contextual information. Consequently, during PPL Chunking experiments, we maximize the input of longer text sequences to LLMs, anticipating more substantial performance gains.</p>
+
+</section>
+</section>
+<section>
+<h2>4 Experiment</h2>
+
+<section>
+<h3>4.1 Datasets and Metrics</h3>
+
+<p>We conduct a comprehensive evaluation on five datasets, focusing on both Chinese and English languages, and covering multiple metrics. The LongBench benchmark [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib36">36</a>] comprises various datasets, among which we exploit three English datasets and one Chinese dataset, covering both single-hop and multi-hop QA tasks, with evaluations conducted based on F1 and chunking time metrics. The CRUD [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib19">19</a>] is a novel benchmark designed for evaluating RAG systems, employing BLEU series, ROUGE-L, and BERTScore metrics for assessment.</p>
+</section>
+<section>
+<h3>4.2 Baselines</h3>
+
+<p>We primarily compare Meta-Chunking with two types of methods, namely rule-based chunking and dynamic chunking, noting that the latter incorporates both semantic similarity models and LLMs. The original rule-based method simply divides long texts into fixed-length chunks, disregarding sentence boundaries. The Llama_index method [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib18">18</a>] offers a more nuanced approach, balancing the maintenance of sentence boundaries while ensuring that token counts in each segment are close to a preset threshold. On the other hand, similarity chunking [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib37">37</a>] utilizes sentence embedding models to segment text based on semantic similarity, effectively grouping highly related sentences together. Dense X Retrieval [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib26">26</a>] introduces a new retrieval granularity called propositions, which condenses and segments text by training an information extraction model. Alternatively, LumberChunker [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib20">20</a>] employs LLMs to predict optimal segmentation points within the text. These methods exhibit unique strengths in adapting to the context and structure of texts.</p>
+</section>
+<section>
+<h3>4.3 Experimental Settings</h3>
+
+<p>We primarily use Qwen2-0.5B<sup>1</sup><sup>1</sup>
+              1
+              
+              
+              
+            <a rel="noopener noreferrer nofollow" target="_blank" href="https://huggingface.co/Qwen">https://huggingface.co/Qwen</a>, Qwen2-7B<sup>1</sup> and Baichuan2-7B<sup>2</sup><sup>2</sup>
+              2
+              
+              
+              
+            <a rel="noopener noreferrer nofollow" target="_blank" href="https://huggingface.co/baichuan-inc">https://huggingface.co/baichuan-inc</a> for Meta-Chunking, with Qwen2.5-3B<sup>1</sup> being employed for fine-tuning. Without additional annotations, all language models used in this paper adopt chat or instruction versions. When chunking, the default parameter configurations of the models are adopted. For evaluation, Qwen2-7B is employed with the following settings: top_p = 0.9, top_k = 5, temperature = 0.1, and max_new_tokens = 1280. When conducting QA, the system necessitates dense retrievals from the vector database, with top_k set to 8 for CRUD, and 5 for LongBench. Text chunking is performed on the NVIDIA H800, while model training and evaluation are carried out on the NVIDIA A800. To control variables, we maintain consistent chunk lengths for various chunking methods across each dataset. Detailed experimental setup information can be found in Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A4">D</a>.</p>
+<figure>
+<figcaption>Table 1: Main experimental results are presented in four QA datasets. The best result is in bold, and the second best result is underlined.</figcaption>
+
+</figure>
+</section>
+</section>
+<section>
+<h2>5 Results and Analysis</h2>
+
+<section>
+<h3>5.1 Main Results</h3>
+
+<p>Comparison against Baselines. We systematically evaluate the performance of five baseline methods, with the results presented in Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S4.T1">1</a>. Compared with traditional rule-based and semantic chunking methods, as well as the state-of-the-art LumberChunker method which leverages Qwen2.5-14B, MSP Chunking exhibits improved and more stable performance. Meanwhile, PPL Chunking demonstrates advantages in balancing performance and processing time. Furthermore, our approach mitigates the current dilemma where text chunking heavily relies on strong instruction-following capabilities. It can even be integrated with a 0.5B SLM without incurring a significant performance decline. This implies that the full potential of SLMs in text chunking tasks has not yet been entirely harnessed. Their notable efficiency and commendable performance warrant further exploration, positioning them as truly practical tools for chunking.</p>
+<figure>
+<figcaption>Table 2: Performance of global information compensation mechanism via text chunk rewriting and summary generation based on chunking results.</figcaption>
+
+</figure>
+<p>Effectiveness of Semantic Completion. To validate the effectiveness of our proposed meta-chunking framework, experiments are conducted on the CRUD benchmark. During the dataset preparation phase, we meticulously structure 20,000 samples for each of the two components through a rigorous processing pipeline. This dataset is then utilized to fine-tune the Qwen2.5-3B model, with the obtained comparative results illustrated in Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S5.T2">2</a>. Building upon chunking performance, the meta-chunking framework yield further enhancements to overall system. You can find a more in-depth discussion in Section <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S5.SS4">5.4</a> and Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A3">C</a>.</p>
+<figure>
+<figcaption>Table 3: Performance comparison of LLMs chunking utilizing two types of Qwen2-7B. base represents the basic model, while inst. denotes the model fine-tuned with instructions.</figcaption>
+
+</figure>
+</section>
+<section>
+<h3>5.2 Demystifying the Effect of Instruction-Following Capability</h3>
+
+<p>The experimental results in Section <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S5.SS1">5.1</a> preliminarily suggest that our method imposes weaker requirements on a model’s instruction-following capabilities. However, as pointed out in [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib38">38</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib39">39</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib40">40</a>], prompts influence both the output and reasoning performance of LLMs. Therefore, we conduct a more thorough analysis of the interaction between a model’s chunking ability and instructions. As shown in Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S5.T3">3</a>, by comparing the base model with the instruction model, we find that the PPL Chunking exhibits greater emphasis on a model’s reasoning ability, without imposing stringent requirements on the capability to follow specific instructions. The MSP Chunking, conversely, due to dependency on prompts, emerges a certain degree of need for this ability. Furthermore, we design two types of prompts for MSP Chunking: a regular one and a more precise one, as detailed in Tables <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A4.T6">6</a> and <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A4.T7">7</a>. From Figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S5.F2">2</a>, it can be observed that smaller models can benefit from more precise prompts, whereas larger models may experience a decline in performance when subjected to them.</p>
+</section>
+<section>
+<h3>5.3 Impact of Overlapping Chunking Strategies</h3>
+
+<p>As demonstrated in Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S5.T4">4</a>, we investigate the performance of several methods that support overlapping chunks, with their specific implementation details described in Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A4">D</a>. The dynamic overlap strategy of PPL Chunking assigns sentences located at the minima of the PPL distribution to both the preceding and subsequent chunks, thereby more effectively bridging semantic connections between text chunks. Specifically, apart from a 1% improvement on the BERTScore, PPL Chunking overlap method achieves performance gains of 2%-3% across the remaining metrics.</p>
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/2410.12788v3/pic/MSP_analysis.jpg">
+<figcaption>Figure 2: Performance comparison of MSP Chunking using two types of prompts across LLMs of different sizes.</figcaption>
+</figure>
+<figure>
+<figcaption>Table 4: Performance of different methods on the CRUD benchmark with overlapping chunks.</figcaption>
+
+</figure>
+<figure>
+<figcaption>Table 5: Comparison of average similarity scores for different text chunk types across two retrievers.</figcaption>
+
+</figure>
+</section>
+<section>
+<h3>5.4 Rationale for Performance Gains from Text Chunk Rewriting</h3>
+
+<p>This section aims to elucidate the mechanism by which globally augmented text chunk rewriting enhances system performance. As illustrated in Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S5.T5">5</a>, we compare different types of text chunks under two distinct semantic retrievers by calculating the average similarity scores for the Top-8 retrieved chunks in response to queries. The results indicate that rewritten chunks exhibit superior alignment with the query intent, thereby facilitating the acquisition of content that is highly relevant to the questions. Furthermore, as depicted by experiments in Figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A3.F5">5</a>, rewritten chunks consistently represent a lower PPL across different LLMs. This phenomenon provides evidence that the global augmentation mechanism enables LLMs to better comprehend retrieved texts by optimizing contextual coherence.</p>
+</section>
+</section>
+<section>
+<h2>6 Conclusion</h2>
+
+<p>Addressing issues of logical discontinuity and semantic incompleteness in text chunking, this paper proposes the Meta-Chunking framework, which establishes a systematic solution through the dual constraints of logical perception and information integrity optimization by LLMs. Specifically, we engineer two uncertainty-based adaptive boundary detection algorithms and introduce a dynamic merging strategy to enhance the logical completeness of chunking results. Furthermore, a collaborative information compensation mechanism is developed. It repairs semantic discontinuities caused by segmentation through globally missing-aware rewriting and context-aware summary generation. By autonomously constructing high-quality training datasets and fine-tuning SLMs, this algorithm can be efficiently deployed. Experimental results also corroborate that our framework can achieve higher-quality text chunking while being adaptable to SLMs. We anticipate that our insights will inspire further researches into text chunking, ultimately fostering the development of RAG systems.</p>
+</section>
+<section>
+<h2>References</h2>
+
+<ul>
+      
+<li>(1)
+
+H.&#160;He, H.&#160;Zhang, and D.&#160;Roth, “Rethinking with retrieval: Faithful large language model inference,” <em>arXiv preprint arXiv:2301.00303</em>, 2022.
+
+</li>
+      
+<li>(2)
+
+Y.&#160;Chen, Q.&#160;Fu, Y.&#160;Yuan, Z.&#160;Wen, G.&#160;Fan, D.&#160;Liu, D.&#160;Zhang, Z.&#160;Li, and Y.&#160;Xiao, “Hallucination detection: Robustly discerning reliable answers in large language models,” in <em>Proceedings of the 32nd ACM International Conference on Information and Knowledge Management</em>, 2023, pp. 245–255.
+
+</li>
+      
+<li>(3)
+
+G.&#160;Zuccon, B.&#160;Koopman, and R.&#160;Shaik, “Chatgpt hallucinates when attributing answers,” in <em>Proceedings of the Annual International ACM SIGIR Conference on Research and Development in Information Retrieval in the Asia Pacific Region</em>, 2023, pp. 46–51.
+
+</li>
+      
+<li>(4)
+
+X.&#160;Liang, S.&#160;Song, Z.&#160;Zheng, H.&#160;Wang, Q.&#160;Yu, X.&#160;Li, R.-H. Li, F.&#160;Xiong, and Z.&#160;Li, “Internal consistency and self-feedback in large language models: A survey,” <em>arXiv preprint arXiv:2407.14507</em>, 2024.
+
+</li>
+      
+<li>(5)
+
+X.&#160;Li, S.&#160;Chan, X.&#160;Zhu, Y.&#160;Pei, Z.&#160;Ma, X.&#160;Liu, and S.&#160;Shah, “Are chatgpt and gpt-4 general-purpose solvers for financial text analytics? a study on several typical tasks,” <em>arXiv preprint arXiv:2305.05862</em>, 2023.
+
+</li>
+      
+<li>(6)
+
+X.&#160;Shen, Z.&#160;Chen, M.&#160;Backes, and Y.&#160;Zhang, “In chatgpt we trust? measuring and characterizing the reliability of chatgpt,” <em>arXiv preprint arXiv:2304.08979</em>, 2023.
+
+</li>
+      
+<li>(7)
+
+A.&#160;Lazaridou, E.&#160;Gribovskaya, W.&#160;Stokowiec, and N.&#160;Grigorev, “Internet-augmented language models through few-shot prompting for open-domain question answering,” <em>arXiv preprint arXiv:2203.05115</em>, 2022.
+
+</li>
+      
+<li>(8)
+
+H.&#160;Li, Y.&#160;Su, D.&#160;Cai, Y.&#160;Wang, and L.&#160;Liu, “A survey on retrieval-augmented text generation,” <em>arXiv preprint arXiv:2202.01110</em>, 2022.
+
+</li>
+      
+<li>(9)
+
+C.-H. Tan, J.-C. Gu, C.&#160;Tao, Z.-H. Ling, C.&#160;Xu, H.&#160;Hu, X.&#160;Geng, and D.&#160;Jiang, “Tegtok: Augmenting text generation via task-specific and open-world knowledge,” <em>arXiv preprint arXiv:2203.08517</em>, 2022.
+
+</li>
+      
+<li>(10)
+
+W.&#160;Lin, R.&#160;Blloshmi, B.&#160;Byrne, A.&#160;de&#160;Gispert, and G.&#160;Iglesias, “Li-rage: Late interaction retrieval augmented generation with explicit signals for open-domain table question answering,” in <em>Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)</em>, 2023, pp. 1557–1566.
+
+</li>
+      
+<li>(11)
+
+S.&#160;Xu, L.&#160;Pang, H.&#160;Shen, and X.&#160;Cheng, “Berm: Training the balanced and extractable representation for matching to improve generalization ability of dense retrieval,” <em>arXiv preprint arXiv:2305.11052</em>, 2023.
+
+</li>
+      
+<li>(12)
+
+W.&#160;Su, Y.&#160;Tang, Q.&#160;Ai, Z.&#160;Wu, and Y.&#160;Liu, “Dragin: Dynamic retrieval augmented generation based on the real-time information needs of large language models,” <em>arXiv preprint arXiv:2403.10081</em>, 2024.
+
+</li>
+      
+<li>(13)
+
+M.&#160;Besta, A.&#160;Kubicek, R.&#160;Niggli, R.&#160;Gerstenberger, L.&#160;Weitzendorf, M.&#160;Chi, P.&#160;Iff, J.&#160;Gajda, P.&#160;Nyczyk, J.&#160;Müller <em>et&#160;al.</em>, “Multi-head rag: Solving multi-aspect problems with llms,” <em>arXiv preprint arXiv:2406.05085</em>, 2024.
+
+</li>
+      
+<li>(14)
+
+G.&#160;Sidiropoulos and E.&#160;Kanoulas, “Analysing the robustness of dual encoders for dense retrieval against misspellings,” in <em>Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval</em>, 2022, pp. 2132–2136.
+
+</li>
+      
+<li>(15)
+
+Z.&#160;Zhuang, Z.&#160;Zhang, S.&#160;Cheng, F.&#160;Yang, J.&#160;Liu, S.&#160;Huang, Q.&#160;Lin, S.&#160;Rajmohan, D.&#160;Zhang, and Q.&#160;Zhang, “Efficientrag: Efficient retriever for multi-hop question answering,” <em>arXiv preprint arXiv:2408.04259</em>, 2024.
+
+</li>
+      
+<li>(16)
+
+Y.&#160;Kim, H.&#160;J. Kim, C.&#160;Park, C.&#160;Park, H.&#160;Cho, J.&#160;Kim, K.&#160;M. Yoo, S.-g. Lee, and T.&#160;Kim, “Adaptive contrastive decoding in retrieval-augmented generation for handling noisy contexts,” <em>arXiv preprint arXiv:2408.01084</em>, 2024.
+
+</li>
+      
+<li>(17)
+
+Q.&#160;Zhang, Q.&#160;Chen, Y.&#160;Li, J.&#160;Liu, and W.&#160;Wang, “Sequence model with self-adaptive sliding window for efficient spoken document segmentation,” in <em>2021 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)</em>. IEEE, 2021, pp. 411–418.
+
+</li>
+      
+<li>(18)
+
+Langchain, <em>https://github.com/langchain-ai/langchain</em>, 2023.
+
+</li>
+      
+<li>(19)
+
+Y.&#160;Lyu, Z.&#160;Li, S.&#160;Niu, F.&#160;Xiong, B.&#160;Tang, W.&#160;Wang, H.&#160;Wu, H.&#160;Liu, T.&#160;Xu, and E.&#160;Chen, “Crud-rag: A comprehensive chinese benchmark for retrieval-augmented generation of large language models,” <em>arXiv preprint arXiv:2401.17043</em>, 2024.
+
+</li>
+      
+<li>(20)
+
+A.&#160;V. Duarte, J.&#160;Marques, M.&#160;Graça, M.&#160;Freire, L.&#160;Li, and A.&#160;L. Oliveira, “Lumberchunker: Long-form narrative document segmentation,” <em>arXiv preprint arXiv:2406.17526</em>, 2024.
+
+</li>
+      
+<li>(21)
+
+K.&#160;Guu, K.&#160;Lee, Z.&#160;Tung, P.&#160;Pasupat, and M.&#160;Chang, “Retrieval augmented language model pre-training,” in <em>International conference on machine learning</em>. PMLR, 2020, pp. 3929–3938.
+
+</li>
+      
+<li>(22)
+
+P.&#160;Lewis, E.&#160;Perez, A.&#160;Piktus, F.&#160;Petroni, V.&#160;Karpukhin, N.&#160;Goyal, H.&#160;Küttler, M.&#160;Lewis, W.-t. Yih, T.&#160;Rocktäschel <em>et&#160;al.</em>, “Retrieval-augmented generation for knowledge-intensive nlp tasks,” <em>Advances in Neural Information Processing Systems</em>, vol.&#160;33, pp. 9459–9474, 2020.
+
+</li>
+      
+<li>(23)
+
+O.&#160;Ram, Y.&#160;Levine, I.&#160;Dalmedigos, D.&#160;Muhlgay, A.&#160;Shashua, K.&#160;Leyton-Brown, and Y.&#160;Shoham, “In-context retrieval-augmented language models,” <em>Transactions of the Association for Computational Linguistics</em>, vol.&#160;11, pp. 1316–1331, 2023.
+
+</li>
+      
+<li>(24)
+
+W.&#160;Yu, H.&#160;Zhang, X.&#160;Pan, K.&#160;Ma, H.&#160;Wang, and D.&#160;Yu, “Chain-of-note: Enhancing robustness in retrieval-augmented language models,” <em>arXiv preprint arXiv:2311.09210</em>, 2023.
+
+</li>
+      
+<li>(25)
+
+Y.&#160;Gao, Y.&#160;Xiong, X.&#160;Gao, K.&#160;Jia, J.&#160;Pan, Y.&#160;Bi, Y.&#160;Dai, J.&#160;Sun, and H.&#160;Wang, “Retrieval-augmented generation for large language models: A survey,” <em>arXiv preprint arXiv:2312.10997</em>, 2023.
+
+</li>
+      
+<li>(26)
+
+T.&#160;Chen, H.&#160;Wang, S.&#160;Chen, W.&#160;Yu, K.&#160;Ma, X.&#160;Zhao, D.&#160;Yu, and H.&#160;Zhang, “Dense x retrieval: What retrieval granularity should we use?” <em>arXiv preprint arXiv:2312.06648</em>, 2023.
+
+</li>
+      
+<li>(27)
+
+R.&#160;Zhang, H.&#160;Zhang, and Z.&#160;Zheng, “Vl-uncertainty: Detecting hallucination in large vision-language model via uncertainty estimation,” <em>arXiv preprint arXiv:2411.11919</em>, 2024.
+
+</li>
+      
+<li>(28)
+
+Y.&#160;Li, R.&#160;Qiang, L.&#160;Moukheiber, and C.&#160;Zhang, “Language model uncertainty quantification with attention chain,” <em>arXiv preprint arXiv:2503.19168</em>, 2025.
+
+</li>
+      
+<li>(29)
+
+L.&#160;Da, X.&#160;Liu, J.&#160;Dai, L.&#160;Cheng, Y.&#160;Wang, and H.&#160;Wei, “Understanding the uncertainty of llm explanations: A perspective based on reasoning topology,” <em>arXiv preprint arXiv:2502.17026</em>, 2025.
+
+</li>
+      
+<li>(30)
+
+Z.&#160;Atf, S.&#160;A.&#160;A. Safavi-Naini, P.&#160;R. Lewis, A.&#160;Mahjoubfar, N.&#160;Naderi, T.&#160;R. Savage, and A.&#160;Soroush, “The challenge of uncertainty quantification of large language models in medicine,” <em>arXiv preprint arXiv:2504.05278</em>, 2025.
+
+</li>
+      
+<li>(31)
+
+S.&#160;Farquhar, J.&#160;Kossen, L.&#160;Kuhn, and Y.&#160;Gal, “Detecting hallucinations in large language models using semantic entropy,” <em>Nature</em>, vol. 630, no. 8017, pp. 625–630, 2024.
+
+</li>
+      
+<li>(32)
+
+X.&#160;Liu, T.&#160;Chen, L.&#160;Da, C.&#160;Chen, Z.&#160;Lin, and H.&#160;Wei, “Uncertainty quantification and confidence calibration in large language models: A survey,” <em>arXiv preprint arXiv:2503.15850</em>, 2025.
+
+</li>
+      
+<li>(33)
+
+Y.&#160;Abbasi&#160;Yadkori, I.&#160;Kuzborskij, A.&#160;György, and C.&#160;Szepesvari, “To believe or not to believe your llm: Iterative prompting for estimating epistemic uncertainty,” <em>Advances in Neural Information Processing Systems</em>, vol.&#160;37, pp. 58 077–58 117, 2024.
+
+</li>
+      
+<li>(34)
+
+R.&#160;Qu, R.&#160;Tu, and F.&#160;Bao, “Is semantic chunking worth the computational cost?” <em>arXiv preprint arXiv:2410.13070</em>, 2024.
+
+</li>
+      
+<li>(35)
+
+C.&#160;E. Shannon, “Prediction and entropy of printed english,” <em>Bell system technical journal</em>, vol.&#160;30, no.&#160;1, pp. 50–64, 1951.
+
+</li>
+      
+<li>(36)
+
+Y.&#160;Bai, X.&#160;Lv, J.&#160;Zhang, H.&#160;Lyu, J.&#160;Tang, Z.&#160;Huang, Z.&#160;Du, X.&#160;Liu, A.&#160;Zeng, L.&#160;Hou <em>et&#160;al.</em>, “Longbench: A bilingual, multitask benchmark for long context understanding,” <em>arXiv preprint arXiv:2308.14508</em>, 2023.
+
+</li>
+      
+<li>(37)
+
+S.&#160;Xiao, Z.&#160;Liu, P.&#160;Zhang, and N.&#160;Muennighof, “C-pack: packaged resources to advance general chinese embedding. 2023,” <em>arXiv preprint arXiv:2309.07597</em>, 2023.
+
+</li>
+      
+<li>(38)
+
+J.&#160;He, M.&#160;Rungta, D.&#160;Koleczek, A.&#160;Sekhon, F.&#160;X. Wang, and S.&#160;Hasan, “Does prompt formatting have any impact on llm performance?” <em>arXiv preprint arXiv:2411.10541</em>, 2024.
+
+</li>
+      
+<li>(39)
+
+Y.-C. Chang, M.-S. Huang, Y.-H. Huang, and Y.-H. Lin, “The influence of prompt engineering on large language models for protein–protein interaction identification in biomedical literature,” <em>Scientific Reports</em>, vol.&#160;15, no.&#160;1, p. 15493, 2025.
+
+</li>
+      
+<li>(40)
+
+S.&#160;Srivastava and Z.&#160;Yao, “Revisiting prompt optimization with large reasoning models-a case study on event extraction,” <em>arXiv preprint arXiv:2504.07357</em>, 2025.
+
+</li>
+      
+<li>(41)
+
+C.&#160;Huyen, “Evaluation metrics for language modeling,” <em>The Gradient</em>, vol.&#160;40, 2019.
+
+</li>
+      
+<li>(42)
+
+S.&#160;Dragomir and C.&#160;Goh, “Some bounds on entropy measures in information theory,” <em>Applied Mathematics Letters</em>, vol.&#160;10, no.&#160;3, pp. 23–28, 1997.
+
+</li>
+      
+<li>(43)
+
+Y.&#160;Tang and Y.&#160;Yang, “Multihop-rag: Benchmarking retrieval-augmented generation for multi-hop queries (2024),” <em>arXiv preprint arXiv:2401.15391</em>.
+
+</li>
+      
+<li>(44)
+
+H.&#160;Jiang, Q.&#160;Wu, X.&#160;Luo, D.&#160;Li, C.-Y. Lin, Y.&#160;Yang, and L.&#160;Qiu, “Longllmlingua: Accelerating and enhancing llms in long context scenarios via prompt compression,” <em>arXiv preprint arXiv:2310.06839</em>, 2023.
+
+</li>
+    
+</ul>
+</section>
+<section>
+<h2>Appendix A Theoretical Proof for PPL Chunking</h2>
+
+
+<p>Firstly, we illustrate the relationship between cross-entropy and two distributions \(P\) and \(Q\) in another way. Based on sequencing inequality</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle\sum_{i=1}^{n}a_{i}b_{i}\geq\sum_{i=1}^{n}a_{i}b_{j(i)}\geq\sum_{i=1}^{n}a_{i}b_{n+1-i}\)</td>
+<td></td></tr></tbody>
+</table>
+<p>where \(a_{1}\geq a_{2}\geq\dots\geq a_{n}\), \(b_{1}\geq b_{2}\geq\dots\geq b_{n}\) and \((j(1),j(2),\dots,j(n))\) is an arbitrary sorting of \((1,2,\dots,n)\), it can be observed that the sum of products of larger numbers paired together is the maximum, while the sum of products of larger numbers paired with smaller numbers is the minimum. We desire the cross-entropy \(H(P,Q)\) to be as small as possible, which means that when \(P(x)\) is relatively large, \(-\log{Q(x)}\) should be relatively small, thereby resulting in \(Q(x)\) also being relatively large. Therefore, a smaller cross-entropy indicates that the prediction is closer to the actual label.</p>
+
+<p>Afterwards, inspired by insights provided in [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib41">41</a>], a property of formula (<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S3.E8">8</a>) is proved: \(G_{K+1}\leq G_{K}\) for all \(K\geq 1\).</p>
+
+Proof.
+
+<table>
+
+<tbody><tr>
+<td></td>
+<td></td>
+<td>\(\displaystyle~G_{K}-G_{K+1}\)</td>
+<td></td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle-\sum_{T_{k}}P(T_{k})\log_{a}{P(t_{k}|T_{k-1})}+\sum_{T_{k+1}}P(T_{k+1})\log_{a}{P(t_{k+1}|T_{k})}\)</td>
+<td></td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle\sum_{T_{k-1}}\left[\sum_{t_{k},t_{k+1}}P(T_{k+1})\log_{a}{P(t_{k+1}|T_{k})}-\sum_{t_{k}}P(T_{k})\log_{a}{P(t_{k}|T_{k-1})}\right]\)</td>
+<td></td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle\geq\)</td>
+<td>\(\displaystyle\sum_{T_{k-1}}\left[\sum_{t_{k},t_{k+1}}P(T_{k+1})\log_{a}{P(t_{k+1}|T_{k-1})}-\sum_{t_{k}}P(T_{k})\log_{a}{P(t_{k}|T_{k-1})}\right]\)</td>
+<td></td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle\sum_{T_{k-1}}\left[\sum_{t_{k},t_{k+1}}P(T_{k-1},t_{k},t_{k+1})\log_{a}{P(t_{k+1}|T_{k-1})}-\sum_{t_{k}}P(T_{k-1},t_{k})\log_{a}{P(t_{k}|T_{k-1})}\right]\)</td>
+<td></td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle\sum_{T_{k-1}}\left[\sum_{t_{k+1}}\log_{a}{P(t_{k+1}|T_{k-1})}\sum_{t_{k}}P(T_{k-1},t_{k},t_{k+1})-\sum_{t_{k}}P(T_{k-1},t_{k})\log_{a}{P(t_{k}|T_{k-1})}\right]\)</td>
+<td></td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle\sum_{T_{k-1}}\left[\sum_{t_{k+1}}P(T_{k-1},t_{k+1})\log_{a}{P(t_{k+1}|T_{k-1})}-\sum_{t_{k}}P(T_{k-1},t_{k})\log_{a}{P(t_{k}|T_{k-1})}\right]\)</td>
+<td></td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle 0\)</td>
+<td></td></tr></tbody>
+</table>
+<p>The reason for the last equality is that \(t_{k+1}\) and \(t_{k}\) belong to the same domain. Thus, the proof is complete.
+∎</p>
+
+
+<p>Eventually, we illustrate bounds of entropy, so as to demonstrate the positive correlation between \(H(P,Q)\) and \(D_{KL}(P||Q)\) in formula (<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S3.E4">4</a>).</p>
+
+Proof.
+
+<p>Let \(P\) be a discrete random variable with a finite range of values denoted by \(W:=\{w_{1},w_{2},\dots,w_{l}\}\). Set \(p_{i}=P\{P=w_{i}\}\) for \(i=1,2,\dots,l\), and assume that \(p_{i}&gt;0\) for all \(i\in\{1,2,\dots,l\}\).
+According to Lemma 2 in [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib42">42</a>], if</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle\gamma:=\max_{i,j}\frac{\theta_{i}}{\theta_{j}}\leq\varphi(\varepsilon):=1+\varepsilon\ln{c}+\sqrt{\varepsilon\ln{c}(\varepsilon\ln{c}+2)}\)</td>
+<td></td></tr></tbody>
+</table>
+<p>then</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle 0\leq\log_{c}{\left(\sum_{k=1}^{l}p_{k}\theta_{k}\right)-\sum_{k=1}^{l}p_{k}\log_{c}{\theta_{k}}}\leq\varepsilon\)</td>
+<td></td></tr></tbody>
+</table>
+<p>where \(\theta_{k}\in(0,+\infty)\), \(p_{k}\geq 0\) with \({\textstyle\sum_{k=1}^{l}}p_{k}=1\) and \(c&gt;1\). Given that \(\theta_{k}=1/p_{k}\), the aforementioned inequality can be transformed into</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle 0\leq\log_{c}{l}-H_{c}(P)\leq\varepsilon\)</td>
+<td></td></tr></tbody>
+</table>
+<p>where \(\varepsilon&gt;0\) satisfies the following conditions</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle\max_{i,j}\frac{p_{i}}{p_{j}}\leq\varphi(\varepsilon)\)</td>
+<td></td></tr></tbody>
+</table>
+<p>Furthermore, we can derive bounds for entropy as \(\log_{c}{l}-\varepsilon\leq H_{c}(P)\leq\log_{c}{l}\). The proof is concluded.
+∎</p>
+
+
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/2410.12788v3/pic/yinru.png">
+<figcaption>Figure 3: Overview of RAG pipeline, as well as examples based on rules, similarity, and PPL Chunking. The same background color represents being located in the same chunk.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Appendix B Design Philosophy of Logical Chunking</h2>
+
+<p>Our approach to text segmentation, centered on logical chunking, distinguishes itself fundamentally from methods primarily reliant on semantic similarity by prioritizing the preservation of complete logical arguments and the integrity of idea expression within each chunk. To ensure logical integrity, our method allows for variable chunk sizes. This dynamic granulation produces chunks that are complete ideational units, thereby preventing logical discontinuities during segmentation, which leads to enhanced document retrieval relevance and improved content clarity.</p>
+<p>The key advantage of this logical approach is its ability to recognize and maintain coherence even when constituent sentences exhibit low semantic similarity due to discussing different facets or representations of a core idea. Semantic chunking can falter here, potentially fragmenting a coherent logical argument if the direct semantic overlap between consecutive, logically-linked sentences is not high. In contrast, our method ensures that each meta-chunk is a self-contained logical expression, thereby avoiding breaks in the logical chain.</p>
+<p>As illustrated in Figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A2.F4">4</a>, among the four scenarios we enumerated, the sentences maintain logical relationships with each other. It can be observed that the PPL distribution based on LLMs exhibits a gradual declining trend, and our chunking method would group these sentences into a single text chunk. However, the semantic similarity between these sentences is relatively low, indicating a high probability of them being separated, which may consequently lead to logical fragmentation.</p>
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/2410.12788v3/pic/luoji.jpg">
+<figcaption>Figure 4: Examples of PPL value variations and semantic similarity for sentences with different logical relationships, where \(x\supset y\), \(x|y\), \(x-&gt;y\), and \(x:=y\) refer to general-specific, parallel, sequential, and illustrative relationships, respectively.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Appendix C Detailed Procedure for Semantic Completion</h2>
+
+
+<p>When the original text is segmented into isolated text chunks, each chunk may lose cross-chunk contextual associations, global structural coherence, or implicit logical relationships, leading to the following issues:</p>
+<ul>
+<li>• 
+<p>Incomplete Information: Critical details are truncated or dispersed across multiple chunks.</p></li>
+<li>• 
+<p>Semantic Discontinuity: Logical relationships between chunks are fragmented, impairing the model’s comprehension of the overall semantics.</p></li>
+<li>• 
+<p>Noise Interference: Irrelevant content is erroneously included within chunks, degrading the accuracy of retrieval and generation tasks.</p></li>
+</ul>
+
+<p>By employing globally enhanced rewriting and summary generation, we can supplement each text chunk with missing global information, bridge semantic gaps, and ultimately elevate the response quality of RAG systems.</p>
+<p>During the construction of our training dataset, we initially employ the QwQ-32B<sup>3</sup><sup>3</sup>
+            3
+            
+            
+            
+          <a rel="noopener noreferrer nofollow" target="_blank" href="https://huggingface.co/Qwen/QwQ-32B">https://huggingface.co/Qwen/QwQ-32B</a> model, leveraging its long-inference mode, to comprehensively identify informational gaps and the requisite supplementary content. Following this, the ERNIE-3.5-128K<sup>4</sup><sup>4</sup>
+            4
+            
+            
+            
+          <a rel="noopener noreferrer nofollow" target="_blank" href="https://console.bce.baidu.com/qianfan/overview">https://console.bce.baidu.com/qianfan/overview</a> model is utilized to perform model-based scoring and filtration of this potentially missing information. These refined informational fragments are then fused with the content of the current text chunk, generating a text segment that is both contextually coherent and semantically more complete.</p>
+<p>Simultaneously, we leverage the ERNIE-3.5-128K model to generate highly condensed summaries informed by global information. This process aims to enhance the overall contextual awareness of text chunks. Specifically, ERNIE-3.5-128K employs a two-stage strategy: it utilizes document-level global information to generate a supplementary summary for the target text chunk, and concurrently produces a local summary for the text chuk itself. Subsequently, the model meticulously fuses these two types of summaries, ultimately yielding an enhanced summary sentence that clearly articulates the text chunk from a global perspective.</p>
+<p>Through this meticulously designed series of processes, we leverage a LLM-driven data distillation pipeline to obtain voluminous and diverse high-quality training samples. At present, we construct 20K data instances for each of the two modules, providing crucial guidance signals for the full fine-tuning of SLMs. This approach enables our framework to uniquely balance high performance with lightweight deployment.</p>
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/2410.12788v3/pic/ppl_rewrite.jpg">
+<figcaption>Figure 5: Trends in PPL distribution variations between original and rewritten text chunks across different LLMs.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Appendix D Main Experimental Details</h2>
+
+
+<p>All language models utilized in this paper employ the chat or instruct versions where multiple versions exist, and are loaded in full precision (Float32). The vector database is constructed using Milvus, where the embedding model for English texts is bge-large-en-v1.5<sup>5</sup><sup>5</sup>
+            5
+            
+            
+            
+          <a rel="noopener noreferrer nofollow" target="_blank" href="https://huggingface.co/BAAI/bge-large-en-v1.5">https://huggingface.co/BAAI/bge-large-en-v1.5</a>, and bge-base-zh-v1.5<sup>6</sup><sup>6</sup>
+            6
+            
+            
+            
+          <a rel="noopener noreferrer nofollow" target="_blank" href="https://huggingface.co/BAAI/bge-base-zh-v1.5">https://huggingface.co/BAAI/bge-base-zh-v1.5</a> for Chinese texts. When conducting QA, the system necessitates dense retrievals from the vector database, with top_k set to 8 for CRUD and 5 for LongBench. In experiments, we utilize a total of five baselines, and their specific configurations are detailed as follows:</p>
+<ol>
+<li>(a) 
+
+<p>Rule-based Chunking Methods</p>
+<ul>
+<li>• 
+<p>Original: This method divides long texts into segments of a fixed length, such as two hundred Chinese characters or words, without considering sentence boundaries.</p></li>
+<li>• 
+<p>Llama_index [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib18">18</a>]: This method considers both sentence completeness and token counts during segmentation. It prioritizes maintaining sentence boundaries while ensuring that the number of tokens in each chunk are close to a preset threshold. We use the SimpleNodeParser function from Llama_index, adjusting the chunk_size parameter to control segment length. Overlaps are handled by dynamically overlapping segments using the chunk_overlap parameter, ensuring sentence completeness during segmentation and overlapping.</p></li>
+</ul>
+</li>
+<li>(b) 
+
+<p>Dynamic Chunking Methods</p>
+<ul>
+<li>• 
+<p>Similarity Chunking [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib37">37</a>]: Utilizes pre-trained sentence embedding models to calculate the cosine similarity between sentences. By setting a similarity threshold, sentences with lower similarity are selected as segmentation points, ensuring that sentences within each chunk are highly semantically related. This method employs the SemanticSplitterNodeParser from Llama_index. For English texts, we exploit the bge-large-en-v1.5 model, and for Chinese texts, the bge-base-zh-v1.5 model. The size of the text chunks is controlled by adjusting the similarity threshold.</p></li>
+<li>• 
+<p>LumberChunker [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib20">20</a>]: Leverages the reasoning capabilities of LLMs to predict suitable segmentation points within the text. We utilize Qwen2.5 models with 14B parameters, set to full precision.</p></li>
+<li>• 
+<p>Dense X Retrieval [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib26">26</a>]: Introduces a new retrieval granularity called propositions, which condenses and segments text by training an information extraction model.</p></li>
+</ul>
+</li>
+</ol>
+
+<p>In order to control variables during the experiment, we ensure that each dataset have approximately the same chunk size using different chunking methods. Our primary experiments are conducted on the following datasets: 2WikiMultihopQA, Qasper, MultiFieldQA-en, MultiFieldQA-zh, and CRUD, with chunk lengths set to 122, 120, 112, 178, and 178 characters, respectively.</p>
+<p>In the Margin Sampling Chunking method, we also use prompt, which mainly consists of two parts: instructions for guiding LLMs to perform chunking and two segmentation schemes. The specific form is shown in Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A4.T6">6</a>.</p>
+<figure>
+<figcaption>Table 6: Prompt used in Margin Sampling Chunking.</figcaption>
+
+</figure>
+<figure>
+<figcaption>Table 7: Prompt with more granular task descriptions for Margin Sampling Chunking.</figcaption>
+
+</figure>
+<p>As we delve deeper into the influence of text chunking strategies on the performance of complex QA tasks, we further investigate the performance of various chunking strategies when overlapping chunks are employed. The original chunking overlap method uses a fixed number of characters from the end of one chunk to overlap with the start of the next. The Llama_index overlap approach builds upon this by additionally considering sentence integrity. The PPL Chunking overlap strategy, on the other hand, dynamically assigns sentences represented by minimal points of PPL to both the preceding and subsequent chunks, resulting in dynamic overlap. These approaches generally produce overlap lengths averaging around 50 Chinese characters. Specific experimental results are presented in Section <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S5.SS3">5.3</a>.</p>
+</section>
+<section>
+<h2>Appendix E Exploration of Chunking Approach for Performance of Re-ranking</h2>
+
+<p>To explore the impact of chunking strategies on the RAG system, we evaluate the combination of different chunking and re-ranking methods using the MultiHop-RAG benchmark [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib43">43</a>]. Initially, a top-10 set of relevant texts is filtered exploiting a dense retriever. We then compare two re-ranking strategies: (1) the BgeRerank method, leveraging the bge-reranker-large model [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib37">37</a>], and (2) the PPLRerank method with the Qwen2-1.5B model, utilizing the re-ranking method mentioned in the coarse-grained compression section in [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#bib.bib44">44</a>].</p>
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/2410.12788v3/pic/analysis3.png">
+<figcaption>Figure 6: Performance of re-ranking strategies combined with different chunking methods. ppl represents direct PPL Chunking, with a threshold of 0.5. The base reveals not utilizing re-ranking strategy.</figcaption>
+</figure>
+<p>Experimental results in Figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A5.F6">6</a> reveal that PPL Chunking and PPLRerank achieve the best overall performance across all metrics. Further analysis demonstrate that, compared to traditional chunking, PPL Chunking not only provide performance gains independently but also significantly enhance the effectiveness of the subsequent re-ranking. Notably, while traditional chunking and re-ranking strategies already deliver performance improvements, PPL Chunking resulted in even greater re-ranking gains. For instance, in the Hits@8 metric, PPLRerank under the original chunking yielded a 1.42% improvement, whereas PPLRerank under PPL Chunking achieved a 3.59% improvement. The specific numerical values depicted in the figure can be found in Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A9.T8">8</a>.</p>
+</section>
+<section>
+<h2>Appendix F Comparative Analysis of Two PPL Chunking Strategies</h2>
+
+<p>As shown in Figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A6.F7">7</a>, we compare two PPL Chunking strategies: direct PPL Chunking and PPL Chunking with dynamic combination, both of which are effective across the CRUD benchmark. Through experimental analysis, we find that the latter demonstrates superior performance. This is primarily due to direct PPL Chunking, which may result in overly long chunks, whereas the PPL Chunking with dynamic combination method effectively maintains chunk length and logical consistency.</p>
+<p>In addition, PPL Chunking achieves significant performance improvements compared to traditional segmentation methods on BLEU series metrics and ROUGE-L. This indicates that our methods enhance the accuracy and fluency of the generated text to the reference text. Furthermore, this experiment reveals the delicate balance between model size and performance. Specifically, the performance of Qwen2-1.5B and Baichuan2-7B under this evaluation framework is closely matched, often surpassing the Qwen2-7B model across multiple metrics. The precise numerical data illustrated in the figure are available in Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A9.T9">9</a>.</p>
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/2410.12788v3/pic/analysis4.png">
+<figcaption>Figure 7: Performance of different methods on the CRUD benchmark. ppl represents direct PPL Chunking, with a threshold of 0.5. comb. indicates PPL Chunking with dynamic combination, with a threshold of 0 when performing PPL Chunking. </figcaption>
+</figure>
+</section>
+<section>
+<h2>Appendix G Hyperparameter Selection for PPL Chunking</h2>
+
+<p>We conduct an in-depth exploration of chunking in four long-text QA datasets of LongBench, and carry out gradient experiments on the threshold of PPL Chunking, aiming to reveal the intrinsic relationship between PPL distribution and chunking effectiveness. As shown in Figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#A7.F8">8</a>, when chunk length is small, the direct PPL Chunking brings greater benefits, whereas when the chunk length is longer, PPL Chunking with dynamic combination performs better. In addition, experimental results indicate that the optimal configuration of PPL Chunking relies on the PPL distribution of texts: when the PPL distribution is relatively stable, it is more appropriate to select a lower threshold (such as setting the threshold to 0 in HotpotQA, MuSiQue, and DuReader); whereas when the PPL distribution exhibits large fluctuations, choosing a higher threshold (such as setting the threshold to 0.4 in NarrativeQA) can effectively distinguish paragraphs with different information densities, improving the chunking effect. Therefore, when employing PPL for chunking, it is crucial to comprehensively consider the dual factors of chunk length and text PPL distribution to determine the relatively optimal configuration that maximizes performance.</p>
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/2410.12788v3/pic/analysis2.png">
+<figcaption>Figure 8: Performance of different methods in four long-text QA datasets of LongBench is evaluated based on F1, F1, F1, and ROUGE-L. ppl represents direct PPL Chunking, and comb. indicates PPL Chunking with dynamic combination. Multi represents threshold values of the parallel method in four datasets, which are 0.5, 0.5, 1.34, and 0.5 respectively, resulting in chunk lengths of 87, 90, 71, and 262 in sequence.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Appendix H Collection and Refinement of Training Data</h2>
+
+<section>
+<h3>H.1 Filtering of Corpora Related to QA Tasks</h3>
+
+<p>In this experiment, we select the QA dataset from the CRUD benchmark. Among them, the single-hop QA dataset consists of questions focused on extracting factual information from a single document. These questions typically require precise retrieval of specific details such as dates, individuals, or events from the provided text. Before the chunking phase, we collect original news articles used in all types of QA tasks in CRUD. Specifically, since CRUD provides evidence context snippets relied on by each QA pair, as well as the original news library where the context snippets are extracted, we can obtain the original news articles containing the context snippets through sentence matching. Taking the two-hop QA as an example, CRUD provides two news snippets, news1 and news2, which are necessary to answer questions. We then save the matched original news articles matched_news1 and matched_news2 that contain news1 and news2. Finally, from the original news library of 80,000 articles, we recall all 10,000 news articles containing context snippets as the initial text for chunking.</p>
+</section>
+<section>
+<h3>H.2 Dataset Construction for Rewriting and Summary Generation</h3>
+
+<p>To ensure the impartiality and validity of our evaluation, 10K documents obtained through the previously described filtering process are designated as an independent test set. To rigorously prevent data leakage, the dataset used for training the text rewriting and summarization components is entirely sampled from the remaining document corpus, with no overlap with this test set. Specifically, we randomly select 20K long documents from the non-test documents and apply the PPL Chunking via the Baichuan2-7B model for preliminary segmentation. Subsequently, we strategically sample text chunks of varying lengths from each document. Finally, following the data generation pipeline detailed in Section <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2410.12788v3#S3.SS2">3.2</a>, we prepare the training data for model fine-tuning. The final model performance is evaluated on the reserved independent test set described above.</p>
+</section>
+</section>
+<section>
+<h2>Appendix I Corresponding Numerical Values of Images</h2>
+
+<p>In data analysis, the intuitive nature of visual representations facilitates a rapid grasp of the overall landscape. By simultaneously presenting the corresponding numerical values, we provide quantitative foundations for in-depth analysis, enabling a more precise interpretation of experimental results and trends.</p>
+<figure>
+<figcaption>Table 8: Performance of re-ranking strategies combined with different chunking methods in the MultiHop-RAG benchmark. ppl represents direct PPL Chunking, with a threshold of 0.5.</figcaption>
+
+</figure>
+<figure>
+<figcaption>Table 9: Performance of different methods on the CRUD benchmark. ppl represents direct PPL Chunking, with a threshold of 0.5. comb. indicates PPL Chunking with dynamic combination, with a threshold of 0 when performing PPL Chunking.</figcaption>
+
+</figure>
+</section>
+</article>

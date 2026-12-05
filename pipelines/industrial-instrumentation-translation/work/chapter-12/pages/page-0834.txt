@@ -1,0 +1,71 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                            807
+
+    Our system’s wiring is shown in the following diagram:
+
+
+                                                                    Processor   Input       Output
+                                                    Power                        0      4     0      4
+
+                                                    supply                       1
+                                                                                 2
+                                                                                 3
+                                                                                        5
+                                                                                        6
+                                                                                        7
+                                                                                              1
+                                                                                              2
+                                                                                              3
+                                                                                                     5
+                                                                                                     6
+                                                                                                     7
+
+
+
+                                                                                 IN0        VAC 1
+                                                                                 IN1         OUT0
+                                                                                 IN2         OUT1
+                                                                                 IN3         OUT2
+                                                                                 IN4         OUT3
+                                                                                 IN5        VAC 2
+                                                     L1                          IN6         OUT4
+          To 120 VAC                                                             IN7         OUT5
+          power source                               L2/N
+                                                                                COM          OUT6
+                                                     Gnd                        COM          OUT7
+
+
+
+                                                                                            "Burner lit"
+                                                                                             indicator
+                                                                                               lamp
+                                     L1 L2 Gnd
+                                                      Flame
+                                                     sensor A
+
+        Burner
+                                     L1 L2 Gnd
+                                                      Flame
+                                                     sensor B
+
+
+                                     L1 L2 Gnd
+                                                      Flame
+                                                     sensor C
+
+
+    Each flame sensor outputs a DC voltage signal indicating the detection of flame at the burner,
+either on (24 volts DC) or off (0 volts DC). These three discrete DC voltage signals are sensed by
+the first three channels of the PLC’s discrete input card. The indicator lamp is a 120 volt light bulb,
+and so must be powered by an AC discrete output card, shown here in the PLC’s last slot.
+    To make the ladder program more readable, we will assign tag names (symbolic addresses) to each
+input and output bit in the PLC, describing its real-world device in an easily-interpreted format17 .
+We will tag the first three discrete input channels as IN sensor A, IN sensor B, and IN sensor C,
+and the output as OUT burner lit.
+  17 If this were a legacy Allen-Bradley PLC system using absolute addressing, we would be forced to address the three
+
+sensor inputs as I:1/0, I:1/1, and I:1/2 (slot 1, channels 0 through 2), and the indicator lamp output as O:2/0 (slot
+2, channel 0). If this were a newer Logix5000 Allen-Bradley PLC, the default tag names would be Local:1:I.Data.0,
+Local:1:I.Data.1, and Local:1:I.Data.2 for the three inputs, and Local:2:O.Data.0 for the output. However, in
+either system we have the ability to assign symbolic addresses so we have a way to reference the I/O channels without
+having to rely on these cumbersome labels. The programs showing in this book exclusively use tag names rather than
+absolute addresses, since this is the more modern programming convention.

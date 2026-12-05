@@ -1,0 +1,38 @@
+2446                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+30.1.7     Dead time
+Lag time refers to a damped response from a process, from a change in manipulated variable (e.g.
+control valve position) to a measured change in process variable: the initial effect of a change in
+controller output is immediately seen, but the final effect takes time to develop. Dead time, by
+contrast, refers to a period of time during which a change in manipulated variable produces no effect
+whatsoever in the process variable: the process appears “dead” for some amount of time before
+showing a response. The following graph contrasts first-order and multiple-order lag times against
+pure dead time, as revealed in response to a manual step-change in the controller’s output (an
+“open-loop” test of the process characteristics):
+
+
+
+                                      Controller output (step-change)
+
+
+
+
+                                            First-order lag-time response
+
+
+
+                                                Multiple-order lag-time response
+
+
+
+                                             Pure dead-time response
+
+
+
+
+                                                 Time
+    Although the first-order response does takes some time to settle at a stable value, there is no time
+delay between when the output steps up and the first-order response begins to rise. The same may be
+said for the multiple-order response, albeit with a slower rate of initial rise. The dead-time response,
+however, is actually delayed some time after the output makes its step-change. There is a period of
+time where the dead-time response does absolutely nothing following the output step-change.

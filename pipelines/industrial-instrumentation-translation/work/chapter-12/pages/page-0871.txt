@@ -1,0 +1,38 @@
+844                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   This next example of a Koyo drum instruction shows how it may be set up to trigger on events
+rather than on elapsed times. This orientation is called an event base:
+
+
+      Koyo CLICK PLC program
+
+         X001                                                                            Complete
+
+                                                Drum (EventBase)
+                                                Step    Event         1     2      3
+                                                  1     X002
+                                                  2     X003
+                                                  3     X004
+                                                Output      1=Y001
+                                                            2=Y002
+                                                            3=Y003
+                                                New Step
+
+                                                Current Step              DS1
+
+
+
+
+    Here, a three-step sequence proceeds when enabled by a single input (X001), with the drum
+instruction’s advance from one step to the next proceeding only as the different event condition bits
+become set. When the input is active, the drum proceeds through its sequence when each event
+condition is met. When the input is inactive, the drum halts wherever it left off regardless of the
+event bit states.
+    For example, during the first step (when only output bit Y001 is set), the drum instruction waits
+for the first condition input bit X002 to become set (1) before proceeding to step 2, with time being
+irrelevant. When this happens, the drum immediately advances to step 2 and waits for input bit
+X003 to be set, and so forth. If all three event conditions were met simultaneously (X002, X003,
+and X004 all set to 1), the drum would skip through all steps as fast as it could (one step per PLC
+program scan) with no appreciable time elapsed for each step. Conversely, the drum instruction will
+wait as long as it must for the right condition to be met before advancing, whether that event takes
+place in milliseconds or in days.

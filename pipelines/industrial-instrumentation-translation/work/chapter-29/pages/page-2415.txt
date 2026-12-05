@@ -1,0 +1,47 @@
+2388                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.14.2      Output and setpoint tracking
+
+The provision of manual and automatic operating modes creates a set of potential problems for the
+PID controller. If, for example, a PID controller is switched from automatic to manual mode by a
+human operator, and then the output is manually adjusted to some new value, what will the output
+value do when the controller is switched back to automatic mode? In some crude PID controller
+designs, the result would be an immediate “jump” back to the output value calculated by the PID
+equation while the controller was in manual. In other words, some controllers never stop evaluating
+the PID equation – even while in manual mode – and will default to that automatically-calculated
+output value when the operating mode is switched from manual to automatic.
+    This can be very frustrating to the human operator, who may wish to use the controller’s manual
+mode as a way to change the controller’s bias value. Imagine, for example, that a PD controller (no
+integral action) is operating in automatic mode at some low output value, which happens to be too
+low to achieve the desired setpoint. The operator switches the controller to manual mode and then
+raises the output value, allowing the process variable to approach setpoint. When PV nearly equals
+SP, the operator switches the controller’s mode back to automatic, expecting the PID equation to
+start working again from this new starting point. In a crude controller, however, the output would
+jump back to some lower value, right where the PD equation would have placed it for these PV and
+SP conditions.
+    A feature designed to overcome this problem – which is so convenient that I consider it an
+essential feature of any controller with a manual mode – is called output tracking. With output
+tracking, the bias value of the controller shifts every time the controller is placed into manual mode
+and the output value manually changed. Thus, when the controller is switched from manual mode
+to automatic mode, the output does not immediately jump to some previously-calculated value, but
+rather “picks up” from the last manually-set value and begins to control from that point as dictated
+by the PID equation. In other words, output tracking allows a human operator to arbitrarily offset
+the output of a PID controller by switching to manual mode, adjusting the output value, and then
+switching back to automatic mode. The output will continue its automatic action from this new
+starting point instead of the old starting point.
+    A very important application of output tracking is in the manual correction of integral wind-up
+(sometimes called reset windup or just windup). This is what happens to a controller with integral
+action if for some reason the process variable cannot achieve setpoint no matter how far the output
+signal value is driven by integral action. An example might be on a temperature controller where the
+source of heat for the process is a steam system. If the steam system shuts down, the temperature
+controller cannot warm the process up to the temperature setpoint value no matter how far open
+the steam valve is driven by integral action. If the steam system is shut down for too long, the result
+will be a controller output saturated at maximum value in a futile attempt to warm the process. If
+and when the steam system starts back up, the controller’s saturated output will now send too much
+heating steam to the process, causing the process temperature to overshoot setpoint until integral
+action drives the output signal back down to some reasonable level. This situation may be averted,
+however, if the operator switches the temperature controller to manual mode as soon as the steam
+system shuts down. Even if this preventive step is not taken, the problem of overshoot may be
+averted upon steam system start-up if the operator uses output tracking by quickly switching the
+controller into manual mode, adjusting the output down to a reasonable level, and then switching
+back into automatic mode so that the controller’s output value is no longer “wound up” at a high

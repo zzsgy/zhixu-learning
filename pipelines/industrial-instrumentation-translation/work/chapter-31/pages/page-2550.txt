@@ -1,0 +1,30 @@
+31.4. RELATION CONTROL                                                                                           2523
+
+    Steam within the steam drum of a boiler is saturated steam: at the same temperature as the
+boiling water. Any heat lost from saturated steam causes at least some of it to immediately condense
+back into water. In order to ensure “dry” steam output from the boiler, the saturated steam taken
+from the steam drum must be further heated through a set of tubes called a superheater. The
+resulting “dry” steam is said to be superheated, and the difference between its temperature and the
+temperature of the boiling water (saturated steam) is called superheat.
+    This control system maintains a set amount of superheat by measuring the saturated steam’s
+temperature (within the steam drum), adding a “superheat setpoint” bias value to that signal, then
+passing the biased signal to the temperature indicating controller (TIC) where the superheated steam
+temperature is regulated by adding water8 to the superheated steam. With this system in place,
+the boiler operator may freely define how much superheat is desired, and the controller attempts to
+maintain the superheated steam at that much higher temperature than the saturated steam in the
+drum, over a wide range of saturated steam temperatures.
+    A ratio control system would not be appropriate here, since what we desire in this process is
+a controlled offset (rather than a controlled ratio) between two steam temperatures. The control
+strategy looks very much like a ratio control, except for the substitution of a summing function
+instead of a multiplying function.
+
+
+
+
+   8 This mixing of superheated steam and cold water happens in a specially-designed device called a desuperheater.
+
+The basic concept is that the water will absorb heat from the superheated steam, turning that injected water completely
+into steam and also reducing the temperature of the superheated steam. The result is a greater volume of steam than
+before, at a reduced temperature. So long as some amount of superheat remains, the de-superheated steam will still
+be “dry” (above its condensing temperature). The desuperheater control merely adds the appropriate amount of
+water until it achieves the desired superheat value.

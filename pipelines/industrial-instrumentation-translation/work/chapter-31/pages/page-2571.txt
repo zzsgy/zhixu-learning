@@ -1,0 +1,50 @@
+2544                                              CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+31.6.1     Dead time compensation
+Examine the following control system P&ID showing the addition of flocculant (a chemical compound
+used in water treatment to help suspended solids clump together for easier removal by filtering and/or
+gravity clarification) and lime for pH balance. Flocculant is necessary to expedite the removal of
+impurities from the water, but some flocculation compounds have the unfortunate effect of decreasing
+the pH value of the water (turning it more acidic). If the water’s pH value is too low, the flocculant
+ironically loses its ability to function. Thus, lime (an alkaline substance – high pH value) must
+be added to the water to counter-act the flocculant’s effect on pH to ensure efficient flocculation.
+Both substances are powders in this water pre-treatment system, metered by variable-speed screw
+conveyors and carried to the mixing tank by belt-style conveyors:
+
+
+
+                           Flocculant                                                     Lime
+                      Screw conveyor                                                     Screw conveyor
+          Motor                                                                                              Motor
+
+
+
+                   Motor               Belt conveyor                     Belt conveyor               Motor
+
+
+                                                               Motor
+                  Raw water
+                   influent                                                                                  AIC
+
+
+         HIC
+
+
+                                                                                         pH
+
+                                                                                AT
+                                                       Mixing agitator
+
+                                                                                                    Pre-treated
+                                                                                                      effluent
+
+    The control system shown in this P&ID consists of a pH analyzer (AT) transmitting a signal to
+a pH indicating controller (AIC), adjusting the speed of the lime screw conveyor. The flocculant
+screw conveyor speed is manually set by a hand indicating controller (HIC) – sometimes known as
+a manual loading station – adjusted when necessary by experienced water treatment operators who
+periodically monitor the effectiveness of flocculation in the system.
+    This simple feedback control system will work fine in steady-state conditions, but if the operator
+suddenly changes flocculant flow rate into the mixing vessel, there will be a temporary deviation of
+pH from setpoint before the pH controller is able to find the correct lime flow rate into the vessel to
+compensate for the change in flocculant flow. In other words, flocculant feed rate into the mixing
+tank is a load for which the pH control loop must compensate.

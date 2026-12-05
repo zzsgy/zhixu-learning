@@ -1,0 +1,25 @@
+29.11. PNEUMATIC PID CONTROLLERS                                                                 2341
+
+   Selection between direct and reverse action works on the exact same principle as in the Fisher
+MultiTrol controller – by connecting four air ports in one of two paired configurations. A selector
+(movable with a hex wrench) turns an air signal port “switch” on the bottom of the four-bellows
+unit, effectively switching the PV and SP bellows:
+
+
+
+
+   An interesting characteristic of most pneumatic controllers is modularity of function: it is
+possible to order a pneumatic controller that is proportional-only (P), proportional plus integral
+(P+I), or full PID. Since each control mode requires additional components to implement, a P-only
+pneumatic controller costs less than a P+I pneumatic controller, which in turn costs less than a full
+PID pneumatic controller. This explains the relative scarcity of full PID pneumatic controllers in
+industry: why pay for additional functionality if less will suffice for the task at hand?
+
+29.11.8     External reset (integral) feedback
+Some pneumatic controllers come equipped with an option for external reset: a feature useful in
+control systems to avoid integral windup if and when the process stops responding to changes in
+controller output. Instead of receiving a pneumatic signal directly from the output line of the
+controller, the reset bellows receives its signal through another pneumatic line, connected to a
+location in the control system where the final effect of the output signal (m) is seen. If for some
+reason the final control element cannot achieve the state called for by the controller, the controller
+will sense this through the external reset signal, and will cease integration to avoid “wind-up.”

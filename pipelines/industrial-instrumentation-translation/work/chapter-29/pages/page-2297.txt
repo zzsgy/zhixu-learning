@@ -1,0 +1,41 @@
+2270                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.1      Basic feedback control principles
+Before we begin our discussion on process control, we must define a few key terms. First, we have
+what is known as the process: the physical system we wish to monitor and control. For the sake of
+illustration, consider a heat exchanger that uses high-temperature steam to transfer heat to a lower-
+temperature liquid. Heat exchangers are used frequently in the chemical industries to maintain the
+necessary temperature of a chemical solution, so the desired blending, separation, or reactions can
+occur. A very common design of heat exchanger is the “shell-and-tube” style, where a metal shell
+serves as a conduit for the chemical solution to flow through, while a network of smaller tubes runs
+through the interior of the shell, carrying steam or some other heat-transfer fluid. The hotter steam
+flowing through the tubes transfers heat energy to the cooler process fluid surrounding the tubes,
+inside the shell of the heat exchanger:
+
+
+                                           Steam in
+
+
+            Shell-and-Tube
+            heat exchanger
+                                                                Shell
+
+
+
+
+       Cool process                                                         Warm process
+         fluid in                                                             fluid out
+
+                                        Tube
+
+
+
+
+                                           Steam out
+
+    In this case, the process is the entire heating system, consisting of the fluid we wish to heat,
+the heat exchanger, and the steam delivering the required heat energy. In order to maintain steady
+control of the process fluid’s exiting temperature, we must find a way to measure it and represent
+that measurement in signal form so it may be interpreted by other instruments taking some form of
+control action. In instrumentation terms, the measuring device is known as a transmitter, because
+it transmits the process measurement in the form of a signal.

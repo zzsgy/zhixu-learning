@@ -1,0 +1,73 @@
+852                                          CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   This next photograph shows an example of a special-purpose HMI panel designed and built
+expressly to be used in industrial operating environments:
+
+
+
+
+   These HMI panels are really nothing more than “hardened” personal computers built ruggedly
+and in a compact format to facilitate their use in industrial environments. Most industrial HMI
+panels come equipped with touch-sensitive screens, allowing operators to press their fingertips on
+displayed objects to change screens, view details on portions of the process, etc.
+
+                                                        HMI reads from PLC
+
+                       Network cable
+                                                        HMI writes to PLC
+                                                                                           HMI
+                     PLC
+                           Processor   Input       Output         Input
+             Power                     0       4    0       4
+             supply                    1
+                                       2
+                                       3
+                                               5
+                                               6
+                                               7
+                                                    1
+                                                    2
+                                                    3
+                                                            5
+                                                            6
+                                                            7
+                                                                               Push
+                                                                                to
+                                                                                          Push
+                                                                                           to
+                                                                   Analog      Start      Stop
+
+                                       IN0          VDC           IN 0+                              Motor speed
+
+                                       IN1         OUT0           IN 0-
+
+                                       IN2         OUT1
+                                                                ANL COM                              74.8%
+                                                                  IN 1+
+                                       IN3         OUT2           IN 1-
+                                                                ANL COM
+                                       IN4         OUT3
+                                                                  IN 2+
+                                       IN5         OUT4           IN 2-        Disable   Enable
+              L1                       IN6         OUT5         ANL COM
+
+                                       IN7         OUT6           IN 3+
+              L2/N                                                IN 3-
+                                       COM         OUT7         ANL COM
+              Gnd                      COM          COM
+
+
+                                                                             Inputs
+                                                                                              To analog sensors
+                                                                             Outputs
+                                                                                              To on/off control elements
+                                                                             Inputs
+                                                                                              To switches
+
+
+    Technicians and/or engineers program HMI displays to read and write data via a digital network
+to one or more PLCs. Graphical objects arrayed on the display screen of an HMI often mimic
+real-world indicators and switches, in order to provide a familiar interface for operations personnel.
+A “pushbutton” object on the face of an HMI panel, for example, would be configured to write one
+bit of data to the PLC, in a manner similar to a real-world switch writing one bit of data to the
+PLC’s input register.

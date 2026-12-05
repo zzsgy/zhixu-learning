@@ -1,0 +1,40 @@
+2404                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+   Once you have all components connected, you should check to see that everything works:
+   • Set power supply to 1, 3, and then 5 volts DC. The controller’s PV display should read 0%,
+     50%, and 100%, respectively. The PV display should follow closely to the power supply voltage
+     signal over time. If the display seems to “lag” behind the power supply adjustment, then it
+     means the controller has damping configured for the input signal. You should keep the damping
+     set to the minimum possible value, so the controller is as responsive as it can be.
+   • Put the controller in manual mode and set the output to 0%, 50%, and then 100%. The
+     milliammeter should register 4 mA, 12 mA, and 20 mA, respectively.
+    After checking these basic functions, you may proceed to do the following experiments. For each
+experiment, I recommend setting the PV input signal to 3 volts DC (50%), and manually setting
+the output to 50% (12 mA on the milliammeter). When you are ready to test the P,I,D responses
+of the controller, place the controller into automatic mode and then observe the results.
+
+29.16.1     Proportional-only control action
+  1. Set the controller PV input to 50% (3 volts) and the output value to 50% in manual mode.
+  2. Configure the controller for reverse action (this is typically the default setting).
+  3. Configure the PID settings for proportional action only. This may be done by setting the gain
+     equal to 1 (P.B. = 100%), the integral setting to zero repeats per minute (maximum minutes
+     per repeat), and the derivative setting to zero minutes. Some controllers have the ability to
+     switch to a “proportional-only” algorithm – if your controller has that ability, this is the best
+     way to get set up for this exercise.
+  4. Switch the controller mode to “automatic.”
+  5. Adjust the PV signal to 75% (4 volts) and observe the output. How far does the output
+     signal move from its starting value of 50%? How does the magnitude of this step relate to the
+     magnitude of the PV step? Does the output signal drift or does it remain the same when you
+     stop changing the PV signal?
+  6. Adjust the PV signal to 25% (2 volts) and observe the output. How far does the output
+     signal move from its starting value of 50%? How does the magnitude of this step relate to the
+     magnitude of the PV step? Does the output signal drift or does it remain the same when you
+     stop changing the PV signal?
+  7. Change the controller’s gain setting to some different value and repeat the previous two steps.
+     How does the output step magnitude relate to the input step-changes in each case? Do you
+     see the relationship between controller gain and how the output responds to changes in the
+     input?
+  8. Smoothly vary the input signal back and forth between 0% and 100% (1 and 5 volts). How does
+     the output respond when you do this? Try changing the gain setting again and re-checking.
+  9. Switch the controller’s action from reverse to direct, then repeat the previous step. How does
+     the output respond now?

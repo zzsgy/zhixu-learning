@@ -1,0 +1,44 @@
+23.3. CHROMATOGRAPHY                                                                               1797
+
+all non-carrier substances equally. In fact, the opposite is almost always true: each detector type
+responds differently to different chemical compounds, which means the accumulated area underneath
+a peak on a chromatogram is not a pure representation of species mass, but rather it is a product
+of species mass and detector sensitivity to that species.
+    A flame ionization detector (FID), for example, responds more strongly to a given mass flow rate
+of butane (C4 H10 ) than it does for the same mass flow rate of methane (CH4 ), due to the greater
+carbon-per-mass ratio of butane. This means the “raw” chromatogram will reveal a peak of greater
+area for butane than it will for the same mass concentration of methane, simply because the detector
+is naturally more sensitive to the former compound than to the latter compound.
+    Thermal conductivity detectors (TCD) are not immune to this problem either. TCDs exhibit
+varying responses to species having different specific heat and thermal conductivity coefficients. That
+is to say, a given mass flow rate of butane through a TCD will yield a different level of response than
+the same mass flow rate of methane, simply because these two compounds exhibit different thermal
+properties.
+    The inconsistent response of a chromatograph detector to different sampled species is not as
+troubling a problem as one might think, though. Since chromatographs operate on the principle of
+separating each species from the other over time, the chromatograph’s control computer is “aware”
+of which chemical species is passing through the detector at any given time. This fact allows us
+to program the computer with a set of pre-determined “response factors” describing how sensitive
+the detector is known to be for each species, allowing the computer to scale its interpretation of
+the detector’s signal during each time period when a known species exits the column. Thus, the
+chromatograph is able to calculate true mass concentration values based on measured peak areas
+and pre-programmed response factors.
+    For example, knowing that a flame ionization detector (FID) is more sensitive to butane than it
+is to methane means the response factor for butane must be programmed such that it “scales down”
+the calculated mass based on the detector’s raw signal during the time butane is expected to pass
+through it. In other words, the chromatograph’s computer “shifts gears” for each species exiting the
+column, during those times each expected species exits the column.
+    These detector response factors are determined by passing a mixture of known species proportions
+(a “calibration gas” sample) through the chromatograph, while programming the chromatograph
+computer with the known concentrations of this calibration gas. As the chromatograph separates
+and measures each compound, it records the detector response to each one, calculating response
+factors to accurately equate detector response to the known concentrations in the calibration gas
+(usually scaled in percent or parts-per-million). From then on, it will apply these “response factor”
+values to the raw detector signal, converting the detector’s signal levels into equivalent concentration
+units.
+    Most industrial process chromatographs come equipped with self-calibration ability, whereby
+calibration gas bottles stand connected to solenoid valves so that calibration gas may be directed
+to the analyzer on a pre-programmed schedule, with the chromatograph’s microprocessor controller
+managing these calibration cycles all on its own. This allows for frequent re-calibration of the
+chromatograph, to maintain its measurement accuracy over time with limited technician labor or
+oversight.

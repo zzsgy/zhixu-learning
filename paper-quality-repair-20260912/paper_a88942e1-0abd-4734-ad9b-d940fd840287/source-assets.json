@@ -1,0 +1,257 @@
+{
+  "formulas": [
+    {
+      "value": "\\[O=E\\times T\\times Q,\\]",
+      "context": "he accuracy, while minimizing the computational complexity.</p>\n\n<p>For all the following models, the training complexity is proportional to</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[O=E\\times T\\times Q,\\]</td>\n<td></td>\n<td rowspan=\"1\">(1)</td></tr></tbody>\n</table>\n<p>where \\(E\\) is number of the training epochs, \\(T\\) is the number of the words in the training set and \\(Q\\) is de"
+    },
+    {
+      "value": "\\(E\\)",
+      "context": ", the training complexity is proportional to</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[O=E\\times T\\times Q,\\]</td>\n<td></td>\n<td rowspan=\"1\">(1)</td></tr></tbody>\n</table>\n<p>where \\(E\\) is number of the training epochs, \\(T\\) is the number of the words in the training set and \\(Q\\) is defined further for each model architecture. Common choice is \\(E=3-50\\) and \\("
+    },
+    {
+      "value": "\\(T\\)",
+      "context": "l to</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[O=E\\times T\\times Q,\\]</td>\n<td></td>\n<td rowspan=\"1\">(1)</td></tr></tbody>\n</table>\n<p>where \\(E\\) is number of the training epochs, \\(T\\) is the number of the words in the training set and \\(Q\\) is defined further for each model architecture. Common choice is \\(E=3-50\\) and \\(T\\) up to one billion.\nAll models are tr"
+    },
+    {
+      "value": "\\(Q\\)",
+      "context": "\\times Q,\\]</td>\n<td></td>\n<td rowspan=\"1\">(1)</td></tr></tbody>\n</table>\n<p>where \\(E\\) is number of the training epochs, \\(T\\) is the number of the words in the training set and \\(Q\\) is defined further for each model architecture. Common choice is \\(E=3-50\\) and \\(T\\) up to one billion.\nAll models are trained using stochastic gradient descent and backpropagati"
+    },
+    {
+      "value": "\\(E=3-50\\)",
+      "context": "e>\n<p>where \\(E\\) is number of the training epochs, \\(T\\) is the number of the words in the training set and \\(Q\\) is defined further for each model architecture. Common choice is \\(E=3-50\\) and \\(T\\) up to one billion.\nAll models are trained using stochastic gradient descent and backpropagation&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https:/"
+    },
+    {
+      "value": "\\(T\\)",
+      "context": "\\) is number of the training epochs, \\(T\\) is the number of the words in the training set and \\(Q\\) is defined further for each model architecture. Common choice is \\(E=3-50\\) and \\(T\\) up to one billion.\nAll models are trained using stochastic gradient descent and backpropagation&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": "pener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib1\">1</a>]. It consists of input, projection, hidden and output layers. At the input layer, \\(N\\) previous words are encoded\nusing 1-of-\\(V\\) coding, where \\(V\\) is size of the vocabulary. The input layer is then projected to a projection layer \\(P\\) that has dimensionality \\("
+    },
+    {
+      "value": "\\(V\\)",
+      "context": "ref=\"https://arxiv.org/html/1301.3781#bib.bib1\">1</a>]. It consists of input, projection, hidden and output layers. At the input layer, \\(N\\) previous words are encoded\nusing 1-of-\\(V\\) coding, where \\(V\\) is size of the vocabulary. The input layer is then projected to a projection layer \\(P\\) that has dimensionality \\(N\\times D\\), using a shared projection matri"
+    },
+    {
+      "value": "\\(V\\)",
+      "context": "rg/html/1301.3781#bib.bib1\">1</a>]. It consists of input, projection, hidden and output layers. At the input layer, \\(N\\) previous words are encoded\nusing 1-of-\\(V\\) coding, where \\(V\\) is size of the vocabulary. The input layer is then projected to a projection layer \\(P\\) that has dimensionality \\(N\\times D\\), using a shared projection matrix. As only \\(N\\) inp"
+    },
+    {
+      "value": "\\(P\\)",
+      "context": "ayers. At the input layer, \\(N\\) previous words are encoded\nusing 1-of-\\(V\\) coding, where \\(V\\) is size of the vocabulary. The input layer is then projected to a projection layer \\(P\\) that has dimensionality \\(N\\times D\\), using a shared projection matrix. As only \\(N\\) inputs are\nactive at any given time, composition of the projection layer is a relatively che"
+    },
+    {
+      "value": "\\(N\\times D\\)",
+      "context": "\\) previous words are encoded\nusing 1-of-\\(V\\) coding, where \\(V\\) is size of the vocabulary. The input layer is then projected to a projection layer \\(P\\) that has dimensionality \\(N\\times D\\), using a shared projection matrix. As only \\(N\\) inputs are\nactive at any given time, composition of the projection layer is a relatively cheap operation.</p>\n\n<p>The NNLM archite"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": "ere \\(V\\) is size of the vocabulary. The input layer is then projected to a projection layer \\(P\\) that has dimensionality \\(N\\times D\\), using a shared projection matrix. As only \\(N\\) inputs are\nactive at any given time, composition of the projection layer is a relatively cheap operation.</p>\n\n<p>The NNLM architecture becomes complex for computation between the"
+    },
+    {
+      "value": "\\(N=10\\)",
+      "context": "ion.</p>\n\n<p>The NNLM architecture becomes complex for computation between the projection and the hidden layer, as values in the projection layer are dense.\nFor a common choice of \\(N=10\\), the size of the projection layer (\\(P\\)) might be 500 to 2000, while the hidden layer size \\(H\\) is typically 500 to 1000 units. Moreover, the hidden layer is used to compute pro"
+    },
+    {
+      "value": "\\(P\\)",
+      "context": "omplex for computation between the projection and the hidden layer, as values in the projection layer are dense.\nFor a common choice of \\(N=10\\), the size of the projection layer (\\(P\\)) might be 500 to 2000, while the hidden layer size \\(H\\) is typically 500 to 1000 units. Moreover, the hidden layer is used to compute probability\ndistribution over all the words "
+    },
+    {
+      "value": "\\(H\\)",
+      "context": "den layer, as values in the projection layer are dense.\nFor a common choice of \\(N=10\\), the size of the projection layer (\\(P\\)) might be 500 to 2000, while the hidden layer size \\(H\\) is typically 500 to 1000 units. Moreover, the hidden layer is used to compute probability\ndistribution over all the words in the vocabulary, resulting in an output layer with dime"
+    },
+    {
+      "value": "\\(V\\)",
+      "context": "ly 500 to 1000 units. Moreover, the hidden layer is used to compute probability\ndistribution over all the words in the vocabulary, resulting in an output layer with dimensionality \\(V\\). Thus, the computational complexity per each training example is</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[Q=N\\times D+N\\times D\\times H+H\\times V,\\]</td>\n<td></td>\n<td rowspan=\"1\""
+    },
+    {
+      "value": "\\[Q=N\\times D+N\\times D\\times H+H\\times V,\\]",
+      "context": "s in the vocabulary, resulting in an output layer with dimensionality \\(V\\). Thus, the computational complexity per each training example is</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[Q=N\\times D+N\\times D\\times H+H\\times V,\\]</td>\n<td></td>\n<td rowspan=\"1\">(2)</td></tr></tbody>\n</table>\n<p>where the dominating term is \\(H\\times V\\). However, several practical solutions were proposed for avoiding it; ei"
+    },
+    {
+      "value": "\\(H\\times V\\)",
+      "context": "s</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[Q=N\\times D+N\\times D\\times H+H\\times V,\\]</td>\n<td></td>\n<td rowspan=\"1\">(2)</td></tr></tbody>\n</table>\n<p>where the dominating term is \\(H\\times V\\). However, several practical solutions were proposed for avoiding it; either using hierarchical versions of the softmax&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" "
+    },
+    {
+      "value": "\\(log_{2}(V)\\)",
+      "context": "=\"https://arxiv.org/html/1301.3781#bib.bib9\">9</a>]. With binary tree representations of the vocabulary, the number of output units that need to be evaluated\ncan go down to around \\(log_{2}(V)\\). Thus, most of the complexity is caused by the term \\(N\\times D\\times H\\).</p>\n\n<p>In our models, we use hierarchical softmax where the vocabulary is represented as a Huffman bina"
+    },
+    {
+      "value": "\\(N\\times D\\times H\\)",
+      "context": "ee representations of the vocabulary, the number of output units that need to be evaluated\ncan go down to around \\(log_{2}(V)\\). Thus, most of the complexity is caused by the term \\(N\\times D\\times H\\).</p>\n\n<p>In our models, we use hierarchical softmax where the vocabulary is represented as a Huffman binary tree.\nThis follows previous observations that the frequency of words wo"
+    },
+    {
+      "value": "\\(log_{2}(V)\\)",
+      "context": "\nHuffman trees assign short binary codes to frequent words, and this further reduces the number of output units that need to be evaluated: while balanced binary tree would require \\(log_{2}(V)\\)\noutputs to be evaluated, the Huffman tree based hierarchical softmax requires only about \\(log_{2}(Unigram\\_perplexity(V))\\). For example when the vocabulary size is one million w"
+    },
+    {
+      "value": "\\(log_{2}(Unigram\\_perplexity(V))\\)",
+      "context": "t units that need to be evaluated: while balanced binary tree would require \\(log_{2}(V)\\)\noutputs to be evaluated, the Huffman tree based hierarchical softmax requires only about \\(log_{2}(Unigram\\_perplexity(V))\\). For example when the vocabulary size is one million words, this results in about two times speedup in evaluation.\nWhile this is not crucial speedup for neural network LMs as the "
+    },
+    {
+      "value": "\\(N\\times D\\times H\\)",
+      "context": "ize is one million words, this results in about two times speedup in evaluation.\nWhile this is not crucial speedup for neural network LMs as the computational bottleneck is in the \\(N\\times D\\times H\\) term, we will later propose architectures that do not have hidden layers and thus depend\nheavily on the efficiency of the softmax normalization.</p>\n</section>\n<section>\n<h3>2.2 R"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": "ural network based language model has been proposed to overcome certain limitations of the feedforward NNLM, such as the need to specify the context length (the order of the model \\(N\\)), and because\ntheoretically RNNs can efficiently represent more complex patterns than the shallow neural networks&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href="
+    },
+    {
+      "value": "\\[Q=H\\times H+H\\times V,\\]",
+      "context": "e current input and the state of the hidden layer in the previous time step.</p>\n\n<p>The complexity per training example of the RNN model is</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[Q=H\\times H+H\\times V,\\]</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n<p>where the word representations \\(D\\) have the same dimensionality as the hidden layer \\(H\\). Again, the term \\(H\\t"
+    },
+    {
+      "value": "\\(D\\)",
+      "context": " the RNN model is</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[Q=H\\times H+H\\times V,\\]</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n<p>where the word representations \\(D\\) have the same dimensionality as the hidden layer \\(H\\). Again, the term \\(H\\times V\\) can be efficiently reduced to \\(H\\times log_{2}(V)\\) by using hierarchical softmax. Most of t"
+    },
+    {
+      "value": "\\(H\\)",
+      "context": "d>\\[Q=H\\times H+H\\times V,\\]</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n<p>where the word representations \\(D\\) have the same dimensionality as the hidden layer \\(H\\). Again, the term \\(H\\times V\\) can be efficiently reduced to \\(H\\times log_{2}(V)\\) by using hierarchical softmax. Most of the complexity\nthen comes from \\(H\\times H\\).</p>\n\n</sec"
+    },
+    {
+      "value": "\\(H\\times V\\)",
+      "context": " V,\\]</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n<p>where the word representations \\(D\\) have the same dimensionality as the hidden layer \\(H\\). Again, the term \\(H\\times V\\) can be efficiently reduced to \\(H\\times log_{2}(V)\\) by using hierarchical softmax. Most of the complexity\nthen comes from \\(H\\times H\\).</p>\n\n</section>\n<section>\n<h3>2.3 Paralle"
+    },
+    {
+      "value": "\\(H\\times log_{2}(V)\\)",
+      "context": "></tr></tbody>\n</table>\n<p>where the word representations \\(D\\) have the same dimensionality as the hidden layer \\(H\\). Again, the term \\(H\\times V\\) can be efficiently reduced to \\(H\\times log_{2}(V)\\) by using hierarchical softmax. Most of the complexity\nthen comes from \\(H\\times H\\).</p>\n\n</section>\n<section>\n<h3>2.3 Parallel Training of Neural Networks</h3>\n\n<p>To train model"
+    },
+    {
+      "value": "\\(H\\times H\\)",
+      "context": "as the hidden layer \\(H\\). Again, the term \\(H\\times V\\) can be efficiently reduced to \\(H\\times log_{2}(V)\\) by using hierarchical softmax. Most of the complexity\nthen comes from \\(H\\times H\\).</p>\n\n</section>\n<section>\n<h3>2.3 Parallel Training of Neural Networks</h3>\n\n<p>To train models on huge data sets, we have implemented\nseveral models on top of a large-scale dist"
+    },
+    {
+      "value": "\\[Q=N\\times D+D\\times log_{2}(V).\\]",
+      "context": "our history words at the input,\nwhere the training criterion is to correctly classify the current (middle) word. Training complexity is then</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[Q=N\\times D+D\\times log_{2}(V).\\]</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n</table>\n<p>We denote this model further as CBOW, as unlike standard bag-of-words model, it uses continuous distributed repres"
+    },
+    {
+      "value": "\\[Q=C\\times(D+D\\times log_{2}(V)),\\]",
+      "context": "nt words by sampling less from\nthose words in our training examples.</p>\n\n<p>The training complexity of this architecture is proportional to</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[Q=C\\times(D+D\\times log_{2}(V)),\\]</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>where \\(C\\) is the maximum distance of the words. Thus, if we choose \\(C=5\\), for each training word we will selec"
+    },
+    {
+      "value": "\\(C\\)",
+      "context": " architecture is proportional to</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[Q=C\\times(D+D\\times log_{2}(V)),\\]</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>where \\(C\\) is the maximum distance of the words. Thus, if we choose \\(C=5\\), for each training word we will select randomly a number \\(R\\) in range \\(&lt;1;C&gt;\\), and then use \\(R\\) words "
+    },
+    {
+      "value": "\\(C=5\\)",
+      "context": "/td>\n<td>\\[Q=C\\times(D+D\\times log_{2}(V)),\\]</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>where \\(C\\) is the maximum distance of the words. Thus, if we choose \\(C=5\\), for each training word we will select randomly a number \\(R\\) in range \\(&lt;1;C&gt;\\), and then use \\(R\\) words from history and \\(R\\) words\nfrom the future of the current word "
+    },
+    {
+      "value": "\\(R\\)",
+      "context": "rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>where \\(C\\) is the maximum distance of the words. Thus, if we choose \\(C=5\\), for each training word we will select randomly a number \\(R\\) in range \\(&lt;1;C&gt;\\), and then use \\(R\\) words from history and \\(R\\) words\nfrom the future of the current word as correct labels. This will require us to do \\(R\\times 2\\) wor"
+    },
+    {
+      "value": "\\(&lt;1;C&gt;\\)",
+      "context": "</td></tr></tbody>\n</table>\n<p>where \\(C\\) is the maximum distance of the words. Thus, if we choose \\(C=5\\), for each training word we will select randomly a number \\(R\\) in range \\(&lt;1;C&gt;\\), and then use \\(R\\) words from history and \\(R\\) words\nfrom the future of the current word as correct labels. This will require us to do \\(R\\times 2\\) word classifications, with t"
+    },
+    {
+      "value": "\\(R\\)",
+      "context": ">where \\(C\\) is the maximum distance of the words. Thus, if we choose \\(C=5\\), for each training word we will select randomly a number \\(R\\) in range \\(&lt;1;C&gt;\\), and then use \\(R\\) words from history and \\(R\\) words\nfrom the future of the current word as correct labels. This will require us to do \\(R\\times 2\\) word classifications, with the current word as i"
+    },
+    {
+      "value": "\\(R\\)",
+      "context": "istance of the words. Thus, if we choose \\(C=5\\), for each training word we will select randomly a number \\(R\\) in range \\(&lt;1;C&gt;\\), and then use \\(R\\) words from history and \\(R\\) words\nfrom the future of the current word as correct labels. This will require us to do \\(R\\times 2\\) word classifications, with the current word as input, and each of the \\(R+R\\)"
+    },
+    {
+      "value": "\\(R\\times 2\\)",
+      "context": "ly a number \\(R\\) in range \\(&lt;1;C&gt;\\), and then use \\(R\\) words from history and \\(R\\) words\nfrom the future of the current word as correct labels. This will require us to do \\(R\\times 2\\) word classifications, with the current word as input, and each of the \\(R+R\\) words as output.\nIn the following experiments, we use \\(C=10\\).</p>\n\n</section>\n</section>\n<section>\n"
+    },
+    {
+      "value": "\\(R+R\\)",
+      "context": "d \\(R\\) words\nfrom the future of the current word as correct labels. This will require us to do \\(R\\times 2\\) word classifications, with the current word as input, and each of the \\(R+R\\) words as output.\nIn the following experiments, we use \\(C=10\\).</p>\n\n</section>\n</section>\n<section>\n<h2>4 Results</h2>\n\n<p>To compare the quality of different versions of word ve"
+    },
+    {
+      "value": "\\(C=10\\)",
+      "context": "abels. This will require us to do \\(R\\times 2\\) word classifications, with the current word as input, and each of the \\(R+R\\) words as output.\nIn the following experiments, we use \\(C=10\\).</p>\n\n</section>\n</section>\n<section>\n<h2>4 Results</h2>\n\n<p>To compare the quality of different versions of word vectors, previous papers typically use a table showing example wo"
+    },
+    {
+      "value": "\\(X=vector(\"biggest\")-vector(\"big\")+vector(\"small\")\\)",
+      "context": " algebraic operations with the vector representation of words. To find a word that is similar to small in the same sense as biggest is similar to big, we can simply compute\nvector \\(X=vector(\"biggest\")-vector(\"big\")+vector(\"small\")\\). Then, we search in the vector space for the word closest to \\(X\\) measured by cosine distance, and use it as the answer to the question (we discard the input\nquestion words durin"
+    },
+    {
+      "value": "\\(X\\)",
+      "context": "sense as biggest is similar to big, we can simply compute\nvector \\(X=vector(\"biggest\")-vector(\"big\")+vector(\"small\")\\). Then, we search in the vector space for the word closest to \\(X\\) measured by cosine distance, and use it as the answer to the question (we discard the input\nquestion words during this search).\nWhen the word vectors are well trained, it is possi"
+    },
+    {
+      "value": "\\(smallest\\)",
+      "context": " it as the answer to the question (we discard the input\nquestion words during this search).\nWhen the word vectors are well trained, it is possible to find the correct answer (word \\(smallest\\)) using this method.</p>\n<p>Finally, we found that when we train high dimensional word vectors on a large amount of data, the resulting vectors can be used to answer very subtle se"
+    },
+    {
+      "value": "\\(640\\times 8\\)",
+      "context": "\" href=\"https://arxiv.org/html/1301.3781#bib.bib6\">6</a>], using a history of 8 previous words (thus, the NNLM has\nmore parameters than the RNNLM, as the projection layer has size \\(640\\times 8\\)).</p>\n<p>In Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#S4.T3\">3</a>, it can be seen that the word vectors from the RNN"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>In this paper, we try to maximize accuracy of these vector operations by\ndeveloping new model architectures that preserve the linear regularities among words. We design a new comprehensive test set for measuring both\nsyntactic and semantic regularities<sup>1</sup><sup>1</sup>\n              1\n              \n              \n            The test set is available at www.fit.vutbr.cz/~imikolov/rnnlm/word-test.v1.txt,\nand show that many such regularities can be learned\nwith high accuracy. Moreover, we discuss how training time and accuracy depends on the dimensionality of the word vectors and on the amount of the training data.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>In this paper, we try to maximize accuracy of these vector operations by\ndeveloping new model architectures that preserve the linear regularities among words. We design a new comprehensive test set for measuring both\nsyntactic and semantic regularities<sup>1</sup><sup>1</sup>\n              1\n              \n              \n            The test set is available at www.fit.vutbr.cz/~imikolov/rnnlm/word-test.v1.txt,\nand show that many such regularities can be learned\nwith high accuracy. Moreover, we discuss how training time and accuracy depends on the dimensionality of the word vectors and on the amount of the training data.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>It was later shown that the word vectors can be used to significantly improve and simplify many NLP applications&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib4\">4</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib5\">5</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib29\">29</a>]. Estimation of the word vectors itself was\nperformed using different model architectures and trained on various corpora&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib4\">4</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib29\">29</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib23\">23</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/130"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>It was later shown that the word vectors can be used to significantly improve and simplify many NLP applications&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib4\">4</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib5\">5</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib29\">29</a>]. Estimation of the word vectors itself was\nperformed using different model architectures and trained on various corpora&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib4\">4</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib29\">29</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib23\">23</a>, <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/130"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>First we compare different model architectures for deriving the word vectors using the same training data and using the same dimensionality of 640 of the word vectors.\nIn the further experiments, we use full set of questions in the new Semantic-Syntactic Word Relationship test set, i.e. unrestricted to the 30k vocabulary.\nWe also include results on a test set introduced in&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib20\">20</a>] that focuses on syntactic\nsimilarity between words<sup>3</sup><sup>3</sup>\n              3\n              \n              \n            We thank Geoff Zweig for providing us the test set..</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>First we compare different model architectures for deriving the word vectors using the same training data and using the same dimensionality of 640 of the word vectors.\nIn the further experiments, we use full set of questions in the new Semantic-Syntactic Word Relationship test set, i.e. unrestricted to the 30k vocabulary.\nWe also include results on a test set introduced in&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib20\">20</a>] that focuses on syntactic\nsimilarity between words<sup>3</sup><sup>3</sup>\n              3\n              \n              \n            We thank Geoff Zweig for providing us the test set..</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>After the initial version of this paper was written, we published\nsingle-machine multi-threaded C++ code for computing the word vectors,\nusing both the continuous bag-of-words and\nskip-gram architectures<sup>4</sup><sup>4</sup>\n            4\n            \n            \n          The code\nis available at https://code.google.com/p/word2vec/.\nThe training speed is significantly higher\nthan reported earlier in this paper, i.e. it is in the order of\nbillions of words per hour for typical\nhyperparameter choices. We also published more than 1.4 million\nvectors that represent named entities, trained on more than 100\nbillion words.\nSome of our follow-up work will be published in an upcoming NIPS 2013\npaper&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib21\">21</a>].</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>After the initial version of this paper was written, we published\nsingle-machine multi-threaded C++ code for computing the word vectors,\nusing both the continuous bag-of-words and\nskip-gram architectures<sup>4</sup><sup>4</sup>\n            4\n            \n            \n          The code\nis available at https://code.google.com/p/word2vec/.\nThe training speed is significantly higher\nthan reported earlier in this paper, i.e. it is in the order of\nbillions of words per hour for typical\nhyperparameter choices. We also published more than 1.4 million\nvectors that represent named entities, trained on more than 100\nbillion words.\nSome of our follow-up work will be published in an upcoming NIPS 2013\npaper&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1301.3781#bib.bib21\">21</a>].</p>"
+    }
+  ],
+  "headings": [
+    "1 Introduction",
+    "1.1 Goals of the Paper",
+    "1.2 Previous Work",
+    "2 Model Architectures",
+    "2.1 Feedforward Neural Net Language Model (NNLM)",
+    "2.2 Recurrent Neural Net Language Model (RNNLM)",
+    "2.3 Parallel Training of Neural Networks",
+    "3 New Log-linear Models",
+    "3.1 Continuous Bag-of-Words Model",
+    "3.2 Continuous Skip-gram Model",
+    "4 Results",
+    "4.1 Task Description",
+    "4.2 Maximization of Accuracy",
+    "4.3 Comparison of Model Architectures",
+    "4.4 Large Scale Parallel Training of Models",
+    "4.5 Microsoft Research Sentence Completion Challenge",
+    "5 Examples of the Learned Relationships",
+    "6 Conclusion",
+    "7 Follow-Up Work",
+    "References"
+  ],
+  "images": []
+}

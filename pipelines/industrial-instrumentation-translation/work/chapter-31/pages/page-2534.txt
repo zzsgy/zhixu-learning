@@ -1,0 +1,44 @@
+31.2. CASCADE CONTROL                                                                             2507
+
+   Thus, a cascade control system consists of two feedback control loops, one nested inside the other:
+
+
+                                               Cascade control system
+                               Primary                      Remote setpoint
+                               controller
+
+                                                         Secondary
+                                                         controller
+
+
+
+           Measuring               Measuring                                  Final control
+            device                  device                                       device
+
+
+
+
+                                                       The Process
+
+
+
+
+    A very common example of cascade control is a valve positioner, which receives a command
+signal from a regular process controller, and in turn works to ensure the valve stem position precisely
+matches that command signal. The control valve’s stem position is the process variable (PV) for the
+positioner, just as the command signal is the positioner’s setpoint (SP). Valve positioners therefore
+act as “slave” controllers to “master” process controllers controlling pressure, temperature, flow, or
+some other process variable.
+    The purpose of cascade control is to achieve greater stability of the primary process variable
+by regulating a secondary process variable in accordance with the needs of the first. An essential
+requirement of cascaded control is that the secondary process variable be faster-responding (i.e.
+shorter lag and dead times) than the primary process variable.
+    An analogy for understanding cascade control is that of delegation in a work environment. If a
+supervisor delegates some task to a subordinate, and that subordinate performs the task without
+further need of guidance or assistance from the supervisor, the supervisor’s job is made easier. The
+subordinate takes care of all the little details that would otherwise burden the supervisor if the
+supervisor had no one to delegate to. This analogy also makes it clear why the secondary process
+variable must be faster-responding than the primary process variable: the supervisor-subordinate
+management structure fails to work if the supervisor does not maintain focus on long-term goals
+(i.e. longer-term than the completion time of the tasks given to subordinates). If a supervisor
+focuses on achieving goals that are shorter-term than the time required for subordinates to complete

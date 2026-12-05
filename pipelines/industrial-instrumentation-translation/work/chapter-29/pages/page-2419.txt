@@ -1,0 +1,46 @@
+2392                                                          CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.15         Digital PID algorithms
+Instrument technicians should not have to concern themselves over the programming details internal
+to digital PID controllers. Ideally, a digital PID controller should simply perform the task of
+executing PID control with all the necessary features (setpoint tracking, output limiting, etc.)
+without the end-user having to know anything about those details. However, in my years of
+experience I have seen enough examples of poor PID implementation to warrant an explanatory
+section in this book, both so instrumentation professionals may recognize poor PID implementation
+when they see it, and also so those with the responsibility of designing PID algorithms may avoid
+some common mistakes.
+
+29.15.1       Introduction to pseudocode
+In order to show digital algorithms, I will use a form of notation called pseudocode: a text-
+based language instructing a digital computing device to implement step-by-step procedures.
+“Pseudocode” is written to be easily read and understood by human beings, yet similar enough
+in syntax and structure to real computer programming languages for a human programmer to be
+able to easily translate to a high-level programming language such as BASIC, C++, or Java. Since
+pseudocode is not a formal computer language, we may use it to very efficiently describe certain
+algorithms (procedures) without having to abide by strict “grammatical” rules as we would if writing
+in a formal language such as BASIC, C++, or Java.
+
+Program loops
+Each line of text in the following listing represents a command for the digital computer to follow,
+one by one, in order from top to bottom. The LOOP and ENDLOOP markers represent the boundaries
+of a program loop, where the same set of encapsulated commands are executed over and over again
+in cyclic fashion:
+
+    Pseudocode listing 47
+LOOP
+  PRINT ” H e l l o World ! ” // This l i n e p r i n t s t e x t t o t h e s c r e e n
+  OUTPUT a u d i b l e beep on t h e s p e a k e r // This l i n e b e e p s t h e s p e a k e r
+ENDLOOP
+
+
+   In this particular case, the result of this program’s execution is a continuous printing of the words
+“Hello World!” to the computer’s display with a single “beep” tone accompanying each printed line.
+The words following a double-slash (//) are called comments, and exist only to provide explanatory
+text for the human reader, not the computer. Admittedly, this example program would be both
+impractical and annoying to actually run in a computer, but it does serve to illustrate the basic
+concept of a program “loop” shown in pseudocode.
+   47 I have used a typesetting convention to help make my pseudocode easier for human beings to read: all formal
+
+commands appear in bold-faced blue type, while all comments appear in italicized red type. All other text appears as
+normal-faced black type. One should remember that the computer running any program cares not for how the text
+is typeset: all it cares is that the commands are properly used (i.e. no “grammatical” or “syntactical” errors).

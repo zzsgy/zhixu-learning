@@ -1,0 +1,38 @@
+2520                                      CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+and to a multiplying relay that multiplies this signal by a constant value (k) before passing it on
+to the steam flow controller as a setpoint. This k value sets the ratio of steam flow to methane
+flow. Although this might appear to be a cascade control system at first glance, it is actually quite
+different. In a cascade system, the output of one controller becomes the setpoint for another. Here
+in a ratio control system, the process variable of one controller becomes the setpoint for another,
+such that two process variables remain in constant proportion (ratio) to one another.
+    If the two flow transmitters are compensated to measure mass flow, the ideal value of k should be
+set such that two molecules of steam vapor (H2 O) enter the reforming furnace for every one molecule
+of methane (CH4 ). With a 2-to-1 molecular ratio of steam to methane (2 moles of steam per one
+mole of methane), this equates to a 9-to-4 mass flow ratio once the formula weights of steam and
+methane are calculated6 . Thus, if the methane and gas flowmeters are calibrated for equal mass flow
+ranges, the ideal value for k should be 94 , or 2.25. Alternatively, the flow transmitter calibrations
+could be set in such a way that the ideal ratio is intrinsic to those transmitters’ ranges (i.e. the
+methane flow transmitter has 2.25 times the mass flow range of the steam flow transmitter), with k
+set to an ideal value of 1. This way a 9:4 ratio of methane mass flow to steam mass flow will result
+in equal percentage output values from both flow transmitters. In practice, the value for k is set a
+bit higher than ideal, in order to ensure just a little excess steam to guard against coking inside the
+reaction heater tubes7 .
+
+
+
+
+   6 Steam has a formula weight of 18 amu per molecule, with two hydrogen atoms (1 amu each) and one oxygen atom
+
+(16 amu). Methane has a formula weight of 16 amu per molecule, with one carbon atom (12 amu) and four hydrogen
+atoms (1 amu each). If we wish to have a molecular ratio of 2:1, steam-to-methane, this makes a formula weight ratio
+of 36:16, or 9:4.
+   7 It is quite common for industrial control systems to operate at ratios a little bit “skewed” from what is
+
+stoichiometrically ideal due to imperfect reaction efficiencies. Given the fact that no chemical reaction ever goes
+to 100% completion, a decision must be made as to which form of incompleteness is worse. In a steam-hydrocarbon
+reforming system, we must ask ourselves which is worse: excess (unreacted) steam at the outlet, or excess (unreacted)
+hydrocarbon at the outlet. Excess hydrocarbon content will “coke” the catalyst and heater tubes, which is very bad
+for the process over time. Excess steam merely results in a bit more operating energy loss, with no degradation to
+equipment life. The choice, then, is clear: it is better to operate this process “hydrocarbon-lean” (more steam than
+ideal) than “hydrocarbon-rich” (less steam than ideal).

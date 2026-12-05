@@ -1,0 +1,48 @@
+29.15. DIGITAL PID ALGORITHMS                                                                             2401
+
+   Next, we will examine a simple pseudocode program for implementing the proportional-only
+equation in its “velocity” form:
+
+    Pseudocode listing for a “velocity algorithm” proportional-only controller
+DECLARE PV, SP , and Out t o be f l o a t i n g −p o i n t v a r i a b l e s
+DECLARE K p , Error , and l a s t E r r o r t o be f l o a t i n g −p o i n t v a r i a b l e s
+DECLARE Action , and Mode t o be b o o l e a n v a r i a b l e s
+
+LOOP
+  SET PV = a n a l o g i n p u t c h a n n e l N // Update PV
+  SET K p = o p e r a t o r i n p u t c h a n n e l G a i n // From o p e r a t o r i n t e r f a c e
+  SET l a s t E r r o r = E r r o r
+
+   IF Action = 1 THEN
+     SET E r r o r = SP − PV                // C a l c u l a t e e r r o r assuming r e v e r s e a c t i o n
+   ELSE THEN
+     SET E r r o r = PV − SP                // C a l c u l a t e e r r o r assuming d i r e c t a c t i o n
+   ENDIF
+
+  IF Mode = 1 THEN                 // Automatic mode ( i f Mode = 1)
+    SET Out = Out + ( K p ∗ ( E r r o r − l a s t E r r o r ) )
+    SET SP = o p e r a t o r i n p u t c h a n n e l S P    // From o p e r a t o r i n t e r f a c e
+  ELSE THEN                        // Manual mode ( i f Mode = 0)
+    SET Out = o p e r a t o r i n p u t c h a n n e l O u t // From o p e r a t o r i n t e r f a c e
+    SET SP = PV       // S e t p o i n t t r a c k i n g
+  ENDIF
+ENDLOOP
+
+
+    The code for the velocity algorithm is mostly identical to the code for the position algorithm,
+with just a few minor changes. The first difference we encounter in reading the code from top to
+bottom is that we calculate a new variable called “last Error” immediately prior to calculating a
+new value for Error. The reason for doing this is to provide a way to calculate the differential change
+in error (de) from scan to scan of the program. The variable “last Error” remembers the value of
+Error during the previous scan of the program. Thus, the expression “Error − last Error” is equal
+to the amount the error has changed from last scan to the present scan.
+    When the time comes to calculate the output value in automatic mode, we see the SET command
+calculating the change in output (K p multiplied by the change in error), then adding this change
+in output to the existing output value to calculate a new output value. This is how the program
+translates calculated output increments into an actual output value to drive a final control element.
+The mathematical expression “K p * (Error − last Error)” defines the incremental change in output
+value, and this increment is then added to the current output value to generate a new output value.
+
+   From a human operator’s point of view, the position algorithm and the velocity algorithm are
+identical with one exception: how each controller reacts to a sudden change in gain (K p). To
+understand this difference, let us perform a “thought experiment” where we imagine a condition of

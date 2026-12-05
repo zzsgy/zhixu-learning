@@ -1,0 +1,39 @@
+834                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+12.4.4     Data comparison instructions
+As we have seen with counter and timers, some PLC instructions generate digital values other than
+simple Boolean (on/off) signals. Counters have current value (CV) registers and timers have elapsed
+time (ET) registers, both of which are typically integer number values. Many other PLC instructions
+are designed to receive and manipulate non-Boolean values such as these to perform useful control
+functions.
+   The IEC 61131-3 standard specifies a variety of data comparison instructions for comparing two
+non-Boolean values, and generating Boolean outputs. The basic comparative operations of “less
+than” (<), “greater than” (>), “less than or equal to” (≤), “greater than or equal to” (≥), “equal
+to” (=), and “not equal to” (6=) may be found as a series of “box” instructions in the IEC standard:
+
+
+
+         EN         ENO                     EN         ENO                       EN         ENO
+
+               EQ                                 NE                                   GT
+        IN1               Q                 IN1              Q                   IN1              Q
+              IN1 = IN2                          IN1 ≠ IN2                            IN1 > IN2
+
+
+        IN2                                 IN2                                  IN2
+
+
+
+         EN         ENO                     EN         ENO                       EN         ENO
+
+               LT                                 GE                                   LE
+        IN1               Q                 IN1              Q                   IN1              Q
+              IN1 < IN2                          IN1 ≥ IN2                            IN1 ≤ IN2
+
+
+        IN2                                 IN2                                  IN2
+
+    The Q output for each instruction “box” activates whenever the evaluated comparison function
+is “true” and the enable input (EN) is active. If the enable input remains active but the comparison
+function is false, the Q output de-activates. If the enable input de-de-activates, the Q output retains
+its last state.

@@ -1,0 +1,71 @@
+29.4. PROPORTIONAL-ONLY CONTROL                                                                  2287
+
+    Due to the existence of these two completely opposite conventions for specifying proportional
+action, you may see the proportional term of the control equation written differently depending on
+whether the author assumes the use of gain or the use of proportional band:
+
+                                  Kp = gain            PB = proportional band
+                                                                   1
+                                       Kp e             PB e
+   Many modern digital electronic controllers allow the user to conveniently select the unit they
+wish to use for proportional action. However, even with this ability, anyone tasked with adjusting
+a controller’s “tuning” values may be required to translate between gain and proportional band,
+especially if certain values are documented in a way that does not match the unit configured for the
+controller.
+   When you communicate the proportional action setting of a process controller, you should always
+be careful to specify either “gain” or “proportional band” to avoid ambiguity. Never simply say
+something like, “The proportional setting is twenty,” for this could mean either:
+
+   • Proportional band = 20%; Gain = 5                    . . . or . . .
+   • Gain = 20; Proportional band = 5%
+
+   As you can see here, the real-life difference in controller response to an input disturbance (wave)
+depending on whether it has a proportional band of 20% or a gain of 20 is quite dramatic:
+                            100
+                            95
+                            90
+                            85                    PB = 20% (Gain = 5)
+                            80
+                            75
+                            70
+                                  PV     SP
+                            65
+                            60
+                            55
+                        %   50
+                             45
+                             40
+                            35
+                            30                Output
+                            25
+                            20
+                            15
+                            10
+                             5
+                             0
+
+                                                          Time
+                            100
+                            95
+                            90
+                            85                    Gain = 20 (PB = 5%)
+                            80
+                            75
+                            70
+                                  PV     SP
+                            65
+                            60
+                            55
+                        %   50
+                             45
+                             40                  Output
+                            35
+                            30
+                            25
+                            20
+                            15
+                            10
+                             5
+                             0
+
+                                                          Time

@@ -1,0 +1,50 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                         837
+
+12.4.5    Math instructions
+The IEC 61131-3 standard specifies several dedicated ladder instructions for performing arithmetic
+calculations. Some of them are shown here:
+
+               EN            ENO           EN             ENO         EN            ENO
+                    ADD                         SUB                        MOD
+               IN1           OUT           IN1            OUT         IN1           OUT
+                    IN1 + IN2                   IN1 - IN2                  IN1 % IN2
+
+
+               IN2                         IN2                        IN2
+
+
+
+               EN            ENO           EN             ENO         EN            ENO
+                    MUL                          DIV                    EXPT
+               IN1           OUT           IN1            OUT         IN1           OUT
+                    IN1 * IN2                   IN1 ÷ IN2                    IN1IN2
+
+
+
+
+               IN2                         IN2                        IN2
+
+
+
+               EN            ENO           EN             ENO         EN            ENO
+                    SIN                         COS                        TAN
+                    sin (IN)                    cos (IN)                    tan (IN)
+               IN            OUT           IN             OUT         IN            OUT
+
+
+
+               EN            ENO           EN             ENO         EN            ENO
+                     LN                         LOG                        EXP
+                     ln (IN)                     log (IN)                     eIN
+               IN            OUT           IN             OUT         IN            OUT
+
+
+
+               EN            ENO           EN             ENO
+                 SQRT                           ABS
+                        IN                         |IN|
+               IN            OUT           IN             OUT
+
+    As with the data comparison instructions, each of these math instructions must be enabled by
+an “energized” signal to the enable (EN) input. Input and output values are linked to each math
+instruction by tag name.

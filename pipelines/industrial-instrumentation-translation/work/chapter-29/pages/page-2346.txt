@@ -1,0 +1,38 @@
+29.10. DIFFERENT PID EQUATIONS                                                                                 2319
+
+29.10.1       Parallel PID equation
+The equation used to describe PID control so far in this chapter is the simplest form, sometimes
+called the parallel equation, because each action (P, I, and D) occurs in separate terms of the
+equation, with the combined effect being a simple sum:
+                            1            de
+                              Z
+               m = Kp e +       e dt + τd + b             Parallel PID equation
+                           τi            dt
+    In the parallel equation, each action parameter (Kp , τi , τd ) is independent of the others. At first,
+this may seem to be an advantage, for it means each adjustment made to the controller should only
+affect one aspect of its action. However, there are times when it is better to have the gain parameter
+affect all three control actions (P, I, and D)15 .
+    We may show the independence of the three actions mathematically, by breaking the equation
+up into three different parts, each one describing its contribution to the output (∆m):
+
+                                   ∆m = Kp ∆e               Proportional action
+
+                                            1
+                                                 Z
+                                    ∆m =             e dt      Integral action
+                                            τi
+                                           de
+                                     ∆m = τd        Derivative action
+                                           dt
+   As you can see, the three portions of this PID equation are completely separate, with each tuning
+parameter (Kp , τi , and τd ) acting independently within its own term of the equation.
+
+
+
+
+   15 An example of a case where it is better for gain (K ) to influence all three control modes is when a technician
+                                                         p
+re-ranges a transmitter to have a larger or smaller span than before, and must re-tune the controller to maintain the
+same loop gain as before. If the controller’s PID equation takes the parallel form, the technician must adjust the P,
+I, and D tuning parameters proportionately. If the controller’s PID equation uses Kp as a factor in all three modes,
+the technician need only adjust Kp to re-stabilize the loop.

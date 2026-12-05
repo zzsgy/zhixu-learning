@@ -1,0 +1,52 @@
+29.11. PNEUMATIC PID CONTROLLERS                                                                        2329
+
+29.11.3      Derivative control action
+Derivative (rate) control action is relatively easy to add to this pneumatic controller mechanism. All
+we need to do is place a restrictor valve between the nozzle tube and the output feedback bellows,
+causing the bellows to delay filling or emptying its air pressure over time:
+
+
+                                             Pneumatic proportional
+                                                 controller
+
+
+                                   Baffle
+
+                       Nozzle
+                                                                           Lever
+
+                                                                           Fulcrum
+
+                                                                 Spring
+                                                             (pulls down on lever)
+
+
+                         Output
+                         adjust                                   Setpoint adjust
+                                                   Bias adjust
+                                                                                     Process variable
+    Balance                                                                              signal
+                                            Derivative                                 (3-15 PSI)
+    indicator                                adjust
+
+
+
+                                Air supply
+             Auto    Manual
+
+
+                              Transfer valve
+
+                Output
+
+    If any sudden change occurs in PV or SP, the output pressure will saturate before the output
+bellows has the opportunity to equalize in pressure with the output signal tube. Thus, the output
+pressure “spikes” with any sudden “step change” in input: exactly what we would expect with
+derivative control action.
+    If either the PV or the SP ramps over time, the output signal will ramp in direct proportion
+(proportional action), but there will also be an added offset of pressure at the output signal in order
+to keep air flowing either in or out of the output bellows at a constant rate to generate the force
+necessary to balance the changing input signal. Thus, derivative action causes the output pressure
+to shift either up or down (depending on the direction of input change) more than it would with
+just proportional action alone in response to a ramping input: exactly what we would expect from
+a controller with both proportional and derivative control actions.

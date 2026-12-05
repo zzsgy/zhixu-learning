@@ -1,0 +1,2423 @@
+=== SOURCE_PDF_PAGE 854 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                           827
+
+
+
+    One solution to this problem is to use an up/down counter, capable of both incrementing
+
+(counting up) and decrementing (counting down), and equip this counter with two light-beam sensors
+
+capable of determining direction of travel. If two light beams are oriented parallel to each other,
+
+closer than the width of the narrowest object passing along the conveyor belt, we will have enough
+
+information to determine direction of object travel:
+
+
+
+
+
+                              Reverse
+
+                               travel
+
+         Sources         (B breaks before A)            Sensors
+
+
+
+                                                             A
+
+
+
+                                                             B
+
+
+
+                                                         Forward travel timing
+
+
+
+                                                         A
+
+
+
+                                                         B
+
+                                                                 Time
+
+                                 Forward
+
+                                  travel                 Reverse travel timing
+
+                               (A breaks before B)
+
+
+
+                                                         A
+
+
+
+                                                         B
+
+                                                                 Time
+
+
+
+   This is called quadrature signal timing, because the two pulse waveforms are approximately 90o
+
+(one-quarter of a period) apart in phase. We can use these two phase-shifted signals to increment or
+
+decrement an up/down counter instruction, depending on which pulse leads and which pulse lags.
+
+=== SOURCE_PDF_PAGE 855 ===
+828                                      CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   A Ladder Diagram PLC program designed to interpret the quadrature pulse signals is shown
+
+here, making use of negative-transition contacts as well as standard contacts:
+
+
+
+
+
+                 IN_sensor_A      IN_sensor_B
+
+
+
+                                        N                      CU
+
+                                                                   CTUD
+
+                 IN_sensor_B      IN_sensor_A                                     OUT_counts_reached
+
+
+
+                                        N                      CD           QU
+
+
+
+               IN_switch_reset
+
+
+
+                                                               R            QD
+
+
+
+
+
+
+
+                                                               LD
+
+
+
+
+
+
+
+                                                       25      PV           CV       0    parts_counted
+
+
+
+
+
+   The counter will increment (count up) when sensor B de-energizes only if sensor A is already in
+
+the de-energized state (i.e. light beam A breaks before B). The counter will decrement (count down)
+
+when sensor A de-energizes only if sensor B is already in the de-energized state (i.e. light beam B
+
+breaks before A).
+
+
+
+    Note that the up/down counter has both a “reset” (R) input and a “load” input (“LD”) to force
+
+the current value. Activating the reset input forces the counter’s current value (CV) to zero, just
+
+as we saw with the “up” counter instruction. Activating the load input forces the counter’s current
+
+value to the preset value (PV), just as we saw with the “down” counter instruction. In the case of
+
+an up/down counter, there are two Q outputs: a QU (output up) to indicate when the current value
+
+is equal to or greater than the preset value, and a QD (output down) to indicate when the current
+
+value is equal to or less than zero.
+
+    Note how the current value (CV) of each counter shown is associated with a tag name of its own,
+
+in this case parts counted. The integer number of a counter’s current value (CV) is a variable in
+
+the PLC’s memory just like boolean values such as IN sensor A and IN switch reset, and may be
+
+associated with a tag name or symbolic address just the same24 . This allows other instructions in a
+
+PLC program to read (and sometimes write!) values from and to that memory location.
+
+   24 This represents the IEC 61131-3 standard, where each variable within an instruction may be “connected” to
+
+
+
+its own arbitrary tag name. Other programming conventions may differ somewhat. The Allen-Bradley Logix5000
+
+series of controllers is one of those that differs, following a convention reminiscent of structure element addressing
+
+in the C programming language: each counter is given a tag name, and variables in each counter are addressed as
+
+elements within that structure. For example, a Logix5000 counter instruction might be named parts count, with
+
+the accumulated count value (equivalent to the IEC’s “current value”) addressed as parts count.ACC (each element
+
+within the counter specified as a suffix to the counter’s tag name).
+
+=== SOURCE_PDF_PAGE 856 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                            829
+
+
+
+12.4.3    Timers
+
+A timer is a PLC instruction measuring the amount of time elapsed following an event. Timer
+
+instructions come in two basic types: on-delay timers and off-delay timers. Both “on-delay” and
+
+“off-delay” timer instructions have single inputs triggering the timed function.
+
+    An “on-delay” timer activates an output only when the input has been active for a minimum
+
+amount of time. Take for instance this PLC program, designed to sound an audio alarm siren prior
+
+to starting a conveyor belt. To start the conveyor belt motor, the operator must press and hold
+
+the “Start” pushbutton for 10 seconds, during which time the siren sounds, warning people to clear
+
+away from the conveyor belt that is about to start. Only after this 10-second start delay does the
+
+motor actually start (and latch “on”):
+
+
+
+
+
+         Real-world I/O wiring
+
+                             Discrete input                       Discrete output
+
+             "Start" pushbutton  card                                  card Contactor coil
+
+                                       IN_switch_Start   OUT_contactor
+
+
+
+             "Stop" pushbutton                                                     Alarm siren
+
+
+
+                                       IN_switch_Stop         OUT_siren
+
+
+
+
+
+
+
+
+
+         PLC program
+
+
+
+                IN_switch_Start                                               Time_elapsed
+
+
+
+                                                         IN               Q
+
+                                                              TON
+
+                                                   10    PT           ET      0
+
+
+
+                                                                                  OUT_siren
+
+
+
+
+
+
+
+
+
+                  Time_elapsed    IN_switch_Stop                              OUT_contactor
+
+
+
+
+
+
+
+
+
+                OUT_contactor
+
+=== SOURCE_PDF_PAGE 857 ===
+830                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    Similar to an “up” counter, the on-delay timer’s elapsed time (ET) value increments once per
+
+second until the preset time (PT) is reached, at which time its output (Q) activates. In this program,
+
+the preset time value is 10 seconds, which means the Q output will not activate until the “Start”
+
+switch has been depressed for 10 seconds. The alarm siren output, which is not activated by the
+
+timer, energizes immediately when the “Start” pushbutton is pressed.
+
+    An important detail regarding this particular timer’s operation is that it be non-retentive. This
+
+means the timer instruction should not retain its elapsed time value when the input is de-activated.
+
+Instead, the elapsed time value should reset back to zero every time the input de-activates. This
+
+ensures the timer resets itself when the operator releases the “Start” pushbutton. A retentive on-
+
+delay timer, by contrast, maintains its elapsed time value even when the input is de-activated. This
+
+makes it useful for keeping “running total” times for some event.
+
+    Most PLCs provide retentive and non-retentive versions of on-delay timer instructions, such
+
+that the programmer may choose the proper form of on-delay timer for any particular application.
+
+The IEC 61131-3 programming standard, however, addresses the issue of retentive versus non-
+
+retentive timers a bit differently. According to the IEC 61131-3 standard, a timer instruction may
+
+be specified with an additional enable input (EN) that causes the timer instruction to behave non-
+
+retentively when activated, and retentively when de-activated. The general concept of the enable
+
+(EN) input is that the instruction behaves “normally” so long as the enable input is active (in this
+
+case, non-retentive timing action is considered “normal” according to the IEC 61131-3 standard),
+
+but the instruction “freezes” all execution whenever the enable input de-activates. This “freezing” of
+
+operation has the effect of retaining the current time (CT) value even if the input signal de-activates.
+
+=== SOURCE_PDF_PAGE 858 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                               831
+
+
+
+    For example, if we wished to add a retentive timer to our conveyor control system to record total
+
+run time for the conveyor motor, we could do so using an “enabled” IEC 61131-3 timer instruction
+
+like this:
+
+
+
+
+
+                    OUT_contactor                                                       timer_enabled
+
+
+
+                                                                 EN         ENO
+
+
+
+                    OUT_contactor
+
+                                                                      TON
+
+                                                                 IN             Q
+
+
+
+
+
+
+
+                                                                 PT            ET     run_time
+
+
+
+
+
+
+
+
+
+    When the motor’s contactor bit (OUT contactor) is active, the timer is enabled and allowed to
+
+time. However, when that bit de-activates (becomes “false”), the timer instruction as a whole is
+
+disabled, causing it to “freeze” and retain its current time (CT) value25 . This allows the motor to
+
+be started and stopped, with the timer maintaining a tally of total motor run time.
+
+    If we wished to give the operator the ability to manually reset the total run time value to zero,
+
+we could hard-wire an additional switch to the PLC’s discrete input card and add “reset” contacts
+
+to the program like this:
+
+
+
+
+
+                    OUT_contactor                                                       timer_enabled
+
+
+
+                                                                 EN         ENO
+
+
+
+                  IN_switch_Reset
+
+                                                                      TON
+
+                                                                 IN             Q
+
+
+
+                    OUT_contactor     IN_switch_Reset
+
+
+
+                                                                 PT            ET     run_time
+
+
+
+
+
+
+
+
+
+    Whenever the “Reset” switch is pressed, the timer is enabled (EN) but the timing input (IN) is
+
+disabled, forcing the timer to (non-retentively) reset its current time (CT) value to zero.
+
+
+
+  25 The “enable out” (ENO) signal on the timer instruction serves to indicate the instruction’s status: it activates
+
+
+
+when the enable input (EN) activates and de-activates when either the enable input de-activates or the instruction
+
+generates an error condition (as determined by the PLC manufacturer’s internal programming). The ENO output
+
+signal serves no useful purpose in this particular program, but it is available if there were any need for other rungs of
+
+the program to be “aware” of the run-time timer’s status.
+
+=== SOURCE_PDF_PAGE 859 ===
+832                                  CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+    The other major type of PLC timer instruction is the off-delay timer. This timer instruction
+
+differs from the on-delay type in that the timing function begins as soon as the instruction is de-
+
+activated, not when it is activated. An application for an off-delay timer is a cooling fan motor
+
+control for a large industrial engine. In this system, the PLC starts an electric cooling fan as soon as
+
+the engine is detected as rotating, and keeps that fan running for two minutes following the engine’s
+
+shut-down to dissipate residual heat:
+
+
+
+          Real-world I/O wiring
+
+                            Discrete input                           Discrete output
+
+                                card                                      card    Cooling fan
+
+                                                                                      contactor coil
+
+            Engine speed switch
+
+                                                     OUT_contactor_fan
+
+
+
+                                         IN_switch_enginespeed
+
+
+
+
+
+
+
+
+
+          PLC program
+
+
+
+                 IN_switch_enginespeed                                        OUT_contactor_fan
+
+
+
+                                                          IN              Q
+
+                                                               TOF
+
+                                                  120     PT             ET       0
+
+                                         (120 seconds = 2 minutes)
+
+
+
+
+
+
+
+
+
+    When the input (IN) to this timer instruction is activated, the output (Q) immediately activates
+
+(with no time delay at all) to turn on the cooling fan motor contactor. This provides the engine
+
+with cooling as soon as it begins to rotate (as detected by the speed switch connected to the PLC’s
+
+discrete input). When the engine stops rotating, the speed switch returns to its normally-open
+
+position, de-activating the timer’s input signal which starts the timing sequence. The Q output
+
+remains active while the timer counts from 0 seconds to 120 seconds. As soon as it reaches 120
+
+seconds, the output de-activates (shutting off the cooling fan motor) and the elapsed time value
+
+remains at 120 seconds until the input re-activates, at which time it resets back to zero.
+
+=== SOURCE_PDF_PAGE 860 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                              833
+
+
+
+    The following timing diagrams compare and contrast on-delay with off-delay timers:
+
+
+
+                                            On-delay timer (TON)
+
+
+
+                IN
+
+
+
+                                     on-delay
+
+                                       time
+
+               Q
+
+
+
+
+
+
+
+
+
+                                            Off-delay timer (TOF)
+
+
+
+                IN
+
+
+
+
+
+                                                                off-delay
+
+               Q                                                  time
+
+
+
+
+
+    While it is common to find on-delay PLC instructions offered in both retentive and non-retentive
+
+forms within the instruction sets of nearly every PLC manufacturer and model, it is almost unheard
+
+of to find retentive off-delay timer instructions. Typically, off-delay timers are non-retentive only26 .
+
+
+
+
+
+
+
+
+
+  26 The enable (EN) input signals specified in the IEC 61131-3 programming standard make retentive off-delay timers
+
+
+
+possible (by de-activating the enable input while maintaining the “IN” input in an inactive state), but bear in mind
+
+that most PLC implementations of timers do not have separate EN and IN inputs. This means (for most PLC timer
+
+instructions) the only input available to activate the timer is the “IN” input, in which case it is impossible to create
+
+a retentive off-delay timer (since such a timer’s elapsed time value would be immediately re-set to zero each time the
+
+input re-activates).
+
+=== SOURCE_PDF_PAGE 861 ===
+834                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+12.4.4     Data comparison instructions
+
+As we have seen with counter and timers, some PLC instructions generate digital values other than
+
+simple Boolean (on/off) signals. Counters have current value (CV) registers and timers have elapsed
+
+time (ET) registers, both of which are typically integer number values. Many other PLC instructions
+
+are designed to receive and manipulate non-Boolean values such as these to perform useful control
+
+functions.
+
+   The IEC 61131-3 standard specifies a variety of data comparison instructions for comparing two
+
+non-Boolean values, and generating Boolean outputs. The basic comparative operations of “less
+
+than” (<), “greater than” (>), “less than or equal to” (≤), “greater than or equal to” (≥), “equal
+
+to” (=), and “not equal to” (6=) may be found as a series of “box” instructions in the IEC standard:
+
+
+
+
+
+
+
+         EN         ENO                     EN         ENO                       EN         ENO
+
+
+
+               EQ                                 NE                                   GT
+
+        IN1               Q                 IN1              Q                   IN1              Q
+
+              IN1 = IN2                          IN1 ≠ IN2                            IN1 > IN2
+
+
+
+
+
+        IN2                                 IN2                                  IN2
+
+
+
+
+
+
+
+         EN         ENO                     EN         ENO                       EN         ENO
+
+
+
+               LT                                 GE                                   LE
+
+        IN1               Q                 IN1              Q                   IN1              Q
+
+              IN1 < IN2                          IN1 ≥ IN2                            IN1 ≤ IN2
+
+
+
+
+
+        IN2                                 IN2                                  IN2
+
+
+
+    The Q output for each instruction “box” activates whenever the evaluated comparison function
+
+is “true” and the enable input (EN) is active. If the enable input remains active but the comparison
+
+function is false, the Q output de-activates. If the enable input de-de-activates, the Q output retains
+
+its last state.
+
+=== SOURCE_PDF_PAGE 862 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                                         835
+
+
+
+   A practical application for a comparative function is something called alternating motor control,
+
+where the run-times of two redundant electric motors27 are monitored, with the PLC determining
+
+which motor to turn on next based on which motor has run the least:
+
+
+
+                           Real-world I/O wiring
+
+                                               Discrete input                     Discrete output
+
+                               "Start" pushbutton  card                                card     Motor "A"
+
+                                                                                                       contactor coil
+
+                                                         IN_switch_Start   OUT_motor_A
+
+
+
+                                                                                                         Motor "B"
+
+                               "Stop" pushbutton                                                       contactor coil
+
+                                                         IN_switch_Stop    OUT_motor_B
+
+
+
+
+
+
+
+
+
+                        PLC program
+
+
+
+                      IN_switch_Start     A_morethan_B    IN_switch_Stop                                        OUT_motor_A
+
+
+
+
+
+
+
+
+
+                      OUT_motor_A
+
+
+
+                                                                                  EN         ENO
+
+
+
+                                                                                       TON
+
+                                                                                  IN               Q
+
+
+
+
+
+
+
+                                                                                  PT               ET     Motor_A_runtime
+
+                                                                                                            0
+
+                      IN_switch_Start     A_morethan_B    IN_switch_Stop                                        OUT_motor_B
+
+
+
+
+
+
+
+
+
+                      OUT_motor_B
+
+
+
+                                                                                  EN         ENO
+
+
+
+                                                                                       TON
+
+                                                                                  IN               Q
+
+
+
+
+
+
+
+                                                                                  PT               ET     Motor_B_runtime
+
+                                                                                                            0
+
+                       OUT_motor_A         OUT_motor_B
+
+
+
+                                                                                  EN         ENO
+
+                                                                                         GT                  A_morethan_B
+
+
+
+                                                                Motor_A_runtime   IN1              Q
+
+                                                                           0
+
+                                                                                       IN1 > IN2
+
+
+
+
+
+                                                                Motor_B_runtime   IN2
+
+                                                                           0
+
+
+
+
+
+
+
+   In this program, two retentive on-delay timers keep track of each electric motor’s total run
+
+time, storing the run time values in two registers in the PLC’s memory: Motor A runtime and
+
+ 27 Perhaps two pumps performing the same pumping function, one serving as a backup to the other. Alternating
+
+
+
+motor control ensures the two motors’ run times are matched as closely as possible.
+
+=== SOURCE_PDF_PAGE 863 ===
+836                               CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+Motor B runtime. These two integer values are input to the “greater than” instruction box for
+
+comparison. If motor A has run longer than motor B, motor B will be the one enabled to start
+
+up next time the “start” switch is pressed. If motor A has run less time or the same amount of
+
+time as motor B (the scenario shown by the blue-highlighted status indications), motor A will be
+
+the one enabled to start. The two series-connected virtual contacts OUT motor A and OUT motor B
+
+ensure the comparison between motor run times is not made until both motors are stopped. If the
+
+comparison were continually made, a situation might arise where both motors would start if someone
+
+happened to press the Start pushbutton with one motor is already running.
+
+=== SOURCE_PDF_PAGE 864 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                         837
+
+
+
+12.4.5    Math instructions
+
+The IEC 61131-3 standard specifies several dedicated ladder instructions for performing arithmetic
+
+calculations. Some of them are shown here:
+
+
+
+               EN            ENO           EN             ENO         EN            ENO
+
+                    ADD                         SUB                        MOD
+
+               IN1           OUT           IN1            OUT         IN1           OUT
+
+                    IN1 + IN2                   IN1 - IN2                  IN1 % IN2
+
+
+
+
+
+               IN2                         IN2                        IN2
+
+
+
+
+
+
+
+               EN            ENO           EN             ENO         EN            ENO
+
+                    MUL                          DIV                    EXPT
+
+               IN1           OUT           IN1            OUT         IN1           OUT
+
+                    IN1 * IN2                   IN1 ÷ IN2                    IN1IN2
+
+
+
+
+
+
+
+
+
+               IN2                         IN2                        IN2
+
+
+
+
+
+
+
+               EN            ENO           EN             ENO         EN            ENO
+
+                    SIN                         COS                        TAN
+
+                    sin (IN)                    cos (IN)                    tan (IN)
+
+               IN            OUT           IN             OUT         IN            OUT
+
+
+
+
+
+
+
+               EN            ENO           EN             ENO         EN            ENO
+
+                     LN                         LOG                        EXP
+
+                     ln (IN)                     log (IN)                     eIN
+
+               IN            OUT           IN             OUT         IN            OUT
+
+
+
+
+
+
+
+               EN            ENO           EN             ENO
+
+                 SQRT                           ABS
+
+                        IN                         |IN|
+
+               IN            OUT           IN             OUT
+
+
+
+    As with the data comparison instructions, each of these math instructions must be enabled by
+
+an “energized” signal to the enable (EN) input. Input and output values are linked to each math
+
+instruction by tag name.
+
+=== SOURCE_PDF_PAGE 865 ===
+838                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   An example showing the use of such instructions is shown here, converting a temperature
+
+measurement in units of degrees Fahrenheit to units of degrees Celsius. In this particular case, the
+
+program inputs a temperature measurement of 138 o F and calculates the equivalent temperature of
+
+58.89 o C:
+
+
+
+
+
+        PLC program
+
+
+
+          Always_ON                                                              Always_ON
+
+
+
+
+
+
+
+
+
+          Always_ON
+
+
+
+
+
+
+
+
+
+          Always_ON
+
+
+
+                                                                EN          ENO
+
+                                                                   SUB
+
+                                                     IN_deg_F   IN1         OUT    X
+
+                                                        138                        106
+
+                                                                     IN1 - IN2
+
+
+
+
+
+                                                        32      IN2
+
+
+
+          Always_ON
+
+
+
+                                                                EN          ENO
+
+                                                                      DIV
+
+                                                           X    IN1         OUT    OUT_deg_C
+
+                                                       106                         58.89
+
+                                                                     IN1 ÷ IN2
+
+
+
+
+
+                                                        1.8     IN2
+
+
+
+
+
+
+
+   Note how two separate math instructions were required to perform this simple calculation, as
+
+well as a dedicated variable (X) used to store the intermediate calculation between the subtraction
+
+and the division “boxes.”
+
+
+
+   Although not specified in the IEC 61131-3 standard, many programmable logic controllers
+
+support Ladder Diagram math instructions allowing the direct entry of arbitrary equations. Rockwell
+
+=== SOURCE_PDF_PAGE 866 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                        839
+
+
+
+(Allen-Bradley) Logix5000 programming, for example, has the “Compute” (CPT) function, which
+
+allows any typed expression to be computed in a single instruction as opposed to using several
+
+dedicated math instructions such as “Add,” “Subtract,” etc. General-purpose math instructions
+
+dramatically shorten the length of a ladder program compared to the use of dedicated math
+
+instructions for any applications requiring non-trivial calculations.
+
+    For example, the same Fahrenheit-to-Celsius temperature conversion program implemented in
+
+Logix5000 programming only requires a single math instruction and no declarations of intermediate
+
+variables:
+
+
+
+
+
+       Rockwell Logix5000 PLC program
+
+
+
+          Always_ON                                                           Always_ON
+
+
+
+
+
+
+
+
+
+          Always_ON
+
+
+
+
+
+
+
+
+
+          Always_ON
+
+                                             Compute
+
+                                             Dest                          OUT_deg_C
+
+                                                                             58.89
+
+                                             Expression              (IN_deg_F - 32)/1.8
+
+=== SOURCE_PDF_PAGE 867 ===
+840                                     CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+12.4.6      Sequencers
+
+Many industrial processes require control actions to take place in certain, predefined sequences.
+
+Batch processes are perhaps the most striking example of this, where materials for making a batch
+
+must be loaded into the process vessels, parameters such as temperature and pressure controlled
+
+during the batch processing, and then discharge of the product monitored and controlled. Before the
+
+advent of reliable programmable logic devices, this form of sequenced control was usually managed
+
+by an electromechanical device known as a drum sequencer. This device worked on the principle of
+
+a rotating cylinder (drum) equipped with tabs to actuate switches as the drum rotated into certain
+
+positions. If the drum rotated at a constant speed (turned by a clock motor), those switches would
+
+actuate according to a timed schedule28 .
+
+    The following photograph shows a drum sequencer with 30 switches. Numbered tabs on the
+
+circumference of the drum mark the drum’s rotary position in one of 24 increments. With this
+
+number of switches and tabs, the drum can control up to thirty discrete (on/off) devices over a
+
+series of twenty-four sequenced steps:
+
+
+
+
+
+
+
+
+
+  28 The operation of the drum is not unlike that of an old player piano, where a strip of paper punched with holes
+
+
+
+caused hammers in the piano to automatically strike their respective strings as the strip was moved along at a set
+
+speed, thus playing a pre-programmed song.
+
+=== SOURCE_PDF_PAGE 868 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                                                                                                                                                                                                                                                                                                                                                                                                                          841
+
+
+
+   A typical application for a sequencer is to control a Clean In Place (CIP ) system for a food
+
+processing vessel, where a process vessel must undergo a cleaning cycle to purge it of any biological
+
+matter between food processing cycles. The steps required to clean the vessel are well-defined and
+
+must always occur in the same sequence in order to ensure hygienic conditions. An example timing
+
+chart is shown here:
+
+
+
+
+
+
+
+
+
+                                                                                                                                      Caustic wash and circulate (4 min)
+
+                             Pre-rinse pump-down (3 min)                                                  Caustic pump-down (2 min)                                        Wash at temp. (60 min @ 165 oF)   Wash return to tank (2 min)    Pre-rinse pump-down (2 min)                                                  Acid pump-down (2 min)
+
+                                                                                                                                                                                                                                                                                                                                                  Acid wash and circulate (4 min)   Wash at temp. (30 min @ 165 oF)   Wash return to tank (2 min)   Rinse pump-down (2 min)
+
+                                                           Pre-rinse (10 min)   Pre-rinse drain (2 min)                                                                                                                                                                   Pre-rinse (10 min)   Pre-rinse drain (2 min)
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Rinse (10 min)   Drain (3 min)
+
+
+
+
+
+             Supply pump
+
+
+
+
+
+             Return pump
+
+
+
+
+
+    Pre-rinse supply valve
+
+
+
+
+
+       Rinse supply valve
+
+
+
+
+
+      Caustic supply valve
+
+
+
+
+
+      Caustic return valve
+
+
+
+
+
+         Acid supply valve
+
+
+
+
+
+         Acid return valve
+
+
+
+
+
+               Drain valve
+
+
+
+
+
+                                                                                                                                                                                                                                           Time
+
+
+
+   In this example, there are nine discrete outputs – one for each of the nine final control elements
+
+(pumps and valves) – and seventeen steps to the sequence, each one of them timed. In this particular
+
+sequence, the only input is the discrete signal to commence the CIP cycle. From the initiation of the
+
+CIP to its conclusion two and a half hours (150 minutes) later, the sequencer simply steps through
+
+the programmed routine.
+
+=== SOURCE_PDF_PAGE 869 ===
+842                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   Another practical application for a sequencer is to implement a Burner Management System
+
+(BMS), also called a flame safety system. Here, the sequencer manages the safe start-up of a
+
+combustion burner: beginning by “purging” the combustion chamber with fresh air to sweep out
+
+any residual fuel vapors, waiting for the command to light the fire, energizing a spark ignition system
+
+on command, and then continuously monitoring for presence of good flame and proper fuel supply
+
+pressure once the burner is lit.
+
+
+
+    In a general sense, the operation of a drum sequencer is that of a state machine: the output
+
+of the system depends on the condition of the machine’s internal state (the drum position), not
+
+just the conditions of the input signals. Digital computers are very adept at implementing state
+
+functions, and so the general function of a drum sequencer should be (and is) easy to implement in
+
+a PLC. Other PLC functions we have seen (“latches” and timers in particular) are similar, in that
+
+the PLC’s output at any given time is a function of both its present input condition(s) and its past
+
+input condition(s). Sequencing functions expand upon this concept to define a much larger number
+
+of possible states (“positions” of a “drum”), some of which may even be timed.
+
+    Unfortunately, despite the utility of drum sequence functions and their ease of implementation
+
+in digital form, there seems to be very little standardization between PLC manufacturers regarding
+
+sequencing instructions. Sadly, the IEC 61131-3 standard (at least at the time of this writing, in
+
+2009) does not specifically define a sequencing function suitable for Ladder Diagram programming.
+
+PLC manufacturers are left to invent sequencing instructions of their own design. What follows here
+
+is an exploration of some different sequencer instructions offered by PLC manufacturers.
+
+=== SOURCE_PDF_PAGE 870 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                 843
+
+
+
+Koyo “drum” instructions
+
+The drum instruction offered in Koyo PLCs is a model of simplicity itself. This instruction is
+
+practically self-explanatory, as shown in the following example:
+
+
+
+
+
+    Koyo CLICK PLC program
+
+
+
+        X001                                                                               Complete
+
+
+
+                                                 Drum (TimeBase:sec)
+
+                                                 Step Duration         1      2     3
+
+                                                   1       10
+
+                                                   2       15
+
+                                                   3       18
+
+                                                 Output      1=Y001
+
+                                                             2=Y002
+
+                                                             3=Y003
+
+                                                 New Step
+
+
+
+                                                 Current Step              DS1
+
+
+
+                                                 Elapsed Time              TD1
+
+
+
+
+
+
+
+
+
+    The three-by-three grid of squares represent steps in the sequence and bit states for each step.
+
+Rows represent steps, while columns represent output bits written by the drum instruction. In this
+
+particular example, a three-step sequence proceeds at the command of a single input (X001), and the
+
+drum instruction’s advance from one step to the next proceeds strictly on the basis of elapsed time
+
+(a time base orientation). When the input is active, the drum proceeds through its timed sequence.
+
+When the input is inactive, the drum halts wherever it left off, and resumes timing as soon as the
+
+input becomes active again.
+
+    Being based on time, each step in the drum instruction has a set time duration for completion.
+
+The first step in this particular example has a duration of 10 seconds, the second step 15 seconds,
+
+and the third step 18 seconds. At the first step, only output bit Y001 is set. In the second step, only
+
+output bit Y002 is set. In the third step, output bits Y002 and Y003 are set (1), while bit Y001 is
+
+reset (0). The colored versus uncolored boxes reveal which output bits are set and reset with each
+
+step. The current step number is held in memory register DS1, while the elapsed time (in seconds)
+
+is stored in timer register TD1. A “complete” bit is set at the conclusion of the three-step sequence.
+
+    Koyo drum instructions may be expanded to include more than three steps and more than three
+
+output bits, with each of those step times independently adjustable and each of the output bits
+
+arbitrarily assigned to any writable bit addresses in the PLC’s memory.
+
+=== SOURCE_PDF_PAGE 871 ===
+844                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   This next example of a Koyo drum instruction shows how it may be set up to trigger on events
+
+rather than on elapsed times. This orientation is called an event base:
+
+
+
+
+
+      Koyo CLICK PLC program
+
+
+
+         X001                                                                            Complete
+
+
+
+                                                Drum (EventBase)
+
+                                                Step    Event         1     2      3
+
+                                                  1     X002
+
+                                                  2     X003
+
+                                                  3     X004
+
+                                                Output      1=Y001
+
+                                                            2=Y002
+
+                                                            3=Y003
+
+                                                New Step
+
+
+
+                                                Current Step              DS1
+
+
+
+
+
+
+
+
+
+    Here, a three-step sequence proceeds when enabled by a single input (X001), with the drum
+
+instruction’s advance from one step to the next proceeding only as the different event condition bits
+
+become set. When the input is active, the drum proceeds through its sequence when each event
+
+condition is met. When the input is inactive, the drum halts wherever it left off regardless of the
+
+event bit states.
+
+    For example, during the first step (when only output bit Y001 is set), the drum instruction waits
+
+for the first condition input bit X002 to become set (1) before proceeding to step 2, with time being
+
+irrelevant. When this happens, the drum immediately advances to step 2 and waits for input bit
+
+X003 to be set, and so forth. If all three event conditions were met simultaneously (X002, X003,
+
+and X004 all set to 1), the drum would skip through all steps as fast as it could (one step per PLC
+
+program scan) with no appreciable time elapsed for each step. Conversely, the drum instruction will
+
+wait as long as it must for the right condition to be met before advancing, whether that event takes
+
+place in milliseconds or in days.
+
+=== SOURCE_PDF_PAGE 872 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                          845
+
+
+
+Allen-Bradley sequencer instructions
+
+Rockwell (Allen-Bradley) PLCs use a more sophisticated set of instructions to implement sequences.
+
+The closest equivalent to Koyo’s drum instruction is the Allen-Bradley SQO (Sequencer Output)
+
+instruction, shown here:
+
+
+
+    Rockwell SLC 500 PLC program
+
+
+
+          I:1/0                                                       SQO
+
+                                                                  Sequencer Output                 EN
+
+
+
+                                                                  File             #B3:0
+
+                                                                                                   DN
+
+                                                                  Mask             FFFFh
+
+                                                                  Dest             O:0.0
+
+                                                                  Control          R6:0
+
+                                                                  Length                3
+
+                                                                  Position              1
+
+
+
+
+
+
+
+    You will notice there are no colored squares inside the SQO instruction box to specify when
+
+certain bits are set or reset throughout the sequence, in contrast to the simplicity of the Koyo PLC’s
+
+drum instruction. Instead, the Allen-Bradley SQO instruction is told to read a set of 16-bit words
+
+beginning at a location in the PLC’s memory arbitrarily specified by the programmer, one word at a
+
+time. It steps to the next word in that set of words with each new position (step) value. This means
+
+Allen-Bradley sequencer instructions rely on the programmer already having pre-loaded an area of
+
+the PLC’s memory with the necessary 1’s and 0’s defining the sequence. This makes the Allen-
+
+Bradley sequencer instruction more challenging for a human programmer to interpret because the
+
+bit states are not explicitly shown inside the SQO instruction box, but it also makes the sequencer
+
+far more flexible in that these bits are not fixed parameters of the SQO instruction and therefore
+
+may be dynamically altered as the PLC runs. With the Koyo drum instruction, the assigned output
+
+states are part of the instruction itself, and are therefore fixed once the program is downloaded to
+
+the PLC (i.e. they cannot be altered without editing and re-loading the PLC’s program). With
+
+the Allen-Bradley, the on-or-off bit states for the sequence may be freely altered29 during run-time.
+
+This is a very useful feature in recipe-control applications, where the recipe is subject to change at
+
+the whim of production personnel, and they would rather not have to rely on a technician or an
+
+engineer to re-program the PLC for each new recipe.
+
+    The “Length” parameter tells the SQO instruction how many words will be read (i.e. how
+
+many steps are in the entire sequence). The sequencer advances to each new position when its
+
+  29 Perhaps the most practical way to give production personnel access to these bits without having them learn and
+
+
+
+use PLC programming software is to program an HMI panel to write to those memory areas of the PLC. This way,
+
+the operators may edit the sequence at any time simply by pressing “buttons” on the screen of the HMI panel, and
+
+the PLC need not have its program altered in any “hard” way by a technician or engineer.
+
+=== SOURCE_PDF_PAGE 873 ===
+846                                       CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+enabling input transitions from inactive to active (from “false” to “true”), just like a count-up
+
+(CTU) instruction increments its accumulator value with each new false-to-true transition of the
+
+input. Here we see another important difference between the Allen-Bradley SQO instruction and
+
+the Koyo drum instruction: the Allen-Bradley instruction is fundamentally event-driven, and does
+
+not proceed on its own like the Koyo drum instruction is able to when configured for a time base.
+
+    Sequencer instructions in Allen-Bradley PLCs use a notation called indexed addressing to specify
+
+the locations in memory for the set of 16-bit words it will read. In the example shown above, we see
+
+the “File” parameter specified as #B3:0. The “#” symbol tells the instruction that this is a starting
+
+location in memory for the first 16-bit word, when the instruction’s position value is zero. As the
+
+position value increments, the SQO instruction reads 16-bit words from successive addresses in the
+
+PLC’s memory. If B3:0 is the word referenced at position 0, then B3:1 will be the memory address
+
+read at position 1, B3:2 will be the memory address read at position 2, etc. Thus, the “position”
+
+value causes the SQO instruction to “point” or “index” to successive memory locations.
+
+
+
+    The bits read from each indexed word in the sequence are compared against a static mask30
+
+specifying which bits in the indexed word are relevant. At each position, only these bits are written
+
+to the destination address.
+
+    As with most other Allen-Bradley instructions, the sequencer requires the human programmer to
+
+declare a special area in memory reserved for the instruction’s internal use. The “R6” file exists just
+
+for this purpose, each element in that file holding bit and integer values associated with a sequencer
+
+instruction (e.g. the “enable” and “done” bits, the array length, the current position, etc.).
+
+
+
+
+
+
+
+
+
+  30 In this particular example, the mask value is FFFF hexadecimal, which means all 1’s in a 16-bit field. This mask
+
+
+
+value tells the sequencer instruction to regard all bits of each B3 word that is read. To contrast, if the mask were set
+
+to a value of 000F hexadecimal instead, the sequencer would only pay attention to the four least-significant bits of
+
+each B3 word that is read, while ignoring the 12 more-significant bits of each 16-bit word. The mask allows the SQO
+
+instruction to only write to selected bits of the destination word, rather than always writing all 16 bits of the indexed
+
+word to the destination word.
+
+=== SOURCE_PDF_PAGE 874 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                                                                                                                                  847
+
+
+
+   To illustrate, let us examine a set of bits held in the B3 file of an Allen-Bradley SLC 500 PLC,
+
+showing how each row (element) of this data file would be read by an SQO instruction as it stepped
+
+through its positions:
+
+
+
+
+
+      Data File B3 (bin) -- BINARY
+
+                                                                                                                                                                                         If File = #B3:0, then . . .
+
+      B3:0      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+      B3:1      0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 1                                                                                                                                              Read at position = 1
+
+      B3:2      1 0 0 0 0 0 1 1 0 0 0 0 0 0 1 0                                                                                                                                              Read at position = 2
+
+      B3:3      0 0 0 1 0 0 0 0 0 1 0 1 0 1 1 0                                                                                                                                              Read at position = 3
+
+                Bit 15      Bit 14      Bit 13      Bit 12      Bit 11      Bit 10     Bit 9     Bit 8     Bit 7     Bit 6     Bit 5     Bit 4     Bit 3     Bit 2     Bit 1     Bit 0
+
+
+
+
+
+    The sequencer’s position number is added to the file reference address as an offset. Thus, if the
+
+data file is specified in the SQO instruction box as #B3:0, then B3:1 will be the row of bits read
+
+when the sequencer’s position value is 1, B3:2 will be the row of bits read when the position value
+
+is 2, and so on.
+
+    The mask value specified in the SQO instruction tells the instruction which bits out of each row
+
+will be copied to the destination address. A mask value of FFFFh (FFFF in hexadecimal format)
+
+means all 16 bits of each B3 word will be read and written to the destination. A mask value of 0001h
+
+means only the first (least-significant) bit will be read and written, with the rest being ignored.
+
+    Let’s see what would happen with an SQO instruction having a mask value of 000Fh, starting
+
+from file index #B3:0, and writing to a destination that is output register O:0.0, given the bit array
+
+values in file B3 shown above:
+
+
+
+
+
+     B3:0    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+     B3:1    0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 1
+
+     B3:2    1 0 0 0 0 0 1 1 0 0 0 0 0 0 1 0                                                                                                                                                 Read at position = 2
+
+     B3:3    0 0 0 1 0 0 0 0 0 1 0 1 0 1 1 0
+
+             Bit 15      Bit 14      Bit 13      Bit 12      Bit 11      Bit 10      Bit 9     Bit 8     Bit 7     Bit 6     Bit 5     Bit 4     Bit 3     Bit 2     Bit 1     Bit 0
+
+
+
+
+
+
+
+     Mask 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1                                                                                                                                                000Fh
+
+
+
+                                                                                                                                                                                         Output register as written
+
+     O:0.0 X X X X X X X X X X X X 0 0 1 0                                                                                                                                               at sequencer position = 2
+
+
+
+    When this SQO instruction is at position 2, it reads the bit values 0010 from B3:2 and writes
+
+only those four bits to O:0.0. The “X” symbols shown in the illustration mean that all the other
+
+bits in that output register are untouched – the SQO instruction does not write to those bits because
+
+they are “masked off” from being written. You may think of the mask’s zero bits inhibiting source
+
+bits from being written to the destination word in the same sense that masking tape prevents paint
+
+from being applied to a surface.
+
+=== SOURCE_PDF_PAGE 875 ===
+848                                 CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   The following Allen-Bradley SLC 500 PLC program shows how a pair of SQO instructions plus
+
+an on-delay timer instruction may be used to duplicate the exact same functionality as the “time
+
+base” Koyo drum instruction presented earlier:
+
+
+
+
+
+
+
+
+
+    The first SQO instruction reads bits in the B3 file array, sending only the three least-significant
+
+of them to the output register O:0.0 (as specified by the 0007h mask value). The second SQO
+
+instruction reads integer number values from elements of the N7 integer file and places them into
+
+the “preset” register of timer T4:0, so as to dynamically update the timer’s preset value with each
+
+step of the sequence. The timer, in turn, counts off each of the time delays and then enables
+
+both sequencers to advance to the next position when the specified time has elapsed. Here we
+
+see a tremendous benefit of the SQO instruction’s indexed memory addressing: the fact that the
+
+SQO instruction reads its bits from arbitrarily-specified memory addresses means we may use SQO
+
+instructions to sequence any type of data existing in the PLC’s memory! We are not limited to
+
+turning on and off individual bits as we are with the Koyo drum instruction, but rather are free to
+
+index whole integer numbers, ASCII characters, or any other forms of binary data resident in the
+
+PLC’s memory.
+
+    Data file windows appear on the computer screen showing the bit array held in the B3 file as well
+
+as the timer values held in the N7 file. In this live screenshot, we see both sequencer instructions at
+
+position 2, with the second SQO instruction having loaded a value of 15 seconds from register N7:2
+
+to the timer’s preset register T4:0.PRE.
+
+    Note how the enabling contact address for the second SQO instruction is the “enable” bit of the
+
+first instruction, ensuring both instructions are enabled simultaneously. This keeps the two separate
+
+sequencers synchronized (on the same step).
+
+=== SOURCE_PDF_PAGE 876 ===
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                          849
+
+
+
+    Event-based transitions may be implemented in Allen-Bradley PLCs using a complementary
+
+sequencing instruction called SQC (Sequencer Compare). The SQC instruction is set up very similar
+
+to the SQO instruction, with an indexed file reference address to read from, a reserved memory
+
+structure for internal use, a set length, and a position value. The purpose of the SQC instruction
+
+is to read a data register and compare it against another data register, setting a “found” (FD) bit
+
+if the two match. Thus, the SQC instruction is ideally suited for detecting when certain conditions
+
+have been met, and thus may be used to enable an SQO instruction to proceed to the next step in
+
+its sequence.
+
+    The following program example shows an Allen-Bradley MicroLogix 1100 PLC programmed with
+
+both an SQO and an SQC instruction:
+
+
+
+
+
+
+
+
+
+    The three-position SQO (Sequencer Output) instruction reads data from B3:1, B3:2, and B3:3,
+
+writing the four least-significant of those bits to output register O:0.0. The three-position SQC
+
+(Sequencer Compare) instruction reads data from B3:6, B3:7, and B3:8, comparing the four least-
+
+significant of those bits against input bits in register I:0.0. When the four input bit conditions
+
+match the selected bits in the B3 file, the SQC instruction’s FD bit is set, causing both the SQO
+
+instruction and the SQC instruction to advance to the next step.
+
+
+
+    Lastly, Allen-Bradley PLCs offer a third sequencing instruction called Sequencer Load (SQL),
+
+which performs the opposite function as the Sequencer Output (SQO). An SQL instruction takes
+
+data from a designated source and writes it into an indexed register according to a position count
+
+value, rather than reading data from an indexed register and sending it to a designated destination
+
+as does the SQO instruction. SQL instructions are useful for reading data from a live process and
+
+storing it in different registers within the PLC’s memory at different times, such as when a PLC is
+
+used for datalogging (recording process data).
+
+=== SOURCE_PDF_PAGE 877 ===
+850                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+12.5      Structured Text (ST) programming
+
+(Will be addressed in future versions of this book)
+
+
+
+
+
+
+
+12.6      Instruction List (IL) programming
+
+(Will be addressed in future versions of this book)
+
+
+
+
+
+
+
+12.7      Function Block Diagram (FBD) programming
+
+(Will be addressed in future versions of this book)
+
+
+
+
+
+
+
+12.8      Sequential Function Chart (SFC) programming
+
+(Will be addressed in future versions of this book)
+
+=== SOURCE_PDF_PAGE 878 ===
+12.9. HUMAN-MACHINE INTERFACES                                                                                 851
+
+
+
+12.9       Human-Machine Interfaces
+
+Programmable logic controllers are built to input various signal types (discrete, analog), execute
+
+control algorithms on those signals, and then output signals in response to control processes. By
+
+itself, a PLC generally lacks the capability of displaying those signal values and algorithm variables
+
+to human operators. A technician or engineer with access to a personal computer and the requisite
+
+software for editing the PLC’s program may connect to the PLC and view the program’s status
+
+“online” to monitor signal values and variable states, but this is not a practical way for operations
+
+personnel to monitor what the PLC is doing on a regular basis. In order for operators to monitor and
+
+adjust parameters inside the PLC’s memory, we need a different sort of interface allowing certain
+
+variables to be read and written without compromising the integrity of the PLC by exposing too
+
+much information or allowing any unqualified person to alter the program itself.
+
+    One solution to this problem is a dedicated computer display programmed to provide selective
+
+access to certain variable’s in the PLC’s memory, generally referred to as Human31 -Machine
+
+Interface, or HMI.
+
+    HMIs may take the form of general-purpose (“personal”) computers running special graphic
+
+software to interface with a PLC, or as special-purpose computers designed to be mounted in sheet
+
+metal panel fronts to perform no task but the operator-PLC interface. This first photograph shows
+
+an example of an ordinary personal computer (PC) with HMI software running on it:
+
+
+
+
+
+
+
+
+
+    The display shown here happens to be for monitoring a vacuum swing adsorption (VSA) process
+
+for purifying oxygen extracted from ambient air. Somewhere, a PLC (or collection of PLCs) is
+
+monitoring and controlling this VSA process, with the HMI software acting as a “window” into the
+
+PLC’s memory to display pertinent variables in an easy-to-interpret form for operations personnel.
+
+The personal computer running this HMI software connects to the PLC(s) via digital network cables
+
+such as Ethernet.
+
+
+
+
+
+
+
+
+
+  31 An older term for an operator interface panel was the “Man-Machine Interface” or “MMI.” However, this fell out
+
+
+
+of favor due to its sexist tone.
+
+=== SOURCE_PDF_PAGE 879 ===
+852                                          CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+   This next photograph shows an example of a special-purpose HMI panel designed and built
+
+expressly to be used in industrial operating environments:
+
+
+
+
+
+
+
+
+
+   These HMI panels are really nothing more than “hardened” personal computers built ruggedly
+
+and in a compact format to facilitate their use in industrial environments. Most industrial HMI
+
+panels come equipped with touch-sensitive screens, allowing operators to press their fingertips on
+
+displayed objects to change screens, view details on portions of the process, etc.
+
+
+
+                                                        HMI reads from PLC
+
+
+
+                       Network cable
+
+                                                        HMI writes to PLC
+
+                                                                                           HMI
+
+                     PLC
+
+                           Processor   Input       Output         Input
+
+             Power                     0       4    0       4
+
+             supply                    1
+
+                                       2
+
+                                       3
+
+                                               5
+
+                                               6
+
+                                               7
+
+                                                    1
+
+                                                    2
+
+                                                    3
+
+                                                            5
+
+                                                            6
+
+                                                            7
+
+                                                                               Push
+
+                                                                                to
+
+                                                                                          Push
+
+                                                                                           to
+
+                                                                   Analog      Start      Stop
+
+
+
+                                       IN0          VDC           IN 0+                              Motor speed
+
+
+
+                                       IN1         OUT0           IN 0-
+
+
+
+                                       IN2         OUT1
+
+                                                                ANL COM                              74.8%
+
+                                                                  IN 1+
+
+                                       IN3         OUT2           IN 1-
+
+                                                                ANL COM
+
+                                       IN4         OUT3
+
+                                                                  IN 2+
+
+                                       IN5         OUT4           IN 2-        Disable   Enable
+
+              L1                       IN6         OUT5         ANL COM
+
+
+
+                                       IN7         OUT6           IN 3+
+
+              L2/N                                                IN 3-
+
+                                       COM         OUT7         ANL COM
+
+              Gnd                      COM          COM
+
+
+
+
+
+                                                                             Inputs
+
+                                                                                              To analog sensors
+
+                                                                             Outputs
+
+                                                                                              To on/off control elements
+
+                                                                             Inputs
+
+                                                                                              To switches
+
+
+
+
+
+    Technicians and/or engineers program HMI displays to read and write data via a digital network
+
+to one or more PLCs. Graphical objects arrayed on the display screen of an HMI often mimic
+
+real-world indicators and switches, in order to provide a familiar interface for operations personnel.
+
+A “pushbutton” object on the face of an HMI panel, for example, would be configured to write one
+
+bit of data to the PLC, in a manner similar to a real-world switch writing one bit of data to the
+
+PLC’s input register.
+
+=== SOURCE_PDF_PAGE 880 ===
+12.9. HUMAN-MACHINE INTERFACES                                                                  853
+
+
+
+    Modern HMI panels and software are almost exclusively tag-based, with each graphic object on
+
+the screen associated with at least one data tag name, which in turn is associated to data points
+
+(bits, or words) in the PLC by way of a tag name database file resident in the HMI. Graphic objects
+
+on the HMI screen either accept (read) data from the PLC to present useful information to the
+
+operator, send (write) data to the PLC from operator input, or both. The task of programming
+
+an HMI unit consists of building a tag name database and then drawing screens to illustrate the
+
+process to as good a level of detail as operators will need to run it.
+
+    An example screenshot of a tag name database table for a modern HMI is shown here:
+
+
+
+
+
+
+
+
+
+    The tag name database is accessed and edited using the same software to create graphic images
+
+in the HMI. In this particular example you can see several tag names (e.g. START PUSHBUTTON,
+
+MOTOR RUN TIMER, ERROR MESSAGE, MOTOR SPEED) associated with data points within the PLC’s
+
+memory (in this example, the PLC addresses are shown in Modbus register format). In many
+
+cases the tag name editor will be able to display corresponding PLC memory points in the same
+
+manner as they appear in the PLC programming editor software (e.g. I:5/10, SM0.4, C11, etc.).
+
+
+
+    An important detail to note in this tag name database display is the read/write attributes of
+
+each tag. Note in particular how four of the tags shown are read-only: this means the HMI only has
+
+permission to read the values of those four tags from the PLC’s memory, and not to write (alter)
+
+those values. The reason for this in the case of these four tags is that those tags refer to PLC
+
+input data points. The START PUSHBUTTON tag, for instance, refers to a discrete input in the PLC
+
+energized by a real pushbutton switch. As such, this data point gets its state from the energization
+
+of the discrete input terminal. If the HMI were to be given write permission for this data point,
+
+there would likely be a conflict. Suppose input terminal on the PLC were energized (setting the
+
+START PUSHBUTTON bit to a “1” state) and the HMI simultaneously attempted to write a “0” state
+
+to the same tag. One of these two data sources would win, and other would lose, possibly resulting
+
+in unexpected behavior from the PLC program. For this reason, data points in the PLC linked to
+
+real-world inputs should always be limited as “read-only” permission in the HMI’s database, so the
+
+=== SOURCE_PDF_PAGE 881 ===
+854                                  CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+HMI cannot possibly generate a conflict.
+
+   The potential for data conflict also exists for some of the other points in the database, however.
+
+A good example of this is the MOTOR RUN bit, which is the bit within the PLC program telling
+
+the real-world motor to run. Presumably, this bit gets its data from a coil in the PLC’s Ladder
+
+Diagram program. However, since it also appears in the HMI database with read/write permission,
+
+the potential exists for the HMI to over-write (i.e. conflict) that same bit in the PLC’s memory.
+
+Suppose someone programmed a toggling “pushbutton” screen object in the HMI linked to this tag:
+
+pushing this virtual “button” on the HMI screen would attempt to set the bit (1), and pushing it
+
+again would attempt to reset the bit (0). If this same bit is being written to by a coil in the PLC’s
+
+program, however, there exists the distinct possibility that the HMI’s “pushbutton” object and the
+
+PLC’s coil will conflict, one trying to tell the bit to be a “0” while the other tries to tell that bit to
+
+be a “1”. This situation is quite similar to the problem experienced when multiple coils in a Ladder
+
+Diagram program are addressed to the same bit.
+
+   The general rule to follow here is never allow more than one element to write to any data point.
+
+In my experience teaching PLC and HMI programming, this is one of the more common errors
+
+students make when first learning to program HMIs: they will try to have both the HMI and the
+
+PLC writing to the same memory locations, with weird results.
+
+
+
+    One of the lessons you will learn when programming large, complex systems is that it is very
+
+beneficial to define all the necessary tag names before beginning to lay out graphics in an HMI.
+
+The same goes for PLC programming: it makes the whole project go faster with less confusion if
+
+you take the time to define all the necessary I/O points (and tag names, if the PLC programming
+
+software supports tag names in the programming environment) before you begin to create any code
+
+specifying how those inputs and outputs will relate to each other.
+
+    Maintaining a consistent convention for tag names is important, too. For example, you may
+
+wish to begin the tag name of every hard-wired I/O point as either INPUT or OUTPUT (e.g.
+
+INPUT PRESSURE SWITCH HIGH, OUTPUT SHAKER MOTOR RUN, etc.). The reason for maintaining a
+
+strict naming convention is not obvious at first, since the whole point of tag names is to give
+
+the programmer the freedom to assign arbitrary names to data points in the system. However,
+
+you will find that most tag name editors list the tags in alphabetical order, which means a naming
+
+convention organized in this way will present all the input tags contiguously (adjacent) in the list,
+
+all the output tags contiguously in the list, and so on.
+
+=== SOURCE_PDF_PAGE 882 ===
+12.9. HUMAN-MACHINE INTERFACES                                                                     855
+
+
+
+    Another way to leverage the alphabetical listing of tag names to your advantage is to begin each
+
+tag name with a word describing its association to a major piece of equipment. Take for instance
+
+this example of a process with several data points defined in a PLC control system and displayed in
+
+an HMI:
+
+
+
+
+
+
+
+                       FT     Reactor_feed_flow
+
+
+
+
+
+                                           Reactor_feed_temp
+
+
+
+
+
+
+
+                                                  TT
+
+
+
+
+
+Reactor_jacket_valve
+
+
+
+
+
+
+
+
+
+                                     Reactor
+
+                                                               Exchanger_preheat_valve
+
+
+
+
+
+
+
+                         TT
+
+                  Reactor_bed_temp                                       Exchanger_effluent_temp_out
+
+
+
+
+
+
+
+                                                                                   TT
+
+
+
+
+
+                                                                          Heat
+
+                                        Exchanger_effluent_pump         exchanger
+
+                                                                       Exchanger_preheat_temp_in
+
+
+
+
+
+
+
+                                                                           TT
+
+
+
+                                        Exchanger_preheat_pump
+
+=== SOURCE_PDF_PAGE 883 ===
+856                                   CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+
+
+      If we list all these tags in alphabetical order, the association is immediately obvious:
+
+
+
+      • Exchanger effluent pump
+
+
+
+      • Exchanger effluent temp out
+
+
+
+      • Exchanger preheat pump
+
+
+
+      • Exchanger preheat temp in
+
+
+
+      • Exchanger preheat valve
+
+
+
+      • Reactor bed temp
+
+      • Reactor feed flow
+
+
+
+      • Reactor feed temp
+
+
+
+      • Reactor jacket valve
+
+
+
+    As you can see from this tag name list, all the tags directly associated with the heat exchanger are
+
+located in one contiguous group, and all the tags directly associated with the reactor are located in
+
+the next contiguous group. In this way, judicious naming of tags serves to group them in hierarchical
+
+fashion, making them easy for the programmer to locate at any future time in the tag name database.
+
+    You will note that all the tag names shown here lack space characters between words (e.g. instead
+
+of “Reactor bed temp”, a tag name should use hyphens or underscore marks as spacing characters:
+
+“Reactor bed temp”), since spaces are generally assumed by computer programming languages to
+
+be delimiters (separators between different variable names).
+
+
+
+    Like programmable logic controllers themselves, the capabilities of HMIs have been steadily
+
+increasing while their price decreases. Modern HMIs support graphic trending, data archival,
+
+advanced alarming, and even web server ability allowing other computers to easily access certain
+
+data over wide-area networks. The ability of HMIs to log data over long periods of time relieves the
+
+PLC of having to do this task, which is very memory-intensive. This way, the PLC merely “serves”
+
+current data to the HMI, and the HMI is able to keep a record of current and past data using its
+
+vastly larger memory reserves32 .
+
+    Some modern HMI panels even have a PLC built inside the unit, providing control and monitoring
+
+in the same device. Such panels provide terminal strip connection points for discrete and even analog
+
+I/O, allowing all control and interface functions to be located in a single panel-mount unit.
+
+
+
+
+
+
+
+
+
+  32 If the HMI is based on a personal computer platform (e.g. Rockwell RSView, Wonderware, FIX/Intellution
+
+
+
+software), it may even be equipped with a hard disk drive for enormous amounts of historical data storage.

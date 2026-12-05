@@ -1,0 +1,32 @@
+2826                      CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+34.8.6       Generating test voltages
+Modern digital multimeters are fantastically capable measurement tools, but did you know they
+are also capable of generating simple test signals? Although this is not the design purpose of the
+resistance and diode-check functions of a multimeter, the meter does output a low DC voltage in
+each of these settings.
+    This is useful when qualitatively testing certain instruments such as electronic indicators,
+recorders, controllers, data acquisition modules, and alarm relays, all designed to input a DC voltage
+signal from a 250 ohm resistor conducting the 4-20 mA electronic transmitter signal. By setting a
+multimeter to either the resistance (Ω) or diode check function and then connecting the test leads
+to the input terminals of the instrument, the instrument’s response may be noted.
+    Of course, this is a qualitative test only, since multimeters are not designed to output any precise
+amount of voltage in either the resistance or diode-check modes. However, for testing the basic
+response of a process indicator, recorder, controller, data acquisition channel, DCS input, or any
+other DC-signal-receiving devices, it is convenient and useful. In every multimeter I have ever tried
+this with, the diode-check function outputs more voltage than the resistance measurement function9 .
+This gives you two levels of “test signal” generation: a low level (resistance) and a high level (diode
+check). If you are interested in using your multimeter to generate test voltages, I recommend you
+take the time to connect your multimeter to a high-impedance voltmeter (such as another digital
+multimeter set to measure DC volts) and note just how much voltage your meter outputs in each
+mode. Knowing this will allow you to perform tests that are more quantitative than qualitative.
+
+
+
+
+   9 There is a design reason for this. Most digital multimeters are designed to be used on semiconductor circuits,
+
+where the minimum “turn-on” voltage of a silicon PN junction is approximately 500 to 700 millivolts. The diode-check
+function must output more than that, in order to force a PN junction into forward conduction. However, it is useful to
+be able to check ohmic resistance in a circuit without activating any PN junctions, and so the resistance measurement
+function typically uses test voltages less than 500 millivolts.

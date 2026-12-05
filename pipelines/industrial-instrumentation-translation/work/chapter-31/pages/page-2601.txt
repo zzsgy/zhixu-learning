@@ -1,0 +1,42 @@
+2574                                CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    Limit control strategies implemented in FOUNDATION Fieldbus instruments use the same
+principle, except that the concept of a “feedback” signal sending information backwards up the
+function block chain is an aggressively-applied design philosophy throughout the FOUNDATION
+Fieldbus standard. Nearly every function block in the Fieldbus suite provides a “back calculation”
+output, and nearly every function block accepts a “back calculation” input from a downstream
+block. The “Control Selector” (CS) function block specified in the FOUNDATION Fieldbus standard
+provides the limiting function we need between the master and slave controllers. The BKCAL OUT
+signal of this selector block connects to the master controller’s BKCAL IN input, making the master
+controller aware of its selection status. If ever the Control Selector function block de-selects the
+master controller’s output, the controller will immediately know to halt integral action:
+
+
+                           Mitigating master controller integral
+                           wind-up in a FOUNDATION Fieldbus
+                                high-limit control stragegy
+
+             (Master)                                                                (Slave)
+  BKCAL_IN              BKCAL_OUT                                         BKCAL_IN             BKCAL_OUT
+
+    CAS_IN                    BKCAL_IN                       OUT            CAS_IN
+
+    FF_VAL              OUT      SEL_1                       BKCAL_OUT1    FF_VAL              OUT
+
+        IN     PID               SEL_2       CS              BKCAL_OUT2         IN   PID
+  TRK_IN_D                       SEL_3                       BKCAL_OUT3   TRK_IN_D
+
+  TRK_VAL                                                                 TRK_VAL
+                                          OUT_HI_LIM
+                                         set for maximum
+                                          desired setpoint
+
+
+
+
+   This same “back calculation” philosophy – whereby the PID algorithm is aware of how another
+function is limiting or over-riding its output – is also found in some programmable logic controller
+(PLC) programming conventions. The Allen-Bradley Logix5000 series of PLCs, for example,
+provides a tieback variable to force the PID function’s output to track the overriding function.
+When the “tieback” variable is properly used, it allows the PID function to bumplessly transition
+from the “in-control” state to the “overridden” state.

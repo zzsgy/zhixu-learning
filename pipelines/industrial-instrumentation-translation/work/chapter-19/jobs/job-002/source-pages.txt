@@ -1,0 +1,2541 @@
+=== SOURCE_PDF_PAGE 1380 ===
+19.5. DIFFERENTIAL PRESSURE TRANSMITTERS                                                           1353
+
+
+
+19.5.2      DP transmitter applications
+
+The combination of two differential pressure ports makes the DP transmitter very versatile as a
+
+pressure-measuring device. This one instrument may be used to measure pressure differences,
+
+positive (gauge) pressures, negative (vacuum) pressures, and even absolute pressures, just by
+
+connecting the “high” and “low” sensing ports differently.
+
+    In every DP transmitter application, there must be some means of connecting the transmitter’s
+
+pressure-sensing ports to the points in a process. Metal or plastic tubes (or pipes) work well for this
+
+purpose, and are commonly called impulse lines, or gauge lines, or sensing lines 16 . This is equivalent
+
+to the test wires used to connect a voltmeter to points in a circuit for measuring voltage. Typically,
+
+these tubes are connected to the transmitter and to the process by means of compression fittings
+
+which allow for relatively easy disconnection and reconnection of tubes. For more information on
+
+instrument tube fittings, refer to section 8.2.1 beginning on page 580.
+
+
+
+
+
+
+
+
+
+ 16 Also called impulse tubes, gauge tubes, or sensing tubes.
+
+=== SOURCE_PDF_PAGE 1381 ===
+1354                               CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+Measuring process vessel clogging
+
+We may use the DP transmitter to measure an actual difference of pressure across a process vessel
+
+such as a filter, a heat exchanger, or a chemical reactor. The following illustration shows how a
+
+differential pressure transmitter may be used to measure clogging of a water filter:
+
+
+
+
+
+
+
+
+
+                                 Impulse line          H     L       Impulse line
+
+
+
+
+
+
+
+
+
+                                                       Filter
+
+
+
+
+
+
+
+
+
+    Note how the high side of the DP transmitter connects to the upstream side of the filter, and
+
+the low side of the transmitter to the downstream side of the filter. This way, increased filter
+
+clogging will result in an increased transmitter output. Since the transmitter’s internal pressure-
+
+sensing diaphragm only responds to differences in pressure between the “high” and “low” ports, the
+
+pressure in the filter and pipe relative to the atmosphere is completely irrelevant to the transmitter’s
+
+output signal. The filter could be operating at a line pressure of 10 PSI or 10000 PSI – the only
+
+variable the DP transmitter measures is the pressure drop across the filter. If the upstream side is
+
+at 10 PSI and the downstream side is at 9 PSI, the differential pressure will be 1 PSI (sometimes
+
+labeled as PSID, “D” for differential ). If the upstream pressure is 10000 PSI and the downstream
+
+pressure is 9999 PSI, the DP transmitter will still see a differential pressure of just 1 PSID. Likewise,
+
+the technician calibrating the DP transmitter on the workbench could use a precise air pressure of
+
+just 1 PSI (applied to the “high” port, with the “low” port vented to atmosphere) to simulate either
+
+of these real-world conditions. The DP transmitter simply cannot tell the difference between these
+
+three scenarios, nor should it be able to tell the difference if its purpose is to exclusively measure
+
+differential pressure.
+
+=== SOURCE_PDF_PAGE 1382 ===
+19.5. DIFFERENTIAL PRESSURE TRANSMITTERS                                                         1355
+
+
+
+Measuring positive gauge pressure
+
+DP instruments may also serve as simple gauge pressure instruments if needed, responding to
+
+pressures in excess of atmosphere. If we simply connect the “high” side of a DP instrument to
+
+a process vessel using an impulse tube, while leaving the “low” side vented to atmosphere, the
+
+instrument will interpret any positive pressure in the vessel as a positive difference between the
+
+vessel and atmosphere:
+
+
+
+
+
+
+
+
+
+                                                 Positive pressure in the vessel
+
+                                                drives the transmitter’s signal up
+
+
+
+
+
+                            Process
+
+                             vessel           Isolation valve
+
+                                                                Impulse line       H    L
+
+
+
+
+
+
+
+
+
+                                                                                            (vent)
+
+
+
+
+
+
+
+
+
+   Although this may seem like a waste of the transmitter’s abilities (why not just use a simpler
+
+gauge pressure transmitter with just one port?), it is actually a very common application for DP
+
+transmitters. This usage of a differential device may not actually be a “waste” if true-differential
+
+applications exist at the same facility for that pressure transmitter, which means only one spare
+
+transmitter need be stocked in the facility’s warehouse instead of two spare transmitters (one of
+
+each type).
+
+=== SOURCE_PDF_PAGE 1383 ===
+1356                              CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+    Most DP instrument manufacturers offer “gauge pressure” versions of their differential
+
+instruments, with the “high” side port open for connection to an impulse line and the “low” side of
+
+the sensing element capped off with a special vented flange, effectively performing the same function
+
+we see in the above example at a slightly lesser cost. A close-up photograph of a Rosemount model
+
+1151GP gauge pressure transmitter shows the port-less flange on the “low” side of the pressure-
+
+sensing module. Only the “high” side of the sensor has a place for an impulse line to connect:
+
+
+
+
+
+
+
+
+
+   A closer look at this flange reveals a vent near the bottom, ensuring the “low” side of the
+
+pressure-sensing capsule always senses ambient (atmospheric) pressure:
+
+=== SOURCE_PDF_PAGE 1384 ===
+19.5. DIFFERENTIAL PRESSURE TRANSMITTERS                                                          1357
+
+
+
+Measuring absolute pressure
+
+Absolute pressure is defined as the difference between a given fluid pressure and a perfect vacuum,
+
+as opposed to gauge pressure which is the difference between a fluid’s pressure and the atmospheric
+
+air pressure. We may build an absolute pressure sensing instrument by taking a DP instrument and
+
+sealing the “low” side of its pressure-sensing element in connection to a vacuum chamber. This way,
+
+any pressure greater than a perfect vacuum will register as a positive difference:
+
+
+
+                                       A vacuum transmitter
+
+
+
+
+
+
+
+
+
+                                                H    L
+
+                        Impulse line                     (sealed vacuum chamber)
+
+                         to process
+
+
+
+    Most absolute pressure transmitters resemble “gauge pressure” adaptations of DP transmitters,
+
+with only one port available to connect an impulse line. Unlike gauge pressure transmitters, though,
+
+absolute pressure transmitters do not have vent holes on their “low” sides. The “low” side of an
+
+absolute pressure transmitter must be a sealed vacuum in order to accurately measure the “high”
+
+side fluid pressure in absolute terms.
+
+
+
+     Absolute pressure measurement is important for a variety of process applications, including
+
+boiling-point control and mass flow measurement of gases. The boiling temperature of any liquid
+
+is a function of the absolute pressure it experiences, and in applications where boiling temperature
+
+must be precisely controlled in order to achieve a certain outcome (e.g. vacuum distillation of crude
+
+oil, for example) the best type of pressure measurement to use absolute. When computing the mass
+
+flow rate of gases in a pipe, the relationship between volume and molecular count is a function of both
+
+temperature and pressure (both absolute), and so absolute pressure measurement is indispensable
+
+here as well.
+
+=== SOURCE_PDF_PAGE 1385 ===
+1358                             CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+Measuring vacuum
+
+The same principle of connecting one port of a DP device to a process and venting the other works
+
+well as a means of measuring vacuum (pressures below that of atmosphere). All we need to do is
+
+connect the “low” side to the vacuum process and vent the “high” side to atmosphere:
+
+
+
+
+
+
+
+
+
+                                                   Negative pressure in the vessel
+
+                                                   drives the transmitter’s signal up
+
+
+
+
+
+                            Process
+
+                             vessel            Isolation valve
+
+                       (containing a vacuum)                     Impulse line     L     H
+
+
+
+
+
+
+
+
+
+                                                                                        (vent)
+
+
+
+
+
+
+
+
+
+    Any pressure in the process vessel less than atmospheric will register to the DP transmitter as
+
+a positive difference (with Phigh greater than Plow ). Thus, the stronger the vacuum in the process
+
+vessel, the greater the signal output by the transmitter.
+
+    This last statement deserves some qualification. It used to be, the way analog pneumatic and
+
+electronic transmitters were designed many years ago, that the only way to obtain an increasing
+
+signal from a DP instrument was to ensure the “high” port pressure rose in relation to the “low”
+
+port pressure (or conversely stated, to ensure the “low” port pressure dropped in relation to the
+
+“high” side pressure). However, with the advent of digital electronic technology, it became rather
+
+easy to program a DP instrument with a negative range, for example 0 to −10 PSI. This way, a
+
+decreasing pressure as interpreted by the transmitter would yield an increasing output signal.
+
+    It is rare to find a pressure transmitter calibrated in such a way, but bear in mind that it is
+
+possible. This opens the possibility of using a regular “gauge” pressure transmitter (where the
+
+=== SOURCE_PDF_PAGE 1386 ===
+19.5. DIFFERENTIAL PRESSURE TRANSMITTERS                                                                         1359
+
+
+
+“high” port connects to the process vessel and the “low” port is always vented to atmosphere by
+
+virtue of a special flange on the instrument) as a vacuum instrument. If a gauge pressure transmitter
+
+is given a negative calibration span, any decreasing pressure seen at the “high” port will yield an
+
+increasing output signal.
+
+
+
+19.5.3       Inferential measurement applications
+
+A very common technique in industrial instrumentation is to calculate the value of a process variable
+
+from the values of related variables which are easier to measure17 . As it so happens, there are a host
+
+of variables which one may infer from readings of differential pressure. This makes DP transmitters
+
+very versatile devices, not just limited to measuring process variables of pressure and vacuum. This
+
+portion of the book will explore some of the more common inferred measurements possible with DP
+
+instruments.
+
+
+
+
+
+
+
+
+
+  17 Truth be told, most process variables are inferred rather than directly measured. Even pressure, which is being
+
+
+
+used here to infer measurements such as liquid level and fluid flow, is itself inferred from some other variable inside
+
+the DP instrument (e.g. capacitance, strain gauge resistance, resonant frequency)!
+
+=== SOURCE_PDF_PAGE 1387 ===
+1360                                   CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+Inferring liquid level
+
+Liquids generate pressure proportional to height (depth) due to their weight. The pressure generated
+
+by a vertical column of liquid is proportional to the column height (h), and liquid’s mass density
+
+(ρ), and the acceleration of gravity (g):
+
+
+
+                                                    P = ρgh
+
+    Knowing this, we may use a DP transmitter as a liquid level-sensing device if we know the density
+
+of the liquid remains fairly constant18 :
+
+
+
+
+
+                                           (vent)
+
+
+
+
+
+
+
+
+
+                            Liquid storage
+
+                                vessel
+
+
+
+
+
+
+
+                                                      Isolation                         Level signal
+
+                                                       valve
+
+                                                                     H     L
+
+
+
+
+
+
+
+
+
+                                                                               (vent)
+
+
+
+   As liquid level in the vessel increases, the amount of hydrostatic pressure applied to the
+
+transmitter’s “high” port increases in direct proportion. The width of the vessel is irrelevant to
+
+the amount of pressure produced – only the liquid height (h), density (ρ), and Earth’s gravity (g)
+
+are significant. Thus, the transmitter’s increasing signal represents the height of liquid inside the
+
+vessel, no matter the size or shape of the vessel:
+
+                                                          P
+
+                                                     h=
+
+                                                          ρg
+
+
+
+
+
+
+
+
+
+ 18 We simply assume Earth’s gravitational acceleration (g) to be constant as well.
+
+=== SOURCE_PDF_PAGE 1388 ===
+19.5. DIFFERENTIAL PRESSURE TRANSMITTERS                                                          1361
+
+
+
+    This simple technique works even if the vessel is under pressure from a gas or a vapor (rather
+
+than being vented as was the case in the previous example). All we need to do to compensate for
+
+this other pressure is to connect the DP transmitter’s “low” port to the top of the vessel so it senses
+
+nothing but the gas pressure:
+
+
+
+                                                Isolation
+
+                                                 valve
+
+
+
+
+
+
+
+
+
+                         Liquid storage
+
+                             vessel
+
+                          (pressurized)
+
+
+
+
+
+                                                Isolation                     Level signal
+
+                                                 valve
+
+                                                             H     L
+
+
+
+
+
+
+
+
+
+    Since the transmitter responds only to differences of pressure between its two sensing ports,
+
+and the only cause for a difference of pressure in this application will be pressure generated by the
+
+height of a liquid column, the transmitter’s signal becomes an exclusive representation of liquid level
+
+in the vessel, rejecting potential measurement errors caused by changes in gas pressure within the
+
+vessel. Any gas pressure within the vessel will be sensed equally by both ports on the transmitter as a
+
+“common-mode” pressure, thus canceling each other and having no effect on the differential pressure
+
+measurement. Only changes in liquid level within the vessel will cause the “high” port pressure to
+
+change independently of the “low” port pressure, changing the transmitter’s output signal.
+
+=== SOURCE_PDF_PAGE 1389 ===
+1362                              CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+Inferring gas and liquid flow
+
+Another common inferential measurement using DP transmitters is the measurement of fluid flow
+
+through a pipe. Pressure dropped across a constriction in the pipe varies in relation to flow rate
+
+(Q) and fluid density (ρ). So long as fluid density remains fairly constant, we may measure pressure
+
+drop across a piping constriction and use that measurement to infer flow rate.
+
+   The most common form of constriction used for this purpose is called an orifice plate, being
+
+nothing more than a metal plate with a precisely machined hole in the center. As fluid passes
+
+through this hole, its velocity changes, causing a pressure drop to form:
+
+
+
+
+
+                                                                Flow signal
+
+
+
+                                                H    L
+
+
+
+
+
+
+
+                            Isolation                         Isolation
+
+                             valve                             valve
+
+
+
+
+
+
+
+
+
+                                                   Orifice plate
+
+                                               (sandwiched between
+
+                                                 two pipe flanges)
+
+
+
+    Once again, we see the common-mode rejection abilities of the pressure transmitter used for
+
+practical advantage. Since both ports of the transmitter connect to the same process line, static
+
+fluid pressure within that line has no effect on the measurement. Only differences of pressure
+
+between the upstream and downstream sides of the constriction (orifice plate) cause the transmitter
+
+to register flow.
+
+
+
+
+
+19.6      Pressure sensor accessories
+
+Multiple accessories exist for pressure-sensing devices to function optimally in challenging process
+
+environments. Sometimes, we must use special accessories to protect the pressure instrument against
+
+hazards of certain process fluids. One such hazard is pressure pulsation, for example at the discharge
+
+of a piston-type (positive-displacement) high-pressure pump. Pulsating pressure can quickly damage
+
+mechanical sensors such as bourdon tubes, either by wear of the mechanism transferring pressure
+
+element motion to an indicating needle, and/or fatigue of the metal element itself.
+
+=== SOURCE_PDF_PAGE 1390 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                                1363
+
+
+
+19.6.1     Valve manifolds
+
+An important accessory to the DP transmitter is the valve manifold. This device incorporates
+
+manual valves to isolate and equalize pressure from the process to the transmitter, for maintenance
+
+and calibration purposes.
+
+    The following illustration shows the three valves comprising a three-valve manifold (within the
+
+dotted-line box), as well as a fourth valve called a “bleed” valve used to vent trapped fluid pressure
+
+to atmosphere:
+
+
+
+
+
+                                                                Bleed valve
+
+
+
+                                             H    L
+
+
+
+
+
+
+
+                                                              Equalizing valve
+
+
+
+                    Block valve                               Block valve
+
+
+
+
+
+
+
+                                  Impulse lines to process . . .
+
+
+
+   While this illustration shows the three valves as separate devices, connected together and to
+
+the transmitter by tubing, three-valve manifolds are more commonly manufactured as monolithic
+
+devices: the three valves cast together into one block of metal, attaching to the pressure transmitter
+
+by way of a flanged face with O-ring seals. Bleed valves are most commonly found as separate
+
+devices threaded into one or more of the ports on the transmitter’s diaphragm chambers.
+
+=== SOURCE_PDF_PAGE 1391 ===
+1364                                     CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+    The following photograph shows a three-valve manifold bolted to a Honeywell model ST3000
+
+differential pressure transmitter. A bleed valve fitting may be seen inserted into the upper port on
+
+the nearest diaphragm capsule flange:
+
+
+
+
+
+
+
+
+
+    In normal operation, the two block valves are left open to allow process fluid pressure to reach
+
+the transmitter. The equalizing valve is left tightly shut so no fluid can pass between the “high”
+
+and “low” pressure sides. To isolate the transmitter from the process for maintenance, one must
+
+close the block valves and open the equalizing valve. The best sequence to follow is to first close the
+
+high-pressure block valve, then open the equalizing valve, then close the low-pressure block valve.
+
+This sequence ensures the transmitter cannot be exposed to a high differential pressure during the
+
+isolation procedure, and that the trapped fluid pressure inside the transmitter will be as low as
+
+possible prior to “venting” to atmosphere. Finally, the “bleed” valve is opened at the very last step
+
+to relieve pent-up fluid pressure within the manifold and transmitter chambers19 :
+
+
+
+
+
+
+
+
+
+  19 To return the transmitter to live service, simply reverse these steps: close the bleed valve, open the low-pressure
+
+
+
+block valve, close the equalizing valve, and finally open the high-pressure block valve.
+
+=== SOURCE_PDF_PAGE 1392 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                               1365
+
+
+
+   Final valve positions for both states are shown in the following illustrations:
+
+
+
+                Normal operation                         Removed from service
+
+
+
+
+
+
+
+
+
+                      H     L                                      H    L
+
+
+
+
+
+                                  Shut                                         Open
+
+
+
+
+
+
+
+                       Shut                                         Open
+
+                         Open                                          Shut
+
+                     Open                                         Shut
+
+
+
+
+
+
+
+
+
+   For added safety, shut block valves should be tagged (and possibly locked) so that no unauthorized
+
+people will open them up in a state when the transmitter is vented or removed from the manifold.
+
+In other words, the same safety procedure of lock-out/tag-out (LOTO) common to electrical
+
+maintenance work is applicable to isolation valves as well.
+
+=== SOURCE_PDF_PAGE 1393 ===
+1366                                     CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+   A variation on this theme is the five-valve manifold, shown in this illustration:
+
+
+
+
+
+
+
+
+
+                                                   H   L
+
+
+
+
+
+
+
+            Equalizing valve                                             Equalizing valve
+
+
+
+                Block valve                                              Block valve
+
+
+
+                Bleed valve
+
+                                     To process            To process
+
+
+
+                                              To atmosphere
+
+                                         (or safe location elsewhere)
+
+
+
+   The presence of a built-in bleed valve in the five-valve manifold allows the technician to vent
+
+trapped pressure through a tube to some remote location, rather than directly venting at the
+
+transmitter. Valve positions for normal operation and maintenance on this manifold are as follows:
+
+
+
+                Normal operation                               Removed from service
+
+
+
+
+
+
+
+
+
+                          H   L                                           H    L
+
+
+
+
+
+
+
+
+
+                   Shut           Shut                               Open          Open
+
+                              Shut                                             Open
+
+                Open                 Open                         Shut                Shut
+
+
+
+
+
+
+
+
+
+    It is critically important that the equalizing valve(s) never be open on any transmitter manifold
+
+while both block valves are open! Doing so will allow process fluid to flow through the equalizing
+
+valve(s) from the high-pressure side of the process to the low-pressure side of the process. If the
+
+impulse tubes connecting the manifold to the process are intentionally filled with a fill fluid (such
+
+as glycerin, to displace process water from entering the impulse tubes; or water in a steam system),
+
+this fill fluid will be lost. Also, if the process fluid is dangerously hot or radioactive, a combination
+
+of open equalizing and block valves will let that dangerous fluid reach the transmitter and manifold,
+
+possibly causing damage or creating a personal hazard. Speaking from personal experience, I once
+
+=== SOURCE_PDF_PAGE 1394 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                               1367
+
+
+
+made this mistake on a DP transmitter connected to a steam system, causing hot steam to flow
+
+through the manifold and overheat the equalizing valve so that it seized open and could not be shut
+
+again! The only way I was able to stop the flow of hot steam through the manifold was to locate
+
+and shut a sliding-gate hand valve between the impulse tube and the process pipe. Fortunately, this
+
+cast steel valve was not damaged by the heat and was still able to shut off the flow.
+
+
+
+   Pressure transmitter valve manifolds also come in single block-and-bleed configurations, for gauge
+
+pressure applications. Here, the “low” pressure port of the transmitter is vented to atmosphere, with
+
+only the “high” pressure port connected to the impulse line:
+
+
+
+
+
+
+
+
+
+                                                 H     L
+
+                                                           (vent)
+
+
+
+
+
+
+
+
+
+                         Block valve
+
+                                                              Bleed valve
+
+
+
+
+
+                                  Impulse line to process . . .
+
+=== SOURCE_PDF_PAGE 1395 ===
+1368                               CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+    The following photograph shows a bank of eight pressure transmitters, seven out of the eight being
+
+equipped with a single block-and-bleed manifold. The eighth transmitter (bottom row, second-from
+
+left) sports a 5-valve manifold:
+
+
+
+
+
+
+
+
+
+    If you look closely at the photograph, you can see the bleed valve fittings installed on all the
+
+upper ports. Only the transmitter with the 5-valve manifold has two bleed valve fittings because it
+
+is the only DP transmitter of the group. The other seven transmitters are all gauge pressure units,
+
+and so only have one port to bleed.
+
+
+
+    A good habit to cultivate when operating valve handles on transmitter manifolds is to “back
+
+off” the open valves approximately one-quarter turn after opening. This discourages seizing in the
+
+full-open position, and also makes it possible for someone to more easily tell the states of the valves
+
+by feel: a closed valve will not easily turn (because it is tightened onto its seat) while an open valve
+
+is free to turn either direction a bit. Since there should be no flow going through the valves of a
+
+transmitter manifold, it is irrelevant whether an open manifold valve is 100% open or 90% open or
+
+80% open, so there is no harm in “backing off” an open valve from the full-open position. It would
+
+of course be bad to do this with a closed valve, since any valve plug must be pressed tight into its
+
+seat in order to achieve positive shut-off.
+
+=== SOURCE_PDF_PAGE 1396 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                                              1369
+
+
+
+19.6.2      Bleed (vent) fittings
+
+Before removing a pressure transmitter from live service, the technician must “bleed” or “vent”
+
+accumulated fluid pressure to atmosphere in order to achieve a zero energy state prior to
+
+disconnecting the transmitter from the impulse lines. Some valve manifolds provide a bleed valve
+
+for doing just this, but many do not20 . An inexpensive and common accessory for pressure-sensing
+
+instruments (especially transmitters) is the bleed valve fitting or vent valve fitting, installed on the
+
+instrument as a discrete device. The most common bleed fitting is equipped with 1/4 inch male
+
+NPT pipe threads, for installation into one of the 1/4 inch female NPT pipe ports typically provided
+
+on pressure transmitter flanges. The bleed fitting is operated with a small wrench, loosening a ball-
+
+tipped plug off its seat to allow process fluid to escape through a small vent hole in the side of the
+
+fitting. The following photographs show close-up views of a bleed fitting both assembled (left) and
+
+with the plug fully extracted from the fitting (right). The bleed hole may be clearly seen in both
+
+photographs:
+
+
+
+
+
+
+
+
+
+    When installed directly on the flanges of a pressure instrument, these bleed valves may be used
+
+to bleed unwanted fluids from the pressure chambers, for example bleeding air bubbles from an
+
+instrument intended to sense water pressure, or bleeding condensed water out of an instrument
+
+intended to sense compressed air pressure.
+
+    The following photographs show bleed fittings installed two different ways on the side of a pressure
+
+transmitter flange, one way to bleed gas out of a liquid process (located on top) and the other way
+
+to bleed liquid out of a gas process (located on bottom):
+
+
+
+
+
+
+
+
+
+ 20 The standard 3-valve manifold, for instance, does not provide a bleed valve – only block and equalizing valves.
+
+=== SOURCE_PDF_PAGE 1397 ===
+1370                               CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+    With the bleed plug completely removed, the open bleed fitting provides a port through which
+
+one may apply air pressure for testing the response of the pressure transmitter. A special test fitting
+
+called a bleed port adapter or DP transmitter calibration fitting – colloquially known as a stinger –
+
+threads into the opened bleed fitting. A photograph of a bleed port adapter is shown here:
+
+
+
+
+
+
+
+
+
+    This special fitting allows a compression-style tube to be temporarily connected to the opened
+
+bleed port, which then allows the connection of an air pump and test pressure gauge to the
+
+transmitter. Thus, the bleed port adapter enables a technician to conveniently apply test pressures
+
+to the DP transmitter without having to loosen any of the instrument manifold bolts, tapered thread
+
+pipe connections, or impulse tube compression fittings.
+
+=== SOURCE_PDF_PAGE 1398 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                                  1371
+
+
+
+    When performing field checks of pressure transmitters, bleed port adapters substantially reduce
+
+the amount of time necessary to field-test pressure instruments. The following sequence of
+
+illustrations show how a bleed port adapter may be used in conjunction with a three-valve instrument
+
+manifold to isolate a DP transmitter from a process and then subject it to test pressures from a
+
+hand pump:
+
+
+
+
+
+                                                                                    Under test
+
+Normal operation                     Removed from service                         (using "stinger")
+
+
+
+                                                                   Test gauge
+
+ Shut           Shut                      Open           Open                      Open           Open
+
+        H   L                                    H   L                                    H   L
+
+
+
+
+
+
+
+
+
+       Shut                                     Open                                     Shut
+
+         Open                                      Shut                                     Shut
+
+     Open                                     Shut                                     Shut
+
+
+
+
+
+
+
+
+
+                                                                          Hand pump
+
+
+
+    Note how both bleed vents must be opened, and the equalizing valve shut, in order to apply a
+
+test pressure to the DP transmitter. Although it is possible to safely bleed pressure from both sides
+
+of a DP instrument through just one bleed fitting (through the open equalizing valve), both bleeds
+
+must be open in order to perform a pressure test. If the “L” side bleed fitting is left in the shut
+
+position, some pressure may be trapped there as pressure is applied to the “H” side by the hand
+
+pump. If the equalizing valve is left open, no difference of pressure will be allowed to form across
+
+the DP instrument.
+
+=== SOURCE_PDF_PAGE 1399 ===
+1372                               CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+19.6.3     Pressure pulsation damping
+
+A simple way to mitigate the effects of pulsation on a pressure gauge is to fill the inside of the gauge
+
+with a viscous liquid such as glycerin or oil. The inherent friction of this fill liquid has a “shock-
+
+absorber” quality which damps the gauge mechanism’s oscillatory motion and helps protect against
+
+damage from pulsations or from external vibration. This method is ineffectual for high-amplitude
+
+pulsations, though.
+
+   An oil-filled pressure gauge may be seen in the following photograph. Note the air bubble near
+
+the top of the gauge face, which is the only visual indication of an oil filling:
+
+
+
+
+
+
+
+
+
+    A more sophisticated method for damping pulsations seen by a pressure instrument is called a
+
+snubber, and it consists of a fluid restriction placed between with the pressure sensor and the process.
+
+The simplest example of a snubber is a simple needle valve (an adjustable valve designed for low
+
+flow rates) placed in a mid-open position, restricting fluid flow in and out of a pressure gauge:
+
+
+
+                                                        Pressure gauge
+
+
+
+                                                       Needle valve
+
+                                                         (partially open)
+
+
+
+
+
+
+
+                                         Pipe
+
+
+
+    At first, the placement of a throttling valve between the process and a pressure-measuring
+
+instrument seems rather strange, because there should not be any continuous flow in or out of
+
+the gauge for such a valve to throttle! However, a pulsing pressure causes a small amount of
+
+alternating flow in and out of the pressure instrument, owing to the expansion and contraction of
+
+the mechanical pressure-sensing element (bellows, diaphragm, or bourdon tube). The needle valve
+
+provides a restriction for this flow which, when combined with the fluid capacitance of the pressure
+
+=== SOURCE_PDF_PAGE 1400 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                                  1373
+
+
+
+instrument, combine to form a low-pass filter of sorts. By impeding the flow of fluid in and out
+
+of the pressure instrument, that instrument is prevented from “seeing” the high and low peaks of
+
+the pulsating pressure. Instead, the instrument registers a much steadier pressure over time. An
+
+electrical analogy for a pressure snubber is an RC low-pass filter circuit “damping” voltage pulsations
+
+from reaching a DC voltmeter:
+
+
+
+                                                                     Voltmeter needle
+
+                                                                     vibrates with AC
+
+                                                                        "pulsations"
+
+
+
+                                                                                      DC
+
+                                                                                   voltmeter
+
+                                "Pulsing" voltage
+
+                               source (DC + AC)
+
+                                                         +
+
+                                                         −
+
+
+
+
+
+
+
+
+
+                                             Low-pass filter          Voltmeter needle
+
+                                                                          no longer
+
+                                                                          vibrates
+
+                                                                                      DC
+
+                                                                                   voltmeter
+
+          "Pulsing" voltage
+
+         source (DC + AC)
+
+                                    +
+
+                                    −
+
+
+
+
+
+    One potential problem with the needle valve solution is that the small orifice inside the needle
+
+valve may plug up over time with debris from dirty process fluid. This, of course, would be bad
+
+because plugging will cause the pressure instrument to respond too slowly, or not at all if the plugging
+
+is complete.
+
+=== SOURCE_PDF_PAGE 1401 ===
+1374                                    CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+     A solution to this problem is to fill the pressure sensor mechanism with a clean liquid (called a
+
+fill fluid ) and use that fill fluid to transfer pressure from the process fluid to the pressure-sensing
+
+element using a slack diaphragm or some other membrane separating the process fluid from the fill
+
+fluid:
+
+
+
+                                                           Pressure gauge
+
+
+
+                                     Filled with          Needle valve
+
+                                    clean fluid             (partially open)
+
+
+
+                                                               Isolating diaphragm
+
+
+
+                                          Pipe
+
+
+
+   It should be noted that most pressure snubbers utilize a fixed-geometry orifice rather than an
+
+adjustable needle valve to dampen pressure pulsations seen at the pressure gauge.
+
+
+
+    In order for the fill fluid and isolating diaphragm to work effectively, there cannot be any gas
+
+bubbles in the fill fluid – it must be a “solid” hydraulic system from the diaphragm to the sensing
+
+element. Gas bubbles present in the filled system would make that volume compressible, which
+
+means the isolating diaphragm would have to move more than necessary to transfer pressure to the
+
+instrument’s sensing element. This would mean motion at the isolating diaphragm caused by process
+
+pressure changes would be “lost” and not fully transferred to the instrument’s sensing element,
+
+thereby introducing a pressure measurement error21 . For this reason, isolating diaphragm systems
+
+for pressure instruments are usually “packed” with fill fluid at the point and time of manufacture,
+
+then sealed in such a way that they cannot be opened for any form of maintenance. Consequently,
+
+any fill fluid leak in such a system immediately ruins it.
+
+
+
+
+
+
+
+
+
+  21 This concept will be immediately familiar to anyone who has ever had to “bleed” air bubbles out of an automobile
+
+
+
+brake system. With air bubbles in the system, the brake pedal has a “spongy” feel when depressed, and much
+
+pedal motion is required to achieve adequate braking force. After bleeding all air out of the brake fluid tubes, the
+
+pedal motion feels much more “solid” than before, with minimal motion required to achieve adequate braking force.
+
+Imagine the brake pedal being the isolating diaphragm, and the brake pads being the pressure sensing element inside
+
+the instrument. If enough gas bubbles exist in the tubes, the brake pedal might stop against the floor when fully
+
+pressed, preventing full force from ever reaching the brake pads. Likewise, if the isolating diaphragm hits a hard
+
+motion limit due to gas bubbles in the fill fluid, the sensing element will not experience full process pressure.
+
+=== SOURCE_PDF_PAGE 1402 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                             1375
+
+
+
+19.6.4    Remote and chemical seals
+
+Isolating diaphragms have merit even in scenarios where pressure pulsations are not a problem.
+
+Consider the case of a food-processing system where we must remotely measure pressure inside a
+
+mixing vessel:
+
+
+
+
+
+                                                               Wall
+
+
+
+
+
+
+
+
+
+                                                                       Pressure gauge
+
+
+
+                                   Vessel
+
+
+
+
+
+                                                                         Tube
+
+
+
+
+
+
+
+
+
+   The presence of the tube connecting the vessel to the pressure gauge poses a hygiene problem.
+
+Stagnant process fluid (in this case, some liquid food product) inside the tube will encourage
+
+microbial growth, which will eventually contaminate the vessel no matter how well or how often the
+
+vessel is cleaned. Even automated Clean-In-Place and Steam-In-Place (CIP and SIP, respectively)
+
+protocols where the vessel is chemically purged between batches cannot prevent this problem because
+
+the cleaning agents never purge the entire length of the tubing (ultimately, to the bourdon tube or
+
+other sensing element inside the gauge).
+
+=== SOURCE_PDF_PAGE 1403 ===
+1376                                      CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+     A solution to this problem is to install an isolating diaphragm at the vessel, and a liquid-filled
+
+capillary tube to transfer sensed pressure to the instrument. Process pressure presses against this
+
+diaphragm, which in turn transfers22 pressure to the “fill fluid” inside the capillary tube. This sealed
+
+fill fluid then presses against the instrument’s sensing element (diaphragm, bourdon tube, bellows,
+
+etc.). Process (food) liquid cannot enter this sealed tube, and the isolating diaphragm will be cleaned
+
+with every CIP cycle. Thus, we completely eliminate the problem of microbial contamination:
+
+
+
+
+
+                                                                               Wall
+
+
+
+
+
+
+
+
+
+                                                                                         Pressure gauge
+
+
+
+                                            Vessel
+
+
+
+
+
+
+
+                                                                     Isolating
+
+                                                                                       Capillary tubing
+
+                                                                                          (with fill fluid)
+
+                                                                     diaphragm
+
+
+
+
+
+
+
+
+
+   Such systems are often referred to as remote seals, and they are available on a number of different
+
+pressure instruments including gauges, transmitters, and switches. If the purpose of an isolating
+
+diaphragm and fill fluid is to protect the sensitive instrument from corrosive or otherwise harsh
+
+chemicals, it is often referred to as a chemical seal.
+
+
+
+
+
+
+
+   22 So long as the isolating diaphragm is “slack” (i.e. has no appreciable tautness or resistance to movement),
+
+
+
+the pressure of the fill fluid inside the capillary tube will be equal to the pressure of whatever fluid is within the
+
+process vessel. If any pressure imbalance were to develop between the process and fill fluids, the isolating diaphragm
+
+would immediately shift position away from the higher-pressure fluid and toward the lower-pressure fluid until equal
+
+pressures were re-established. In real practice, isolating diaphragms do indeed have some stiffness opposing motion,
+
+and therefore do not perfectly transfer pressure from the process fluid to the fill fluid. However, this pressure difference
+
+is usually negligible.
+
+=== SOURCE_PDF_PAGE 1404 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                               1377
+
+
+
+   The following photograph shows a pressure gauge equipped with a chemical seal diaphragm.
+
+Note that the chemical seal on this particular gauge is close-coupled to the gauge, since the only
+
+goal here is protection of the gauge from harsh process fluids, not the ability to remotely mount the
+
+gauge:
+
+=== SOURCE_PDF_PAGE 1405 ===
+1378                              CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+    A view facing the bottom of the flange reveals the thin metal isolating diaphragm keeping process
+
+fluid from entering the gauge mechanism. Only inert fill fluid occupies the space between this
+
+diaphragm and the gauge’s bourdon tube:
+
+
+
+
+
+
+
+
+
+   The following illustration shows how the fill fluid transfers process fluid pressure to the gauge’s
+
+bourdon tube element while isolating that bourdon tube from the process fluid (shown here inside
+
+a pipe):
+
+
+
+
+
+
+
+
+
+                                                                              Bourdon
+
+                                                                               tube
+
+
+
+
+
+                                            Pinion gear
+
+                                                          Sector gear
+
+             Bourdon tube
+
+           pressure gauge                                                k
+
+                                                                        Lin
+
+       with isolating diaphragm
+
+
+
+
+
+                                                               Fill fluid
+
+                            Pointer
+
+
+
+
+
+
+
+            Pipe                                                              Isolating diaphragm
+
+
+
+
+
+                                           (process fluid)
+
+=== SOURCE_PDF_PAGE 1406 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                                                1379
+
+
+
+   The only difference between this chemical-seal gauge and a remote-seal gauge is the small-
+
+diameter capillary tubing used to connect the gauge to a remote diaphragm. An illustration showing
+
+the internals of a remote seal system appears here:
+
+
+
+
+
+
+
+
+
+                                                                                                       Bourdon
+
+                                                                                                        tube
+
+
+
+
+
+                                       Bourdon tube                  Pinion gear
+
+                                                                                   Sector gear
+
+                                      pressure gauge
+
+                                     with remote seal                                             k
+
+                                                                                                 Lin
+
+           (process fluid)
+
+                                  Pipe
+
+                                                  Pointer
+
+                                                                                        Fill fluid
+
+
+
+
+
+                                                Capillary tube
+
+
+
+
+
+
+
+                                     Remote isolating diaphragm
+
+=== SOURCE_PDF_PAGE 1407 ===
+1380                              CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+    Direct-reading gauges are not the only type of pressure instruments benefiting from remote
+
+seals. Pressure switches and pressure transmitters may also employ remote seals for the same
+
+reasons: protection of the transmitter sensor from harsh process fluid, elimination of impulse tube
+
+clogging problems, and/or the prevention of “dead-end” tube lengths where organic process fluid
+
+would stagnate and harbor microbial growths. In this photograph, you see three pressure sensing
+
+devices (gauge, transmitter, and switch, from top to bottom), each one with its own remote seal to
+
+sense fluid pressure in a large pipe:
+
+
+
+
+
+
+
+
+
+   The pressure transmitter (a Yokogawa unit) is the only instrument shown here using a capillary
+
+tube. The other two instruments use short lengths of rigid pipe. The capillary is visible in this
+
+photograph as a coiled tube covered in black plastic. It is actually a very small-diameter metal tube
+
+enclosed in a spiral-metal protective sheath which is in turn covered by black plastic.
+
+   This particular application happens to be in wastewater treatment, where sludge has a tendency
+
+to clog instrument impulse lines connected to the main piping. With remote seals in place, that
+
+problem is completely eliminated.
+
+=== SOURCE_PDF_PAGE 1408 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                                                  1381
+
+
+
+   The following photograph shows a Rosemount model 1151 electronic pressure transmitter
+
+equipped with a remote sealing diaphragm. Here we may see the coiled metal (“armor”) sheath
+
+protecting the capillary tube from damage:
+
+
+
+
+
+
+
+
+
+    A close-up view of the sealing diaphragm shows its corrugated design, allowing the metal to
+
+easily flex and transfer pressure to the fill fluid within the capillary tubing23 :
+
+
+
+
+
+
+
+
+
+    As with the isolating diaphragms of the pressure-sensing capsule, these remote diaphragms need
+
+only transfer process fluid pressure to the fill fluid and (ultimately) to the taut sensing element
+
+inside the instrument. Therefore, these diaphragms perform their function best if they are designed
+
+to easily flex. This allows the sensing diaphragm to provide the vast majority of the opposing force
+
+to the fluid pressure, as though it were the only spring element in the fluid system.
+
+
+
+  23 Like all instrument diaphragms, this one is sensitive to damage from contact with sharp objects. If the diaphragm
+
+
+
+ever becomes nicked, dented, or creased, it will tend to exhibit hysteresis in its motion, causing calibration errors for
+
+the instrument. For this reason, isolating diaphragms are often protected from contact by a plastic plug when the
+
+instrument is shipped from the manufacturer. This plug must be removed from the instrument before placing it into
+
+service.
+
+=== SOURCE_PDF_PAGE 1409 ===
+1382                                   CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+    The connection point between the capillary tube and the transmitter’s sensor capsule is labeled
+
+with a warning never to disassemble, since doing so would allow air to enter the filled system (or fill
+
+fluid to escape from the system) and thereby ruin its accuracy:
+
+
+
+
+
+
+
+
+
+     In order for a remote seal system to work, the hydraulic “connection” between the sealing
+
+diaphragm and the pressure-sensing element must be completely gas-free so there will be a “solid”
+
+transfer of motion from one end to the other24 . The presence of gas bubbles in the filled system will
+
+cause some of the isolating diaphragms’ motion to be “lost” rather than be fully transferred to the
+
+instrument’s pressure-sensing element. For this reason, the capillary system must remain perfectly
+
+sealed at all times! Breaching this seal, even for just a brief moment, will ruin the system.
+
+     A protective measure visible in this photograph is the orange compound painted on the screw
+
+head and on the capillary tube connector. This is simply a visual indication that the factory seal is
+
+still intact, since any motion of the screw or of the tube connector would crack the brittle orange
+
+compound and betray the breach.
+
+
+
+
+
+
+
+
+
+  24 Anyone familiar with “bleeding” air bubbles out of automotive hydraulic brake systems will understand this
+
+
+
+concept. In order for the pedal-operated hydraulic brakes in an automobile to function as designed, the hydraulic
+
+system must be gas-free. Incompressible liquid transfers pressure without loss of motion, whereas compressible gas
+
+bubbles will “give” in to pressure and result in lost brake pad motion for any given brake pedal motion. Thus, an
+
+hydraulic brake system with air bubbles in it will have a “spongy” feel at the brake pedal, and may not give full
+
+braking force when needed.
+
+=== SOURCE_PDF_PAGE 1410 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                                       1383
+
+
+
+     A potential problem with using remote diaphragms is the hydrostatic pressure generated by the
+
+fill fluid if the pressure instrument is located far away (vertically) from the process connection point.
+
+For example, a pressure gauge located far below the vessel it connects to will register a greater
+
+pressure than what is actually inside the vessel, because the vessel’s pressure adds to the hydrostatic
+
+pressure caused by the liquid in the tubing:
+
+
+
+
+
+
+
+
+
+                                 Vessel
+
+
+
+
+
+                          Pressure = Pprocess
+
+                          0 to 50 PSI
+
+
+
+
+
+                                                         Isolating
+
+                                                         diaphragm
+
+                                                                        Pelevation = ρgh = γh
+
+                                                   Tube              Elevation = 4.86 PSI
+
+                                                (with fill fluid)       (h)
+
+
+
+                                                                         Pressure = Pprocess + Pelevation
+
+
+
+                                                                                 Pressure gauge
+
+                                                                                 4.86 to 54.86 PSI
+
+                                                                                   (calibrated range)
+
+
+
+
+
+    This pressure may be calculated by the formula P = ρgh or P = γh where ρ is the mass density
+
+of the fill liquid or γ is the weight density of the fill liquid. For example, a 12 foot capillary tube
+
+height filled with a fill liquid having a weight density of 58.3 lb/ft3 will generate an elevation pressure
+
+of almost 700 lb/ft2 , or 4.86 PSI. If the pressure instrument is located below the process connection
+
+point, this 4.86 PSI offset must be incorporated into the instrument’s calibration range. If we desire
+
+this pressure instrument to accurately measure a process pressure range of 0 to 50 PSI, we would
+
+have to calibrate it for an actual range of 4.86 to 54.86 PSI.
+
+    The reverse problem exists where the pressure instrument is located higher than the process
+
+connection: here the instrument will register a lower pressure than what is actually inside the
+
+vessel, offset by the amount predicted by the hydrostatic pressure formulae ρgh or γh.
+
+    In all fairness, this problem is not limited to remote seal systems – even non-isolated systems
+
+=== SOURCE_PDF_PAGE 1411 ===
+1384                                    CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+where the tubing is filled with process liquid will exhibit this offset error. However, in filled-capillary
+
+systems a vertical offset is guaranteed to produce a pressure offset because fill fluids are always liquid,
+
+and liquids generate pressure in direct proportion to the vertical height of the liquid column and its
+
+density. Many common remote seal fill fluids have specific gravity ratings greater than 1 (i.e. they
+
+are denser than water) which means the offset error resulting from hydrostatic pressure will be even
+
+greater than that of a water-filled tube.
+
+    A similar problem unique to isolated-fill pressure instruments is measurement error caused by
+
+temperature extremes. Suppose the liquid-filled capillary tube of a remote seal pressure instrument is
+
+placed too near a hot steam pipe, furnace, or some other source of high temperature. The expansion
+
+of the fill fluid may cause the isolation diaphragm to extend to the point where it begins to tense
+
+and add a pressure to the fill fluid above and beyond that of the process fluid. Cold temperatures
+
+may wreak havoc with filled capillary tubes as well, if the fill fluid congeals or even freezes such that
+
+it no longer flows as it should. Fill fluid expansion/contraction effects may be mitigated by keeping
+
+the volume of the fill fluid to a minimum, which is why capillary (small-diameter) tubes are used to
+
+connect remote seals with instruments.
+
+    Another problem with remote seal pressure instruments is a time delay caused by the viscosity
+
+of the fill fluid as it moves through the small-diameter capillary tubes. This makes the pressure
+
+instrument slow to respond to changes in process fluid pressure, as though the pressure instrument
+
+were equipped with an (undesired) pressure snubber. While minimal capillary tube diameter reduces
+
+the effects of temperature changes, it increases the effect of time delay.
+
+    Proper mounting of the instrument and proper selection of the fill fluid25 will help to avoid such
+
+problems. All in all, the potential for trouble with remote- and chemical-seal pressure instruments
+
+is greatly offset by their benefits in the right applications.
+
+
+
+   Some diaphragm-sealed pressure transmitters are equipped with close-coupled seals rather than
+
+remote seals to minimize hydrostatic, temperature, and time delay effects caused by fill fluid inside
+
+a capillary tube. A Rosemount extended-diaphragm pressure transmitter appears in the left-hand
+
+photograph, while a Yokogawa transmitter of the same basic design is shown installed in a working
+
+process in the right-hand photograph:
+
+
+
+
+
+
+
+
+
+  25 Most pressure instrument manufacturers offer a range of fill fluids for different applications.     Not only is
+
+temperature a consideration in the selection of the right fill fluid, but also potential contamination of or reaction
+
+with the process if the isolating diaphragm ever suffers a leak!
+
+=== SOURCE_PDF_PAGE 1412 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                                                  1385
+
+
+
+19.6.5       Filled impulse lines
+
+An alternate method for isolating a pressure-sensing instrument from direct contact with process
+
+fluid is to fill the impulse lines with a harmless fluid, which in turn directly contacts the process
+
+fluid. Filling impulse tubes with a static fluid works when gravity is able to keep the fill fluid in
+
+place, such as in this example of a pressure transmitter connected to a water pipe by a glycerin-filled
+
+impulse line:
+
+
+
+
+
+                         Water pipe
+
+
+
+                                                               Isolation ("block") valve
+
+
+
+
+
+
+
+
+
+                                     Impulse line             Pressure transmitter
+
+                                (filled with glycerin which
+
+                                  is denser than water)
+
+                                                                                      Air supply
+
+                                                                                            . . . PV signal
+
+                                                                    H      L
+
+
+
+
+
+
+
+
+
+                                         Fill valve
+
+                                                               Block valve
+
+     A reason someone might do this is for freeze protection, since glycerin freezes at a lower
+
+temperature than water. If the impulse line were filled with process water, it might freeze solid
+
+in cold weather conditions (the water in the pipe cannot freeze so long as it is forced to flow). The
+
+greater density of glycerin keeps it placed in the impulse line, below the process water line. A fill
+
+valve is provided near the transmitter so a technician may re-fill the impulse line with glycerin (using
+
+a hand pump) if ever needed.
+
+     As with a remote diaphragm, a filled impulse line will generate its own pressure proportional to
+
+the height difference between the point of process connection and the pressure-sensing element. If
+
+the height difference is substantial, the pressure offset resulting from this difference in elevation will
+
+require compensation by means of an intentional “zero shift” of the pressure instrument when it is
+
+calibrated.
+
+     With no isolating diaphragm to separate process fluid from the fill fluid, it is critical that the
+
+fill fluid be compatible26 with the process fluid. Not only does this imply a total lack of chemical
+
+reactivity between the two fluids, but it also means the two fluids should not be readily miscible
+
+(capable of mixing in any proportion).
+
+
+
+
+
+   26 Truth be told, this is a requirement for all pressure transmitter fill fluids even when isolating diaphragms are in
+
+
+
+place to prevent mixing of process and fill fluids, because no diaphragm is 100% guaranteed to seal forever. This
+
+means every pressure transmitter must be chosen for the application in mind, since modern DP transmitters all use
+
+fill fluid in their internal sensors, whether or not the impulse lines are also filled with a non-reactive fluid.
+
+=== SOURCE_PDF_PAGE 1413 ===
+1386                              CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+   An important consideration in filled-line systems is how to refill the impulse line(s) without
+
+damaging the pressure instrument. Hand-operated pumps are commonly used to refill impulse lines,
+
+but such pumps are often capable of generating greater fluid pressures than the instrument can safely
+
+withstand. If we were to connect a glycerin pump to the filled system pictured previously, it would
+
+be advisable to shut the transmitter’s block valve to ensure we did not accidently over-pressure the
+
+transmitter. This is especially true if the impulse line happens to become plugged with debris, and
+
+substantial glycerin pressure from the hand pump is required to dislodge the blockage:
+
+
+
+
+
+                    Water pipe
+
+
+
+                                                    Open
+
+
+
+
+
+
+
+
+
+                                                                           Air supply
+
+                                                                                  . . . PV signal
+
+                                                   Shut
+
+                                                          H     L
+
+
+
+
+
+
+
+
+
+                                        Open
+
+                                                      Shut block valve protects the transmitter
+
+                                                   from over-pressuring while filling with glycerin
+
+
+
+                                          Flexible hose
+
+              Glycerin
+
+               pump
+
+
+
+
+
+   In fact, the issue of impulse tube plugging is another reason to consider filled-line connections
+
+between pressure instruments and process lines or vessels. If ever a plug develops in the line, re-
+
+pumping the lines with fresh fill fluid is a practical way to clear the plug without disassembling any
+
+part of the system.
+
+   For processes where impulse line plugging is a chronic problem, another solution exists called
+
+purging impulse lines, discussed in the next section.
+
+=== SOURCE_PDF_PAGE 1414 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                                1387
+
+
+
+19.6.6    Purged impulse lines
+
+Another method for isolating a pressure instrument from direct contact with process fluid,
+
+particularly when the impulse line is prone to plugging, is purging the line with a continuous flow
+
+of clean fluid. Consider this example, where pressure is measured at the bottom of a sedimentation
+
+vessel:
+
+
+
+
+
+
+
+                                                     Slurry
+
+
+
+
+
+
+
+
+
+                                                                     Clarified slurry
+
+                Sedimentation tank
+
+
+
+
+
+
+
+
+
+                                                           Pressure transmitter
+
+                                                 Isolation valve
+
+                                                     (fully open)
+
+
+
+                                                                       H     L
+
+                                                                                 (vented)
+
+
+
+
+
+
+
+                                                                                    Purge
+
+                                                                                  water supply
+
+                         Sludge drainage
+
+                             valve
+
+                                                  Purge valve              Check valve
+
+                                                  (partially open)
+
+
+
+
+
+
+
+
+
+                                              Sludge
+
+=== SOURCE_PDF_PAGE 1415 ===
+1388                              CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+    In this system, a continuous flow of clean water enters through a pressure-dropping “purge valve”
+
+and flows through the impulse line, keeping it clear of sediment while still allowing the pressure
+
+instrument to sense pressure at the bottom of the vessel. A check valve guards against reverse
+
+flow through the purge line, in case process fluid pressure ever exceeds purge supply pressure. The
+
+continuous water purge maintains clean impulse tubing, and ensures the pressure transmitter never
+
+contacts process fluid directly.
+
+
+
+    A very important element of any purge system is a restriction between the purge supply and the
+
+connection with the process and pressure-sensing device. It is important that the pressure-sensing
+
+instrument senses the pressure of the process fluid and not the (higher) pressure of the purge fluid
+
+supply. In the example shown, the purge valve fulfills the role of this restriction, which is why it
+
+must be left in a partially-open condition, rather than fully-open.
+
+    If this purge restriction is not restrictive enough, the purge fluid flow rate will be too great,
+
+resulting in a dynamic pressure drop developed across the length of the impulse line. This pressure
+
+drop will add to the pressure of the process fluid inside the vessel, creating a positive pressure
+
+measurement error at the instrument (i.e. the instrument will register more pressure than there
+
+actually is in the vessel). The purge restriction should be set to allow just enough purge fluid flow
+
+to guard against plugging, and no more.
+
+    Purged systems are very useful, but a few requirements are necessary in order to ensure accurate
+
+and reliable operation:
+
+
+
+   • The purge fluid supply must be reliable: if the flow stops for any reason, the impulse line may
+
+     plug!
+
+
+
+   • The purge fluid supply pressure must exceed the process pressure at all times, or else process
+
+     fluid will flow backward into the impulse line!
+
+
+
+   • The purge fluid flow must be maintained at a low rate, to avoid pressure measurement errors.
+
+
+
+   • The purge fluid should be introduced into the impulse line as close to the process connection
+
+     as possible, to minimize errors due to the purge flow rate through long lengths of tubing.
+
+
+
+   • The purge fluid must not adversely react with the process.
+
+
+
+   • The purge fluid must not contaminate the process.
+
+
+
+   • The purge fluid must be reasonable in cost, since it will be continuously consumed over time.
+
+
+
+    A useful accessory to include in any purge system is a visual flow indicator such as a rotameter.
+
+Such an indicator is useful for manual adjustment of purge flow rate, and also as a troubleshooting
+
+aid, to indicate if anything happens to halt the purge flow.
+
+    In the previous example, the purge fluid was clean water. Many options exist for purge fluids
+
+other than water, though. Gases such as air, nitrogen, or carbon dioxide are often used in purged
+
+systems, for both gas and liquid process applications.
+
+=== SOURCE_PDF_PAGE 1416 ===
+19.6. PRESSURE SENSOR ACCESSORIES                                                               1389
+
+
+
+  An illustration of a gas-purged pressure measurement system is shown here:
+
+
+
+
+
+
+
+                                            Slurry
+
+
+
+
+
+
+
+
+
+                                                            Clarified slurry
+
+        Sedimentation tank
+
+
+
+
+
+                                                                      Rotameter
+
+                                                                          Pressure regulator
+
+                                              Purge valve
+
+                                               (partially open)
+
+                                                                                           Purge
+
+                                                                                          gas supply
+
+
+
+
+
+                                                                             Pressure transmitter
+
+                                                                  H      L
+
+                                                                              (vented)
+
+
+
+
+
+
+
+                                                      (sloped run)
+
+                               Isolation valve
+
+                                   (fully open)
+
+                 Sludge drainage
+
+                     valve
+
+
+
+
+
+
+
+
+
+                                     Sludge
+
+=== SOURCE_PDF_PAGE 1417 ===
+1390                               CHAPTER 19. CONTINUOUS PRESSURE MEASUREMENT
+
+
+
+    An alternative to the pressure regulator, rotameter, and purge valve is a self-contained unit called
+
+a purge flow regulator which automatically adjusts to maintain a constant flow rate of purge gas
+
+into the purged impulse line:
+
+
+
+
+
+
+
+                                                 Slurry
+
+
+
+
+
+
+
+
+
+                                                               Clarified slurry
+
+          Sedimentation tank
+
+                                                           Purge flow regulator
+
+                                                                               Purge
+
+                                                                              gas supply
+
+
+
+
+
+
+
+
+
+                                                                             Pressure transmitter
+
+                                                                    H    L
+
+                                                                              (vented)
+
+
+
+
+
+
+
+                                                          (sloped run)
+
+                                  Isolation valve
+
+                                      (fully open)
+
+                    Sludge drainage
+
+                        valve
+
+
+
+
+
+
+
+
+
+                                         Sludge
+
+
+
+
+
+    It should be noted that liquid-purged impulse lines – just like filled lines and diaphragm-isolated
+
+lines – will generate hydrostatic pressure with vertical height. This is not a problem with gas-purged
+
+lines.

@@ -1,0 +1,29 @@
+30.2. BEFORE YOU TUNE . . .                                                                        2457
+
+   Minimum valve velocity is a priority in processes where the manipulated variable has an effect on
+some other process in the system. For example, liquid level control in a multi-stage (multi-“effect”)
+evaporator system where the discharge flow from one evaporator becomes the incoming flow for
+another evaporator, is a system where sharp changes in the manipulated variable of one control loop
+can upset downstream processes:
+
+                                A multi-effect evaporator system
+
+
+                     Effect 1   LT           Effect 2   LT           Effect 3   LT
+
+                                LC                      LC                      LC
+
+
+
+
+    In other words, an aggressively-tuned level controller on an upstream evaporator (e.g. Effect 1)
+may achieve its goal of holding liquid level very steady in that evaporator by varying its out-going
+flow, but it will do so at the expense of causing level variations in all downstream evaporators. Cases
+such as this call for controller tuning (at least in the upstream effects) responding slowly to errors.
+Proportional action will very likely be limited to low gain values (high proportional band values),
+and derivative action (if any is used at all) should be set to respond only to the process variable, not
+to error (PV − SP). This leaves the main work of stabilizing the loop to integral action, even though
+we know that integral action tends to overshoot following setpoint changes in an integrating process
+such as liquid level control. Understand that tuning a PID loop with the goal of minimizing valve
+motion will result in longer deviations from setpoint than if the controller were tuned to respond
+faster to process or setpoint changes.

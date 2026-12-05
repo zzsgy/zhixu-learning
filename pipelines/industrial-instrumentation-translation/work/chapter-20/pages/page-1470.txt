@@ -1,0 +1,47 @@
+20.3. HYDROSTATIC PRESSURE                                                                                        1443
+
+    If we add a third pressure transmitter to this system, located a known distance (x) above the
+bottom transmitter, we have all the pieces necessary for what is called a tank expert system. These
+systems are used on large storage tanks operating at or near atmospheric pressure, and have the
+ability to measure infer liquid height, liquid density, total liquid volume, and total liquid mass stored
+in the tank:
+
+
+                                      A "tank expert" system
+
+
+
+                                                                             Ptop
+                     Gas pressure                       H     L
+
+                                                                     (vented)
+                          (Pgas)
+                                               Pressure = Pgas
+                                                                                        LY            Height
+                                                                       Pmiddle
+
+                     Liquid              h-x
+          h                                                                              Pbottom
+                 Density = γ
+
+                                                        H     L
+
+                                                                     (vented)
+                                        x                                           H        L
+
+                                                                                                   (vented)
+                                   Pressure = Pgas + γ(h - x)
+                                                          Pressure = Pgas + γh
+
+   The pressure difference between the bottom and middle transmitters will change only if the liquid
+density changes10 , since the two transmitters are separated by a known and fixed height difference.
+
+
+
+
+   10 Assuming the liquid level is equal to or greater than x. Otherwise, the pressure difference between P
+                                                                                                              bottom and
+Pmiddle will depend on liquid density and liquid height. However, this condition is easy to check: the level computer
+simply checks to see if Pmiddle and Ptop are unequal. If so, then the computer knows the liquid level exceeds x and it
+is safe to calculate density. If not, and Pmiddle registers the same as Ptop , the computer knows those two transmitters
+are both registering gas pressure only, and it knows to stop calculating density.

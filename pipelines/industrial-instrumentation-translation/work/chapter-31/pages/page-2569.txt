@@ -1,0 +1,62 @@
+2542                                     CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    Other control systems require a bit more programming to implement feedforward. For example,
+consider the standard “Factory Configured Option 101” function block program for basic PID
+feedback control in a Siemens model 353 panel-mounted loop controller, contrasted against the
+version necessary for implementing feedforward action:
+
+
+                                      Factory Configured Option 101
+                    TC SETPT               Single Loop Controller
+                                          with Tracking Setpoint
+                    TV           01
+
+
+
+                                                                          NA
+                                                                    A/M
+               01                        P            01 A                01             S
+        AIN1                             S     PID                        AS                 AOUT1
+
+                                         F
+                    P                    A
+                         ALARM
+
+                    D
+
+
+
+
+                                              Modified program with
+                    TC SETPT                  feedforward action
+                    TV           01
+
+
+
+
+                                                                                    A          NA
+                                                                                         A/M
+               01                        P            01        A              01              01    S
+        AIN1                             S     PID              B    MTH1                      AS        AOUT1
+
+                                         F
+                    P                    A
+                         ALARM
+                                                                A + (B * FF_gain) - 50
+                    D
+
+
+
+
+               01                        A            01
+        AIN2                             B    MTH2
+                         (New)
+
+
+                                       A - (B * FF_gain) + 50
+
+
+
+   Note the necessary addition of two “math” function blocks as well as the extra analog input
+block for receiving the feedforward (load variable) transmitter’s signal: MTH1 needed to add the
+load transmitter’s feedforward signal to the controller’s output signal, and MTH2 needed to ensure

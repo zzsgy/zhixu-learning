@@ -1,0 +1,48 @@
+2598                                        CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    When choosing the proper action for each controller, we must consider each controller in this
+system – one at a time – as though it were the one being selected. In other words, we may give
+ourselves license to ignore the selector functions and just concentrate for the time being on how
+each controller needs to act in order to do its job when selected. Looking at the system from
+this perspective, we see that each level controller (when selected) acts as a master to the flow
+(slave) controller. Thus, what we have here is a cascade level/flow control system, with two master
+controllers selected on the basis of their output signals.
+    The flow controller (FIC) needs to be reverse-acting, because in order to counter-act an increase
+in flow rate it must close off the valve (i.e. decreasing output with increasing input = reverse action).
+Each level controller needs to be direct-acting, because in order to counter-act an increase in level
+it must call for more flow exiting the tank (i.e. increasing output with increasing input = direct
+action). Denoting these actions using “+” and “−” labels at each PV and SP input line:
+
+
+
+              Feed in
+
+                                                         Surge
+                                                          tank         LG
+
+
+                                    LT
+
+
+                                                                               ATO
+
+                            PV              PV
+                                   Direct
+           SP = 10%      LIC                LIC           SP = 90%    FT
+
+                                                                         PV
+                                   <                 >
+                                                              RSP
+               50%        LY                 LY                       FIC
+
+                      Low-select       High-select                   Reverse
+
+    Only now are we prepared to analyze the purpose of each selector function. Let’s begin with
+the low-select first. It selects the lowest of two values, either a fixed value of 50% or the output of
+the level controller with the 10% setpoint. Since we know this level controller is direct-acting, we
+may conclude that it will be selected if it sees a low level at its PV input. More specifically, it will
+be surely be selected if the measured tank level drops significantly below the setpoint value of 10%.
+Thus, we may conclude that the purpose of this level controller is to take over control if the tank
+level reaches or drops below the 10% mark.
+    Next, let us analyze the purpose of the other level controller (connected to the high-select
+function). Since the high-select function will select this level controller only if its output signal

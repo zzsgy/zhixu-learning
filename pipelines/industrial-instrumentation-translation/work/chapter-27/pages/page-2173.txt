@@ -1,0 +1,49 @@
+2146                                                                      CHAPTER 27. CONTROL VALVES
+
+27.10         Valve positioners
+The reason why a pneumatic control valve’s stem position corresponds linearly to the amount of air
+pressure applied to the actuator is because mechanical springs tend to follow Hooke’s Law, where
+the amount of spring motion (x) is directly proportional to applied force (F = kx). A pneumatic
+actuator applies force as a function of air pressure and piston/diaphragm area (F = P A), and
+the spring in turn compresses or stretches to generate an equal and opposite reaction force. The
+end-result is that actuator pressure linearly translates into valve stem motion (x = PkA ).
+    This linear and repeatable relationship between pneumatic signal pressure and valve stem position
+holds true if and only if the actuating diaphragm/piston and spring are the sole forces at work on the
+valve stem. If any other force acts upon this mechanism, the relationship between signal pressure
+and valve stem position will no longer be ideal.
+    Unfortunately, there exist many other forces acting on a valve stem besides the actuator force
+and the spring’s reaction force. Friction from the stem packing is one such force, and reaction force
+at the valve plug caused by differential pressure across the plug’s area is another15 . These forces
+conspire to re-position the valve stem so stem travel does not precisely correlate to actuating fluid
+pressure.
+    A common solution to this dilemma is to add a positioner to the control valve assembly. A
+positioner is a motion-control device designed to actively compare stem position against the control
+signal, adjusting pressure to the actuator diaphragm or piston until the correct stem position is
+reached:
+
+
+
+                                                       Air line to
+                                                       diaphragm
+                               Control
+                                valve                                Air supply
+                                                                       Control signal
+
+                                                          Positioner
+
+
+
+    Positioners essentially act as control systems within themselves16 : the valve’s stem position
+is the process variable (PV), the command signal to the positioner is the setpoint (SP), and the
+positioner’s signal to the valve actuator is the manipulated variable (MV) or output. Thus, when
+a process controller sends a command signal to a valve equipped with a positioner, the positioner
+receives that command signal and applies as much or as little air pressure to the actuator as needed
+  15 One way to minimize dynamic forces on a globe valve plug is to use a double-ported plug design, or to use a
+
+balanced plug on a cage-guided globe valve. A disadvantage to both these valve plug designs, though, is greater
+difficulty achieving tight shut-off.
+  16 The technical term for this type of control system is cascade, where one controller’s output becomes the setpoint
+
+for a different controller. In the case of a valve positioner, the positioner receives a valve stem position setpoint from
+the main process controller. We could say that the main process controller in this case is the primary or master
+controller, while the valve positioner is the secondary or slave controller.

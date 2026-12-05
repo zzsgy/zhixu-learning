@@ -1,0 +1,30 @@
+2402                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+constant error between PV and SP. Suppose the controller is operating in automatic mode, with a
+setpoint of 60% and a (steady) process variable value of 57%. We should not be surprised that a
+constant error might exist for a proportional-only controller, since we should be well aware of the
+phenomenon of proportional-only offset.
+    How will this controller react if the gain is suddenly increased in value while operating in
+automatic mode? If the controller executes the position algorithm, the result of a sudden gain
+change will be a sudden change in its output value, since output is a direct function of error and
+gain. However, if the controller executes the velocity algorithm, the result of a sudden gain change
+will be no change to the output at all, so long as the error remains constant. Only when the error
+begins to change will there be any noticeable difference in the controller’s behavior compared to how
+it acted before the gain change. This is because the velocity algorithm is a function of gain and
+change in error, not error directly.
+    Comparing the two responses, the velocity algorithm’s response to changes in gain is regarded
+as “better-mannered” than the position algorithm’s response to changes in gain. When tuning a
+controller, we would rather not have the controller’s output suddenly jump in response to simple gain
+changes48 , and so the velocity algorithm is generally preferred. If we allow the gain of the algorithm
+to be set by another process variable49 , the need for “stable” gain-change behavior becomes even
+more important.
+
+
+
+
+  48 It should be noted that this is precisely what happens when you change the gain in a pneumatic or an analog
+
+electronic controller, since all analog PID controllers implement the “position” equation. Although the choice between
+“position” and “velocity” algorithms in a digital controller is arbitrary, it is much easier to build an analog mechanism
+or circuit implementing the position algorithm than it is to build an analog “velocity” controller.
+  49 We call this an adaptive gain control system.

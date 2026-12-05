@@ -1,0 +1,70 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                            809
+
+    To illustrate how this program would work, we will consider a case where flame sensors B and
+C detect flame, but sensor A does not18 . This represents a two-out-of-three-good condition, and
+so we would expect the PLC to turn on the “Burner lit” indicator light as programmed. From the
+perspective of the PLC’s rack, we would see the indicator LEDs for sensors B and C lit up on the
+discrete input card, as well as the indicator LED for the lamp’s output channel:
+
+
+                                                                         Processor   Input       Output
+                                                   Power                             0       4     0        4
+
+                                                   supply                            1
+                                                                                     2
+                                                                                     3
+                                                                                             5
+                                                                                             6
+                                                                                             7
+                                                                                                   1
+                                                                                                   2
+                                                                                                   3
+                                                                                                            5
+                                                                                                            6
+                                                                                                            7
+
+
+                                                                                     IN0         VAC 1
+                                                                                     IN1          OUT0
+                                                                                     IN2          OUT1
+                                                                                     IN3          OUT2
+                                                                                     IN4          OUT3
+                                                                                     IN5         VAC 2
+                                                    L1                               IN6          OUT4
+          To 120 VAC                                                                 IN7          OUT5
+          power source                              L2/N
+                                                                                     COM          OUT6
+                                                    Gnd                              COM          OUT7
+
+
+
+                                                                                                 "Burner lit"
+                                                                                                  indicator
+                                                                                                    lamp
+                                    L1 L2 Gnd             (does not sense flame)
+                                                     Flame
+                                                    sensor A
+
+        Burner                                                                                           (lit)
+                                    L1 L2 Gnd
+                                                     Flame (senses flame)
+                                                    sensor B
+
+
+                                    L1 L2 Gnd
+                                                     Flame (senses flame)
+                                                    sensor C
+
+
+    Those two energized input channels “set” bits (1 status) in the PLC’s memory representing
+the status of flame sensors B and C. Flame sensor A’s bit will be “clear” (0 status) because its
+corresponding input channel is de-energized. The fact that the output channel LED is energized (and
+the “Burner lit” indicator lamp is energized) tells us the PLC program has “set” that corresponding
+bit in the PLC’s output memory register to a “1” state.
+
+
+  18 The most likely reason why one out of two flame sensors might not detect the presence of a flame is some form
+
+of misalignment or fouling of the flame sensor. In fact, this is a good reason for using a 2-out-of-3 flame detection
+system rather than a simplex (1-out-of-1) detector scheme: to make the system more tolerant of occasional sensor
+problems without compromising burner safety.

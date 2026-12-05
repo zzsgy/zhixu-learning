@@ -1,0 +1,58 @@
+2420                                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+    Our “simple” example of an integrating (level-control) process becomes a bit more complicated
+if the outgoing flow depends on level, as is the case with a gravity-drained vessel where the outgoing
+flow is a function of liquid level in the vessel rather than being fixed at a constant rate as it was in
+the previous example:
+
+
+
+            Flow
+
+
+                          I
+                              /P
+
+                                   LY
+
+                                                            LV
+
+
+                                                                        LT
+
+       PV       SP
+                                                                                                   Out-flow determined
+                      LIC                                                                          by liquid level in vessel
+
+                                                                    L        H
+
+
+
+
+                 100
+                     95
+                     90
+                     85
+                     80
+                     75
+                     70
+                     65                     PV        Process variable ramps, then settles at a new value
+                     60
+                     55
+            %        50
+                     45
+                     40
+                     35            Output    Step-change
+                     30
+                     25
+                     20
+                     15
+                     10
+                     5
+                     0
+
+                                                           Time
+
+   If we subject the control valve to a manual step-change increase, the flow rate of liquid into the
+vessel immediately increases. This causes an imbalance of incoming and outgoing flow, resulting in
+the liquid level rising over time. As level rises, however, increasing hydrostatic pressure across the

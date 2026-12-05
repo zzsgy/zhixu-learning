@@ -1,0 +1,55 @@
+32.1. CLASSIFIED AREAS AND ELECTRICAL SAFETY MEASURES                                                                            2613
+
+   More sophisticated active barrier devices are manufactured which provide electrical isolation
+from ground in the instrument wiring, thus eliminating the need for a safety ground connection at
+the barrier device.
+
+
+
+              Hazardous area                                                      Safe area
+
+    Loop-powered                                        Intrinsic safety barrier                                      Indicator or
+ 4-20 mA transmitter                                                                                                   controller
+
+
+
+                                                              Chopper/converter         Chopper/converter
+                           2-wire cable
+                                                                                                                        24 VDC
+                                                                                                                                 +
+                                                                                                                                 −
+                                                                                                                       250 Ω
+                                                          Power supply              Power supply
+
+
+
+
+                                                                                                            120 VAC
+
+
+
+
+    In the example shown here, transformers11 are used to electrically isolate the analog current
+signal so that there is no path for DC fault current between the field instrument and the receiving
+instrument, ground or no ground.
+
+    Safety barrier circuits fundamentally limit the amount of power deliverable to a field device from
+a power supply located in the safe area. Barrier circuits cannot, however, ensure safety for field
+devices capable of generating their own electrical energy. In order for such devices to be considered
+intrinsically safe, their natural abilities for generating voltage, current, and power must fall below
+limits defined in NEC article 504. Sensors such as pH electrodes, thermocouples, and photovoltaic
+light detectors are examples of such field devices, and are called simple apparatus by the NEC. The
+qualifications for a generating device to be a “simple apparatus” is that it cannot generate more
+than 1.5 volts of voltage, and more than 100 milliamps of current, and more than 25 milliwatts of
+power. If a device’s ability to generate electricity exceeds these limits, the device is not a “simple
+apparatus” and therefore its circuit is not intrinsically safe.
+    An example of a generating field device exceeding these limits is a tachogenerator: a small DC
+generator used to measure the speed of rotating equipment by outputting a DC voltage proportional
+to speed (typically over a 0-10 volt range). An alternative to a tachogenerator for measuring machine
+speed is an optical encoder, using a slotted wheel to chop a light beam (from an LED), generating
+a pulsed electrical signal of sufficiently low intensity to qualify as a simple apparatus.
+  11 Of course, transformers cannot be used to pass DC signals of any kind, which is why chopper/converter circuits
+
+are used before and after the signal transformer to convert each DC current signal into a form of chopped (AC) signal
+that can be fed through the transformer. This way, the information carried by each 4-20 mA DC current signal passes
+through the barrier, but electrical fault current cannot.

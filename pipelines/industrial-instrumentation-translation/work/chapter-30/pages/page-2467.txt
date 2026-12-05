@@ -1,0 +1,36 @@
+2440                   CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+the oven13 . From the perspective of the heating element to the oven air temperature, we have a
+first-order process. From the perspective of the heating element to the potato, however, we have a
+second -order process.
+    Intuition might lead you to believe that a second-order process is just like a first-order process
+– except slower – but that intuition would be wrong. Cascading two first-order lags creates a
+fundamentally different time dynamic. In other words, two first-order lags do not simply result in a
+longer first-order lag, but rather a second-order lag with its own unique characteristics.
+    If we superimpose a graph of the potato temperature with a graph of the oven temperature (once
+again assuming constant power output from the heating element, with no thermostatic control), we
+will see that the shape of this second-order lag is different. The curve now has an “S” shape, rather
+than a consistent downward concavity:
+
+
+
+
+                                            Toven
+
+                                                            Tpotato
+
+                                                        Tell-tale signature of
+                                                         multiple-order lags
+                                                         (S-shaped curve)
+                                                Pelement
+                                     Oven started
+                                                           Time
+   This, in fact, is one of the tell-tale signature of multiple lags in a process: an “S”-shaped curve
+rather than the characteristically abrupt initial rise of a first-order curve.
+
+
+
+
+  13 Given the presence of water in the potato which turns to steam at 212 o F, things are just a bit more complicated
+
+than this, but let’s ignore the effects of water in the potato for now!

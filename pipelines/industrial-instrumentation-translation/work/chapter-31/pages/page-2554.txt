@@ -1,0 +1,46 @@
+31.5. FEEDFORWARD CONTROL                                                                                      2527
+
+speed in the face of loads because the control system does not have the ability to anticipate loads
+(e.g. hills, wind gusts, changes in air temperature, changes in road surface, etc.). At best, all the
+feedback cruise control system can do is react to changes in speed it senses after some load has
+disturbed it.
+
+    Feedforward control addresses this weakness by taking a fundamentally different approach, basing
+final control decisions on the states of load variables rather than the process variable. In other
+words, a feedforward control system monitors the factor(s) influencing a process and decides how
+to compensate ahead of time before the process variable deviates from setpoint. If all loads are
+accurately measured, and the control algorithm realistic enough to predict process response for
+these known load values, the process variable (ideally) need not be measured at all:
+
+                                                                    Influences
+                                                           Final control
+                                                              device
+                                    Reacts
+
+                                                                             Decides
+
+                                                                                    Controller
+                                 The Process
+
+
+                                                                  Influences
+                                                                 Load     Measuring
+                                       Influences
+                                                     Load                   device
+                                                                          Senses
+                                                                    Measuring
+                                                                     device
+
+    As was the case with cascade control, feedforward control also has an analogue in workplace
+management. If you consider a supervisor to be the “controller” of a work group (issuing orders
+to his or her subordinates to accomplish important tasks), a feedforward system would be when
+someone informs the supervisor of an important change that will soon impact the work group. By
+having this information “fed forward” to the supervisor, the supervisor may then take preemptive
+measures to better manage this change before its effects are fully felt. If this predictive information
+is accurate, and the supervisor’s response appropriate, any negative impacts of the change will be
+minimized to the point where no reactive steps will be needed. Stated differently, good feedforward
+control action translates what would otherwise be a crisis into an insignificant event.
+    Returning to the cruise control application, a purely feedforward automobile cruise control system
+would be interfaced with topographical maps, real-time weather monitors, and road surface sensors
+to decide how much engine power was necessary at any given time to attain the desired speed10 .
+ 10 The load variables I keep mentioning that influence a car’s speed constitute an incomplete list at best.   Many

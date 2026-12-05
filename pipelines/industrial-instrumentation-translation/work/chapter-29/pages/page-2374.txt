@@ -1,0 +1,43 @@
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                           2347
+
+    If we build an operational amplifier with a resistor providing negative feedback current through
+a capacitor, we create a differentiator circuit where the output voltage is proportional to the rate-
+of-change of the input voltage:
+
+                                    C                 R                                  dA
+                        A                                                      -RC
+                                                                                         dt
+                                                  −
+
+                                                  +
+
+
+
+    Since the inverting input of the operational amplifier is held to ground potential by feedback
+(a “virtual ground”), the capacitor experiences the full input voltage of signal A. So, as A varies
+over time, the current through that capacitor will directly represent the signal A’s rate of change
+over time (I = C dA dt ). This current passes through the feedback resistor, creating a voltage drop
+at the output of the amplifier directly proportional to signal A’s rate of change over time. Thus,
+the output voltage of this circuit reflects the input voltage’s instantaneous rate of change, albeit
+with an inverted polarity. The mathematical term RC is the time constant of this circuit. For a
+differentiator circuit such as this, we typically symbolize its time constant as τd (the “derivative”
+time constant).
+    For example, if the input voltage to this differentiator circuit were to ramp at a constant rate of
++4.3 volts per second (rising) with a resistor value of 10 kΩ and a capacitor value of 33 µF (i.e. τd
+= 0.33 seconds), the output voltage would be a constant −1.419 volts:
+                                                           dVin
+                                            Vout = −RC
+                                                            dt
+                                                                                    
+                                                               −6            4.3 V
+                             Vout = −(10000 Ω)(33 × 10              F)
+                                                                               s
+                                                                        
+                                                               4.3 V
+                                        Vout = −(0.33 s)
+                                                                 s
+
+                                            Vout = −1.419 V
+    Recall that the purpose of derivative action in a PID controller is to react to sudden changes in
+either the error (e) or the process variable (PV). This circuit fulfills that function, by generating an
+output proportional to the input voltage’s rate of change.

@@ -1,0 +1,57 @@
+2378                                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+    The following illustration shows a typical distributed control system (DCS) architecture:
+
+
+
+                                      Operator                  Operator                                  Operator
+                                     workstation               workstation                               workstation
+
+
+
+
+    ...                                     Primary network                                                             ...
+    ...                                                                                                                 ...
+                                           Secondary network
+
+                                        Rack                                                                     Rack
+
+
+
+
+       Primary controller                                              Primary controller
+              Secondary controller                                            Secondary controller
+
+
+
+
+              4-20 mA                                  H   L                      L   H              L   H
+
+               signal
+
+
+
+
+          H     L   H   L                                                                                                     L   H   L   H
+                                               H   L                                                         L    H
+
+
+
+
+     Each “rack” contains a microprocessor to implement all necessary control functions, with
+individual I/O (input/output) “cards” for converting analog field instrument signals into digital
+format, and vice-versa. Redundant processors, redundant network cables, and even redundant I/O
+cards address the possibility of component failure. DCS processors are usually programmed to
+perform routine self-checks36 on redundant system components to ensure availability of the spare
+components in the event of a failure.
+     If there ever was a total failure in one of the “control racks” where the redundancy proved
+insufficient for the fault(s), the only PID loops faulted will be those resident in that rack, not any
+of the other loops throughout the system. Likewise, if ever the network cables become severed or
+otherwise faulted, only the information flow between those two points will suffer; the rest of the
+system will continue to communicate data normally. Thus, one of the “hallmark” features of a DCS
+is its tolerance to serious faults: even in the event of severe hardware or software faults, the impact
+to process control is minimized by design.
+  36 An example of such a self-check is scheduled switching of the networks: if the system has been operating on
+
+network cable “A” for the past four hours, it might switch to cable “B” for the next four hours, then back again after
+another four hours to continually ensure both cables are functioning properly.

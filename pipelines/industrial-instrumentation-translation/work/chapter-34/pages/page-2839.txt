@@ -1,0 +1,33 @@
+2812                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+   Note the careful use of the words “likely” and “probable” in the hypotheses. Hypotheses are
+uncertain by their very nature, and are never “proven” in any final sense. Even though our initial
+approach of sketching and comparing data pathways suggests a problem between the ISDN router
+and the DeviceNet network connecting the protective relays together, it is still possible for the
+problem to lie somewhere closer to the display station. If, for example, the display station relied on
+dedicated software “drivers” to properly poll and interpret data from the protective relay network
+that were not used to do the same for weather station data, the problem could actually lie within
+the display station! A corrupted relay driver would prevent that station from properly displaying
+protective relay data and yet permit the display of weather station data. In order for our data
+path tracing procedure to encompass this possibility, we would need to show the pathways splitting
+within the display station, so they would no longer be common to each other:
+
+                                    Relay                  Weather
+                                     driver                 station
+                                   software                 driver
+                                                           software
+
+
+
+
+                                                            Good
+                                                Bad
+   As always, the assumptions we embed into our hypotheses can skew their validity. If we assume
+completely overlapping data paths for protective relay and weather data within the display station,
+we would not recognize the possibility of a driver problem.
+
+
+34.7      Common diagnostic mistakes
+Volumes could be written about poor diagnostic technique. The following mistakes are not intended
+to comprise a comprehensive list, but are merely warnings against errors that are all too common
+among students and within the profession.

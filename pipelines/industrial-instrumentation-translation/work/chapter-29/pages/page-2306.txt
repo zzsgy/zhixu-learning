@@ -1,0 +1,55 @@
+29.3. ON/OFF CONTROL                                                                                              2279
+
+29.3        On/off control
+Once while working as an instrument technician in an aluminum foundry, a mechanic asked me
+what it was that I did. I began to explain my job, which was essentially to calibrate, maintain,
+troubleshoot, document, and modify (as needed) all automatic control systems in the facility. The
+mechanic seemed puzzled as I explained the task of “tuning” loop controllers, especially those
+controllers used to maintain the temperature of large, gas-fired industrial furnaces holding many
+tons of molten metal. “Why does a controller have to be ‘tuned’ ?” he asked. “All a controller does
+is turn the burner on when the metal’s too cold, and turn it off when it becomes too hot!”
+    In its most basic form, the mechanic’s assessment of the control system was correct: to turn
+the burner on when the process variable (molten metal temperature) drops below setpoint, and
+turn it off when it rises above setpoint. However, the actual algorithm is much more complex than
+that, finely adjusting the burner intensity according to the amount of error between PV and SP,
+the amount of time the error has accumulated, and the rate-of-change of the error over time. In
+his casual observation of the furnace controllers, though, he had noticed nothing more than the
+full-on/full-off action of the controller.
+    The technical term for a control algorithm that merely checks for the process variable exceeding
+or falling below setpoint is on/off control. In colloquial terms, it is known as bang-bang control,
+since the manipulated variable output of the controller rapidly switches between fully “on” and fully
+“off” with no intermediate state. Control systems this crude usually provide very imprecise control
+of the process variable. Consider our example of the shell-and-tube heat exchanger, if we were to
+implement simple on/off control1 :
+
+                 100
+                  95
+                  90
+                                      Output
+                  85
+                  80
+                  75
+                  70
+                  65
+                  60
+                  55                    USP
+             %    50           PV
+                  45
+                                         LSP
+                  40
+                  35
+                  30
+                  25
+                  20
+                  15
+                  10
+                   5
+                   0
+
+                                                        Time
+   As you can see, the degree of control is rather poor. The process variable “cycles” between the
+upper and lower setpoints (USP and LSP) without ever stabilizing at the setpoint, because that
+    1 To be precise, this form of on/off control is known as differential gap because there are two setpoints with a gap
+
+in between. While on/off control is possible with a single setpoint (FCE on when below setpoint and off when above),
+it is usually not practical due to the frequent cycling of the final control element.

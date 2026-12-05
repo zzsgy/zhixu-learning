@@ -1,0 +1,45 @@
+2576                                      CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+   The median select function may be implemented one of two ways using high- and low-select
+function blocks:
+
+
+                               Two ways of obtaining a median signal
+                                 value from three redundant inputs
+
+
+   A                                                                                                           A
+
+   B                                            Median value of                                                B
+                                                  A, B, C
+   C                                                                                                           C
+
+
+
+
+    The left-hand selector strategy selects the highest value from each pair of signals (A and B, B
+and C, A and C), then selects the lowest value of those three primary selections. The right-hand
+strategy is exactly opposite – first selecting the lowest value from each input pair, then selecting the
+highest of those values – but it still accomplishes the same function. Either strategy outputs the
+middle value of the three input signals28 .
+    Although either of these methods of obtaining a median measurement requires four signal selector
+functions, it is quite common to find function blocks available in control systems ready to perform the
+median select function all in a single block. The median-select function is so common to redundant
+sensor control systems that many control system manufacturers provide it as a standard function
+unto itself:
+
+                                A
+
+                                                              Median value of
+                                B           Median
+                                                                A, B, C
+
+                                C
+
+
+
+
+  28 In order to understand how this works, I advise you try a “thought experiment” for each function block network
+
+whereby you arbitrarily assign three different numerical values for A, B, and C, then see for yourself which of those
+three values becomes the output value.

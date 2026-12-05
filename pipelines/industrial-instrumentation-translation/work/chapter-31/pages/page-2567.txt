@@ -1,0 +1,42 @@
+2540                                       CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+     Determining practical values for these “feedforward tuning constants” is relatively easy. First,
+disable feedback control17 with the output value at or near 50%. Next, introduce load changes to
+the process while watching the process variable’s value after sufficient time has elapsed to see the
+effects of those load changes. Increase or decrease the gain value until step-changes in load cease to
+yield significant changes in the process variable. The following trends show what too much and too
+little feedforward gain would look like in this pH control system:
+
+
+
+       Influent pH                                             Influent pH
+           (load)               Feedforward action                 (load)               Feedforward action
+                               not aggressive enough                                     too aggressive
+                              (need to increase gain)                                (need to decrease gain)
+       Effluent pH                                             Effluent pH
+          (PV)                                                    (PV)
+
+
+    If the gain is properly set in the gain/bias function block, these load changes should have minimal
+effect on the process variable. Step-changes in influent pH should have little effect on the process
+variable after sufficient time has passed for the load change to have fully propagated through the
+process.
+    Once a good gain value has been found, change the bias value until the process variable
+approaches the normal setpoint value18 .
+
+
+
+
+  17 Most control systems’ feedforward function blocks are designed in such a way that both the feedback and the
+
+feedforward signal paths are disabled when the controller is placed into manual mode, in order to give the human
+operator 100% control over the final element (valve) in that mode. For the purpose of “tuning” the feedforward
+gain/bias function block, one must disable the feedback control only so feedforward action is still able to respond to
+load changes. If simply switching the feedback controller to manual mode is not an option (which it usually is not),
+one may achieve the equivalent result by setting the gain value of the feedback controller to zero and ensuring the
+PID equation is not the “parallel” type. If the PID equation is parallel, you will need to set all three terms (P, I, and
+D) at their minimum settings.
+  18 This is why it was recommended to leave the feedback controller’s output at or near 50%. The goal is to have
+
+the feedforward action adjusted such that the feedback controller’s output is “neutral,” and has room to swing either
+direction if needed to provide necessary trim to the process.

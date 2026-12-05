@@ -1,0 +1,24 @@
+30.6. NOTE TO STUDENTS                                                                            2493
+
+    After some experimenting, the values I arrived at were 3 (gain), 5 minutes (integral), and 0.5
+minutes (derivative). These tuning values represent a proportional action only one-third as aggressive
+as the Ziegler-Nichols recommendation, and an integral action about half as aggressive as the Ziegler-
+Nichols recommendation. The results of these tuning values in automatic mode are shown here:
+
+
+
+
+    As you can see, the system’s response has almost no overshoot (with either a 10% setpoint change
+or a 15% setpoint change) and very little “noise” on the output trend. Response to setpoint changes
+is relatively crisp considering the naturally slow nature of the process: each new setpoint is achieved
+within about 7.5 minutes of the step-change.
+
+
+30.6      Note to students
+Learning how to tune PID controllers is a skill born of much practice. Regardless of how thoroughly
+you may study the subject of PID control on paper, you really do not understand it until you have
+spent a fair amount of time actually tuning real controllers.
+    In order to gain this experience, though, you need access to working processes and the freedom
+to disturb those processes over and over again. If your school’s lab has several “toy” processes built
+to facilitate this type of learning experience, that is great. However, your learning will grow even
+more if you have a way to practice PID tuning at your own convenience.

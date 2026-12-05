@@ -1,0 +1,73 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                                         835
+
+   A practical application for a comparative function is something called alternating motor control,
+where the run-times of two redundant electric motors27 are monitored, with the PLC determining
+which motor to turn on next based on which motor has run the least:
+
+                           Real-world I/O wiring
+                                               Discrete input                     Discrete output
+                               "Start" pushbutton  card                                card     Motor "A"
+                                                                                                       contactor coil
+                                                         IN_switch_Start   OUT_motor_A
+
+                                                                                                         Motor "B"
+                               "Stop" pushbutton                                                       contactor coil
+                                                         IN_switch_Stop    OUT_motor_B
+
+
+
+
+                        PLC program
+
+                      IN_switch_Start     A_morethan_B    IN_switch_Stop                                        OUT_motor_A
+
+
+
+
+                      OUT_motor_A
+
+                                                                                  EN         ENO
+
+                                                                                       TON
+                                                                                  IN               Q
+
+
+
+                                                                                  PT               ET     Motor_A_runtime
+                                                                                                            0
+                      IN_switch_Start     A_morethan_B    IN_switch_Stop                                        OUT_motor_B
+
+
+
+
+                      OUT_motor_B
+
+                                                                                  EN         ENO
+
+                                                                                       TON
+                                                                                  IN               Q
+
+
+
+                                                                                  PT               ET     Motor_B_runtime
+                                                                                                            0
+                       OUT_motor_A         OUT_motor_B
+
+                                                                                  EN         ENO
+                                                                                         GT                  A_morethan_B
+
+                                                                Motor_A_runtime   IN1              Q
+                                                                           0
+                                                                                       IN1 > IN2
+
+
+                                                                Motor_B_runtime   IN2
+                                                                           0
+
+
+
+   In this program, two retentive on-delay timers keep track of each electric motor’s total run
+time, storing the run time values in two registers in the PLC’s memory: Motor A runtime and
+ 27 Perhaps two pumps performing the same pumping function, one serving as a backup to the other. Alternating
+
+motor control ensures the two motors’ run times are matched as closely as possible.

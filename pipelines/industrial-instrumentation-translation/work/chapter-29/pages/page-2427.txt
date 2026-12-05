@@ -1,0 +1,46 @@
+2400                                                       CHAPTER 29. CLOSED-LOOP CONTROL
+
+   First, we will examine a simple pseudocode program for implementing the proportional-only
+equation in its “position” form:
+
+    Pseudocode listing for a “position algorithm” proportional-only controller
+DECLARE PV, SP , and Out t o be f l o a t i n g −p o i n t v a r i a b l e s
+DECLARE K p , Error , and B i a s t o be f l o a t i n g −p o i n t v a r i a b l e s
+DECLARE Action , and Mode t o be b o o l e a n v a r i a b l e s
+
+LOOP
+  SET PV = a n a l o g i n p u t c h a n n e l N // Update PV
+  SET K p = o p e r a t o r i n p u t c h a n n e l G a i n // From o p e r a t o r i n t e r f a c e
+
+   IF Action = 1 THEN
+     SET E r r o r = SP − PV                 // C a l c u l a t e e r r o r assuming r e v e r s e a c t i o n
+   ELSE THEN
+     SET E r r o r = PV − SP                 // C a l c u l a t e e r r o r assuming d i r e c t a c t i o n
+   ENDIF
+
+  IF Mode = 1 THEN                 // Automatic mode ( i f Mode = 1)
+    SET Out = K p ∗ E r r o r + B i a s
+    SET SP = o p e r a t o r i n p u t c h a n n e l S P      // From o p e r a t o r i n t e r f a c e
+  ELSE THEN                        // Manual mode ( i f Mode = 0)
+    SET Out = o p e r a t o r i n p u t c h a n n e l O u t // From o p e r a t o r i n t e r f a c e
+    SET SP = PV            // S e t p o i n t t r a c k i n g
+    SET B i a s = Out // Output t r a c k i n g
+  ENDIF
+ENDLOOP
+
+
+    The first SET instructions within the loop update the PV to whatever value is being measured
+by the computer’s analog input channel (channel N in this case), and the K p variable to whatever
+value is entered by the human operator through the use of a keypad, touch-screen interface, or
+networked computer. Next, a set of IF/THEN conditionals determines which way the error should
+be calculated: Error = SP − PV if the control action is “reverse” (Action = 1) and Error = PV −
+SP if the control action is “direct” (Action = 0).
+    The next set of conditional instructions determines what to do in automatic versus manual modes.
+In automatic mode (Mode = 1), the output value is calculated according to the position equation and
+the setpoint comes from a human operator’s input. In manual mode (Mode = 0), the output value
+is no longer calculated by an equation but rather is obtained from the human operator’s input, the
+setpoint is forced equal to the process variable, and the Bias value is continually made equal to the
+value of the output. Setting SP = PV provides the convenient feature of setpoint tracking, ensuring
+an initial error value of zero when the controller is switched back to automatic mode. Setting the
+Bias equal to the output provides the essential feature of output tracking, where the controller begins
+automatic operation at an output value precisely equal to the last manual-mode output value.

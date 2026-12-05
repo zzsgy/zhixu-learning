@@ -1,0 +1,2006 @@
+=== SOURCE_PDF_PAGE 1813 ===
+1786                                 CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   Only two points are necessary to define a line, so these two buffer measurements are all that is
+
+required by a pH instrument to define the linear transfer function relating probe voltage to solution
+
+pH:
+
+
+
+                                        300
+
+
+
+
+
+                            172 mV      240
+
+
+
+
+
+                                        180
+
+                                                                            pH
+
+                                        120                               V/
+
+                                                                       m
+
+                                         60                        55
+
+                        Probe voltage
+
+                                                                     .8
+
+                           (mV)          0
+
+                                                               =
+
+                                                           op
+
+                                                         Sl  e
+
+                                        -60
+
+
+
+                                                                   Isopotential point
+
+                                        -120
+
+
+
+                           -165 mV
+
+                                        -180
+
+
+
+
+
+                                        -240
+
+
+
+
+
+                                        -300
+
+
+
+                                               12 11 10 9          8   7 6         5    4   3 2
+
+                                                                       pH
+
+
+
+                                                 10.06 pH buffer                 4.02 pH buffer
+
+
+
+    Most modern pH instruments will display the calculated slope value after calibration. This value
+
+should (ideally) be 59.17 millivolts per pH unit at 25 degrees Celsius, but it will likely be a bit less
+
+than this. The voltage-generating ability of a glass electrode decays with age, so a low slope value
+
+may indicate a probe in need of replacement.
+
+    Another informative feature of the voltage/pH transfer function graph is the location of the
+
+isopotential point: that point on the graph corresponding to zero probe voltage. In theory, this
+
+point should correspond to a pH value of 7.0 pH. However, if there exist stray potentials in the pH
+
+measurement circuit – for example, voltage differences caused by ion mobility problems in the porous
+
+junction of the reference electrode, or contamination of the buffer solution inside the glass electrode
+
+bulb – this point will shift. Sufficient contamination of the buffer solution inside the measurement
+
+electrode (enough to drive its pH value from 7.0) will also cause an isopotential point shift, since
+
+the Nernst equation predicts zero voltage when ion concentrations on both sides of the membrane
+
+are equal.
+
+    A quick way to check the isopotential point of a pH probe assembly is to short the input terminals
+
+on the pH measuring instrument together (forcing Vinput to be equal to 0 millivolts) and note the
+
+pH indication on the instrument’s display20 . This test should be performed after calibrating the
+
+instrument using accurate pH buffer solutions. The instrument characterized by the previous graph,
+
+  20 A more obvious test would be to directly measure the pH probe assembly’s voltage while immersed in 7.0 pH
+
+
+
+buffer solution. However, most portable voltmeters lack sufficient input impedance to perform this measurement, and
+
+so it is easier to calibrate the pH instrument in 7.0 pH buffer and then check its zero-voltage pH value to see where
+
+the isopotential point is at.
+
+=== SOURCE_PDF_PAGE 1814 ===
+23.2. PH MEASUREMENT                                                                             1787
+
+
+
+for example, will register approximately 7.5 pH with its input terminals shorted because that is the
+
+pH value at which its probe happens to output zero millivolts.
+
+    When calibrating a pH instrument, you should choose buffers that most closely “bracket” the
+
+expected range of pH measurement in the process. The most common buffer pH values are 4, 7, and
+
+10. For example, if you expect to measure pH values in the process ranging between 7.5 and 9, for
+
+example, you should calibrate that pH instrument using 7 and 10 buffers.
+
+
+
+    Potentiometric pH probes require regular care and servicing for long life and accurate
+
+measurement. For some pH probes, regular service includes refilling a liquid electrolyte reservoir
+
+for the reference electrode. Cleaning is a common requirement for pH electrodes in dirty process
+
+applications such as wastewater. Both the glass sensing bulb and the reference electrode must have
+
+direct contact with the process liquid, with no coating, plugging or other barriers to interfere with
+
+ion transfer. If a pH probe is dirty, cleaning should be done with no solid contact made to the glass
+
+electrode because the glass electrode is very fragile. Never use a toothbrush, a towel, or any sort of
+
+abrasive tool to clean a glass electrode! Liquid probe-cleaning solutions are manufactured to dissolve
+
+a number of different types of fouling commonly found on pH probes:
+
+
+
+   • Fats, greases, and oils – use a non-ionic surfactant or methanol solution
+
+
+
+   • Proteins – use an acidic pepsin solution
+
+
+
+   • Minerals – use an acidic solution
+
+
+
+   • Sulfides – use thiourea solution
+
+
+
+   • Microbial growth – use thiourea solution
+
+   • Salts – use deionized (distilled) water
+
+
+
+   Pressure-rinsing is a practical technique for cleaning stubborn deposits from pH probes. A
+
+hand-pump squirt nozzle using cleaning solution (or in some cases, simply deionized water) is often
+
+able to dislodge the matter from a fouled pH probe. Soaking in warm cleaning solution or deionized
+
+water is also recommended, especially for dislodging material from the small reference hole (allowing
+
+process fluid to reach the reference junction) found in many combination pH probes. Regardless of
+
+the cleaning solution used, a thorough rinsing with deionized water is recommended as a final step
+
+before returning the pH probe to service.
+
+=== SOURCE_PDF_PAGE 1815 ===
+1788                            CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.3      Chromatography
+
+Imagine a major marathon race, where hundreds of runners gather in one place to compete. When
+
+the starting gun is fired, all the runners begin running the race, starting from the same location (the
+
+starting line) at the same time. As the race progresses, the faster runners distance themselves from
+
+the slower runners, resulting in a dispersion of runners along the race course over time.
+
+    Now imagine a marathon race where certain runners share the exact same running speeds.
+
+Suppose a group of runners in this marathon all run at exactly 8 miles per hour (MPH), while
+
+another group of runners in the race run a bit slower at exactly 6 miles per hour, and another group
+
+of runners plod along at exactly 5 miles per hour. What would happen to these three groups of
+
+runners over time, supposing they all begin the race at the same location and at the exact same
+
+time?
+
+    As you can probably imagine, the runners within each speed group will stay with each other
+
+throughout the race, with the three groups becoming further spread apart over time. The first of
+
+these three groups to cross the finish line will be the 8 MPH runners, followed by the 6 MPH runners
+
+a bit later, and then followed by the 5 MPH runners after that. To an observer at the very start of
+
+the race, it would be difficult to tell exactly how many 6 MPH runners there were in the crowd, but
+
+to an observer at the finish line with a stop watch, it would be very easy to tell how many 6 MPH
+
+runners competed in the race, by counting how many runners crossed the finish line as a distinct
+
+group at the exact time corresponding to a speed of 6 MPH.
+
+    Now imagine a mixture of chemicals in a fluid state traveling through a very small-diameter
+
+“capillary” tube filled with an inert, porous material such as sand. Some of those fluid molecules
+
+will progress more easily down the length of the tube than others, with similar molecules sharing
+
+similar propagation speeds. Thus, a small sample of that chemical mixture injected into such a
+
+capillary tube, and carried along the tube by a continuous flow of solvent (gas or liquid), will tend to
+
+separate into its constituent components (called species) over time just like the crowd of marathon
+
+runners separate over time according to running speed. Slower-moving molecules will experience
+
+greater retention time inside the capillary tube, while faster-moving molecules experience less. A
+
+detector placed at the outlet of the capillary tube, configured to detect any chemical different from
+
+the solvent, will indicate the different species exiting the tube at different times. If the retention
+
+time of each chemical species is known from prior tests, this device may be used to identify the
+
+composition of the original chemical mix (and even how much of each species was present in the
+
+injected sample) based solely on the time delay of each species exiting the column. More importantly,
+
+this one device will be able to identify and quantify a great many chemical compounds present in
+
+the original sample, a feat unmatched by most analytical technologies.
+
+
+
+    This is the essence of chromatography: the technique of chemical separation by time-delayed
+
+travel down the length of a stationary medium (called a column). In chromatography, the chemical
+
+solution traveling down the column is called the mobile phase, while the solid and/or liquid substance
+
+residing within the column is called the stationary phase. Chromatography was first applied to
+
+chemical analysis by a Russian botanist named Mikhail Tswett, who was interested in separating
+
+mixtures of plant pigments. The colorful bands left behind in the stationary phase by the separated
+
+pigments gave rise to the name “chromatography,” which literally means “color writing.”
+
+    Modern chemists often apply chromatographic techniques in the laboratory to purify chemical
+
+samples, and/or to measure the concentrations of different chemical substances within mixtures.
+
+Some of these techniques are manual (such as in the case of thin-layer chromatography, where liquid
+
+=== SOURCE_PDF_PAGE 1816 ===
+23.3. CHROMATOGRAPHY                                                                                              1789
+
+
+
+solvents carry liquid chemical mixtures along a flat plate covered with an inert coating such as
+
+alumina, and the positions of the chemical drops after time distinguishes one chemical species from
+
+another). Other techniques are automated, with machines called chromatographs performing the
+
+timed analysis of chemical travel through tightly-packed tubular columns. The main focus of this
+
+section will be automated chromatography, as is used for continuous process analysis.
+
+
+
+23.3.1       Manual chromatography methods
+
+One of the manual chromatography methods taught to beginning chemists is thin-layer
+
+chromatography, also known as TLC. An illustrated sequence showing thin-layer chromatography
+
+appears here:
+
+
+
+
+
+                                        Thin-layer chromatography
+
+
+
+   Step 1                                  Step 2                                  Step 3
+
+         "Plate"
+
+   Beaker
+
+
+
+
+
+
+
+
+
+                                                 Solvent "wicks"
+
+                                                  up the plate
+
+
+
+
+
+
+
+
+
+                       = Sample                    = Component "A"                        = Component "A"
+
+    Solvent
+
+                          spot                     = Component "B"                        = Component "B"
+
+
+
+         As solvent wicks up the surface of the plate, it carries along with it all
+
+         components of the sample spot. Each component travels at a different
+
+         speed, separating the components along the plate over time.
+
+
+
+    The simplest forms of chromatography reveal the chemical composition of the analyzed mixture
+
+as residue retained by the stationary phase. In the case of thin-layer chromatography, the different
+
+liquid compounds of the mobile phase remain embedded in the stationary phase at distinct locations
+
+after sufficient “developing” time. The same is true in paper-strip chromatography where a simple
+
+strip of filter paper serves as the stationary phase through which the mobile phase (liquid sample
+
+and solvent) travels: the different species of the sample remain in the paper as residue, their relative
+
+positions along the paper’s length indicating their extent of travel during the test period. If the
+
+chemical species happen to have different colors, the result will be a stratified pattern of colors on
+
+the paper strip21 .
+
+   21 This effect is particularly striking when paper-strip chromatography is used to analyze the composition of ink. It
+
+
+
+is really quite amazing to see how many different colors are contained in plain “black” ink!
+
+=== SOURCE_PDF_PAGE 1817 ===
+1790                                 CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.3.2      Automated chromatographs
+
+The most common type of chromatography used in continuous process analysis is the gas
+
+chromatograph (abbreviated “GC”), so named because the mobile phase is a gas (or a vapor22
+
+rather than a liquid. In a GC, the sample to be analyzed is injected at the head of a very long and
+
+very narrow tube packed with solid and/or liquid material23 . This long and narrow tube (called the
+
+column) is designed to impede the passage of the sample molecules. A continuous flow of “carrier
+
+gas” washes the sample compounds down the length of the column, allowing them to separate over
+
+time according to how they interact with the stationary phase packed inside the column. A simplified
+
+schematic of a process GC shows how it functions:
+
+
+
+
+
+                                    Sample in
+
+           Pressure regulator
+
+                                            Sample valve
+
+                                                                                    Detector
+
+                                                           Column
+
+                                                                                                          Vent
+
+
+
+         Shutoff valve
+
+
+
+
+
+
+
+            Carrier gas                                           Programmable
+
+              supply               Sample out                       controller
+
+            (for gas chromatographs only)
+
+
+
+
+
+
+
+
+
+    The sample valve periodically injects a very precise quantity of sample into the entrance of the
+
+column tube and then shuts off to allow the constant-flow carrier gas to wash this sample through
+
+the length of the column tube. Each chemical species within the sample travels through the column
+
+at different rates, exiting the column at different times. All the detector needs to do is be able to
+
+tell the difference between pure carrier gas and carrier gas mixed with anything else.
+
+    An important detail to note here is that the detector need not be discriminatory in its response
+
+to different chemical compounds, with just one exception: it need only distinguish between carrier
+
+and non-carrier compounds. The ability for an analyzer to measure singular compounds out of a
+
+mixture is the fundamental challenge of all analytical instrumentation, and here we see the genius of
+
+chromatography: the variable we use to discriminate between different chemical compounds within
+
+the sample is retention time through the column, and nothing else. Rather than rely on some clever
+
+   22 Gas chromatographs are commonly used for industrial analysis on liquid sample streams, by using a heater at
+
+
+
+the inlet of the chromatograph to vaporize the liquid sample prior to analysis. In such applications the column and
+
+sample valve(s) must be maintained in a heated condition as well so that the sample does not condense back into
+
+liquid form during the analysis.
+
+   23 Stationary phase material used in many hydrocarbon GC’s looks much like oily sand.
+
+=== SOURCE_PDF_PAGE 1818 ===
+23.3. CHROMATOGRAPHY                                                                                            1791
+
+
+
+sensor technology to selectively detect one chemical compound out of a mixture, we are able to use
+
+a non-specific24 sensor and let time be the discriminating variable.
+
+    Appealing to the marathon analogy again, it’s as if a platform weigh-scale is situated at the
+
+finish line, to weigh the runners as they finish the race. The scale cannot discern the running speed
+
+of any runner by their measured weight – indeed, all the scale indicates is that someone is crossing
+
+the finish line – but it can determine the running speed based on when the runner steps on the scale.
+
+
+
+    If we plot the response of a chromatograph’s detector on a graph, we see a pattern of peaks, each
+
+one indicating the departure of a species “group” (i.e. a different chemical compound) exiting the
+
+column. This graph is typically called a chromatogram:
+
+
+
+
+
+
+
+
+
+                                   1 = First species to exit the column
+
+                                   5 = Last species to exit the column
+
+                          1
+
+
+
+
+
+
+
+
+
+        Detector signal
+
+                                                                    3
+
+                                             2                                       4
+
+
+
+
+
+                                                                                             5
+
+
+
+
+
+
+
+                                                     Time
+
+
+
+    Narrow peaks represent compact bunches of molecules all exiting the column at nearly the
+
+same time, analogous to a group of runners crossing the finish line running shoulder-to-shoulder,
+
+all stepping on and off the platform scale at the same time. Wide peaks represent more diffuse
+
+groupings of similar (or identical) molecules, analogous to a group of equally-fast runners crossing
+
+the finish line as a diffuse group. In this chromatogram, you can see that species 4 and 5 are not
+
+clearly differentiated over time. Better separation of species may be achieved by altering the sample
+
+volume, carrier gas flow rate, carrier gas pressure, type of carrier gas, column packing material,
+
+and/or column temperature.
+
+
+
+
+
+
+
+
+
+  24 This is not to say that one cannot use a selective sensor as a chromatograph detector. It’s just that selectivity
+
+
+
+between different process compounds is not a necessary requirement for a chromatograph detector.
+
+=== SOURCE_PDF_PAGE 1819 ===
+1792                                CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.3.3      Species identification
+
+Recall that the purpose of any analytical instrument is to discriminately measure one variable
+
+or component concentration amongst a mix of different chemical components. The fundamental
+
+challenge of chemical analysis is how to reliably and accurately detect that one “species” of chemical
+
+while being unaffected by the presence of any other chemical species. Most analyzers rely on a
+
+sensor that exploits some unique characteristic of the chemical of interest (e.g. its unique ability
+
+to pass through a special membrane, its ability to absorb a unique spectrum of light, its tendency
+
+to engage in a unique chemical reaction, etc.), but not chromatographs. Chromatographs simply
+
+delay the flow rate of different chemical species through a long tube based on those species’ mass
+
+and interactions with the stationary phase, using time as the discriminating variable. This allows
+
+chromatographs to be nearly universal in the range of chemical species they can measure, while
+
+using relatively simple and uncomplicated detectors. The detector need only discriminate between
+
+carrier gas and anything that isn’t carrier gas in order to serve its purpose in a gas chromatograph.
+
+Identifying a suitable detector technology is relatively easy given that fact that the type of carrier
+
+gas used in a GC is something chosen 25 by the designer of the GC. In other words, chromatography
+
+gives one the freedom to choose a compound that’s easy for a sensor to detect, rather than try to find
+
+a sensor able to detect the specific species one needs to measure in the process. This is important
+
+given the fact that there are many more types of chemical compounds in the world than there are
+
+chemical sensor types!
+
+     In general, chemical compounds having less molecular weight tend to exit the column earlier,
+
+while compounds having greater molecular weight exit the column later. The precise sequence of
+
+species elution through a column depends greatly on the stationary phase material type, as well as
+
+the carrier fluid type. Proper selection of stationary phase and carrier compounds is essential to
+
+efficient chromatograph operation, and is usually the domain of trained chemists.
+
+     To view a flip-book animation showing how a chromatograph separates a sample into its
+
+constituent species, turn to Appendix A.6 beginning on page 3112.
+
+
+
+    Since species identification in a chromatograph is performed with time as the discriminating
+
+factor, a chromatograph’s ability to accurately identify chemical compounds depends on its control
+
+computer “knowing” when to expect various compounds to exit the column. Chromatographs are
+
+calibrated by injecting a sample containing known concentrations of the species of interest (as well
+
+as any potentially interfering species), then timing the beginnings and ends of each species peak as
+
+each substance exits the column.
+
+
+
+
+
+
+
+
+
+  25 It should be noted that the choice of carrier for any chromatography system, be it manual or automated, is not
+
+
+
+completely arbitrary. There are some limitations to which carrier fluids may be used, depending on the expected
+
+composition of the sample (e.g. you would not want to use a carrier that reacted chemically with any species in the
+
+sample so as to alter the sample’s composition!). However, the range of choices afforded to the person designing the
+
+chromatograph system lends a unique flexibility to this type of chemical analysis.
+
+=== SOURCE_PDF_PAGE 1820 ===
+23.3. CHROMATOGRAPHY                                                                                     1793
+
+
+
+23.3.4      Chromatograph detectors
+
+Several different detector designs exist for process gas chromatographs. The two most common are
+
+the flame ionization detector (FID) and the thermal conductivity detector (TCD). Other detector
+
+types include the flame photometric detector (FPD), photoionization detector (PID), nitrogen-
+
+phosphorus detector (NPD), and electron capture detector (ECD). All chromatograph detectors
+
+exploit some physical difference between the solutes26 and the carrier gas itself which acts as a
+
+gaseous solvent, so that the detector may be able to detect the passage of solute molecules among
+
+carrier molecules.
+
+
+
+    Flame ionization detectors work on the principle of ions liberated in the combustion of the sample
+
+species. Here, the assumption is that sample compounds will ionize inside of a flame, whereas the
+
+carrier gas will not. A permanent flame (usually fueled by hydrogen gas which produces negligible
+
+ions in combustion) serves to ionize any gas molecules exiting the chromatograph column that are
+
+not carrier gas. Common carrier gases used with FID sensors are helium and nitrogen, which also
+
+produce negligible ions in a flame. Molecules of sample encountering the flame ionize, causing the
+
+flame to become more electrically conductive than it was with only hydrogen and carrier gas. This
+
+conductivity causes the detector circuit to respond with a measurable electrical signal. A simplified
+
+diagram of an FID is shown here:
+
+
+
+
+
+                                                    Exhaust
+
+                                                                                      R
+
+      Flame Ionization Detector (FID)
+
+
+
+                                              Collector                           −
+
+                                                                                                    Vout
+
+                                                                                  +
+
+                                                     Flame
+
+
+
+                                                                                          Hydrogen gas
+
+                                  Air
+
+   High-voltage
+
+    DC source                                                       Gas burner
+
+
+
+
+
+
+
+
+
+                             Gas sample
+
+                    (exiting from chromatograph column)
+
+
+
+
+
+   Hydrocarbon molecules happen to easily ionize during combustion, which makes the FID sensor
+
+well-suited for GC analysis in the petrochemical industries where hydrocarbon composition is the
+
+ 26 A “solute” being one of the sample species dissolved within the carrier gas
+
+=== SOURCE_PDF_PAGE 1821 ===
+1794                                CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+most common form of analytical measurement27 . It should be noted, however, that not all carbon-
+
+containing compounds significantly ionize in a flame. Examples of non-ionizing organic compounds
+
+include carbon monoxide, carbon dioxide, and carbon sulfide. Other gases of common industrial
+
+interest such as water, hydrogen sulfide, sulfur dioxide, and ammonia likewise fail to ionize in a
+
+flame and thus are undetectable using an FID.
+
+
+
+    Thermal conductivity detectors work on the principle of heat transfer by convection (gas cooling).
+
+Here, the assumption is that sample compounds will have different thermal properties than the
+
+carrier gas. Recall the dependence of a thermal mass flowmeter’s calibration on the specific heat28
+
+value of the gas being measured. This dependence upon specific heat meant that we needed to
+
+know the specific heat value of the gas whose flow we intend to measure, or else the flowmeter’s
+
+calibration would be in jeopardy. Here, in the context of chromatograph detectors, we exploit the
+
+impact specific heat value has on thermal convection, using this principle to detect compositional
+
+change for a constant-flow gas rate. The temperature change of a heated RTD or thermistor caused
+
+by exposure to a gas mixture with changing specific heat value indicates when a new sample species
+
+exits the chromatograph column.
+
+    A simplified diagram of a TCD is shown here, with pure carrier gas cooling two of the self-
+
+heated thermal sensors and sample gas (mixed with carrier gas, coming off the end of the column)
+
+cooling the other two self-heated sensors. Differences in thermal conductivity between gas exiting
+
+the column versus pure carrier gas will cause the bridge circuit to unbalance, generating a voltage
+
+signal at the output of the operational amplifier circuit:
+
+
+
+
+
+                                             Thermal Conductivity Detector (TCD)
+
+                     Carrier                    Sample gas
+
+                      gas                       (exiting the column)
+
+
+
+
+
+
+
+
+
+                                                                              −
+
+                                                                                                       Vout
+
+                                                                              +
+
+
+
+
+
+
+
+
+
+    This type of chromatograph detector works best, of course, when the carrier gas has a significantly
+
+different specific heat value than any of the sample compounds. For this reason, hydrogen or helium
+
+  27 In fact, FID sensors are sometimes referred to as carbon counters, since their response is almost directly
+
+
+
+proportional to the number of carbon atoms passing through the flame.
+
+  28 See section 22.7.2 beginning on page 1733. The greater the specific heat value of a gas, the more heat energy it
+
+
+
+can carry away from a hot object through convection, all other factors being equal.
+
+=== SOURCE_PDF_PAGE 1822 ===
+23.3. CHROMATOGRAPHY                                                                              1795
+
+
+
+(both gases having very high specific heat values compared to other gases) are the preferred carrier
+
+gases for chromatographs using thermal conductivity detectors.
+
+
+
+23.3.5     Measuring species concentration
+
+While time is the variable used by a chromatograph to discriminate between different species (types)
+
+of chemical compounds, the concentration (quantity) of each chemical compound in the sample is
+
+inferred from the magnitude of the detector’s response as it senses each compound. Specifically,
+
+the quantity of each species present in the sample may be determined by applying the calculus
+
+technique of integration to each chromatogram peak, calculating the area underneath each curve.
+
+The vertical axis represents detector signal strength, which is proportional to the rate at which
+
+detected molecules are flowing through the sensor at any given time. This means the height of each
+
+peak represents mass flow rate of each species (W , in units of micrograms per minute, or some
+
+similar units) passing through the detector. The horizontal axis represents time, so therefore the
+
+integral (sum of infinitesimal products) of the detector signal over the time interval for any specific
+
+peak (time t1 to t2 ) represents a mass quantity that has passed through the column. In simplified
+
+terms, a mass flow rate (micrograms per minute) multiplied by a time interval (minutes) equals mass
+
+in micrograms:
+
+                                                 Z t2
+
+                                            m=        W dt
+
+                                                  t1
+
+
+
+Where,
+
+  m = Mass of sample species in micrograms
+
+  W = Instantaneous mass flow rate of sample species in micrograms per minute
+
+  t = Time in minutes (t1 and t2 are the interval times between which total mass is calculated)
+
+
+
+    As is the case with all examples of integration, the unit of measurement for the totalized result
+
+is the product of the units within the integrand: flow rate (W ) in units of micrograms per minute
+
+                                                                                                 Rt
+
+multiplied by increments of time (dt) in the unit of minutes, summed together over an interval ( t12 ),
+
+result in a mass quantity (m) expressed in the unit of micrograms. Integration is really nothing more
+
+than the sum of products, with dimensional analysis working as it does with any product of two
+
+physical quantities:
+
+                                               
+
+                                           [µg]
+
+                                                  [min] = [µg]
+
+                                          [min]
+
+=== SOURCE_PDF_PAGE 1823 ===
+1796                                          CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   This mathematical relationship may be seen in graphical form by shading the area underneath
+
+the peak of a chromatogram:
+
+
+
+
+
+
+
+
+
+                                                 Area accumulated under the curve
+
+                                                 represents the total mass (m) of that
+
+                                                 component passed through the
+
+
+
+
+
+
+
+
+
+                            Detector signal
+
+                                                 detector between times t1 and t2
+
+                   W                                           t1             t2   (µg)
+
+               (µg / min)
+
+
+
+
+
+
+
+
+
+                                                                    Time
+
+                                                                      (min)
+
+
+
+    Returning to the marathon analogy again, imagine the platform scale at the finish line being
+
+the detector, the race course being the chromatograph column, and the runners being individual
+
+molecules (each type of molecule running at its own unique speed). If we wish to quantify how many
+
+runners of a certain speed were in the race, we would need to integrate the scale’s weight reading
+
+during the time period in which we expect that class of runners to arrive at the finish line. If a group
+
+of runners cross side-by-side such that they all step on the scale and leave the scale simultaneously,
+
+the scale’s indication will be a tall and narrow peak when plotted on a time-based graph. If an
+
+identical-size group of runners arrives at the finish line at some other time, but cross in single-file
+
+form rather than side-by-side, the scale will register each runner’s weight one at a time with the
+
+graphed response being a much shorter and much wider peak. In either group, though, it’s the
+
+same number of runners finishing. Therefore both the height of the peak (i.e. scale weight) and the
+
+duration of the peak need to be taken into consideration when calculating how many runners were
+
+in a particular group.
+
+
+
+    Precise quantitative measurement of species concentration, however, is a bit more complicated
+
+than simply integrating detector peaks over time. A problem we must deal with in chromatography
+
+is how a detector will respond differently to different chemical compounds. Recall that the singular
+
+qualification for a gas chromatograph detector is its ability to detect species different from than the
+
+carrier gas: so long as the detector is able to sense the passage of compounds other than carrier
+
+gas molecules, it is usable as a chromatograph detector. This non-specificity of the detector is
+
+what makes chromatography such a versatile method for chemical analysis. However, the simple
+
+requirement of being able to detect things other than carrier gas does not mean a detector will detect
+
+=== SOURCE_PDF_PAGE 1824 ===
+23.3. CHROMATOGRAPHY                                                                               1797
+
+
+
+all non-carrier substances equally. In fact, the opposite is almost always true: each detector type
+
+responds differently to different chemical compounds, which means the accumulated area underneath
+
+a peak on a chromatogram is not a pure representation of species mass, but rather it is a product
+
+of species mass and detector sensitivity to that species.
+
+    A flame ionization detector (FID), for example, responds more strongly to a given mass flow rate
+
+of butane (C4 H10 ) than it does for the same mass flow rate of methane (CH4 ), due to the greater
+
+carbon-per-mass ratio of butane. This means the “raw” chromatogram will reveal a peak of greater
+
+area for butane than it will for the same mass concentration of methane, simply because the detector
+
+is naturally more sensitive to the former compound than to the latter compound.
+
+    Thermal conductivity detectors (TCD) are not immune to this problem either. TCDs exhibit
+
+varying responses to species having different specific heat and thermal conductivity coefficients. That
+
+is to say, a given mass flow rate of butane through a TCD will yield a different level of response than
+
+the same mass flow rate of methane, simply because these two compounds exhibit different thermal
+
+properties.
+
+    The inconsistent response of a chromatograph detector to different sampled species is not as
+
+troubling a problem as one might think, though. Since chromatographs operate on the principle of
+
+separating each species from the other over time, the chromatograph’s control computer is “aware”
+
+of which chemical species is passing through the detector at any given time. This fact allows us
+
+to program the computer with a set of pre-determined “response factors” describing how sensitive
+
+the detector is known to be for each species, allowing the computer to scale its interpretation of
+
+the detector’s signal during each time period when a known species exits the column. Thus, the
+
+chromatograph is able to calculate true mass concentration values based on measured peak areas
+
+and pre-programmed response factors.
+
+    For example, knowing that a flame ionization detector (FID) is more sensitive to butane than it
+
+is to methane means the response factor for butane must be programmed such that it “scales down”
+
+the calculated mass based on the detector’s raw signal during the time butane is expected to pass
+
+through it. In other words, the chromatograph’s computer “shifts gears” for each species exiting the
+
+column, during those times each expected species exits the column.
+
+    These detector response factors are determined by passing a mixture of known species proportions
+
+(a “calibration gas” sample) through the chromatograph, while programming the chromatograph
+
+computer with the known concentrations of this calibration gas. As the chromatograph separates
+
+and measures each compound, it records the detector response to each one, calculating response
+
+factors to accurately equate detector response to the known concentrations in the calibration gas
+
+(usually scaled in percent or parts-per-million). From then on, it will apply these “response factor”
+
+values to the raw detector signal, converting the detector’s signal levels into equivalent concentration
+
+units.
+
+    Most industrial process chromatographs come equipped with self-calibration ability, whereby
+
+calibration gas bottles stand connected to solenoid valves so that calibration gas may be directed
+
+to the analyzer on a pre-programmed schedule, with the chromatograph’s microprocessor controller
+
+managing these calibration cycles all on its own. This allows for frequent re-calibration of the
+
+chromatograph, to maintain its measurement accuracy over time with limited technician labor or
+
+oversight.
+
+=== SOURCE_PDF_PAGE 1825 ===
+1798                                CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.3.6       Industrial applications of chromatographs
+
+Since process chromatographs have the ability to independently analyze the quantities of multiple
+
+species within a chemical sample, these instruments are inherently multi-variable. A single analog
+
+output signal (e.g. 4-20 mA) would only be able to transmit information about the concentration
+
+of any one species (i.e. any one peak) in the chromatogram. This is perfectly adequate if only
+
+one species concentration is of interest in the process29 , but some form of multi-channel digital (or
+
+multiple analog outputs) transmission is necessary to make full use of a chromatograph’s ability.
+
+Legacy chromatographs have multiple 4-20 mA analog output channels (one for each compound),
+
+while most modern chromatographs provide the option of digital bus communication (e.g. Modbus,
+
+FOUNDATION Fieldbus, etc.) to transmit data on multiple species concentrations to indicators,
+
+recorders, and/or controllers.
+
+
+
+    All modern chromatographs are “smart” instruments, containing one or more digital computers
+
+executing the calculations necessary to derive precise measurements from chromatogram data. The
+
+computational power of modern chromatographs may be used to further analyze the process sample,
+
+beyond simple determinations of concentration or quantity. Examples of more abstract analyses
+
+include approximate octane value of gasoline (based on the relative concentrations of several species),
+
+or the heating value of natural gas (based on the relative concentrations of methane, ethane, propane,
+
+butane, carbon dioxide, helium, etc. in a sample of natural gas).
+
+    A very common industrial application of chromatographs is the monitoring and control of
+
+separation processes such as distillation (or “fractionation”) columns. The purpose of any separation
+
+process is to take a mixture or a solution and force some of its constituent compounds apart
+
+into different fluid streams. The ability of a chromatograph to measure multiple species within
+
+a sample makes it ideally suited for the task of quantifying the purity of the separated species
+
+exiting the separation process. For example, a chromatograph may be used to analyze the purity of
+
+alcohol output by the fractionation column in a distillery, quantifying alcohol concentration, water
+
+concentration, and even the concentrations of various aromatic and flavoring compounds within
+
+the distillate fluid. That data may be then used to alter some of the controlled parameters of the
+
+fractionation process such as feed flow rate, pressure, temperature gradient, etc. to achieve the
+
+desired product composition.
+
+    Another industrial application of chromatography is the monitoring and control of chemical
+
+reaction processes. Once again we have a single instrument able to measure the concentration of
+
+desired product exiting the reaction, as well as unprocessed reactant species and also undesired
+
+products in the same product stream. This data may then be used to control parameters in the
+
+chemical reactor to optimize the reaction taking place there.
+
+
+
+     It should be noted that although gas chromatography (GC) is far more prevalent in online
+
+industrial process analysis than liquid chromatography (LC), this does not mean the GC technique
+
+is limited to the analysis of process fluids existing in the gas phase alone. Gas chromatographs are
+
+   29 It is not uncommon to find chromatographs used in processes to measure the concentration of a single chemical
+
+
+
+species, even though the device is capable of measuring the concentrations of multiple species within that process
+
+stream. In those cases, chromatography is (or was at the time of installation) the most practical analytical technique
+
+to use for quantitative detection of that substance. Why else use an inherently multi-variable analyzer when you
+
+could have used a single-variable technology that was simpler? By analogy, it is possible to use a Coriolis flowmeter
+
+to measure nothing but fluid density, even though such a device is fully capable of measuring fluid density and mass
+
+flow rate and temperature.
+
+=== SOURCE_PDF_PAGE 1826 ===
+23.3. CHROMATOGRAPHY                                                                                           1799
+
+
+
+often used to analyze the composition of liquid process samples, by first boiling that liquid sample
+
+within the analyzer so it may be analyzed in gaseous form. This means many of the species within
+
+the GC must be operated at temperatures exceeding the boiling point of the lowest-boiling-point
+
+substance in the sample. While this poses certain technical challenges, it is nevertheless common
+
+practice in many industries.
+
+    The following photograph shows a gas chromatograph (GC) used to determine the heating value30
+
+of natural gas at a natural gas pipeline compression facility. The entire instrument, from floor level
+
+to the top of the black box enclosing the chromatograph’s column, is about 6 feet in height:
+
+
+
+
+
+
+
+
+
+    This particular GC is used by a natural gas distribution company as part of its pricing system.
+
+The heating value of the natural gas is used as data to calculate the selling price of the natural gas
+
+(dollars per standard cubic foot), so the customers pay only for the actual benefit of the gas (i.e.
+
+its ability to function as a fuel) and not just volumetric or mass quantity. No chromatograph can
+
+directly measure the heating value of natural gas, but the analytical process of chromatography can
+
+determine the relative concentrations of compounds within the natural gas. A computer, taking
+
+those concentration measurements and multiplying each one by the respective heating value of each
+
+compound, derives the gross heating value of the natural gas.
+
+    Although the column cannot be seen in this photograph of the GC, several high-pressure steel
+
+“bottles” may be seen in the background holding carrier gas used to wash the natural gas sample
+
+through the column.
+
+
+
+  30 Additionally, the data collected by this GC is used to improve the flow-measurement accuracy of their AGA3
+
+
+
+honed-run orifice meters. By measuring the concentrations of different compounds in the natural gas, the GC tabulates
+
+an average density for the gas, which is then sent to the flow computer to achieve better flow-measuring accuracy
+
+than would be possible without this compensating measurement.
+
+=== SOURCE_PDF_PAGE 1827 ===
+1800                           CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    A typical gas chromatograph column appears in the next photograph. It is nothing more than a
+
+stainless-steel tube packed with an inert, porous filling material:
+
+
+
+
+
+
+
+
+
+    This particular GC column is 28 feet long, with an outside diameter of only 1/8 inch (the tube’s
+
+inside diameter is even less than that). Column geometry and packing material vary greatly with
+
+application. The many choices intrinsic to column design are best left to specialists in the field of
+
+chromatography, not the average technician or even the average process engineer.
+
+=== SOURCE_PDF_PAGE 1828 ===
+23.3. CHROMATOGRAPHY                                                                                1801
+
+
+
+23.3.7     Chromatograph sample valves
+
+Arguably, the component most critical to measurement accuracy in a gas chromatograph is the
+
+sample valve. Its purpose is to inject the exact same sample quantity into the column at the
+
+beginning of each cycle. If the sample quantity is not repeatable, the measured quantities exiting
+
+the column will change from cycle to cycle even if the sample composition does not change. If the
+
+valve’s cycle time is not repeatable, species separation efficiency will vary from cycle to cycle. If the
+
+sample valve leaks such that a small flow rate of sample continuously enters the column, the result
+
+will be an altered “baseline” signal at the detector (at best) and total corruption of the analysis (at
+
+worst). Many process chromatograph problems are caused by irregularities in the sample valve(s).
+
+    A photograph of the column (the coil of fine tubing about 6 inches in diameter, on the left) and
+
+sample valve (stainless-steel cylinder with several tubes entering and exiting, on the right) for a gas
+
+chromatograph appears here:
+
+
+
+
+
+
+
+
+
+   A common form of sample valve uses a rotating element to switch port connections between the
+
+sample gas stream, carrier gas stream, and column:
+
+
+
+                       Position 1                                       Position 2
+
+
+
+                                   Port                                            Port
+
+            Fluid path
+
+                                                               Slot
+
+
+
+                          Rotor                       Fluid path          Rotor
+
+
+
+           Slot
+
+
+
+
+
+                          Tube                                            Tube
+
+   Three slots connect three pairs of ports together. When the rotary valve actuates, the port
+
+connections switch, redirecting gas flows.
+
+=== SOURCE_PDF_PAGE 1829 ===
+1802                           CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    Connected to a sample stream, carrier stream, and column, the rotary sample valve operates in
+
+two different modes. The first mode is a “loading” position where the sample stream flows through
+
+a short length of tubing (called a sample loop) and exits to a waste discharge port, while the carrier
+
+gas flows through the column to wash the last sample through. The second mode is a “sampling”
+
+position where the volume of sample gas held in the sample loop tubing gets injected into the column
+
+by a flow of carrier gas behind it:
+
+
+
+
+
+
+
+                                      Sample loop
+
+   Loading position
+
+                                                                 Column
+
+                                                                              Detector
+
+    Sample in
+
+                                                                                         To waste
+
+    To waste                                                   Carrier gas
+
+
+
+
+
+
+
+
+
+                                      Sample loop
+
+ Sampling position
+
+                                                                 Column
+
+                                                                              Detector
+
+    Sample in
+
+                                                                                         To waste
+
+    To waste                                                   Carrier gas
+
+
+
+
+
+
+
+
+
+    The purpose of the sample loop tube is to act as a holding reservoir for a fixed volume of sample
+
+gas. When the sample valve switches to the sample position, the carrier gas will flush the contents
+
+of the sample loop toward the column. This valve configuration guarantees that the injected sample
+
+volume cannot vary even if the sample valve’s actuation is not precise. The sample valve need only
+
+remain in the “sampling” position long enough to completely flush the sample loop tube, and the
+
+proper volume of injected sample gas is guaranteed. An analogy for the sample loop is that of a
+
+=== SOURCE_PDF_PAGE 1830 ===
+23.3. CHROMATOGRAPHY                                                                             1803
+
+
+
+measuring cup held underneath a continuously-spilling stream of water: so long as the cup is held
+
+beneath the stream long enough to completely fill, it is guaranteed to deliver a fixed volume of water
+
+when removed from the stream and emptied. Over-filling the cup cannot result in an excessive
+
+sample size. Like a measuring cup, the sample loop need only be filled completely with sample gas
+
+to deliver a fixed and unerring volume of gas to the chromatograph column when switched from the
+
+“loading” position to the “sampling” position.
+
+    While in the loading position, the stream of gas sampled from the process continuously fills the
+
+sample loop and then exits to a waste port. This may seem wasteful but in fact is quite essential for
+
+practical sampling operation. The volume of process gas injected into the chromatograph column
+
+during each cycle is so small (typically measured in units of microliters!) that a continuous flow of
+
+sample gas to waste is necessary to purge the impulse line connecting the analyzer to the process
+
+and thereby ensure a fresh sample, which in turn is necessary for the analyzer to obtain analyses of
+
+current conditions. If it were not for the continuous flow of sample to waste, it would take a very
+
+long time for a sample of process gas to make its way through the long impulse tube to the analyzer
+
+to be sampled, resulting in grossly delayed measurements of process conditions!
+
+
+
+
+
+
+
+                                                                  Process pipe
+
+
+
+                                                                                    Block valve
+
+
+
+                                              Impulse line
+
+                                                      length
+
+
+
+
+
+
+
+                                         Sample conditioning
+
+                                          (cooling, heating, filtering)
+
+
+
+
+
+
+
+
+
+     Waste                Process
+
+                                              Signal output(s)
+
+ (to vent, flare, or    chromatograph
+
+other safe location)
+
+=== SOURCE_PDF_PAGE 1831 ===
+1804                                 CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.3.8       Improving chromatograph analysis time
+
+The “Achilles heel” of chromatography is the extraordinary length of time required to perform
+
+analyses, compared with many other analytical methods. Cycle times measured in the range of
+
+minutes are not uncommon for chromatographs, even continuous “on-line” chromatographs used in
+
+industrial process control loops31 ! It is the basic principle of chromatography to separate chemical
+
+species using time, and so a certain amount of measurement dead time is inevitable. However, dead
+
+time in any measuring instrument is an undesirable quality. Dead time in a feedback control loop is
+
+especially bad because enough of it will cause the loop to self-oscillate.
+
+    One way to reduce the dead time of a chromatograph is to alter some of its operating parameters
+
+during the analysis cycle in such a way that it speeds up the progress of the mobile phase during
+
+periods of time where slowness of elution is not as important for fine separation of species. The flow
+
+rate of the mobile phase may be altered, the temperature of the column may be ramped up or down,
+
+and even different columns may be switched into the mobile phase stream. In chromatography, we
+
+refer to this on-line alteration of parameters as programming.
+
+    Temperature programming is an especially popular feature of process gas chromatographs, due to
+
+the direct effect temperature has on the viscosity of a flowing gas32 . Carefully altering the operating
+
+temperature of a GC column while a sample washes through it is an excellent way to optimize the
+
+separation and time delay properties of a column, effectively realizing the high separation properties
+
+of a long column with the reduced dead time of a much shorter column:
+
+
+
+
+
+                                                                                            Chromatogram
+
+
+
+
+
+
+
+
+
+                                                                 Temperature-
+
+                                                                                              Time
+
+                                                                 controlled oven
+
+                                                                                      Detector
+
+            Sample in
+
+        (from process)
+
+                                                                                          Oven temperature
+
+            To waste
+
+
+
+
+
+
+
+
+
+                                                                        Carrier gas           Time
+
+                                                                        supply tank
+
+
+
+
+
+
+
+
+
+  31 Laboratory chromatographs may take even longer to complete their analyses.
+
+  32 Whereas most liquids decrease in viscosity as temperature rises, gases increase in viscosity as they get hotter. In
+
+
+
+other words, a gas becomes “thicker” as it heats up, thus slowing down its progress through a chromatograph column.
+
+Since the flow regime through a chromatograph column is most definitely laminar and not turbulent, viscosity has a
+
+great effect on flow rate.
+
+=== SOURCE_PDF_PAGE 1832 ===
+23.3. CHROMATOGRAPHY                                                                                  1805
+
+
+
+    Another way to speed up the analysis time of a chromatograph is to design it with multiple
+
+columns and multiple switching valves, timing the valves so that only the fastest species travel
+
+through all columns, while slower species bypass later column stages to exit through the detector
+
+first. The alternative is to force all species to elute through all columns (or one long column), which
+
+means the minimum cycle time will be determined by the slowest species present in the sample.
+
+To use the marathon analogy again, it’s like having to wait until the very last runner crosses the
+
+finish line before we can start another race to challenge faster runners. If, however, we stop the race
+
+mid-way to shuttle slow runners to the finish line (because we already know they are slow and will
+
+never win the race), we can still let the fastest runners compete the entire distance to determine
+
+who among them are the fastest, and thereby end the race sooner so we can move on to the next
+
+race:
+
+
+
+
+
+                                                                           Column 2
+
+                 Dual-column gas chromatograph
+
+
+
+
+
+           Sample valve                          Column 1
+
+                                                                                  Dual column valve
+
+    Sample in
+
+(from process)
+
+
+
+    To waste                                                                                     To waste
+
+                                                                                      Detector
+
+
+
+
+
+
+
+                                                                  Restriction
+
+                                                    Carrier gas
+
+                                                    supply tank
+
+=== SOURCE_PDF_PAGE 1833 ===
+1806                                 CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   A sequence for one type of dual-column gas chromatograph begins with the sample valve injecting
+
+a precise quantity of sample into the first column. In this illustration, the sample is comprised of 6
+
+species labeled 1 through 6 in the order of their elution speed through the columns:
+
+
+
+
+
+                                                                           Column 2
+
+        Step 1: injecting sample into column 1
+
+
+
+
+
+                                                     Column 1
+
+
+
+                    123
+
+        Sample in   4 56
+
+
+
+                                              123
+
+                           Sampling           4 56                       Normal
+
+        To waste    123                                                                            To waste
+
+                    4 56
+
+                                                                                        Detector
+
+
+
+                                            Carrier gas
+
+                                                                  Restriction
+
+
+
+
+
+
+
+   In the next step, the six species elute through column 1, with species 1 through 3 making it into
+
+the second column while species 4 through 6 are still working their way through column 1:
+
+
+
+
+
+                                                                           Column 2
+
+        Step 2: sample split between two columns
+
+
+
+                                                                            3   2   1
+
+
+
+
+
+                                                     Column 1
+
+
+
+                    123
+
+        Sample in   4 56
+
+
+
+
+
+                           Loading                    6   5   4
+
+                                                                         Normal
+
+        To waste    123                                                                            To waste
+
+                    4 56
+
+                                                                                        Detector
+
+
+
+                                            Carrier gas
+
+                                                                  Restriction
+
+=== SOURCE_PDF_PAGE 1834 ===
+23.3. CHROMATOGRAPHY                                                                                               1807
+
+
+
+    At this point in time, the dual-column valve switches into bypass mode, trapping the faster
+
+species (1 through 3) inside of column 2 while allowing the slower species (4 through 6) time to exit
+
+column 1 and pass through the detector:
+
+
+
+
+
+                                                                               Column 2
+
+         Step 3: slower species bypass column 2
+
+
+
+                                                                                3   2   1
+
+
+
+
+
+                                                       Column 1
+
+
+
+                     123
+
+         Sample in   4 56
+
+
+
+
+
+                            Loading                                          Bypass         6   5   4
+
+
+
+
+
+         To waste    123                                                                                To waste
+
+                     4 56
+
+                                                                                            Detector
+
+
+
+                                                  Carrier gas
+
+                                                                      Restriction
+
+
+
+
+
+
+
+   In the last step, the dual-column valve switches back to its normal mode, allowing species 1
+
+through 3 to elute through column 2 and pass through the detector:
+
+
+
+
+
+                                                                               Column 2
+
+         Step 4: last of sample exits through detector
+
+
+
+
+
+                                                       Column 1
+
+
+
+                     123
+
+         Sample in   4 56
+
+
+
+
+
+                            Loading                                          Normal         3   2   1
+
+
+
+
+
+         To waste    123                                                                                To waste
+
+                     4 56
+
+                                                                                            Detector
+
+
+
+                                                  Carrier gas
+
+                                                                      Restriction
+
+
+
+
+
+
+
+    The dual-column valve’s timed switching from normal to bypass and back to normal again permits
+
+the slowest species to skip past the second column, while the fastest species must elute through both
+
+columns for maximum separation. This dual-column switching greatly reduces the total retention
+
+time of the sample without sacrificing separation of the fastest species33 .
+
+
+
+
+
+  33 Since the degree of separation between species is roughly proportional to the species’ retention time, the slowest
+
+
+
+species (4, 5, and 6 in this case) do not need to go through two columns to be adequately separated. It is only the
+
+fastest species needing more retention time (through an additional column) to separate adequately from one another.
+
+=== SOURCE_PDF_PAGE 1835 ===
+1808                           CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    A few noteworthy points must be raised with regard to multi-column chromatographs. First,
+
+the example shown in the preceding diagrams is not the only type of multi-column chromatograph.
+
+“Trapping” a series of sample compounds inside a column is not the only way to provide different
+
+compounds with different column paths for faster separation. Some multi-column chromatographs,
+
+for example, use “backflush” valves to reverse flow through one or more columns in an effort to
+
+avoid having the slowest species elute through the entire length of those columns. This technique
+
+is used in applications where separation among compounds in the “slow” group is not important,
+
+since backflushing tends to reverse any separation that took place in the column previously.
+
+    The next point regarding multi-column chromatographs is that the dual-column valve timing
+
+must be precisely set according to known retention times of the different species inside the different
+
+columns. In the example GC shown previously, this means the retention times of the transition
+
+species (3 and 4 in this case) through the first column must be precisely known, so the dual-column
+
+valve may be switched into bypass mode after species 3 exits the first column but before species 4
+
+exits the first column. The retention time of the slowest species (6) must also be precisely known
+
+so that the dual-column valve will not switch back to normal mode too soon and route any of that
+
+species into the second column where it would take much more time to leave the system.
+
+    A final point regarding multi-column chromatographs is that the order of species progression
+
+through the detector will not be fastest to slowest as with single-column chromatographs. In the
+
+dual-column GC shown previously, the slower group will exit first in order of speed (4, 5, 6), then
+
+the fastest group will exit last in order of speed (1, 2, 3).

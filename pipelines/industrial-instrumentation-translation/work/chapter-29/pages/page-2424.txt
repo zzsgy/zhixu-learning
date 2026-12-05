@@ -1,0 +1,42 @@
+29.15. DIGITAL PID ALGORITHMS                                                                  2397
+
+    Note also how the value of x gets passed on to the PrintAndBeep function, then read inside
+that function under another variable name, n. This was not strictly necessary for the purpose of
+printing the value of x, since x is the only variable in the main program. However, the use of a
+separate (“local”) variable within the PrintAndBeep function enables us at some later date to use
+that function to act on other variables within the main program while avoiding conflict. Take this
+program for example:
+
+   Pseudocode listing
+DECLARE n t o be an i n t e g e r       variable
+DECLARE x t o be an i n t e g e r       variable
+DECLARE y t o be an i n t e g e r       variable
+DECLARE PrintAndBeep t o be             a function
+
+LOOP
+
+   // ( o t h e r code m a n i p u l a t i n g t h e v a l u e o f x and y g o e s h e r e )
+
+  IF x = 5 OR x = 7 OR x = 11 THEN
+    CALL PrintAndBeep ( x )
+  ENDIF
+  IF y = 0 OR y = 2 THEN
+    CALL PrintAndBeep ( y )
+  ENDIF
+ENDLOOP
+
+
+BEGIN PrintAndBeep ( n )
+  PRINT ”The v a l u e o f t h e number i s ” ( n ) ” ! ”
+  OUTPUT a u d i b l e beep on t h e s p e a k e r
+  RETURN
+END PrintAndBeep
+
+
+    Here, the PrintAndBeep function gets used to print certain values of x, then re-used to print
+certain values of y. If we had used x within the PrintAndBeep function instead of its own variable
+(n), the function would only be useful for printing the value of x. Being able to pass values to
+functions makes those functions more useful.
+
+    A final note on branching and functions: most computer languages allow a function to call itself
+if necessary. This concept is known as recursion in computer science.

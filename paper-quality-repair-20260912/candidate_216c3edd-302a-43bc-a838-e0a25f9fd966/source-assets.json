@@ -1,0 +1,1050 @@
+{
+  "formulas": [
+    {
+      "value": "\\(\\mathbf{y}\\)",
+      "context": "t sentence.</p>\n</section>\n<section>\n<h2>2 Background: Neural Machine Translation</h2>\n\n<p>From a probabilistic perspective, translation is equivalent to finding a target\nsentence \\(\\mathbf{y}\\) that maximizes the conditional probability of \\(\\mathbf{y}\\) given a\nsource sentence \\(\\mathbf{x}\\), i.e., \\(\\argmax_{\\mathbf{y}}p(\\mathbf{y}\\mid\\mathbf{x})\\). In neural\nmachine t"
+    },
+    {
+      "value": "\\(\\mathbf{y}\\)",
+      "context": " Machine Translation</h2>\n\n<p>From a probabilistic perspective, translation is equivalent to finding a target\nsentence \\(\\mathbf{y}\\) that maximizes the conditional probability of \\(\\mathbf{y}\\) given a\nsource sentence \\(\\mathbf{x}\\), i.e., \\(\\argmax_{\\mathbf{y}}p(\\mathbf{y}\\mid\\mathbf{x})\\). In neural\nmachine translation, we fit a parameterized model to maximize the cond"
+    },
+    {
+      "value": "\\(\\mathbf{x}\\)",
+      "context": "obabilistic perspective, translation is equivalent to finding a target\nsentence \\(\\mathbf{y}\\) that maximizes the conditional probability of \\(\\mathbf{y}\\) given a\nsource sentence \\(\\mathbf{x}\\), i.e., \\(\\argmax_{\\mathbf{y}}p(\\mathbf{y}\\mid\\mathbf{x})\\). In neural\nmachine translation, we fit a parameterized model to maximize the conditional\nprobability of sentence pairs u"
+    },
+    {
+      "value": "\\(\\argmax_{\\mathbf{y}}p(\\mathbf{y}\\mid\\mathbf{x})\\)",
+      "context": "e, translation is equivalent to finding a target\nsentence \\(\\mathbf{y}\\) that maximizes the conditional probability of \\(\\mathbf{y}\\) given a\nsource sentence \\(\\mathbf{x}\\), i.e., \\(\\argmax_{\\mathbf{y}}p(\\mathbf{y}\\mid\\mathbf{x})\\). In neural\nmachine translation, we fit a parameterized model to maximize the conditional\nprobability of sentence pairs using a parallel training corpus. Once the\nconditional distr"
+    },
+    {
+      "value": "\\(\\mathbf{x}\\)",
+      "context": "3v7#bib.bib10\">Forcada and Ñeco, 1997</a>, see,\ne.g.,). This\nneural machine translation approach typically consists of two components, the\nfirst of which encodes a source sentence \\(\\mathbf{x}\\) and the second decodes to a\ntarget sentence \\(\\mathbf{y}\\). For instance, two recurrent neural networks (RNN) were\nused by (<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" h"
+    },
+    {
+      "value": "\\(\\mathbf{y}\\)",
+      "context": "s\nneural machine translation approach typically consists of two components, the\nfirst of which encodes a source sentence \\(\\mathbf{x}\\) and the second decodes to a\ntarget sentence \\(\\mathbf{y}\\). For instance, two recurrent neural networks (RNN) were\nused by (<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#1"
+    },
+    {
+      "value": "\\(\\mathbf{x}=\\left(x_{1},\\cdots,x_{T_{x}}\\right)\\)",
+      "context": " build a novel architecture that learns to align and translate\nsimultaneously.</p>\n\n<p>In the Encoder–Decoder framework, an encoder reads the input sentence, a\nsequence of vectors \\(\\mathbf{x}=\\left(x_{1},\\cdots,x_{T_{x}}\\right)\\), into a vector\n\\(c\\).<sup>2</sup><sup>2</sup>\n              2\n              \n              \n            Although most of the previous works&#160;(<a rel=\"noopener noreferrer nofol"
+    },
+    {
+      "value": "\\(c\\)",
+      "context": "ultaneously.</p>\n\n<p>In the Encoder–Decoder framework, an encoder reads the input sentence, a\nsequence of vectors \\(\\mathbf{x}=\\left(x_{1},\\cdots,x_{T_{x}}\\right)\\), into a vector\n\\(c\\).<sup>2</sup><sup>2</sup>\n              2\n              \n              \n            Although most of the previous works&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" "
+    },
+    {
+      "value": "\\(\\displaystyle h_{t}=f\\left(x_{t},h_{t-1}\\right)\\)",
+      "context": " and even it may be beneficial to have a variable-length\nvector, as we will show later.\n The most common approach is to use an RNN such that</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle h_{t}=f\\left(x_{t},h_{t-1}\\right)\\)</td>\n<td></td>\n<td rowspan=\"1\">(1)</td></tr></tbody>\n</table>\n<p>and</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c=q\\left(\\left\\{h_{1},\\cdots,h_{T_{x}}\\right\\}\\right),\\"
+    },
+    {
+      "value": "\\(\\displaystyle c=q\\left(\\left\\{h_{1},\\cdots,h_{T_{x}}\\right\\}\\right),\\)",
+      "context": "><tr>\n<td></td>\n<td>\\(\\displaystyle h_{t}=f\\left(x_{t},h_{t-1}\\right)\\)</td>\n<td></td>\n<td rowspan=\"1\">(1)</td></tr></tbody>\n</table>\n<p>and</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c=q\\left(\\left\\{h_{1},\\cdots,h_{T_{x}}\\right\\}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(h_{t}\\in\\mathbb{R}^{n}\\) is a hidden state at time \\(t\\), and \\(c\\) is a vector\ngenerated from the sequence of the hidden states. \\"
+    },
+    {
+      "value": "\\(h_{t}\\in\\mathbb{R}^{n}\\)",
+      "context": "body>\n</table>\n<p>and</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c=q\\left(\\left\\{h_{1},\\cdots,h_{T_{x}}\\right\\}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(h_{t}\\in\\mathbb{R}^{n}\\) is a hidden state at time \\(t\\), and \\(c\\) is a vector\ngenerated from the sequence of the hidden states. \\(f\\) and \\(q\\) are some\nnonlinear functions. <a rel=\"noopener noreferrer "
+    },
+    {
+      "value": "\\(t\\)",
+      "context": "td>\n<td>\\(\\displaystyle c=q\\left(\\left\\{h_{1},\\cdots,h_{T_{x}}\\right\\}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(h_{t}\\in\\mathbb{R}^{n}\\) is a hidden state at time \\(t\\), and \\(c\\) is a vector\ngenerated from the sequence of the hidden states. \\(f\\) and \\(q\\) are some\nnonlinear functions. <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\""
+    },
+    {
+      "value": "\\(c\\)",
+      "context": "displaystyle c=q\\left(\\left\\{h_{1},\\cdots,h_{T_{x}}\\right\\}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(h_{t}\\in\\mathbb{R}^{n}\\) is a hidden state at time \\(t\\), and \\(c\\) is a vector\ngenerated from the sequence of the hidden states. \\(f\\) and \\(q\\) are some\nnonlinear functions. <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arx"
+    },
+    {
+      "value": "\\(f\\)",
+      "context": ")</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(h_{t}\\in\\mathbb{R}^{n}\\) is a hidden state at time \\(t\\), and \\(c\\) is a vector\ngenerated from the sequence of the hidden states. \\(f\\) and \\(q\\) are some\nnonlinear functions. <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al. (2014)</a> "
+    },
+    {
+      "value": "\\(q\\)",
+      "context": "></td></tr></tbody>\n</table>\n<p>where \\(h_{t}\\in\\mathbb{R}^{n}\\) is a hidden state at time \\(t\\), and \\(c\\) is a vector\ngenerated from the sequence of the hidden states. \\(f\\) and \\(q\\) are some\nnonlinear functions. <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al. (2014)</a> used an LS"
+    },
+    {
+      "value": "\\(f\\)",
+      "context": "ome\nnonlinear functions. <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al. (2014)</a> used an LSTM as \\(f\\) and\n\\(q\\left(\\left\\{h_{1},\\cdots,h_{T}\\right\\}\\right)=h_{T}\\), for instance.</p>\n\n\n<p>The decoder is often trained to predict the next word \\(y_{t^{\\prime}}\\) given the context\nve"
+    },
+    {
+      "value": "\\(q\\left(\\left\\{h_{1},\\cdots,h_{T}\\right\\}\\right)=h_{T}\\)",
+      "context": "ear functions. <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al. (2014)</a> used an LSTM as \\(f\\) and\n\\(q\\left(\\left\\{h_{1},\\cdots,h_{T}\\right\\}\\right)=h_{T}\\), for instance.</p>\n\n\n<p>The decoder is often trained to predict the next word \\(y_{t^{\\prime}}\\) given the context\nvector \\(c\\) and all the previously predicted words \\(\\left\\{y_{"
+    },
+    {
+      "value": "\\(y_{t^{\\prime}}\\)",
+      "context": "60;al. (2014)</a> used an LSTM as \\(f\\) and\n\\(q\\left(\\left\\{h_{1},\\cdots,h_{T}\\right\\}\\right)=h_{T}\\), for instance.</p>\n\n\n<p>The decoder is often trained to predict the next word \\(y_{t^{\\prime}}\\) given the context\nvector \\(c\\) and all the previously predicted words \\(\\left\\{y_{1},\\cdots,y_{t^{\\prime}-1}\\right\\}\\). In other words, the decoder defines a probability over the\n"
+    },
+    {
+      "value": "\\(c\\)",
+      "context": "\\(q\\left(\\left\\{h_{1},\\cdots,h_{T}\\right\\}\\right)=h_{T}\\), for instance.</p>\n\n\n<p>The decoder is often trained to predict the next word \\(y_{t^{\\prime}}\\) given the context\nvector \\(c\\) and all the previously predicted words \\(\\left\\{y_{1},\\cdots,y_{t^{\\prime}-1}\\right\\}\\). In other words, the decoder defines a probability over the\ntranslation \\(\\mathbf{y}\\) by d"
+    },
+    {
+      "value": "\\(\\left\\{y_{1},\\cdots,y_{t^{\\prime}-1}\\right\\}\\)",
+      "context": "ght)=h_{T}\\), for instance.</p>\n\n\n<p>The decoder is often trained to predict the next word \\(y_{t^{\\prime}}\\) given the context\nvector \\(c\\) and all the previously predicted words \\(\\left\\{y_{1},\\cdots,y_{t^{\\prime}-1}\\right\\}\\). In other words, the decoder defines a probability over the\ntranslation \\(\\mathbf{y}\\) by decomposing the joint probability into the ordered\nconditionals:</p>\n<table>\n\n<tbody><tr>"
+    },
+    {
+      "value": "\\(\\mathbf{y}\\)",
+      "context": "ontext\nvector \\(c\\) and all the previously predicted words \\(\\left\\{y_{1},\\cdots,y_{t^{\\prime}-1}\\right\\}\\). In other words, the decoder defines a probability over the\ntranslation \\(\\mathbf{y}\\) by decomposing the joint probability into the ordered\nconditionals:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(\\mathbf{y})=\\prod_{t=1}^{T}p(y_{t}\\mid\\left\\{y_{1},\\cd"
+    },
+    {
+      "value": "\\(\\displaystyle p(\\mathbf{y})=\\prod_{t=1}^{T}p(y_{t}\\mid\\left\\{y_{1},\\cdots,y_{t-1}\\right\\},c),\\)",
+      "context": "s, the decoder defines a probability over the\ntranslation \\(\\mathbf{y}\\) by decomposing the joint probability into the ordered\nconditionals:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(\\mathbf{y})=\\prod_{t=1}^{T}p(y_{t}\\mid\\left\\{y_{1},\\cdots,y_{t-1}\\right\\},c),\\)</td>\n<td></td>\n<td rowspan=\"1\">(2)</td></tr></tbody>\n</table>\n<p>where \\(\\mathbf{y}=\\left(y_{1},\\cdots,y_{T_{y}}\\right)\\). With an RNN, each\nconditional probability is modeled as<"
+    },
+    {
+      "value": "\\(\\mathbf{y}=\\left(y_{1},\\cdots,y_{T_{y}}\\right)\\)",
+      "context": "></td>\n<td>\\(\\displaystyle p(\\mathbf{y})=\\prod_{t=1}^{T}p(y_{t}\\mid\\left\\{y_{1},\\cdots,y_{t-1}\\right\\},c),\\)</td>\n<td></td>\n<td rowspan=\"1\">(2)</td></tr></tbody>\n</table>\n<p>where \\(\\mathbf{y}=\\left(y_{1},\\cdots,y_{T_{y}}\\right)\\). With an RNN, each\nconditional probability is modeled as</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{t}\\mid\\left\\{y_{1},\\cdots,y_{t-1}\\right\\},c)=g(y_{t-1},s_{t},c"
+    },
+    {
+      "value": "\\(\\displaystyle p(y_{t}\\mid\\left\\{y_{1},\\cdots,y_{t-1}\\right\\},c)=g(y_{t-1},s_{t},c),\\)",
+      "context": "></tr></tbody>\n</table>\n<p>where \\(\\mathbf{y}=\\left(y_{1},\\cdots,y_{T_{y}}\\right)\\). With an RNN, each\nconditional probability is modeled as</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{t}\\mid\\left\\{y_{1},\\cdots,y_{t-1}\\right\\},c)=g(y_{t-1},s_{t},c),\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n<p>where \\(g\\) is a nonlinear, potentially multi-layered, function that outputs the\nprobability of \\(y_{t}\\), and \\(s"
+    },
+    {
+      "value": "\\(g\\)",
+      "context": "y><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{t}\\mid\\left\\{y_{1},\\cdots,y_{t-1}\\right\\},c)=g(y_{t-1},s_{t},c),\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n<p>where \\(g\\) is a nonlinear, potentially multi-layered, function that outputs the\nprobability of \\(y_{t}\\), and \\(s_{t}\\) is the hidden state of the RNN. It should be\nnoted that other architec"
+    },
+    {
+      "value": "\\(y_{t}\\)",
+      "context": "_{t-1},s_{t},c),\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n<p>where \\(g\\) is a nonlinear, potentially multi-layered, function that outputs the\nprobability of \\(y_{t}\\), and \\(s_{t}\\) is the hidden state of the RNN. It should be\nnoted that other architectures such as a hybrid of an RNN and a\nde-convolutional neural network can be used&#160;(<a re"
+    },
+    {
+      "value": "\\(s_{t}\\)",
+      "context": ",\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n<p>where \\(g\\) is a nonlinear, potentially multi-layered, function that outputs the\nprobability of \\(y_{t}\\), and \\(s_{t}\\) is the hidden state of the RNN. It should be\nnoted that other architectures such as a hybrid of an RNN and a\nde-convolutional neural network can be used&#160;(<a rel=\"noopener nor"
+    },
+    {
+      "value": "\\(t\\)",
+      "context": "#S3.SS1\">3.1</a>).</p>\n<section>\n<h3>3.1 Decoder: General Description</h3>\n\n<figure>\n<figcaption>Figure 1: \nThe graphical illustration of the proposed model trying to\ngenerate the \\(t\\)-th target word \\(y_{t}\\) given a source sentence \\((x_{1},x_{2},\\dots,x_{T})\\).\n</figcaption>\n</figure>\n\n<p>In a new model architecture, we define each conditional probability in\n"
+    },
+    {
+      "value": "\\(y_{t}\\)",
+      "context": ">\n<section>\n<h3>3.1 Decoder: General Description</h3>\n\n<figure>\n<figcaption>Figure 1: \nThe graphical illustration of the proposed model trying to\ngenerate the \\(t\\)-th target word \\(y_{t}\\) given a source sentence \\((x_{1},x_{2},\\dots,x_{T})\\).\n</figcaption>\n</figure>\n\n<p>In a new model architecture, we define each conditional probability in\nEq.&#160;(<a rel=\"noopene"
+    },
+    {
+      "value": "\\((x_{1},x_{2},\\dots,x_{T})\\)",
+      "context": "al Description</h3>\n\n<figure>\n<figcaption>Figure 1: \nThe graphical illustration of the proposed model trying to\ngenerate the \\(t\\)-th target word \\(y_{t}\\) given a source sentence \\((x_{1},x_{2},\\dots,x_{T})\\).\n</figcaption>\n</figure>\n\n<p>In a new model architecture, we define each conditional probability in\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://a"
+    },
+    {
+      "value": "\\(\\displaystyle p(y_{i}|y_{1},\\ldots,y_{i-1},\\mathbf{x})=g(y_{i-1},s_{i},c_{i}),\\)",
+      "context": "al probability in\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S2.E2\">2</a>) as:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{i}|y_{1},\\ldots,y_{i-1},\\mathbf{x})=g(y_{i-1},s_{i},c_{i}),\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n</table>\n<p>where \\(s_{i}\\) is an RNN hidden state for time \\(i\\), computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[s_{i}="
+    },
+    {
+      "value": "\\(s_{i}\\)",
+      "context": "<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{i}|y_{1},\\ldots,y_{i-1},\\mathbf{x})=g(y_{i-1},s_{i},c_{i}),\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n</table>\n<p>where \\(s_{i}\\) is an RNN hidden state for time \\(i\\), computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[s_{i}=f(s_{i-1},y_{i-1},c_{i}).\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>It should be "
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "p(y_{i}|y_{1},\\ldots,y_{i-1},\\mathbf{x})=g(y_{i-1},s_{i},c_{i}),\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n</table>\n<p>where \\(s_{i}\\) is an RNN hidden state for time \\(i\\), computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[s_{i}=f(s_{i-1},y_{i-1},c_{i}).\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>It should be noted that unlike the existing encoder"
+    },
+    {
+      "value": "\\[s_{i}=f(s_{i-1},y_{i-1},c_{i}).\\]",
+      "context": "_{i}),\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n</table>\n<p>where \\(s_{i}\\) is an RNN hidden state for time \\(i\\), computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[s_{i}=f(s_{i-1},y_{i-1},c_{i}).\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>It should be noted that unlike the existing encoder–decoder approach (see\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" h"
+    },
+    {
+      "value": "\\(c_{i}\\)",
+      "context": "60;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S2.E2\">2</a>)), here the probability is conditioned on a distinct\ncontext vector \\(c_{i}\\) for each target word \\(y_{i}\\).</p>\n\n<p>The context vector \\(c_{i}\\) depends on a sequence of annotations \\((h_{1},\\cdots,h_{T_{x}})\\) to which an encoder maps the input sentence."
+    },
+    {
+      "value": "\\(y_{i}\\)",
+      "context": " nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S2.E2\">2</a>)), here the probability is conditioned on a distinct\ncontext vector \\(c_{i}\\) for each target word \\(y_{i}\\).</p>\n\n<p>The context vector \\(c_{i}\\) depends on a sequence of annotations \\((h_{1},\\cdots,h_{T_{x}})\\) to which an encoder maps the input sentence. Each annotation\n\\(h_{i}\\) cont"
+    },
+    {
+      "value": "\\(c_{i}\\)",
+      "context": "://arxiv.org/html/1409.0473v7#S2.E2\">2</a>)), here the probability is conditioned on a distinct\ncontext vector \\(c_{i}\\) for each target word \\(y_{i}\\).</p>\n\n<p>The context vector \\(c_{i}\\) depends on a sequence of annotations \\((h_{1},\\cdots,h_{T_{x}})\\) to which an encoder maps the input sentence. Each annotation\n\\(h_{i}\\) contains information about the whole input"
+    },
+    {
+      "value": "\\((h_{1},\\cdots,h_{T_{x}})\\)",
+      "context": "ere the probability is conditioned on a distinct\ncontext vector \\(c_{i}\\) for each target word \\(y_{i}\\).</p>\n\n<p>The context vector \\(c_{i}\\) depends on a sequence of annotations \\((h_{1},\\cdots,h_{T_{x}})\\) to which an encoder maps the input sentence. Each annotation\n\\(h_{i}\\) contains information about the whole input sequence with a strong focus\non the parts surrounding the \\(i\\)-t"
+    },
+    {
+      "value": "\\(h_{i}\\)",
+      "context": "word \\(y_{i}\\).</p>\n\n<p>The context vector \\(c_{i}\\) depends on a sequence of annotations \\((h_{1},\\cdots,h_{T_{x}})\\) to which an encoder maps the input sentence. Each annotation\n\\(h_{i}\\) contains information about the whole input sequence with a strong focus\non the parts surrounding the \\(i\\)-th word of the input sequence. We explain in\ndetail how the annotations "
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "{x}})\\) to which an encoder maps the input sentence. Each annotation\n\\(h_{i}\\) contains information about the whole input sequence with a strong focus\non the parts surrounding the \\(i\\)-th word of the input sequence. We explain in\ndetail how the annotations are computed in the next section.</p>\n\n<p>The context vector \\(c_{i}\\) is, then, computed as a weighted sum"
+    },
+    {
+      "value": "\\(c_{i}\\)",
+      "context": "trong focus\non the parts surrounding the \\(i\\)-th word of the input sequence. We explain in\ndetail how the annotations are computed in the next section.</p>\n\n<p>The context vector \\(c_{i}\\) is, then, computed as a weighted sum of these\nannotations \\(h_{i}\\):</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c_{i}=\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j}.\\)</td>\n<td></"
+    },
+    {
+      "value": "\\(h_{i}\\)",
+      "context": "sequence. We explain in\ndetail how the annotations are computed in the next section.</p>\n\n<p>The context vector \\(c_{i}\\) is, then, computed as a weighted sum of these\nannotations \\(h_{i}\\):</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c_{i}=\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j}.\\)</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>The weight \\(\\"
+    },
+    {
+      "value": "\\(\\displaystyle c_{i}=\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j}.\\)",
+      "context": " are computed in the next section.</p>\n\n<p>The context vector \\(c_{i}\\) is, then, computed as a weighted sum of these\nannotations \\(h_{i}\\):</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c_{i}=\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j}.\\)</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>The weight \\(\\alpha_{ij}\\) of each annotation \\(h_{j}\\) is computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\d"
+    },
+    {
+      "value": "\\(\\alpha_{ij}\\)",
+      "context": "}\\):</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c_{i}=\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j}.\\)</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>The weight \\(\\alpha_{ij}\\) of each annotation \\(h_{j}\\) is computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\alpha_{ij}=\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\rig"
+    },
+    {
+      "value": "\\(h_{j}\\)",
+      "context": "/td>\n<td>\\(\\displaystyle c_{i}=\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j}.\\)</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>The weight \\(\\alpha_{ij}\\) of each annotation \\(h_{j}\\) is computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\alpha_{ij}=\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\right)},\\)</td>\n<td></td>\n<td ro"
+    },
+    {
+      "value": "\\(\\displaystyle\\alpha_{ij}=\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\right)},\\)",
+      "context": "}.\\)</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>The weight \\(\\alpha_{ij}\\) of each annotation \\(h_{j}\\) is computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\alpha_{ij}=\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\right)},\\)</td>\n<td></td>\n<td rowspan=\"1\">(6)</td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[e_{ij}=a(s_{i-1},h_{j})\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>i"
+    },
+    {
+      "value": "\\[e_{ij}=a(s_{i-1},h_{j})\\]",
+      "context": "exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\right)},\\)</td>\n<td></td>\n<td rowspan=\"1\">(6)</td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[e_{ij}=a(s_{i-1},h_{j})\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>is an alignment model which scores how well the inputs around\nposition \\(j\\) and the output at position \\(i\\) match. The score is based on\n"
+    },
+    {
+      "value": "\\(j\\)",
+      "context": "e</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[e_{ij}=a(s_{i-1},h_{j})\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>is an alignment model which scores how well the inputs around\nposition \\(j\\) and the output at position \\(i\\) match. The score is based on\nthe RNN hidden state \\(s_{i-1}\\) (just before emitting \\(y_{i}\\),\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" tar"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "td>\n<td>\\[e_{ij}=a(s_{i-1},h_{j})\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>is an alignment model which scores how well the inputs around\nposition \\(j\\) and the output at position \\(i\\) match. The score is based on\nthe RNN hidden state \\(s_{i-1}\\) (just before emitting \\(y_{i}\\),\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv."
+    },
+    {
+      "value": "\\(s_{i-1}\\)",
+      "context": "/tbody>\n</table>\n<p>is an alignment model which scores how well the inputs around\nposition \\(j\\) and the output at position \\(i\\) match. The score is based on\nthe RNN hidden state \\(s_{i-1}\\) (just before emitting \\(y_{i}\\),\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E4\">4</a>)) and the \\(j\\)-th annotatio"
+    },
+    {
+      "value": "\\(y_{i}\\)",
+      "context": "t model which scores how well the inputs around\nposition \\(j\\) and the output at position \\(i\\) match. The score is based on\nthe RNN hidden state \\(s_{i-1}\\) (just before emitting \\(y_{i}\\),\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E4\">4</a>)) and the \\(j\\)-th annotation \\(h_{j}\\) of the input\nsentenc"
+    },
+    {
+      "value": "\\(j\\)",
+      "context": " state \\(s_{i-1}\\) (just before emitting \\(y_{i}\\),\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E4\">4</a>)) and the \\(j\\)-th annotation \\(h_{j}\\) of the input\nsentence.</p>\n\n<p>We parametrize the alignment model \\(a\\) as a feedforward neural network which is\njointly trained with all the other compone"
+    },
+    {
+      "value": "\\(h_{j}\\)",
+      "context": "just before emitting \\(y_{i}\\),\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E4\">4</a>)) and the \\(j\\)-th annotation \\(h_{j}\\) of the input\nsentence.</p>\n\n<p>We parametrize the alignment model \\(a\\) as a feedforward neural network which is\njointly trained with all the other components of the proposed syst"
+    },
+    {
+      "value": "\\(a\\)",
+      "context": "ow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E4\">4</a>)) and the \\(j\\)-th annotation \\(h_{j}\\) of the input\nsentence.</p>\n\n<p>We parametrize the alignment model \\(a\\) as a feedforward neural network which is\njointly trained with all the other components of the proposed system. Note\nthat unlike in traditional machine translation, the alignment i"
+    },
+    {
+      "value": "\\(\\alpha_{ij}\\)",
+      "context": ".</p>\n<p>We can understand the approach of taking a weighted sum of all the annotations\nas computing an expected annotation, where the expectation is over\npossible alignments. Let \\(\\alpha_{ij}\\) be a probability that the target word\n\\(y_{i}\\) is aligned to, or translated from, a source word \\(x_{j}\\). Then, the \\(i\\)-th\ncontext vector \\(c_{i}\\) is the expected annotation "
+    },
+    {
+      "value": "\\(y_{i}\\)",
+      "context": "ighted sum of all the annotations\nas computing an expected annotation, where the expectation is over\npossible alignments. Let \\(\\alpha_{ij}\\) be a probability that the target word\n\\(y_{i}\\) is aligned to, or translated from, a source word \\(x_{j}\\). Then, the \\(i\\)-th\ncontext vector \\(c_{i}\\) is the expected annotation over all the annotations with\nprobabilities \\(\\a"
+    },
+    {
+      "value": "\\(x_{j}\\)",
+      "context": "annotation, where the expectation is over\npossible alignments. Let \\(\\alpha_{ij}\\) be a probability that the target word\n\\(y_{i}\\) is aligned to, or translated from, a source word \\(x_{j}\\). Then, the \\(i\\)-th\ncontext vector \\(c_{i}\\) is the expected annotation over all the annotations with\nprobabilities \\(\\alpha_{ij}\\).</p>\n<p>The probability \\(\\alpha_{ij}\\), or its"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": " expectation is over\npossible alignments. Let \\(\\alpha_{ij}\\) be a probability that the target word\n\\(y_{i}\\) is aligned to, or translated from, a source word \\(x_{j}\\). Then, the \\(i\\)-th\ncontext vector \\(c_{i}\\) is the expected annotation over all the annotations with\nprobabilities \\(\\alpha_{ij}\\).</p>\n<p>The probability \\(\\alpha_{ij}\\), or its associated energ"
+    },
+    {
+      "value": "\\(c_{i}\\)",
+      "context": "sible alignments. Let \\(\\alpha_{ij}\\) be a probability that the target word\n\\(y_{i}\\) is aligned to, or translated from, a source word \\(x_{j}\\). Then, the \\(i\\)-th\ncontext vector \\(c_{i}\\) is the expected annotation over all the annotations with\nprobabilities \\(\\alpha_{ij}\\).</p>\n<p>The probability \\(\\alpha_{ij}\\), or its associated energy \\(e_{ij}\\), reflects the\ni"
+    },
+    {
+      "value": "\\(\\alpha_{ij}\\)",
+      "context": "i}\\) is aligned to, or translated from, a source word \\(x_{j}\\). Then, the \\(i\\)-th\ncontext vector \\(c_{i}\\) is the expected annotation over all the annotations with\nprobabilities \\(\\alpha_{ij}\\).</p>\n<p>The probability \\(\\alpha_{ij}\\), or its associated energy \\(e_{ij}\\), reflects the\nimportance of the annotation \\(h_{j}\\) with respect to the previous hidden state\n\\(s_{i-"
+    },
+    {
+      "value": "\\(\\alpha_{ij}\\)",
+      "context": "a source word \\(x_{j}\\). Then, the \\(i\\)-th\ncontext vector \\(c_{i}\\) is the expected annotation over all the annotations with\nprobabilities \\(\\alpha_{ij}\\).</p>\n<p>The probability \\(\\alpha_{ij}\\), or its associated energy \\(e_{ij}\\), reflects the\nimportance of the annotation \\(h_{j}\\) with respect to the previous hidden state\n\\(s_{i-1}\\) in deciding the next state \\(s_{i}\\"
+    },
+    {
+      "value": "\\(e_{ij}\\)",
+      "context": "h\ncontext vector \\(c_{i}\\) is the expected annotation over all the annotations with\nprobabilities \\(\\alpha_{ij}\\).</p>\n<p>The probability \\(\\alpha_{ij}\\), or its associated energy \\(e_{ij}\\), reflects the\nimportance of the annotation \\(h_{j}\\) with respect to the previous hidden state\n\\(s_{i-1}\\) in deciding the next state \\(s_{i}\\) and generating \\(y_{i}\\). Intuitive"
+    },
+    {
+      "value": "\\(h_{j}\\)",
+      "context": "over all the annotations with\nprobabilities \\(\\alpha_{ij}\\).</p>\n<p>The probability \\(\\alpha_{ij}\\), or its associated energy \\(e_{ij}\\), reflects the\nimportance of the annotation \\(h_{j}\\) with respect to the previous hidden state\n\\(s_{i-1}\\) in deciding the next state \\(s_{i}\\) and generating \\(y_{i}\\). Intuitively,\nthis implements a mechanism of attention in the d"
+    },
+    {
+      "value": "\\(s_{i-1}\\)",
+      "context": "_{ij}\\).</p>\n<p>The probability \\(\\alpha_{ij}\\), or its associated energy \\(e_{ij}\\), reflects the\nimportance of the annotation \\(h_{j}\\) with respect to the previous hidden state\n\\(s_{i-1}\\) in deciding the next state \\(s_{i}\\) and generating \\(y_{i}\\). Intuitively,\nthis implements a mechanism of attention in the decoder. The decoder decides\nparts of the source senten"
+    },
+    {
+      "value": "\\(s_{i}\\)",
+      "context": "a_{ij}\\), or its associated energy \\(e_{ij}\\), reflects the\nimportance of the annotation \\(h_{j}\\) with respect to the previous hidden state\n\\(s_{i-1}\\) in deciding the next state \\(s_{i}\\) and generating \\(y_{i}\\). Intuitively,\nthis implements a mechanism of attention in the decoder. The decoder decides\nparts of the source sentence to pay attention to. By letting th"
+    },
+    {
+      "value": "\\(y_{i}\\)",
+      "context": "ed energy \\(e_{ij}\\), reflects the\nimportance of the annotation \\(h_{j}\\) with respect to the previous hidden state\n\\(s_{i-1}\\) in deciding the next state \\(s_{i}\\) and generating \\(y_{i}\\). Intuitively,\nthis implements a mechanism of attention in the decoder. The decoder decides\nparts of the source sentence to pay attention to. By letting the decoder have an\nattenti"
+    },
+    {
+      "value": "\\(\\mathbf{x}\\)",
+      "context": "h3>\n\n<p>The usual RNN, described in Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S2.E1\">1</a>), reads an input\nsequence \\(\\mathbf{x}\\) in order starting from the first symbol \\(x_{1}\\) to the last one\n\\(x_{T_{x}}\\). However, in the proposed scheme, we would like the annotation of each\nword to summarize not only t"
+    },
+    {
+      "value": "\\(x_{1}\\)",
+      "context": "oopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S2.E1\">1</a>), reads an input\nsequence \\(\\mathbf{x}\\) in order starting from the first symbol \\(x_{1}\\) to the last one\n\\(x_{T_{x}}\\). However, in the proposed scheme, we would like the annotation of each\nword to summarize not only the preceding words, but also the following words.\n"
+    },
+    {
+      "value": "\\(x_{T_{x}}\\)",
+      "context": "w\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S2.E1\">1</a>), reads an input\nsequence \\(\\mathbf{x}\\) in order starting from the first symbol \\(x_{1}\\) to the last one\n\\(x_{T_{x}}\\). However, in the proposed scheme, we would like the annotation of each\nword to summarize not only the preceding words, but also the following words.\nHence, we propose to use a bid"
+    },
+    {
+      "value": "\\(\\overrightarrow{f}\\)",
+      "context": "rget=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib14\">Graves et&#160;al., 2013</a>, see,\ne.g.,).</p>\n<p>A BiRNN consists of forward and backward RNN’s. The forward RNN \\(\\overrightarrow{f}\\) reads\nthe input sequence as it is ordered (from \\(x_{1}\\) to \\(x_{T_{x}}\\)) and calculates a\nsequence of forward hidden states \\((\\overrightarrow{h}_{1},\\cdots,\\overrightarrow{h}_"
+    },
+    {
+      "value": "\\(x_{1}\\)",
+      "context": "s et&#160;al., 2013</a>, see,\ne.g.,).</p>\n<p>A BiRNN consists of forward and backward RNN’s. The forward RNN \\(\\overrightarrow{f}\\) reads\nthe input sequence as it is ordered (from \\(x_{1}\\) to \\(x_{T_{x}}\\)) and calculates a\nsequence of forward hidden states \\((\\overrightarrow{h}_{1},\\cdots,\\overrightarrow{h}_{T_{x}})\\).\nThe backward RNN \\(\\overleftarrow{f}\\) reads t"
+    },
+    {
+      "value": "\\(x_{T_{x}}\\)",
+      "context": ", 2013</a>, see,\ne.g.,).</p>\n<p>A BiRNN consists of forward and backward RNN’s. The forward RNN \\(\\overrightarrow{f}\\) reads\nthe input sequence as it is ordered (from \\(x_{1}\\) to \\(x_{T_{x}}\\)) and calculates a\nsequence of forward hidden states \\((\\overrightarrow{h}_{1},\\cdots,\\overrightarrow{h}_{T_{x}})\\).\nThe backward RNN \\(\\overleftarrow{f}\\) reads the sequence in th"
+    },
+    {
+      "value": "\\((\\overrightarrow{h}_{1},\\cdots,\\overrightarrow{h}_{T_{x}})\\)",
+      "context": "ckward RNN’s. The forward RNN \\(\\overrightarrow{f}\\) reads\nthe input sequence as it is ordered (from \\(x_{1}\\) to \\(x_{T_{x}}\\)) and calculates a\nsequence of forward hidden states \\((\\overrightarrow{h}_{1},\\cdots,\\overrightarrow{h}_{T_{x}})\\).\nThe backward RNN \\(\\overleftarrow{f}\\) reads the sequence in the reverse order (from\n\\(x_{T_{x}}\\) to \\(x_{1}\\)), resulting in a sequence of backward hidden states \\((\\overleftar"
+    },
+    {
+      "value": "\\(\\overleftarrow{f}\\)",
+      "context": "it is ordered (from \\(x_{1}\\) to \\(x_{T_{x}}\\)) and calculates a\nsequence of forward hidden states \\((\\overrightarrow{h}_{1},\\cdots,\\overrightarrow{h}_{T_{x}})\\).\nThe backward RNN \\(\\overleftarrow{f}\\) reads the sequence in the reverse order (from\n\\(x_{T_{x}}\\) to \\(x_{1}\\)), resulting in a sequence of backward hidden states \\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{"
+    },
+    {
+      "value": "\\(x_{T_{x}}\\)",
+      "context": "uence of forward hidden states \\((\\overrightarrow{h}_{1},\\cdots,\\overrightarrow{h}_{T_{x}})\\).\nThe backward RNN \\(\\overleftarrow{f}\\) reads the sequence in the reverse order (from\n\\(x_{T_{x}}\\) to \\(x_{1}\\)), resulting in a sequence of backward hidden states \\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\).</p>\n<p>We obtain an annotation for each word \\(x_{j}"
+    },
+    {
+      "value": "\\(x_{1}\\)",
+      "context": "hidden states \\((\\overrightarrow{h}_{1},\\cdots,\\overrightarrow{h}_{T_{x}})\\).\nThe backward RNN \\(\\overleftarrow{f}\\) reads the sequence in the reverse order (from\n\\(x_{T_{x}}\\) to \\(x_{1}\\)), resulting in a sequence of backward hidden states \\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\).</p>\n<p>We obtain an annotation for each word \\(x_{j}\\) by concate"
+    },
+    {
+      "value": "\\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\)",
+      "context": "{h}_{T_{x}})\\).\nThe backward RNN \\(\\overleftarrow{f}\\) reads the sequence in the reverse order (from\n\\(x_{T_{x}}\\) to \\(x_{1}\\)), resulting in a sequence of backward hidden states \\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\).</p>\n<p>We obtain an annotation for each word \\(x_{j}\\) by concatenating the forward hidden\nstate \\(\\overrightarrow{h}_{j}\\) and the backward one \\(\\overleftarrow{h}_{j}\\), i.e., "
+    },
+    {
+      "value": "\\(x_{j}\\)",
+      "context": "_{x}}\\) to \\(x_{1}\\)), resulting in a sequence of backward hidden states \\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\).</p>\n<p>We obtain an annotation for each word \\(x_{j}\\) by concatenating the forward hidden\nstate \\(\\overrightarrow{h}_{j}\\) and the backward one \\(\\overleftarrow{h}_{j}\\), i.e., \\(h_{j}=\\left[\\overrightarrow{h}_{j}^{\\top};\\overleftarr"
+    },
+    {
+      "value": "\\(\\overrightarrow{h}_{j}\\)",
+      "context": "ckward hidden states \\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\).</p>\n<p>We obtain an annotation for each word \\(x_{j}\\) by concatenating the forward hidden\nstate \\(\\overrightarrow{h}_{j}\\) and the backward one \\(\\overleftarrow{h}_{j}\\), i.e., \\(h_{j}=\\left[\\overrightarrow{h}_{j}^{\\top};\\overleftarrow{h}_{j}^{\\top}\\right]^{\\top}\\). In this way, the annotation \\(h_{j}"
+    },
+    {
+      "value": "\\(\\overleftarrow{h}_{j}\\)",
+      "context": "dots,\\overleftarrow{h}_{T_{x}})\\).</p>\n<p>We obtain an annotation for each word \\(x_{j}\\) by concatenating the forward hidden\nstate \\(\\overrightarrow{h}_{j}\\) and the backward one \\(\\overleftarrow{h}_{j}\\), i.e., \\(h_{j}=\\left[\\overrightarrow{h}_{j}^{\\top};\\overleftarrow{h}_{j}^{\\top}\\right]^{\\top}\\). In this way, the annotation \\(h_{j}\\)\ncontains the summaries of both the preceding"
+    },
+    {
+      "value": "\\(h_{j}=\\left[\\overrightarrow{h}_{j}^{\\top};\\overleftarrow{h}_{j}^{\\top}\\right]^{\\top}\\)",
+      "context": ".</p>\n<p>We obtain an annotation for each word \\(x_{j}\\) by concatenating the forward hidden\nstate \\(\\overrightarrow{h}_{j}\\) and the backward one \\(\\overleftarrow{h}_{j}\\), i.e., \\(h_{j}=\\left[\\overrightarrow{h}_{j}^{\\top};\\overleftarrow{h}_{j}^{\\top}\\right]^{\\top}\\). In this way, the annotation \\(h_{j}\\)\ncontains the summaries of both the preceding words and the following words. Due\nto the tendency of RNNs to better represent recent inputs, t"
+    },
+    {
+      "value": "\\(h_{j}\\)",
+      "context": "}_{j}\\) and the backward one \\(\\overleftarrow{h}_{j}\\), i.e., \\(h_{j}=\\left[\\overrightarrow{h}_{j}^{\\top};\\overleftarrow{h}_{j}^{\\top}\\right]^{\\top}\\). In this way, the annotation \\(h_{j}\\)\ncontains the summaries of both the preceding words and the following words. Due\nto the tendency of RNNs to better represent recent inputs, the annotation \\(h_{j}\\)\nwill be focused"
+    },
+    {
+      "value": "\\(h_{j}\\)",
+      "context": " the annotation \\(h_{j}\\)\ncontains the summaries of both the preceding words and the following words. Due\nto the tendency of RNNs to better represent recent inputs, the annotation \\(h_{j}\\)\nwill be focused on the words around \\(x_{j}\\). This sequence of annotations is used\nby the decoder and the alignment model later to compute the context vector\n(Eqs.&#160;(<a rel=\""
+    },
+    {
+      "value": "\\(x_{j}\\)",
+      "context": "es of both the preceding words and the following words. Due\nto the tendency of RNNs to better represent recent inputs, the annotation \\(h_{j}\\)\nwill be focused on the words around \\(x_{j}\\). This sequence of annotations is used\nby the decoder and the alignment model later to compute the context vector\n(Eqs.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" "
+    },
+    {
+      "value": "\\(\\left[\\mbox{UNK}\\right]\\)",
+      "context": "ation\npackage, Moses.\n,\nwe use a shortlist of 30,000 most frequent words in each language to train our\nmodels. Any word not included in the shortlist is mapped to a special token\n(\\(\\left[\\mbox{UNK}\\right]\\)). We do not apply any other special preprocessing,\nsuch as lowercasing or stemming, to the data.</p>\n<figure>\n\n\n<p><img referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Refer to c"
+    },
+    {
+      "value": "\\(\\alpha_{ij}\\)",
+      "context": "h-50. The x-axis and y-axis of\neach plot correspond to the words in the source sentence (English) and\nthe generated translation (French), respectively. Each pixel shows the\nweight \\(\\alpha_{ij}\\) of the annotation of the \\(j\\)-th source word for the\n\\(i\\)-th target word (see Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0"
+    },
+    {
+      "value": "\\(j\\)",
+      "context": "correspond to the words in the source sentence (English) and\nthe generated translation (French), respectively. Each pixel shows the\nweight \\(\\alpha_{ij}\\) of the annotation of the \\(j\\)-th source word for the\n\\(i\\)-th target word (see Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E6\">6</a>)), in graysc"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "e source sentence (English) and\nthe generated translation (French), respectively. Each pixel shows the\nweight \\(\\alpha_{ij}\\) of the annotation of the \\(j\\)-th source word for the\n\\(i\\)-th target word (see Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E6\">6</a>)), in grayscale\n(\\(0\\): black, \\(1\\): whi"
+    },
+    {
+      "value": "\\(0\\)",
+      "context": "ource word for the\n\\(i\\)-th target word (see Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E6\">6</a>)), in grayscale\n(\\(0\\): black, \\(1\\): white). (a) an arbitrary sentence. (b–d) three\nrandomly selected samples among the sentences without any unknown words\nand of length between 10 and 20 words from th"
+    },
+    {
+      "value": "\\(1\\)",
+      "context": " the\n\\(i\\)-th target word (see Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E6\">6</a>)), in grayscale\n(\\(0\\): black, \\(1\\): white). (a) an arbitrary sentence. (b–d) three\nrandomly selected samples among the sentences without any unknown words\nand of length between 10 and 20 words from the test set.\n</"
+    },
+    {
+      "value": "\\(\\circ\\)",
+      "context": "n word in\nthemselves and in the reference translations. Note that\nRNNsearch-50<sup>⋆</sup> was trained much longer until the performance\non the development set stopped improving. (\\(\\circ\\)) We disallowed\nthe models to generate [UNK] tokens when only the sentences having\nno unknown words were evaluated (last column).\n</figcaption>\n</figure>\n<p>In Table&#160;<a rel=\"n"
+    },
+    {
+      "value": "\\(\\alpha_{ij}\\)",
+      "context": "es an intuitive way to inspect the\n(soft-)alignment between the words in a generated translation and those\nin a source sentence. This is done by visualizing the annotation weights\n\\(\\alpha_{ij}\\) from Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3.E6\">6</a>), as in\nFig.&#160;<a rel=\"noopener noreferrer nofollow\" "
+    },
+    {
+      "value": "\\(f\\)",
+      "context": " noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#S3\">3</a> is a general framework where one\ncan freely define, for instance, the activation functions \\(f\\) of recurrent\nneural networks (RNN) and the alignment model \\(a\\). Here, we describe the\nchoices we made for the experiments in this paper.</p>\n<section>\n<h4>A.1.1 Recurrent Neural"
+    },
+    {
+      "value": "\\(a\\)",
+      "context": "l/1409.0473v7#S3\">3</a> is a general framework where one\ncan freely define, for instance, the activation functions \\(f\\) of recurrent\nneural networks (RNN) and the alignment model \\(a\\). Here, we describe the\nchoices we made for the experiments in this paper.</p>\n<section>\n<h4>A.1.1 Recurrent Neural Network</h4>\n\n<p>For the activation function \\(f\\) of an RNN, we"
+    },
+    {
+      "value": "\\(f\\)",
+      "context": "ignment model \\(a\\). Here, we describe the\nchoices we made for the experiments in this paper.</p>\n<section>\n<h4>A.1.1 Recurrent Neural Network</h4>\n\n<p>For the activation function \\(f\\) of an RNN, we use the gated hidden unit\nrecently proposed by <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;a"
+    },
+    {
+      "value": "\\(\\tanh\\)",
+      "context": "k\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al. (2014a)</a>. The gated hidden unit is an alternative\nto the conventional simple units such as an element-wise \\(\\tanh\\). This\ngated unit is similar to a long short-term memory (LSTM) unit proposed earlier\nby <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.047"
+    },
+    {
+      "value": "\\(s_{i}\\)",
+      "context": "imilar context by <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al. (2014)</a>.</p>\n\n<p>The new state \\(s_{i}\\) of the RNN employing \\(n\\) gated hidden units<sup>8</sup><sup>8</sup>\n                8\n                \n                \n              Here, we show the formula of the decoder. T"
+    },
+    {
+      "value": "\\(n\\)",
+      "context": "ner noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al. (2014)</a>.</p>\n\n<p>The new state \\(s_{i}\\) of the RNN employing \\(n\\) gated hidden units<sup>8</sup><sup>8</sup>\n                8\n                \n                \n              Here, we show the formula of the decoder. The same formula can be used"
+    },
+    {
+      "value": "\\(c_{i}\\)",
+      "context": "      8\n                \n                \n              Here, we show the formula of the decoder. The same formula can be used in\nthe encoder by simply ignoring the context vector \\(c_{i}\\) and the related\nterms.\n\nis computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle s_{i}=f(s_{i-1},y_{i-1},c_{i})=(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)</td>"
+    },
+    {
+      "value": "\\(\\displaystyle s_{i}=f(s_{i-1},y_{i-1},c_{i})=(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)",
+      "context": " decoder. The same formula can be used in\nthe encoder by simply ignoring the context vector \\(c_{i}\\) and the related\nterms.\n\nis computed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle s_{i}=f(s_{i-1},y_{i-1},c_{i})=(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(\\circ\\) is an element-wise multiplication, and \\(z_{i}\\) is the output of the\nupdate gates (see below). The proposed updated state "
+    },
+    {
+      "value": "\\(\\circ\\)",
+      "context": ">\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle s_{i}=f(s_{i-1},y_{i-1},c_{i})=(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(\\circ\\) is an element-wise multiplication, and \\(z_{i}\\) is the output of the\nupdate gates (see below). The proposed updated state \\(\\tilde{s}_{i}\\) is computed\nby</p>\n<table>\n\n<tbody><tr"
+    },
+    {
+      "value": "\\(z_{i}\\)",
+      "context": "yle s_{i}=f(s_{i-1},y_{i-1},c_{i})=(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(\\circ\\) is an element-wise multiplication, and \\(z_{i}\\) is the output of the\nupdate gates (see below). The proposed updated state \\(\\tilde{s}_{i}\\) is computed\nby</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{s}_{i}=\\tan"
+    },
+    {
+      "value": "\\(\\tilde{s}_{i}\\)",
+      "context": "</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(\\circ\\) is an element-wise multiplication, and \\(z_{i}\\) is the output of the\nupdate gates (see below). The proposed updated state \\(\\tilde{s}_{i}\\) is computed\nby</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{s}_{i}=\\tanh\\left(We(y_{i-1})+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right),\\)</td>\n<td></td></tr></tb"
+    },
+    {
+      "value": "\\(\\displaystyle\\tilde{s}_{i}=\\tanh\\left(We(y_{i-1})+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right),\\)",
+      "context": "ise multiplication, and \\(z_{i}\\) is the output of the\nupdate gates (see below). The proposed updated state \\(\\tilde{s}_{i}\\) is computed\nby</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{s}_{i}=\\tanh\\left(We(y_{i-1})+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(e(y_{i-1})\\in\\mathbb{R}^{m}\\) is an \\(m\\)-dimensional embedding of a word\n\\(y_{i-1}\\), and \\(r_{i}\\) is the output of the reset gat"
+    },
+    {
+      "value": "\\(e(y_{i-1})\\in\\mathbb{R}^{m}\\)",
+      "context": "ble>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{s}_{i}=\\tanh\\left(We(y_{i-1})+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(e(y_{i-1})\\in\\mathbb{R}^{m}\\) is an \\(m\\)-dimensional embedding of a word\n\\(y_{i-1}\\), and \\(r_{i}\\) is the output of the reset gates (see below). When \\(y_{i}\\)\nis represented as a \\(1\\)-of-\\(K\\) vector, \\(e("
+    },
+    {
+      "value": "\\(m\\)",
+      "context": "playstyle\\tilde{s}_{i}=\\tanh\\left(We(y_{i-1})+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(e(y_{i-1})\\in\\mathbb{R}^{m}\\) is an \\(m\\)-dimensional embedding of a word\n\\(y_{i-1}\\), and \\(r_{i}\\) is the output of the reset gates (see below). When \\(y_{i}\\)\nis represented as a \\(1\\)-of-\\(K\\) vector, \\(e(y_{i})\\) is "
+    },
+    {
+      "value": "\\(y_{i-1}\\)",
+      "context": "_{i-1})+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(e(y_{i-1})\\in\\mathbb{R}^{m}\\) is an \\(m\\)-dimensional embedding of a word\n\\(y_{i-1}\\), and \\(r_{i}\\) is the output of the reset gates (see below). When \\(y_{i}\\)\nis represented as a \\(1\\)-of-\\(K\\) vector, \\(e(y_{i})\\) is simply a column of an\nembedding matrix \\(E\\i"
+    },
+    {
+      "value": "\\(r_{i}\\)",
+      "context": "{i}\\circ s_{i-1}\\right]+Cc_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(e(y_{i-1})\\in\\mathbb{R}^{m}\\) is an \\(m\\)-dimensional embedding of a word\n\\(y_{i-1}\\), and \\(r_{i}\\) is the output of the reset gates (see below). When \\(y_{i}\\)\nis represented as a \\(1\\)-of-\\(K\\) vector, \\(e(y_{i})\\) is simply a column of an\nembedding matrix \\(E\\in\\mathbb{R}^{m\\"
+    },
+    {
+      "value": "\\(y_{i}\\)",
+      "context": "/tbody>\n</table>\n<p>where \\(e(y_{i-1})\\in\\mathbb{R}^{m}\\) is an \\(m\\)-dimensional embedding of a word\n\\(y_{i-1}\\), and \\(r_{i}\\) is the output of the reset gates (see below). When \\(y_{i}\\)\nis represented as a \\(1\\)-of-\\(K\\) vector, \\(e(y_{i})\\) is simply a column of an\nembedding matrix \\(E\\in\\mathbb{R}^{m\\times K}\\). Whenever possible, we omit bias terms\nto make the"
+    },
+    {
+      "value": "\\(1\\)",
+      "context": "y_{i-1})\\in\\mathbb{R}^{m}\\) is an \\(m\\)-dimensional embedding of a word\n\\(y_{i-1}\\), and \\(r_{i}\\) is the output of the reset gates (see below). When \\(y_{i}\\)\nis represented as a \\(1\\)-of-\\(K\\) vector, \\(e(y_{i})\\) is simply a column of an\nembedding matrix \\(E\\in\\mathbb{R}^{m\\times K}\\). Whenever possible, we omit bias terms\nto make the equations less cluttered."
+    },
+    {
+      "value": "\\(K\\)",
+      "context": "in\\mathbb{R}^{m}\\) is an \\(m\\)-dimensional embedding of a word\n\\(y_{i-1}\\), and \\(r_{i}\\) is the output of the reset gates (see below). When \\(y_{i}\\)\nis represented as a \\(1\\)-of-\\(K\\) vector, \\(e(y_{i})\\) is simply a column of an\nembedding matrix \\(E\\in\\mathbb{R}^{m\\times K}\\). Whenever possible, we omit bias terms\nto make the equations less cluttered.</p>\n\n\n<p"
+    },
+    {
+      "value": "\\(e(y_{i})\\)",
+      "context": "m}\\) is an \\(m\\)-dimensional embedding of a word\n\\(y_{i-1}\\), and \\(r_{i}\\) is the output of the reset gates (see below). When \\(y_{i}\\)\nis represented as a \\(1\\)-of-\\(K\\) vector, \\(e(y_{i})\\) is simply a column of an\nembedding matrix \\(E\\in\\mathbb{R}^{m\\times K}\\). Whenever possible, we omit bias terms\nto make the equations less cluttered.</p>\n\n\n<p>The update gates \\(z"
+    },
+    {
+      "value": "\\(E\\in\\mathbb{R}^{m\\times K}\\)",
+      "context": "-1}\\), and \\(r_{i}\\) is the output of the reset gates (see below). When \\(y_{i}\\)\nis represented as a \\(1\\)-of-\\(K\\) vector, \\(e(y_{i})\\) is simply a column of an\nembedding matrix \\(E\\in\\mathbb{R}^{m\\times K}\\). Whenever possible, we omit bias terms\nto make the equations less cluttered.</p>\n\n\n<p>The update gates \\(z_{i}\\) allow each hidden unit to maintain its previous\nactivation, and th"
+    },
+    {
+      "value": "\\(z_{i}\\)",
+      "context": ")\\) is simply a column of an\nembedding matrix \\(E\\in\\mathbb{R}^{m\\times K}\\). Whenever possible, we omit bias terms\nto make the equations less cluttered.</p>\n\n\n<p>The update gates \\(z_{i}\\) allow each hidden unit to maintain its previous\nactivation, and the reset gates \\(r_{i}\\) control how much and what information from\nthe previous state should be reset. We compute"
+    },
+    {
+      "value": "\\(r_{i}\\)",
+      "context": "sible, we omit bias terms\nto make the equations less cluttered.</p>\n\n\n<p>The update gates \\(z_{i}\\) allow each hidden unit to maintain its previous\nactivation, and the reset gates \\(r_{i}\\) control how much and what information from\nthe previous state should be reset. We compute them by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle z_{i}\\)</td>\n<td>\\(\\displa"
+    },
+    {
+      "value": "\\(\\displaystyle z_{i}\\)",
+      "context": "\nactivation, and the reset gates \\(r_{i}\\) control how much and what information from\nthe previous state should be reset. We compute them by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle z_{i}\\)</td>\n<td>\\(\\displaystyle=\\sigma\\left(W_{z}e(y_{i-1})+U_{z}s_{i-1}+C_{z}c_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}\\)</td>\n<td>\\(\\di"
+    },
+    {
+      "value": "\\(\\displaystyle=\\sigma\\left(W_{z}e(y_{i-1})+U_{z}s_{i-1}+C_{z}c_{i}\\right),\\)",
+      "context": "\\(r_{i}\\) control how much and what information from\nthe previous state should be reset. We compute them by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle z_{i}\\)</td>\n<td>\\(\\displaystyle=\\sigma\\left(W_{z}e(y_{i-1})+U_{z}s_{i-1}+C_{z}c_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}\\)</td>\n<td>\\(\\displaystyle=\\sigma\\left(W_{r}e(y_{i-1})+U_{r}s_{i-1}+C_{r}c_{i}\\right),\\)</td>\n<td></td>"
+    },
+    {
+      "value": "\\(\\displaystyle r_{i}\\)",
+      "context": "\n<td></td>\n<td>\\(\\displaystyle z_{i}\\)</td>\n<td>\\(\\displaystyle=\\sigma\\left(W_{z}e(y_{i-1})+U_{z}s_{i-1}+C_{z}c_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}\\)</td>\n<td>\\(\\displaystyle=\\sigma\\left(W_{r}e(y_{i-1})+U_{r}s_{i-1}+C_{r}c_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(\\sigma\\left(\\cdot\\right)\\) is a logistic sig"
+    },
+    {
+      "value": "\\(\\displaystyle=\\sigma\\left(W_{r}e(y_{i-1})+U_{r}s_{i-1}+C_{r}c_{i}\\right),\\)",
+      "context": "{i}\\)</td>\n<td>\\(\\displaystyle=\\sigma\\left(W_{z}e(y_{i-1})+U_{z}s_{i-1}+C_{z}c_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}\\)</td>\n<td>\\(\\displaystyle=\\sigma\\left(W_{r}e(y_{i-1})+U_{r}s_{i-1}+C_{r}c_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(\\sigma\\left(\\cdot\\right)\\) is a logistic sigmoid function.</p>\n\n<p>At each step of the decoder, we compute the output probability\n("
+    },
+    {
+      "value": "\\(\\sigma\\left(\\cdot\\right)\\)",
+      "context": "ody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}\\)</td>\n<td>\\(\\displaystyle=\\sigma\\left(W_{r}e(y_{i-1})+U_{r}s_{i-1}+C_{r}c_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(\\sigma\\left(\\cdot\\right)\\) is a logistic sigmoid function.</p>\n\n<p>At each step of the decoder, we compute the output probability\n(Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https"
+    },
+    {
+      "value": "\\(T_{x}\\times T_{y}\\)",
+      "context": "ml/1409.0473v7#S3.E6\">6</a>)).</p>\n</section>\n<section>\n<h4>A.1.2 Alignment Model</h4>\n\n\n<p>The alignment model should be designed considering that the model needs to be\nevaluated \\(T_{x}\\times T_{y}\\) times for each sentence pair of lengths \\(T_{x}\\) and\n\\(T_{y}\\). In order to reduce computation, we use a single-layer multilayer\nperceptron such that</p>\n<table>\n\n<tbody><tr>\n<td"
+    },
+    {
+      "value": "\\(T_{x}\\)",
+      "context": "1.2 Alignment Model</h4>\n\n\n<p>The alignment model should be designed considering that the model needs to be\nevaluated \\(T_{x}\\times T_{y}\\) times for each sentence pair of lengths \\(T_{x}\\) and\n\\(T_{y}\\). In order to reduce computation, we use a single-layer multilayer\nperceptron such that</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle a(s_{i-1},h_{j})=v_{a}^"
+    },
+    {
+      "value": "\\(T_{y}\\)",
+      "context": "Model</h4>\n\n\n<p>The alignment model should be designed considering that the model needs to be\nevaluated \\(T_{x}\\times T_{y}\\) times for each sentence pair of lengths \\(T_{x}\\) and\n\\(T_{y}\\). In order to reduce computation, we use a single-layer multilayer\nperceptron such that</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle a(s_{i-1},h_{j})=v_{a}^{\\top}\\tanh\\le"
+    },
+    {
+      "value": "\\(\\displaystyle a(s_{i-1},h_{j})=v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)",
+      "context": "each sentence pair of lengths \\(T_{x}\\) and\n\\(T_{y}\\). In order to reduce computation, we use a single-layer multilayer\nperceptron such that</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle a(s_{i-1},h_{j})=v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(W_{a}\\in\\mathbb{R}^{n\\times n},U_{a}\\in\\mathbb{R}^{n\\times 2n}\\) and \\(v_{a}\\in\\mathbb{R}^{n}\\)\nare the weight matrices. Since \\(U_"
+    },
+    {
+      "value": "\\(W_{a}\\in\\mathbb{R}^{n\\times n},U_{a}\\in\\mathbb{R}^{n\\times 2n}\\)",
+      "context": "that</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle a(s_{i-1},h_{j})=v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(W_{a}\\in\\mathbb{R}^{n\\times n},U_{a}\\in\\mathbb{R}^{n\\times 2n}\\) and \\(v_{a}\\in\\mathbb{R}^{n}\\)\nare the weight matrices. Since \\(U_{a}h_{j}\\) does not depend on \\(i\\), we can\npre-compute it in advance to minimize the computational cost.</p>\n\n</"
+    },
+    {
+      "value": "\\(v_{a}\\in\\mathbb{R}^{n}\\)",
+      "context": "_{j})=v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(W_{a}\\in\\mathbb{R}^{n\\times n},U_{a}\\in\\mathbb{R}^{n\\times 2n}\\) and \\(v_{a}\\in\\mathbb{R}^{n}\\)\nare the weight matrices. Since \\(U_{a}h_{j}\\) does not depend on \\(i\\), we can\npre-compute it in advance to minimize the computational cost.</p>\n\n</section>\n</section>\n<section>\n<"
+    },
+    {
+      "value": "\\(U_{a}h_{j}\\)",
+      "context": "),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(W_{a}\\in\\mathbb{R}^{n\\times n},U_{a}\\in\\mathbb{R}^{n\\times 2n}\\) and \\(v_{a}\\in\\mathbb{R}^{n}\\)\nare the weight matrices. Since \\(U_{a}h_{j}\\) does not depend on \\(i\\), we can\npre-compute it in advance to minimize the computational cost.</p>\n\n</section>\n</section>\n<section>\n<h3>A.2 Detailed Description of the Model</h3>\n"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "/table>\n<p>where \\(W_{a}\\in\\mathbb{R}^{n\\times n},U_{a}\\in\\mathbb{R}^{n\\times 2n}\\) and \\(v_{a}\\in\\mathbb{R}^{n}\\)\nare the weight matrices. Since \\(U_{a}h_{j}\\) does not depend on \\(i\\), we can\npre-compute it in advance to minimize the computational cost.</p>\n\n</section>\n</section>\n<section>\n<h3>A.2 Detailed Description of the Model</h3>\n\n<section>\n<h4>A.2.1 Enco"
+    },
+    {
+      "value": "\\[\\mathbf{x}=(x_{1},\\ldots,x_{T_{x}}),\\mbox{ }x_{i}\\in\\mathbb{R}^{K_{x}}\\]",
+      "context": "on, we omit all\nbias terms in order to increase readability.</p>\n\n<p>The model takes a source sentence of 1-of-K coded word vectors as input</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathbf{x}=(x_{1},\\ldots,x_{T_{x}}),\\mbox{ }x_{i}\\in\\mathbb{R}^{K_{x}}\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>and outputs a translated sentence of 1-of-K coded word vectors</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathbf{y}=(y_{1},\\ldots,y_{T_{y}})"
+    },
+    {
+      "value": "\\[\\mathbf{y}=(y_{1},\\ldots,y_{T_{y}}),\\mbox{ }y_{i}\\in\\mathbb{R}^{K_{y}},\\]",
+      "context": ",\\mbox{ }x_{i}\\in\\mathbb{R}^{K_{x}}\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>and outputs a translated sentence of 1-of-K coded word vectors</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathbf{y}=(y_{1},\\ldots,y_{T_{y}}),\\mbox{ }y_{i}\\in\\mathbb{R}^{K_{y}},\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(K_{x}\\) and \\(K_{y}\\) are the vocabulary sizes of source and target languages,\nrespectively. \\(T_{x}\\) and \\(T_{y}\\) respectively d"
+    },
+    {
+      "value": "\\(K_{x}\\)",
+      "context": "coded word vectors</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathbf{y}=(y_{1},\\ldots,y_{T_{y}}),\\mbox{ }y_{i}\\in\\mathbb{R}^{K_{y}},\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(K_{x}\\) and \\(K_{y}\\) are the vocabulary sizes of source and target languages,\nrespectively. \\(T_{x}\\) and \\(T_{y}\\) respectively denote the lengths of source and\ntarget sentences.</p>\n\n\n"
+    },
+    {
+      "value": "\\(K_{y}\\)",
+      "context": "tors</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathbf{y}=(y_{1},\\ldots,y_{T_{y}}),\\mbox{ }y_{i}\\in\\mathbb{R}^{K_{y}},\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(K_{x}\\) and \\(K_{y}\\) are the vocabulary sizes of source and target languages,\nrespectively. \\(T_{x}\\) and \\(T_{y}\\) respectively denote the lengths of source and\ntarget sentences.</p>\n\n\n<p>First, the "
+    },
+    {
+      "value": "\\(T_{x}\\)",
+      "context": ",\\mbox{ }y_{i}\\in\\mathbb{R}^{K_{y}},\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(K_{x}\\) and \\(K_{y}\\) are the vocabulary sizes of source and target languages,\nrespectively. \\(T_{x}\\) and \\(T_{y}\\) respectively denote the lengths of source and\ntarget sentences.</p>\n\n\n<p>First, the forward states of the bidirectional recurrent neural network (BiRNN)\nare computed"
+    },
+    {
+      "value": "\\(T_{y}\\)",
+      "context": "\\in\\mathbb{R}^{K_{y}},\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(K_{x}\\) and \\(K_{y}\\) are the vocabulary sizes of source and target languages,\nrespectively. \\(T_{x}\\) and \\(T_{y}\\) respectively denote the lengths of source and\ntarget sentences.</p>\n\n\n<p>First, the forward states of the bidirectional recurrent neural network (BiRNN)\nare computed:</p>\n<table>\n"
+    },
+    {
+      "value": "\\(\\displaystyle\\overrightarrow{h}_{i}=\\)",
+      "context": "ngths of source and\ntarget sentences.</p>\n\n\n<p>First, the forward states of the bidirectional recurrent neural network (BiRNN)\nare computed:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{h}_{i}=\\)</td>\n<td>\\(\\displaystyle\\begin{cases}(1-\\overrightarrow{z}_{i})\\circ\\overrightarrow{h}_{i-1}+\\overrightarrow{z}_{i}\\circ\\overrightarrow{\\underline{h}}_{i}&amp;\\mbox{, if }i&gt;0\\\\"
+    },
+    {
+      "value": "\\(\\displaystyle\\begin{cases}(1-\\overrightarrow{z}_{i})\\circ\\overrightarrow{h}_{i-1}+\\overrightarrow{z}_{i}\\circ\\overrightarrow{\\underline{h}}_{i}&amp;\\mbox{, if }i&gt;0\\\\\n0&amp;\\mbox{, if }i=0\\end{cases}\\)",
+      "context": "st, the forward states of the bidirectional recurrent neural network (BiRNN)\nare computed:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{h}_{i}=\\)</td>\n<td>\\(\\displaystyle\\begin{cases}(1-\\overrightarrow{z}_{i})\\circ\\overrightarrow{h}_{i-1}+\\overrightarrow{z}_{i}\\circ\\overrightarrow{\\underline{h}}_{i}&amp;\\mbox{, if }i&gt;0\\\\\n0&amp;\\mbox{, if }i=0\\end{cases}\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{\\underline{h}}_{i}=\\)</td>\n<td>\\(\\displaystyle\\tanh\\left(\\overr"
+    },
+    {
+      "value": "\\(\\displaystyle\\overrightarrow{\\underline{h}}_{i}=\\)",
+      "context": "\\overrightarrow{\\underline{h}}_{i}&amp;\\mbox{, if }i&gt;0\\\\\n0&amp;\\mbox{, if }i=0\\end{cases}\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{\\underline{h}}_{i}=\\)</td>\n<td>\\(\\displaystyle\\tanh\\left(\\overrightarrow{W}\\overline{E}x_{i}+\\overrightarrow{U}\\left[\\overrightarrow{r}_{i}\\circ\\overrightarrow{h}_{i-1}\\right]\\right)\\)</td>\n<td></td></"
+    },
+    {
+      "value": "\\(\\displaystyle\\tanh\\left(\\overrightarrow{W}\\overline{E}x_{i}+\\overrightarrow{U}\\left[\\overrightarrow{r}_{i}\\circ\\overrightarrow{h}_{i-1}\\right]\\right)\\)",
+      "context": "amp;\\mbox{, if }i=0\\end{cases}\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{\\underline{h}}_{i}=\\)</td>\n<td>\\(\\displaystyle\\tanh\\left(\\overrightarrow{W}\\overline{E}x_{i}+\\overrightarrow{U}\\left[\\overrightarrow{r}_{i}\\circ\\overrightarrow{h}_{i-1}\\right]\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{z}_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{z}\\overline{E}x_{i}+\\overrig"
+    },
+    {
+      "value": "\\(\\displaystyle\\overrightarrow{z}_{i}=\\)",
+      "context": "verrightarrow{W}\\overline{E}x_{i}+\\overrightarrow{U}\\left[\\overrightarrow{r}_{i}\\circ\\overrightarrow{h}_{i-1}\\right]\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{z}_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{z}\\overline{E}x_{i}+\\overrightarrow{U}_{z}\\overrightarrow{h}_{i-1}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></t"
+    },
+    {
+      "value": "\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{z}\\overline{E}x_{i}+\\overrightarrow{U}_{z}\\overrightarrow{h}_{i-1}\\right)\\)",
+      "context": "U}\\left[\\overrightarrow{r}_{i}\\circ\\overrightarrow{h}_{i-1}\\right]\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{z}_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{z}\\overline{E}x_{i}+\\overrightarrow{U}_{z}\\overrightarrow{h}_{i-1}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{r}_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{r}\\overline{E}x_{i}+\\overrig"
+    },
+    {
+      "value": "\\(\\displaystyle\\overrightarrow{r}_{i}=\\)",
+      "context": "td>\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{z}\\overline{E}x_{i}+\\overrightarrow{U}_{z}\\overrightarrow{h}_{i-1}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{r}_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{r}\\overline{E}x_{i}+\\overrightarrow{U}_{r}\\overrightarrow{h}_{i-1}\\right).\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(\\ove"
+    },
+    {
+      "value": "\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{r}\\overline{E}x_{i}+\\overrightarrow{U}_{r}\\overrightarrow{h}_{i-1}\\right).\\)",
+      "context": "z}\\overline{E}x_{i}+\\overrightarrow{U}_{z}\\overrightarrow{h}_{i-1}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\overrightarrow{r}_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{r}\\overline{E}x_{i}+\\overrightarrow{U}_{r}\\overrightarrow{h}_{i-1}\\right).\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(\\overline{E}\\in\\mathbb{R}^{m\\times K_{x}}\\) is the word embedding matrix.\n\\(\\overrightarrow{W},\\overrightarrow{W}_{z},\\overrightarrow{W}_"
+    },
+    {
+      "value": "\\(\\overline{E}\\in\\mathbb{R}^{m\\times K_{x}}\\)",
+      "context": "{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(\\overrightarrow{W}_{r}\\overline{E}x_{i}+\\overrightarrow{U}_{r}\\overrightarrow{h}_{i-1}\\right).\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(\\overline{E}\\in\\mathbb{R}^{m\\times K_{x}}\\) is the word embedding matrix.\n\\(\\overrightarrow{W},\\overrightarrow{W}_{z},\\overrightarrow{W}_{r}\\in\\mathbb{R}^{n\\times m}\\), \\(\\overrightarrow{U},\\overrightarrow{U}_{z},\\overright"
+    },
+    {
+      "value": "\\(\\overrightarrow{W},\\overrightarrow{W}_{z},\\overrightarrow{W}_{r}\\in\\mathbb{R}^{n\\times m}\\)",
+      "context": "}x_{i}+\\overrightarrow{U}_{r}\\overrightarrow{h}_{i-1}\\right).\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(\\overline{E}\\in\\mathbb{R}^{m\\times K_{x}}\\) is the word embedding matrix.\n\\(\\overrightarrow{W},\\overrightarrow{W}_{z},\\overrightarrow{W}_{r}\\in\\mathbb{R}^{n\\times m}\\), \\(\\overrightarrow{U},\\overrightarrow{U}_{z},\\overrightarrow{U}_{r}\\in\\mathbb{R}^{n\\times n}\\) are weight matrices. \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the n"
+    },
+    {
+      "value": "\\(\\overrightarrow{U},\\overrightarrow{U}_{z},\\overrightarrow{U}_{r}\\in\\mathbb{R}^{n\\times n}\\)",
+      "context": "able>\n<p>\\(\\overline{E}\\in\\mathbb{R}^{m\\times K_{x}}\\) is the word embedding matrix.\n\\(\\overrightarrow{W},\\overrightarrow{W}_{z},\\overrightarrow{W}_{r}\\in\\mathbb{R}^{n\\times m}\\), \\(\\overrightarrow{U},\\overrightarrow{U}_{z},\\overrightarrow{U}_{r}\\in\\mathbb{R}^{n\\times n}\\) are weight matrices. \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\n\\(\\sigma(\\cdot)\\) is as usual a logistic sigmoid function."
+    },
+    {
+      "value": "\\(m\\)",
+      "context": "tarrow{W}_{z},\\overrightarrow{W}_{r}\\in\\mathbb{R}^{n\\times m}\\), \\(\\overrightarrow{U},\\overrightarrow{U}_{z},\\overrightarrow{U}_{r}\\in\\mathbb{R}^{n\\times n}\\) are weight matrices. \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\n\\(\\sigma(\\cdot)\\) is as usual a logistic sigmoid function.</p>\n\n<p>The backward state"
+    },
+    {
+      "value": "\\(n\\)",
+      "context": "{z},\\overrightarrow{W}_{r}\\in\\mathbb{R}^{n\\times m}\\), \\(\\overrightarrow{U},\\overrightarrow{U}_{z},\\overrightarrow{U}_{r}\\in\\mathbb{R}^{n\\times n}\\) are weight matrices. \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\n\\(\\sigma(\\cdot)\\) is as usual a logistic sigmoid function.</p>\n\n<p>The backward states \\((\\over"
+    },
+    {
+      "value": "\\(\\sigma(\\cdot)\\)",
+      "context": "w{U}_{z},\\overrightarrow{U}_{r}\\in\\mathbb{R}^{n\\times n}\\) are weight matrices. \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\n\\(\\sigma(\\cdot)\\) is as usual a logistic sigmoid function.</p>\n\n<p>The backward states \\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\) are computed similarly.\nWe share the word embeddi"
+    },
+    {
+      "value": "\\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\)",
+      "context": "nd \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\n\\(\\sigma(\\cdot)\\) is as usual a logistic sigmoid function.</p>\n\n<p>The backward states \\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\) are computed similarly.\nWe share the word embedding matrix \\(\\overline{E}\\) between the forward and backward\nRNNs, unlike the weight matrices.</p>\n\n<p>We concatenate the forward a"
+    },
+    {
+      "value": "\\(\\overline{E}\\)",
+      "context": "al a logistic sigmoid function.</p>\n\n<p>The backward states \\((\\overleftarrow{h}_{1},\\cdots,\\overleftarrow{h}_{T_{x}})\\) are computed similarly.\nWe share the word embedding matrix \\(\\overline{E}\\) between the forward and backward\nRNNs, unlike the weight matrices.</p>\n\n<p>We concatenate the forward and backward states to to obtain the annotations\n\\((h_{1},h_{2},\\cdots,h_{T_{"
+    },
+    {
+      "value": "\\((h_{1},h_{2},\\cdots,h_{T_{x}})\\)",
+      "context": "ding matrix \\(\\overline{E}\\) between the forward and backward\nRNNs, unlike the weight matrices.</p>\n\n<p>We concatenate the forward and backward states to to obtain the annotations\n\\((h_{1},h_{2},\\cdots,h_{T_{x}})\\), where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle h_{i}=\\left[\\begin{array}[]{c}\\overrightarrow{h}_{i}\\\\\n\\overleftarrow{h}_{i}\\end{array}\\right]\\)</td>\n<td></td></tr><"
+    },
+    {
+      "value": "\\(\\displaystyle h_{i}=\\left[\\begin{array}[]{c}\\overrightarrow{h}_{i}\\\\\n\\overleftarrow{h}_{i}\\end{array}\\right]\\)",
+      "context": "ight matrices.</p>\n\n<p>We concatenate the forward and backward states to to obtain the annotations\n\\((h_{1},h_{2},\\cdots,h_{T_{x}})\\), where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle h_{i}=\\left[\\begin{array}[]{c}\\overrightarrow{h}_{i}\\\\\n\\overleftarrow{h}_{i}\\end{array}\\right]\\)</td>\n<td></td></tr></tbody>\n</table>\n\n</section>\n<section>\n<h4>A.2.2 Decoder</h4>\n\n\n<p>The hidden state \\(s_{i}\\) of the decoder given the annotations from the encoder is\ncomputed"
+    },
+    {
+      "value": "\\(s_{i}\\)",
+      "context": "ray}[]{c}\\overrightarrow{h}_{i}\\\\\n\\overleftarrow{h}_{i}\\end{array}\\right]\\)</td>\n<td></td></tr></tbody>\n</table>\n\n</section>\n<section>\n<h4>A.2.2 Decoder</h4>\n\n\n<p>The hidden state \\(s_{i}\\) of the decoder given the annotations from the encoder is\ncomputed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle s_{i}=\\)</td>\n<td>\\(\\displaystyle(1-z_{i})\\circ s_{i-1}"
+    },
+    {
+      "value": "\\(\\displaystyle s_{i}=\\)",
+      "context": "ction>\n<section>\n<h4>A.2.2 Decoder</h4>\n\n\n<p>The hidden state \\(s_{i}\\) of the decoder given the annotations from the encoder is\ncomputed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle s_{i}=\\)</td>\n<td>\\(\\displaystyle(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tild"
+    },
+    {
+      "value": "\\(\\displaystyle(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)",
+      "context": "</h4>\n\n\n<p>The hidden state \\(s_{i}\\) of the decoder given the annotations from the encoder is\ncomputed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle s_{i}=\\)</td>\n<td>\\(\\displaystyle(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{s}_{i}=\\)</td>\n<td>\\(\\displaystyle\\tanh\\left(WEy_{i-1}+U\\left[r_{i}\\circ"
+    },
+    {
+      "value": "\\(\\displaystyle\\tilde{s}_{i}=\\)",
+      "context": "isplaystyle s_{i}=\\)</td>\n<td>\\(\\displaystyle(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{s}_{i}=\\)</td>\n<td>\\(\\displaystyle\\tanh\\left(WEy_{i-1}+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle z_{i}=\\)</td>\n<"
+    },
+    {
+      "value": "\\(\\displaystyle\\tanh\\left(WEy_{i-1}+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right)\\)",
+      "context": "tyle(1-z_{i})\\circ s_{i-1}+z_{i}\\circ\\tilde{s}_{i},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{s}_{i}=\\)</td>\n<td>\\(\\displaystyle\\tanh\\left(WEy_{i-1}+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle z_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(W_{z}Ey_{i-1}+U_{z}s_{i-1}+C_{z}c_{i}\\right)\\)</td>\n<td></td></t"
+    },
+    {
+      "value": "\\(\\displaystyle z_{i}=\\)",
+      "context": "\\(\\displaystyle\\tilde{s}_{i}=\\)</td>\n<td>\\(\\displaystyle\\tanh\\left(WEy_{i-1}+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle z_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(W_{z}Ey_{i-1}+U_{z}s_{i-1}+C_{z}c_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}=\\)</td>\n<td>\\(\\displ"
+    },
+    {
+      "value": "\\(\\displaystyle\\sigma\\left(W_{z}Ey_{i-1}+U_{z}s_{i-1}+C_{z}c_{i}\\right)\\)",
+      "context": "d>\n<td>\\(\\displaystyle\\tanh\\left(WEy_{i-1}+U\\left[r_{i}\\circ s_{i-1}\\right]+Cc_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle z_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(W_{z}Ey_{i-1}+U_{z}s_{i-1}+C_{z}c_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(W_{r}Ey_{i-1}+U_{r}s_{i-1}+C_{r}c_{i}\\right)\\)</td>\n<td></td></t"
+    },
+    {
+      "value": "\\(\\displaystyle r_{i}=\\)",
+      "context": "tr>\n<td></td>\n<td>\\(\\displaystyle z_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(W_{z}Ey_{i-1}+U_{z}s_{i-1}+C_{z}c_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(W_{r}Ey_{i-1}+U_{r}s_{i-1}+C_{r}c_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(E\\) is the word embedding matrix for the target langua"
+    },
+    {
+      "value": "\\(\\displaystyle\\sigma\\left(W_{r}Ey_{i-1}+U_{r}s_{i-1}+C_{r}c_{i}\\right)\\)",
+      "context": "z_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(W_{z}Ey_{i-1}+U_{z}s_{i-1}+C_{z}c_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(W_{r}Ey_{i-1}+U_{r}s_{i-1}+C_{r}c_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(E\\) is the word embedding matrix for the target language.\n\\(W,W_{z},W_{r}\\in\\mathbb{R}^{n\\times m}\\),\n\\(U,U_{z},U_{r}\\in\\mathbb{R}^{n\\tim"
+    },
+    {
+      "value": "\\(E\\)",
+      "context": "body>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle r_{i}=\\)</td>\n<td>\\(\\displaystyle\\sigma\\left(W_{r}Ey_{i-1}+U_{r}s_{i-1}+C_{r}c_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(E\\) is the word embedding matrix for the target language.\n\\(W,W_{z},W_{r}\\in\\mathbb{R}^{n\\times m}\\),\n\\(U,U_{z},U_{r}\\in\\mathbb{R}^{n\\times n}\\), and\n\\(C,C_{z},C_{r}\\in\\mathbb{R}^{n\\t"
+    },
+    {
+      "value": "\\(W,W_{z},W_{r}\\in\\mathbb{R}^{n\\times m}\\)",
+      "context": ">\n<td>\\(\\displaystyle\\sigma\\left(W_{r}Ey_{i-1}+U_{r}s_{i-1}+C_{r}c_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(E\\) is the word embedding matrix for the target language.\n\\(W,W_{z},W_{r}\\in\\mathbb{R}^{n\\times m}\\),\n\\(U,U_{z},U_{r}\\in\\mathbb{R}^{n\\times n}\\), and\n\\(C,C_{z},C_{r}\\in\\mathbb{R}^{n\\times 2n}\\) are weights. Again, \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the numb"
+    },
+    {
+      "value": "\\(U,U_{z},U_{r}\\in\\mathbb{R}^{n\\times n}\\)",
+      "context": "1}+U_{r}s_{i-1}+C_{r}c_{i}\\right)\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(E\\) is the word embedding matrix for the target language.\n\\(W,W_{z},W_{r}\\in\\mathbb{R}^{n\\times m}\\),\n\\(U,U_{z},U_{r}\\in\\mathbb{R}^{n\\times n}\\), and\n\\(C,C_{z},C_{r}\\in\\mathbb{R}^{n\\times 2n}\\) are weights. Again, \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\nThe initia"
+    },
+    {
+      "value": "\\(C,C_{z},C_{r}\\in\\mathbb{R}^{n\\times 2n}\\)",
+      "context": "d></tr></tbody>\n</table>\n<p>\\(E\\) is the word embedding matrix for the target language.\n\\(W,W_{z},W_{r}\\in\\mathbb{R}^{n\\times m}\\),\n\\(U,U_{z},U_{r}\\in\\mathbb{R}^{n\\times n}\\), and\n\\(C,C_{z},C_{r}\\in\\mathbb{R}^{n\\times 2n}\\) are weights. Again, \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\nThe initial hidden state \\(s_{0}\\) is computed by\n\\(s_{0}=\\"
+    },
+    {
+      "value": "\\(m\\)",
+      "context": "or the target language.\n\\(W,W_{z},W_{r}\\in\\mathbb{R}^{n\\times m}\\),\n\\(U,U_{z},U_{r}\\in\\mathbb{R}^{n\\times n}\\), and\n\\(C,C_{z},C_{r}\\in\\mathbb{R}^{n\\times 2n}\\) are weights. Again, \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\nThe initial hidden state \\(s_{0}\\) is computed by\n\\(s_{0}=\\tanh\\left(W_{s}\\overleftar"
+    },
+    {
+      "value": "\\(n\\)",
+      "context": "get language.\n\\(W,W_{z},W_{r}\\in\\mathbb{R}^{n\\times m}\\),\n\\(U,U_{z},U_{r}\\in\\mathbb{R}^{n\\times n}\\), and\n\\(C,C_{z},C_{r}\\in\\mathbb{R}^{n\\times 2n}\\) are weights. Again, \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\nThe initial hidden state \\(s_{0}\\) is computed by\n\\(s_{0}=\\tanh\\left(W_{s}\\overleftarrow{h}_{1}"
+    },
+    {
+      "value": "\\(s_{0}\\)",
+      "context": ",C_{r}\\in\\mathbb{R}^{n\\times 2n}\\) are weights. Again, \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\nThe initial hidden state \\(s_{0}\\) is computed by\n\\(s_{0}=\\tanh\\left(W_{s}\\overleftarrow{h}_{1}\\right),\\)\nwhere \\(W_{s}\\in\\mathbb{R}^{n\\times n}\\).</p>\n\n\n<p>The context vector \\(c_{i}\\) are recomputed at each step "
+    },
+    {
+      "value": "\\(s_{0}=\\tanh\\left(W_{s}\\overleftarrow{h}_{1}\\right),\\)",
+      "context": "mes 2n}\\) are weights. Again, \\(m\\) and \\(n\\) are the word\nembedding dimensionality and the number of hidden units, respectively.\nThe initial hidden state \\(s_{0}\\) is computed by\n\\(s_{0}=\\tanh\\left(W_{s}\\overleftarrow{h}_{1}\\right),\\)\nwhere \\(W_{s}\\in\\mathbb{R}^{n\\times n}\\).</p>\n\n\n<p>The context vector \\(c_{i}\\) are recomputed at each step by the alignment model:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displ"
+    },
+    {
+      "value": "\\(W_{s}\\in\\mathbb{R}^{n\\times n}\\)",
+      "context": "edding dimensionality and the number of hidden units, respectively.\nThe initial hidden state \\(s_{0}\\) is computed by\n\\(s_{0}=\\tanh\\left(W_{s}\\overleftarrow{h}_{1}\\right),\\)\nwhere \\(W_{s}\\in\\mathbb{R}^{n\\times n}\\).</p>\n\n\n<p>The context vector \\(c_{i}\\) are recomputed at each step by the alignment model:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c_{i}=\\)</td>\n<td>\\(\\displaystyle"
+    },
+    {
+      "value": "\\(c_{i}\\)",
+      "context": "ly.\nThe initial hidden state \\(s_{0}\\) is computed by\n\\(s_{0}=\\tanh\\left(W_{s}\\overleftarrow{h}_{1}\\right),\\)\nwhere \\(W_{s}\\in\\mathbb{R}^{n\\times n}\\).</p>\n\n\n<p>The context vector \\(c_{i}\\) are recomputed at each step by the alignment model:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c_{i}=\\)</td>\n<td>\\(\\displaystyle\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j},\\)</"
+    },
+    {
+      "value": "\\(\\displaystyle c_{i}=\\)",
+      "context": "ight),\\)\nwhere \\(W_{s}\\in\\mathbb{R}^{n\\times n}\\).</p>\n\n\n<p>The context vector \\(c_{i}\\) are recomputed at each step by the alignment model:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c_{i}=\\)</td>\n<td>\\(\\displaystyle\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\alpha_{ij}=\\)</t"
+    },
+    {
+      "value": "\\(\\displaystyle\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j},\\)",
+      "context": "}^{n\\times n}\\).</p>\n\n\n<p>The context vector \\(c_{i}\\) are recomputed at each step by the alignment model:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle c_{i}=\\)</td>\n<td>\\(\\displaystyle\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\alpha_{ij}=\\)</td>\n<td>\\(\\displaystyle\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1"
+    },
+    {
+      "value": "\\(\\displaystyle\\alpha_{ij}=\\)",
+      "context": "td>\n<td>\\(\\displaystyle c_{i}=\\)</td>\n<td>\\(\\displaystyle\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\alpha_{ij}=\\)</td>\n<td>\\(\\displaystyle\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\right)}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle e_{ij}=\\)"
+    },
+    {
+      "value": "\\(\\displaystyle\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\right)}\\)",
+      "context": "td>\\(\\displaystyle\\sum_{j=1}^{T_{x}}\\alpha_{ij}h_{j},\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\alpha_{ij}=\\)</td>\n<td>\\(\\displaystyle\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\right)}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle e_{ij}=\\)</td>\n<td>\\(\\displaystyle v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)</td>\n<td></td></t"
+    },
+    {
+      "value": "\\(\\displaystyle e_{ij}=\\)",
+      "context": "isplaystyle\\alpha_{ij}=\\)</td>\n<td>\\(\\displaystyle\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\right)}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle e_{ij}=\\)</td>\n<td>\\(\\displaystyle v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(h_{j}\\) is the \\(j\\)-th annotation in the source se"
+    },
+    {
+      "value": "\\(\\displaystyle v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)",
+      "context": "\\(\\displaystyle\\frac{\\exp\\left(e_{ij}\\right)}{\\sum_{k=1}^{T_{x}}\\exp\\left(e_{ik}\\right)}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle e_{ij}=\\)</td>\n<td>\\(\\displaystyle v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(h_{j}\\) is the \\(j\\)-th annotation in the source sentence (see\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\""
+    },
+    {
+      "value": "\\(h_{j}\\)",
+      "context": ">\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle e_{ij}=\\)</td>\n<td>\\(\\displaystyle v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(h_{j}\\) is the \\(j\\)-th annotation in the source sentence (see\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#A1.EGx14\">A.2.1</a>"
+    },
+    {
+      "value": "\\(j\\)",
+      "context": "></td>\n<td>\\(\\displaystyle e_{ij}=\\)</td>\n<td>\\(\\displaystyle v_{a}^{\\top}\\tanh\\left(W_{a}s_{i-1}+U_{a}h_{j}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(h_{j}\\) is the \\(j\\)-th annotation in the source sentence (see\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#A1.EGx14\">A.2.1</a>)). \\(v_{a}\\i"
+    },
+    {
+      "value": "\\(v_{a}\\in\\mathbb{R}^{n^{\\prime}},W_{a}\\in\\mathbb{R}^{n^{\\prime}\\times n}\\)",
+      "context": "the \\(j\\)-th annotation in the source sentence (see\nEq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#A1.EGx14\">A.2.1</a>)). \\(v_{a}\\in\\mathbb{R}^{n^{\\prime}},W_{a}\\in\\mathbb{R}^{n^{\\prime}\\times n}\\) and \\(U_{a}\\in\\mathbb{R}^{n^{\\prime}\\times 2n}\\) are weight\nmatrices. Note that the model becomes\nRNN Encoder–Decoder&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" h"
+    },
+    {
+      "value": "\\(U_{a}\\in\\mathbb{R}^{n^{\\prime}\\times 2n}\\)",
+      "context": "oreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#A1.EGx14\">A.2.1</a>)). \\(v_{a}\\in\\mathbb{R}^{n^{\\prime}},W_{a}\\in\\mathbb{R}^{n^{\\prime}\\times n}\\) and \\(U_{a}\\in\\mathbb{R}^{n^{\\prime}\\times 2n}\\) are weight\nmatrices. Note that the model becomes\nRNN Encoder–Decoder&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\""
+    },
+    {
+      "value": "\\(c_{i}\\)",
+      "context": "l becomes\nRNN Encoder–Decoder&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al., 2014a</a>), if we fix \\(c_{i}\\) to \\(\\overrightarrow{h}_{T_{x}}\\).</p>\n\n\n<p>With the decoder state \\(s_{i-1}\\), the context \\(c_{i}\\) and the last generated word\n\\(y_{i-1}\\), we define the probability of a targe"
+    },
+    {
+      "value": "\\(\\overrightarrow{h}_{T_{x}}\\)",
+      "context": " Encoder–Decoder&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al., 2014a</a>), if we fix \\(c_{i}\\) to \\(\\overrightarrow{h}_{T_{x}}\\).</p>\n\n\n<p>With the decoder state \\(s_{i-1}\\), the context \\(c_{i}\\) and the last generated word\n\\(y_{i-1}\\), we define the probability of a target word \\(y_{i}\\) as</p>\n<table>\n\n<"
+    },
+    {
+      "value": "\\(s_{i-1}\\)",
+      "context": "get=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al., 2014a</a>), if we fix \\(c_{i}\\) to \\(\\overrightarrow{h}_{T_{x}}\\).</p>\n\n\n<p>With the decoder state \\(s_{i-1}\\), the context \\(c_{i}\\) and the last generated word\n\\(y_{i-1}\\), we define the probability of a target word \\(y_{i}\\) as</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_"
+    },
+    {
+      "value": "\\(c_{i}\\)",
+      "context": "//arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al., 2014a</a>), if we fix \\(c_{i}\\) to \\(\\overrightarrow{h}_{T_{x}}\\).</p>\n\n\n<p>With the decoder state \\(s_{i-1}\\), the context \\(c_{i}\\) and the last generated word\n\\(y_{i-1}\\), we define the probability of a target word \\(y_{i}\\) as</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{i}|s_{i},y_{i-1},c_{i}"
+    },
+    {
+      "value": "\\(y_{i-1}\\)",
+      "context": ">Cho et&#160;al., 2014a</a>), if we fix \\(c_{i}\\) to \\(\\overrightarrow{h}_{T_{x}}\\).</p>\n\n\n<p>With the decoder state \\(s_{i-1}\\), the context \\(c_{i}\\) and the last generated word\n\\(y_{i-1}\\), we define the probability of a target word \\(y_{i}\\) as</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{i}|s_{i},y_{i-1},c_{i})\\propto\\)</td>\n<td>\\(\\displaystyle\\exp\\"
+    },
+    {
+      "value": "\\(y_{i}\\)",
+      "context": "overrightarrow{h}_{T_{x}}\\).</p>\n\n\n<p>With the decoder state \\(s_{i-1}\\), the context \\(c_{i}\\) and the last generated word\n\\(y_{i-1}\\), we define the probability of a target word \\(y_{i}\\) as</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{i}|s_{i},y_{i-1},c_{i})\\propto\\)</td>\n<td>\\(\\displaystyle\\exp\\left(y_{i}^{\\top}W_{o}t_{i}\\right),\\)</td>\n<td></td></"
+    },
+    {
+      "value": "\\(\\displaystyle p(y_{i}|s_{i},y_{i-1},c_{i})\\propto\\)",
+      "context": "er state \\(s_{i-1}\\), the context \\(c_{i}\\) and the last generated word\n\\(y_{i-1}\\), we define the probability of a target word \\(y_{i}\\) as</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{i}|s_{i},y_{i-1},c_{i})\\propto\\)</td>\n<td>\\(\\displaystyle\\exp\\left(y_{i}^{\\top}W_{o}t_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle t_{i}=\\)</t"
+    },
+    {
+      "value": "\\(\\displaystyle\\exp\\left(y_{i}^{\\top}W_{o}t_{i}\\right),\\)",
+      "context": "ted word\n\\(y_{i-1}\\), we define the probability of a target word \\(y_{i}\\) as</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle p(y_{i}|s_{i},y_{i-1},c_{i})\\propto\\)</td>\n<td>\\(\\displaystyle\\exp\\left(y_{i}^{\\top}W_{o}t_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle t_{i}=\\)</td>\n<td>\\(\\displaystyle\\left[\\max\\left\\{\\tilde{t}_{i,2j-1},\\tilde{t}"
+    },
+    {
+      "value": "\\(\\displaystyle t_{i}=\\)",
+      "context": "{i},y_{i-1},c_{i})\\propto\\)</td>\n<td>\\(\\displaystyle\\exp\\left(y_{i}^{\\top}W_{o}t_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle t_{i}=\\)</td>\n<td>\\(\\displaystyle\\left[\\max\\left\\{\\tilde{t}_{i,2j-1},\\tilde{t}_{i,2j}\\right\\}\\right]_{j=1,\\ldots,l}^{\\top}\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(\\tilde{t}_{i,k}\\)"
+    },
+    {
+      "value": "\\(\\displaystyle\\left[\\max\\left\\{\\tilde{t}_{i,2j-1},\\tilde{t}_{i,2j}\\right\\}\\right]_{j=1,\\ldots,l}^{\\top}\\)",
+      "context": "td>\\(\\displaystyle\\exp\\left(y_{i}^{\\top}W_{o}t_{i}\\right),\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>where</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle t_{i}=\\)</td>\n<td>\\(\\displaystyle\\left[\\max\\left\\{\\tilde{t}_{i,2j-1},\\tilde{t}_{i,2j}\\right\\}\\right]_{j=1,\\ldots,l}^{\\top}\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(\\tilde{t}_{i,k}\\) is the \\(k\\)-th element of a vector \\(\\tilde{t}_{i}\\) which is\ncomputed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\"
+    },
+    {
+      "value": "\\(\\tilde{t}_{i,k}\\)",
+      "context": "splaystyle t_{i}=\\)</td>\n<td>\\(\\displaystyle\\left[\\max\\left\\{\\tilde{t}_{i,2j-1},\\tilde{t}_{i,2j}\\right\\}\\right]_{j=1,\\ldots,l}^{\\top}\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(\\tilde{t}_{i,k}\\) is the \\(k\\)-th element of a vector \\(\\tilde{t}_{i}\\) which is\ncomputed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{t}_{i}=\\)</td>\n<td>\\(\\displaystyle U_{o}s_{"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "d>\\(\\displaystyle\\left[\\max\\left\\{\\tilde{t}_{i,2j-1},\\tilde{t}_{i,2j}\\right\\}\\right]_{j=1,\\ldots,l}^{\\top}\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(\\tilde{t}_{i,k}\\) is the \\(k\\)-th element of a vector \\(\\tilde{t}_{i}\\) which is\ncomputed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{t}_{i}=\\)</td>\n<td>\\(\\displaystyle U_{o}s_{i-1}+V_{o}Ey_"
+    },
+    {
+      "value": "\\(\\tilde{t}_{i}\\)",
+      "context": "eft\\{\\tilde{t}_{i,2j-1},\\tilde{t}_{i,2j}\\right\\}\\right]_{j=1,\\ldots,l}^{\\top}\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(\\tilde{t}_{i,k}\\) is the \\(k\\)-th element of a vector \\(\\tilde{t}_{i}\\) which is\ncomputed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{t}_{i}=\\)</td>\n<td>\\(\\displaystyle U_{o}s_{i-1}+V_{o}Ey_{i-1}+C_{o}c_{i}.\\)</td>\n<td></td></tr></"
+    },
+    {
+      "value": "\\(\\displaystyle\\tilde{t}_{i}=\\)",
+      "context": ")</td>\n<td></td></tr></tbody>\n</table>\n<p>and \\(\\tilde{t}_{i,k}\\) is the \\(k\\)-th element of a vector \\(\\tilde{t}_{i}\\) which is\ncomputed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{t}_{i}=\\)</td>\n<td>\\(\\displaystyle U_{o}s_{i-1}+V_{o}Ey_{i-1}+C_{o}c_{i}.\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(W_{o}\\in\\mathbb{R}^{K_{y}\\times l}\\), \\(U_{o}\\in\\mathbb{R}^{2l\\times n}"
+    },
+    {
+      "value": "\\(\\displaystyle U_{o}s_{i-1}+V_{o}Ey_{i-1}+C_{o}c_{i}.\\)",
+      "context": ">and \\(\\tilde{t}_{i,k}\\) is the \\(k\\)-th element of a vector \\(\\tilde{t}_{i}\\) which is\ncomputed by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{t}_{i}=\\)</td>\n<td>\\(\\displaystyle U_{o}s_{i-1}+V_{o}Ey_{i-1}+C_{o}c_{i}.\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(W_{o}\\in\\mathbb{R}^{K_{y}\\times l}\\), \\(U_{o}\\in\\mathbb{R}^{2l\\times n}\\), \\(V_{o}\\in\\mathbb{R}^{2l\\times m}\\) and \\(C_{o}\\in\\mathbb{R}^{"
+    },
+    {
+      "value": "\\(W_{o}\\in\\mathbb{R}^{K_{y}\\times l}\\)",
+      "context": "by</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\tilde{t}_{i}=\\)</td>\n<td>\\(\\displaystyle U_{o}s_{i-1}+V_{o}Ey_{i-1}+C_{o}c_{i}.\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(W_{o}\\in\\mathbb{R}^{K_{y}\\times l}\\), \\(U_{o}\\in\\mathbb{R}^{2l\\times n}\\), \\(V_{o}\\in\\mathbb{R}^{2l\\times m}\\) and \\(C_{o}\\in\\mathbb{R}^{2l\\times 2n}\\) are weight\nmatrices. This can be understood as having a deep out"
+    },
+    {
+      "value": "\\(U_{o}\\in\\mathbb{R}^{2l\\times n}\\)",
+      "context": "d>\\(\\displaystyle\\tilde{t}_{i}=\\)</td>\n<td>\\(\\displaystyle U_{o}s_{i-1}+V_{o}Ey_{i-1}+C_{o}c_{i}.\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(W_{o}\\in\\mathbb{R}^{K_{y}\\times l}\\), \\(U_{o}\\in\\mathbb{R}^{2l\\times n}\\), \\(V_{o}\\in\\mathbb{R}^{2l\\times m}\\) and \\(C_{o}\\in\\mathbb{R}^{2l\\times 2n}\\) are weight\nmatrices. This can be understood as having a deep output&#160;(<a rel=\"noopener noreferrer"
+    },
+    {
+      "value": "\\(V_{o}\\in\\mathbb{R}^{2l\\times m}\\)",
+      "context": ">\n<td>\\(\\displaystyle U_{o}s_{i-1}+V_{o}Ey_{i-1}+C_{o}c_{i}.\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(W_{o}\\in\\mathbb{R}^{K_{y}\\times l}\\), \\(U_{o}\\in\\mathbb{R}^{2l\\times n}\\), \\(V_{o}\\in\\mathbb{R}^{2l\\times m}\\) and \\(C_{o}\\in\\mathbb{R}^{2l\\times 2n}\\) are weight\nmatrices. This can be understood as having a deep output&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"http"
+    },
+    {
+      "value": "\\(C_{o}\\in\\mathbb{R}^{2l\\times 2n}\\)",
+      "context": "Ey_{i-1}+C_{o}c_{i}.\\)</td>\n<td></td></tr></tbody>\n</table>\n<p>\\(W_{o}\\in\\mathbb{R}^{K_{y}\\times l}\\), \\(U_{o}\\in\\mathbb{R}^{2l\\times n}\\), \\(V_{o}\\in\\mathbb{R}^{2l\\times m}\\) and \\(C_{o}\\in\\mathbb{R}^{2l\\times 2n}\\) are weight\nmatrices. This can be understood as having a deep output&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib23\""
+    },
+    {
+      "value": "\\(n\\)",
+      "context": "1409.0473v7#bib.bib11\">Goodfellow et&#160;al., 2013</a>).</p>\n\n</section>\n<section>\n<h4>A.2.3 Model Size</h4>\n\n<p>For all the models used in this paper, the size of a hidden layer \\(n\\) is 1000,\nthe word embedding dimensionality \\(m\\) is 620 and the size of the maxout hidden\nlayer in the deep output \\(l\\) is 500. The number of hidden units in the alignment\nmodel "
+    },
+    {
+      "value": "\\(m\\)",
+      "context": "13</a>).</p>\n\n</section>\n<section>\n<h4>A.2.3 Model Size</h4>\n\n<p>For all the models used in this paper, the size of a hidden layer \\(n\\) is 1000,\nthe word embedding dimensionality \\(m\\) is 620 and the size of the maxout hidden\nlayer in the deep output \\(l\\) is 500. The number of hidden units in the alignment\nmodel \\(n^{\\prime}\\) is 1000.</p>\n<figure>\n<table>\n<tbo"
+    },
+    {
+      "value": "\\(l\\)",
+      "context": " the models used in this paper, the size of a hidden layer \\(n\\) is 1000,\nthe word embedding dimensionality \\(m\\) is 620 and the size of the maxout hidden\nlayer in the deep output \\(l\\) is 500. The number of hidden units in the alignment\nmodel \\(n^{\\prime}\\) is 1000.</p>\n<figure>\n<table>\n<tbody>\n<tr>\n<td>Model</td>\n<td>Updates (\\(\\times 10^{5}\\))</td>\n<td>Epochs<"
+    },
+    {
+      "value": "\\(n^{\\prime}\\)",
+      "context": " is 1000,\nthe word embedding dimensionality \\(m\\) is 620 and the size of the maxout hidden\nlayer in the deep output \\(l\\) is 500. The number of hidden units in the alignment\nmodel \\(n^{\\prime}\\) is 1000.</p>\n<figure>\n<table>\n<tbody>\n<tr>\n<td>Model</td>\n<td>Updates (\\(\\times 10^{5}\\))</td>\n<td>Epochs</td>\n<td>Hours</td>\n<td>GPU</td>\n<td>Train NLL</td>\n<td>Dev. NLL</td></tr"
+    },
+    {
+      "value": "\\(\\times 10^{5}\\)",
+      "context": "dden\nlayer in the deep output \\(l\\) is 500. The number of hidden units in the alignment\nmodel \\(n^{\\prime}\\) is 1000.</p>\n<figure>\n<table>\n<tbody>\n<tr>\n<td>Model</td>\n<td>Updates (\\(\\times 10^{5}\\))</td>\n<td>Epochs</td>\n<td>Hours</td>\n<td>GPU</td>\n<td>Train NLL</td>\n<td>Dev. NLL</td></tr>\n<tr>\n<td>RNNenc-30</td>\n<td>8.46</td>\n<td>6.4</td>\n<td>109</td>\n<td>TITAN BLACK</td>\n<t"
+    },
+    {
+      "value": "\\(U,U_{z},U_{r},\\overleftarrow{U},\\overleftarrow{U}_{z},\\overleftarrow{U}_{r},\\overrightarrow{U},\\overrightarrow{U}_{z}\\)",
+      "context": "</section>\n</section>\n</section>\n<section>\n<h2>Appendix B Training Procedure</h2>\n\n<section>\n<h3>B.1 Parameter Initialization</h3>\n\n<p>We initialized the recurrent weight matrices \\(U,U_{z},U_{r},\\overleftarrow{U},\\overleftarrow{U}_{z},\\overleftarrow{U}_{r},\\overrightarrow{U},\\overrightarrow{U}_{z}\\) and \\(\\overrightarrow{U}_{r}\\) as random orthogonal matrices.\nFor \\(W_{a}\\) and \\(U_{a}\\), we initialized them by sampling each element from the\nGaussian distribution of mean \\(0\\"
+    },
+    {
+      "value": "\\(\\overrightarrow{U}_{r}\\)",
+      "context": "/h3>\n\n<p>We initialized the recurrent weight matrices \\(U,U_{z},U_{r},\\overleftarrow{U},\\overleftarrow{U}_{z},\\overleftarrow{U}_{r},\\overrightarrow{U},\\overrightarrow{U}_{z}\\) and \\(\\overrightarrow{U}_{r}\\) as random orthogonal matrices.\nFor \\(W_{a}\\) and \\(U_{a}\\), we initialized them by sampling each element from the\nGaussian distribution of mean \\(0\\) and variance \\(0.001^{2}\\). A"
+    },
+    {
+      "value": "\\(W_{a}\\)",
+      "context": "},U_{r},\\overleftarrow{U},\\overleftarrow{U}_{z},\\overleftarrow{U}_{r},\\overrightarrow{U},\\overrightarrow{U}_{z}\\) and \\(\\overrightarrow{U}_{r}\\) as random orthogonal matrices.\nFor \\(W_{a}\\) and \\(U_{a}\\), we initialized them by sampling each element from the\nGaussian distribution of mean \\(0\\) and variance \\(0.001^{2}\\). All the elements of\n\\(V_{a}\\) and all the bias"
+    },
+    {
+      "value": "\\(U_{a}\\)",
+      "context": "eftarrow{U},\\overleftarrow{U}_{z},\\overleftarrow{U}_{r},\\overrightarrow{U},\\overrightarrow{U}_{z}\\) and \\(\\overrightarrow{U}_{r}\\) as random orthogonal matrices.\nFor \\(W_{a}\\) and \\(U_{a}\\), we initialized them by sampling each element from the\nGaussian distribution of mean \\(0\\) and variance \\(0.001^{2}\\). All the elements of\n\\(V_{a}\\) and all the bias vectors were "
+    },
+    {
+      "value": "\\(0\\)",
+      "context": "z}\\) and \\(\\overrightarrow{U}_{r}\\) as random orthogonal matrices.\nFor \\(W_{a}\\) and \\(U_{a}\\), we initialized them by sampling each element from the\nGaussian distribution of mean \\(0\\) and variance \\(0.001^{2}\\). All the elements of\n\\(V_{a}\\) and all the bias vectors were initialized to zero. Any other weight matrix\nwas initialized by sampling from the Gaussian "
+    },
+    {
+      "value": "\\(0.001^{2}\\)",
+      "context": "htarrow{U}_{r}\\) as random orthogonal matrices.\nFor \\(W_{a}\\) and \\(U_{a}\\), we initialized them by sampling each element from the\nGaussian distribution of mean \\(0\\) and variance \\(0.001^{2}\\). All the elements of\n\\(V_{a}\\) and all the bias vectors were initialized to zero. Any other weight matrix\nwas initialized by sampling from the Gaussian distribution of mean \\(0\\) "
+    },
+    {
+      "value": "\\(V_{a}\\)",
+      "context": "al matrices.\nFor \\(W_{a}\\) and \\(U_{a}\\), we initialized them by sampling each element from the\nGaussian distribution of mean \\(0\\) and variance \\(0.001^{2}\\). All the elements of\n\\(V_{a}\\) and all the bias vectors were initialized to zero. Any other weight matrix\nwas initialized by sampling from the Gaussian distribution of mean \\(0\\) and\nvariance \\(0.01^{2}\\).</p>\n"
+    },
+    {
+      "value": "\\(0\\)",
+      "context": "^{2}\\). All the elements of\n\\(V_{a}\\) and all the bias vectors were initialized to zero. Any other weight matrix\nwas initialized by sampling from the Gaussian distribution of mean \\(0\\) and\nvariance \\(0.01^{2}\\).</p>\n</section>\n<section>\n<h3>B.2 Training</h3>\n\n<p>We used the stochastic gradient descent (SGD) algorithm.\nAdadelta&#160;(<a rel=\"noopener noreferrer n"
+    },
+    {
+      "value": "\\(0.01^{2}\\)",
+      "context": "ments of\n\\(V_{a}\\) and all the bias vectors were initialized to zero. Any other weight matrix\nwas initialized by sampling from the Gaussian distribution of mean \\(0\\) and\nvariance \\(0.01^{2}\\).</p>\n</section>\n<section>\n<h3>B.2 Training</h3>\n\n<p>We used the stochastic gradient descent (SGD) algorithm.\nAdadelta&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" h"
+    },
+    {
+      "value": "\\(\\epsilon=10^{-6}\\)",
+      "context": "ner noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib29\">Zeiler, 2012</a>) was used to automatically adapt the learning rate of\neach parameter (\\(\\epsilon=10^{-6}\\) and \\(\\rho=0.95\\)). We explicitly normalized\nthe \\(L_{2}\\)-norm of the gradient of the cost function each time to be at most a\npredefined threshold of \\(1\\), when the norm was lar"
+    },
+    {
+      "value": "\\(\\rho=0.95\\)",
+      "context": "target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib29\">Zeiler, 2012</a>) was used to automatically adapt the learning rate of\neach parameter (\\(\\epsilon=10^{-6}\\) and \\(\\rho=0.95\\)). We explicitly normalized\nthe \\(L_{2}\\)-norm of the gradient of the cost function each time to be at most a\npredefined threshold of \\(1\\), when the norm was larger than the\nthres"
+    },
+    {
+      "value": "\\(L_{2}\\)",
+      "context": "1409.0473v7#bib.bib29\">Zeiler, 2012</a>) was used to automatically adapt the learning rate of\neach parameter (\\(\\epsilon=10^{-6}\\) and \\(\\rho=0.95\\)). We explicitly normalized\nthe \\(L_{2}\\)-norm of the gradient of the cost function each time to be at most a\npredefined threshold of \\(1\\), when the norm was larger than the\nthreshold&#160;(<a rel=\"noopener noreferrer no"
+    },
+    {
+      "value": "\\(1\\)",
+      "context": "ameter (\\(\\epsilon=10^{-6}\\) and \\(\\rho=0.95\\)). We explicitly normalized\nthe \\(L_{2}\\)-norm of the gradient of the cost function each time to be at most a\npredefined threshold of \\(1\\), when the norm was larger than the\nthreshold&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib22\">Pascanu et&#160;al., 2"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nKyungHyun Cho&#160; &#160; &#160; &#160;Yoshua Bengio\n<sup>†</sup><sup>†</sup>thanks: CIFAR Senior Fellow\nAffiliation:&#160;Université de Montréal\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nKyungHyun Cho&#160; &#160; &#160; &#160;Yoshua Bengio\n<sup>†</sup><sup>†</sup>thanks: CIFAR Senior Fellow\nAffiliation:&#160;Université de Montréal\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>Despite being a quite new approach, neural machine translation has already\nshown promising results. <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al. (2014)</a> reported that the neural machine\ntranslation based on RNNs with long short-term memory (LSTM) units achieves\nclose to the state-of-the-art performance of the conventional phrase-based\nmachine translation system on an English-to-French translation task.<sup>1</sup><sup>1</sup>\n            1\n            \n            \n          We mean by the state-of-the-art performance, the performance of the\nconventional phrase-based system without using any neural network-based\ncomponent.\n\nAdding neural components to existing translation systems, for instance,\nto score the phrase pairs in the phrase table&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al., 2014a</a>) or to re-rank\ncandidat"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>Despite being a quite new approach, neural machine translation has already\nshown promising results. <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al. (2014)</a> reported that the neural machine\ntranslation based on RNNs with long short-term memory (LSTM) units achieves\nclose to the state-of-the-art performance of the conventional phrase-based\nmachine translation system on an English-to-French translation task.<sup>1</sup><sup>1</sup>\n            1\n            \n            \n          We mean by the state-of-the-art performance, the performance of the\nconventional phrase-based system without using any neural network-based\ncomponent.\n\nAdding neural components to existing translation systems, for instance,\nto score the phrase pairs in the phrase table&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al., 2014a</a>) or to re-rank\ncandidat"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>In the Encoder–Decoder framework, an encoder reads the input sentence, a\nsequence of vectors \\(\\mathbf{x}=\\left(x_{1},\\cdots,x_{T_{x}}\\right)\\), into a vector\n\\(c\\).<sup>2</sup><sup>2</sup>\n              2\n              \n              \n            Although most of the previous works&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al., 2014a</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al., 2014</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib18\">Kalchbrenner and Blunsom, 2013</a>, see,\ne.g.,) used to encode a\nvariable-length input sentence into a fixed-length vector, it is not\nnecessary, and even it may be beneficial to have a variable-length\nvector, as we will show later.\n The most common approach is to use an RNN such that</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>In the Encoder–Decoder framework, an encoder reads the input sentence, a\nsequence of vectors \\(\\mathbf{x}=\\left(x_{1},\\cdots,x_{T_{x}}\\right)\\), into a vector\n\\(c\\).<sup>2</sup><sup>2</sup>\n              2\n              \n              \n            Although most of the previous works&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al., 2014a</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib28\">Sutskever et&#160;al., 2014</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib18\">Kalchbrenner and Blunsom, 2013</a>, see,\ne.g.,) used to encode a\nvariable-length input sentence into a fixed-length vector, it is not\nnecessary, and even it may be beneficial to have a variable-length\nvector, as we will show later.\n The most common approach is to use an RNN such that</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>We evaluate the proposed approach on the task of English-to-French translation.\nWe use the bilingual, parallel corpora provided by ACL WMT ’14.<sup>3</sup><sup>3</sup>\n            3\n            \n            \n          http://www.statmt.org/wmt14/translation-task.html\n As a comparison, we also report the performance of an RNN Encoder–Decoder\nwhich was proposed recently by <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al. (2014a)</a>. We use the same training\nprocedures and the same dataset for both models.<sup>4</sup><sup>4</sup>\n            4\n            \n            \n          Implementations are available at https://github.com/lisa-groundhog/GroundHog.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>We evaluate the proposed approach on the task of English-to-French translation.\nWe use the bilingual, parallel corpora provided by ACL WMT ’14.<sup>3</sup><sup>3</sup>\n            3\n            \n            \n          http://www.statmt.org/wmt14/translation-task.html\n As a comparison, we also report the performance of an RNN Encoder–Decoder\nwhich was proposed recently by <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al. (2014a)</a>. We use the same training\nprocedures and the same dataset for both models.<sup>4</sup><sup>4</sup>\n            4\n            \n            \n          Implementations are available at https://github.com/lisa-groundhog/GroundHog.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>We evaluate the proposed approach on the task of English-to-French translation.\nWe use the bilingual, parallel corpora provided by ACL WMT ’14.<sup>3</sup><sup>3</sup>\n            3\n            \n            \n          http://www.statmt.org/wmt14/translation-task.html\n As a comparison, we also report the performance of an RNN Encoder–Decoder\nwhich was proposed recently by <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al. (2014a)</a>. We use the same training\nprocedures and the same dataset for both models.<sup>4</sup><sup>4</sup>\n            4\n            \n            \n          Implementations are available at https://github.com/lisa-groundhog/GroundHog.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>We evaluate the proposed approach on the task of English-to-French translation.\nWe use the bilingual, parallel corpora provided by ACL WMT ’14.<sup>3</sup><sup>3</sup>\n            3\n            \n            \n          http://www.statmt.org/wmt14/translation-task.html\n As a comparison, we also report the performance of an RNN Encoder–Decoder\nwhich was proposed recently by <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al. (2014a)</a>. We use the same training\nprocedures and the same dataset for both models.<sup>4</sup><sup>4</sup>\n            4\n            \n            \n          Implementations are available at https://github.com/lisa-groundhog/GroundHog.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<p>WMT ’14 contains the following English-French parallel corpora: Europarl (61M\nwords), news commentary (5.5M), UN (421M) and two crawled corpora of 90M and\n272.5M words respectively, totaling 850M words.\nFollowing the procedure described\nin <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al. (2014a)</a>, we reduce the size of the combined corpus to have 348M words\nusing the data selection method by <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib1\">Axelrod et&#160;al. (2011)</a>.<sup>5</sup><sup>5</sup>\n              5\n              \n              \n            Available online at\nhttp://www-lium.univ-lemans.fr/~schwenk/cslm_joint_paper/.\n We do not use any monolingual data other than the mentioned parallel corpora,\nalthough it may be possible to use a much larger monolingual corpus to pretrain\nan encoder. We concatenate news-test-2012 and news-test-2013 to make a"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<p>WMT ’14 contains the following English-French parallel corpora: Europarl (61M\nwords), news commentary (5.5M), UN (421M) and two crawled corpora of 90M and\n272.5M words respectively, totaling 850M words.\nFollowing the procedure described\nin <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib7\">Cho et&#160;al. (2014a)</a>, we reduce the size of the combined corpus to have 348M words\nusing the data selection method by <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib1\">Axelrod et&#160;al. (2011)</a>.<sup>5</sup><sup>5</sup>\n              5\n              \n              \n            Available online at\nhttp://www-lium.univ-lemans.fr/~schwenk/cslm_joint_paper/.\n We do not use any monolingual data other than the mentioned parallel corpora,\nalthough it may be possible to use a much larger monolingual corpus to pretrain\nan encoder. We concatenate news-test-2012 and news-test-2013 to make a"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<p>After a usual tokenization<sup>6</sup><sup>6</sup>\n              6\n              \n              \n            We used the tokenization script from the open-source machine translation\npackage, Moses.\n,\nwe use a shortlist of 30,000 most frequent words in each language to train our\nmodels. Any word not included in the shortlist is mapped to a special token\n(\\(\\left[\\mbox{UNK}\\right]\\)). We do not apply any other special preprocessing,\nsuch as lowercasing or stemming, to the data.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<p>After a usual tokenization<sup>6</sup><sup>6</sup>\n              6\n              \n              \n            We used the tokenization script from the open-source machine translation\npackage, Moses.\n,\nwe use a shortlist of 30,000 most frequent words in each language to train our\nmodels. Any word not included in the shortlist is mapped to a special token\n(\\(\\left[\\mbox{UNK}\\right]\\)). We do not apply any other special preprocessing,\nsuch as lowercasing or stemming, to the data.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<p>The encoder and decoder of the RNNencdec have 1000 hidden units each.<sup>7</sup><sup>7</sup>\n              7\n              \n              \n            In this paper, by a ’hidden unit’, we always mean the gated hidden unit (see\nAppendix&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#A1.SS1.SSS1\">A.1.1</a>).\n The encoder of the RNNsearch consists of forward and backward recurrent neural\nnetworks (RNN) each having 1000 hidden units. Its decoder has 1000 hidden units.\nIn both cases, we use a multilayer network with a single\nmaxout&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib11\">Goodfellow et&#160;al., 2013</a>) hidden layer to compute the conditional\nprobability of each target word&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib23\">Pascanu et&#160;al., 2014</a>).</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<p>The encoder and decoder of the RNNencdec have 1000 hidden units each.<sup>7</sup><sup>7</sup>\n              7\n              \n              \n            In this paper, by a ’hidden unit’, we always mean the gated hidden unit (see\nAppendix&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#A1.SS1.SSS1\">A.1.1</a>).\n The encoder of the RNNsearch consists of forward and backward recurrent neural\nnetworks (RNN) each having 1000 hidden units. Its decoder has 1000 hidden units.\nIn both cases, we use a multilayer network with a single\nmaxout&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib11\">Goodfellow et&#160;al., 2013</a>) hidden layer to compute the conditional\nprobability of each target word&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1409.0473v7#bib.bib23\">Pascanu et&#160;al., 2014</a>).</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "⋆",
+      "html": "<sup>⋆</sup>",
+      "context": "<figcaption>Table 1: BLEU scores of the trained models computed on the test set.\nThe second and third columns show respectively the scores on all the\nsentences and, on the sentences without any unknown word in\nthemselves and in the reference translations. Note that\nRNNsearch-50<sup>⋆</sup> was trained much longer until the performance\non the development set stopped improving. (\\(\\circ\\)) We disallowed\nthe models to generate [UNK] tokens when only the sentences having\nno unknown words were evaluated (last column).\n</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "8",
+      "html": "<sup>8</sup>",
+      "context": "<p>The new state \\(s_{i}\\) of the RNN employing \\(n\\) gated hidden units<sup>8</sup><sup>8</sup>\n                8\n                \n                \n              Here, we show the formula of the decoder. The same formula can be used in\nthe encoder by simply ignoring the context vector \\(c_{i}\\) and the related\nterms.\n\nis computed by</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "8",
+      "html": "<sup>8</sup>",
+      "context": "<p>The new state \\(s_{i}\\) of the RNN employing \\(n\\) gated hidden units<sup>8</sup><sup>8</sup>\n                8\n                \n                \n              Here, we show the formula of the decoder. The same formula can be used in\nthe encoder by simply ignoring the context vector \\(c_{i}\\) and the related\nterms.\n\nis computed by</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "⋆",
+      "html": "<sup>⋆</sup>",
+      "context": "<td>RNNsearch-50<sup>⋆</sup></td>"
+    }
+  ],
+  "headings": [
+    "1 Introduction",
+    "2 Background: Neural Machine Translation",
+    "2.1 RNN Encoder–Decoder",
+    "3 Learning to Align and Translate",
+    "3.1 Decoder: General Description",
+    "3.2 Encoder: Bidirectional RNN for Annotating Sequences",
+    "4 Experiment Settings",
+    "4.1 Dataset",
+    "4.2 Models",
+    "5 Results",
+    "5.1 Quantitative Results",
+    "5.2 Qualitative Analysis",
+    "5.2.1 Alignment",
+    "5.2.2 Long Sentences",
+    "6 Related Work",
+    "6.1 Learning to Align",
+    "6.2 Neural Networks for Machine Translation",
+    "7 Conclusion",
+    "Acknowledgments",
+    "References",
+    "Appendix A Model Architecture",
+    "A.1 Architectural Choices",
+    "A.1.1 Recurrent Neural Network",
+    "A.1.2 Alignment Model",
+    "A.2 Detailed Description of the Model",
+    "A.2.1 Encoder",
+    "A.2.2 Decoder",
+    "A.2.3 Model Size",
+    "Appendix B Training Procedure",
+    "B.1 Parameter Initialization",
+    "B.2 Training",
+    "Appendix C Translations of Long Sentences"
+  ],
+  "images": [
+    {
+      "src": "https://arxiv.org/html/1409.0473v7/EEA.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/1409.0473v7/1511.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/1409.0473v7/2799.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/1409.0473v7/374.png",
+      "alt": "Refer to caption"
+    }
+  ]
+}

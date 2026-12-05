@@ -1,0 +1,48 @@
+32.2. CONCEPTS OF PROBABILITY                                                                    2631
+
+   How might we calculate the overall dependability and security ratings of this dual-PSV
+overpressure protection system? Clearly, we must use Boolean functions to combine the two valves’
+D ratings into a Dsystem rating, and likewise with the two valves’ S ratings, but which logical
+function should we use to calculate each measure of reliability? The choice between AND and OR
+functions may not be obvious at first inspection.
+   One way to analyze logical functions is in terms of what state (0 or 1) at any input will guarantee
+a certain output state. For an AND function, any 0 state in guarantees a 0 state out. For an OR
+function, any 1 state in guarantees a 1 state out. These facts are useful when selecting logical
+functions for a variety of purposes, and they will serve us well in this application of probability
+values too.
+
+    A useful problem-solving technique for this application is called limiting cases, where we take
+some quantity to its extreme limits in an effort to simply the problem at hand. To begin, we will
+assume that one of the two pressure safety valves in this system has a D rating of 1, which means it
+is perfectly reliable when called to open by a high-pressure condition. A D rating of 1 is a “limiting
+case” of the pressure safety valve’s dependability: a perfectly dependable PSV. If this were true,
+would it guarantee the whole overpressure protection system is dependable, or not? Since we know
+each valve is sized large enough to protect the vessel on its own (without need of the second PSV
+opening), then the answer to this question is “yes”: a single PSV with a D rating of 1 guarantees
+a Dsystem rating of 1. All we need is for one of these PSVs to vent when it senses a high-pressure
+condition to protect the vessel from overpressure damage. Therefore, the proper Boolean function
+to calculate Dsystem from the valves’ individual D ratings is the OR function, because given the
+choices of AND and OR only the OR function guarantees a certain output state with any “1” input.
+Calculating system dependability using both valves’ D ratings:
+
+                     DPSV11 = 0.9992
+                                                        Dsystem = 0.99999936
+                     DPSV12 = 0.9992
+
+
+
+    The numerical results shown here should make sense: in an overpressure protection system where
+we only need one of the two valves to vent gas during an overpressure condition, having two valves
+increases the probability that the vessel will be adequately protected.
+
+   Now we will apply this same problem-solving strategy to the system’s security (S). Taking the
+high limiting-case value of either PSV’s S rating, we ask ourselves the question “Does any one
+perfectly secure PSV (S = 1) make the system secure?” In other words, if one of these valves was
+guaranteed not to vent when no overpressure condition exists, would that mean the entire system
+was guaranteed not to vent when it didn’t need to? The answer here is “no”, since the presence of
+two pressure safety valves increases the chance of unnecessary leakage. This tells us we cannot use
+the OR function for security, because a perfectly secure PSV (S = 1) does not guarantee a perfectly
+secure system.
+   At this point we may conclude that the proper Boolean function for system security in this
+application is the AND, by process of elimination. However, we may also consider a different limiting-
+case scenario to verify this conclusion. Let us suppose one of the pressure safety valves failed in

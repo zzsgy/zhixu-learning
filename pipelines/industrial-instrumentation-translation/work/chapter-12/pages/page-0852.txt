@@ -1,0 +1,35 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                              825
+
+    We will now analyze a simple Ladder Diagram program designed to increment a counter
+instruction each time the light beam breaks:
+
+
+             IN_sensor_object
+
+                                                       CU
+                                                           CTU
+             IN_switch_reset                                            OUT_counts_reached
+
+                                                       R            Q
+
+
+                                                25     PV         CV      0   parts_counted
+
+
+    This particular counter instruction (CTU) is an incrementing counter, which means it counts
+“up” with each off-to-on transition input to its “CU” input. The normally-closed virtual contact
+(IN sensor object) is typically held in the “open” state when the light beam is continuous, by virtue
+of the fact the sensor holds that discrete input channel energized while the beam is continuous. When
+the beam is broken by a passing object on the conveyor belt, the input channel de-energizes, causing
+the virtual contact IN sensor object to “close” and send virtual power to the “CU” input of the
+counter instruction. This increments the counter just as the leading edge of the object breaks the
+beam. The second input of the counter instruction box (“R”) is the reset input, receiving virtual
+power from the contact IN switch reset whenever the reset pushbutton is pressed. If this input is
+activated, the counter immediately resets its current value (CV) to zero.
+    Status indication is shown in this Ladder Diagram program, with the counter’s preset value
+(PV) of 25 and the counter’s current value (CV) of 0 shown highlighted in blue. The preset value is
+something programmed into the counter instruction before the system put into service, and it serves
+as a threshold for activating the counter’s output (Q), which in this case turns on the count indicator
+lamp (the OUT counts reached coil). According to the IEC 61131-3 programming standard, this
+counter output should activate whenever the current value is equal to or greater than the preset
+value (Q is active if CV ≥ PV).

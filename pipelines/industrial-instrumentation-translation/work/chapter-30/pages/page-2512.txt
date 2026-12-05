@@ -1,0 +1,28 @@
+30.5. TUNING TECHNIQUES COMPARED                                                             2485
+
+30.5.2    Tuning a liquid level process
+Ziegler-Nichols open-loop tuning procedure
+The next simulated process I attempted to tune was a liquid level-control process. Performing
+an open-loop test (one 10% increasing output step-change, followed by a 10% decreasing output
+step-change, both made in manual mode) on this process resulted in the following behavior:
+
+
+
+
+    From the trend, the process appears to be purely integrating, as though the control valve were
+throttling the flow of liquid into a vessel with a constant out-flow. The reaction rate (R) on the
+first step-change is 50% over 10 minutes, or 5 percent per minute. Dead time (L) appears virtually
+nonexistent, estimated to be 0.1 minutes simply for the sake of having a dead-time value to use in
+the Ziegler-Nichols equations. Following the Ziegler-Nichols recommendations for PID tuning based
+on these process characteristics (also including the 10% step-change magnitude ∆m):
+
+                                        ∆m             10%
+                             Kp = 1.2      = 1.2     50%
+                                                                    = 24
+                                        RL                0.1 min
+                                                   10 min
+
+                                τi = 2L = (2)(0.1 min) = 0.2 min
+
+
+                              τd = 0.5L = (0.5)(0.1 min) = 0.05 min

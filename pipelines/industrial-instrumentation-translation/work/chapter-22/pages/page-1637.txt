@@ -1,0 +1,25 @@
+1610                             CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+  An electronic variation on this theme is to draw a square-root scale on the face of a meter
+movement driven by the 4-20 mA output signal of an electronic DP transmitter:
+
+
+
+
+    As with the square-root receiver gauge, the meter movement’s response to the transmitter signal
+is linear. Note the linear scale (drawn in black text labeled “LINEAR”) on the bottom and the
+corresponding square-root scale (in green text labeled “FLOW”) on the top. This makes it possible
+for a human operator to read the scale in terms of (characterized) flow units. Instead of using
+complicated mechanisms or circuitry to characterize the transmitter’s signal, a non-linear scale
+“performs the math” necessary to interpret flow.
+    A major disadvantage to the use of these non-linear indicator scales is that the transmitter
+signal itself remains un-characterized. Any other instrument receiving this un-characterized signal
+will either require its own square-root characterization or simply not interpret the signal in terms of
+flow at all. An un-characterized flow signal input to a process controller can cause loop instability at
+high flow rates, where small changes in actual flow rate result in huge changes in differential pressure
+sensed by the transmitter. A fair number of flow control loops operating without characterization
+have been installed in industrial applications (usually with square-root scales drawn on the face of
+the indicators, and square-root paper installed in chart recorders), but these loops are notorious for
+achieving good flow control at only one setpoint value. If the operator raises or lowers the setpoint
+value, the “gain” of the control loop changes thanks to the nonlinearities of the flow element, resulting
+in either under-responsive or over-responsive action from the controller.

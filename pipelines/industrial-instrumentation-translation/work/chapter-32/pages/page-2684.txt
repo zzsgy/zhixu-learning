@@ -1,0 +1,35 @@
+32.4. HIGH-RELIABILITY SYSTEMS                                                                       2657
+
+duration of the test, the “backup” components of a redundant system should do this automatically,
+theoretically making the test much easier to conduct. However, the challenge of doing this is the
+fact that the portion of the system responsible for ensuring seamless transition in the event of a
+failure is in fact a component liable to failure itself. The only way to test this component is to
+actually disable one (or more, in highly redundant configurations) of the redundant components to
+see whether or not the remaining component(s) perform their redundant roles. So, proof-testing a
+redundant system harbors no danger if all components of the system are good, but risks process
+disruption if there happens to be an undetected fault.
+    Let us return to our triplicate level transmitter system once again to explore these concepts.
+Suppose we wished to perform a proof-test of the pressure-based level transmitter. Being one of three
+transmitters measuring liquid level in this vessel, we should be able to remove it from service with no
+preparation (other than notifying operations personnel of the test, and of the potential consequences)
+since the selector function should automatically de-select the disabled transmitter and continue
+measuring the process via the remaining two transmitters. If the proof-testing is successful, it
+proves not only that the transmitter works, but also that the selector function adequately performed
+its task in “backing up” the tested transmitter while it was removed. However, if the selector
+function happened to be failed when we disable the one level transmitter for proof-testing, the
+selected process level signal could register a faulty value instead of switching to the two remaining
+transmitters’ signals. This might disrupt the process, especially if the selected level signal went to
+a control loop or to an automatic shutdown system. We could, of course, proceed with the utmost
+caution by having operations personnel place the control system in “manual” mode while we remove
+that one transmitter from service, just in case the redundancy does not function as designed. Doing
+so, however, fails to fully test the system’s redundancy, since by placing the system in manual mode
+before the test we do not allow the redundant logic to fully function as it would be expected to in
+the event of an actual instrument failure.
+
+    Regular proof-testing is an essential activity to realize optimum reliability for any critical system.
+However, in all proof-testing we are faced with a choice: either test the components to their fullest
+degree, in their normal operating modes, and risk (or perhaps guarantee) a process disruption; or
+perform a test that is less than comprehensive, but with less (or no) risk of process disruption. In
+the vast majority of cases, the latter option is chosen simply due to the costs associated with process
+disruption. Our challenge as instrumentation professionals is to formulate proof tests that are as
+comprehensive as possible while being the least disruptive to the process we are trying to regulate.

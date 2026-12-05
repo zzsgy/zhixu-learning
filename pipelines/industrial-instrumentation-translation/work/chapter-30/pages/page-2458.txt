@@ -1,0 +1,36 @@
+30.1. PROCESS CHARACTERISTICS                                                                                        2431
+
+    From the controller’s perspective – which only “knows” percent8 of signal range – the process gain
+appears to have increased from 0.75 to 1, with nothing more than a re-ranging of the transmitter.
+Since the process is now “more responsive” to controller output signals than it was before, there
+may be a tendency for the loop to oscillate in automatic mode even if it did not oscillate previously
+with the old transmitter range. A simple fix for this problem is to decrease the controller’s gain by
+the same factor that the process gain increased: we need to make the controller’s gain 43 what it was
+before, since the process gain is now 43 what it was before.
+    The exact same effect occurs if the final control element is re-sized or re-ranged. A control valve
+that is replaced with one having a different Cv value, or a variable-frequency motor drive that is
+given a different speed range for the same 4-20 mA control signal, are two examples of final control
+element changes which will result in different overall gains. In either case, a given change in controller
+output signal percentage results in a different amount of influence on the process thanks to the final
+control element being more or less influential than it was before. Re-tuning of the controller may be
+necessary in these cases to preserve robust control.
+    If and when re-tuning is needed to compensate for a change in loop instrumentation, all control
+modes should be proportionately adjusted. This is automatically done if the controller uses the
+Ideal or ISA PID equation, or if the controller uses the Series or Interacting PID equation9 . All
+that needs to be done to an Ideal-equation controller in order to compensate for a change in process
+gain is to change that controller’s proportional (P) constant setting. Since this constant directly
+affects all terms of the equation, the other control modes (I and D) will be adjusted along with
+the proportional term. If the controller happens to be executing the Parallel PID equation, you
+will have to manually alter all three constants (P, I, and D) in order to compensate for a change in
+process gain.
+
+
+
+
+   8 While this is true of analog-signal transmitters, it is not necessarily true of digital-signal transmitters such as
+
+Fieldbus or wireless (digital radio). The reason for this distinction is that in a digital-signal transmitter, the reported
+process variable value is scaled in engineering units rather than percent. Applied to this case, if the flow transmitter
+gets re-ranged from 0-200 LPM to 0-150 LPM, the controller sees no change in process gain because a change of 10
+LPM is still reported as a change in 10 LPM regardless of the transmitter’s range.
+   9 For more information on different PID equations, refer to Section 29.10 beginning on page 2318.

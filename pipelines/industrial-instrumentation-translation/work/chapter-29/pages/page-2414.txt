@@ -1,0 +1,34 @@
+29.14. PRACTICAL PID CONTROLLER FEATURES                                                                       2387
+
+29.14.1       Manual and automatic modes
+When a controller continually calculates output values based on PV and SP values over time, it
+is said to be operating in automatic mode. This mode, of course, is what is necessary to regulate
+any process. There are times, however, when it is desirable to allow a human operator to manually
+“override” the automatic action of the PID controller. Applicable instances include process start-
+up and shut-down events, emergencies, and maintenance procedures. A controller that is being
+“overridden” by a human being is said to be in manual mode.
+    A very common application of manual mode is during maintenance of the sensing element or
+transmitter. If an instrument technician needs to disconnect a process transmitter for calibration or
+replacement, the controller receiving that transmitter’s signal cannot be left in automatic mode. If
+it is, then the controller may42 take sudden corrective action the moment the transmitter’s signal
+goes dead. If the controller is first placed in manual mode before the technician disconnects the
+transmitter, however, the controller will ignore any changes in the PV signal, letting its output
+signal be adjusted at will by the human operator. If there is another indicator of the same process
+variable as the one formerly reported by the disconnected transmitter, the human operator may
+elect to read that other indicator and play the part of a PID controller, manually adjusting the final
+control element to maintain the alternate indicator at setpoint while the technician completes the
+transmitter’s maintenance.
+
+   An extension of this “mode” concept applies to controllers configured to receive a setpoint from
+another device (called a remote or cascaded setpoint). In addition to an automatic and a manual
+mode selection, a third selection called cascade exists to switch the controller’s setpoint from human
+operator control to remote (or “cascade”) control.
+
+
+
+
+  42 The only reason I say “may” instead of “will” is because some modern digital controllers are designed to
+
+automatically switch to manual-mode operation in the event of a sensor or transmitter signal loss. Any controller not
+“smart” enough to shed its operating mode to manual in the event of PV signal loss will react dramatically when that
+PV signal dies, and this is not a good thing for an operating loop!

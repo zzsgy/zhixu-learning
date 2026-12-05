@@ -1,0 +1,32 @@
+2556                                       CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+31.6.3     Lead/Lag and dead time function blocks
+The addition of dynamic compensation in a feedforward control system may require a lag function,
+a lead function, and/or a dead time function, depending on the nature of the time delay differences
+between the relevant process load and the system’s corrective action. Modern control systems provide
+all these functions as digital function blocks. In the past, these functions could only be implemented
+in the form of individual instruments with these time characteristics, called relays. As we have
+already seen, lead and lag functions may be rather easily implemented as simple RC filter circuits.
+Pneumatic equivalents also exist, which were the only practical solution in the days of pneumatic
+transmitters and controllers. Dead time is notoriously difficult to emulate using analog components
+of any kind, and so it was common to use lag-time elements (sometimes more than one connected
+in series) to provide an approximation of dead time.
+    With digital computer technology, all these dynamic compensation functions are easy to
+implement and readily available in a control system. Some single-loop controllers even have these
+capabilities programmed within, ready to use when needed.
+    A dead time function block is most easily implemented using the concept of a first-in, first-out
+shift register, sometimes called a FIFO. With this concept, successive values of the input variable
+are stored in a series of registers (memory), their progression to the output delayed by a certain
+amount of time:
+
+
+                                Input                     Dead                       Output
+                                                          time
+
+
+
+
+                           t1    t2   t3   t4   t5                         t0   t1   t2   t3   t4   t5
+                                                     Shift register
+                                                          t5 t4 t3 t2 t1
+                                                       t5 t4 t3 t2 t1 t0

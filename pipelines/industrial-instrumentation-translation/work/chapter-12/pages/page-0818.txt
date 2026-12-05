@@ -1,0 +1,53 @@
+12.3. LOGIC PROGRAMMING                                                                                       791
+
+    The following simplified7 illustration shows a small PLC with two of its discrete input channels
+electrically energized, causing those two bits to have “1” statuses. The color-highlighted contacts in
+the programming editor software’s display shows a collection of contacts addressed to those input
+bits in various states (colored = closed ; un-colored = open). As you can see, every contact addressed
+to a “set” bit (1) is in its actuated state, while every contact addressed to a “cleared” bit (0) is in
+its normal state:
+
+
+    L1
+
+
+                                X1     L1                    L2   Y1
+                                X2                                Y2
+                                X3                                Y3    (Inside the PLC’s memory)
+                                X4               PLC              Y4
+                                                                                 Input register
+                                X5                                Y5
+                                                                                 0 0 1 0 1 0
+                                X6                                Y6            X6   X5   X4   X3   X2   X1
+                                             Programming
+                              Common             port
+                                                             Source
+
+
+
+                        (Displayed on the editing software)
+
+                                 X2         X6          X3
+
+
+
+                                 X4         X1          X2
+
+
+
+                                 X5
+
+
+
+
+    Remember that a colored contact is a closed contact. The contacts appearing as colored are either
+normally-closed contacts with “0” bit states, or normally-open contacts with “1” bit states. It is the
+combination of bit state and contact type (NO vs. NC) that determines whether the virtual contact
+will be open (un-colored) or closed (colored) at any given time. Correspondingly, it is a combination
+of colored highlighting and virtual contact type that indicates the real-world energization status of
+a particular PLC input at any given time.
+
+
+   7 The electrical wiring shown in this diagram is incomplete, with the “Common” terminal shown unconnected for
+
+simplicity’s sake.

@@ -1,0 +1,42 @@
+29.9. P, I, AND D RESPONSES GRAPHED                                                                2313
+
+    When combined into one PID output, these particular integral and derivative actions mostly
+cancel, since they happen to be sinusoidal wavelets of equal amplitude and opposite phase. Thus,
+the only way that the final (PID) output differs from proportional-only action in this particular case
+is the “steps” caused by derivative action responding to the input’s sudden rise at the beginning
+and end of the wavelet:
+
+               100
+                95
+                90
+               85
+               80
+                75
+                70                PID response
+                65
+                60
+                55
+            % 50
+                45
+                40
+                35
+                30
+                25                     PV
+                20
+               15                      SP
+               10
+                5
+                0
+
+                                               Time
+    If the I and D tuning parameters were such that the integral and derivative responses were not
+equal in amplitude, their effects would not completely cancel. Rather, the resultant of P, I, and D
+actions would be a sine wavelet having a phase shift somewhere between −90o and +90o exclusive,
+depending on the relative strengths of the P, I, and D actions.
+    The 90 degree phase shifts associated with the integral and derivative operations are useful to
+understand when tuning PID controllers. If one is familiar with these phase shift relationships, it
+is relatively easy to analyze the response of a PID controller to a sinusoidal input (such as when a
+process oscillates following a sudden load or setpoint change) to determine if the controller’s response
+is dominated by any one of the three actions. This may be helpful in “de-tuning” an over-tuned
+(overly aggressive) PID controller, if an excess of P, I, or D action may be identified from a phase
+comparison of PV and output waveforms.

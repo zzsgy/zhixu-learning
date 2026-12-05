@@ -1,0 +1,52 @@
+27.10. VALVE POSITIONERS                                                                                                      2149
+
+    Another advantage of adding a positioner to a pneumatically actuated control valve is superior
+valve seating (tight shutoff). This benefit is not obvious at first inspection, and so some explanation
+is in order.
+    First, one must understand that mere contact between the plug and seat within a sliding-stem
+valve is not enough to ensure tight shut-off. Rather, the plug must be forcefully pressed down onto
+the seat in order to fully shut off all flow through the valve. Anyone who has ever tightened the
+handle on a leaking hose bib (garden spigot) intuitively understands this principle: a certain amount
+of contact force between the plug and the seat is necessary in order to slightly deform and thereby
+mold those two components to a perfect fluid-tight fit. The technical term for this mechanical
+requirement is seat load.
+    Imagine if you will a diaphragm-actuated, sliding-stem, air-to-open control valve with a bench set
+range of 3 to 15 PSI. At an applied actuator pressure of 3 PSI, the diaphragm generates just enough
+force to exactly overcome the actuator spring’s pre-load force, but not enough force to actually move
+the plug off the seat. In other words, at 3 PSI diaphragm pressure, the plug is touching the seat
+but with little or no force to provide a tight shut-off seal. If this control valve is directly powered by
+an I/P transducer with a 3-15 PSI calibrated range, it means the valve will be barely shut at a 0%
+signal value (3 PSI) rather than tightly shut off. In order to fully force the valve plug against the
+valve seat to achieve a tight seal, all air pressure would have to be vented from the diaphragm to
+ensure no diaphragm force opposing the spring. This is impossible with an I/P having a calibrated
+range of 3-15 PSI.
+    Now imagine that exact same valve equipped with a positioner, taking the 3-15 PSI signal from
+the I/P and using it as a command (setpoint) for valve stem position, applying as much or as little
+pressure to the diaphragm as necessary to achieve the desired stem position. Proper positioner
+calibration is such that the valve stem does not begin to lift until the signal has risen slightly
+above 0%, which means at 0% (4 mA) the positioner will be trying to force the valve to a slightly
+negative stem position. In attempting to achieve this impossible demand, the positioner’s output
+will saturate low, applying no pressure whatsoever to the actuating diaphragm, resulting in full
+spring force applied by the plug against the seat. A comparison of the two scenarios is shown here:
+
+
+
+                            Air-to-open control valve at 0% signal,
+                               positioner versus non-positioner
+ Bench set range = 3 to 15 PSI                            Bench set range = 3 to 15 PSI
+
+
+
+
+ Control                   P = 3 PSI                      Control                        P = 0 PSI
+                                                                                    (positioner output saturated low)
+  valve                                                    valve
+                                        Air supply                                            Air supply
+                            I/P
+                                                                            Positioner         P = 3 PSI
+                                       Control signal
+                                        (I = 4 mA)                                              I/P              Air supply
+
+
+  Minimal seating force                                   Maximum seating force                                  Control signal
+                                                                                                                  (I = 4 mA)

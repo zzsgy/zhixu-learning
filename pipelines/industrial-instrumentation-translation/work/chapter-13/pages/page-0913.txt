@@ -1,0 +1,47 @@
+886                             CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+   If we manipulate each of the y = mx + b equations to solve for x (per unit of span), we may
+express the relationship between the input and output of any linear instrument as a pair of fractions
+with the per unit value serving as the proportional link between input and output:
+
+                          URVin                                      URVout
+                          LRVin            Instrument                LRVout
+             Input                   Input              Output                   Output
+
+
+
+                  Input - LRVin             Per unit of span
+                                                                    Output - LRVout
+                                      = (from 0 to 1 inclusive)
+                                                                =
+                  URVin - LRVin                                     URVout - LRVout
+
+
+    The question remains, how do we apply these equations to our example problem: calculating
+the milliamp value corresponding to a liquid level of 32 inches for this instrument? The answer to
+this question is that we must perform a two-step calculation: first, convert 32 inches into a per unit
+ratio, then convert that per unit ratio into a milliamp value.
+
+   First, the conversion of inches into a per unit ratio, knowing that 32 is the value of y and we
+need to solve for x:
+
+                                             32 = 70x + 15
+
+                                             32 − 15 = 70x
+
+                                              32 − 15
+                                                      =x
+                                                 70
+
+                                  x = 0.2429 per unit    (i.e. 24.29%)
+
+   Next, converting this per unit ratio into a corresponding milliamp value, knowing that y will
+now be the current signal value using m and b constants appropriate for the 4-20 milliamp range:
+
+                                              y = 16x + 4
+
+                                          y = 16(0.2429) + 4
+
+                                             y = 3.886 + 4
+
+                                             y = 7.886 mA

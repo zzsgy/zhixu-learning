@@ -1,0 +1,53 @@
+34.7. COMMON DIAGNOSTIC MISTAKES                                                                        2817
+
+34.7.4     Failing to build and test a new system in stages
+Technicians must sometimes assemble new systems from components. A very common mistake is
+to assemble the system completely before attempting to test it for proper operation. This is almost
+always a grievous mistake.
+    The number of potential mistakes one can make when assembling a brand-new system is quite
+large. Given this large set of potential mistakes, the probability of making multiple mistakes when
+assembling the system is very high. Since diagnosis of a system with multiple faults is always more
+complicated than diagnosing a system with one fault, waiting for the entire system to be assembled
+before checking it invites multi-fault scenarios.
+    To illustrate, consider this pressure-control system, where an electronic pressure transmitter
+sends a 4-20 mA signal to a loop controller, which in turn drives a control valve with another 4-20
+mA signal:
+
+
+
+                            Pressure
+                              gauge                TB1
+                                                     1           Single-loop controller               E.S.
+                                                     2                                                 Black
+                                                                                           H
+                                                     3
+            Pressure                   250 Ω                          Input                            White
+          transmitter                                4                                     N
+                                                     5                                                 Green
+                                                                                           G
+                                                     6                Output
+                        H       L                    7
+
+                                                     8
+
+                                                     9
+
+                                                    10
+
+
+
+
+                                               I/P transducer            H      N      G
+                                                                                               Power supply
+
+                                                                              24 VDC
+                                                         A.S.
+
+
+
+                                                    Air from blower
+
+
+   Imagine building this system, placing each component in the proper location, connecting all
+wires together, and testing it for proper operation. If one were to wait until the entire system were
+assembled before testing, the probability of having to diagnose multiple faults would be great.

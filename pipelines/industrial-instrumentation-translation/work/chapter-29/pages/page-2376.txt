@@ -1,0 +1,42 @@
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                                        2349
+
+    For example, if we were to input a constant DC voltage of +1.7 volts to this circuit with a resistor
+value of 81 kΩ and a capacitor value of 47 µF (i.e. τi = 3.807 seconds), the output voltage would
+ramp at a constant rate of −0.447 volts per second26 . If the output voltage were to begin at −3.0
+volts and be allowed to ramp for exactly 12 seconds at this rate, it would reach a value of −8.359
+volts at the conclusion of that time interval:
+                                                   Z tf
+                                                1
+                                     Vout = −           Vin dt + V0
+                                               RC t0
+                                                          Z 12          
+                                            1
+                     Vout = −                                      1.7 V dt − 3 V
+                                 (81000 Ω)(47 × 10−6 F)        0
+                                                   
+                                               1
+                                Vout = −              (20.4 V · s) − 3 V
+                                            3.807 s
+
+                                             Vout = −5.359 V − 3 V
+
+                                                 Vout = −8.359 V
+    If, after ramping for some amount of time, the input voltage of this integrator circuit is brought
+to zero, the integrating action will cease. The circuit’s output will simply hold at its last value until
+another non-zero input signal voltage appears.
+    Recall that the purpose of integral action in a PID controller is to eliminate offset between process
+variable and setpoint by calculating the error-time product (how far PV deviates from SP, and for
+how long). This circuit will fulfills that function if the input voltage is the error signal, and the
+output voltage contributes to the output signal of the controller.
+
+
+
+
+  26 If this is not apparent, imagine a scenario where the +1.7 volt input existed for precisely one second’s worth of
+
+time. However much the output voltage ramps in that amount of time must therefore be its rate of change in volts per
+second (assuming a linear ramp). Since we know the area accumulated under a constant value of 1.7 (high) over a time
+of 1 second (wide) must be 1.7 volt-seconds, and τi is equal to 3.807 seconds, the integrator circuit’s output voltage
+must ramp 0.447 volts during that interval of time. If the input voltage is positive and we know this is an inverting
+opamp circuit, the direction of the output voltage’s ramping must be negative, thus a ramping rate of −0.447 volts
+per second.

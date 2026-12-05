@@ -1,0 +1,35 @@
+808                                   CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   A ladder program to determine if at least two out of the three sensors detect flame is shown here,
+with the tag names referencing each contact and coil:
+
+
+                    IN_sensor_A    IN_sensor_B                          OUT_burner_lit
+
+
+
+
+                    IN_sensor_B    IN_sensor_C
+
+
+
+
+                    IN_sensor_A    IN_sensor_C
+
+
+
+
+   Series-connected contacts in a Ladder Diagram perform the logical AND function, while parallel
+contacts perform the logical OR function. Thus, this two-out-of-three flame-sensing program could
+be verbally described as:
+
+                 “Burner is lit if either A and B, or either B and C, or either A and C”
+   An alternate way to express this is to use the notation of Boolean algebra, where multiplication
+represents the AND function and addition represents the OR function:
+
+                                      Burner lit = AB + BC + AC
+      Yet another way to represent this logical relationship is to use logic gate symbols:
+
+                           A
+                           B
+                           C

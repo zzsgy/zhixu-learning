@@ -1,0 +1,26 @@
+34.8. HELPFUL “TRICKS” USING A DIGITAL MULTIMETER (DMM)                                           2825
+
+34.8.5     Identifying noise in DC signal paths
+An aggravating source of trouble in analog electronic circuits is the presence of AC “noise” voltage
+superimposed on DC signals. Such “noise” is immediately evident when the signal is displayed
+on an oscilloscope screen, but how many technicians carry a portable oscilloscope with them for
+troubleshooting?
+    A high-quality multimeter exhibiting good discrimination between AC and DC voltage
+measurement is very useful as a qualitative noise-detection instrument. Setting the multimeter
+to read AC voltage, and connecting it to an signal source where pure (unchanging) DC voltage is
+expected, should yield a reading of nearly zero millivolts. If noise is superimposed on this DC signal,
+it will reveal itself as an AC voltage, which your meter will display.
+    Not only is the AC voltage capability of a high-quality (discriminating) multimeter useful in
+detecting the presence of “noise” voltage superimposed on analog DC signals, it may also give clues
+as to the source of the noise. By activating the frequency-measuring function of the multimeter
+while measuring AC voltage (or AC millivoltage), you will be able to track the frequency of the
+noise to see its value and stability.
+    Once on a job I was diagnosing a problem in an analog power control system, where the control
+device was acting strangely. Suspecting that noise on the measurement signal line might be causing
+the problem, I set my Fluke multimeter to measure AC volts, and read a noise voltage of several
+tenths of a volt (superimposed on a DC signal a few volts in magnitude). This told me the noise
+was indeed a significant problem. Pressing the “Hz” button on my multimeter, I measured a noise
+frequency of 360 Hz, which happens to be the “ripple” frequency of a six-pulse (three-phase) AC-
+to-DC rectifier operating on a base frequency of 60 Hz. This told me where the likely source of the
+noise was, which led me to the physical location of the problem (a bad shield on a cable run near
+the rectified power output wiring).

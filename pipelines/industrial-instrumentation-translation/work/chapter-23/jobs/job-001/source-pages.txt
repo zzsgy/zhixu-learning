@@ -1,0 +1,2250 @@
+=== SOURCE_PDF_PAGE 1780 ===
+Chapter 23
+
+
+
+Continuous analytical
+
+measurement
+
+
+
+In the field of industrial instrumentation and process control, the word analyzer generally refers
+
+to an instrument tasked with measuring the concentration of some substance, usually mixed with
+
+other substances. Unlike the other “bulk” measurement devices for sensing such general variables
+
+as pressure, level, temperature, or flow, an analytical device must discriminately detect one specific
+
+substance while ignoring all other substances present in the sample. This single problem accounts for
+
+much of the complexity of analytical instrumentation: how do we achieve a high degree of selectivity
+
+in our measurement?
+
+    Analytical instruments generally achieve selectivity by measuring some property of the substance
+
+of interest unique to that substance alone, or at least unique to it among the possible substances
+
+likely to be found in the process sample. For example, an optically-based analyzer might achieve
+
+selectivity by measuring the intensities of only those particular wavelengths of light absorbed by the
+
+compound of interest, and absorbed by none of the other wavelengths. A “paramagnetic” oxygen gas
+
+analyzer achieves selectivity by exploiting the paramagnetic properties of oxygen gas, since no other
+
+industrial gas is nearly as paramagnetic as oxygen. A pH analyzer achieves hydrogen ion selectivity
+
+by using a specially-prepared glass membrane constructed to pass only hydrogen ions.
+
+    Problems are sure to arise if the measured property of the substance of interest is not as unique
+
+as originally thought. This may occur due to oversight on the part of the person originally choosing
+
+the analyzer technology, or it may occur as a result of changes made to the process chemistry,
+
+whether by intentional modification of the process equipment or by abnormal operating conditions.
+
+For example, a gas that happens to absorb some (or all!) of the same light wavelengths as the
+
+gas of interest will cause false measurements in an optical absorption analyzer. Nitric oxide (NO)
+
+gas is considered an interferent for paramagnetic oxygen analyzers, since this gas is one of the few
+
+gases besides oxygen also exhibiting significant paramagnetism. A pH analyzer immersed in a liquid
+
+solution containing an abundance of sodium ions may fall victim to measurement errors, because
+
+sodium ions also happen to interact with the glass membrane of a pH electrode to generate a voltage.
+
+These are but a few practical examples of analyzer non-selectivity.
+
+    For this reason, the student of analytical instrumentation must always pay close attention to
+
+the underlying principle of measurement for any analyzer technology, looking out for any ways that
+
+
+
+                                                1753
+
+=== SOURCE_PDF_PAGE 1781 ===
+1754                            CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+analyzer may be “fooled” by the presence of some other substance than the one the analyzer was
+
+designed to measure.
+
+
+
+    Some chemical analyzers are known for their unreliability, requiring a variety of conditions to
+
+be just right in order for to operate as designed. Proper conditioning of the sample to be analyzed
+
+(e.g. filtering, heating or cooling, drying) is one of the many points of failure potentially plaguing
+
+analytical instruments, as a typical sample conditioning system is a complex arrangement of tubes,
+
+valves, and instruments in its own right. Analyzers also tend to be expensive, both in their initial and
+
+consumable costs. These and other reasons are why analytical instrument maintenance is considered
+
+an advanced skill. Keeping analyzers in good working order is a challenging technical task for any
+
+technician, and usually requires special training above and beyond the knowledge and skill base
+
+required for general instrument maintenance.
+
+    An interesting historical reference on this point comes from the book Instrumentation and
+
+Control in the German Chemical Industry, written after the end of World War II as British
+
+investigators toured a variety of chemical manufacturing plants in Germany to learn about their
+
+process instrumentation. The instrument head at the I.G. Chemische Werke in the city of Hüls
+
+communicated the following sentiment to the authors of this text regarding the maintenance of
+
+analytical instrumentation by a special department called the Physical Laboratory:
+
+
+
+       [He] considers that the ordinary instrument man is not capable of giving the skilled
+
+       maintenance necessary with this class of instrument. From a maintenance point of
+
+       view he considers them in a different class to flowmeters, pressure gauges, etc. The
+
+       section instrument manager is responsible for the routine day to day maintenance such
+
+       as changing of charts and filling of pens, but special maintenance and calibration is
+
+       carried out in the laboratory or in the plant by skilled men from the physical laboratory.
+
+       In [his] opinion this is the only satisfactory way of maintaining complicated analysis
+
+       instruments as only men who are having continuous experience can carry out the special
+
+       maintenance, repair and calibration. (page 115)
+
+
+
+    Mind you, this was during a time when the state of the art for optical absorption analyzers
+
+required 2 to 3 days of labor to complete a full calibration, but in some very fundamental ways
+
+the challenge of analyzer maintenance remains unaltered. Chemically-selective measurements are
+
+by their very nature more complex than bulk measurements such as pressure, level, temperature,
+
+or flow, and as such they are prone to a greater number and more complex set of faults. If your
+
+career goal is to become as knowledgeable and skillful as possible in the field of industrial process
+
+measurement, analytical instrumentation is your specialty of choice!
+
+=== SOURCE_PDF_PAGE 1782 ===
+23.1. CONDUCTIVITY MEASUREMENT                                                                        1755
+
+
+
+23.1       Conductivity measurement
+
+The electrical conductivity of liquids is an important analytical measurement in many industrial
+
+processes. This measurement is one of the more non-specific types of analytical technologies, because
+
+it does not discriminate between different conductive substances dissolved in the solution. For this
+
+reason, conductivity measurement is found in process applications where the type of conductive
+
+substance is irrelevant (e.g. ultra-pure water treatment for semiconductor “chip” manufacturing,
+
+where any conductive substance dissolved in the water is undesirable), or where the substance of
+
+interest is known to be the only conductive substance present in significant quantity (e.g. controlling
+
+the salinity of a brine solution, where large quantities of salt are added to water).
+
+
+
+    Electrical conductivity in metals is the result of free electrons drifting within a “lattice” of atomic
+
+nuclei comprising the metal object. When a voltage is applied across two points of a metal object,
+
+these free electrons immediately drift toward the positive pole (anode) and away from the negative
+
+pole (cathode).
+
+    Electrical conductivity in liquids is another matter entirely. Here, the charge carriers are ions:
+
+electrically imbalanced atoms or molecules that are free to drift because they are not “locked” into
+
+a lattice structure as is the case with solid substances. The degree of electrical conductivity of any
+
+liquid is therefore dependent on the ion density of the solution (how many ions freely exist per
+
+unit volume of liquid). When a voltage is applied across two points of a liquid solution, negative
+
+ions will drift toward the positive pole (anode) and positive ions will drift toward the negative pole
+
+(cathode). In honor of this directional drifting, negative ions are sometimes called anions (attracted
+
+to the anode), while positive ions are sometimes called cations (attracted to the cathode).
+
+    Electrical conductivity in gases is much the same: ions are the charge carriers. However, with
+
+gases at room temperature, ionic activity is virtually nonexistent. A gas must be superheated into
+
+a plasma state before substantial ions exist which can support an electric current.
+
+=== SOURCE_PDF_PAGE 1783 ===
+1756                                  CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.1.1       Dissociation and ionization in aqueous solutions
+
+Pure water is a very poor conductor of electricity. Some water molecules will “ionize” into unbalanced
+
+halves (instead of H2 O, you will find some negatively charged hydroxyl ions (OH− ) and some
+
+positively charged hydrogen ions1 (H+ ), but the percentage is extremely small at room temperature.
+
+
+
+    Any substance that enhances electrical conductivity when dissolved in water is called an
+
+electrolyte. This enhancement of conductivity occurs due to the molecules of the electrolyte
+
+separating into positive and negative ions, which are then free to serve as electrical charge carriers.
+
+If the electrolyte in question is an ionically-bonded compound2 (table salt is a common example), the
+
+ions forming that compound naturally separate in solution, and this separation is called dissociation.
+
+If the electrolyte in question is a covalently-bonded compound3 (hydrogen chloride is an example),
+
+the separation of those molecules into positive and negative ions is called ionization.
+
+    Both dissociation and ionization refer to the separation of formerly joined atoms upon entering a
+
+solution. The difference between these terms is the type of substance that splits: “dissociation” refers
+
+to the division of ionic compounds (such as table salt), while “ionization” refers to covalent-bonded
+
+(molecular) compounds such as HCl which are not ionic in their pure state.
+
+
+
+    Ionic impurities added to water (such as salts and metals) immediately dissociate and become
+
+available to act as charge carriers. Thus, the measure of a water sample’s electrical conductivity is
+
+a function4 of its ionic impurity concentration. Conductivity is therefore an important analytical
+
+measurement for certain water purity applications, such as the treatment of boiler feedwater, and
+
+the preparation of high-purity water used for semiconductor manufacturing.
+
+    It should be noted that conductivity measurement is a very non-specific form of analytical
+
+measurement. The conductivity of a liquid solution is a gross indication of its ionic content, but it
+
+tells us nothing specific about the type or types of ions present in the solution. Therefore, conductivity
+
+measurement is meaningful only when we have prior knowledge of the particular ionic species present
+
+in the solution (or when the purpose is to eliminate all ions in the solution such as in the case of
+
+ultra-pure water treatment, in which case we do not care about types of ions because our ideal goal
+
+is zero conductivity).
+
+
+
+
+
+
+
+
+
+    1 Truth be told, free hydrogen ions are extremely rare in an aqueous solution. You are far more likely to find them
+
+
+
+bound to normal water molecules to form positive hydronium ions (H3 O+ ). For simplicity’s sake, though, professional
+
+literature often refers to these positive ions as “hydrogen” ions and even represent them symbolically as H+ .
+
+    2 Ionic compounds are formed when oppositely charged atomic ions bind together by mutual attraction. The
+
+
+
+distinguishing characteristic of an ionic compound is that it is a conductor of electricity in its pure, liquid state. That
+
+is, it readily separates into anions and cations all by itself. Even in its solid form, an ionic compound is already
+
+ionized, with its constituent atoms held together by an imbalance of electric charge. Being in a liquid state simply
+
+gives those atoms the physical mobility needed to dissociate.
+
+    3 Covalent compounds are formed when electrically neutral atoms bind together by the mutual sharing of valence
+
+
+
+electrons. Such compounds are not good conductors of electricity in their pure, liquid states.
+
+    4 It should be noted that the relationship between conductivity and electrolyte concentration in a solution is typically
+
+
+
+non-linear. Not only does the electrical conductivity of a solution not follow a set proportion to concentration, but
+
+even the slope of the relationship may change from positive to negative over a wide range of concentrations. This fact
+
+makes conductivity measurement in liquid solutions useful for concentration analysis only over limited ranges.
+
+=== SOURCE_PDF_PAGE 1784 ===
+23.1. CONDUCTIVITY MEASUREMENT                                                                     1757
+
+
+
+23.1.2     Two-electrode conductivity probes
+
+We may measure the electrical conductivity of a liquid solution by passing an electric current through
+
+it. The most primitive form of conductivity sensor (sometimes referred to as a conductivity cell )
+
+consists of two metal electrodes inserted in the solution, connected to a circuit designed to measure
+
+conductance (G), the reciprocal of resistance ( R1 ):
+
+
+
+                                      Voltmeter
+
+                                              V
+
+                                                                                 I
+
+                                                                         G=
+
+                                   Current source                                V
+
+
+
+                                                  I
+
+                                       Distance = d
+
+
+
+
+
+
+
+
+
+                                                                                          kA
+
+                      Sample                                                         G=
+
+                       liquid                                                             d
+
+
+
+                                   Area = A           k = specific conductance
+
+                                                              of liquid
+
+
+
+
+
+
+
+
+
+   A general problem faced with electrical measurements of liquid conductance is that the derived
+
+conductance value (G) does not tell us much about the liquid itself, because that measurement
+
+depends just as much on the geometry of the plates (their area A and separation distance d) as it
+
+does on the ionic activity of the liquid solution. If we are trying to analyze the liquid all by itself,
+
+what we really need is a measurement of specific conductivity (k, or conductance) independent of
+
+plate geometry.
+
+=== SOURCE_PDF_PAGE 1785 ===
+1758                            CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    We face the same essential problem when trying to quantify the resistivity of metal conductors.
+
+If we measure the resistance of a piece of wire in the same manner shown in the previous illustration
+
+measuring liquid conductance, we arrive at a result that is every bit as much dependent on the
+
+length and area of the wire specimen as it is on the resistivity of the metal itself:
+
+
+
+                                           Voltmeter
+
+                                                                                    V
+
+                                                    V                          R=
+
+                                                                                    I
+
+                                        Current source
+
+
+
+                                                          I
+
+                                            Distance = d
+
+
+
+                                          ρ = specific resistance
+
+                                                                                    ρd
+
+                                                 of metal                      R=
+
+                          Sample                                                    A
+
+                           wire
+
+                                                                    Area = A
+
+
+
+    In other words, the calculated value in ohms (from direct voltage and current measurements) for
+
+the resistance of this metal specimen doesn’t tell us much about that type of metal in general, but
+
+rather it tells us the resistance of that particular specimen of wire. In order to calculate the specific
+
+resistance (ρ, or resistivity) of the metal, we must also account for the specimen’s length (d) and
+
+cross-sectional area (A).
+
+
+
+   The mathematical relationship between conductance (G), plate area (A), plate distance (d), and
+
+the actual conductivity of the liquid (k) is expressed in the following formula:
+
+                                                              A
+
+                                                   G=k
+
+                                                              d
+
+Where,
+
+  G = Conductance, in Siemens (S)
+
+  k = Specific conductance (conductivity) of liquid, in Siemens per centimeter (S/cm)
+
+  A = Electrode area (each), in square centimeters (cm2 )
+
+  d = Electrode separation distance, in centimeters (cm)
+
+
+
+   Manipulating this formula to solve for conductivity (k) of the liquid:
+
+                                                     Gd
+
+                                                   k=
+
+                                                     A
+
+   The unit of Siemens per centimeter for liquid conductivity may seem odd at first, but it is
+
+necessary to account for all the units present in the variables of the equation. A simple dimensional
+
+analysis proves this:
+
+                                                       
+
+                                        Gd            S     [S][cm]
+
+                                   k=                     =
+
+                                         A           cm      [cm2 ]
+
+=== SOURCE_PDF_PAGE 1786 ===
+23.1. CONDUCTIVITY MEASUREMENT                                                                                   1759
+
+
+
+   In order to quantity the plate geometry for any particular cell, manufacturers typically express
+
+             d
+
+the fraction A as a single value called the cell constant, symbolized by the Greek letter “theta” (θ)
+
+and expressed in the unit of inverse centimeters (cm−1 ):
+
+                                                          
+
+                                       d                 1             [cm]
+
+                                                             = cm−1 =
+
+                                                                  
+
+                                    θ=
+
+                                       A                cm            [cm2 ]
+
+                                   d
+
+   Substituting θ for the quotient A in the conductivity formula reveals conductivity to be the
+
+simple product of measured conductance (G) and the cell constant:
+
+
+
+                                                        k = Gθ
+
+
+
+Where,
+
+  k = Specific conductivity of liquid, in Siemens per centimeter (S/cm)
+
+  G = Conductance, in Siemens (S)
+
+  θ = Cell constant, in inverse centimeters (cm−1 )
+
+
+
+   The following photograph shows an example of such a direct-contact style of conductivity probe,
+
+consisting of stainless steel electrodes contacting the fluid flowing through a glass tube:
+
+
+
+
+
+
+
+
+
+    Two-electrode conductivity cells are not very practical in real applications, because mineral and
+
+metal ions attracted to the electrodes tend to “foul” the electrodes over time forming solid, insulating
+
+barriers on the electrodes. While this “electroplating” action may be substantially reduced by using
+
+AC instead of DC5 to excite the sensing circuit, it is usually not enough. Over time, the conductive
+
+barriers formed by ions bonded to the electrode surfaces will create calibration errors by making the
+
+instrument “think” the liquid is less conductive than it actually is.
+
+   5 The use of alternating current forces the ions to switch directions of travel many times per second, thus reducing
+
+
+
+the chance they have of bonding to the metal electrodes.
+
+=== SOURCE_PDF_PAGE 1787 ===
+1760                             CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.1.3     Four-electrode conductivity probes
+
+A very old electrical technique known as the Kelvin or four-wire resistance-measuring method
+
+is a practical solution to the problem of electrode fouling faced by two-electrode conductivity
+
+probes. Commonly employed to make precise resistance measurements for scientific experiments
+
+in laboratory conditions, as well as measuring the electrical resistance of strain gauges and other
+
+resistive sensors such as RTDs, the four-wire technique uses four conductors to connect the resistance
+
+under test to the measuring instrument:
+
+
+
+             4-wire ohmmeter
+
+                                                                         clip
+
+                                              4-wire cable
+
+
+
+             I               V                                                  Rspecimen
+
+
+
+                                              (wire resistance)
+
+
+
+                                                                         clip
+
+
+
+                                       Voltmeter indication
+
+                         Rspecimen =
+
+                                         Current source
+
+    Only the outer two conductors carry substantial current. The inner two conductors connecting
+
+the voltmeter to the test specimen carry negligible current (due to the voltmeter’s extremely high
+
+input impedance) and therefore drop negligible voltage along their lengths. Voltage dropped across
+
+the current-carrying (outer) wires is irrelevant, since that voltage drop is never detected by the
+
+voltmeter.
+
+    Since the voltmeter only measures voltage dropped across the specimen (the resistor under test),
+
+and not the test resistance plus wiring resistance, the resulting resistance measurement is much more
+
+accurate than if only two wires were used to connect the test meters to the specimen.
+
+=== SOURCE_PDF_PAGE 1788 ===
+23.1. CONDUCTIVITY MEASUREMENT                                                                                    1761
+
+
+
+   In the case of conductivity measurement, it is not wire resistance that we care to ignore, but
+
+rather the added resistance caused by fouling of the electrodes. By using four electrodes instead of
+
+two, we are able to measure voltage dropped across a length of liquid solution only, and completely
+
+ignore the resistive effects of electrode fouling:
+
+
+
+                                                      Current
+
+                                                      source
+
+
+
+                                                         I
+
+                                                    Voltmeter
+
+                                                          V
+
+
+
+
+
+
+
+
+
+                                                      Sample
+
+                                                       liquid
+
+
+
+
+
+    In the 4-wire conductivity cell, any electrode fouling will merely burden the current source by
+
+causing it to output a greater voltage, but it will not affect the amount of voltage detected by the
+
+two inner electrodes as that electric current passes through the liquid. Any fouling that happens
+
+to occur6 on the two inner electrodes is of no effect to our conductivity measurement because these
+
+inner electrodes carry negligible current. With little or no current through the inner electrodes,
+
+there will be negligible voltage dropped across any resistive coating that happens to form on them,
+
+and thus the voltmeter will still register the true voltage dropped by the liquid solution.
+
+    If the solution’s conductivity is defined as the product of the measured conductance and the cell
+
+constant (k = Gθ), and conductance is defined as the ratio of current to voltage (G = VI ), then
+
+we may determine conductivity from voltage and current measurements by combining these two
+
+equations:
+
+                                                                       I
+
+                                               k = Gθ            G=
+
+                                                                       V
+
+                                                                I
+
+                                        . . . substituting        for G . . .
+
+                                                                V
+
+                                                   I                   Iθ
+
+                                             k=      θ     or     k=
+
+                                                   V                   V
+
+
+
+
+
+
+
+
+
+   6 There will be very little if any fouling on these electrodes anyway because they carry no current, and thus provide
+
+
+
+no reason for ions to migrate toward them.
+
+=== SOURCE_PDF_PAGE 1789 ===
+1762                           CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   Some conductivity instruments employ a second voltmeter to measure the voltage dropped
+
+between the “excitation” electrodes, to indicate electrode fouling:
+
+
+
+                                              Current
+
+                                              source
+
+
+
+
+
+                                                  I
+
+                                          (Second) voltmeter
+
+
+
+                                                 V
+
+                                            Voltmeter
+
+                                                 V
+
+
+
+
+
+
+
+
+
+                                              Sample
+
+                                               liquid
+
+
+
+
+
+     Any form of electrode fouling will cause this secondary voltage measurement to disproportionately
+
+exceed the first, thus providing an indicator that instrument technicians may use for predictive
+
+maintenance (telling them when the probes need cleaning or replacement). Meanwhile, the primary
+
+voltmeter will do its job of accurately measuring liquid conductivity so long as the current source is
+
+still able to output its normal amount of current.
+
+=== SOURCE_PDF_PAGE 1790 ===
+23.1. CONDUCTIVITY MEASUREMENT                                                                                   1763
+
+
+
+23.1.4       Electrodeless conductivity probes
+
+An entirely different design of conductivity cell called electrodeless uses electromagnetic induction
+
+rather than direct electrical contact to detect the conductivity of the liquid solution. This cell design
+
+enjoys the distinct advantage of virtual immunity to fouling7 , since there is no direct electrical contact
+
+between the measurement circuit and the liquid solution. Instead of using two or four electrodes
+
+inserted into the solution for conductivity measurement, this cell uses two toroidal inductors (one to
+
+induce an AC voltage in the liquid solution, and the other to measure the strength of the resulting
+
+current through the solution):
+
+
+
+                                            AC voltage             AC
+
+                                             source             voltmeter
+
+                                                                     V
+
+
+
+
+
+                              Current
+
+
+
+
+
+
+
+
+
+                                                         Magnetic
+
+                                                           flux
+
+
+
+
+
+
+
+
+
+    The basic idea of this instrument is that a primary coil energized by AC power induces an electric
+
+current that passes through the sample liquid. This current, in turn, induces a measurable voltage
+
+in a secondary coil. Since ferromagnetic toroids do an excellent job of containing their own magnetic
+
+fields, there will be negligible mutual inductance between the two wire coils. The only way a voltage
+
+will be induced in the secondary coil is if there is an AC current passing through the center of
+
+that coil, through the liquid itself. If the liquid is non-conductive, the secondary coil will see no
+
+induced voltage at all despite being situated near the energized primary coil. The more conductive
+
+the liquid solution, the more current will pass through the center of both coils (through the liquid),
+
+thus producing a greater induced voltage at the secondary coil. Secondary coil voltage therefore is
+
+directly proportional to liquid conductivity8 .
+
+
+
+
+
+
+
+
+
+    7 Toroidal conductivity sensors may suffer calibration errors if the fouling is so bad that the hole becomes choked
+
+
+
+off with sludge, but this is an extreme condition. These sensors are far more tolerant to fouling than any form of
+
+contact-type (electrode) conductivity cell.
+
+    8 Note that this is opposite the behavior of a direct-contact conductivity cell, which produces less voltage as the
+
+
+
+liquid becomes more conductive.
+
+=== SOURCE_PDF_PAGE 1791 ===
+1764                            CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   The equivalent electrical circuit for a toroidal conductivity probe looks like a pair of transformers,
+
+with the liquid acting as a resistive path for current to connect the two transformers together:
+
+
+
+                                 wire                              wire
+
+                                                  liquid
+
+
+
+              AC voltage                                                       AC
+
+                                                                          V voltmeter
+
+               source
+
+                                                  liquid
+
+                                 wire                              wire
+
+
+
+   Toroidal conductivity cells are preferred over direct-contact conductivity cells whenever possible,
+
+due to their ruggedness and virtual immunity to fouling. However, toroidal cells are not sensitive
+
+enough for conductivity measurement in high-purity applications such as boiler feedwater treatment
+
+and ultra-pure water treatment necessary for pharmaceutical and semiconductor manufacturing. As
+
+always, the manufacturer’s specifications are the best source of information for conductivity cell
+
+applicability in any particular process.
+
+   The following photograph shows a toroidal conductivity probe mounted on a display board at a
+
+trade-show, along with a conductivity transmitter (to both display the conductivity measurement
+
+in millisiemens per centimeter and also transmit the measurement as a 4-20 mA analog signal):
+
+=== SOURCE_PDF_PAGE 1792 ===
+23.2. PH MEASUREMENT                                                                                            1765
+
+
+
+23.2        pH measurement
+
+pH is the measurement of the hydrogen ion activity in a liquid solution. It is one of the most common
+
+forms of analytical measurement in industry, because pH has a great effect on the outcome of many
+
+chemical processes. Food processing, water treatment, pharmaceutical production, steam generation
+
+(thermal power plants), and alcohol manufacturing are just some of the industries making extensive
+
+use of pH measurement (and control). pH is also a significant factor in the corrosion of metal pipes
+
+and vessels carrying aqueous (water-based) solutions, so pH measurement and control is important
+
+in the life-extension of these capital investments.
+
+    In order to understand pH measurement, you must first understand the chemistry of pH. Please
+
+refer to section 3.12 beginning on page 284 for a theoretical introduction to pH.
+
+
+
+23.2.1       Colorimetric pH measurement
+
+One of the simplest ways to measure the pH of a solution is by color. Some chemical compounds
+
+dissolved in an aqueous solution will change color if the pH value of that solution falls within a
+
+certain range. Litmus paper is a common laboratory application of this principle, where a color-
+
+changing chemical substance infused on a paper strip changes color when dipped in the solution.
+
+Comparing the final color of the litmus paper to a reference chart yields an approximate pH value
+
+for the solution.
+
+    A natural example of this phenomenon is well-know to flower gardeners, who recognize that
+
+hydrangea blossoms change color with the pH value of the soil. In essence, these plants act as
+
+organic litmus indicators9 . This hydrangea plant indicates acidic soil by the violet color of its
+
+blossoms:
+
+
+
+
+
+
+
+
+
+   9 Truth be told, the color of a hydrangea blossom is only indirectly determined by soil pH. Soil pH affects the
+
+
+
+plant’s uptake of aluminum, which is the direct cause of color change. Interestingly, the pH-color relationship of a
+
+hydrangea plant is exactly opposite that of common laboratory litmus paper: red litmus paper indicates an acidic
+
+solution while blue litmus paper indicates an alkaline solution; whereas red hydrangea blossoms indicate alkaline soil
+
+while blue (or violet) hydrangea blossoms indicate acidic soil.
+
+=== SOURCE_PDF_PAGE 1793 ===
+1766                                CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    Another example of a natural colorimetric pH indicator is red cabbage. If some red cabbage is
+
+chopped and cooked, the juices released by the cabbage10 will be sensitive to pH. This makes a very
+
+easy demonstration for the home kitchen. In these two photographs, you see how liquid may be
+
+collected from the cabbage in a steaming pot, and then transferred to three glasses for testing:
+
+
+
+
+
+
+
+
+
+    Adding vinegar (acid) to one glass, baking soda (caustic/base/alkaline) to another glass, and
+
+leaving the third glass unaltered (as an experimental “control”), we see striking differences in the
+
+color of each solution. Vinegar turns the cabbage juice red, while baking soda turns it dark green,
+
+compared to its original purple color:
+
+
+
+
+
+
+
+
+
+   In fact, you may make your own crude form of litmus paper by soaking paper strips with red
+
+cabbage juice!
+
+ 10 Flavin, classified as an anthocyanin, is the pigment in red cabbage responsible for the pH-indicating behavior.
+
+
+
+This same pigment also changes color according to soil pH while the cabbage plant is growing, much like a hydrangea.
+
+Unlike hydrangeas, the coloring of a red cabbage is more akin to litmus paper, with red indicating acidic soil.
+
+=== SOURCE_PDF_PAGE 1794 ===
+23.2. PH MEASUREMENT                                                                                             1767
+
+
+
+23.2.2       Potentiometric pH measurement
+
+Color-change is a common pH test method used for manual laboratory analyses, but it is not well-
+
+suited to continuous process measurement. By far the most common pH measurement method in
+
+use is electrochemical : special pH-sensitive electrodes inserted into an aqueous solution will generate
+
+a voltage dependent upon the pH value of that solution.
+
+    Like all other potentiometric (voltage-based) analytical measurements, electrochemical pH
+
+measurement is based on the Nernst equation, which describes the electrical potential created by
+
+ions migrating through a permeable membrane. The “textbook example” of this is a device called
+
+a concentration cell, where two halves of an electrochemical cell are filled with solutions having
+
+different concentrations of ions (i.e. different molarities):
+
+
+
+                       Nernst equation
+
+                                                                                      Voltmeter
+
+                              RT         C1
+
+                      V=         ln
+
+                              nF         C2
+
+                                                                           Ion-permeable
+
+                                                                             membrane
+
+
+
+
+
+
+
+
+
+                        Concentration cell
+
+
+
+
+
+
+
+
+
+                                                         Strong concentration     Weak concentration
+
+                                                               of ions                 of ions
+
+
+
+                                                                           C 1 > C2
+
+
+
+Where,
+
+  V = Voltage produced across membrane due to ion exchange (volts)
+
+  R = Universal gas constant (8.315 J/mol·K)
+
+  T = Absolute temperature (Kelvin)
+
+  n = Number of electrons transferred per ion exchanged (unitless)
+
+  F = Faraday constant, in coulombs per mole (96485 C/mol e− )
+
+  C1 = Concentration of ion in measured solution (moles per liter of solution, M )
+
+  C2 = Concentration of ion in reference solution (moles per liter of solution, M )
+
+
+
+    As ions naturally migrate through this membrane in an attempt11 to equalize the two
+
+  11 Of course, ions possess no agency and therefore cannot literally “attempt” anything. What is happening here is
+
+
+
+the normal process of diffusion whereby the random motions of individual molecules tends to evenly distribute those
+
+molecules throughout a space. If a membrane divides two solutions of differing ionic concentration, ions from the
+
+more concentrated region will, over time, migrate to the region of lower concentration until the two concentrations are
+
+=== SOURCE_PDF_PAGE 1795 ===
+1768                                 CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+concentrations, a voltage corresponding to the difference in ion concentrations between the two
+
+cell halves will develop between the two electrodes. The greater the difference in concentrations
+
+between the two sides, the greater the voltage produced by the cell. The Nernst voltage may be
+
+used to infer the concentration of a specific type of ion if the membrane is selectively permeable to
+
+that one type of ion.
+
+    We may write the Nernst equation using either natural logarithms (ln) or common logarithms
+
+(log). Either form of the Nernst equation works to predict the voltage generated by a concentration
+
+cell. The typical form applied to pH measurement calculations is the common log version, which
+
+makes more intuitive sense since pH is defined as the common logarithm of hydrogen ion activity:
+
+                                                                       
+
+                            RT      C1                      2.303RT      C1
+
+                       V =      ln                    V =           log
+
+                            nF      C2                         nF        C2
+
+    Both forms of the Nernst equation predict a greater voltage developed across the thickness of a
+
+membrane as the concentrations on either side of the membrane differ to a greater degree. If the
+
+ionic concentration on both sides of the membrane are equal, no Nernst potential will develop12 .
+
+
+
+
+
+
+
+
+
+equal to each other. Truth be told, ions are continually migrating in both directions through the porous membrane
+
+at all times, but the rate of migration from the high concentration to the low concentration solutions is greater than
+
+the other direction simply because there are more ions present to migrate that way. After the two solutions have
+
+become equal in ionic concentration, the random migration still proceeds in both directions, but now the rates in
+
+either direction are equal and therefore there is zero net migration.
+
+  12 This is apparent from a mathematical perspective by examination of the Nernst equation: if the concentrations
+
+
+
+are equal (i.e. C1 = C2 ), then the ratio of C C2
+
+                                                 1
+
+                                                    will be equal to 1. Since the logarithm of 1 is zero, this predicts
+
+zero voltage generated across the membrane. From a chemical perspective, this corresponds to the condition where
+
+random ion migration through the porous membrane is equal in both directions. In this condition, the Nernst
+
+potentials generated by the randomly-migrating ions are equal in magnitude and opposite in direction (polarity), and
+
+therefore the membrane generates zero overall voltage.
+
+=== SOURCE_PDF_PAGE 1796 ===
+23.2. PH MEASUREMENT                                                                            1769
+
+
+
+    In the case of pH measurement, the Nernst equation describes the amount of electrical voltage
+
+developed across a special glass membrane due to hydrogen ion exchange between the process liquid
+
+solution and a buffer solution inside the bulb formulated to maintain a constant pH value of 7.0 pH.
+
+Special pH-measurement electrodes are manufactured with a closed end made of this glass, a small
+
+quantity of buffer solution contained within the glass bulb:
+
+
+
+                            wire connection point
+
+
+
+
+
+
+
+
+
+           Measurement
+
+            electrode                                               glass body
+
+
+
+
+
+
+
+                                    seal
+
+
+
+
+
+                                                silver
+
+                                                 wire
+
+
+
+                                                            + -
+
+                            - +                              + -
+
+                                                             + -
+
+          Bulb filled with           silver chloride
+
+         potassium chloride                tip           + -
+
+          "buffer" solution   +                        +
+
+              (7.0 pH)      -   +                    +    -
+
+                                                                   Very thin glass bulb,
+
+                              -     + + + + + -                    permeable to H+ ions
+
+                                  -
+
+                                        - - - -
+
+                               Voltage produced
+
+                              across thickness of
+
+                               glass membrane
+
+
+
+   Any concentration of hydrogen ions in the process solution differing from the hydrogen ion
+
+concentration in the buffer solution ([H+ ] = 1 × 10−7 M ) will cause a voltage to develop across the
+
+=== SOURCE_PDF_PAGE 1797 ===
+1770                                CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+thickness of the glass. Thus, a standard pH measurement electrode produces no potential when the
+
+process solution’s pH value is exactly 7.0 pH (i.e. when the process solution has the same hydrogen
+
+ion activity as the buffer solution within the bulb).
+
+    Given the knowledge that the measurement bulb is filled with a buffer solution having a pH
+
+value of 7, we may conclude that one of the concentrations for the glass membrane will always have
+
+a value of 1 × 10−7 M . We may manipulate the Nernst equation to reflect this knowledge, and to
+
+express the potential developed in terms of the pH of both solutions, since we know pH is defined
+
+the negative logarithm of hydrogen ion molarity:
+
+                                                           
+
+                                            2.303RT        C1
+
+                                       V =            log
+
+                                               nF          C2
+
+                                              2.303RT
+
+                                        V =           (log C1 − log C2 )
+
+                                                 nF
+
+
+
+                                       If we know that pH = − log[H+ ]
+
+
+
+                                              2.303RT
+
+                                       V =            (−pH1 − (−pH2 ))
+
+                                                 nF
+
+                                                 2.303RT
+
+                                          V =            (pH2 − pH1 )
+
+                                                    nF
+
+                                         2.303RT
+
+                                            V =    (7 − pH1 )
+
+                                            nF
+
+    Thus, the Nernst voltage produced by a glass pH electrode is directly proportional to the
+
+difference in pH value between the measured solution (pH1 ) and the probe’s internal 7.0 pH buffer.
+
+
+
+   The glass used to manufacture this electrode is no ordinary glass. Rather, it is specially
+
+manufactured to be selectively permeable to hydrogen ions13 . If it were not for this fact, the electrode
+
+might generate voltage as it contacted any number of different ions in the solution. This would make
+
+the electrode non-specific, and therefore useless for pH measurement.
+
+   Manufacturing processes for pH-sensitive glass are highly guarded trade secrets. There seems to
+
+be something of an art to the manufacture of an accurate, reliable, and long-lived pH electrode. A
+
+variety of different measurement electrode designs exist for different process applications, including
+
+high pressure and high temperature services.
+
+
+
+
+
+
+
+
+
+  13 It is a proven fact that sodium ions in relatively high concentration (compared to hydrogen ions) will also cause
+
+
+
+a Nernst potential across the glass of a pH electrode, as will certain other ion species such as potassium, lithium,
+
+and silver. This effect is commonly referred to as sodium error, and it is usually only seen at high pH values where
+
+the hydrogen ion concentration is extremely low. Like any other analytical technology, pH measurement is subject to
+
+“interference” from species unrelated to the substance of interest.
+
+=== SOURCE_PDF_PAGE 1798 ===
+23.2. PH MEASUREMENT                                                                              1771
+
+
+
+    Actually measuring the voltage developed across the thickness of the glass electrode wall, however,
+
+presents a bit of a problem: while we have a convenient electrical connection to the solution inside
+
+the glass bulb, we do not have any place to connect the other terminal of a sensitive voltmeter to
+
+the solution outside the bulb14 . In order to establish a complete circuit from the glass membrane
+
+to the voltmeter, we must create a zero-potential electrical junction with the process solution. To
+
+do this, we use another special electrode called a reference electrode immersed in the same liquid
+
+solution as the measurement electrode:
+
+
+
+
+
+                              wire connection point
+
+
+
+
+
+
+
+
+
+              Reference
+
+              electrode                                                Glass or plastic body
+
+
+
+
+
+
+
+                                       Seal
+
+
+
+                                                    silver
+
+                                                    wire
+
+
+
+
+
+
+
+
+
+           Filled with
+
+        potassium chloride                 silver chloride
+
+        "buffer" solution                        tip
+
+
+
+
+
+
+
+
+
+                                                         Porous junction
+
+
+
+ 14 Remember that voltage is always measured between two points!
+
+=== SOURCE_PDF_PAGE 1799 ===
+1772                          CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   Together, the measurement and reference electrodes provide a voltage-generating element
+
+sensitive to the pH value of whatever solution they are submerged in:
+
+
+
+                                            pH        (Voltmeter)
+
+                                           meter
+
+
+
+
+
+
+
+                          Measurement                   Reference
+
+                            electrode                   electrode
+
+
+
+
+
+
+
+
+
+                                           Solution
+
+
+
+    The most common configuration for modern pH probe sets is what is called a combination
+
+electrode, which combines both the glass measurement electrode and the porous reference electrode
+
+in a single unit. This photograph shows a typical industrial combination pH electrode:
+
+
+
+
+
+
+
+
+
+   The red-colored plastic cap on the right-hand end of this combination electrode covers and
+
+=== SOURCE_PDF_PAGE 1800 ===
+23.2. PH MEASUREMENT                                                                           1773
+
+
+
+protects a gold-plated coaxial electrical connector, to which the voltage-sensitive pH indicator (or
+
+transmitter) attaches.
+
+   Another model of pH probe appears in the next photograph. Here, there is no protective plastic
+
+cap covering the probe connector, allowing a view of the gold-plated connector bars:
+
+=== SOURCE_PDF_PAGE 1801 ===
+1774                            CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   A close-up photograph of the probe tip reveals the glass measurement bulb, a weep hole for
+
+process liquid to enter the reference electrode assembly (internal to the white plastic probe body),
+
+and a metal solution ground electrode:
+
+
+
+
+
+
+
+
+
+    It is extremely important to always keep the glass electrode wet. Its proper operation depends
+
+on complete hydration of the glass, which allows hydrogen ions to penetrate the glass and develop
+
+the Nernst potential. The probes shown in these photographs are shown in a dry state only because
+
+they have already exhausted their useful lives and cannot be damaged any further by dehydration.
+
+    The process of hydration – so essential to the working of the glass electrode – is also a mechanism
+
+of wear for pH probes. Layers of glass “slough” off over time when continuously hydrated, which
+
+means that glass pH electrodes have a limited life whether they are being used to measure the pH
+
+of a process solution (continuously wet) or if they are being stored on a shelf (maintained in a wet
+
+state by a small quantity of potassium hydroxide held close to the glass probe by a liquid-tight cap).
+
+It is therefore impossible to extend the shelf life of a glass pH electrode indefinitely.
+
+=== SOURCE_PDF_PAGE 1802 ===
+23.2. PH MEASUREMENT                                                                         1775
+
+
+
+    A common installation for industrial pH probe assemblies is to simply dip them into an open
+
+vessel containing the solution of interest. This arrangement is very common in water treatment
+
+applications, where the water mostly flows in open vessels by gravity at the treatment facility. A
+
+photograph showing a pH measurement system for the “outfall” flow of water from an industrial
+
+facility appears here:
+
+=== SOURCE_PDF_PAGE 1803 ===
+1776                            CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    Water flowing from the discharge pipe of the facility enters an open-top stainless steel tank where
+
+the pH probe hangs from a bracket. An overflow pipe maintains a maximum water level in the tank
+
+as water continuously enters it from the discharge pipe. The probe assembly may be easily removed
+
+for maintenance:
+
+=== SOURCE_PDF_PAGE 1804 ===
+23.2. PH MEASUREMENT                                                                            1777
+
+
+
+   An alternative design for industrial pH probes is the insertion style, designed to install in
+
+a pressurized pipe. Insertion probes are designed to be removed while the process line remains
+
+pressurized, to facilitate maintenance without interrupting continuous operation:
+
+
+
+
+
+
+
+
+
+     The probe assembly inserts into the process line through the open bore of a 90o turn ball valve.
+
+The left-hand photograph (above) shows the retaining nut loosened, allowing the probe to slide up
+
+and out of the pipe. The right-hand photograph shows the ball valve shut to block process liquid
+
+pressure from escaping, while the technician unlatches the clamps securing the probe to the pipe
+
+fitting.
+
+=== SOURCE_PDF_PAGE 1805 ===
+1778                        CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    Once the clamp is unlatched, the probe assembly may be completely detached from the pipe,
+
+allowing cleaning, inspection, calibration, repair, and/or replacement:
+
+=== SOURCE_PDF_PAGE 1806 ===
+23.2. PH MEASUREMENT                                                                                           1779
+
+
+
+    The voltage produced by the measurement electrode (glass membrane) is quite modest. A
+
+calculation for voltage produced by a measurement electrode immersed in a 6.0 pH solution shows
+
+this. First, we must calculate hydrogen ion concentration (activity) for a 6.0 pH solution, based on
+
+the definition of pH being the negative logarithm of hydrogen ion molarity:
+
+
+
+                                                  pH = − log[H+ ]
+
+
+
+
+
+                                                  6.0 = − log[H+ ]
+
+
+
+
+
+                                                  −6.0 = log[H+ ]
+
+
+
+                                                                   +
+
+                                               10−6.0 = 10log[H ]
+
+
+
+
+
+                                                  10−6.0 = [H+ ]
+
+
+
+
+
+                                               [H+ ] = 1 × 10−6 M
+
+    This tells us the concentration of hydrogen ions in the 6.0 pH solution15 . We know that the buffer
+
+solution inside the glass measurement bulb has a stable value of 7.0 pH (hydrogen ion concentration
+
+of 1 × 10−7 M , or 0.0000001 moles per liter), so all we need to do now is insert these values into the
+
+Nernst equation to see how much voltage the glass electrode should generate. Assuming a solution
+
+temperature of 25 o C (298.15 K), and knowing that n in the Nernst equation will be equal to 1
+
+(since each hydrogen ion has a single-value electrical charge):
+
+                                                            
+
+                                             2.303RT         C1
+
+                                        V =            log
+
+                                                nF           C2
+
+
+
+                                                               1 × 10−6 M
+
+                                                                          
+
+                                 (2.303)(8.315)(298.15)
+
+                            V =                          log
+
+                                        (1)(96485)             1 × 10−7 M
+
+
+
+                                     V = (59.17 mV)(log 10) = 59.17 mV
+
+    We get the same result using our modified version of the Nernst equation:
+
+
+
+                                                  2.303RT
+
+                                            V =           (7 − pH1 )
+
+                                                     nF
+
+
+
+                                            (2.303)(8.315)(298.15)
+
+                                      V =                          (7 − 6)
+
+                                                  (1)(96485)
+
+
+
+                                       V = (59.17 mV)(1) = 59.17 mV
+
+  15 Hydrogen ion concentration being practically the same as hydrogen ion activity for dilute solutions. In highly
+
+
+
+concentrated solutions, hydrogen ion concentration may exceed hydrogen ion activity because the ions may begin to
+
+interact with each other and with other ion species rather than act as independent entities. The ratio of activity to
+
+concentration is called the activity coefficient of the ion in that solution.
+
+=== SOURCE_PDF_PAGE 1807 ===
+1780                                  CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    If the measured solution had a value of 7.0 pH instead of 6.0 pH, there would be no voltage
+
+generated across the glass membrane since the two solutions’ hydrogen ion activities would be equal.
+
+Having a solution with one decade (ten times more: exactly one “order of magnitude”) greater
+
+hydrogen ions activity than the internal buffer solution produces 59.17 millivolts at 25 degrees
+
+Celsius. If the pH were to drop to 5.0 (two units away from 7.0 instead of one unit), the output
+
+voltage would be double: 118.3 millivolts. If the solution’s pH value were more alkaline than the
+
+internal buffer (for example, 8.0 pH), the voltage generated at the glass bulb would be the opposite
+
+polarity (e.g. 8.0 pH = −59.17 mV ; 9.0 pH = −118.3 mV, etc.).
+
+    The following table shows the relationship between hydrogen ion activity, pH value, and probe
+
+voltage16 :
+
+
+
+
+
+                Hydrogen ion activity                       pH value          Probe voltage (at 25 o C)
+
+                 1 × 10−3 M = 0.001 M                         3.0 pH                 236.7 mV
+
+                 1 × 10−4 M = 0.0001 M                        4.0 pH                 177.5 mV
+
+                1 × 10−5 M = 0.00001 M                        5.0 pH                 118.3 mV
+
+               1 × 10−6 M = 0.000001 M                        6.0 pH                 59.17 mV
+
+              1 × 10−7 M = 0.0000001 M                        7.0 pH                   0 mV
+
+              1 × 10−8 M = 0.00000001 M                       8.0 pH                −59.17 mV
+
+             1 × 10−9 M = 0.000000001 M                       9.0 pH                −118.3 mV
+
+            1 × 10−10 M = 0.0000000001 M                     10.0 pH                −177.5 mV
+
+           1 × 10−11 M = 0.00000000001 M                     11.0 pH                −236.7 mV
+
+
+
+    This numerical progression is reminiscent of the Richter scale used to measure earthquake
+
+magnitudes, where each ten-fold (decade) multiplication of power is represented by one more
+
+increment on the scale (e.g. a 6.0 Richter earthquake is ten times more powerful than a 5.0 Richter
+
+earthquake). The logarithmic nature of the Nernst equation means that pH probes – and in fact
+
+all potentiometric sensors based on the same dynamic of voltage produced by ion exchange across a
+
+membrane – have astounding rangeability: they are capable of representing a wide range of conditions
+
+with a modest signal voltage span.
+
+    Of course, the disadvantage of high rangeability is the potential for large pH measurement errors
+
+if the voltage detection within the pH instrument is even just a little bit inaccurate. The problem is
+
+made even worse by the fact that the voltage measurement circuit has an extremely high impedance
+
+due to the presence of the glass membrane17 . The pH instrument measuring the voltage produced by
+
+a pH probe assembly must have an input impedance that is orders of magnitude greater yet, or else
+
+the probe’s voltage signal will become “loaded down” by the voltmeter and not register accurately.
+
+
+
+
+
+
+
+
+
+  16 The mathematical sign of probe voltage is arbitrary. It depends entirely on whether we consider the reference
+
+
+
+(buffer) solution’s hydrogen ion activity to be C1 or C2 in the equation. Which ever way we choose to calculate this
+
+voltage, though, the polarity will be opposite for acidic pH values as compared to alkaline pH values
+
+  17 Glass is a very good insulator of electricity. With a thin layer of glass being an essential part of the sensor circuit,
+
+
+
+the typical impedance of that circuit will lie in the range of hundreds of mega-ohms!
+
+=== SOURCE_PDF_PAGE 1808 ===
+23.2. PH MEASUREMENT                                                                                              1781
+
+
+
+    Fortunately, modern operational amplifier circuits with field-effect transistor input stages are
+
+sufficient for this task18 :
+
+
+
+                   Equivalent electrical circuit of a pH probe and instrument
+
+
+
+             pH probe assembly
+
+                             Rglass                      Cable                      pH instrument
+
+
+
+                          250 MΩ
+
+                                                                                                       +
+
+              VpH     +                                                            Rinput          V
+
+                      −
+
+                             Rref                                                 1012 Ω               -
+
+
+
+                             1 kΩ
+
+
+
+                      The voltage sensed by the pH instrument very nearly
+
+                           equals VpH because (Rglass + Rref) << Rinput
+
+
+
+    Even if we use a high-input-impedance pH instrument to sense the voltage output by the pH
+
+probe assembly, we may still encounter a problem created by the impedance of the glass electrode: an
+
+RC time constant created by the parasitic capacitance of the probe cable connecting the electrodes
+
+to the sensing instrument. The glass electrode’s enormous resistance value, combined with even a
+
+small amount of natural capacitance along the length of the cable, translates into a significant time
+
+delay imposed on the pH voltage signal. The longer this cable is, the worse this time delay becomes
+
+due to increased capacitance:
+
+
+
+             pH probe assembly
+
+                             Rglass                      Cable                      pH instrument
+
+
+
+                          250 MΩ
+
+                                                                                                       +
+
+              VpH     +                                                            Rinput          V
+
+                      −
+
+                             Rref                       Cparasitic                1012 Ω               -
+
+
+
+                             1 kΩ
+
+
+
+
+
+
+
+
+
+  18 Operational amplifier circuits with field-effect transistor inputs may easily achieve input impedances in the tera-
+
+
+
+ohm range (1 × 1012 Ω).
+
+=== SOURCE_PDF_PAGE 1809 ===
+1782                           CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    This time constant value may be significant if the cable is long and/or the probe resistance is
+
+abnormally large. Assuming a combined (measurement and reference) electrode resistance of 700
+
+MΩ and a 30 foot length of RG-58U coaxial cable (at 28.5 pF capacitance per foot), the time constant
+
+will be:
+
+
+
+                                              τ = RC
+
+
+
+
+
+                           τ = (700 × 106 Ω) (28.5 × 10−12 F/ft)(30 ft)
+
+                                                                       
+
+
+
+
+
+                                  τ = (700 × 106 Ω)(8.55 × 10−10 F)
+
+
+
+
+
+                                         τ = 0.599 seconds
+
+    Considering the simple approximation of 5 time constants being the time necessary for a first-
+
+order system such as this to achieve within 1% of its final value after a step-change, this means
+
+a sudden change in voltage at the pH probe caused by a sudden change in pH will not be fully
+
+registered by the pH instrument until almost 3 seconds after the event has passed!
+
+    It may seem impossible for a cable with capacitance measured in picofarads to generate a time
+
+constant easily within the range of human perception, but it is indeed reasonable when you consider
+
+the exceptionally large resistance value of a glass pH measurement electrode. For this reason, and
+
+also for the purpose of limiting the reception of external electrical “noise,” it is best to keep the
+
+cable length between pH probe and instrument as short as possible.
+
+    When short cable lengths are simply not practical, a preamplifier module may be connected
+
+between the pH probe assembly and the pH instrument. Such a device is essentially a unity-gain
+
+(gain = 1) amplifier designed to “repeat” the weak voltage output of the pH probe assembly in a
+
+much stronger (i.e. lower output impedance) form so the effects of cable capacitance will not be
+
+as severe. A unity-gain operational amplifier “voltage buffer” circuit illustrates the concept of a
+
+preamplifier, with a typical output impedance in the hundreds (rather than millions) of ohms:
+
+
+
+
+
+                               +V
+
+                                              RC time constant is much less
+
+ pH probe assembly                           with preamp’s Zout of only 100 Ω
+
+
+
+               Rglass         −                          Cable                  pH instrument
+
+
+
+             250 MΩ           +    Preamp                                                        +
+
+   VpH   +                         (Zout = 102 Ω)                              Rinput        V
+
+         −
+
+               Rref                                      Cparasitic           1012 Ω             -
+
+
+
+              1 kΩ
+
+=== SOURCE_PDF_PAGE 1810 ===
+23.2. PH MEASUREMENT                                                                               1783
+
+
+
+   A preamplifier module appears in this next photograph:
+
+
+
+
+
+
+
+
+
+    The preamplifier does not boost the probes’ voltage output at all, nor does it eliminate the cable’s
+
+capacitance. Rather, the preamplified serves to decrease the impedance (the Thévenin equivalent
+
+resistance) of the probes by providing a low-resistance (relatively high-current capacity) voltage
+
+output to drive the cable and pH instrument. By providing a voltage gain of 1, and a very large
+
+current gain, the preamplifier practically eliminates RC time constant problems caused by cable
+
+capacitance, and also helps reduce the effect of induced electrical noise. As a consequence, the
+
+practical cable length limit is extended by orders of magnitude.
+
+=== SOURCE_PDF_PAGE 1811 ===
+1784                            CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    Some pH probe assemblies have built-in preamplifier circuits to boost the current-sourcing ability
+
+of the probe, rather than relying on a separate preamplifier module connected between the probe
+
+and pH instrument. Preamplified pH probes have multi-conductor cables with extra wires used to
+
+conduct DC power from the pH transmitter to the pH probe to power the preamplifier:
+
+
+
+                                                                           DC power to probe
+
+                                                                           Nernst potential to pH instrument
+
+                                                                           RTD signal to pH instrument
+
+
+
+
+
+
+
+
+
+               pH probe assembly
+
+            with built-in preamplifier
+
+                                                    Pre-
+
+                                                    amp
+
+
+
+
+
+
+
+
+
+                                                            RTD
+
+
+
+
+
+
+
+                                                     Reference electrode
+
+                                Glass measurement
+
+                                     electrode
+
+
+
+
+
+
+
+
+
+    A feature seen in the above amplified probe is an RTD sensor for detecting the temperature
+
+of the liquid process solution. This is important because the Nernst equation contains a term for
+
+membrane temperature, which means the Nernst potential depends just as much on temperature
+
+as it does on ionic concentration. The calculations we performed earlier predicting the amount of
+
+voltage produced by different solution pH values all assumed the same temperature: 25 degrees
+
+Celsius (298.15 Kelvin). If the solution is not at room temperature, however, the voltage output by
+
+the pH probe will not be 59.17 millivolts per pH unit. For example, if a glass measurement electrode
+
+is immersed in a solution having a pH value of 6.0 pH at 70 degrees Celsius (343.15 Kelvin), the
+
+voltage generated by that glass membrane will be 68.11 mV rather than 59.17 mV as it would be
+
+at 25 degrees Celsius. That is to say, the slope of the pH-to-voltage function will be 68.11 millivolts
+
+per pH unit rather than 59.17 millivolts per pH unit as it was at room temperature.
+
+    The portion of the Nernst equation to the left of the logarithm function defines this slope value:
+
+                                                       
+
+                                        2.303RT         C1     2.303RT
+
+                    Nernst potential =            log       =            (7 − pH1 )
+
+                                           nF           C2        nF
+
+                                                  2.303RT
+
+                                              Slope =
+
+                                                     nF
+
+    Recall that R and F are fundamental constants, and n is fixed at a value of 1 for pH measurement
+
+(since there is exactly one electron exchanged for every H+ ion migrating through the membrane).
+
+This leaves temperature (T ) as the only variable capable of influencing the theoretical slope of the
+
+function.
+
+=== SOURCE_PDF_PAGE 1812 ===
+23.2. PH MEASUREMENT                                                                                       1785
+
+
+
+    In order for a pH instrument to accurately infer a solution’s pH value from the voltage generated
+
+by a glass electrode, it must “know” the expected slope of the Nernst equation. Since the only
+
+variable in the Nernst equation besides the two ion concentration values (C1 and C2 ) is temperature
+
+(T ), a simple temperature measurement will provide the pH instrument the information it needs
+
+to function accurately. For this reason, many pH instruments are equipped with RTD inputs for
+
+solution temperature sensing, and many pH probe assemblies have built-in RTD temperature sensors
+
+ready to sense solution temperature.
+
+
+
+    While the theoretical slope for a pH instrument depends on no variable but temperature, the
+
+actual slope also depends on the condition of the measurement electrode. For this reason, pH
+
+instruments need to be calibrated for the probes they connect to.
+
+    A pH instrument is generally calibrated by performing a two-point test using buffer solutions as
+
+the pH calibration standard. A buffer solution is a specially formulated solution that maintains a
+
+stable pH value even under conditions of slight contamination. For more information on pH buffer
+
+solutions, see section 18.10.5 beginning on page 1306. The pH probe assembly is inserted into a
+
+cup containing a buffer solution of known pH value, then the pH instrument is calibrated to that
+
+pH value19 . After establishing the first calibration point, the pH probe is removed from the buffer,
+
+rinsed, then placed into another cup containing a second buffer with a different pH value. After
+
+another stabilization period, the pH instrument is calibrated to this second pH value.
+
+
+
+
+
+
+
+
+
+  19 With all modern pH instruments being digital in design, this calibration process usually entails pressing a
+
+
+
+pushbutton on the faceplate of the instrument to “tell” it when the probe has stabilized in the buffer solution.
+
+Clean and healthy pH probes typically stabilize to the buffer solution’s pH value within 30 seconds of immersion.

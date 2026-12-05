@@ -1,0 +1,1713 @@
+=== SOURCE_PDF_PAGE 2628 ===
+Chapter 32
+
+
+
+Process safety and instrumentation
+
+
+
+This chapter discusses instrumentation issues related to industrial process safety. Instrumentation
+
+safety may be broadly divided into two categories: how instruments themselves may pose a safety
+
+hazard (electrical signals possibly igniting hazardous atmospheres), and how instruments and control
+
+systems may be configured to detect unsafe process conditions and automatically shut an unsafe
+
+process down.
+
+    In either case, the intent of this chapter is to help define and teach how to mitigate hazards
+
+encountered in certain instrumented processes. I purposely use the word “mitigate” rather than
+
+“eliminate” because the complete elimination of all risk is an impossibility. Despite our best efforts
+
+and intentions, no one can absolutely eliminate all dangers from industrial processes1 . What we can
+
+do, though, is significantly reduce those risks to the point they begin to approach the low level of
+
+“background” risks we all face in daily life, and that is no small achievement.
+
+
+
+    An important philosophy to follow in the safe design is something called defense-in-depth. This is
+
+the principle of using multiple layers2 of protection, in case one or more of those layers fail. Applying
+
+defense-in-depth to process design means regarding each and every safety tool and technique as part
+
+of a multi-faceted strategy, rather than as a set of mutually-exclusive alternatives.
+
+    To give a brief example of defense-in-depth applied to overpressure protection in a fluid
+
+processing system, that system might defend against excessive fluid pressure using all of the following
+
+techniques:
+
+    • A pressure-control system with an operator-adjusted setpoint
+
+    • High-pressure alarms to force operator attention
+
+    • A safety shutdown system triggered by abnormally high pressure
+
+    • Temperature control systems (both regulatory and safety shutdown) to prevent excessive
+
+      temperature from helping to create excessive fluid pressure
+
+   1 For that matter, it is impossible to eliminate all danger from life in general. Every thing you do (or don’t do)
+
+
+
+involves some level of risk. The question really should be, “how much risk is there in a given action, and how much
+
+risk am I willing to tolerate?” To illustrate, there does exist a non-zero probability that something you will read in
+
+this book is so shocking it will cause you to suffer a heart attack. However, the odds of you walking away from this
+
+book and never reading it again over concern of epiphany-induced cardiac arrest are just as slim.
+
+   2 Also humorously referred to as the “belt and suspenders” school of engineering.
+
+
+
+
+
+
+
+                                                        2601
+
+=== SOURCE_PDF_PAGE 2629 ===
+2602                                 CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    • Pressure-relief valves which automatically open to vent high pressure
+
+
+
+    • Pressure vessels built with “frangible3 ” tops designed to burst in the safest manner possible
+
+    • Locating the process far away from anything (or anyone) that might be harmed by an
+
+      overpressure event
+
+
+
+   Any one of these techniques will work to reduce the risk posed by excessive fluid pressure in the
+
+system, but all of them used together will provide greater risk reduction than any one used alone.
+
+
+
+
+
+32.1        Classified areas and electrical safety measures
+
+Any physical location in an industrial facility harboring the potential of explosion due to the presence
+
+of flammable process matter suspended in the air is called a hazardous or classified location. In this
+
+context, the label “hazardous” specifically refers to the hazard of explosion, not of other health or
+
+safety hazards4 .
+
+
+
+
+
+
+
+
+
+   3 Frangible roofs are a common design applied to liquid storage tanks harboring the potential for overpressure,
+
+
+
+such as sulfuric acid storage tanks which may generate accumulations of explosive hydrogen gas. Having the roof
+
+seam rupture from overpressure is a far less destructive event than having a side seam or floor seam rupture and
+
+consequently spill large volumes of acid. This technique of mitigating overpressure risk does not work to reduce
+
+pressure in the system, but it does reduce the risk of damage caused by overpressure in the system.
+
+   4 Chemical corrosiveness, biohazardous substances, poisonous materials, and radiation are all examples of other
+
+
+
+types of industrial hazards not covered by the label “hazardous” in this context. This is not to understate the danger
+
+of these other hazards, but merely to focus our attention on the specific hazard of explosions and how to build
+
+instrument systems that will not trigger explosions due to electrical spark.
+
+=== SOURCE_PDF_PAGE 2630 ===
+32.1. CLASSIFIED AREAS AND ELECTRICAL SAFETY MEASURES                                                               2603
+
+
+
+32.1.1       Classified area taxonomy
+
+In the United States, the National Electrical Code (NEC) published by the National Fire Protection
+
+Association (NFPA) defines different categories of “classified” industrial areas and prescribes safe
+
+electrical system design practices for those areas. Article 500 of the NEC categorizes classified
+
+areas into a system of Classes and Divisions. Articles 505 and 5065 of the NEC provide alternative
+
+categorizations for classified areas based on Zones that is more closely aligned with European safety
+
+standards.
+
+    The Class and Division taxonomy defines classified areas in terms of hazard type and hazard
+
+probability. Each “Class” contains (or may contain) different types of potentially explosive
+
+substances: Class I is for gases or vapors, Class II is for combustible dusts, and Class III is for
+
+flammable fibers. The three-fold class designation is roughly scaled on the size of the flammable
+
+particles, with Class I being the smallest (gas or vapor molecules) and Class III being the largest
+
+(fibers of solid matter). Each “Division” ranks a classified area according to the likelihood
+
+of explosive gases, dusts, or fibers being present. Division 1 areas are those where explosive
+
+concentrations can or do exist under normal operating conditions. Division 2 areas are those where
+
+explosive concentrations only exist infrequently or under abnormal conditions6 .
+
+    The “Zone” method of area classifications defined in Article 505 of the National Electrical Code
+
+applies to Class I (explosive gas or vapor) applications, but the three-fold Zone ranks (0, 1, and 2) are
+
+analogous to Divisions in their rating of explosive concentration probabilities. Zone 0 defines areas
+
+where explosive concentrations are continually present or normally present for long periods of time.
+
+Zone 1 defines areas where those concentrations may be present under normal operating conditions,
+
+but not as frequently as Zone 0. Zone 2 defines areas where explosive concentrations are unlikely
+
+under normal operating conditions, and when present do not exist for substantial periods of time.
+
+This three-fold Zone taxonomy may be thought of as expansion on the two-fold Division system,
+
+where Zones 0 and 1 are sub-categories of Division 1 areas, and Zone 2 is nearly equivalent to a
+
+Division 2 area7 . A similar three-zone taxonomy for Class II and Class III applications is defined in
+
+Article 506 of the National Electrical Code, the zone ranks for these dust and fiber hazards numbered
+
+20, 21, and 22 (and having analogous meanings to zones 0, 1, and 2 for Class I applications).
+
+    An example of a classified area common to most peoples’ experience is a vehicle refueling station.
+
+Being a (potentially) explosive vapor, the hazard in question here is deemed Class I. The Division
+
+rating varies with proximity to the fume source. For an upward-discharging vent pipe from an
+
+underground gasoline storage tank, the area is rated as Division 1 within 900 millimeters (3 feet)
+
+from the vent hole. Between 3 feet and 5 feet away from the vent, the area is rated as Division 2.
+
+In relation to an outdoor fuel pump (dispenser), the space internal to the pump enclosure is rated
+
+Division 1, and any space up to 18 inches from grade level and up to 20 feet away (horizontally)
+
+from the pump is rated Division 2.
+
+
+
+
+
+
+
+   5 Article 506 is a new addition to the NEC as of 2008. Prior to that, the only “zone”-based categories were those
+
+
+
+specified in Article 505.
+
+   6 The final authority on Class and Division definitions is the National Electrical Code itself. The definitions
+
+
+
+presented here, especially with regard to Divisions, may not be precise enough for many applications. Article 500 of
+
+the NEC is quite specific for each Class and Division combination, and should be referred to for detailed information
+
+in any particular application.
+
+   7 Once again, the final authority on this is the National Electrical Code, in this case Article 505. My descriptions of
+
+
+
+Zones and Divisions are for general information only, and may not be specific or detailed enough for many applications.
+
+=== SOURCE_PDF_PAGE 2631 ===
+2604                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    Within Class I and Class II (but not Class III), the National Electrical Code further sub-divides
+
+hazards according to explosive properties called Groups. Each group is defined either according to
+
+a substance type, or according to specific ignition criteria. Ignition criteria listed in the National
+
+Electrical Code (Article 500) include the maximum experimental safe gap (MESG) and the minimum
+
+ignition current ratio (MICR). The MESG is based on a test where two hollow hemispheres separated
+
+by a small gap enclose both an explosive air/fuel mixture and an ignition source. Tests are performed
+
+with this apparatus to determine the maximum gap width between the hemispheres that will not
+
+permit the excursion of flame from an explosion within the hemispheres triggered by the ignition
+
+source. The MICR is the ratio of electrical ignition current for an explosive air/fuel mixture compared
+
+to an optimum mixture of methane and air. The smaller of either these two values, the more
+
+dangerous the explosive substance is.
+
+
+
+   Class I substances are grouped according to their respective MESG and MICR values, with
+
+typical gas types given for each group:
+
+
+
+
+
+  Group        Typical substance                    Safe gap                   Ignition current
+
+    A              Acetylene
+
+    B              Hydrogen                    MESG ≤ 0.45 mm                     MICR ≤ 0.40
+
+    C              Ethylene              0.45 mm < MESG ≤ 0.75 mm             0.40 < MICR ≤ 0.80
+
+    D               Propane                    0.75 mm < MESG                     0.80 < MICR
+
+
+
+
+
+   Class II substances are grouped according to material type:
+
+
+
+                     Group                       Substances
+
+                       E                         Metal dusts
+
+                       F                      Carbon-based dusts
+
+                       G          Other dusts (wood, grain, flour, plastic, etc.)
+
+
+
+
+
+   Just to make things confusing, the Class/Zone system described in NEC Article 505 uses a
+
+completely different lettering order to describe gas and vapor groups (at the time of this writing
+
+there is no grouping of dust or fiber types for the zone system described in Article 506 of the NEC):
+
+
+
+
+
+  Group       Typical substance(s)                     Safe gap                      Ignition current
+
+   IIC         Acetylene, Hydrogen                MESG ≤ 0.50 mm                        MICR ≤ 0.45
+
+   IIB              Ethylene                0.50 mm < MESG ≤ 0.90 mm                0.45 < MICR ≤ 0.80
+
+   IIA          Acetone, Propane                  0.90 mm < MESG                        0.80 < MICR
+
+=== SOURCE_PDF_PAGE 2632 ===
+32.1. CLASSIFIED AREAS AND ELECTRICAL SAFETY MEASURES                                                               2605
+
+
+
+32.1.2       Explosive limits
+
+In order to have combustion (an explosion being a particularly aggressive form of combustion),
+
+certain basic criteria must be satisfied: a proper oxidizer/fuel ratio, sufficient energy for ignition,
+
+and the potential for a self-sustaining chemical reaction (i.e. the absence of any chemical inhibitors).
+
+We may show these criteria in the form of a fire triangle 8 , the concept being that removing any of
+
+these three critical elements renders a fire (or explosion) impossible:
+
+
+
+
+
+                            Self-sustaining reactivity              Proper fuel/oxidizer ratio
+
+
+
+                                                           Fire
+
+                                                         triangle
+
+
+
+                                               Energy source for ignition
+
+
+
+    The fire triangle serves as a qualitative guide for preventing fires and explosions, but it does not
+
+give sufficient information to tell us if the necessary conditions exist to support a fire or explosion.
+
+In order for a fire or explosion to occur, we need to have an adequate mixture of fuel and oxidizer
+
+in the correct proportions, and a source of ignition energy exceeding a certain minimum threshold.
+
+
+
+    Suppose we had a laboratory test chamber filled with a mixture of acetone vapor (70% by volume)
+
+and air at room temperature, with an electrical spark gap providing convenient ignition. No matter
+
+how energetic the spark, this mixture would not explode, because there is too rich a mixture of
+
+acetone (i.e. too much acetone mixed with not enough air). Every time the spark gap discharges,
+
+its energy would surely cause some acetone molecules to combust with available oxygen molecules.
+
+However, since the air is so dilute in this rich acetone mixture, those scarce oxygen molecules are
+
+depleted fast enough that the flame temperature quickly falls off and is no longer hot enough to
+
+trigger the remaining oxygen molecules to combust with the plentiful acetone molecules.
+
+    The same problem occurs if the acetone/air mixture is too lean (not enough acetone and too much
+
+air). This is what would happen if we diluted the acetone vapors to a volumetric concentration of
+
+only 0.5% inside the test chamber: any spark at the gap would indeed cause some acetone molecules
+
+to combust, but there would be too few available to support expansive combustion across the rest
+
+of the chamber.
+
+    We could also have an acetone/air mixture in the chamber ideal for combustion (about 9.5%
+
+acetone by volume) and still not have an explosion if the spark’s energy were insufficient. Most
+
+combustion reactions require a certain minimum level of activation energy to overcome the potential
+
+barrier before molecular bonding between fuel atoms and oxidizer atoms occurs. Stated differently,
+
+many combustion reactions are not spontaneous at room temperature and at atmospheric pressure
+
+– they need a bit of “help” to initiate.
+
+
+
+
+
+
+
+
+
+    8 Traditionally, the three elements of a “fire triangle” were fuel, oxidizer, and ignition source. However, this model
+
+
+
+fails to account for fuels not requiring oxygen as well as cases where a chemical inhibitor prevents a self-sustaining
+
+reaction even in the presence of fuel, oxidizer, and ignition source.
+
+=== SOURCE_PDF_PAGE 2633 ===
+2606                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+   All the necessary conditions for an explosion (assuming no chemical inhibitors are present) may
+
+be quantified and plotted as an ignition curve for any particular fuel and oxidizer combination. This
+
+next graph shows an ignition curve for an hypothetical fuel gas mixed with air:
+
+
+
+                               1.0
+
+
+
+
+
+
+
+
+
+                     Ignition
+
+                     energy 0.1                     Dangerous
+
+                      (mJ)
+
+
+
+                                         Safe                           Safe
+
+
+
+                     MIE
+
+                              0.01
+
+                                     0    10    20 30 40 50 60 70 80           90 100
+
+                                                Volumetric concentration (%)
+
+
+
+                                         LEL                             UEL
+
+    Note how any point in the chart lying above the curve is “dangerous,” while any point below the
+
+curve is “safe.” The three critical values on this graph are the Lower Explosive Limit (LEL), the
+
+Upper Explosive Limit (UEL), and the Minimum Ignition Energy (MIE). These critical values differ
+
+for every type of fuel and oxidizer combination, change with ambient temperature and pressure, and
+
+may be rendered irrelevant in the presence of a catalyst (a chemical substance that works to promote
+
+a reaction without itself being consumed by the reaction). Most ignition curves are published with
+
+the assumed conditions of air as the oxidizer, at room temperature and atmospheric pressure, with
+
+no catalyst(s) present.
+
+    Some substances are so reactive that their minimum ignition energy (MIE) levels are well below
+
+the thermal energy of ambient air temperatures. Such fuels will auto-ignite the moment they come
+
+into contact with air, which effectively means one cannot prevent a fire or explosion by eliminating
+
+sources of flame or sparks. When dealing with such substances, the only means for preventing fires
+
+and explosions lies with maintaining fuel/air ratios outside of the danger zone (i.e. below the LEL
+
+or above the UEL), or by using a chemical inhibitor to prevent a self-sustaining reaction.
+
+=== SOURCE_PDF_PAGE 2634 ===
+32.1. CLASSIFIED AREAS AND ELECTRICAL SAFETY MEASURES                                            2607
+
+
+
+    The greater the difference in LEL and UEL values, the greater “explosive potential” a fuel gas
+
+or vapor presents (all other factors being equal), because it means the fuel may explode over a wider
+
+range of mixture conditions. It is instructive to research the LEL and UEL values for many common
+
+substances, just to see how “explosive” they are relative to each other:
+
+
+
+                     Substance            LEL (% volume)        UEL (% volume)
+
+                      Acetylene                2.5%                 100%
+
+                       Acetone                 2.5%                 12.8%
+
+                       Butane                  1.5%                  8.5%
+
+                   Carbon disulfide            1.3%                  50%
+
+                   Carbon monoxide            12.5%                  74%
+
+                        Ether                  1.9%                  36%
+
+                    Ethylene oxide             2.6%                 100%
+
+                       Gasoline                1.4%                  7.6%
+
+                      Kerosene                 0.7%                   5%
+
+                      Hydrazine                2.9%                  98%
+
+                      Hydrogen                 4.0%                 74.2%
+
+                       Methane                 4.4%                  17%
+
+                       Propane                 2.1%                  9.5%
+
+
+
+    Note how both acetylene and ethylene oxide have UEL values of 100%. This means it is possible
+
+for these gases to explode even when there is no oxidizer present. Some other chemical substances
+
+exhibit this same property (n-propyl nitrate being another example), where the lack of an oxidizer
+
+does not prevent an explosion. With these substances in high concentration, our only practical
+
+hope of avoiding explosion is to eliminate the possibility of an ignition source in its presence. Some
+
+substances have UEL values so high that the elimination of oxidizers is only an uncertain guard
+
+against combustion: hydrazine being one example with a UEL of 98%, and diborane being another
+
+example with a UEL of 88%.
+
+=== SOURCE_PDF_PAGE 2635 ===
+2608                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+32.1.3     Protective measures
+
+Different strategies exist to help prevent electrical devices from triggering fires or explosions in
+
+classified areas. These strategies may be broadly divided four ways:
+
+
+
+   • Contain the explosion: enclose the device inside a very strong box that contains any
+
+     explosion generated by the device so as to not trigger a larger explosion outside the box.
+
+     This strategy may be viewed as eliminating the “ignition” component of the fire triangle, from
+
+     the perspective of the atmosphere outside the explosion-proof enclosure (ensuring the explosion
+
+     inside the enclosure does not ignite a larger explosion outside).
+
+
+
+   • Shield the device: enclose the electrical device inside a suitable box or shelter, then purge
+
+     that enclosure with clean air (or a pure gas) that prevents an explosive mixture from forming
+
+     inside the enclosure. This strategy works by eliminating the “proper fuel/oxidizer ratio”
+
+     component of the fire triangle: by eliminating fuel (if purged by air), or by eliminating oxidizer
+
+     (if purged by fuel gas), or by eliminating both (if purged by an inert gas).
+
+
+
+   • Encapsulated design: manufacture the device so that it is self-enclosing. In other words,
+
+     build the device in such a way that any spark-producing elements are sealed air-tight within
+
+     the device from any explosive atmosphere. This strategy works by eliminating the “ignition”
+
+     component of the fire triangle (from the perspective of outside the device) or by eliminating
+
+     the “proper fuel/oxidizer ratio” component (from the perspective of inside the device).
+
+
+
+   • Limit total circuit energy: design the circuit such that there is insufficient energy to trigger
+
+     an explosion, even in the event of an electrical fault. This strategy works by eliminating the
+
+     “ignition” component of the fire triangle.
+
+
+
+   It should be noted that any one of these strategies, correctly and thoroughly applied, is sufficient
+
+to mitigate the risk of fire and explosion. For this reason you will seldom see more than one of
+
+these strategies simultaneously applied (e.g. an explosion-proof enclosure housing a circuit with
+
+insufficient energy to trigger an explosion).
+
+=== SOURCE_PDF_PAGE 2636 ===
+32.1. CLASSIFIED AREAS AND ELECTRICAL SAFETY MEASURES                                           2609
+
+
+
+    A common example of the first strategy is to use extremely rugged metal explosion-proof (NEMA
+
+7 or NEMA 8) enclosures instead of the more common sheet-metal or fiberglass enclosures to house
+
+electrical equipment. Two photographs of explosion-proof electrical enclosures reveal their unusually
+
+rugged construction:
+
+
+
+
+
+
+
+
+
+    Note the abundance of bolts securing the covers of these enclosures! This is necessary in order
+
+to withstand the enormous forces generated by the pressure of an explosion developing inside the
+
+enclosure. Note also how most of the bolts have been removed from the door of the right-hand
+
+enclosure. This is an unsafe and very unfortunate occurrence at many industrial facilities, where
+
+technicians leave just a few bolts securing the cover of an explosion-proof enclosure because it is
+
+so time-consuming to remove all of them to gain access inside the enclosure for maintenance work.
+
+Such practices negate the safety of the explosion-proof enclosure, rendering it just as dangerous as
+
+a sheet metal enclosure in a classified area.
+
+    Explosion-proof enclosures are designed in such a way that high-pressure gases resulting from an
+
+explosion within the enclosure must pass through small gaps (either holes in vent devices, and/or the
+
+gap formed by a bulging door forced away from the enclosure box) en route to exiting the enclosure.
+
+As hot gases pass through these tight metal gaps, they are forced to cool to the point where they
+
+will not ignite explosive gases outside the enclosure, thus preventing the original explosion inside
+
+the enclosure from triggering a far more violent event. This is the same phenomenon measured
+
+in determinations of MESG (Maximum Experimental Safe Gap) for an explosive air/fuel mixture.
+
+With an explosion-proof enclosure, all gaps are designed to be less than the MESG for the mixtures
+
+in question.
+
+
+
+    A similar strategy involves the use of a non-flammable purge gas pressurizing an ordinary
+
+electrical enclosure such that explosive atmospheres are prevented from entering the enclosure.
+
+Ordinary compressed air may be used as the purge gas, so long as provisions are made to ensure
+
+=== SOURCE_PDF_PAGE 2637 ===
+2610                                 CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+the air compressor supplying the compressed air is in a non-classified area where explosive gases will
+
+never be drawn into the compressed air system.
+
+
+
+    Devices may be encapsulated in such a way that explosive atmospheres cannot penetrate the
+
+device to reach anything generating sufficient spark or heat. Hermetically sealed devices are an
+
+example of this protective strategy, where the structure of the device has been made completely
+
+fluid-tight by fusion joints of its casing. Mercury tilt-switches are good examples of such electrical
+
+devices, where a small quantity of liquid mercury is hermetically sealed inside a glass tube. No
+
+outside gases, vapors, dusts, or fibers can ever reach the spark generated when the mercury comes
+
+into contact (or breaks contact with) the electrodes:
+
+
+
+
+
+
+
+
+
+    The ultimate method for ensuring instrument circuit safety in classified areas is to intentionally
+
+limit the amount of energy available within a circuit such that it cannot generate enough heat or
+
+spark to ignite an explosive atmosphere, even in the event of an electrical fault within the circuit.
+
+Article 504 of the National Electrical Code specifies standards for this method. Any system meeting
+
+these requirements is called an intrinsically safe or I.S. system. The word “intrinsic” implies that
+
+the safety is a natural property of the circuit, since it lacks even the ability to produce an explosion-
+
+triggering spark9 .
+
+    One way to underscore the meaning of intrinsic safety is to contrast it against a different
+
+concept that has the appearance of similarity. Article 500 of the National Electrical Code defines
+
+nonincendive equipment as devices incapable of igniting a hazardous atmosphere under normal
+
+operating conditions. However, the standard for nonincendive devices or circuits does not guarantee
+
+what will happen under abnormal conditions, such as an open- or short-circuit in the wiring. So, a
+
+“nonincendive” circuit may very well pose an explosion hazard, whereas an “intrinsically safe” circuit
+
+will not because the intrinsically safe circuit simply does not possess enough energy to trigger an
+
+explosion under any electrical fault condition. As a result, nonincendive circuits are not approved
+
+in Class I or Class II Division 1 locations whereas intrinsically safe circuits are approved for all
+
+hazardous locations.
+
+   9 To illustrate this concept in a different context, consider my own personal history of automobiles. For many years
+
+
+
+I drove an ugly and inexpensive truck which I joked had “intrinsic theft protection:” it was so ugly, no one would ever
+
+want to steal it. Due to this “intrinsic” property of my vehicle, I had no need to invest in an alarm system or any
+
+other protective measure to deter theft. Similarly, the components of an intrinsically safe system need not be located
+
+in explosion-proof or purged enclosures because the intrinsic energy limitation of the system is protection enough.
+
+=== SOURCE_PDF_PAGE 2638 ===
+32.1. CLASSIFIED AREAS AND ELECTRICAL SAFETY MEASURES                                                                    2611
+
+
+
+    Most modern 4 to 20 mA analog signal instruments may be used as part of intrinsically safe
+
+circuits so long as they are connected to control equipment through suitable safety barrier interfaces,
+
+the purpose of which is to limit the amount of voltage and current available at the field device to
+
+low enough levels that an explosion-triggering spark is impossible even under fault conditions (e.g.
+
+a short-circuit in the field instrument or wiring). A simple intrinsic safety barrier circuit made from
+
+passive components is shown in the following diagram10 :
+
+
+
+
+
+                        Hazardous area                                        Safe area
+
+
+
+            Loop-powered                                                                                 Indicator or
+
+         4-20 mA transmitter                                  Intrinsic safety barrier
+
+                                                                                                          controller
+
+
+
+
+
+                                    2-wire cable
+
+                                                                                                            24 VDC
+
+                                                                                                                     +
+
+                                                                                                                     −
+
+                                                                                         Safety ground
+
+
+
+
+
+
+
+
+
+                                                                                                           250 Ω
+
+
+
+
+
+
+
+
+
+    In normal operation, the 4-20 mA field instrument possesses insufficient terminal voltage and
+
+insufficient loop current to pose any threat of hazardous atmosphere ignition. However, the normally
+
+modest voltage and current values within a healthy 4-20 mA loop circuit are enough for that circuit
+
+to be considered intrinsically safe. In order to be intrinsically safe, the circuit’s voltage and current
+
+levels must be limited even in the event of device or wiring faults. This is the purpose of the intrinsic
+
+safety barrier circuit: to serve as a safeguard in the event of unforseen wiring and/or component
+
+faults so that there is no possible way for enough voltage or current to develop to trigger an explosion.
+
+    If a short-circuit develops in the field instrument, the series resistance of the barrier circuit will
+
+limit fault current to a value low enough not to pose a threat in the hazardous area. If something
+
+fails in the receiving instrument to cause a much greater power supply voltage to develop at its
+
+terminals, the zener diode inside the barrier will break down and provide a shunt path for fault
+
+current that bypasses the field instrument (and may possibly blow the fuse in the barrier). Thus,
+
+the intrinsic safety barrier circuit provides protection against overcurrent and overvoltage faults, so
+
+that neither type of fault will result in enough electrical energy available at the field device to ignite
+
+an explosive atmosphere.
+
+
+
+
+
+
+
+
+
+  10 Real passive barriers often used redundant zener diodes connected in parallel to ensure protection against excessive
+
+
+
+voltage even in the event of a zener diode failing open.
+
+=== SOURCE_PDF_PAGE 2639 ===
+2612                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+   A photograph of an MTL-brand intrinsic safety barrier is shown here. A schematic diagram on
+
+the side of this barrier shows its internal circuitry:
+
+
+
+
+
+
+
+
+
+    Note that a barrier device such as this must be present in the 4-20 mA analog circuit in order
+
+for the circuit to be intrinsically safe. The “intrinsic” safety rating of the circuit depends on this
+
+barrier, not on the integrity of the field device or of the receiving device. Without this barrier in
+
+place, the instrument circuit is not intrinsically safe, even though the normal operating voltage and
+
+current parameters of the field and receiving devices are well within the parameters of safety for
+
+classified areas. It is the barrier and the barrier alone which guarantees those voltage and current
+
+levels will remain within safe limits in the event of abnormal circuit conditions such as a field wiring
+
+short, field device fault, or a faulty loop power supply.
+
+=== SOURCE_PDF_PAGE 2640 ===
+32.1. CLASSIFIED AREAS AND ELECTRICAL SAFETY MEASURES                                                                            2613
+
+
+
+   More sophisticated active barrier devices are manufactured which provide electrical isolation
+
+from ground in the instrument wiring, thus eliminating the need for a safety ground connection at
+
+the barrier device.
+
+
+
+
+
+
+
+              Hazardous area                                                      Safe area
+
+
+
+    Loop-powered                                        Intrinsic safety barrier                                      Indicator or
+
+ 4-20 mA transmitter                                                                                                   controller
+
+
+
+
+
+
+
+                                                              Chopper/converter         Chopper/converter
+
+                           2-wire cable
+
+                                                                                                                        24 VDC
+
+                                                                                                                                 +
+
+                                                                                                                                 −
+
+                                                                                                                       250 Ω
+
+                                                          Power supply              Power supply
+
+
+
+
+
+
+
+
+
+                                                                                                            120 VAC
+
+
+
+
+
+
+
+
+
+    In the example shown here, transformers11 are used to electrically isolate the analog current
+
+signal so that there is no path for DC fault current between the field instrument and the receiving
+
+instrument, ground or no ground.
+
+
+
+    Safety barrier circuits fundamentally limit the amount of power deliverable to a field device from
+
+a power supply located in the safe area. Barrier circuits cannot, however, ensure safety for field
+
+devices capable of generating their own electrical energy. In order for such devices to be considered
+
+intrinsically safe, their natural abilities for generating voltage, current, and power must fall below
+
+limits defined in NEC article 504. Sensors such as pH electrodes, thermocouples, and photovoltaic
+
+light detectors are examples of such field devices, and are called simple apparatus by the NEC. The
+
+qualifications for a generating device to be a “simple apparatus” is that it cannot generate more
+
+than 1.5 volts of voltage, and more than 100 milliamps of current, and more than 25 milliwatts of
+
+power. If a device’s ability to generate electricity exceeds these limits, the device is not a “simple
+
+apparatus” and therefore its circuit is not intrinsically safe.
+
+    An example of a generating field device exceeding these limits is a tachogenerator: a small DC
+
+generator used to measure the speed of rotating equipment by outputting a DC voltage proportional
+
+to speed (typically over a 0-10 volt range). An alternative to a tachogenerator for measuring machine
+
+speed is an optical encoder, using a slotted wheel to chop a light beam (from an LED), generating
+
+a pulsed electrical signal of sufficiently low intensity to qualify as a simple apparatus.
+
+  11 Of course, transformers cannot be used to pass DC signals of any kind, which is why chopper/converter circuits
+
+
+
+are used before and after the signal transformer to convert each DC current signal into a form of chopped (AC) signal
+
+that can be fed through the transformer. This way, the information carried by each 4-20 mA DC current signal passes
+
+through the barrier, but electrical fault current cannot.
+
+=== SOURCE_PDF_PAGE 2641 ===
+2614                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    Passive (non-generating) field devices may also be classified as “simple apparatus” if they do not
+
+dissipate more than 1.3 watts of power. Examples of passive, simple apparatus include switches, LED
+
+indicator lamps, and RTD (Resistive Temperature Detector) sensors. Even devices with internal
+
+inductance and/or capacitance may be deemed “simple apparatus” if their stored energy capacity
+
+is insufficient to pose a hazard.
+
+
+
+    In addition to the use of barrier devices to create an intrinsically safe circuit, the National
+
+Electrical Code (NEC) article 504 specifies certain wiring practices different from normal control
+
+circuits. The conductors of an intrinsically safe circuit (i.e. conductors on the “field” side of a
+
+barrier) must be separated from the conductors of the non-intrinsically safe circuit (i.e. conductors
+
+on the “supply” side of the barrier) by at least 50 millimeters, which is approximately 2 inches.
+
+Conductors must be secured prior to terminals in such a way that they cannot come into contact
+
+with non-intrinsically safe conductors if the terminal becomes loose. Also, the color light blue may
+
+be used to identify intrinsically safe conductors, raceways, cable trays, and junction boxes so long
+
+as that color is not used for any other wiring in the system.
+
+=== SOURCE_PDF_PAGE 2642 ===
+32.2. CONCEPTS OF PROBABILITY                                                                       2615
+
+
+
+32.2      Concepts of probability
+
+While the term “probability” may evoke images of imprecision, probability is in fact an exact
+
+mathematical concept: the ratio a specific outcome to total possible outcomes where 1 (100%)
+
+represents certainty and 0 (0%) represents impossibility. A probability value between 1 and 0
+
+describes an outcome that occurs some of the time but not all of the time. Reliability – which is the
+
+expression of how likely a device or a system is to function as intended – is based on the mathematics
+
+of probability. Therefore, a rudimentary understanding of probability mathematics is necessary to
+
+grasp what reliability means.
+
+
+
+    Before we delve too deeply into discussions of reliability, some definition of terms is in order.
+
+We have defined “reliability” to mean the probability of a device or system functioning as designed,
+
+which is a good general definition but sometimes not specific enough for our needs. There are usually
+
+a variety of different ways in which a device or system can fail, and these different failure modes
+
+usually have different probability values. Let’s take for example a fire alarm system triggered by a
+
+manual pushbutton switch: the intended function of such a system is to activate an alarm whenever
+
+the switch is pressed. If we wish to express the reliability of this system, we must first carefully
+
+define what we mean by “failure”. One way in which this simple fire alarm system could fail is if
+
+it remained silent when the pushbutton switch was pressed (i.e. not alerting people when it should
+
+have). Another, completely different, way this simple system could fail is by accidently sounding
+
+the alarm when no one pressed the switch (i.e. alerting people when it had no reason to, otherwise
+
+known as a “false alarm”). If we discuss the “reliability” of this fire alarm system, we may need to
+
+differentiate between these two different kinds of unreliable system behaviors.
+
+    The electrical power industry has an interest in ensuring the safe delivery of electrical power
+
+to loads, both ensuring maximum service to customers while simultaneously shutting power off as
+
+quickly as possible in the event of dangerous system faults. A complex system of fuses, circuit
+
+breakers, and protective relays work together to ensure the flow of power remains uninterrupted as
+
+long as safely possible. These protective devices must shut off power when they sense dangerous
+
+conditions, but they must also refrain from needlessly shutting off power when there is no danger.
+
+Like our fire alarm system which must alert people when needed yet not sound false alarms, electrical
+
+protective systems serve two different needs. In order to avoid confusion when quantifying the
+
+reliability of electrical protective systems to function as designed, the power industry consistently
+
+uses the following terms:
+
+   • Dependability: The probability a protective system will shut off power when needed
+
+   • Security: The probability a protective system will allow power to flow when there is no danger
+
+   • Reliability: A combination of dependability and security
+
+    For the sake of clarity I will use these same terms when discussing the reliability of any instrument
+
+or control systems. “Dependability” is how reliably a device or system will take appropriate action
+
+when it is actively called to do so – in other words, the degree to which we may depend on this
+
+device or system to do its job when activated. “Security” is how reliably a device or system refrains
+
+from taking action when no action should be taken – in other words, the degree to which we may
+
+feel secure it won’t needlessly trigger a system shutdown or generate a false alarm. If there is no
+
+need to differentiate, the term “reliability” will be used as a general description of how probable a
+
+device or system will do what it was designed to do.
+
+=== SOURCE_PDF_PAGE 2643 ===
+2616                              CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+  The following matrix should help clarify the meanings of these three terms, defined in terms of
+
+what the protective component or system does under various conditions:
+
+
+
+                                                      Reliable          Unreliable
+
+
+
+
+
+                                                    No action taken    Shut-down (trip)!
+
+                      Ordinary condition               (secure)          (unsecure)
+
+                        (context of security)
+
+                                                          S                   S
+
+
+
+
+
+
+
+                                                   Shut-down (trip)!    No action taken
+
+                    Emergency condition              (dependable)       (undependable)
+
+                      (context of dependability)
+
+                                                         D                   D
+
+
+
+
+
+    In summary: a protective function that does not trip when it doesn’t need to is secure; a
+
+protective function that trips when it needs to is dependable; a protective system that does both is
+
+reliable.
+
+
+
+    The Boolean variables used to symbolize dependability (D), security (S), undependability (D),
+
+and unsecurity (S) tell us something about the relationships between those four quantities. A bar
+
+appearing over a Boolean variable represents the complement of that variable. For example, security
+
+(S) and unsecurity (S) are complementary to each other: if we happen to know the probability that
+
+a device or system will be secure, then we may calculate with assurance the probability that it is
+
+unsecure. A fire alarm system that is 99.3% secure (i.e. 99.3% of the time it generates no false
+
+alarms) must generate false alarms the other 0.7% of the time in order to account for all possible
+
+system responses 100% of the time no fires occur. If that same fire alarm system is 99.8% dependable
+
+(i.e. it alerts people to the presence of a real fire 99.8% of the time), then we may conclude it will
+
+fail to report 0.02% of real fire incidents in order to account for all possible responses during 100%
+
+of fire incidents.
+
+    However, it should be clearly understood that there is no such simple relationship between
+
+security (S) and dependability (D) because these two measures refer to completely different
+
+conditions and (potentially) different modes of failure. The specific faults causing a fire alarm system
+
+to generate a false alarm (an example of an unsecure outcome, S) are quite different from the faults
+
+disabling that same fire alarm system in the event of a real fire (an example of an undependable
+
+outcome, D). Through the application of redundant components and clever system design we may
+
+augment dependability and/or security (sometimes improving one at the expense of the other), but
+
+it should be understood that these are really two fundamentally different probability measures and
+
+as such are not necessarily related.
+
+=== SOURCE_PDF_PAGE 2644 ===
+32.2. CONCEPTS OF PROBABILITY                                                                                         2617
+
+
+
+32.2.1       Mathematical probability
+
+Probability may be defined as a ratio of specific outcomes to total (possible) outcomes. If you were
+
+to flip a coin, there are really only two possibilities12 for how that coin may land: face-up (“heads”)
+
+or face-down (“tails”). The probability of a coin falling “tails” is thus one-half ( 12 ), since “tails” is
+
+one specific outcome out of two total possibilities. Calculating the probability (P ) is a matter of
+
+setting up a ratio of outcomes:
+
+                                                         “tails”       1
+
+                                   P (“tails”) =                      = = 0.5
+
+                                                    “heads” + “tails”  2
+
+    This may be shown graphically by displaying all possible outcomes for the coin’s landing (“heads”
+
+or “tails”), with the one specific outcome we’re interested in (“tails”) highlighted for emphasis:
+
+
+
+
+
+
+
+                                            Heads                     Tails
+
+
+
+
+
+
+
+    The probability of the coin landing “heads” is of course exactly the same, because “heads” is
+
+also one specific outcome out of two total possibilities.
+
+
+
+   If we were to roll a six-sided die, the probability of that die landing on any particular side (let’s
+
+arbitrarily choose the “four” side) is one out of six, because we’re looking at one specific outcome
+
+out of six total possibilities:
+
+                                                  “four”                        1
+
+            P (“four”) =                                                       = = 0.166
+
+                             “one” + “two” + “three” + “four” + “five” + “six”  6
+
+
+
+
+
+
+
+
+
+  12 To be honest, the coin could also land on its edge, which is a third possibility. However, that third possibility is so
+
+
+
+remote as to be negligible in the presence of the other two. Strictly speaking, P (“heads”)+P (“tails”)+P (“edge”) = 1.
+
+=== SOURCE_PDF_PAGE 2645 ===
+2618                                 CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    If we were to roll the same six-sided die, the probability of that die landing on an even-numbered
+
+side (2, 4, or 6) is three out of six, because we’re looking at three specific outcomes out of six total
+
+possibilities:
+
+
+
+                                         “two” + “four” + “six”                3
+
+              P (even) =                                                      = = 0.5
+
+                            “one” + “two” + “three” + “four” + “five” + “six”  6
+
+
+
+
+
+
+
+
+
+    As a ratio of specific outcomes to total possible outcomes, the probability of any event will always
+
+be a number ranging in value from 0 to 1, inclusive. This value may be expressed as a fraction ( 21 ),
+
+as a per unit value (0.5), as a percentage (50%), or as a verbal statement (e.g. “three out of six”).
+
+A probability value of zero (0) means a specific event is impossible, while a probability of one (1)
+
+means a specific event is guaranteed to occur.
+
+    Probability values realistically apply only to large samples. A coin tossed ten times may very
+
+well fail to land “heads” exactly five times and land “tails” exactly five times. For that matter, it
+
+may fail to land on each side exactly 500000 times out of a million tosses. However, so long as the
+
+coin and the coin-tossing method are fair (i.e. not biased in any way), the experimental results will
+
+approach13 the ideal probability value as the number of trials approaches infinity. Ideal probability
+
+values become less and less certain as the number of trials decreases, and are completely useless for
+
+singular (non-repeating) events.
+
+    A familiar application of probability values is the forecasting of meteorological events such as
+
+rainfall. When a weather forecast service provides a rainfall prediction of 65% for a particular day,
+
+it means that out of a large number of days sampled in the past having similar measured conditions
+
+(cloud cover, barometric pressure, temperature and dew point, etc.), 65% of those days experienced
+
+rainfall. This past history gives us some idea of how likely rainfall will be for any present situation,
+
+based on similarity of measured conditions.
+
+    Like all probability values, forecasts of rainfall are more meaningful with greater samples. If
+
+we wish to know how many days with measured conditions similar to those of the forecast day
+
+will experience rainfall over the next ten years, the forecast probability value of 65% will be quite
+
+accurate. However, if we wish to know whether or not rain will fall on any particular (single) day
+
+having those same conditions, the value of 65% tells us very little. So it is with all measurements of
+
+probability: precise for large samples, ambiguous for small samples, and virtually meaningless for
+
+singular conditions14 .
+
+    In the field of instrumentation – and more specifically the field of safety instrumented systems –
+
+probability is useful for the mitigation of hazards based on equipment failures where the probability
+
+of failure for specific pieces of equipment is known from mass production of that equipment and years
+
+of data gathered describing the reliability of the equipment. If we have data showing the probabilities
+
+  13 In his excellent book, Reliability Theory and Practice, Igor Bazovsky describes the relationship between true
+
+
+
+probability (P ) calculated from ideal values and estimated probability (P̂ ) calculated from experimental trials as a
+
+limit function: P = limN →∞ P̂ , where N is the number of trials.
+
+  14 Most people can recall instances where a weather forecast proved to be completely false: a prediction for rainfall
+
+
+
+resulting in a completely dry day, or vice-versa. In such cases, one is tempted to blame the weather service for
+
+poor forecasting, but in reality it has more to do with the nature of probability, specifically the meaninglessness of
+
+probability calculations in predicting singular events.
+
+=== SOURCE_PDF_PAGE 2646 ===
+32.2. CONCEPTS OF PROBABILITY                                                                        2619
+
+
+
+of failure for different pieces of equipment, we may use this data to calculate the probability of failure
+
+for the system as a whole. Furthermore, we may apply certain mathematical laws of probability
+
+to calculate system reliability for different equipment configurations, and therefore minimize the
+
+probability of system failure by optimizing those configurations.
+
+    As with weather predictions, predictions of system reliability (or conversely, of system failure)
+
+become more accurate as the sample size grows larger. Given an accurate probabilistic model
+
+of system reliability, a system (or a set of systems) with enough individual components, and a
+
+sufficiently long time-frame, an organization may accurately predict the number of system failures
+
+and the cost of those failures (or alternatively, the cost of minimizing those failures through
+
+preventive maintenance). However, no probabilistic model can accurately predict which component
+
+in a large system will fail at any specific point in time.
+
+    The ultimate purpose, then, in probability calculations for process systems and automation is
+
+to optimize the safety and availability of large systems over many years of time. Calculations of
+
+reliability, while useful to the technician in understanding the nature of system failures and how to
+
+minimize them, are actually more valuable (more meaningful) at the enterprise level.
+
+
+
+32.2.2     Laws of probability
+
+Probability mathematics bears an interesting similarity to Boolean algebra in that probability values
+
+(like Boolean values) range between zero (0) and one (1). The difference, of course, is that while
+
+Boolean variables may only have values equal to zero or one, probability variables range continuously
+
+between those limits. Given this similarity, we may apply standard Boolean operations such as NOT,
+
+AND, and OR to probabilities. These Boolean operations lead us to our first “laws” of probability for
+
+combination events.
+
+=== SOURCE_PDF_PAGE 2647 ===
+2620                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+The logical “NOT” function
+
+For instance, if we know the probability of rolling a “four” on a six-sided die is 61 , then we may safely
+
+say the probability of not rolling a “four” is 56 , the complement of 61 . The common “inverter” logic
+
+symbol is shown here representing the complementation function, turning a probability of rolling a
+
+“four” into the probability of not rolling a “four”:
+
+
+
+
+
+
+
+
+
+                                                  NOT
+
+                                P(four)                          P(not four)
+
+                                        (1/6)           (5/6)
+
+
+
+
+
+
+
+
+
+   Symbolically, we may express this as a sum of probabilities equal to one:
+
+
+
+
+
+       P (total) = P (“one”) + P (“two”) + P (“three”) + P (“four”) + P (“five”) + P (“six”) = 1
+
+
+
+                                             1 1 1 1 1 1
+
+                               P (total) =    + + + + + =1
+
+                                             6 6 6 6 6 6
+
+                                                                     1 5
+
+                         P (total) = P (“four”) + P (not “four”) =    + =1
+
+                                                                     6 6
+
+                                                               5    1
+
+                                                                 =
+
+                             P (“four”) = 1 − P (not “four”) = 1 −
+
+                                                               6    6
+
+   We may state this as a general “law” of complementation for any event (A):
+
+
+
+                                             P (A) = 1 − P (A)
+
+    Complements of probability values find frequent use in reliability engineering. If we know the
+
+probability value for the failure of a component (i.e. how likely it is to fail when called upon to
+
+function – termed the Probability of Failure on Demand, or PFD – which is a measure of that
+
+component’s undependability), then we know the dependability value (i.e. how likely it is to function
+
+on demand) will be the mathematical complement. To illustrate, consider a device with a PFD
+
+            1                                                                    99999
+
+value of 100000 . Such a device could be said to have a dependability value of 100000  , or 99.999%,
+
+             1      99999
+
+since 1 − 100000 = 100000 .
+
+=== SOURCE_PDF_PAGE 2648 ===
+32.2. CONCEPTS OF PROBABILITY                                                                        2621
+
+
+
+The logical “AND” function
+
+The AND function regards probabilities of two or more coincidental events (i.e. where the outcome
+
+of interest only happens if two or more events happen together, or in a specific sequence). Another
+
+example using a die is the probability of rolling a “four” on the first toss, then rolling a “one” on the
+
+second toss. It should be intuitively obvious that the probability of rolling this specific combination
+
+of values will be less (i.e. less likely) than rolling either of those values in a single toss. The shaded
+
+field of possibilities (36 in all) demonstrate the unlikelihood of this sequential combination of values
+
+compared to the unlikelihood of either value on either toss:
+
+
+
+
+
+
+
+
+
+     P(4, first toss)
+
+                                            P(4 on first toss, 1 on second toss)
+
+                             AND
+
+    P(1, second toss)
+
+
+
+
+
+
+
+
+
+   As you can see, there is only one outcome matching the specific criteria out of 36 total possible
+
+                                                                    1
+
+outcomes. This yields a probability value of one-in-thirty six ( 36   ) for the specified combination,
+
+which is the product of the individual probabilities. This, then, is our second law of probability:
+
+
+
+                                     P (A and B) = P (A) × P (B)
+
+=== SOURCE_PDF_PAGE 2649 ===
+2622                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    A practical application of this would be the calculation of failure probability for a double-block
+
+valve assembly, designed to positively stop the flow of a dangerous process fluid. Double-block
+
+valves are used to provide increased assurance of shut-off, since the shutting of either block valve is
+
+sufficient in itself to stop fluid flow. The probability of failure for a double-block valve assembly –
+
+“failure” defined as not being able to stop fluid flow when needed – is the product of each valve’s
+
+un-dependability (i.e. probability of failing in the open position when commanded to shut off):
+
+
+
+                         Block valve #1                    Block valve #2
+
+
+
+                                 S                                 S
+
+
+
+
+
+
+
+                     P(fail open) = 0.0002             P(fail open) = 0.0003
+
+
+
+    With these two valves in service, the probability of neither valve successfully shutting off flow
+
+(i.e. both valve 1 and valve 2 failing on demand; remaining open when they should shut) is the
+
+product of their individual failure probabilities.
+
+
+
+                   P (assembly fail) = P (valve 1 fail open) × P (valve 2 fail open)
+
+
+
+
+
+                                 P (assembly fail) = 0.0002 × 0.0003
+
+
+
+                             P (assembly fail) = 0.00000006 = 6 × 10−8
+
+    An extremely important assumption in performing such an AND calculation is that the
+
+probabilities of failure for each valve are completely unrelated. For instance, if the failure
+
+probabilities of both valve 1 and valve 2 were largely based on the possibility of a certain residue
+
+accumulating inside the valve mechanism (causing the mechanism to freeze in the open position),
+
+and both valves were equally susceptible to this residue accumulation, there would be virtually no
+
+advantage to having double block valves. If said residue were to accumulate in the piping, it would
+
+affect both valves practically the same. Thus, the failure of one valve due to this effect would
+
+virtually ensure the failure of the other valve as well. The probability of simultaneous or sequential
+
+events being the product of the individual events’ probabilities is true if and only if the events in
+
+question are completely independent.
+
+    We may illustrate the same caveat with the sequential rolling of a die. Our previous calculation
+
+showed the probability of rolling a “four” on the first toss and a “one” on the second toss to be
+
+1    1      1
+
+6 × 6 , or 36 . However, if the person throwing the die is extremely consistent in their throwing
+
+technique and the way they orient the die after each throw, such that rolling a “four” on one toss
+
+makes it very likely to roll a “one” on the next toss, the sequential events of a “four” followed by
+
+a “one” would be far more likely than if the two events were completely random and independent.
+
+The probability calculation of 61 × 61 = 361
+
+                                             holds true only if all the throws’ results are completely
+
+unrelated to each other.

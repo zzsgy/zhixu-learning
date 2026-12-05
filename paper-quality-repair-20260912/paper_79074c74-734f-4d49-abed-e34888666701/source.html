@@ -1,0 +1,1639 @@
+<article>
+
+<p>
+Jeff Johnson
+</p><p>
+
+Matthijs Douze
+</p><p>
+
+Hervé Jégou
+</p>
+Address:&#160;Facebook AI Research
+
+Address:&#160;New York
+
+Address:&#160;Facebook AI Research
+
+Address:&#160;Paris
+
+Address:&#160;Facebook AI Research
+
+Address:&#160;Paris
+<p></p>
+
+Abstract
+    
+<p>Similarity search finds application in specialized database systems handling complex data such as images or videos, which are typically represented by high-dimensional features and require specific indexing structures.
+This paper tackles the problem of better utilizing GPUs for this task. While GPUs excel at data-parallel tasks, prior approaches are bottlenecked by algorithms that expose less parallelism,
+such as \(k\)-min selection, or make poor use of the memory hierarchy.</p>
+    
+<p>We propose a design for \(k\)-selection that operates at up to 55% of theoretical peak performance, enabling a nearest neighbor implementation that is 8.5\(\times\) faster than prior GPU state of the art.
+We apply it in different similarity search scenarios, by proposing optimized design for brute-force, approximate and compressed-domain search based on product quantization. In all these setups, we outperform the state of the art by large margins.
+Our implementation enables the construction of a high accuracy \(k\)-NN graph on 95&#160;million images from the Yfcc100M dataset in 35 minutes, and of a graph connecting 1&#160;billion vectors in less than 12 hours on 4 Maxwell Titan X GPUs.
+We have open-sourced our approach<sup>1</sup><sup>1</sup>
+          1
+          
+          
+        https://github.com/facebookresearch/faiss for the sake of comparison and reproducibility.</p>
+  
+
+<section>
+<h2>1 Introduction</h2>
+
+<p>Images and videos constitute a new massive source of data for indexing and search. Extensive metadata for this content is often not available. Search and interpretation of this and other human-generated content, like text, is difficult and important. A variety of machine learning and deep learning algorithms are being used to interpret and classify these complex, real-world entities.
+Popular examples include the text representation known as word2vec&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib32">32</a>], representations of images by convolutional neural networks&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib39">39</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib19">19</a>], and image descriptors for instance search&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib20">20</a>]. Such representations or embeddings are usually real-valued, high-dimensional vectors of 50 to 1000+ dimensions.
+Many of these vector representations can only effectively be produced on GPU systems, as the underlying processes either have high arithmetic complexity and/or high data bandwidth demands&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib28">28</a>], or cannot be effectively partitioned without failing due to communication overhead or representation quality&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib38">38</a>]. Once produced, their manipulation is itself arithmetically intensive.
+However, how to utilize GPU assets is not straightforward. More generally, how to exploit new heterogeneous architectures is a key subject for the database community&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib9">9</a>].</p>
+<p>In this context, searching by numerical similarity rather than via structured relations is more suitable. This could be to find the most similar content to a picture, or to find the vectors that have the highest response to a linear classifier on all vectors of a collection.</p>
+<p>One of the most expensive operations to be performed on large collections is to compute a \(k\)-NN graph. It is a directed graph where each vector of the database is a node and each edge connects a node to its \(k\) nearest neighbors. This is our flagship application. Note, state of the art methods like NN-Descent&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib15">15</a>] have a large memory overhead on top of the dataset itself and cannot readily scale to the billion-sized databases we consider.</p>
+<p>Such applications must deal with the curse of dimensionality&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib46">46</a>], rendering both exhaustive search or exact indexing for non-exhaustive search impractical on billion-scale databases. This is why there is a large body of work on approximate search and/or graph construction.
+To handle huge datasets that do not fit in RAM, several approaches employ an internal compressed representation of the vectors using an encoding. This is especially convenient for memory-limited devices like GPUs. It turns out that accepting a minimal accuracy loss results in orders of magnitude of compression&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib21">21</a>]. The most popular vector compression methods can be classified into either binary codes&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib18">18</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib22">22</a>], or quantization methods&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib25">25</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib37">37</a>]. Both have the desirable property that searching neighbors does not require reconstructing the vectors.</p>
+<p>Our paper focuses on methods based on product quantization (PQ) codes, as these were shown to be more effective than binary codes&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib34">34</a>]. In addition, binary codes incur important overheads for non-exhaustive search methods&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib35">35</a>].
+Several improvements were proposed after the original product quantization proposal known as IVFADC&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib25">25</a>]; most are difficult to implement efficiently on GPU.
+For instance, the inverted multi-index&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib4">4</a>], useful for high-speed/low-quality operating points, depends on a complicated “multi-sequence” algorithm. The optimized product quantization or OPQ&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib17">17</a>] is a linear transformation on the input vectors that improves the accuracy of the product quantization; it can be applied as a pre-processing. The SIMD-optimized IVFADC implementation from&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib2">2</a>] operates only with sub-optimal parameters (few coarse quantization centroids). Many other methods, like LOPQ and the Polysemous codes&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib27">27</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib16">16</a>] are too complex to be implemented efficiently on GPUs.</p>
+<p>There are many implementations of similarity search on GPUs, but mostly with binary codes&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib36">36</a>], small datasets&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib44">44</a>], or exhaustive search&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib14">14</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib40">40</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib41">41</a>]. To the best of our knowledge, only the work by Wieschollek et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib47">47</a>] appears suitable for billion-scale datasets with quantization codes. This is the prior state of the art on GPUs, which we compare against in Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S6.SS4">6.4</a>.</p>
+<p>This paper makes the following contributions:</p>
+
+<ul>
+<li>• 
+<p>a GPU \(k\)-selection algorithm, operating in fast register memory and flexible enough to be fusable with other kernels, for which we provide a complexity analysis;</p></li>
+<li>• 
+<p>a near-optimal algorithmic layout for exact and approximate \(k\)-nearest neighbor search on GPU;</p></li>
+<li>• 
+<p>a range of experiments that show that these improvements outperform previous art by a large margin on mid- to large-scale nearest-neighbor search tasks, in single or multi-GPU configurations.</p></li>
+</ul>
+
+<p>The paper is organized as follows. Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S2">2</a> introduces the context and notation. Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S3">3</a> reviews GPU architecture and discusses problems appearing when using it for similarity search.
+Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S4">4</a> introduces one of our main contributions, <em>i.e.</em>, our k-selection method for GPUs, while Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S5">5</a> provides details regarding the algorithm computation layout.
+Finally, Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S6">6</a> provides extensive experiments for our approach, compares it to the state of the art, and shows concrete use cases for image collections.</p>
+</section>
+<section>
+<h2>2 Problem statement</h2>
+
+
+<p>We are concerned with similarity search in vector collections. Given the query vector \(x\in\mathbb{R}^{d}\) and the collection<sup>2</sup><sup>2</sup>
+            2
+            
+            
+          To avoid clutter in 0-based indexing, we use the array notation \(0:\ell\) to denote the range \(\{0,...,\ell-1\}\) inclusive. \([y_{i}]_{i=0:\ell}~(y_{i}\in\mathbb{R}^{d})\), we search:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[L=k\text{-}\textrm{argmin}_{i=0:\ell}\|x-y_{i}\|_{2},\]</td>
+<td></td>
+<td rowspan="1">(1)</td></tr></tbody>
+</table>
+<p>i.e., we search the \(k\) nearest neighbors of \(x\) in terms of L2 distance. The L2 distance is used most often, as it is optimized by design when learning several embeddings (<em>e.g.</em>, [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib20">20</a>]), due to its attractive linear algebra properties.</p>
+
+<p>The lowest distances are collected by \(k\)-selection. For an array \([a_{i}]_{i=0:\ell}\), \(k\)-selection finds the \(k\) lowest valued elements \([a_{s_{i}}]_{i=0:k}\), \(a_{s_{i}}\leq a_{s_{i+1}}\), along with the indices \([s_{i}]_{i=0:k}\), \(0\leq s_{i}&lt;\ell\), of those elements from the input array. The \(a_{i}\) will be 32-bit floating point values; the \(s_{i}\) are 32- or 64-bit integers. Other comparators are sometimes desired; <em>e.g.</em>, for cosine similarity we search for <em>highest</em> values. The order between equivalent keys \(a_{s_{i}}=a_{s_{j}}\) is not specified.</p>
+<section>
+<h4>Batching.</h4>
+
+<p>Typically, searches are performed in batches of \({n_{\mathrm{q}}}\) query vectors \([x_{j}]_{j=0:{n_{\mathrm{q}}}}~(x_{j}\in\mathbb{R}^{d})\) in parallel, which allows for more flexibility when executing on multiple CPU threads or on GPU.
+Batching for \(k\)-selection entails selecting \({n_{\mathrm{q}}}\times k\) elements and indices from \({n_{\mathrm{q}}}\) separate arrays, where each array is of a potentially different length \(\ell_{i}\geq k\).</p>
+</section>
+<section>
+<h4>Exact search.</h4>
+
+<p>The exact solution computes the full pairwise distance matrix \(D=[\|x_{j}-y_{i}\|_{2}^{2}]_{j=0:{n_{\mathrm{q}}},i=0:\ell}\in\mathbb{R}^{{n_{\mathrm{q}}}\times\ell}\). In practice, we use the decomposition</p>
+
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\|x_{j}-y_{i}\|_{2}^{2}=\|x_{j}\|^{2}+\|y_{i}\|^{2}-2\langle x_{j},y_{i}\rangle.\]</td>
+<td></td>
+<td rowspan="1">(2)</td></tr></tbody>
+</table>
+<p>The two first terms can be precomputed in one pass over the matrices \(X\) and \(Y\) whose rows are the \([x_{j}]\) and \([y_{i}]\). The bottleneck is to evaluate \(\langle x_{j},y_{i}\rangle\), equivalent to the matrix multiplication \(XY^{\top}\). The \(k\)-nearest neighbors for each of the \(n_{q}\) queries are \(k\)-selected along each row of \(D\).</p>
+
+</section>
+<section>
+<h4>Compressed-domain search.</h4>
+
+
+<p>From now on, we focus on approximate nearest-neighbor search. We consider, in particular, the IVFADC indexing structure&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib25">25</a>].
+The IVFADC index relies on two levels of quantization, and the database vectors are encoded. The database vector \(y\) is approximated as:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[y\approx q(y)=q_{1}(y)+q_{2}(y-q_{1}(y))\]</td>
+<td></td>
+<td rowspan="1">(3)</td></tr></tbody>
+</table>
+<p>where \(q_{1}:\mathbb{R}^{d}\rightarrow\mathcal{C}_{1}\subset\mathbb{R}^{d}\) and \(q_{2}:\mathbb{R}^{d}\rightarrow\mathcal{C}_{2}\subset\mathbb{R}^{d}\) are quantizers; <em>i.e.</em>, functions that output an element from a finite set. Since the sets are finite, \(q(y)\) is encoded as the index of \(q_{1}(y)\) and that of \(q_{2}(y-q_{1}(y))\). The first-level quantizer is a coarse quantizer and the second level fine quantizer encodes the residual vector after the first level.</p>
+
+
+<p>The Asymmetric Distance Computation (ADC) search method returns an approximate result:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[L_{\mathrm{ADC}}=k\text{-}\textrm{argmin}_{i=0:\ell}\|x-q(y_{i})\|_{2}.\]</td>
+<td></td>
+<td rowspan="1">(4)</td></tr></tbody>
+</table>
+
+
+<p>For IVFADC the search is not exhaustive. Vectors for which the distance is computed are pre-selected depending on the first-level quantizer \(q_{1}\):</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[L_{\mathrm{IVF}}=\tau\text{-}\textrm{argmin}_{c\in\mathcal{C}_{1}}\|x-c\|_{2}.\]</td>
+<td></td>
+<td rowspan="1">(5)</td></tr></tbody>
+</table>
+<p>The multi-probe parameter \(\tau\) is the number of coarse-level centroids we consider. The quantizer operates a nearest-neighbor search with exact distances, in the set of reproduction values. Then, the IVFADC search computes</p>
+
+
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[L_{\mathrm{IVFADC}}=\underset{i=0:\ell\textrm{ s.t. }q_{1}(y_{i})\in L_{\mathrm{IVF}}}{k\text{-}\textrm{argmin}}\|x-q(y_{i})\|_{2}.\]</td>
+<td></td>
+<td rowspan="1">(6)</td></tr></tbody>
+</table>
+<p>Hence, IVFADC relies on the same distance estimations as the two-step quantization of ADC, but computes them only on a subset of vectors.</p>
+
+<p>The corresponding data structure, the <em>inverted file</em>, groups the vectors \(y_{i}\) into \(|\mathcal{C}_{1}|\) <em>inverted lists</em> \(\mathcal{I}_{1},...,\mathcal{I}_{|\mathcal{C}_{1}|}\) with homogeneous \(q_{1}(y_{i})\). Therefore, the most memory-intensive operation is computing \(L_{\mathrm{IVFADC}}\), and boils down to linearly scanning \(\tau\) inverted lists.</p>
+</section>
+<section>
+<h4>The quantizers.</h4>
+
+<p>The quantizers \(q_{1}\) and \(q_{2}\) have different properties. \(q_{1}\) needs to have a relatively low number of reproduction values so that the number of inverted lists does not explode. We typically use \(|C_{1}|\approx\sqrt{\ell}\), trained via \(k\)-means. For \(q_{2}\), we can afford to spend more memory for a more extensive representation. The ID of the vector (a 4- or 8-byte integer) is also stored in the inverted lists, so it makes no sense to have shorter codes than that; i.e., \(\log_{2}|\mathcal{C}_{2}|&gt;4\times 8\).</p>
+</section>
+<section>
+<h4>Product quantizer.</h4>
+
+<p>We use a product quantizer&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib25">25</a>] for \(q_{2}\), which provides a large number of reproduction values without increasing the processing cost.
+It interprets the vector \(y\) as \(b\) sub-vectors \(y=[y^{0}...y^{b-1}]\), where \(b\) is an even divisor of the dimension \(d\). Each sub-vector is quantized with its own quantizer, yielding the tuple \((q^{0}(y^{0}),\) …, \(q^{b-1}(y^{b-1}))\). The sub-quantizers typically have 256 reproduction values, to fit in one byte. The quantization value of the product quantizer is then \(q_{2}(y)=q^{0}(y^{0})+256\times q^{1}(y^{1})+...+256^{b-1}\times q^{b-1}\), which from a storage point of view is just the concatenation of the bytes produced by each sub-quantizer. Thus, the product quantizer generates \(b\)-byte codes with \(|\mathcal{C}_{2}|=256^{b}\) reproduction values. The \(k\)-means dictionaries of the quantizers are small and quantization is computationally cheap.</p>
+</section>
+</section>
+<section>
+<h2>3 GPU: overview and k-selection</h2>
+
+<p>This section reviews salient details of Nvidia’s general-purpose GPU architecture and programming model&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib30">30</a>]. We then focus on one of the less GPU-compliant parts involved in similarity search, namely the \(k\)-selection, and discuss the literature and challenges.</p>
+<section>
+<h3>3.1 Architecture</h3>
+
+<section>
+<h4>GPU lanes and warps.</h4>
+
+<p>The Nvidia GPU is a general-purpose computer that executes instruction streams using a 32-wide vector of CUDA threads (the warp); individual threads in the warp are referred to as lanes, with a <em>lane ID</em> from 0 – 31. Despite the “thread” terminology, the best analogy to modern vectorized multicore CPUs is that each warp is a separate CPU hardware thread, as the warp shares an instruction counter. Warp lanes taking different execution paths results in warp divergence, reducing performance. Each lane has up to 255 32-bit registers in a shared register file. The CPU analogy is that there are up to 255 vector registers of width 32, with warp lanes as SIMD vector lanes.</p>
+</section>
+<section>
+<h4>Collections of warps.</h4>
+
+<p>A user-configurable collection of 1 to 32 warps comprises a block or a co-operative thread array (CTA). Each block has a high speed shared memory, up to 48 KiB in size. Individual CUDA threads have a block-relative ID, called a thread id, which can be used to partition and assign work. Each block is run on a single core of the GPU called a streaming multiprocessor (SM).
+Each SM has functional units, including ALUs, memory load/store units, and various special instruction units. A GPU hides execution latencies by having many operations in flight on warps across all SMs. Each individual warp lane instruction throughput is low and latency is high, but the aggregate arithmetic throughput of all SMs together is 5 – 10\(\times\) higher than typical CPUs.</p>
+</section>
+<section>
+<h4>Grids and kernels.</h4>
+
+<p>Blocks are organized in a grid of blocks in a kernel. Each block is assigned a grid relative ID. The kernel is the unit of work (instruction stream with arguments) scheduled by the host CPU for the GPU to execute. After a block runs through to completion, new blocks can be scheduled. Blocks from different kernels can run concurrently. Ordering between kernels is controllable via ordering primitives such as streams and events.</p>
+</section>
+<section>
+<h4>Resources and occupancy.</h4>
+
+<p>The number of blocks executing concurrently depends upon shared memory and register resources used by each block. Per-CUDA thread register usage is determined at compilation time, while shared memory usage can be chosen at runtime. This usage affects occupancy on the GPU. If a block demands all 48 KiB of shared memory for its private usage, or 128 registers per thread as opposed to 32, then only 1 – 2 other blocks can run concurrently on the same SM, resulting in low occupancy. Under high occupancy more blocks will be present across all SMs, allowing more work to be in flight at once.</p>
+</section>
+<section>
+<h4>Memory types.</h4>
+
+<p>Different blocks and kernels communicate through global memory, typically 4 – 32 GB in size, with 5 – 10\(\times\) higher bandwidth than CPU main memory. Shared memory is analogous to CPU L1 cache in terms of speed. GPU register file memory is the highest bandwidth memory.
+In order to maintain the high number of instructions in flight on a GPU, a vast register file is also required: 14 MB in the latest Pascal P100, in contrast with a few tens of  KB on CPU. A ratio of 250 : 6.25 : 1 for register to shared to global memory aggregate cross-sectional bandwidth is typical on GPU, yielding 10 – 100s of TB/s for the register file&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib10">10</a>].</p>
+</section>
+</section>
+<section>
+<h3>3.2 GPU register file usage</h3>
+
+<section>
+<h4>Structured register data.</h4>
+
+<p>Shared and register memory usage involves efficiency tradeoffs; they lower occupancy but can increase overall performance by retaining a larger working set in a faster memory. Making heavy use of register-resident data at the expense of occupancy or instead of shared memory is often profitable&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib43">43</a>].</p>
+<p>As the GPU register file is very large, storing structured data (not just temporary operands) is useful. A single lane can use its (scalar) registers to solve a local task, but with limited parallelism and storage. Instead, lanes in a GPU warp can instead exchange register data using the warp shuffle instruction, enabling warp-wide parallelism and storage.</p>
+</section>
+<section>
+<h4>Lane-stride register array.</h4>
+
+<p>A common pattern to achieve this is a lane-stride register array. That is, given elements \([a_{i}]_{i=0:\ell}\), each successive value is held in a register by neighboring lanes. The array is stored in \(\ell/32\) registers per lane, with \(\ell\) a multiple of 32. Lane \(j\) stores \(\{a_{j},a_{32+j},...,a_{\ell-32+j}\}\), while register \(r\) holds \(\{a_{32r},a_{32r+1},...,a_{32r+31}\}\).</p>
+<p>For manipulating the \([a_{i}]\), the register in which \(a_{i}\) is stored (i.e., \(\left\lfloor i/32\right\rfloor\)) and \(\ell\) must be known at assembly time, while the lane (i.e., \(i\bmod 32\)) can be runtime knowledge. A wide variety of access patterns (shift, any-to-any) are provided; we use the butterfly permutation&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib29">29</a>] extensively.</p>
+</section>
+</section>
+<section>
+<h3>3.3 k-selection on CPU versus GPU</h3>
+
+<p>\(k\)-selection algorithms, often for arbitrarily large \(\ell\) and \(k\), can be translated to a GPU, including radix selection and bucket selection&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib1">1</a>], probabilistic selection&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib33">33</a>], quickselect&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib14">14</a>], and truncated sorts&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib40">40</a>]. Their performance is dominated by multiple passes over the input in global memory. Sometimes for similarity search, the input distances are computed on-the-fly or stored only in small blocks, not in their entirety. The full, explicit array might be too large to fit into any memory, and its size could be unknown at the start of the processing, rendering algorithms that require multiple passes impractical.
+They suffer from other issues as well. Quickselect requires partitioning on a storage of size \(\mathcal{O}(\ell)\), a data-dependent memory movement. This can result in excessive memory transactions, or requiring parallel prefix sums to determine write offsets, with synchronization overhead. Radix selection has no partitioning but multiple passes are still required.</p>
+<section>
+<h4>Heap parallelism.</h4>
+
+<p>In similarity search applications, one is usually interested only in a small number of results, \(k&lt;1000\) or so.
+In this regime, selection via max-heap is a typical choice on the CPU, but heaps do not expose much data parallelism (due to serial tree update) and cannot saturate SIMD execution units. The ad-heap&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib31">31</a>] takes better advantage of parallelism available in heterogeneous systems, but still attempts to partition serial and parallel work between appropriate execution units. Despite the serial nature of heap update, for small \(k\) the CPU can maintain all of its state in the L1 cache with little effort, and L1 cache latency and bandwidth remains a limiting factor. Other similarity search components, like PQ code manipulation, tend to have greater impact on CPU performance&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib2">2</a>].</p>
+</section>
+<section>
+<h4>GPU heaps.</h4>
+
+<p>Heaps can be similarly implemented on a GPU&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib7">7</a>]. However, a straightforward GPU heap implementation suffers from high warp divergence and irregular, data-dependent memory movement, since the path taken for each inserted element depends upon other values
+in the heap.</p>
+<p>GPU parallel priority queues [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib24">24</a>] improve over the serial heap update by allowing multiple concurrent updates, but they require a potential number of small sorts for each insert and data-dependent memory movement. Moreover, it uses multiple synchronization barriers through kernel launches in different streams, plus the additional latency of successive kernel launches and coordination with the CPU host.</p>
+<p>Other more novel GPU algorithms are available for small \(k\), namely the selection algorithm in the fgknn library&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib41">41</a>]. This is a complex algorithm that may suffer from too many synchronization points, greater kernel launch overhead, usage of slower memories, excessive use of hierarchy, partitioning and buffering. However, we take inspiration from this particular algorithm through the use of parallel merges as seen in their <em>merge queue</em> structure.</p>
+</section>
+</section>
+</section>
+<section>
+<h2>4 Fast k-selection on the GPU</h2>
+
+<p>For any CPU or GPU algorithm, either memory or arithmetic throughput should be the limiting factor as per the roofline performance model&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib48">48</a>]. For input from global memory, \(k\)-selection cannot run faster than the time required to scan the input once at peak memory bandwidth. We aim to get as close to this limit as possible. Thus, we wish to perform a single pass over the input data (from global memory or produced on-the-fly, perhaps fused with a kernel that is generating the data).</p>
+<p>We want to keep intermediate state in the fastest memory: the register file.
+The major disadvantage of register memory is that the indexing into the register file must be known at assembly time, which is a strong constraint on the algorithm.</p>
+<section>
+<h3>4.1 In-register sorting</h3>
+
+<p>We use an in-register sorting primitive as a building block. Sorting networks are commonly used on SIMD architectures&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib13">13</a>], as they exploit vector parallelism. They are easily implemented on the GPU, and we build sorting networks with lane-stride register arrays.</p>
+<p>We use a variant of Batcher’s bitonic sorting network&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib8">8</a>], which is a set of parallel merges on an array of size&#160;\(2^{k}\). Each merge takes \(s\) arrays of length \(t\) (\(s\) and \(t\) a power of 2) to \(s/2\) arrays of length \(2t\), using \(\log_{2}(t)\) parallel steps. A bitonic sort applies this merge recursively: to sort an array of length \(\ell\), merge \(\ell\) arrays of length \(1\) to \(\ell/2\) arrays of length \(2\), to \(\ell/4\) arrays of length \(4\), successively to \(1\) sorted array of length \(\ell\), leading to \(\frac{1}{2}(\log_{2}(\ell)^{2}+\log_{2}(\ell))\) parallel merge steps.</p>
+<figure>
+<figcaption>Algorithm 1  Odd-size merging network</figcaption>
+
+<p>function merge-odd(\([L_{i}]_{i=0:\ell_{L}},[R_{i}]_{i=0:\ell_{R}}\))
+
+</p>
+<p>parallel for \(i\leftarrow 0:\min(\ell_{L},\ell_{R})\) do
+
+</p>
+<p>\(\triangleright\) inverted 1st stage; inputs are already sorted
+
+</p>
+<p>compare-swap(\(L_{\ell_{L}-i-1},R_{i}\))
+
+</p>
+<p>end for
+</p>
+<p>parallel do
+</p>
+<p>\(\triangleright\) If \(\ell_{L}=\ell_{R}\) and a power-of-2, these are equivalent
+
+</p>
+<p>merge-odd-continue(\([L_{i}]_{i=0:\ell_{L}}\), left)
+
+</p>
+<p>merge-odd-continue(\([R_{i}]_{i=0:\ell_{R}}\), right)
+
+</p>
+<p>end do
+</p>
+<p>end function
+</p>
+<p>function merge-odd-continue(\([x_{i}]_{i=0:\ell},p\))
+
+</p>
+<p>if \(\ell&gt;1\) then
+
+</p>
+<p>\(h\leftarrow 2^{\left\lceil\log_{2}\ell\right\rceil-1}\) \(\triangleright\) largest power-of-2 \(&lt;\ell\)
+
+</p>
+<p>parallel for \(i\leftarrow 0:\ell-h\) do
+
+</p>
+<p>\(\triangleright\) Implemented with warp shuffle butterfly
+
+</p>
+<p>compare-swap(\(x_{i},x_{i+h}\))
+
+</p>
+<p>end for
+</p>
+<p>parallel do
+</p>
+<p>if \(p\) = left then \(\triangleright\) left side recursion
+
+</p>
+<p>merge-odd-continue(\([x_{i}]_{i=0:\ell-h},\texttt{left}\))
+
+</p>
+<p>merge-odd-continue(\([x_{i}]_{i=\ell-h:\ell},\texttt{right}\))
+
+</p>
+<p>else\(\triangleright\) right side recursion
+
+</p>
+<p>merge-odd-continue(\([x_{i}]_{i=0:h},\texttt{left}\))
+
+</p>
+<p>merge-odd-continue(\([x_{i}]_{i=h:\ell},\texttt{right}\))
+
+</p>
+<p>end if
+</p>
+<p>end do
+</p>
+<p>end if
+</p>
+<p>end function
+</p>
+
+</figure>
+<figure>
+<figcaption>Figure 1: 
+Odd-size network merging arrays of sizes 5 and 3.
+Bullets indicate parallel compare/swap. Dashed lines are elided elements or comparisons.
+</figcaption>
+</figure>
+<section>
+<h4>Odd-size merging and sorting networks.</h4>
+
+<p>If some input data is already sorted, we can modify the network to avoid merging steps. We may also not have a full power-of-2 set of data, in which case we can efficiently shortcut to deal with the smaller size.</p>
+<p>Algorithm&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#alg1">1</a> is an odd-sized merging network that merges already sorted left and right arrays, each of arbitrary length. While the bitonic network merges bitonic sequences, we start with monotonic sequences: sequences sorted monotonically. A bitonic merge is made monotonic by reversing the first comparator stage.</p>
+<p>The odd size algorithm is derived by considering arrays to be padded to the next highest power-of-2 size with dummy elements that are never swapped (the merge is monotonic) and are already properly positioned; any comparisons with dummy elements are elided. A left array is considered to be padded with dummy elements at the start; a right array has them at the end. A merge of two sorted arrays of length \(\ell_{L}\) and \(\ell_{R}\) to a sorted array of \(\ell_{L}+\ell_{R}\) requires \(\left\lceil\log_{2}(\max(\ell_{L},\ell_{R}))\right\rceil+1\) parallel steps. Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S4.F1">1</a> shows Algorithm&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#alg1">1</a>’s merging network for arrays of size 5 and 3, with 4 parallel steps.</p>
+<p>The compare-swap is implemented using warp shuffles on a lane-stride register array. Swaps with a stride a multiple of 32 occur directly within a lane as the lane holds both elements locally. Swaps of stride \(\leq 16\) or a non-multiple of 32 occur with warp shuffles. In practice, used array lengths are multiples of 32 as they are held in lane-stride arrays.</p>
+<figure>
+<figcaption>Algorithm 2  Odd-size sorting network</figcaption>
+
+<p>function sort-odd(\([x_{i}]_{i=0:\ell}\))
+
+</p>
+<p>if \(\ell&gt;1\) then
+
+</p>
+<p>parallel do
+</p>
+<p>sort-odd(\([x_{i}]_{i=0:\left\lfloor\ell/2\right\rfloor}\))
+
+</p>
+<p>sort-odd(\([x_{i}]_{i={\left\lfloor\ell/2\right\rfloor}:\ell}\))
+
+</p>
+<p>end do
+</p>
+<p>merge-odd(\([x_{i}]_{i=0:\left\lfloor\ell/2\right\rfloor},[x_{i}]_{i={\left\lfloor\ell/2\right\rfloor}:\ell}\))
+
+</p>
+<p>end if
+</p>
+<p>end function
+</p>
+
+</figure>
+<p>Algorithm&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#alg2">2</a> extends the merge to a full sort. Assuming no structure present in the input data, \(\frac{1}{2}(\left\lceil\log_{2}(\ell)\right\rceil^{2}+\left\lceil\log_{2}(\ell)\right\rceil)\) parallel steps are required for sorting data of length \(\ell\).</p>
+</section>
+</section>
+<section>
+<h3>4.2 WarpSelect</h3>
+
+<p>Our \(k\)-selection implementation, WarpSelect, maintains state entirely in registers, requires only a single pass over data and avoids cross-warp synchronization. It uses merge-odd and sort-odd as primitives. Since the register file provides much more storage than shared memory, it supports \(k\leq 1024\). Each warp is dedicated to \(k\)-selection to a single one of the \(n\) arrays \([a_{i}]\). If \(n\) is large enough, a single warp per each \([a_{i}]\) will result in full GPU occupancy. Large \(\ell\) per warp is handled by recursive decomposition, if \(\ell\) is known in advance.</p>
+<figure>
+<figcaption>Figure 2: 
+Overview of WarpSelect. The input values stream in on the left, and the warp queue on the right holds the output result.
+</figcaption>
+</figure>
+<section>
+<h4>Overview.</h4>
+
+<p>Our approach (Algorithm&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#alg3">3</a> and Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S4.F2">2</a>) operates on values, with associated indices carried along (omitted from the description for simplicity). It selects the \(k\) least values that come from global memory, or from intermediate value registers if fused into another kernel providing the values. Let \([a_{i}]_{i=0:\ell}\) be the sequence provided for selection.</p>
+<p>The elements (on the left of Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S4.F2">2</a>) are processed in groups of 32, the warp size. Lane \(j\) is responsible for processing \(\{a_{j},a_{32+j},...\}\); thus, if the elements come from global memory, the reads are contiguous and coalesced into a minimal number of memory transactions.</p>
+<figure>
+<figcaption>Algorithm 3  WarpSelect pseudocode for lane \(j\)</figcaption>
+
+<p>function WarpSelect(\(a\))
+
+</p>
+<p>if \(a&lt;T_{0}^{j}\) then
+
+</p>
+<p>
+                
+                 insert \(a\) into our \([T_{i}^{j}]_{i=0:t}\)
+
+</p>
+<p>end if
+</p>
+<p>if warp-ballot(\(T_{0}^{j}&lt;W_{k-1})\) then 
+</p>
+<p>\(\triangleright\) Reinterpret thread queues as lane-stride array
+
+</p>
+<p>\([\alpha_{i}]_{i=0:32t}\leftarrow\textsc{cast}([T_{i}^{j}]_{i=0:t,j=0:32})\)
+
+</p>
+<p>\(\triangleright\) concatenate and sort thread queues
+
+</p>
+<p>sort-odd(\([\alpha_{i}]_{i=0:32t}\))
+
+</p>
+<p>merge-odd(\([W_{i}]_{i=0:k},[\alpha_{i}]_{i=0:32t}\))
+
+</p>
+<p>\(\triangleright\) Reinterpret lane-stride array as thread queues
+
+</p>
+<p>\([T_{i}^{j}]_{i=0:t,j=0:32}\leftarrow\textsc{cast}([\alpha_{i}]_{i=0:32t})\)
+
+</p>
+<p>reverse-array(\([T_{i}]_{i=0:t}\))
+
+</p>
+<p>\(\triangleright\) Back in thread queue order, invariant restored
+
+</p>
+<p>end if
+</p>
+<p>end function
+</p>
+
+</figure>
+</section>
+<section>
+<h4>Data structures.</h4>
+
+<p>Each lane \(j\) maintains a small queue of \(t\) elements in registers, called the thread queues \([T_{i}^{j}]_{i=0:t}\), ordered from largest to smallest (\(T_{i}^{j}\geq T_{i+1}^{j}\)). The choice of \(t\) is made relative to \(k\), see Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S4.SS3">4.3</a>. The thread queue is a first-level filter for new values coming in. If a new \(a_{32i+j}\) is greater than the largest key currently in the queue, \(T_{0}^{j}\), it is guaranteed that it won’t be in the \(k\) smallest final results.</p>
+<p>The warp shares a lane-stride register array of \(k\) smallest seen elements, \([W_{i}]_{i=0:k}\), called the warp queue. It is ordered from smallest to largest (\(W_{i}\leq W_{i+1}\)); if the requested \(k\) is not a multiple of 32, we round it up.
+This is a second level data structure that will be used to maintain all of the \(k\) smallest warp-wide seen values. The thread and warp queues are initialized to maximum sentinel values, e.g.,&#160;\(+\infty\).</p>
+</section>
+<section>
+<h4>Update.</h4>
+
+<p>The three invariants maintained are:</p>
+
+<ul>
+<li>• 
+<p>all per-lane \(T_{0}^{j}\) are not in the min-\(k\)</p></li>
+<li>• 
+<p>all per-lane \(T_{0}^{j}\) are greater than all warp queue keys \(W_{i}\)</p></li>
+<li>• 
+<p>all \(a_{i}\) seen so far in the min-\(k\) are contained in either some lane’s thread queue (\([T_{i}^{j}]_{i=0:t,j=0:32}\)), or in the warp queue.</p></li>
+</ul>
+
+<p>Lane \(j\) receives a new \(a_{32i+j}\) and attempts to insert it into its thread queue. If \(a_{32i+j}&gt;T_{0}^{j}\), then the new pair is by definition not in the \(k\) minimum, and can be rejected.</p>
+<p>Otherwise, it is inserted into its proper sorted position in the thread queue, thus ejecting the old \(T_{0}^{j}\). All lanes complete doing this with their new received pair and their thread queue, but it is now possible that the second invariant have been violated. Using the warp ballot instruction, we determine if any lane has violated the second invariant. If not, we are free to continue processing new elements.</p>
+</section>
+<section>
+<h4>Restoring the invariants.</h4>
+
+<p>If any lane has its invariant violated, then the warp uses odd-merge to merge and sort the thread and warp queues together. The new warp queue will be the min-\(k\) elements across the merged, sorted queues, and the new thread queues will be the remainder, from min-\((k+1)\) to min-\((k+32t+1)\). This restores the invariants and we are free to continue processing subsequent elements.</p>
+<p>Since the thread and warp queues are already sorted, we merge the sorted warp queue of length \(k\) with 32 sorted arrays of length \(t\). Supporting odd-sized merges is important because Batcher’s formulation would require that \(32t=k\) and is a power-of-2; thus if \(k=1024\), \(t\) must be 32. We found that the optimal \(t\) is way smaller (see below).</p>
+<p>Using odd-merge to merge the 32 already sorted thread queues would require a struct-of-arrays to array-of-structs transposition in registers across the warp, since the \(t\) successive sorted values are held in different registers in the same lane rather than a lane-stride array. This is possible&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib12">12</a>], but would use a comparable number of warp shuffles, so we just reinterpret the thread queue registers as an (unsorted) lane-stride array and sort from scratch. Significant speedup is realizable by using odd-merge for the merge of the aggregate sorted thread queues with the warp queue.</p>
+</section>
+<section>
+<h4>Handling the remainder.</h4>
+
+<p>If there are remainder elements because \(\ell\) is not a multiple of 32, those are inserted into the thread queues for the lanes that have them, after which we proceed to the output stage.</p>
+</section>
+<section>
+<h4>Output.</h4>
+
+<p>A final sort and merge is made of the thread and warp queues, after which the warp queue holds all min-\(k\) values.</p>
+</section>
+</section>
+<section>
+<h3>4.3 Complexity and parameter selection</h3>
+
+
+<p>For each incoming group of 32 elements, WarpSelect can perform 1, 2 or 3 constant-time operations, all happening in warp-wide parallel time:</p>
+<ol>
+<li>1. 
+<p>read 32 elements, compare to all thread queue heads \(T_{0}^{j}\), cost \(C_{1}\), happens \(N_{1}\) times;</p></li>
+<li>2. 
+<p>if \(\exists j\in\{0,...,31\}\), \(a_{32n+j}&lt;T_{0}^{j}\), perform insertion sort on those specific thread queues, cost \(C_{2}=\mathcal{O}(t)\), happens \(N_{2}\) times;</p></li>
+<li>3. 
+<p>if \(\exists j,T_{0}^{j}&lt;W_{k-1}\), sort and merge queues, cost \(C_{3}=\mathcal{O}(t\log(32t)^{2}+k\log(\max(k,32t)))\), happens \(N_{3}\) times.</p></li>
+</ol>
+
+<p>Thus, the total cost is \(N_{1}C_{1}+N_{2}C_{2}+N_{3}C_{3}\). \(N_{1}=\ell/32\), and on random data drawn independently, \(N_{2}=\mathcal{O}(k\log(\ell))\) and \(N_{3}=\mathcal{O}(k\log(\ell)/t)\), see the Appendix for a full derivation.
+Hence, the trade-off is to balance a cost in \(N_{2}C_{2}\) and one in \(N_{3}C_{3}\).
+The practical choice for \(t\) given \(k\) and \(\ell\) was made by experiment on a variety of \(k\)-NN data. For \(k\leq 32\), we use \(t=2\), \(k\leq 128\) uses \(t=3\), \(k\leq 256\) uses \(t=4\), and \(k\leq 1024\) uses \(t=8\), all irrespective of \(\ell\).</p>
+</section>
+</section>
+<section>
+<h2>5 Computation layout</h2>
+
+<p>This section explains how IVFADC, one of the indexing methods originally built upon product quantization&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib25">25</a>], is implemented efficiently. Details on distance computations and articulation with \(k\)-selection are the key to understanding why this method can outperform more recent GPU-compliant approximate nearest neighbor strategies&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib47">47</a>].</p>
+<section>
+<h3>5.1 Exact search</h3>
+
+<p>We briefly come back to the exhaustive search method, often referred to as exact brute-force. It is interesting on its own for exact nearest neighbor search in small datasets. It is also a component of many indexes in the literature. In our case, we use it for the IVFADC coarse quantizer \(q_{1}\).</p>
+<p>As stated in Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S2">2</a>, the distance computation boils down to a matrix multiplication. We use optimized GEMM routines in the cuBLAS library to calculate the \(-2\langle x_{j},y_{i}\rangle\) term for L2 distance, resulting in a partial distance matrix \(D^{\prime}\). To complete the distance calculation, we use a fused \(k\)-selection kernel that adds the \(\|y_{i}\|^{2}\) term to each entry of the distance matrix and immediately submits the value to \(k\)-selection in registers. The \(\|x_{j}\|^{2}\) term need not be taken into account before \(k\)-selection. Kernel fusion thus allows for only 2 passes (GEMM write, \(k\)-select read) over \(D^{\prime}\), compared to other implementations that may require 3 or more.
+Row-wise \(k\)-selection is likely not fusable with a well-tuned GEMM kernel, or would result in lower overall efficiency.</p>
+<p>As \(D^{\prime}\) does not fit in GPU memory for realistic problem sizes, the problem is tiled over the batch of queries, with \(t_{q}\leq n_{q}\) queries being run in a single tile. Each of the \(\left\lceil n_{q}/t_{q}\right\rceil\) tiles are independent problems, but we run two in parallel on different streams to better occupy the GPU, so the effective memory requirement of \(D\) is \(\mathcal{O}(2\ell t_{q})\). The computation can similarly be tiled over \(\ell\). For very large input coming from the CPU, we support buffering with pinned memory to overlap CPU to GPU copy with GPU compute.</p>
+</section>
+<section>
+<h3>5.2 IVFADC indexing</h3>
+
+<section>
+<h4>PQ lookup tables.</h4>
+
+
+<p>At its core, the IVFADC requires computing the distance from a vector to a set of product quantization reproduction values. By developing Equation&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S2.E6">6</a>) for a database vector \(y\), we obtain:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\|x-q(y)\|^{2}_{2}=\|x-q_{1}(y)-q_{2}(y-q_{1}(y))\|^{2}_{2}.\]</td>
+<td></td>
+<td rowspan="1">(7)</td></tr></tbody>
+</table>
+<p>If we decompose the residual vectors left after \(q_{1}\) as:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle y-q_{1}(y)\)</td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle[\widetilde{y^{1}}\cdots\widetilde{y^{b}}]\textrm{ and }\)</td>
+<td></td>
+<td rowspan="1">(8)</td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle x-q_{1}(y)\)</td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle[\widetilde{x^{1}}\cdots\widetilde{x^{b}}]\)</td>
+<td></td>
+<td rowspan="1">(9)</td></tr></tbody>
+</table>
+<p>then the distance is rewritten as:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\|x-q(y)\|^{2}_{2}=\|\widetilde{x^{1}}-q^{1}(\widetilde{y^{1}})\|_{2}^{2}+...+\|\widetilde{x^{b}}-q^{b}(\widetilde{y^{b}})\|_{2}^{2}.\]</td>
+<td></td>
+<td rowspan="1">(10)</td></tr></tbody>
+</table>
+<p>Each quantizer \(q^{1},...,q^{b}\) has 256 reproduction values, so when \(x\) and \(q_{1}(y)\) are known all distances can be precomputed and stored in tables \(T_{1},...,T_{b}\) each of size 256&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib25">25</a>].
+Computing the sum&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S5.E10">10</a>) consists of \(b\) look-ups and additions. Comparing the cost to compute \(n\) distances:</p>
+<ul>
+<li>• 
+<p>Explicit computation: \(n\times d\) mutiply-adds;</p></li>
+<li>• 
+<p>With lookup tables: \(256\times d\) multiply-adds and \(n\times b\) lookup-adds.</p></li>
+</ul>
+<p>This is the key to the efficiency of the product quantizer.
+In our GPU implementation, \(b\) is any multiple of 4 up to 64. The codes are stored as sequential groups of \(b\) bytes per vector within lists.</p>
+
+</section>
+<section>
+<h4>IVFADC lookup tables.</h4>
+
+<p>When scanning over the elements of the inverted list \(\mathcal{I}_{L}\) (where by definition \(q_{1}(y)\) is constant), the look-up table method can be applied, as the query \(x\) and \(q_{1}(y)\) are known.</p>
+
+<p>Moreover, the computation of the tables \(T_{1}\dots T_{b}\) is further optimized&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib5">5</a>].
+The expression of \(\|x-q(y)\|_{2}^{2}\) in Equation (<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S5.E7">7</a>) can be decomposed as:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\underbrace{\|q_{2}(...)\|_{2}^{2}+2\langle q_{1}(y),q_{2}(...)\rangle}_{\textrm{term 1}}+\underbrace{\|x-q_{1}(y)\|_{2}^{2}}_{\textrm{term 2}}-2\underbrace{\langle x,q_{2}(...)\rangle}_{\textrm{term 3}}.\]</td>
+<td></td>
+<td rowspan="1">(11)</td></tr></tbody>
+</table>
+
+
+<p>The objective is to minimize inner loop computations. The computations we can do in advance and store in lookup tables are as follows:</p>
+<ul>
+<li>• 
+<p>Term 1 is independent of the query. It can be precomputed from the quantizers, and stored in a table \(\mathcal{T}\) of size \(|\mathcal{C}_{1}|\times 256\times b\);</p></li>
+<li>• 
+<p>Term 2 is the distance to \(q_{1}\)’s reproduction value. It is thus a by-product of the first-level quantizer \(q_{1}\);</p></li>
+<li>• 
+<p>Term 3 can be computed independently of the inverted list. Its computation costs \(d\times 256\) multiply-adds.</p></li>
+</ul>
+<p>This decomposition is used to produce the lookup tables \(T_{1}\dots T_{b}\) used during the scan of the inverted list.
+For a single query, computing the \(\tau\times b\) tables from scratch costs \(\tau\times d\times 256\) multiply-adds, while this decomposition costs \(256\times d\) multiply-adds and \(\tau\times b\times 256\) additions. On the GPU, the memory usage of \(\mathcal{T}\) can be prohibitive, so we enable the decomposition only when memory is a not a concern.</p>
+
+</section>
+</section>
+<section>
+<h3>5.3 GPU implementation</h3>
+
+<p>Algorithm&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#alg4">4</a> summarizes the process as one would implement it on a CPU. The inverted lists are stored as two separate arrays, for PQ codes and associated IDs. IDs are resolved only if \(k\)-selection determines \(k\)-nearest membership. This lookup yields a few sparse memory reads in a large array, thus the IDs can optionally be stored on CPU for tiny performance cost.</p>
+<section>
+<h4>List scanning.</h4>
+
+<p>A kernel is responsible for scanning the \(\tau\) closest inverted lists for each query, and calculating the per-vector pair distances using the lookup tables \(T_{i}\). The \(T_{i}\) are stored in shared memory: up to \(n_{q}\times\tau\times\max_{i}|\mathcal{I}_{i}|\times b\) lookups are required for a query set (trillions of accesses in practice), and are random access. This limits \(b\) to at most 48 (32-bit floating point) or 96 (16-bit floating point) with current architectures. In case we do not use the decomposition of Equation&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S5.E11">11</a>), the \(T_{i}\) are calculated by a separate kernel before scanning.</p>
+</section>
+<section>
+<h4>Multi-pass kernels.</h4>
+
+<p>Each \(n_{q}\times\tau\) pairs of query against inverted list can be processed independently. At one extreme, a block is dedicated to each of these, resulting in up to \(n_{q}\times\tau\times\max_{i}|\mathcal{I}_{i}|\) partial results being written back to global memory, which is then \(k\)-selected to \(n_{q}\times k\) final results. This yields high parallelism but can exceed available GPU global memory; as with exact search, we choose a tile size \(t_{q}\leq n_{q}\) to reduce memory consumption, bounding its complexity by \(\mathcal{O}(2t_{q}\tau\max_{i}|\mathcal{I}_{i}|)\) with multi-streaming.</p>
+<p>A single warp could be dedicated to \(k\)-selection of each \(t_{q}\) set of lists, which could result in low parallelism. We introduce a two-pass \(k\)-selection, reducing \(t_{q}\times\tau\times\max_{i}|\mathcal{I}_{i}|\) to \(t_{q}\times f\times k\) partial results for some subdivision factor \(f\). This is reduced again via \(k\)-selection to the final \(t_{q}\times k\) results.</p>
+</section>
+<section>
+<h4>Fused kernel.</h4>
+
+<p>As with exact search, we experimented with a kernel that dedicates a single block to scanning all \(\tau\) lists for a single query, with \(k\)-selection fused with distance computation. This is possible as WarpSelect does not fight for the shared memory resource which is severely limited. This reduces global memory write-back, since almost all intermediate results can be eliminated. However, unlike \(k\)-selection overhead for exact computation, a significant portion of the runtime is the gather from the \(T_{i}\) in shared memory and linear scanning of the \(\mathcal{I}_{i}\) from global memory; the write-back is not a dominant contributor. Timing for the fused kernel is improved by at most 15%, and for some problem sizes would be subject to lower parallelism and worse performance without subsequent decomposition. Therefore, and for reasons of implementation simplicity, we do not use this layout.</p>
+<figure>
+<figcaption>Algorithm 4  IVFPQ batch search routine</figcaption>
+
+<p>function ivfpq-search(\([x_{1},...,x_{n_{\mathrm{q}}}]\), \(\mathcal{I}_{1},...,\mathcal{I}_{|\mathcal{C}_{1}|}\))
+
+</p>
+<p>for \(i\leftarrow 0:{n_{\mathrm{q}}}\) do \(\triangleright\) batch quantization of Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S5.SS1">5.1</a>
+
+</p>
+<p>\(L_{\mathrm{IVF}}^{i}\leftarrow\tau\text{-}\textrm{argmin}_{c\in\mathcal{C}_{1}}\|x-c\|_{2}\)
+
+</p>
+<p>end for
+</p>
+<p>for \(i\leftarrow 0:{n_{\mathrm{q}}}\) do
+
+</p>
+<p>\(L\leftarrow[]\) \(\triangleright\) distance table
+
+</p>
+<p>
+                
+                 Compute term 3 (see Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S5.SS2.SSS0.Px2">5.2</a>)
+
+</p>
+<p>for \(L\) in \(L_{\mathrm{IVF}}^{i}\) do \(\triangleright\) \(\tau\) loops
+
+</p>
+<p>
+                
+                   Compute distance tables \(T_{1},...,T_{b}\)
+
+</p>
+<p>for \(j\) in \(\mathcal{I}_{L}\) do
+
+</p>
+<p>\(\triangleright\) distance estimation, Equation (<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S5.E10">10</a>)
+
+</p>
+<p>\(d\leftarrow\|x_{i}-q(y_{j})\|^{2}_{2}\)
+
+</p>
+<p>
+                
+                    Append \((d,L,j)\) to \(L\)
+
+</p>
+<p>end for
+</p>
+<p>end for
+</p>
+<p>\(R_{i}\leftarrow\) k-select smallest distances \(d\) from \(L\)
+
+</p>
+<p>end for
+</p>
+<p>return R
+
+</p>
+<p>end function
+</p>
+
+</figure>
+</section>
+</section>
+<section>
+<h3>5.4 Multi-GPU parallelism</h3>
+
+<p>Modern servers can support several GPUs. We employ this capability for both compute power and memory.</p>
+<section>
+<h4>Replication.</h4>
+
+<p>If an index instance fits in the memory of a single GPU, it can be replicated across \(\mathcal{R}\) different GPUs. To query \({n_{\mathrm{q}}}\) vectors, each replica handles a fraction \({n_{\mathrm{q}}}/\mathcal{R}\) of the queries, joining the results back together on a single GPU or in CPU memory. Replication has near linear speedup, except for a potential loss in efficiency for small \({n_{\mathrm{q}}}\).</p>
+</section>
+<section>
+<h4>Sharding.</h4>
+
+<p>If an index instance does not fit in the memory of a single GPU, an index can be sharded across \(\mathcal{S}\) different GPUs. For adding \(\ell\) vectors, each shard receives \(\ell/\mathcal{S}\) of the vectors, and for query, each shard handles the full query set \({n_{\mathrm{q}}}\), joining the partial results (an additional round of \(k\)-selection is still required) on a single GPU or in CPU memory. For a given index size \(\ell\), sharding will yield a speedup (sharding has a query of \({n_{\mathrm{q}}}\) against \(\ell/\mathcal{S}\) versus replication with a query of \({n_{\mathrm{q}}}/\mathcal{R}\) against \(\ell\)), but is usually less than pure replication due to fixed overhead and cost of subsequent \(k\)-selection.</p>
+<p>Replication and sharding can be used together (\(\mathcal{S}\) shards, each with \(\mathcal{R}\) replicas for \(\mathcal{S}\times\mathcal{R}\) GPUs in total). Sharding or replication are both fairly trivial, and the same principle can be used to distribute an index across multiple machines.</p>
+
+</section>
+</section>
+</section>
+<section>
+<h2>6 Experiments &amp; Applications</h2>
+
+<p>This section compares our GPU \(k\)-selection and nearest-neighbor approach to existing libraries. Unless stated otherwise, experiments are carried out on a 2\(\times\)2.8GHz Intel Xeon E5-2680v2 with 4 Maxwell Titan X GPUs on CUDA 8.0.</p>
+<section>
+<h3>6.1 k-selection performance</h3>
+
+<p>We compare against two other GPU small \(k\)-selection implementations: the row-based Merge Queue with Buffered Search and Hierarchical Partition extracted from the fgknn library of Tang et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib41">41</a>] and Truncated Bitonic Sort (TBiS) from Sismanis et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib40">40</a>]. Both were extracted from their respective exact search libraries.</p>
+<p>We evaluate \(k\)-selection for \(k=100\) and 1000 of each row from a row-major matrix \(n_{q}\times\ell\) of random 32-bit floating point values on a single Titan X. The batch size \(n_{q}\) is fixed at 10000, and the array lengths \(\ell\) vary from 1000 to 128000. Inputs and outputs to the problem remain resident in GPU memory, with the output being of size \(n_{q}\times k\), with corresponding indices. Thus, the input problem sizes range from 40 MB (\(\ell\) = \(1000\)) to 5.12 GB (\(\ell\) = \(128\)k). TBiS requires large auxiliary storage, and is limited to \(\ell\leq 48000\) in our tests.</p>
+<figure>
+<figcaption>Figure 3: 
+Runtimes for different \(k\)-selection methods, as a function of array length \(\ell\). Simultaneous arrays processed are \(n_{q}=10000\). \(k=100\) for full lines, \(k=1000\) for dashed lines.
+</figcaption>
+</figure>
+<p>Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S6.F3">3</a> shows our relative performance against TBiS and fgknn. It also includes the peak possible performance given by the memory bandwidth limit of the Titan X. The relative performance of WarpSelect over fgknn increases for larger \(k\); even TBiS starts to outperform fgknn for larger \(\ell\) at \(k=1000\). We look especially at the largest \(\ell=128000\). WarpSelect is \(1.62\times\) faster at \(k=100\), \(2.01\times\) at \(k=1000\). Performance against peak possible drops off for all implementations at larger \(k\). WarpSelect operates at 55% of peak at \(k=100\) but only 16% of peak at \(k=1000\). This is due to additional overhead assocated with bigger thread queues and merge/sort networks for large \(k\).</p>
+<section>
+<h4>Differences from fgknn.</h4>
+
+<p>WarpSelect is influenced by fgknn, but has several improvements: all state is maintained in registers (no shared memory), no inter-warp synchronization or buffering is used, no “hierarchical partition”, the \(k\)-selection can be fused into other kernels, and it uses odd-size networks for efficient merging and sorting.</p>
+</section>
+</section>
+<section>
+<h3>6.2 k-means clustering</h3>
+
+<p>The exact search method with \(k=1\) can be used by a \(k\)-means clustering method in the assignment stage, to assign \({n_{\mathrm{q}}}\) training vectors to \(|\mathcal{C}_{1}|\) centroids. Despite the fact that it does not use the IVFADC and \(k=1\) selection is trivial (a parallel reduction is used for the \(k=1\) case, not WarpSelect), \(k\)-means is a good benchmark for the clustering used to train the quantizer \(q_{1}\).</p>
+<p>We apply the algorithm on MNIST8m images. The 8.1M images are graylevel digits in 28x28 pixels, linearized to vectors of 784-d. We compare this \(k\)-means implementation to the GPU \(k\)-means of BIDMach&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib11">11</a>], which was shown to be more efficient than several distributed \(k\)-means implementations that require dozens of machines<sup>3</sup><sup>3</sup>
+              3
+              
+              
+            BIDMach numbers from https://github.com/BIDData/BIDMach/wiki/Benchmarks\#KMeans.
+Both algorithms were run for 20 iterations. Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S6.T1">1</a> shows that our implementation is more than 2\(\times\) faster, although both are built upon cuBLAS. Our implementation receives some benefit from the \(k\)-selection fusion into L2 distance computation. For multi-GPU execution via replicas, the speedup is close to linear for large enough problems (3.16\(\times\) for 4 GPUs with 4096 centroids).
+Note that this benchmark is somewhat unrealistic, as one would typically sub-sample the dataset randomly when so few centroids are requested.</p>
+<figure>
+
+<figcaption>Table 1: 
+MNIST8m \(k\)-means performance
+</figcaption>
+</figure>
+<section>
+<h4>Large scale.</h4>
+
+<p>We can also compare to&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib3">3</a>], an approximate CPU method that clusters \(10^{8}\) 128-d vectors to 85k centroids. Their clustering method runs in 46&#160;minutes, but requires 56&#160;minutes (at least) of pre-processing to encode the vectors. Our method performs <em>exact</em> k-means on 4&#160;GPUs in 52&#160;minutes without any pre-processing.</p>
+</section>
+</section>
+<section>
+<h3>6.3 Exact nearest neighbor search</h3>
+
+<p>We consider a classical dataset used to evaluate nearest neighbor search: Sift1M&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib25">25</a>]. Its characteristic sizes are \(\ell=10^{6}\), \(d=128\), \({n_{\mathrm{q}}}=10^{4}\). Computing the partial distance matrix \(D^{\prime}\) costs \({n_{\mathrm{q}}}\times\ell\times d=1.28\) Tflop, which runs in less than one second on current GPUs. Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S6.F4">4</a> shows the cost of the distance computations against the cost of our tiling of the GEMM for the \(-2\left&lt;x_{j},y_{i}\right&gt;\) term of Equation&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S2.E2">2</a> and the peak possible \(k\)-selection performance on the distance matrix of size \({n_{\mathrm{q}}}\times\ell\), which additionally accounts for reading the tiled result matrix \(D^{\prime}\) at peak memory bandwidth.</p>
+
+<p>In addition to our method from Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S5">5</a>, we include times from the two GPU libraries evaluated for \(k\)-selection performance in Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S6.SS1">6.1</a>.
+We make several observations:</p>
+<ul>
+<li>• 
+<p>for \(k\)-selection, the naive algorithm that sorts the full result array for each query using <code>thrust::sort_by_key</code> is more than \(10\times\) slower than the comparison methods;</p></li>
+<li>• 
+<p>L2 distance and \(k\)-selection cost is dominant for all but our method, which has 85&#160;% of the peak possible performance, assuming GEMM usage and our tiling of the partial distance matrix \(D^{\prime}\) on top of GEMM is close to optimal. The cuBLAS GEMM itself has low efficiency for small reduction sizes (\(d=128\));</p></li>
+<li>• 
+<p>Our fused L2/\(k\)-selection kernel is important. Our same exact algorithm without fusion (requiring an additional pass through \(D^{\prime}\)) is at least 25% slower.</p></li>
+</ul>
+
+<figure>
+<figcaption>Figure 4: 
+Exact search \(k\)-NN time for the SIFT1M dataset with varying \(k\) on 1 Titan X GPU. </figcaption>
+</figure>
+<p>Efficient \(k\)-selection is even more important in situations where approximate methods are used to compute distances, because the relative cost of \(k\)-selection with respect to distance computation increases.</p>
+</section>
+<section>
+<h3>6.4 Billion-scale approximate search</h3>
+
+<p>There are few studies on GPU-based approximate nearest-neighbor search on large datasets (\(\ell\gg 10^{6}\)). We report a few comparison points here on index search, using standard datasets and evaluation protocol in this field.</p>
+<section>
+<h4>SIFT1M.</h4>
+
+<p>For the sake of completeness, we first compare our GPU search speed on Sift1M with the implementation of Wieschollek et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib47">47</a>]. They obtain a nearest neighbor recall at 1 (fraction of queries where the true nearest neighbor is in the top 1 result) of R@1 = 0.51, and R@100 = 0.86 in 0.02 ms per query on a Titan X. For the same time budget, our implementation obtains R@1 = 0.80 and R@100 = 0.95.</p>
+</section>
+<section>
+<h4>SIFT1B.</h4>
+
+<p>We compare again with Wieschollek et al., on the Sift1B dataset&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib26">26</a>] of 1 billion SIFT image features at \({n_{\mathrm{q}}}=10^{4}\). We compare the search performance in terms of same memory usage for similar accuracy (more accurate methods may involve greater search time or memory usage). On a single GPU, with \(m=8\) bytes per vector, R@10 = 0.376 in 17.7 \(\mu\)s per query vector, versus their reported R@10 = 0.35 in 150 \(\mu\)s per query vector. Thus, our implementation is more accurate at a speed 8.5\(\times\) faster.</p>
+</section>
+<section>
+<h4>DEEP1B.</h4>
+
+<p>We also experimented on the Deep1B dataset&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib6">6</a>] of \(\ell\)=1 billion CNN representations for images at \({n_{\mathrm{q}}}=10^{4}\). The paper that introduces the dataset reports CPU results (1 thread): R@1 = 0.45 in 20 ms search time per vector. We use a PQ encoding of \(m=20\), with \(d=80\) via OPQ&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib17">17</a>], and \(|\mathcal{C}_{1}|=2^{18}\), which uses a comparable dataset storage as the original paper (20 GB). This requires multiple GPUs as it is too large for a single GPU’s global memory, so we consider 4 GPUs with \(\mathcal{S}=2\), \(\mathcal{R}=2\). We obtain a R@1 = 0.4517 in 0.0133 ms per vector. While the hardware platforms are different, it shows that making searches on GPUs is a game-changer in terms of speed achievable on a single machine.</p>
+<figure>
+
+<figcaption>Figure 5: 
+Speed/accuracy trade-off of brute-force 10-NN graph construction for the YFCC100M and DEEP1B datasets.
+</figcaption>
+</figure>
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/1702.08734v1/figs/flowers.jpg">
+<figcaption>Figure 6: 
+Path in the \(k\)-NN graph of 95 million images from YFCC100M. The first and the last image are given; the algorithm computes the smoothest path between them.
+</figcaption>
+</figure>
+</section>
+</section>
+<section>
+<h3>6.5 The k-NN graph</h3>
+
+<p>An example usage of our similarity search method is to construct a \(k\)-nearest neighbor graph of a dataset via brute force (all vectors queried against the entire index).</p>
+<section>
+<h4>Experimental setup.</h4>
+
+<p>We evaluate the trade-off between speed, precision and memory on two datasets: 95 million images from the Yfcc100M dataset&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib42">42</a>] and Deep1B. For Yfcc100M, we compute CNN descriptors as the one-before-last layer of a ResNet&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib23">23</a>], reduced to \(d\) = 128 with PCA.</p>
+
+<p>The evaluation measures the trade-off between:</p>
+<ul>
+<li>• 
+<p>Speed: How much time it takes to build the IVFADC index from scratch and construct the whole \(k\)-NN graph (\(k=10\)) by searching nearest neighbors for all vectors in the dataset. Thus, this is an end-to-end test that includes indexing as well as search time;</p></li>
+<li>• 
+<p>Quality: We sample 10,000 images for which we compute the exact nearest neighbors. Our accuracy measure is the fraction of 10 found nearest neighbors that are within the ground-truth 10 nearest neighbors.</p></li>
+</ul>
+
+<p>For Yfcc100M, we use a coarse quantizer (\(2^{16}\) centroids), and consider \(m=\) 16, 32 and 64 byte PQ encodings for each vector. For Deep1B, we pre-process the vectors to \(d=120\) via OPQ, use \(|\mathcal{C}_{1}|=2^{18}\) and consider \(m=\) 20, 40. For a given encoding, we vary \(\tau\) from 1 to 256, to obtain trade-offs between efficiency and quality, as seen in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S6.F5">5</a>.</p>
+</section>
+<section>
+<h4>Discussion.</h4>
+
+<p>For Yfcc100M we used \(\mathcal{S}=1\), \(\mathcal{R}=4\). An accuracy of more than 0.8 is obtained in 35&#160;minutes.
+For Deep1B, a lower-quality graph can be built in 6 hours, with higher quality in about half a day. We also experimented with more GPUs by doubling the replica set, using 8 Maxwell M40s (the M40 is roughly equivalent in performance to the Titan X). Performance is improved sub-linearly (\(\sim 1.6\times\) for \(m=20\), \(\sim 1.7\times\) for \(m=40\)).</p>
+<p>For comparison, the largest \(k\)-NN graph construction we are aware of used a dataset comprising 36.5 million 384-d vectors, which took a cluster of 128 CPU servers 108.7 hours of compute&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib45">45</a>], using NN-Descent&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib15">15</a>]. Note that NN-Descent could also build or refine the \(k\)-NN graph for the datasets we consider, but it has a large memory overhead over the graph storage, which is already 80&#160;GB for Deep1B. Moreover it requires random access across all vectors (384 GB for Deep1B).</p>
+<p>The largest GPU \(k\)-NN graph construction we found is a brute-force construction using exact search with GEMM, of a dataset of 20 million 15,000-d vectors, which took a cluster of 32 Tesla C2050 GPUs 10 days&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#bib.bib14">14</a>]. Assuming computation scales with GEMM cost for the distance matrix, this approach for Deep1B would take an impractical 200 days of computation time on their cluster.</p>
+</section>
+</section>
+<section>
+<h3>6.6 Using the k-NN graph</h3>
+
+
+<p>When a \(k\)-NN graph has been constructed for an image dataset, we can find paths in the graph between any two images, provided there is a single connected component (this is the case). For example, we can search the shortest path between two images of flowers, by propagating neighbors from a starting image to a destination image. Denoting by \(S\) and \(D\) the source and destination images, and \(d_{ij}\) the distance between nodes, we search the path \(P=\{p_{1},...,p_{n}\}\) with \(p_{1}=S\) and \(p_{n}=D\) such that</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\min_{P}\max_{i=1..n}d_{p_{i}p_{i+1}},\]</td>
+<td></td>
+<td rowspan="1">(12)</td></tr></tbody>
+</table>
+<p>i.e., we want to favor smooth transitions. An example result is shown in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S6.F6">6</a> from Yfcc100M<sup>4</sup><sup>4</sup>
+                4
+                
+                
+              The mapping from vectors to images is not available for Deep1B. It was obtained after 20&#160;seconds of propagation in a \(k\)-NN graph with \(k=15\) neighbors. Since there are many flower images in the dataset, the transitions are smooth.</p>
+
+
+</section>
+</section>
+<section>
+<h2>7 Conclusion</h2>
+
+<p>The arithmetic throughput and memory bandwidth of GPUs are well into the teraflops and hundreds of gigabytes per second.
+However, implementing algorithms that approach these performance levels is complex and counter-intuitive.
+In this paper, we presented the algorithmic structure of similarity search methods that achieves near-optimal performance on GPUs.</p>
+<p>This work enables applications that needed complex approximate algorithms before. For example, the approaches presented here make it possible to do exact \(k\)-means clustering or to compute the \(k\)-NN graph with simple brute-force approaches in less time than a CPU (or a cluster of them) would take to do this approximately.</p>
+<p>GPU hardware is now very common on scientific workstations, due to their popularity for machine learning algorithms.
+We believe that our work further demonstrates their interest for database applications.
+Along with this work, we are publishing a carefully engineered implementation of this paper’s algorithms, so that these GPUs can now also be used for efficient similarity search.</p>
+</section>
+<section>
+<h2>References</h2>
+
+<ul>
+      
+<li>[1]
+
+T.&#160;Alabi, J.&#160;D. Blanchard, B.&#160;Gordon, and R.&#160;Steinbach.
+
+
+Fast k-selection algorithms for graphics processing units.
+
+
+ACM Journal of Experimental Algorithmics, 17:4.2:4.1–4.2:4.29,
+October 2012.
+
+</li>
+      
+<li>[2]
+
+F.&#160;André, A.-M. Kermarrec, and N.&#160;L. Scouarnec.
+
+
+Cache locality is not enough: High-performance nearest neighbor
+search with product quantization fast scan.
+
+
+In Proc. International Conference on Very Large DataBases,
+pages 288–299, 2015.
+
+</li>
+      
+<li>[3]
+
+Y.&#160;Avrithis, Y.&#160;Kalantidis, E.&#160;Anagnostopoulos, and I.&#160;Z. Emiris.
+
+
+Web-scale image clustering revisited.
+
+
+In Proc. International Conference on Computer Vision, pages
+1502–1510, 2015.
+
+</li>
+      
+<li>[4]
+
+A.&#160;Babenko and V.&#160;Lempitsky.
+
+
+The inverted multi-index.
+
+
+In Proc. IEEE Conference on Computer Vision and Pattern
+Recognition, pages 3069–3076, June 2012.
+
+</li>
+      
+<li>[5]
+
+A.&#160;Babenko and V.&#160;Lempitsky.
+
+
+Improving bilayer product quantization for billion-scale approximate
+nearest neighbors in high dimensions.
+
+
+arXiv preprint arXiv:1404.1831, 2014.
+
+</li>
+      
+<li>[6]
+
+A.&#160;Babenko and V.&#160;Lempitsky.
+
+
+Efficient indexing of billion-scale datasets of deep descriptors.
+
+
+In Proc. IEEE Conference on Computer Vision and Pattern
+Recognition, pages 2055–2063, June 2016.
+
+</li>
+      
+<li>[7]
+
+R.&#160;Barrientos, J.&#160;Gómez, C.&#160;Tenllado, M.&#160;Prieto, and M.&#160;Marin.
+
+
+knn query processing in metric spaces using GPUs.
+
+
+In International European Conference on Parallel and Distributed
+Computing, volume 6852 of Lecture Notes in Computer Science, pages
+380–392, Bordeaux, France, September 2011. Springer.
+
+</li>
+      
+<li>[8]
+
+K.&#160;E. Batcher.
+
+
+Sorting networks and their applications.
+
+
+In Proc. Spring Joint Computer Conference, AFIPS ’68 (Spring),
+pages 307–314, New York, NY, USA, 1968. ACM.
+
+</li>
+      
+<li>[9]
+
+P.&#160;Boncz, W.&#160;Lehner, and T.&#160;Neumann.
+
+
+Special issue: Modern hardware.
+
+
+The VLDB Journal, 25(5):623–624, 2016.
+
+</li>
+      
+<li>[10]
+
+J.&#160;Canny, D.&#160;L.&#160;W. Hall, and D.&#160;Klein.
+
+
+A multi-teraflop constituency parser using GPUs.
+
+
+In Proc. Empirical Methods on Natural Language Processing,
+pages 1898–1907. ACL, 2013.
+
+</li>
+      
+<li>[11]
+
+J.&#160;Canny and H.&#160;Zhao.
+
+
+Bidmach: Large-scale learning with zero memory allocation.
+
+
+In BigLearn workshop, NIPS, 2013.
+
+</li>
+      
+<li>[12]
+
+B.&#160;Catanzaro, A.&#160;Keller, and M.&#160;Garland.
+
+
+A decomposition for in-place matrix transposition.
+
+
+In Proc. ACM Symposium on Principles and Practice of Parallel
+Programming, PPoPP ’14, pages 193–206, 2014.
+
+</li>
+      
+<li>[13]
+
+J.&#160;Chhugani, A.&#160;D. Nguyen, V.&#160;W. Lee, W.&#160;Macy, M.&#160;Hagog, Y.-K. Chen,
+A.&#160;Baransi, S.&#160;Kumar, and P.&#160;Dubey.
+
+
+Efficient implementation of sorting on multi-core simd cpu
+architecture.
+
+
+Proc. VLDB Endow., 1(2):1313–1324, August 2008.
+
+</li>
+      
+<li>[14]
+
+A.&#160;Dashti.
+
+
+Efficient computation of k-nearest neighbor graphs for large
+high-dimensional data sets on gpu clusters.
+
+
+Master’s thesis, University of Wisconsin Milwaukee, August 2013.
+
+</li>
+      
+<li>[15]
+
+W.&#160;Dong, M.&#160;Charikar, and K.&#160;Li.
+
+
+Efficient k-nearest neighbor graph construction for generic
+similarity measures.
+
+
+In WWW: Proceeding of the International Conference on World Wide
+Web, pages 577–586, March 2011.
+
+</li>
+      
+<li>[16]
+
+M.&#160;Douze, H.&#160;Jégou, and F.&#160;Perronnin.
+
+
+Polysemous codes.
+
+
+In Proc. European Conference on Computer Vision, pages
+785–801. Springer, October 2016.
+
+</li>
+      
+<li>[17]
+
+T.&#160;Ge, K.&#160;He, Q.&#160;Ke, and J.&#160;Sun.
+
+
+Optimized product quantization.
+
+
+IEEE Trans. PAMI, 36(4):744–755, 2014.
+
+</li>
+      
+<li>[18]
+
+Y.&#160;Gong and S.&#160;Lazebnik.
+
+
+Iterative quantization: A procrustean approach to learning binary
+codes.
+
+
+In Proc. IEEE Conference on Computer Vision and Pattern
+Recognition, pages 817–824, June 2011.
+
+</li>
+      
+<li>[19]
+
+Y.&#160;Gong, L.&#160;Wang, R.&#160;Guo, and S.&#160;Lazebnik.
+
+
+Multi-scale orderless pooling of deep convolutional activation
+features.
+
+
+In Proc. European Conference on Computer Vision, pages
+392–407, 2014.
+
+</li>
+      
+<li>[20]
+
+A.&#160;Gordo, J.&#160;Almazan, J.&#160;Revaud, and D.&#160;Larlus.
+
+
+Deep image retrieval: Learning global representations for image
+search.
+
+
+In Proc. European Conference on Computer Vision, pages
+241–257, 2016.
+
+</li>
+      
+<li>[21]
+
+S.&#160;Han, H.&#160;Mao, and W.&#160;J. Dally.
+
+
+Deep compression: Compressing deep neural networks with pruning,
+trained quantization and huffman coding.
+
+
+arXiv preprint arXiv:1510.00149, 2015.
+
+</li>
+      
+<li>[22]
+
+K.&#160;He, F.&#160;Wen, and J.&#160;Sun.
+
+
+K-means hashing: An affinity-preserving quantization method for
+learning binary compact codes.
+
+
+In Proc. IEEE Conference on Computer Vision and Pattern
+Recognition, pages 2938–2945, June 2013.
+
+</li>
+      
+<li>[23]
+
+K.&#160;He, X.&#160;Zhang, S.&#160;Ren, and J.&#160;Sun.
+
+
+Deep residual learning for image recognition.
+
+
+In Proc. IEEE Conference on Computer Vision and Pattern
+Recognition, pages 770–778, June 2016.
+
+</li>
+      
+<li>[24]
+
+X.&#160;He, D.&#160;Agarwal, and S.&#160;K. Prasad.
+
+
+Design and implementation of a parallel priority queue on many-core
+architectures.
+
+
+IEEE International Conference on High Performance Computing,
+pages 1–10, 2012.
+
+</li>
+      
+<li>[25]
+
+H.&#160;Jégou, M.&#160;Douze, and C.&#160;Schmid.
+
+
+Product quantization for nearest neighbor search.
+
+
+IEEE Trans. PAMI, 33(1):117–128, January 2011.
+
+</li>
+      
+<li>[26]
+
+H.&#160;Jégou, R.&#160;Tavenard, M.&#160;Douze, and L.&#160;Amsaleg.
+
+
+Searching in one billion vectors: re-rank with source coding.
+
+
+In International Conference on Acoustics, Speech, and Signal
+Processing, pages 861–864, May 2011.
+
+</li>
+      
+<li>[27]
+
+Y.&#160;Kalantidis and Y.&#160;Avrithis.
+
+
+Locally optimized product quantization for approximate nearest
+neighbor search.
+
+
+In Proc. IEEE Conference on Computer Vision and Pattern
+Recognition, pages 2329–2336, June 2014.
+
+</li>
+      
+<li>[28]
+
+A.&#160;Krizhevsky, I.&#160;Sutskever, and G.&#160;E. Hinton.
+
+
+Imagenet classification with deep convolutional neural networks.
+
+
+In Advances in Neural Information Processing Systems, pages
+1097–1105, 2012.
+
+</li>
+      
+<li>[29]
+
+F.&#160;T. Leighton.
+
+
+Introduction to Parallel Algorithms and Architectures: Array,
+Trees, Hypercubes.
+
+
+Morgan Kaufmann Publishers Inc., San Francisco, CA, USA, 1992.
+
+</li>
+      
+<li>[30]
+
+E.&#160;Lindholm, J.&#160;Nickolls, S.&#160;Oberman, and J.&#160;Montrym.
+
+
+NVIDIA Tesla: a unified graphics and computing architecture.
+
+
+IEEE Micro, 28(2):39–55, March 2008.
+
+</li>
+      
+<li>[31]
+
+W.&#160;Liu and B.&#160;Vinter.
+
+
+Ad-heap: An efficient heap data structure for asymmetric multicore
+processors.
+
+
+In Proc. of Workshop on General Purpose Processing Using
+GPUs, pages 54:54–54:63. ACM, 2014.
+
+</li>
+      
+<li>[32]
+
+T.&#160;Mikolov, I.&#160;Sutskever, K.&#160;Chen, G.&#160;S. Corrado, and J.&#160;Dean.
+
+
+Distributed representations of words and phrases and their
+compositionality.
+
+
+In Advances in Neural Information Processing Systems, pages
+3111–3119, 2013.
+
+</li>
+      
+<li>[33]
+
+L.&#160;Monroe, J.&#160;Wendelberger, and S.&#160;Michalak.
+
+
+Randomized selection on the GPU.
+
+
+In Proc. ACM Symposium on High Performance Graphics, pages
+89–98, 2011.
+
+</li>
+      
+<li>[34]
+
+M.&#160;Norouzi and D.&#160;Fleet.
+
+
+Cartesian k-means.
+
+
+In Proc. IEEE Conference on Computer Vision and Pattern
+Recognition, pages 3017–3024, June 2013.
+
+</li>
+      
+<li>[35]
+
+M.&#160;Norouzi, A.&#160;Punjani, and D.&#160;J. Fleet.
+
+
+Fast search in Hamming space with multi-index hashing.
+
+
+In Proc. IEEE Conference on Computer Vision and Pattern
+Recognition, pages 3108–3115, 2012.
+
+</li>
+      
+<li>[36]
+
+J.&#160;Pan and D.&#160;Manocha.
+
+
+Fast GPU-based locality sensitive hashing for k-nearest neighbor
+computation.
+
+
+In Proc. ACM International Conference on Advances in Geographic
+Information Systems, pages 211–220, 2011.
+
+</li>
+      
+<li>[37]
+
+L.&#160;Paulevé, H.&#160;Jégou, and L.&#160;Amsaleg.
+
+
+Locality sensitive hashing: a comparison of hash function types and
+querying mechanisms.
+
+
+Pattern recognition letters, 31(11):1348–1358, August 2010.
+
+</li>
+      
+<li>[38]
+
+O.&#160;Shamir.
+
+
+Fundamental limits of online and distributed algorithms for
+statistical learning and estimation.
+
+
+In Advances in Neural Information Processing Systems, pages
+163–171, 2014.
+
+</li>
+      
+<li>[39]
+
+A.&#160;Sharif&#160;Razavian, H.&#160;Azizpour, J.&#160;Sullivan, and S.&#160;Carlsson.
+
+
+CNN features off-the-shelf: an astounding baseline for recognition.
+
+
+In CVPR workshops, pages 512–519, 2014.
+
+</li>
+      
+<li>[40]
+
+N.&#160;Sismanis, N.&#160;Pitsianis, and X.&#160;Sun.
+
+
+Parallel search of k-nearest neighbors with synchronous operations.
+
+
+In IEEE High Performance Extreme Computing Conference, pages
+1–6, 2012.
+
+</li>
+      
+<li>[41]
+
+X.&#160;Tang, Z.&#160;Huang, D.&#160;M. Eyers, S.&#160;Mills, and M.&#160;Guo.
+
+
+Efficient selection algorithm for fast k-nn search on GPUs.
+
+
+In IEEE International Parallel &amp; Distributed Processing
+Symposium, pages 397–406, 2015.
+
+</li>
+      
+<li>[42]
+
+B.&#160;Thomee, D.&#160;A. Shamma, G.&#160;Friedland, B.&#160;Elizalde, K.&#160;Ni, D.&#160;Poland, D.&#160;Borth,
+and L.-J. Li.
+
+
+YFCC100M: The new data in multimedia research.
+
+
+Communications of the ACM, 59(2):64–73, January 2016.
+
+</li>
+      
+<li>[43]
+
+V.&#160;Volkov and J.&#160;W. Demmel.
+
+
+Benchmarking GPUs to tune dense linear algebra.
+
+
+In Proc. ACM/IEEE Conference on Supercomputing, pages
+31:1–31:11, 2008.
+
+</li>
+      
+<li>[44]
+
+A.&#160;Wakatani and A.&#160;Murakami.
+
+
+GPGPU implementation of nearest neighbor search with product
+quantization.
+
+
+In IEEE International Symposium on Parallel and Distributed
+Processing with Applications, pages 248–253, 2014.
+
+</li>
+      
+<li>[45]
+
+T.&#160;Warashina, K.&#160;Aoyama, H.&#160;Sawada, and T.&#160;Hattori.
+
+
+Efficient k-nearest neighbor graph construction using mapreduce for
+large-scale data sets.
+
+
+IEICE Transactions, 97-D(12):3142–3154, 2014.
+
+</li>
+      
+<li>[46]
+
+R.&#160;Weber, H.-J. Schek, and S.&#160;Blott.
+
+
+A quantitative analysis and performance study for similarity-search
+methods in high-dimensional spaces.
+
+
+In Proc. International Conference on Very Large DataBases,
+pages 194–205, 1998.
+
+</li>
+      
+<li>[47]
+
+P.&#160;Wieschollek, O.&#160;Wang, A.&#160;Sorkine-Hornung, and H.&#160;P.&#160;A. Lensch.
+
+
+Efficient large-scale approximate nearest neighbor search on the
+GPU.
+
+
+In Proc. IEEE Conference on Computer Vision and Pattern
+Recognition, pages 2027–2035, June 2016.
+
+</li>
+      
+<li>[48]
+
+S.&#160;Williams, A.&#160;Waterman, and D.&#160;Patterson.
+
+
+Roofline: An insightful visual performance model for multicore
+architectures.
+
+
+Communications of the ACM, 52(4):65–76, April 2009.
+
+</li>
+    
+</ul>
+</section>
+<section>
+<h2>Appendix: Complexity analysis of WarpSelect </h2>
+
+<p>We derive the average number of times updates are triggered in WarpSelect, for use in Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1702.08734#S4.SS3">4.3</a>.</p>
+<p>Let the input to \(k\)-selection be a sequence \(\{a_{1},a_{2},...,a_{\ell}\}\) (1-based indexing), a randomly chosen permutation of a set of distinct elements.
+Elements are read sequentially in \(c\) groups of size \(w\) (the warp; in our case, \(w=32\)); assume \(\ell\) is a multiple of \(w\), so \(c=\ell/w\). Recall that \(t\) is the thread queue length.
+We call elements prior to or at position \(n\) in the min-\(k\) seen so far the successive min-\(k\) (at \(n\)).
+The likelihood that \(a_{n}\) is in the successive min-\(k\) at \(n\) is:</p>
+
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\alpha(n,k):=\begin{cases}1&amp;\quad\text{if }n\leq k\\
+k/n&amp;\quad\text{if }n&gt;k\\
+\end{cases}\]</td>
+<td></td>
+<td rowspan="1">(13)</td></tr></tbody>
+</table>
+<p>as each \(a_{n}\), \(n&gt;k\) has a \(k/n\) chance as all permutations are equally likely, and all elements in the first \(k\) qualify.</p>
+
+<section>
+<h4>Counting the insertion sorts.</h4>
+
+
+<p>In a given lane, an insertion sort is triggered if the incoming value is in the successive min-\(k+t\) values, but the lane has “seen” only \(wc_{0}+(c-c_{0})\) values, where \(c_{0}\) is the previous won warp ballot. The probability of this happening is:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\alpha(wc_{0}+(c-c_{0}),k+t)\approx\frac{k+t}{wc}\textrm{ for }c&gt;k.\]</td>
+<td></td>
+<td rowspan="1">(14)</td></tr></tbody>
+</table>
+<p>The approximation considers that the thread queue has seen <em>all</em> the \(wc\) values, not just those assigned to its lane. The probability of <em>any</em> lane triggering an insertion sort is then:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[1-\left(1-\frac{k+t}{wc}\right)^{w}\approx\frac{k+t}{c}.\]</td>
+<td></td>
+<td rowspan="1">(15)</td></tr></tbody>
+</table>
+<p>Here the approximation is a first-order Taylor expansion.
+Summing up the probabilities over \(c\) gives an expected number of insertions of \(N_{2}\approx(k+t)\log(c)=\mathcal{O}(k\log(\ell/w))\).</p>
+
+</section>
+<section>
+<h4>Counting full sorts.</h4>
+
+<p>We seek \(N_{3}=\pi(\ell,k,t,w)\), the expected number of full sorts required for WarpSelect.</p>
+</section>
+<section>
+<h4>Single lane.</h4>
+
+<p>For now, we assume \(w=1\), so \(c=\ell\). Let \(\gamma(\ell,m,k)\) be the probability that in an sequence \(\{a_{1},...,a_{\ell}\}\), exactly \(m\) of the elements as encountered by a sequential scanner (\(w=1\)) are in the successive min-\(k\). Given \(m\), there are \(\ell\choose m\) places where these successive min-\(k\) elements can occur. It is given by a recurrence relation:</p>
+
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\gamma(\ell,m,k):=\begin{cases}1&amp;\hskip-11.0pt\ell=0\text{ and }m=0\\
+0&amp;\hskip-11.0pt\ell=0\text{ and }m&gt;0\\
+0&amp;\hskip-11.0pt\ell&gt;0\text{ and }m=0\\
+(\gamma(\ell-1,m-1,k)\cdot\alpha(\ell,k)+\\
+\gamma(\ell-1,m,k)\cdot(1-\alpha(\ell,k)))&amp;\text{otherwise}.\\
+\end{cases}\]</td>
+<td></td>
+<td rowspan="1">(16)</td></tr></tbody>
+</table>
+
+<p>The last case is the probability of: there is a \(\ell-1\) sequence with \(m-1\) successive min-\(k\) elements preceding us, and the current element is in the successive min-\(k\), or the current element is not in the successive min-\(k\), \(m\) ones are before us. We can then develop a recurrence relationship for \(\pi(\ell,k,t,1)\). Note that</p>
+
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\delta(\ell,b,k,t):=\sum_{m=bt}^{\min((bt+\max(0,t-1)),\ell)}\gamma(\ell,m,k)\]</td>
+<td></td>
+<td rowspan="1">(17)</td></tr></tbody>
+</table>
+
+<p>for \(b\) where \(0\leq bt\leq\ell\) is the fraction of all sequences of length \(\ell\) that will force \(b\) sorts of data by winning the thread queue ballot, as there have to be \(bt\) to \((bt+\max(0,t-1))\) elements in the successive min-\(k\) for these sorts to happen (as the min-\(k\) elements will overflow the thread queues). There are at most \(\left\lfloor\ell/t\right\rfloor\) won ballots that can occur, as it takes \(t\) separate sequential current min-\(k\) seen elements to win the ballot. \(\pi(\ell,k,t,1)\) is thus the expectation of this over all possible \(b\):</p>
+
+
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\pi(\ell,k,t,1)=\sum_{b=1}^{\left\lfloor\ell/t\right\rfloor}b\cdot\delta(\ell,b,k,t).\]</td>
+<td></td>
+<td rowspan="1">(18)</td></tr></tbody>
+</table>
+<p>This can be computed by dynamic programming.
+Analytically, note that for \(t=1\), \(k=1\), \(\pi(\ell,1,1,1)\) is the harmonic number \(H_{\ell}=1+\frac{1}{2}+\frac{1}{3}+...+\frac{1}{\ell}\), which converges to \(\ln(\ell)+\gamma\) (the Euler-Mascheroni constant \(\gamma\)) as \(\ell\rightarrow\infty\).
+<br></p>
+
+<p>For \(t=1,k&gt;1,\ell&gt;k\), \(\pi(\ell,k,1,1)=k+k(H_{\ell}-H_{k})\) or \(\mathcal{O}(k\log(\ell))\), as the first \(k\) elements are in the successive min-\(k\), and the expectation for the rest is \(\frac{k}{k+1}+\frac{k}{k+2}+...+\frac{k}{\ell}\).
+<br></p>
+<p>For \(t&gt;1,k&gt;1,\ell&gt;k\), note that there are some number \(D\), \(k\leq D\leq\ell\) of successive min-\(k\) determinations \(D\) made for each possible \(\{a_{1},...,a_{\ell}\}\). The number of won ballots for each case is by definition \(\left\lfloor D/t\right\rfloor\), as the thread queue must fill up \(t\) times. Thus, \(\pi(\ell,k,t,1)=\mathcal{O}(k\log(\ell)/t)\).</p>
+</section>
+<section>
+<h4>Multiple lanes.</h4>
+
+<p>The \(w&gt;1\) case is complicated by the fact that there are joint probabilities to consider (if more than one of the \(w\) workers triggers a sort for a given group, only one sort takes place). However, the likelihood can be bounded.
+Let \(\pi^{\prime}(\ell,k,t,w)\) be the expected won ballots assuming no mutual interference between the \(w\) workers for winning ballots (i.e., we win \(b\) ballots if there are \(b\leq w\) workers that independently win a ballot at a single step), but with the shared min-\(k\) set after each sort from the joint sequence.
+Assume that \(k\geq w\). Then:</p>
+
+<table>
+<tbody>
+<tr>
+<td></td>
+<td>\(\displaystyle\pi^{\prime}(\ell,k,1,w)\)</td>
+<td>\(\displaystyle\leq w\Bigg(\left\lceil\frac{k}{w}\right\rceil+\sum_{i=1}^{\left\lceil\ell/w\right\rceil-\left\lceil k/w\right\rceil}\frac{k}{w(\left\lceil k/w\right\rceil+i)}\Bigg)\)</td>
+<td></td>
+<td rowspan="2">(19)</td></tr>
+<tr>
+<td></td>
+<td></td>
+<td>\(\displaystyle\leq w\pi(\left\lceil\ell/w\right\rceil\hskip-2.0pt,k,1,1)=\mathcal{O}(wk\log(\ell/w))\)</td>
+<td></td></tr></tbody>
+</table>
+<p>where the likelihood of the \(w\) workers seeing a successive min-\(k\) element has an upper bound of that of the first worker at each step. As before, the number of won ballots is scaled by \(t\), so \(\pi^{\prime}(\ell,k,t,w)=\mathcal{O}(wk\log(\ell/w)/t)\). Mutual interference can only reduce the number of ballots, so we obtain the same upper bound for \(\pi(\ell,k,t,w)\).</p>
+
+</section>
+</section>
+</article>

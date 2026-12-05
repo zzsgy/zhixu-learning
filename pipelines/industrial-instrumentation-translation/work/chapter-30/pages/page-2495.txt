@@ -1,0 +1,53 @@
+2468                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+reach some maximum value following the output step-change, and this will be the reaction rate of
+the process30 . The unit of measurement for reaction rate is percent per minute:
+
+                                                 ∆PV   [Percent rise]
+                                           R=        =
+                                                  ∆t   [Minutes run]
+   While dead time in a process tends to be constant regardless of the output step-change magnitude,
+reaction rate tends to vary directly with the magnitude of the output step-change. For example, an
+output step-change of 10% will generally cause the PV to rise at a rate twice as steep compared to
+the effects of a 5% output step-change. In order to ensure our predictive calculations capture only
+what is inherent to the process and not our own arbitrary open-loop tuning actions, we must include
+the output step-change magnitude (∆m) in those calculations as well31 .
+
+   If the controller in question is proportional-only (i.e. capable of providing no integral or derivative
+control actions), Ziegler and Nichols’ recommendation is to set the controller gain as follows:
+                                                             ∆m
+                                                      Kp =
+                                                             RL
+Where,
+  Kp = Controller gain value that you should enter into the controller for good performance
+  ∆m = Output step-change magnitude made while testing in open-loop (manual) mode (percent)
+                                PV (percent per minute)
+  R = Process reaction rate = ∆∆t
+  L = Process dead time (minutes)
+
+    If the controller in question has integral (reset) action in addition to proportional, Ziegler and
+Nichols’ recommendation is to set the controller gain to 90% of the proportional-only value, and to
+set the integral time constant to a value just over three times the measured dead time value:
+                                                               ∆m
+                                                    Kp = 0.9
+                                                               RL
+
+                                                      τi = 3.33L
+Where,
+   Kp = Controller gain value that you should enter into the controller for good performance
+   ∆m = Output step-change magnitude made while testing in open-loop (manual) mode (percent)
+   R = Process reaction rate = ∆∆t PV (percent per minute)
+   L = Process dead time (minutes)
+   τi = Controller integral setting that you should enter into the controller for good performance
+(minutes per repeat)
+
+
+
+  30 Right away, we see a weakness in the Ziegler-Nichols open-loop method: it makes absolutely no distinction between
+
+self-regulating and integrating process types. We know this is problematic from the analysis of each process type in
+sections 30.1.1 and 30.1.2.
+  31 Ziegler and Nichols’ approach was to define a normalized reaction rate called the unit reaction rate, equal in
+           R
+value to ∆m   . I opt to explicitly include ∆m in all the tuning parameter equations in order to avoid the possibility of
+confusing reaction rate with unit reaction rate.

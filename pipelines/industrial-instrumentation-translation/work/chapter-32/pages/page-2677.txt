@@ -1,0 +1,27 @@
+2650                           CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+32.4.4     Redundant components
+The MTBF of any system dependent upon certain critical components may be extended by
+duplicating those components in parallel fashion, such that the failure of only one does not
+compromise the system as a whole. This is called redundancy. A common example of component
+redundancy in instrumentation and control systems is the redundancy offered by distributed control
+systems (DCSs), where processors, network cables, and even I/O (input/output) channels may be
+equipped with “hot standby” duplicates ready to assume functionality in the event the primary
+component fails.
+     Redundancy tends to extend the MTBF of a system without necessarily extending its service
+life. A DCS, for example, equipped with redundant microprocessor control modules in its rack, will
+exhibit a greater MTBF because a random microprocessor fault will be covered by the presence of the
+spare (“hot standby”) microprocessor module. However, given the fact that both microprocessors
+are continually powered, and therefore tend to “wear” at the same rate, their operating lives will
+not be additive. In other words, two microprocessors will not function twice as long before wear-out
+than one microprocessor.
+     The extension of MTBF resulting from redundancy holds true only if the random failures are
+truly independent events – that is, not associated by a common cause. To use the example of a
+DCS rack with redundant microprocessor control modules again, the susceptibility of that rack to
+a random microprocessor fault will be reduced by the presence of redundant microprocessors only
+if the faults in question are unrelated to each other, affecting the two microprocessors separately.
+There may exist common-cause fault mechanisms capable of disabling both microprocessor modules
+as easily as it could disable one, in which case the redundancy adds no value at all. Examples of
+such common-cause faults include power surges (because a surge strong enough to kill one module
+will likely kill the other at the same time) and a computer virus infection (because a virus able to
+attack one will be able to attack the other just as easily, and at the same time).

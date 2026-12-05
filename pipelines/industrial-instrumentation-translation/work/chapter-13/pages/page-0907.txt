@@ -1,0 +1,37 @@
+880                           CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+13.2.6    Example calculation: PLC analog input scaling
+                                          Allen-Bradley SLC 500 controller
+                                                  Processor     Input      Input      Input
+                                   Power
+                                   supply
+                                                                Analog     Analog     Analog
+
+                                                                IN 0+      IN 0+      IN 0+
+                                                                IN 0-      IN 0-      IN 0-
+                                                              ANL COM    ANL COM    ANL COM
+                                                                IN 1+      IN 1+      IN 1+
+                                                                IN 1-      IN 1-      IN 1-
+                                                              ANL COM    ANL COM    ANL COM
+                                                                IN 2+      IN 2+      IN 2+
+                                                                IN 2-      IN 2-      IN 2-
+                                    L1                        ANL COM    ANL COM    ANL COM
+                                                                IN 3+      IN 3+      IN 3+
+                                    L2/N                        IN 3-      IN 3-      IN 3-
+                                                              ANL COM    ANL COM    ANL COM
+                                    Gnd
+
+
+                              Flowmeter
+                           (0 to 700 GPM range)
+                                                  4-20 mA
+
+
+
+
+An Allen-Bradley SLC500 programmable logic controller (PLC) uses a 16-bit analog-to-digital
+converter in its model 1746-NI4 analog input card to convert 4-20 mA signals into digital number
+values ranging from 3277 (at 4 mA) to 16384 (at 20 mA). However, these raw numbers from the
+PLC’s analog card must be mathematically scaled inside the PLC to represent real-world units of
+measurement, in this case 0 to 700 GPM of flow. Formulate a scaling equation to program into the
+PLC so that 4 mA of current registers as 0 GPM, and 20 mA of current registers as 700 GPM.

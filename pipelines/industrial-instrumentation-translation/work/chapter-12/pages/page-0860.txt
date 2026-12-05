@@ -1,0 +1,38 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                              833
+
+    The following timing diagrams compare and contrast on-delay with off-delay timers:
+
+                                            On-delay timer (TON)
+
+                IN
+
+                                     on-delay
+                                       time
+               Q
+
+
+
+
+                                            Off-delay timer (TOF)
+
+                IN
+
+
+                                                                off-delay
+               Q                                                  time
+
+
+    While it is common to find on-delay PLC instructions offered in both retentive and non-retentive
+forms within the instruction sets of nearly every PLC manufacturer and model, it is almost unheard
+of to find retentive off-delay timer instructions. Typically, off-delay timers are non-retentive only26 .
+
+
+
+
+  26 The enable (EN) input signals specified in the IEC 61131-3 programming standard make retentive off-delay timers
+
+possible (by de-activating the enable input while maintaining the “IN” input in an inactive state), but bear in mind
+that most PLC implementations of timers do not have separate EN and IN inputs. This means (for most PLC timer
+instructions) the only input available to activate the timer is the “IN” input, in which case it is impossible to create
+a retentive off-delay timer (since such a timer’s elapsed time value would be immediately re-set to zero each time the
+input re-activates).

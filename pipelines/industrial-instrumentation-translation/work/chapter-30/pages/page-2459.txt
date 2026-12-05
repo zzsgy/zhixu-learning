@@ -1,0 +1,53 @@
+2432                 CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+    A very important aspect of process gain is how consistent it is over the entire measurement range.
+It is entirely possible (and in fact very likely) that a process may be more responsive (have higher
+gain) in some areas of control than in others. Take for instance this hypothetical trend showing
+process response to a series of manual-mode step-changes:
+
+               100
+               95
+               90
+               85
+               80
+               75
+               70
+               65
+               60
+
+           %
+               55          PV
+               50
+               45
+               40
+               35
+               30
+               25
+               20        Output
+               15
+               10
+                5
+                0
+
+                                               Time
+    Note how the PV changes about 5% for the first 5% step-change in output, corresponding to
+a process gain of 1. Then, the PV changes about 7.5% for the next 5% output step-change, for
+a process gain of 1.5. The final increasing 5% step-change yields a PV change of about 12.5%, a
+process gain of 2.5. Clearly, the process being controlled here is not equally responsive throughout
+the measurement range. This is a concern to us in tuning the PID controller because any set of
+tuning constants that work well to control the process around a certain setpoint may not work as
+well if the setpoint is changed to a different value, simply because the process may be more or less
+responsive at that different process variable value.
+    Inconsistent process gain is a problem inherent to many different process types, which means
+it is something you will need to be aware of when investigating a process prior to tuning the
+controller. The best way to reveal inconsistent process gain is to perform a series of step-changes to
+the controller output while in manual mode, “exploring” the process response throughout the safe
+range of operation.
+    Compensating for inconsistent process gain is much more difficult than merely detecting its
+presence. If the gain of the process continuously grows from one end of the range to the other (e.g.
+low gain at low output values and high gain at high output values, or vice-versa), a control valve
+with a different characteristic may be applied to counter-act the process gain.
+    If the process gain follows some pattern more closely related to PV value rather than controller
+output value, the best solution is a type of controller known as an adaptive gain controller. In an
+adaptive gain controller, the proportional setting is made to vary in a particular way as the process
+changes, rather than be a fixed constant set by a human technician or engineer.

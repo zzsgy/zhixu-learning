@@ -1,0 +1,40 @@
+2344                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.12.1      Proportional control action
+The basic proportional-only control algorithm follows this formula:
+
+                                              m = Kp e + b
+Where,
+  m = Controller output
+  e = Error (difference between PV and SP)
+  Kp = Proportional gain
+  b = Bias
+
+   The “error” variable (e) is the mathematical difference between process variable and setpoint. If
+the controller is direct-acting, e = PV − SP. If the controller is reverse-acting, e = SP − PV. Thus,
+
+                              m = Kp (PV − SP) + b           Direct-acting
+
+
+                             m = Kp (SP − PV) + b            Reverse-acting
+    Mathematical operations such as subtraction, multiplication by a constant, and addition are
+quite easy to perform using analog electronic (operational amplifier) circuitry. Prior to the advent
+of reliable digital electronics for industrial applications, it was natural to use analog electronic
+circuitry to perform proportional control for process control loops.
+    For example, the subtraction function necessary to calculate error (e) from process variable and
+setpoint signals may be performed with a three-amplifier “subtractor” circuit:
+
+                        +
+           PV                             R             R
+                        −
+                                                    −
+                                                                       Output = SP - PV
+                                                    +
+                        −                 R             R
+
+           SP           +
+
+    This particular subtractor circuit calculates error for a reverse-acting controller. As the PV signal
+increases, the error signal decreases (becomes more negative). It could be modified for direct action
+simply by swapping the two inputs: SP on top and PV on bottom such that the Output becomes
+PV − SP.

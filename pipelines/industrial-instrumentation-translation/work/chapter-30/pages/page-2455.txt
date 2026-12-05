@@ -1,0 +1,50 @@
+2428                  CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+30.1.4      Steady-state process gain
+When we speak of a controller’s gain, we refer to the aggressiveness of its proportional control action:
+the ratio of output change to input change. However, we may go a step further and characterize
+each component within the feedback loop as having its own gain (a ratio of output change to input
+change):
+
+
+                                                     ∆ Out
+                                            Gain = ∆ In
+                                       In                    Out
+                                             Controller
+
+
+
+                         Out                                                 In
+
+                       Measuring                                   Final control
+       Gain = ∆∆Out
+                In      device                                        device     Gain = ∆∆Out
+                                                                                          In
+                          In                                                 Out
+
+
+                               Out                                      In
+
+
+                                            The Process
+
+
+
+
+                                             Gain = ∆∆Out
+                                                      In
+
+
+    The gains intrinsic to the measuring device (transmitter), final control device (e.g. control
+valve), and the process itself are all important in helping to determine the necessary controller gain
+to achieve robust control. The greater the combined gain of transmitter, process, and valve, the
+less gain is needed from the controller. The less combined gain of transmitter, process, and valve,
+the more gain will be needed from the controller. This should make some intuitive sense: the more
+“responsive” a process appears to be, the less aggressive the controller needs to be in order to achieve
+stable control (and vice-versa).
+    These combined gains may be empirically determined by means of a simple test performed with
+the controller in manual mode, also known as an “open-loop” test. By placing the controller in
+manual mode (and thus disabling its automatic correction of process changes) and adjusting the
+output signal by some fixed amount, the resulting change in process variable may be measured and
+compared. If the process is self-regulating, a definite ratio of PV change to controller output change
+may be determined.

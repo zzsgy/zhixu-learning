@@ -1,0 +1,48 @@
+2526                                     CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    The reason any control system is necessary at all9 to maintain a process variable at some stable
+value is the existence of something called a load. A “load” is a variable influencing a process that
+is not itself under direct control, and may be represented in the block diagram as an arrow entering
+the process, but not within the control loop:
+
+                                                  Decides
+
+                                                 Controller
+
+
+                  Senses                                                          Influences
+
+                        Measuring                                        Final control
+                         device                                             device
+                                                  Reacts
+
+
+
+
+                                               The Process
+
+
+                                                                                Influences
+
+                                                     Influences               Load
+                                                                   Load
+
+    For example, consider the problem of controlling the speed of an automobile. In this scenario,
+vehicle speed is the process variable being measured and controlled, while the final control device
+is the accelerator pedal controlling engine power output. If it were not for the existence of hills
+and valleys, head-winds and tail-winds, air temperature changes, road surface variations, and a host
+of other “load” variables affecting car speed, maintaining a constant speed would be as simple as
+holding the accelerator pedal at a constant position.
+    However, the presence of these “load” variables makes necessitates a human driver (or a cruise
+control system) continually adjusting engine power to maintain constant speed. Using the car’s
+measured speed as feedback, the driver (or cruise control) adjusts the accelerator pedal position as
+necessary based on whether or not the car’s speed matches the desired “setpoint” value.
+    An inherent weakness of any feedback control system is that it can never be proactive. The best
+any feedback control system can ever do is react to detected disturbances in the process variable.
+This makes deviations from setpoint inevitable, even if only for short periods of time. In the context
+of our automobile cruise control system, this means the car can never maintain a perfectly constant
+   9 This statement is true only for self-regulating processes. Integrating and “runaway” processes require control
+
+systems to achieve stability even in the complete absence of any loads. However, since self-regulation typifies the
+vast majority of industrial processes, we may conclude that the fundamental purpose of most control systems is to
+counteract the effects of loads.

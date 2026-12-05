@@ -1,0 +1,42 @@
+32.2. CONCEPTS OF PROBABILITY                                                                                        2623
+
+   Another, similar application of the Boolean AND function to probability is the calculation of
+system reliability (R) based on the individual reliability values of components necessary for the
+system’s function. If we know the reliability values for several essential15 system components,
+and we also know those reliability values are based on independent (unrelated) failure modes, the
+overall system reliability will be the product (Boolean AND) of those component reliabilities. This
+mathematical expression is known as Lusser’s product law of reliabilities:
+
+                                       Rsystem = R1 × R2 × R3 × · · · × Rn
+    As simple as this law is, it is surprisingly unintuitive. Lusser’s Law tells us that any system
+depending on the performance of several essential components will be less reliable than the least-
+reliable of those components. This is akin to saying that a chain will be weaker than its weakest
+link!
+    To give an illustrative example, suppose a complex system depended on the reliable operation
+of six key components in order to function, with the individual reliabilities of those six components
+being 91%, 92%, 96%, 95%, 93%, and 92%, respectively. Given individual component reliabilities
+all greater than 90%, one might be inclined to think the overall reliability would be quite good.
+However, following Lusser’s Law we find the reliability of this system (as a whole) is only 65.3%
+because 0.91 × 0.92 × 0.96 × 0.95 × 0.93 × 0.92 = 0.653.
+    In his excellent text Reliability Theory and Practice, author Igor Bazovsky recounts the German
+V1 missile project during World War Two, and how early assumptions of system reliability were
+grossly inaccurate16 . Once these faulty assumptions of reliability were corrected, development of
+the V1 missile resulted in greatly increased reliability until a system reliability of 75% (three out of
+four) was achieved.
+
+
+
+
+  15 Here, “essential” means the system will fail if any of these identified components fails. Thus, Lusser’s Law implies
+
+a logical “AND” relationship between the components’ reliability values and the overall system reliability.
+  16 According to Bazovsky (pp. 275-276), the first reliability principle adopted by the design team was that the
+
+system could be no more reliable than its least-reliable (weakest) component. While this is technically true, the
+mistake was to assume that the system would be as reliable as its weakest component (i.e. the “chain” would be
+exactly as strong as its weakest link). This proved to be too optimistic, as the system would still fail due to the failure
+of “stronger” components even when the “weaker” components happened to survive. After noting the influence of
+“stronger” components’ unreliabilities on overall system reliability, engineers somehow reached the bizarre conclusion
+that system reliability was equal to the mathematical average of the components’ reliabilities. Not surprisingly, this
+proved even less accurate than the “weakest link” principle. Finally, the designers were assisted by the mathematician
+Erich Pieruschka, who helped formulate Lusser’s Law.

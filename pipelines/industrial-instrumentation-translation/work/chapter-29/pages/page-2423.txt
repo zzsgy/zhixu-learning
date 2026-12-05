@@ -1,0 +1,37 @@
+2396                                                        CHAPTER 29. CLOSED-LOOP CONTROL
+
+    We may streamline this program by placing the PRINT and OUTPUT commands into their own
+separate “function” written outside the main loop, and then call that function whenever we need
+it. The boundaries of this function’s code are marked by the BEGIN and END labels shown near the
+bottom of the listing:
+
+   Pseudocode listing
+DECLARE n t o be an i n t e g e r v a r i a b l e
+DECLARE x t o be an i n t e g e r v a r i a b l e
+DECLARE PrintAndBeep t o be a f u n c t i o n
+
+LOOP
+
+   // ( o t h e r code m a n i p u l a t i n g t h e v a l u e o f x g o e s h e r e )
+
+  IF x = 5 OR x = 7 OR x = 11 THEN
+    CALL PrintAndBeep ( x )
+  ENDIF
+ENDLOOP
+
+
+BEGIN PrintAndBeep ( n )
+  PRINT ”The v a l u e o f t h e number i s ” ( n ) ” ! ”
+  OUTPUT a u d i b l e beep on t h e s p e a k e r
+  RETURN
+END PrintAndBeep
+
+
+    The main program loop is much shorter than before because the repetitive tasks of printing the
+value of x and outputting beep sounds has been moved to a separate function. In older computer
+languages, this was known as a subroutine, the concept being that flow through the main program
+(the “routine”) would branch to a separate sub-program (a “subroutine”) to do some specialized
+task and then return back to the main program when the sub-program was done with its task.
+    Note that the program execution flow never reaches the PrintAndBeep function unless x happens
+to equal 5, 7, or 11. If the value of x never matches any of those specific conditions, the program
+simply keeps looping between the LOOP and ENDLOOP markers.

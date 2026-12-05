@@ -1,0 +1,51 @@
+782                               CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    If the discrete device connecting to the PLC is not polarity-sensitive, either type of PLC I/O
+module will suffice. For example, the following diagrams show a mechanical limit switch connecting
+to a sinking PLC input and to a sourcing PLC input:
+
+                                  PLC discrete
+                           Ch 0
+                                   input card
+                                    (sinking)
+                                             Limit switch
+                           Ch 1
+
+                                                            DC power
+                                                             supply
+                           Ch 2   Sinking    Sourcing                     AC power
+                                  current     current
+                                                                             L1
+                                                                             L2
+                                                                             Gnd
+                           Ch 3
+
+                          Com
+
+
+
+
+                                  PLC discrete
+                           Ch 0
+                                   input card
+                                   (sourcing)
+                                             Limit switch
+                           Ch 1
+
+                                                            DC power
+                                                             supply
+                           Ch 2   Sourcing    Sinking                     AC power
+                                   current    current
+                                                                             L1
+                                                                             L2
+                                                                             Gnd
+                           Ch 3
+
+                          VDC
+
+
+
+    Note the differences in polarity and labeling between the sinking card’s common terminal and
+the sourcing card’s common terminal. On the “sinking” card, the input channel terminal is positive
+while the common (“Com”) terminal is negative. On the “sourcing” card, the input channel terminal
+is negative while the common (“VDC”) terminal is positive.

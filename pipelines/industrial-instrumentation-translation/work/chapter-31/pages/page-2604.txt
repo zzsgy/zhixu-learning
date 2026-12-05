@@ -1,0 +1,47 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                      2577
+
+   This is certainly true in the FOUNDATION Fieldbus standard, where two standardized function
+blocks are capable of this function, the CS (Control Selector) and the ISEL (Input Selector) blocks:
+
+
+
+                                  Control Selector block
+
+                       BKCAL_IN                           OUT
+                                                                               Output signal
+                            SEL_1                         BKCAL_OUT1
+       Input A
+                            SEL_2           CS            BKCAL_OUT2
+       Input B
+                            SEL_3                         BKCAL_OUT3
+       Input C
+
+
+
+                                   Input Selector block
+
+                               IN_1
+       Input A
+                               IN_2                       OUT
+       Input B                                                                 Output signal
+                               IN_3
+       Input C
+                               IN_4
+
+                      DISABLE_1             ISEL
+                      DISABLE_2                           SELECTED
+
+                      DISABLE_3
+
+                      DISABLE_4
+
+                     OP_SELECT
+
+
+    Of these two Fieldbus function blocks, the latter (ISEL) is expressly designed for selecting
+transmitter signals, whereas the former (CS) is best suited for selecting controller outputs with
+its “back calculation” facilities designed to modify the response of all de-selected controllers. Using
+the terminology of this book section, the ISEL function block is best suited for selector strategies,
+while the CS function block is ideal for limit and override strategies (discussed in the next section).
+
+   If receiving three “good” inputs, the ISEL function block will output the middle (median) value

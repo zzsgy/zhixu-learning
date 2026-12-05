@@ -1,0 +1,995 @@
+diff --git a/desktop/lib/article-image-cache.mjs b/desktop/lib/article-image-cache.mjs
+index 024c89a..a553eda 100644
+--- a/desktop/lib/article-image-cache.mjs
++++ b/desktop/lib/article-image-cache.mjs
+@@ -7,6 +7,7 @@ import path from "node:path";
+ 
+ /** 支持写入磁盘缓存的图片 MIME、扩展名映射。 */
+ const imageFormats = new Map([
++  ["image/avif", ".avif"],
+   ["image/jpeg", ".jpg"],
+   ["image/png", ".png"],
+   ["image/gif", ".gif"],
+diff --git a/desktop/lib/article-parser.mjs b/desktop/lib/article-parser.mjs
+index 7cc631b..21d4722 100644
+--- a/desktop/lib/article-parser.mjs
++++ b/desktop/lib/article-parser.mjs
+@@ -9,6 +9,7 @@ import fs, { readFileSync } from "node:fs";
+ import net from "node:net";
+ import tls from "node:tls";
+ import { Readability } from "@mozilla/readability";
++import { extractArticleVideos } from "./article-video.mjs";
+ import { parseHTML } from "linkedom";
+ import { EnvHttpProxyAgent, fetch as undiciFetch } from "undici";
+ import { classifyDocument } from "./classifier.mjs";
+@@ -490,7 +491,7 @@ export async function fetchPublicImage(inputUrl) {
+     /** contentType 是仅允许常见文章图片格式的响应类型。 */
+     const contentType =
+       response.headers.get("content-type")?.split(";")[0].toLowerCase() ?? "";
+-    if (!["image/jpeg", "image/png", "image/gif", "image/webp", "image/svg+xml"].includes(contentType)) {
++    if (!["image/avif", "image/jpeg", "image/png", "image/gif", "image/webp", "image/svg+xml"].includes(contentType)) {
+       throw new Error("远程资源不是支持的文章图片。");
+     }
+     /** declaredLength 是图片服务器声明的容量。 */
+@@ -761,6 +762,119 @@ export function restoreReadableFigureImages(readableHtml, originalDocument) {
+   return root.innerHTML;
+ }
+ 
++/**
++ * 在 Readability 运行前为无图注的大图加入稳定位置锚点。
++ *
++ * Framer 等站点常把正文图放在只有布局 div 的容器中；Readability 会把整个
++ * 容器当成装饰元素删除。短文本锚点能随正文保留，解析后再恢复成原始图片。
++ *
++ * @param {Document} document 原始网页 DOM。
++ * @returns {Array<{token: string, src: string, alt: string, placement: string}>} 待恢复图片。
++ */
++export function markStandaloneArticleImages(document) {
++  const markedImages = [];
++  const readingSequence = Array.from(document.querySelectorAll("h1, h2, h3, h4, p, li, blockquote, img"));
++  const images = readingSequence.filter((element) => element.tagName?.toLowerCase() === "img");
++  for (const image of images) {
++    if (image.closest("figure, header, nav, footer, aside")) continue;
++    const src = image.getAttribute("data-src")
++      || image.getAttribute("data-original")
++      || image.getAttribute("src")
++      || "";
++    if (!src) continue;
++    const width = Number.parseInt(image.getAttribute("width") || "0", 10);
++    const height = Number.parseInt(image.getAttribute("height") || "0", 10);
++    /** 明确的大尺寸或正文图片容器才补锚点，避免把头像、图标和品牌标志带入正文。 */
++    const isLargeImage = width >= 480 || height >= 360;
++    const isNamedContentImage = Boolean(image.closest('[data-framer-name="Image"], [data-framer-background-image-wrapper="true"]'));
++    if (!isLargeImage && !isNamedContentImage) continue;
++    const token = `ZHIXU_ARTICLE_IMAGE_${String(markedImages.length + 1).padStart(4, "0")}`;
++    const imageIndex = readingSequence.indexOf(image);
++    const isUsableTextAnchor = (element) => (
++      element.tagName?.toLowerCase() !== "img"
++      && !element.closest("header, nav, footer, aside")
++      && String(element.textContent || "").replace(/\s+/g, " ").trim().length >= 12
++    );
++    /** 优先把标记附到图片后的第一段真实正文，避免随纯布局容器一起被删除。 */
++    const nextAnchor = readingSequence.slice(imageIndex + 1).find(isUsableTextAnchor);
++    const previousAnchor = readingSequence.slice(0, imageIndex).reverse().find(isUsableTextAnchor);
++    const anchor = nextAnchor || previousAnchor;
++    if (!anchor) continue;
++    const placement = nextAnchor ? "before" : "after";
++    if (placement === "before") anchor.prepend(document.createTextNode(`${token} `));
++    else anchor.append(document.createTextNode(` ${token}`));
++    markedImages.push({ token, src, alt: image.getAttribute("alt") || "", placement });
++  }
++  return markedImages;
++}
++
++/** 把 Readability 保留下来的图片锚点替换回标准图片节点。 */
++export function restoreMarkedArticleImages(readableHtml, markedImages) {
++  if (!Array.isArray(markedImages) || markedImages.length === 0) return String(readableHtml || "");
++  const { document } = parseHTML(`<main>${String(readableHtml || "")}</main>`);
++  const root = document.querySelector("main");
++  if (!root) return String(readableHtml || "");
++  const findMarkerTextNode = (node, token) => {
++    for (const child of Array.from(node.childNodes || [])) {
++      if (child.nodeType === 3 && String(child.textContent || "").includes(token)) return child;
++      const nested = findMarkerTextNode(child, token);
++      if (nested) return nested;
++    }
++    return null;
++  };
++  for (const markedImage of markedImages) {
++    /** Readability 可能移除 data 属性，但会保留唯一锚点文本。 */
++    const markerTextNode = findMarkerTextNode(root, markedImage.token);
++    if (!markerTextNode) continue;
++    markerTextNode.textContent = String(markerTextNode.textContent || "")
++      .replace(markedImage.token, "")
++      .replace(/^\s+|\s+$/g, " ");
++    const markerBlock = markerTextNode.parentElement?.closest("p, h1, h2, h3, h4, li, blockquote")
++      || markerTextNode.parentElement;
++    if (!markerBlock) continue;
++    const image = document.createElement("img");
++    image.setAttribute("src", markedImage.src);
++    image.setAttribute("alt", markedImage.alt);
++    if (markedImage.placement === "after") markerBlock.after(image);
++    else markerBlock.before(image);
++  }
++  return root.innerHTML;
++}
++
++/**
++ * 按正文块序号把原文图片同步到结构一致的既有译文中。
++ * 翻译器保持段落和标题顺序，因此以“图片前已有多少非图片块”为稳定锚点。
++ */
++export function mergeArticleImagesByBlockPosition(sourceHtml, translatedHtml) {
++  const { document: sourceDocument } = parseHTML(`<main>${String(sourceHtml || "")}</main>`);
++  const { document: translatedDocument } = parseHTML(`<main>${String(translatedHtml || "")}</main>`);
++  const sourceRoot = sourceDocument.querySelector("main");
++  const translatedRoot = translatedDocument.querySelector("main");
++  if (!sourceRoot || !translatedRoot) return String(translatedHtml || "");
++  const sourceBlocks = Array.from(sourceRoot.children);
++  const sourceImages = sourceBlocks.filter((element) => element.tagName?.toLowerCase() === "img");
++  if (sourceImages.length === 0 || translatedRoot.querySelector("img")) return translatedRoot.innerHTML;
++  let nonImageBlockCount = 0;
++  for (const sourceBlock of sourceBlocks) {
++    if (sourceBlock.tagName?.toLowerCase() !== "img") {
++      nonImageBlockCount += 1;
++      continue;
++    }
++    const translatedBlocks = Array.from(translatedRoot.children).filter(
++      (element) => element.tagName?.toLowerCase() !== "img",
++    );
++    const anchor = translatedBlocks[nonImageBlockCount] || null;
++    const image = translatedDocument.createElement("img");
++    image.setAttribute("src", sourceBlock.getAttribute("src") || "");
++    image.setAttribute("alt", sourceBlock.getAttribute("alt") || "");
++    image.setAttribute("loading", "lazy");
++    image.setAttribute("referrerpolicy", "no-referrer");
++    if (anchor) anchor.before(image);
++    else translatedRoot.append(image);
++  }
++  return translatedRoot.innerHTML;
++}
++
+ /** embeddedImageFormats 是允许从网页 data URL 落入本地缓存的非脚本图片格式。 */
+ const embeddedImageFormats = new Map([
+   ["image/png", { extension: ".png", signature: (bytes) =>
+@@ -854,6 +968,10 @@ async function parseAndClassifyArticleSource(source) {
+     source.finalUrl.hostname.toLowerCase() === "mp.weixin.qq.com"
+       ? "wechat"
+       : "web";
++  /** standaloneImages 让 Readability 不会吞掉 Framer 等页面的无图注正文大图。 */
++  const standaloneImages = sourceType === "web"
++    ? markStandaloneArticleImages(originalDocument)
++    : [];
+   /** wechatContent 是微信公众号正文容器。 */
+   const wechatContent = originalDocument.querySelector(
+     "#js_content, .rich_media_content",
+@@ -871,9 +989,12 @@ async function parseAndClassifyArticleSource(source) {
+   const extractedContentHtml =
+     wechatContent?.innerHTML?.trim() ?? readable?.content?.trim() ?? "";
+   /** 部分出版商页面会被 Readability 保留图注但删除主图，此处按图注精确补回。 */
+-  const rawContentHtml = wechatContent
++  const figureRestoredHtml = wechatContent
+     ? extractedContentHtml
+     : restoreReadableFigureImages(extractedContentHtml, originalDocument);
++  const rawContentHtml = wechatContent
++    ? figureRestoredHtml
++    : restoreMarkedArticleImages(figureRestoredHtml, standaloneImages);
+   /** sanitized 是移除危险内容后的正文。 */
+   const sanitized = sanitizeArticleHtml(rawContentHtml, source.finalUrl);
+   if (!sanitized.html || sanitized.text.length < minimumArticleLength) {
+@@ -941,6 +1062,7 @@ async function parseAndClassifyArticleSource(source) {
+     publishedAt,
+     coverImageUrl,
+     contentHtml: sanitized.html,
++    videos: extractArticleVideos(source.text),
+     contentText: sanitized.text,
+     sourceLanguage,
+     translationStatus:
+diff --git a/desktop/lib/database.mjs b/desktop/lib/database.mjs
+index 1c22c44..1f13816 100644
+--- a/desktop/lib/database.mjs
++++ b/desktop/lib/database.mjs
+@@ -38,6 +38,7 @@ database.exec(`
+     sha256 TEXT NOT NULL,
+     title TEXT NOT NULL,
+     display_title TEXT NOT NULL DEFAULT '',
++    document_kind TEXT NOT NULL DEFAULT 'imported',
+     category TEXT NOT NULL,
+     category_source TEXT NOT NULL DEFAULT 'rules',
+     category_confidence REAL NOT NULL DEFAULT 0,
+@@ -496,7 +497,27 @@ function ensureTableColumn(tableName, columnName, columnDefinition) {
+ 
+ /** 用户修改的展示名称独立于来源标题，重新解析或更新原文时不会被覆盖。 */
+ ensureTableColumn("documents", "display_title", "TEXT NOT NULL DEFAULT ''");
++ensureTableColumn("documents", "document_kind", "TEXT NOT NULL DEFAULT 'imported'");
+ ensureTableColumn("articles", "display_title", "TEXT NOT NULL DEFAULT ''");
++ensureTableColumn("articles", "videos_json", "TEXT NOT NULL DEFAULT '[]'");
++
++/** 兼容此前由原生编辑器创建、但尚未带类型标记的工作记录。 */
++database.prepare(`
++  UPDATE documents
++  SET document_kind = 'work_record'
++  WHERE document_kind = 'imported'
++    AND extension = '.md'
++    AND id IN (
++      SELECT cf.target_id
++      FROM content_folders AS cf
++      JOIN folders AS child ON child.id = cf.folder_id
++      JOIN folders AS root ON root.id = child.parent_id
++      WHERE cf.target_type = 'document'
++        AND child.name = '工作记录'
++        AND root.name = '工作台'
++        AND root.parent_id IS NULL
++    )
++`).run();
+ 
+ /** articleTranslationColumns 是网页文章的语言识别和 Codex 译文字段。 */
+ const articleTranslationColumns = Object.freeze([
+@@ -674,6 +695,7 @@ function mapDocumentRow(row) {
+     sha256: row.sha256,
+     title: row.display_title || row.title,
+     sourceTitle: row.title,
++    documentKind: row.document_kind || "imported",
+     category: row.category,
+     categorySource: row.category_source,
+     categoryConfidence: row.category_confidence,
+@@ -814,6 +836,7 @@ function mapArticleRow(row) {
+     publishedAt: row.published_at,
+     coverImageUrl: row.cover_image_url,
+     contentHtml: row.content_html,
++    videos: JSON.parse(row.videos_json || '[]'),
+     contentText: row.content_text,
+     sourceLanguage: row.source_language || "unknown",
+     translationStatus: row.translation_status || "not_required",
+@@ -1267,10 +1290,10 @@ export function saveArticle(article, { targetFolderId = "", sortOrder = 0 } = {}
+         INSERT INTO articles (
+           id, url, source_type, title, summary, category, category_source,
+           category_confidence, author, published_at, cover_image_url,
+-          content_html, content_text, source_language, translation_status,
++          content_html, content_text, source_language, translation_status, videos_json,
+           translated_title, translated_summary, translated_html, translated_text,
+           translation_source, translated_at, word_count, created_at, updated_at
+-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
++        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(url) DO UPDATE SET
+           source_type = excluded.source_type,
+           title = excluded.title,
+@@ -1282,6 +1305,7 @@ export function saveArticle(article, { targetFolderId = "", sortOrder = 0 } = {}
+           published_at = excluded.published_at,
+           cover_image_url = excluded.cover_image_url,
+           content_html = excluded.content_html,
++          videos_json = excluded.videos_json,
+           content_text = excluded.content_text,
+           source_language = excluded.source_language,
+           translation_status = CASE
+@@ -1338,6 +1362,7 @@ export function saveArticle(article, { targetFolderId = "", sortOrder = 0 } = {}
+         article.contentText,
+         article.sourceLanguage || "unknown",
+         article.translationStatus || "not_required",
++        JSON.stringify(article.videos || []),
+         article.translatedTitle || "",
+         article.translatedSummary || "",
+         article.translatedHtml || "",
+@@ -1380,6 +1405,23 @@ export function saveArticle(article, { targetFolderId = "", sortOrder = 0 } = {}
+   return getArticleById(articleId);
+ }
+ 
++/** 更新文章原文与既有译文中的媒体 HTML，不改变正文文本和翻译完成状态。 */
++export function updateArticleMedia(articleId, { contentHtml, translatedHtml, coverImageUrl }) {
++  const current = getArticleById(articleId);
++  if (!current) return null;
++  database.prepare(`
++    UPDATE articles SET content_html = ?, translated_html = ?, cover_image_url = ?, updated_at = ?
++    WHERE id = ?
++  `).run(
++    String(contentHtml || current.contentHtml || ""),
++    String(translatedHtml || current.translatedHtml || ""),
++    coverImageUrl ?? current.coverImageUrl ?? null,
++    new Date().toISOString(),
++    articleId,
++  );
++  return getArticleById(articleId);
++}
++
+ /**
+  * 按 ID 读取一篇完整文章。
+  *
+@@ -1907,10 +1949,10 @@ export function insertDocument(document) {
+   const insertDocumentStatement = database.prepare(`
+     INSERT INTO documents (
+       id, original_name, stored_name, mime_type, extension, size_bytes,
+-      sha256, title, category, category_source, category_confidence,
++      sha256, title, document_kind, category, category_source, category_confidence,
+       summary, extracted_text, extraction_status, created_at, updated_at
+     ) VALUES (
+-      ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
++      ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+     )
+   `);
+   /** insertSearchStatement 写入全文搜索索引。 */
+@@ -1931,6 +1973,7 @@ export function insertDocument(document) {
+       document.sizeBytes,
+       document.sha256,
+       document.title,
++      document.documentKind || "imported",
+       document.category,
+       document.categorySource,
+       document.categoryConfidence,
+@@ -1978,6 +2021,49 @@ export function insertDocument(document) {
+   return getDocumentById(document.id);
+ }
+ 
++/**
++ * 更新由知序原生编辑器创建的 Markdown 工作记录及全文索引。
++ *
++ * @param {string} documentId 文档 ID。
++ * @param {{title: string, extractedText: string, sizeBytes: number, sha256: string, summary: string}} changes 新内容。
++ * @returns {Record<string, unknown> | null} 更新后的文档。
++ */
++export function updateWorkRecordDocument(documentId, changes) {
++  const current = getDocumentById(documentId);
++  if (!current || current.documentKind !== "work_record" || current.extension !== ".md") return null;
++  const title = normalizeDisplayTitle(changes.title);
++  const extractedText = String(changes.extractedText || "");
++  const updatedAt = new Date().toISOString();
++  database.exec("BEGIN IMMEDIATE;");
++  try {
++    database.prepare(`
++      UPDATE documents SET
++        title = ?, display_title = '', original_name = ?, size_bytes = ?, sha256 = ?,
++        summary = ?, extracted_text = ?, extraction_status = 'ready', updated_at = ?
++      WHERE id = ? AND document_kind = 'work_record'
++    `).run(
++      title,
++      `${title}.md`,
++      Number(changes.sizeBytes) || 0,
++      String(changes.sha256 || ""),
++      String(changes.summary || ""),
++      extractedText,
++      updatedAt,
++      documentId,
++    );
++    database.prepare("DELETE FROM document_search WHERE document_id = ?").run(documentId);
++    database.prepare(`
++      INSERT INTO document_search(document_id, title, original_name, category, summary, extracted_text)
++      VALUES (?, ?, ?, ?, ?, ?)
++    `).run(documentId, title, `${title}.md`, current.category, String(changes.summary || ""), extractedText);
++    database.exec("COMMIT;");
++    return getDocumentById(documentId);
++  } catch (error) {
++    database.exec("ROLLBACK;");
++    throw error;
++  }
++}
++
+ /**
+  * 按 ID 读取一份文档。
+  *
+diff --git a/desktop/public/app.js b/desktop/public/app.js
+index 7bd2c1e..42fbb1d 100644
+--- a/desktop/public/app.js
++++ b/desktop/public/app.js
+@@ -46,6 +46,8 @@ const applicationState = {
+   paperTranslationPollTimer: null,
+   /** searchTimer 用于合并快速连续输入。 */
+   searchTimer: null,
++  /** editingWorkRecordId 是当前正在覆盖保存的原生 Markdown 工作记录。 */
++  editingWorkRecordId: "",
+   /** readingWorkspace 是当前内容的阅读状态、笔记和高亮批注。 */
+   readingWorkspace: null,
+   /** activeReadingSurface 是当前可进行目录和高亮操作的正文根节点。 */
+@@ -435,6 +437,8 @@ const dom = {
+   moveFolderDialog: document.querySelector("#move-folder-dialog"),
+   workRecordDialog: document.querySelector("#work-record-dialog"),
+   workRecordForm: document.querySelector("#work-record-form"),
++  workRecordDialogTitle: document.querySelector("#work-record-dialog-title"),
++  workRecordSubmit: document.querySelector("#work-record-submit"),
+   workRecordLocation: document.querySelector("#work-record-location"),
+   workRecordTitle: document.querySelector("#work-record-title"),
+   workRecordContent: document.querySelector("#work-record-content"),
+@@ -4437,6 +4441,35 @@ async function loadStorageOperations() {
+   await Promise.all([loadBrowserClients(), loadImportJobs()]);
+ }
+ 
++/** 从文档库进入导入页时，将当前目录同步为两种内容的默认保存位置。 */
++function openUploadFromCurrentLocation() {
++  const folder = applicationState.activeView === "library"
++    ? applicationState.folders.find((item) => item.id === applicationState.activeFolderId)
++    : null;
++  if (folder) {
++    if (!applicationState.uploadInProgress) {
++      applicationState.uploadFolderMode = "selected";
++      applicationState.selectedUploadFolderId = folder.id;
++      for (const control of dom.uploadDestinationModes) {
++        control.checked = control.value === "selected";
++      }
++      dom.uploadFolderSelect.value = folder.id;
++      dom.uploadFolderSelect.disabled = false;
++    }
++    if (!applicationState.articleImportBusy) {
++      applicationState.articleFolderMode = "selected";
++      applicationState.selectedArticleFolderId = folder.id;
++      for (const control of dom.articleDestinationModes) {
++        control.checked = control.value === "selected";
++      }
++      dom.articleFolderSelect.value = folder.id;
++      dom.articleFolderSelect.disabled = false;
++      updateArticleDestinationPreview();
++    }
++  }
++  showView("upload");
++}
++
+ function showView(viewName) {
+   if (viewName !== "storage") {
+     window.clearTimeout(applicationState.importJobPollTimer);
+@@ -4707,10 +4740,54 @@ function renderArticleReadingMode() {
+   } else {
+     dom.articleReaderContent.replaceChildren(createArticleOriginalContent(article));
+   }
++  renderArticleVideos(article, requestedMode);
+   renderReadingMath(dom.articleReaderContent);
+   renderArticleTranslationControls(article);
+ }
+ 
++/** Create click-to-load players from validated video IDs, never imported iframe markup. */
++function renderArticleVideos(article, mode) {
++  const videos = Array.isArray(article.videos) ? article.videos : [];
++  const original = new DOMParser().parseFromString(article.contentHtml || '', 'text/html');
++  const originalHeadings = Array.from(original.querySelectorAll('h1,h2,h3,h4'));
++  const surface = mode === 'bilingual'
++    ? dom.articleReaderContent.querySelector('.is-original')
++    : dom.articleReaderContent;
++  if (!surface) return;
++  for (const video of videos) {
++    if (video.platform !== 'youtube' || !/^[\w-]{11}$/.test(video.id)) continue;
++    const card = document.createElement('section');
++    card.className = 'article-video-card';
++    const frameArea = document.createElement('div');
++    frameArea.className = 'article-video-stage';
++    const play = createTextElement('button', 'primary-button', '▶ 播放视频');
++    play.type = 'button';
++    frameArea.append(createTextElement('p', '', 'YouTube · 在线视频'), play);
++    play.addEventListener('click', () => {
++      const frame = document.createElement('iframe');
++      frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1`;
++      frame.title = video.title || 'YouTube 视频';
++      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
++      frame.referrerPolicy = 'strict-origin-when-cross-origin';
++      frame.setAttribute('allowfullscreen', '');
++      frameArea.replaceChildren(frame);
++    });
++    const link = createTextElement('a', '', '在 YouTube 打开 ↗');
++    link.href = `https://www.youtube.com/watch?v=${video.id}`;
++    link.target = '_blank';
++    link.rel = 'noopener noreferrer';
++    card.append(frameArea, link, createTextElement('small', '', '播放需要连接 YouTube；无法加载时可打开原视频。'));
++    const blocks = Array.from(surface.querySelectorAll('h1,h2,h3,h4,p'));
++    let anchor = blocks.find((block) => block.textContent.trim() === video.anchor);
++    if (!anchor && mode === 'translation') {
++      const headingIndex = originalHeadings.findIndex((heading) => heading.textContent.trim() === video.anchor);
++      if (headingIndex >= 0) anchor = surface.querySelectorAll('h1,h2,h3,h4')[headingIndex];
++    }
++    if (anchor) anchor.before(card);
++    else surface.prepend(card);
++  }
++}
++
+ /**
+  * 把正文中保留的 LaTeX 公式转换为本地 KaTeX 排版；代码块保持原样。
+  *
+@@ -5525,9 +5602,10 @@ function getActiveFolderPath() {
+   return activeFolder?.path || [];
+ }
+ 
+-/** 当前目录是否属于工作台的“工作记录”分区。 */
++/** 当前目录是否精确为工作台的“工作记录”入口。 */
+ function isInWorkRecordFolder() {
+-  return getActiveFolderPath().some((folder) => folder.name === "工作记录");
++  const names = getActiveFolderPath().map((folder) => folder.name);
++  return names.length === 2 && names[0] === "工作台" && names[1] === "工作记录";
+ }
+ 
+ /** 为工作台的三个固定入口提供用途说明，避免只看到名称而不清楚归档边界。 */
+@@ -5554,18 +5632,50 @@ function insertWorkRecordMarkdown(button) {
+   input.focus();
+ }
+ 
+-/** 打开原生工作记录编辑器，只允许写入工作记录及其子目录。 */
++/** 打开原生工作记录新建窗口，只允许写入固定工作记录入口。 */
+ function openWorkRecordEditor() {
+   if (!applicationState.activeFolderId || !isInWorkRecordFolder()) {
+-    showToast("请先进入“工作台 / 工作记录”或其子目录。");
++    showToast("请先进入“工作台 / 工作记录”目录。");
+     return;
+   }
+   dom.workRecordForm.reset();
++  applicationState.editingWorkRecordId = "";
++  dom.workRecordDialogTitle.textContent = "新建工作记录";
++  dom.workRecordSubmit.textContent = "保存工作记录";
+   dom.workRecordLocation.textContent = `将保存到：${getActiveFolderPath().map((folder) => folder.name).join(" / ")}`;
+   dom.workRecordDialog.showModal();
+   window.setTimeout(() => dom.workRecordTitle.focus(), 0);
+ }
+ 
++/** 从完整 Markdown 中去掉由编辑器维护的首个一级标题。 */
++function getWorkRecordBody(markdown) {
++  return String(markdown || "").replace(/^#\s+[^\r\n]+\r?\n(?:\r?\n)?/, "").trim();
++}
++
++/** 读取已有工作记录并在同一 Markdown 编辑器中打开。 */
++async function editWorkRecord(item) {
++  try {
++    const targetId = item.targetId || item.id;
++    const payload = await requestJson(`/api/documents/${encodeURIComponent(targetId)}`);
++    const record = payload.document;
++    if (record.documentKind !== "work_record" || record.extension !== ".md") {
++      throw new Error("这不是由知序创建的可编辑工作记录。");
++    }
++    applicationState.editingWorkRecordId = record.id;
++    dom.workRecordDialogTitle.textContent = "编辑工作记录";
++    dom.workRecordSubmit.textContent = "保存修改";
++    dom.workRecordTitle.value = record.title;
++    dom.workRecordContent.value = getWorkRecordBody(record.extractedText);
++    const folder = applicationState.folders.find((candidate) => candidate.id === record.folderId);
++    const location = folder?.path?.map((part) => part.name).join(" / ") || "当前归档目录";
++    dom.workRecordLocation.textContent = `正在编辑：${location}`;
++    dom.workRecordDialog.showModal();
++    window.setTimeout(() => dom.workRecordContent.focus(), 0);
++  } catch (error) {
++    showToast(error.message);
++  }
++}
++
+ /** 将手写内容保存为当前工作记录目录中的 Markdown 文档。 */
+ async function saveWorkRecord() {
+   const title = dom.workRecordTitle.value.replace(/\s+/g, " ").trim();
+@@ -5574,24 +5684,32 @@ async function saveWorkRecord() {
+     showToast("请填写工作记录的标题和正文。");
+     return;
+   }
+-  if (!applicationState.activeFolderId || !isInWorkRecordFolder()) {
++  const isEditing = Boolean(applicationState.editingWorkRecordId);
++  if (!isEditing && (!applicationState.activeFolderId || !isInWorkRecordFolder())) {
+     showToast("当前不在工作记录目录，未保存。");
+     return;
+   }
+   try {
+-    const markdown = `# ${title}\n\n${content}\n`;
+-    const payload = await requestJson("/api/documents", {
+-      method: "POST",
++    const payload = await requestJson(
++      isEditing
++        ? `/api/documents/${encodeURIComponent(applicationState.editingWorkRecordId)}/work-record`
++        : "/api/documents",
++      {
++      method: isEditing ? "PUT" : "POST",
+       headers: {
+-        "Content-Type": "text/markdown; charset=utf-8",
+-        "X-File-Name": encodeURIComponent(`${title}.md`),
+-        "X-Target-Folder-Id": applicationState.activeFolderId,
++        "Content-Type": isEditing ? "application/json" : "text/markdown; charset=utf-8",
++        ...(!isEditing ? {
++          "X-File-Name": encodeURIComponent(`${title}.md`),
++          "X-Target-Folder-Id": applicationState.activeFolderId,
++          "X-Document-Kind": "work_record",
++        } : {}),
+       },
+-      body: markdown,
++      body: isEditing ? JSON.stringify({ title, content }) : `# ${title}\n\n${content}\n`,
+     });
+     dom.workRecordDialog.close();
++    applicationState.editingWorkRecordId = "";
+     await loadLibrary();
+-    showToast(`工作记录“${payload.document.title}”已保存。`);
++    showToast(`工作记录“${payload.document.title}”已${isEditing ? "更新" : "保存"}。`);
+   } catch (error) {
+     showToast(error.message);
+   }
+@@ -6464,6 +6582,14 @@ function renderDocumentGrid() {
+     renameButton.title = `修改《${documentItem.title}》的显示名称`;
+     renameButton.hidden = documentItem.targetType === "paper";
+     renameButton.addEventListener("click", () => void renameKnowledgeItem(documentItem));
++    /** editButton 只为知序原生 Markdown 工作记录开放正文编辑。 */
++    const editButton = document.createElement("button");
++    editButton.type = "button";
++    editButton.className = "content-edit-button";
++    editButton.textContent = "编辑";
++    editButton.title = `编辑《${documentItem.title}》的 Markdown 正文`;
++    editButton.hidden = documentItem.targetType !== "document" || documentItem.documentKind !== "work_record";
++    editButton.addEventListener("click", () => void editWorkRecord(documentItem));
+ 
+     /** metadata 是卡片顶部分类和日期。 */
+     const metadata = document.createElement("div");
+@@ -6517,7 +6643,7 @@ function renderDocumentGrid() {
+     const actionGroup = document.createElement("div");
+     actionGroup.className = "document-card-actions";
+     actionGroup.hidden = applicationState.libraryBatchMode;
+-    actionGroup.append(favoriteButton, renameButton, moveButton, deleteButton);
++    actionGroup.append(favoriteButton, editButton, renameButton, moveButton, deleteButton);
+     card.append(selectionLabel, openButton, actionGroup);
+     dom.documentGrid.append(card);
+   }
+@@ -8239,9 +8365,9 @@ async function initializeApplication() {
+     void snoozeWeeklyPaperReminder();
+   });
+   for (const button of document.querySelectorAll("[data-open-upload]")) {
+-    button.addEventListener("click", () => showView("upload"));
++    button.addEventListener("click", openUploadFromCurrentLocation);
+   }
+-  dom.topUploadButton.addEventListener("click", () => showView("upload"));
++  dom.topUploadButton.addEventListener("click", openUploadFromCurrentLocation);
+   for (const modeControl of dom.uploadDestinationModes) {
+     modeControl.addEventListener("change", () => {
+       applicationState.uploadFolderMode = modeControl.value === "selected" ? "selected" : "auto";
+diff --git a/desktop/public/index.html b/desktop/public/index.html
+index 5aa1251..bbf7b68 100644
+--- a/desktop/public/index.html
++++ b/desktop/public/index.html
+@@ -1012,7 +1012,7 @@
+             <header>
+               <div>
+                 <p class="eyebrow">WORK LOG</p>
+-                <h2>新建工作记录</h2>
++                <h2 id="work-record-dialog-title">新建工作记录</h2>
+                 <p id="work-record-location">将保存到当前工作记录目录。</p>
+               </div>
+               <button class="dialog-close-button" id="work-record-cancel" type="button" aria-label="取消新建工作记录">×</button>
+@@ -1034,7 +1034,7 @@
+             <p class="work-record-hint">支持标题、加粗、列表、待办、引用和行内代码；保存后会生成可检索、可阅读、可备份的本地 Markdown 文档。</p>
+             <footer>
+               <button class="secondary-button" id="work-record-cancel-footer" type="button">取消</button>
+-              <button class="primary-button" type="submit">保存工作记录</button>
++              <button class="primary-button" id="work-record-submit" type="submit">保存工作记录</button>
+             </footer>
+           </form>
+         </dialog>
+diff --git a/desktop/public/styles.css b/desktop/public/styles.css
+index 27693c6..a4e9e38 100644
+--- a/desktop/public/styles.css
++++ b/desktop/public/styles.css
+@@ -605,6 +605,12 @@ body.has-reading-toc .floating-reader-back {
+ }
+ .primary-button { border-color: #527d72; background: #527d72; color: #fff; }
+ .secondary-button { background: transparent; color: var(--ink); }
++#new-work-record-button[hidden] { display: none !important; }
++.article-video-card { margin: 24px 0; padding: 16px; border: 1px solid var(--line-dark); border-radius: 12px; }
++.article-video-stage { aspect-ratio: 16 / 9; background: #142822; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden; }
++.article-video-stage iframe { width: 100%; height: 100%; border: 0; }
++.article-video-card > a { display: inline-block; margin-top: 12px; }
++.article-video-card > small { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 6px; }
+ .view { display: none; }
+ .view.is-active { display: block; }
+ 
+diff --git a/desktop/server.mjs b/desktop/server.mjs
+index 3797634..078fe7d 100644
+--- a/desktop/server.mjs
++++ b/desktop/server.mjs
+@@ -96,6 +96,7 @@ import {
+   retryImportJob,
+   updateArticleTranslation,
+   updateDocumentCategory,
++  updateWorkRecordDocument,
+   updateReadingAnnotation,
+   updateReadingSession,
+   updateReadingState,
+@@ -357,7 +358,12 @@ async function getPdfReadingAssets(document, filePath) {
+   if (pdfReadingTextCache.has(cacheKey)) return pdfReadingTextCache.get(cacheKey);
+   const [readingStructure, figuresByPage] = await Promise.all([
+     extractPdfReadingStructure(fs.readFileSync(filePath)),
+-    listPdfEmbeddedFigures(filePath),
++    listPdfEmbeddedFigures(filePath).catch((error) => {
++      // pdimages 只用于获得更清晰的原始插图，不应阻断 PDF 正文阅读。
++      // 精简版 Poppler 通常仅包含 pdftoppm，此时仍可用页面区域渲染图表。
++      console.warn(`PDF 内嵌插图提取已降级：${error.message}`);
++      return {};
++    }),
+   ]);
+   const readingAssets = {
+     markedText: readingStructure.markedText,
+@@ -892,6 +898,15 @@ function toDocumentListItem(document) {
+   return { ...listItem, tags: listContentTags("document", document.id) };
+ }
+ 
++/** 判断文件夹是否精确为根目录“工作台 / 工作记录”。 */
++function isWorkRecordFolder(folderId) {
++  const folders = listFolders();
++  const child = folders.find((folder) => folder.id === String(folderId || ""));
++  if (!child || child.name !== "工作记录") return false;
++  const root = folders.find((folder) => folder.id === child.parentId);
++  return Boolean(root && root.name === "工作台" && !root.parentId);
++}
++
+ /**
+  * 将完整文章转换为列表使用的轻量对象。
+  *
+@@ -2815,10 +2830,17 @@ async function handleApiRequest(request, response, url) {
+     const rawRelativePath = String(request.headers["x-relative-path"] ?? "");
+     /** targetFolderId 是用户上传前明确选择的知识库目录；空值表示自动识别。 */
+     const targetFolderId = String(request.headers["x-target-folder-id"] ?? "").trim();
++    /** documentKind 只接受知序内部定义的工作记录类型，普通上传一律视为导入文件。 */
++    const requestedDocumentKind = String(request.headers["x-document-kind"] ?? "").trim();
++    const documentKind = requestedDocumentKind === "work_record" ? "work_record" : "imported";
+     if (targetFolderId && !listFolders().some((folder) => folder.id === targetFolderId)) {
+       sendJson(response, 400, { message: "选择的知识库目录已不存在，请刷新后重试。" });
+       return true;
+     }
++    if (documentKind === "work_record" && !isWorkRecordFolder(targetFolderId)) {
++      sendJson(response, 422, { message: "工作记录只能在“工作台 / 工作记录”目录中新建。" });
++      return true;
++    }
+     /** folderPath 是需要在知识库中创建或复用的安全目录层级。 */
+     let folderPath = [];
+     try {
+@@ -2895,6 +2917,7 @@ async function handleApiRequest(request, response, url) {
+         sizeBytes: fileBuffer.length,
+         sha256,
+         title: documentTitle,
++        documentKind,
+         category: classification.category,
+         categorySource: classification.source,
+         categoryConfidence: classification.confidence,
+@@ -2930,6 +2953,54 @@ async function handleApiRequest(request, response, url) {
+ 
+   /** detailMatch 匹配单份文档详情地址。 */
+   const detailMatch = url.pathname.match(/^\/api\/documents\/([^/]+)$/);
++  /** workRecordMatch 是原生 Markdown 工作记录的正文编辑地址。 */
++  const workRecordMatch = url.pathname.match(/^\/api\/documents\/([^/]+)\/work-record$/);
++  if (request.method === "PUT" && workRecordMatch) {
++    const documentId = decodeURIComponent(workRecordMatch[1]);
++    const current = getDocumentById(documentId);
++    if (!current) {
++      sendJson(response, 404, { message: "找不到这份工作记录。" });
++      return true;
++    }
++    if (current.documentKind !== "work_record" || current.extension !== ".md") {
++      sendJson(response, 403, { message: "只有由知序创建的 Markdown 工作记录可以编辑正文。" });
++      return true;
++    }
++    const requestBuffer = await readRequestBuffer(request, 5 * 1024 * 1024);
++    const payload = JSON.parse(requestBuffer.toString("utf8") || "{}");
++    const title = String(payload.title || "").replace(/\s+/g, " ").trim();
++    const content = String(payload.content || "").trim();
++    if (!title || title.length > 180 || !content) {
++      sendJson(response, 422, { message: "标题、正文不能为空，且标题不能超过 180 个字符。" });
++      return true;
++    }
++    const markdown = `# ${title}\n\n${content}\n`;
++    const fileBuffer = Buffer.from(markdown, "utf8");
++    const sha256 = crypto.createHash("sha256").update(fileBuffer).digest("hex");
++    const storedPath = path.join(attachmentDirectory, current.storedName);
++    if (!isPathInsideDirectory(storedPath, attachmentDirectory) || !fs.existsSync(storedPath)) {
++      sendJson(response, 409, { message: "工作记录的本地 Markdown 文件已丢失，无法安全覆盖。" });
++      return true;
++    }
++    const originalBuffer = fs.readFileSync(storedPath);
++    createDailyBackup();
++    try {
++      fs.writeFileSync(storedPath, fileBuffer);
++      const document = updateWorkRecordDocument(documentId, {
++        title,
++        extractedText: markdown,
++        sizeBytes: fileBuffer.length,
++        sha256,
++        summary: createDocumentSummary(markdown, `${title}.md`),
++      });
++      if (!document) throw new Error("工作记录类型校验失败，未更新数据库。");
++      sendJson(response, 200, { document });
++    } catch (error) {
++      fs.writeFileSync(storedPath, originalBuffer);
++      throw error;
++    }
++    return true;
++  }
+   if (request.method === "PATCH" && detailMatch) {
+     const requestBuffer = await readRequestBuffer(request, 32 * 1024);
+     const payload = JSON.parse(requestBuffer.toString("utf8") || "{}");
+@@ -3265,7 +3336,7 @@ function serveStaticFile(request, response, url) {
+     // 本地个人应用优先保证修改立即可见，避免 HTML 与旧 CSS/JS 混用。
+     "Cache-Control": "no-store",
+     "Content-Security-Policy":
+-      "default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
++      "default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+     "X-Content-Type-Options": "nosniff",
+     "Referrer-Policy": "no-referrer",
+   });
+diff --git a/desktop/tests/article-image-cache.test.mjs b/desktop/tests/article-image-cache.test.mjs
+index 66f1bb0..bac8ee0 100644
+--- a/desktop/tests/article-image-cache.test.mjs
++++ b/desktop/tests/article-image-cache.test.mjs
+@@ -8,6 +8,22 @@ import path from "node:path";
+ import test from "node:test";
+ import { createArticleImageCache } from "../lib/article-image-cache.mjs";
+ 
++test("缓存协商得到的 AVIF 文章图片", async () => {
++  const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "zhixu-avif-cache-"));
++  try {
++    const cache = createArticleImageCache({
++      imageDirectory: temporaryDirectory,
++      fetchImage: async () => ({ bytes: new Uint8Array([0, 0, 0, 24, 102, 116, 121, 112, 97, 118, 105, 102]), contentType: "image/avif" }),
++    });
++    const cached = await cache.resolve("https://images.example.test/chart.png");
++    assert.equal(cached.contentType, "image/avif");
++    assert.equal(path.extname(cached.cachedPath), ".avif");
++    assert.ok(fs.existsSync(cached.cachedPath));
++  } finally {
++    fs.rmSync(temporaryDirectory, { recursive: true, force: true });
++  }
++});
++
+ test("同一文章图片的首次并发请求只下载和写入一次", async (context) => {
+   const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "zhixu-article-image-"));
+   context.after(() => fs.rmSync(temporaryDirectory, { recursive: true, force: true }));
+diff --git a/desktop/tests/article-parser.test.mjs b/desktop/tests/article-parser.test.mjs
+index a7999a7..60154d7 100644
+--- a/desktop/tests/article-parser.test.mjs
++++ b/desktop/tests/article-parser.test.mjs
+@@ -12,12 +12,15 @@ import {
+   createExternalFetchError,
+   detectArticleLanguage,
+   lookupPublicAddresses,
++  markStandaloneArticleImages,
++  mergeArticleImagesByBlockPosition,
+   normalizeLegacyHtmlImages,
+   normalizeArticleMath,
+   parseAndClassifyCapturedArticle,
+   persistEmbeddedArticleImages,
+   readNetworkErrorCode,
+   restoreReadableFigureImages,
++  restoreMarkedArticleImages,
+   sanitizeArticleHtml,
+ } from "../lib/article-parser.mjs";
+ 
+@@ -35,6 +38,34 @@ test("补回 Readability 丢失的出版商正文主图并保留图注位置", (
+   assert.match(restored, /figcaption>Fig\. 1: Model architecture/);
+ });
+ 
++test("用位置锚点恢复 Framer 无图注正文大图并忽略页头图标", () => {
++  const { document } = parseHTML(`
++    <body>
++      <header><img width="900" height="500" src="/brand-banner.png"></header>
++      <main><h2>Physical Work</h2><div data-framer-name="Image">
++        <img width="1920" height="1286" src="/physical-work.png" alt="">
++      </div><p>Chart explanation.</p></main>
++    </body>
++  `);
++  const markedImages = markStandaloneArticleImages(document);
++  assert.equal(markedImages.length, 1);
++  assert.equal(markedImages[0].src, "/physical-work.png");
++  const restored = restoreMarkedArticleImages(
++    `<h2>Physical Work</h2><p>${markedImages[0].token}</p><p>Chart explanation.</p>`,
++    markedImages,
++  );
++  assert.match(restored, /<img[^>]+physical-work\.png/);
++  assert.doesNotMatch(restored, /ZHIXU_ARTICLE_IMAGE/);
++  assert.doesNotMatch(restored, /brand-banner/);
++});
++
++test("按块位置把修复后的原文图片同步到既有中文译文", () => {
++  const sourceHtml = "<h3>Physical Work</h3><img src=\"https://img.example/chart.png\" alt=\"Chart\"><p>Explanation</p>";
++  const translatedHtml = "<h3>体力劳动</h3><p>说明</p>";
++  const merged = mergeArticleImagesByBlockPosition(sourceHtml, translatedHtml);
++  assert.match(merged, /^<h3>体力劳动<\/h3><img[^>]+chart\.png[^>]*><p>说明<\/p>$/);
++});
++
+ test("把带 TeX 注释的 MathML 转成阅读页可渲染公式", () => {
+   const { document } = parseHTML(`
+     <main><math display="block"><semantics><mi>x</mi>
+diff --git a/desktop/tests/article-translation.test.mjs b/desktop/tests/article-translation.test.mjs
+index 5c801cf..9ea2172 100644
+--- a/desktop/tests/article-translation.test.mjs
++++ b/desktop/tests/article-translation.test.mjs
+@@ -40,6 +40,7 @@ test("英文文章经用户请求后进入 Codex 队列并保留双语内容", a
+       coverImageUrl: null,
+       contentHtml: `<h2>Introduction</h2><p>${sourceText}</p>`,
+       contentText: sourceText,
++      videos: [{ platform: 'youtube', id: 'JWMF5EpP0KE', anchor: 'Introduction' }],
+       sourceLanguage: "en",
+       translationStatus: "not_requested",
+       wordCount: sourceText.length,
+@@ -47,6 +48,7 @@ test("英文文章经用户请求后进入 Codex 队列并保留双语内容", a
+       updatedAt: "2026-08-18T00:00:00.000Z",
+     });
+     assert.equal(savedArticle.sourceLanguage, "en");
++    assert.equal(databaseModule.getArticleById(savedArticle.id).videos[0].id, 'JWMF5EpP0KE');
+     /** duplicateByTitle 验证不同网址但原标题一致时不会创建第二篇网页文章。 */
+     const duplicateByTitle = databaseModule.findDuplicateArticle({
+       url: "https://example.com/copied-title",
+diff --git a/desktop/tests/server-integration.test.mjs b/desktop/tests/server-integration.test.mjs
+index 6136327..b4acedb 100644
+--- a/desktop/tests/server-integration.test.mjs
++++ b/desktop/tests/server-integration.test.mjs
+@@ -99,6 +99,9 @@ test("上传成功后自动收起状态行且空队列不占版面", () => {
+   assert.match(applicationSource, /\/api\/folders\/\$\{encodeURIComponent\(folder\.id\)\}\/move/);
+   assert.match(applicationSource, /function renameKnowledgeItem\(item\)/);
+   assert.match(applicationSource, /className = "content-rename-button"/);
++  assert.match(applicationSource, /names\.length === 2 && names\[0\] === "工作台" && names\[1\] === "工作记录"/);
++  assert.match(applicationSource, /documentItem\.documentKind !== "work_record"/);
++  assert.match(styleSource, /#new-work-record-button\[hidden\]\s*\{\s*display:\s*none !important;/);
+ });
+ 
+ /**
+@@ -160,6 +163,12 @@ test("本地文档默认按章节阅读且在新标签页打开 PDF 原版", ()
+   assert.match(serverSource, /renderPdfTableRegion/);
+   assert.match(serverSource, /renderPdfEmbeddedFigure/);
+   assert.match(serverSource, /listPdfEmbeddedFigures/);
++  assert.match(serverSource, /listPdfEmbeddedFigures\(filePath\)\.catch/);
++  assert.match(serverSource, /PDF 内嵌插图提取已降级/);
++  assert.match(
++    fs.readFileSync(path.join(projectDirectory, "lib", "config.mjs"), "utf8"),
++    /pdfImagesPath:[^\n]+\|\| "pdfimages"/,
++  );
+   assert.match(extractorSource, /extractPdfReadingStructure/);
+   assert.match(extractorSource, /extractPdfOutline/);
+   assert.match(serverSource, /document\.pdfOutline = readingAssets\.outline/);
+@@ -241,6 +250,52 @@ test("上传、分类、搜索、修改分类与下载原件", async () => {
+     /** workerPayload 在集成测试中应明确显示工作器已关闭。 */
+     const workerPayload = await workerResponse.json();
+     assert.equal(workerPayload.worker.status, "disabled");
++    /** 工作记录只能在固定入口新建，并可在原生 Markdown 编辑器中再次保存。 */
++    const workRecordFoldersPayload = await fetch(`${integrationBaseUrl}/api/folders`).then((response) => response.json());
++    const workRecordFolder = workRecordFoldersPayload.folders.find(
++      (folder) => folder.path?.map((part) => part.name).join(" / ") === "工作台 / 工作记录",
++    );
++    const learningFolder = workRecordFoldersPayload.folders.find(
++      (folder) => folder.path?.map((part) => part.name).join(" / ") === "学习",
++    );
++    assert.ok(workRecordFolder);
++    assert.ok(learningFolder);
++    const rejectedWorkRecord = await fetch(`${integrationBaseUrl}/api/documents`, {
++      method: "POST",
++      headers: {
++        "Content-Type": "text/markdown",
++        "X-File-Name": encodeURIComponent("错误目录.md"),
++        "X-Target-Folder-Id": learningFolder.id,
++        "X-Document-Kind": "work_record",
++      },
++      body: "# 错误目录\n\n不应保存。\n",
++    });
++    assert.equal(rejectedWorkRecord.status, 422);
++    const createdWorkRecord = await fetch(`${integrationBaseUrl}/api/documents`, {
++      method: "POST",
++      headers: {
++        "Content-Type": "text/markdown",
++        "X-File-Name": encodeURIComponent("集成测试工作记录.md"),
++        "X-Target-Folder-Id": workRecordFolder.id,
++        "X-Document-Kind": "work_record",
++      },
++      body: "# 集成测试工作记录\n\n## 初始内容\n\n- [ ] 待办\n",
++    });
++    assert.equal(createdWorkRecord.status, 201);
++    const createdWorkRecordPayload = await createdWorkRecord.json();
++    assert.equal(createdWorkRecordPayload.document.documentKind, "work_record");
++    const editedWorkRecord = await fetch(
++      `${integrationBaseUrl}/api/documents/${encodeURIComponent(createdWorkRecordPayload.document.id)}/work-record`,
++      {
++        method: "PUT",
++        headers: { "Content-Type": "application/json" },
++        body: JSON.stringify({ title: "已编辑工作记录", content: "## 新内容\n\n- [x] 已完成" }),
++      },
++    );
++    assert.equal(editedWorkRecord.status, 200);
++    const editedWorkRecordPayload = await editedWorkRecord.json();
++    assert.equal(editedWorkRecordPayload.document.title, "已编辑工作记录");
++    assert.match(editedWorkRecordPayload.document.extractedText, /已完成/);
+     /** sourceText 是用于测试分类和下载完整性的 Markdown 原文。 */
+     const sourceText =
+       "# PostgreSQL MVCC\n\n数据库事务通过 MVCC 提供一致性快照，查询优化器会评估索引成本。";
+@@ -320,7 +375,8 @@ test("上传、分类、搜索、修改分类与下载原件", async () => {
+     );
+     /** listPayload 是文档列表和统计。 */
+     const listPayload = await listResponse.json();
+-    assert.equal(listPayload.statistics.total, 1);
++    assert.equal(listPayload.statistics.total, 2);
++    assert.equal(listPayload.documents.length, 1);
+     assert.equal(listPayload.documents[0].id, documentId);
+     assert.equal(listPayload.documents[0].title, "PostgreSQL 事务与 MVCC");
+     assert.equal(listPayload.documents[0].isFavorite, true);
+@@ -632,7 +688,7 @@ test("上传、分类、搜索、修改分类与下载原件", async () => {
+     assert.equal(dashboardPayload.dashboard.summary.totalReadingSeconds, 95);
+     assert.equal(dashboardPayload.dashboard.summary.readItemCount, 1);
+     assert.ok(dashboardPayload.dashboard.summary.newItemCount >= 1);
+-    assert.equal(dashboardPayload.dashboard.libraryComposition.documentCount, 1);
++    assert.equal(dashboardPayload.dashboard.libraryComposition.documentCount, 2);
+     assert.equal(dashboardPayload.dashboard.libraryComposition.articleCount, 0);
+     assert.equal(dashboardPayload.dashboard.libraryComposition.paperCount, 0);
+     assert.equal(dashboardPayload.dashboard.githubStatistics.projectCount, 0);

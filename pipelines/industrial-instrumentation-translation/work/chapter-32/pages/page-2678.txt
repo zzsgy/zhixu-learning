@@ -1,0 +1,26 @@
+32.4. HIGH-RELIABILITY SYSTEMS                                                                               2651
+
+    A simple example of component redundancy in an industrial instrumentation system is dual DC
+power supplies feeding through a diode module. The following photograph shows a typical example,
+in this case a pair of Allen-Bradley AC-to-DC power supplies for a DeviceNet digital network:
+
+
+
+
+   If either of the two AC-to-DC power supplies happens to fail with a low output voltage, the other
+power supply is able to carry the load by passing its power through the diode redundancy module28 :
+
+                               Power supply redundancy module
+
+               DC power
+               supply #1
+                                                                            Output to critical
+                                                                                system
+               DC power
+               supply #2
+
+   28 This redundancy module has its own MTBF value, and so by including it in the system we are adding one more
+
+component that can fail. However, the MTBF rate of a simple diode network greatly exceeds that of an entire AC-to-
+DC power supply, and so we find ourselves at a greater level of reliability using this diode redundancy module than
+if we did not (and only had one power supply).

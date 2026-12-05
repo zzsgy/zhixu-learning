@@ -1,0 +1,58 @@
+2352                                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+   It is possible to construct an analog PID controller with fewer components. An example is shown
+here:
+
+
+          R1                    R2          R3                     R4           Cder
+
+        100k                  100k         100k                  100k
+                          −                                  −                            Rder        Cint
+                          1                                  1
+                          /4 TL084                           /4 TL084
+
+                          +                                  +                   Rint
+                                                                                          −
+               Input(+)                           Input(-)
+                                                                                          1
+                                                                                           /4 TL084                  Vout
+                                                                                          +
+                                                                                                             Rprop
+
+
+
+    As you can see, a single operational amplifier does all the work of calculating proportional,
+integral, and derivative responses. The first two amplifiers do nothing but buffer the input signals
+and calculate error (PV − SP, or SP − PV, depending on the direction of action).
+    One of the consequences of consolidating all three control terms in a single amplifier is that those
+control terms interact with each other. The mathematical expression of this control action is shown
+here, called the series or interacting PID equation:
+
+                                               
+                       τd       1              de
+                                   Z
+       m = Kp             +1 e+      e dt + τd                          Series or Interacting PID equation
+                       τi       τi             dt
+
+    Not only does a change in gain (Kp ) alter the relative responses of integral and derivative in the
+series equation (as it also does in the ideal equation), but changes in either integral or derivative
+time constants also have an effect on proportional response! This is especially noticeable when the
+integral time constant is set to some very small value, which is typically the case on fast-responding,
+self-regulating processes such as liquid flow or liquid pressure control.
+    It should be apparent that an analog controller implementing the series equation is simpler in
+construction than one implementing either the parallel or ideal PID equation. This also happens
+to be true for pneumatic PID controller mechanisms: the simplest analog controller designs all
+implement the series PID equation29 .
+
+
+
+  29 An interesting example of engineering tradition is found in electronic PID controller designs. While it is not too
+
+terribly difficult to build an analog electronic controller implementing either the parallel or ideal PID equation (just a
+few more parts are needed), it is quite challenging to do the same in a pneumatic mechanism. When analog electronic
+controllers were first introduced to industry, they were often destined to replace old pneumatic controllers. In order
+to ease the transition from pneumatic to electronic control, manufacturers built their new electronic controllers to
+behave exactly the same as the old pneumatic controllers they would be replacing. The same legacy followed the
+advent of digital electronic controllers: many digital controllers were programmed to behave in the same manner as
+the old pneumatic controllers, for the sake of operational familiarity, not because it was easier to design a digital
+controller that way.

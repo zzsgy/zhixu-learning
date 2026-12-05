@@ -1,0 +1,50 @@
+2372                                                                           CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.13.3         SCADA and telemetry systems
+A similar control system architecture to Direct Digital Control (DDC) – assigning a single
+microprocessor to the task of managing multiple control functions, with digital communication
+between the microprocessor units – is used for the management of systems which are by their very
+nature spread over wide geographical regions. Such systems are generally referred to as SCADA,
+which is an acronym standing for Supervisory Control And Data Acquisition.
+   The typical SCADA system consists of multiple Remote Terminal Unit (RTU) devices connected
+to process transmitters and final control elements, implementing basic control functions such as
+motor start/stop and PID loop control. These RTU devices communicate digitally to a Master
+Terminal Unit (MTU) device at a central location where human operators may monitor the process
+and issue commands.
+
+
+
+                                                                               Operator
+                                                                              workstation
+                                 SCADA system with                              (HMI)
+                                 radio communication
+
+
+
+
+                                                                        MTU
+                                      Radio interface
+
+
+
+
+                                                                                   Radio interface
+       Radio interface
+                                                                                                            RTU
+                                     RTU
+
+
+
+                4-20 mA
+                 signal
+                                       Com   NC   NO    Com   NC   NO
+
+                                                                                            Control valve
+                                                                                                                          L   H
+
+                   H     L   H   L
+                                                                                                                  L   H
+
+
+                                           Process switches
+              Process transmitters                                                                            Process transmitters

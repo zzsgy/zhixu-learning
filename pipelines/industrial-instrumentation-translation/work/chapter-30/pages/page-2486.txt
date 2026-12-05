@@ -1,0 +1,49 @@
+30.2. BEFORE YOU TUNE . . .                                                                       2459
+
+30.2.3     Identifying the problem(s)
+One of the questions I advise instrument technicians to ask of operators when diagnosing any
+process problem is simply, “How long has this problem existed?” The age of a problem can be
+a very important indicator of possible causes. If you were told that a problem suddenly developed
+after the last night shift, you would be inclined to suspect an equipment failure, or something
+else that could happen suddenly (e.g. a hand valve someone opened or shut when they shouldn’t
+have). Alternatively, if you were told a problem has been in existence since the day the process
+was constructed, you would be more inclined to suspect an issue with system design or improper
+installation. This same diagnostic technique – obtaining a “history” of the “patient” – applies to loop
+tuning as well. A control loop that suddenly stopped working as it should might be suffering from
+an instrument failure (or an unauthorized change of controller parameters), whereas a chronically
+misbehaving loop would more likely be suffering from poor design, bad instrument installation, or a
+controller that was never tuned properly.
+    In either case, poor control is just as likely to be caused by field instrument problems as it
+is by incorrect PID tuning parameters. No PID settings can fully compensate for faulty field
+instrumentation, but it is possible for some instrument problems to be “masked” by controller
+tuning. Your first step in actually manipulating the control loop should be a check of instrument
+health. Thankfully, this is relatively easy to do by performing a series of “step-change” tests with
+the controller in manual mode. By placing the controller in manual and making small changes in
+output signal (remember to check with operations to see how far you are allowed to move the output,
+and how far you can let the PV drift!), you can determine much about the process and the loop
+instrumentation, including:
+
+   • Whether the PV signal is “noisy” (first turn off all damping in the controller and transmitter)
+
+   • How much “stiction” is in the control valve
+
+   • Whether the process is integrating, runaway, or self-regulating
+
+   • Process gain (and whether this gain is stable or if it changes as PV changes)
+
+   • Process lag time and lag degree (first-order versus multiple-order)
+
+   • Process dead time
+
+    Such an open-loop test might reveal potential problems without pinpointing the exact nature or
+location of those problems. For example, a large lag time may be intrinsic to the process, or it may
+be the result of a poorly-installed sensor (e.g. a thermocouple not pushed to touch the bottom of its
+thermowell) or even a control valve in need of a volume booster or positioner. Dead time measured
+in an open-loop test may also be intrinsic to the process (transport delay), intrinsic to the sensor
+(e.g. a gas chromatograph where each analysis cycle takes several minutes of time), or it could be
+the result of stiction in the valve. The only way to definitively identify the problem is to test the
+instruments themselves, ideally in the field location.
+
+   An indispensable tool for identifying loop problems is a trend recorder, showing all the relevant
+variables in a control loop graphed over time. In order to obtain the best “view” of the process, you
+need to make sure the graphing trend display has sufficient resolution and responsiveness. If the

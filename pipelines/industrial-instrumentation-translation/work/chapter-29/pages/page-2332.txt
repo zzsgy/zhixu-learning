@@ -1,0 +1,44 @@
+29.9. P, I, AND D RESPONSES GRAPHED                                                                         2305
+
+29.9.2      Responses to a momentary step-and-return
+                100
+                 95
+                 90
+                 85                   Derivative response
+                 80
+                 75
+                 70
+                 65                   Integral response
+                 60
+                 55
+             % 50
+                 45
+                 40                   Proportional response
+                 35
+                 30
+                 25            PV
+                 20
+                 15                       SP
+                 10
+                  5
+                  0
+
+                                                   Time
+   Proportional action directly mimics the shape of the input change (an up-and-down step).
+Integral action ramps at a rate proportional to the magnitude of the input step, for as long as
+the PV is unequal to the SP. Once PV = SP again, integral action stops ramping and simply holds
+the last value12 . Derivative action interprets both steps as infinite rates of change, and so generates
+“spikes13 ” at the leading and at the trailing edges of the step. Note how the leading (rising) edge
+causes derivative action to saturate high, while the trailing (falling) edge causes it to saturate low.
+
+
+
+
+  12 This is a good example of how integral controller action represents the history of the PV − SP error. The
+
+continued offset of integral action from its starting point “remembers” the area accumulated under the rectangular
+“step” between PV and SP. This offset will go away only if a negative error appears having the same percent-minute
+product (area) as the positive error step.
+  13 This is the meaning of the vertical-pointing arrowheads shown on the trend graph: momentary saturation of the
+
+output all the way up to 100% (or down to 0%).

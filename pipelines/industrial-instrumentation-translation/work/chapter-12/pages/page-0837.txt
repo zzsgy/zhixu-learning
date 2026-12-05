@@ -1,0 +1,49 @@
+810                                              CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    A display of input and output register bits shows the “set” and “reset” states for the PLC at
+this moment in time:
+
+                          Input register                                         Output register
+                   0 0 0 0 0 1 1 0                                        0 0 0 0 0 0 0 1
+                   IN7   IN6   IN5   IN4   IN3   IN2   IN1   IN0
+                                                                          OUT7   OUT6   OUT5   OUT4   OUT3   OUT2   OUT1   OUT0
+
+
+   Examining the Ladder Diagram program with status indication enabled, we see how only the
+middle contact pair is passing “virtual power” to the output coil:
+
+               Contacts read bit status                                              Coils write bit status
+                in the PLC’s memory                                                 in the PLC’s memory
+
+
+                IN_sensor_A                IN_sensor_B                                           OUT_burner_lit
+
+
+
+
+                IN_sensor_B                IN_sensor_C
+                                                                        Color-highlighted coil
+                                                                   indicates powered (activated)
+                                                                              status
+                IN_sensor_A                IN_sensor_C
+
+
+
+
+                Color-highlighted contacts
+              indicate "closed" (conductive)
+                         status
+    Recall that the purpose of a contact in a PLC program is to read the status of a bit in the
+PLC’s memory. These six “virtual contacts” read the three input bits corresponding to the three
+flame sensors. Each normally-open “contact” will “close” when its corresponding bit has a value of
+1, and will “open” (go to its normal state) when its corresponding bit has a value of 0. Thus, we
+see here that the two contacts corresponding to sensor A appear without highlighting (representing
+no “conductivity” in the virtual relay circuit) because the bit for that input is reset (0). The
+two contacts corresponding to sensor B and the two contacts corresponding to sensor C all appear
+highlighted (representing “conductivity” in the virtual circuit) because their bits are both set (1).
+    Recall also that the purpose of a coil in a PLC program is to write the status of a bit in the
+PLC’s memory. Here, the “energized” coil sets the bit for the PLC output 0 to a “1” state, thus
+activating the real-world output and sending electrical power to the “Burner lit” lamp.
+    Note that the color highlighting does not indicate a virtual contact is conducting virtual power,
+but merely that it is able to conduct power. Color highlighting around a virtual coil, however, does
+indicate the presence of virtual “power” at that coil.

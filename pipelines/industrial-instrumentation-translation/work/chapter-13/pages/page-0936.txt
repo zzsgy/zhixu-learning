@@ -1,0 +1,56 @@
+13.7. TROUBLESHOOTING CURRENT LOOPS                                                                                       909
+
+as a passive device (i.e. as a load rather than as a source), with the more positive loop terminal
+connected to the calibrator’s red test lead and the more negative terminal connected to the black
+test lead.
+
+    The same loop calibrator may be used to source (or drive) a 4-20 mA signal into an indicating
+instrument to test the function of that instrument independently. Here, we see the Altek calibrator
+used as a current source to send a 16.00 mA signal to the PV (process variable) input of the controller,
+in order to check that the controller properly senses and displays the analog current signal:
+
+
+                                                                                            Controller
+
+                                                                                                                    PV
+
+                                                                                                                    SP
+                                                                                                                    Out
+                                                                 mA
+                                                                READ
+
+                                                                                        A
+                                             mA
+                                      READ VDC
+                                                             OFF
+                                                              % 4 to 20 mA                /M
+                                      LOOP CALIBRATOR
+                                      POWER 2-WIRE
+                                      TRANSMITTERS
+                                                                     100%
+                                                                                                24 VDC
+         Toggle switch               SOURCE                          20 mA
+
+                                                                                     +V
+                                                     READ   ADJUST
+
+        set to "SOURCE"               2-WIRE                         4 mA
+                                      TRANSMITTER
+                                                                      0%
+                                       SIMULATOR
+
+
+
+
+                                                                                                Voltage-sensing
+                                                                             250 Ω   PV input   analog-to-digital
+          Loop calibrator                                                                           converter
+            acting as an
+          electrical source
+
+    No transmitter need be included in this illustration, because the calibrator takes its place. Note
+how the calibrator functions here as an active source of current rather than a passive load as it
+was in the last example. Not only does it supply the information (i.e. regulate the current), but it
+also provides the energy in the circuit. The DC power source inside the controller is not used for
+loop power, because the calibrator in “source” mode provides the necessary power to drive current
+through the 250 ohm resistor.

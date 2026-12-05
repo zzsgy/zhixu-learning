@@ -1,0 +1,40 @@
+29.14. PRACTICAL PID CONTROLLER FEATURES                                                          2391
+
+29.14.5      Security
+There is justifiable reason to prevent certain personnel from having access to certain parameters
+and configurations on PID controllers. Certainly, operations personnel need access to setpoint
+adjustments and automatic/manual mode controls, but it may be unwise to grant those same
+operators unlimited access to PID tuning constants and output limits. Similarly, instrument
+technicians may require access to a PID controller’s tuning parameters, but perhaps should be
+restricted from editing configuration programs maintained by the engineering staff.
+    Most digital PID controllers have some form of security access control, allowing for different
+levels of permission in altering PID controller parameters and configurations. Security may be crude
+(a hidden switch located on a printed circuit board, which only the maintenance personnel should
+know about), sophisticated (login names and passwords, like a multi-user computer system), or
+anything in between, depending on the level of development invested in the feature by the controller’s
+manufacturer.
+    An interesting solution to the problem of security in the days of analog control systems was
+the architecture of Foxboro’s SPEC 200 analog electronic control system. The controller displays,
+setpoint adjustments, and auto/manual mode controls were located on the control room panel where
+anyone could access them. All other adjustments (PID settings, alarm settings, limit settings) could
+be located in the nest area where all the analog circuit control cards resided. Since the “nest” racks
+could be physically located in a room separate from the control room, personnel access to the nest
+room served as access security to these system parameters.
+
+    At first, the concept of controller parameter security may seen distrustful and perhaps even
+insulting to those denied access, especially when the denied persons possess the necessary knowledge
+to understand the functions and consequences of those parameters. It is not uncommon for soft
+alarm values to be “locked out” from operator access despite the fact that operators understand
+very well the purpose and functions of these alarms. At some facilities, PID tuning is the exclusive
+domain of process engineers, with instrument technicians and operators alike barred from altering
+PID tuning constants even though some operators and many technicians may well understand PID
+controller tuning.
+    When considering security access, there is more to regard than just knowledge or ability. At
+a fundamental level, security is a task of limiting access commensurate with responsibility. In
+other words, security restrictions exist to exclude those not charged with particular responsibilities.
+Knowledge and ability are necessary conditions of responsibility (i.e. one cannot reasonably be held
+responsible for something beyond their knowledge or control), but they are not sufficient conditions
+of responsibility (i.e. knowing how to, and being able to perform a task does not confer responsibility
+for that task getting completed). An operator may very well understand how and why a soft alarm
+on a controller works, but the responsibility for altering the alarm value may reside with someone
+else whose job description it is to ensure the alarm values correspond to plant-wide policies.

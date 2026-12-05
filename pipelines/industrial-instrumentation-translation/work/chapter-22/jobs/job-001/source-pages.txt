@@ -1,0 +1,2622 @@
+=== SOURCE_PDF_PAGE 1612 ===
+Chapter 22
+
+
+
+Continuous fluid flow measurement
+
+
+
+The measurement of fluid flow is arguably the single most complex type of process variable
+
+measurement in all of industrial instrumentation1 . Not only is there a bewildering array of
+
+technologies one might use to measure fluid flow – each one with its own limitations and idiosyncrasies
+
+– but the very nature of the variable itself lacks a singular definition. “Flow” may refer to volumetric
+
+flow (the number of fluid volumes passing by per unit time), mass flow (the number of fluid mass units
+
+passing by per unit time), or even standardized volumetric flow (the number of gas volumes flowing,
+
+supposing different pressure and temperature values than what the actual process line operates
+
+at). Flowmeters configured to work with gas or vapor flows often are unusable on liquid flows.
+
+The dynamic properties of the fluids themselves change with flow rates. Most flow measurement
+
+technologies cannot achieve respectable measurement linearity from the maximum rated flow all the
+
+way to zero flow, no matter how well matched they might be to the process application.
+
+    Furthermore, the performance of most flowmeter technologies critically depends on proper
+
+installation. One cannot simply hang a flowmeter at any location in a piping system and expect it
+
+to function as designed. This is a constant source of friction between piping (mechanical) engineers
+
+and instrumentation (controls) engineers on large industrial projects. What might be considered
+
+excellent piping layout from the perspective of process equipment function and economy is often poor
+
+(at best) for good flow measurement, and vice-versa. In many cases the flowmeter equipment gets
+
+installed improperly and the instrument technicians have to deal with the resulting measurement
+
+problems during process unit start-up.
+
+    Even after a flowmeter has been properly selected for the process application and properly
+
+installed in the piping, problems may arise due to changes in process fluid properties (density,
+
+viscosity, conductivity), or the presence of impurities in the process fluid. Flowmeters are also
+
+subject to far more “wear and tear” than most other primary sensing elements, given the fact that
+
+a flowmeter’s sensing element(s) must lie directly in the path of potentially abrasive fluid streams.
+
+    Given all these complications, it is imperative for instrumentation professionals to understand
+
+the complexities of flow measurement. What matters most is that you thoroughly understand
+
+the physical principles upon which each flowmeter depends. If the “first principles” of each
+
+technology are understood, the appropriate applications and potential problems become much easier
+
+   1 Analytical (chemical composition) measurement is undeniably more complex and diverse than flow measurement,
+
+
+
+but analytical measurement covers a great deal of specific measurement types. As a single process variable, flow
+
+measurement is probably the most complex.
+
+
+
+
+
+                                                     1585
+
+=== SOURCE_PDF_PAGE 1613 ===
+1586                                 CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+to recognize.
+
+
+
+
+
+22.1       Pressure-based flowmeters
+
+All masses require force to accelerate (we can also think of this in terms of the mass generating a
+
+reaction force as a result of being accelerated). This is quantitatively expressed by Newton’s Second
+
+Law of Motion:
+
+
+
+
+
+
+
+
+
+                              Force                          Acceleration
+
+                               (F)                               (a)
+
+                                                Mass
+
+                                                 (m)
+
+
+
+                                     Newton’s Second Law formula
+
+                                                 F = ma
+
+
+
+    All fluids possess mass, and therefore require force to accelerate just like solid masses. If we
+
+consider a quantity of fluid confined inside a pipe2 , with that fluid quantity having a mass equal to
+
+its volume multiplied by its mass density (m = ρV , where ρ is the fluid’s mass per unit volume), the
+
+force required to accelerate that fluid “plug” would be calculated just the same as for a solid mass:
+
+
+
+                                        A volume of fluid
+
+
+
+                                                             Pipe
+
+
+
+
+
+                                  Force (F)                 Acceleration (a)
+
+
+
+                                                  Mass
+
+                                                (m = ρV)
+
+
+
+                                       Newton’s Second Law formula
+
+                                            F = ma        F = ρVa
+
+
+
+
+
+
+
+
+
+  2 Sometimes referred to as a plug of fluid.
+
+=== SOURCE_PDF_PAGE 1614 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                                   1587
+
+
+
+    Since this accelerating force is applied on the cross-sectional area of the fluid plug, we may express
+
+it as a pressure, the definition of pressure being force per unit area:
+
+
+
+                                                      F = ρV a
+
+
+
+                                                      F   V
+
+                                                        =ρ a
+
+                                                      A   A
+
+                                                      V
+
+                                                      P =ρ
+
+                                                        a
+
+                                                      A
+
+   Since the rules of algebra required we divide both sides of the force equation by area, it left us
+
+with a fraction of volume over area ( VA ) on the right-hand side of the equation. This fraction has a
+
+physical meaning, since we know the volume of a cylinder divided by the area of its circular face is
+
+simply the length of that cylinder:
+
+                                                             V
+
+                                                      P =ρ     a
+
+                                                             A
+
+
+
+                                                       P = ρla
+
+   When we apply this to the illustration of the fluid mass, it makes sense: the pressure described
+
+by the equation is actually a differential 3 pressure drop from one side of the fluid mass to the other,
+
+with the length variable (l) describing the spacing between the differential pressure ports:
+
+
+
+                                                   Length (l)
+
+                                                                    Pipe
+
+                                        Mass
+
+                                      (m = ρV)                     Acceleration (a)
+
+
+
+                                                Pressure drop
+
+                                                    (P)
+
+
+
+    This tells us we can accelerate a “plug” of fluid by applying a difference of pressure across its
+
+length. The amount of pressure we apply will be in direct proportion to the density of the fluid and
+
+its rate of acceleration. Conversely, we may measure a fluid’s rate of acceleration by measuring the
+
+pressure developed across a distance over which it accelerates.
+
+    We may easily force a fluid to accelerate by altering its natural flow path. The difference of
+
+pressure generated by this acceleration will indirectly indicate the rate of acceleration. Since the
+
+acceleration we see from a change in flow path is a direct function of how fast the fluid was originally
+
+moving, the acceleration (and therefore the pressure drop) indirectly indicates fluid flow rate.
+
+
+
+   3 What really matters in Newton’s Second Law equation is the resultant force causing the acceleration. This is the
+
+
+
+vector sum of all forces acting on the mass. Likewise, what really matters in this scenario is the resultant pressure
+
+acting on the fluid plug, and this resultant pressure is the difference of pressure between one face of the plug and the
+
+other, since those two pressures impart two forces on the fluid mass in direct opposition to each other.
+
+=== SOURCE_PDF_PAGE 1615 ===
+1588                                     CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    A very common way to cause linear acceleration in a moving fluid is to pass the fluid through a
+
+constriction in the pipe, thereby increasing its velocity (remember that the definition of acceleration
+
+is a change in velocity). The following illustrations show several devices used to linearly accelerate
+
+moving fluids when placed in pipes, with differential pressure transmitters connected to measure the
+
+pressure drop resulting from this acceleration:
+
+
+
+                                                                              Venturi tube
+
+                                                            H    L
+
+
+
+
+
+
+
+
+
+                                             H     L
+
+                                                                       Flow nozzle
+
+
+
+                                                                                                H   L
+
+                                                                                                            V-cone
+
+                                          Flange   Flange
+
+                       Pipe wall
+
+
+
+
+
+
+
+
+
+                       Pipe wall
+
+                                          Flange   Flange
+
+
+
+                                                                       Stud
+
+
+
+                                   Nut                               Nut
+
+
+
+
+
+
+
+
+
+                                                                                             Segmental wedge
+
+                   Orifice plate             H     L
+
+
+
+
+
+
+
+
+
+                                                            Orifice plate
+
+                                                                                                        H   L
+
+
+
+
+
+
+
+
+
+                       Pipe wall
+
+
+
+
+
+
+
+
+
+                       Pipe wall
+
+                                          Flange   Flange
+
+
+
+                                                                       Stud
+
+
+
+                                   Nut                               Nut
+
+=== SOURCE_PDF_PAGE 1616 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                  1589
+
+
+
+   Another way we may accelerate a fluid is to force it to turn a corner through a pipe fitting called
+
+an elbow. This will generate radial acceleration, causing a pressure difference between the outside
+
+and inside of the elbow which may be measured by a differential pressure transmitter:
+
+
+
+                                         Pipe elbow
+
+
+
+
+
+
+
+
+
+                                 H   L
+
+
+
+
+
+
+
+
+
+    The pressure tap located on the outside of the elbow’s turn registers a greater pressure than
+
+the tap located on the inside of the elbow’s turn, due to the inertial force of the fluid’s mass being
+
+“flung” to the outside of the turn as it rounds the corner.
+
+=== SOURCE_PDF_PAGE 1617 ===
+1590                                        CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Yet another way to cause a change in fluid velocity is to force it to decelerate by bringing a portion
+
+of it to a full stop. The pressure generated by this deceleration (called the stagnation pressure) tells
+
+us how fast it was originally flowing. A few devices working on this principle are shown here:
+
+
+
+
+
+
+
+
+
+                                  Pitot tube                                   Target
+
+             L      H
+
+
+
+
+
+
+
+
+
+                                                                         Force-
+
+                                                                         measuring
+
+                                                                         mechanism
+
+
+
+
+
+                 Pipe wall               Pipe wall                   Pipe wall                  Pipe wall
+
+
+
+
+
+
+
+         Flow                                                     Flow
+
+
+
+                                                                                              Drag disk
+
+
+
+
+
+                 Hole
+
+
+
+
+
+
+
+                             Pipe wall                                            Pipe wall
+
+
+
+
+
+
+
+
+
+                                   Averaging                                         H   L
+
+
+
+
+
+             L      H              pitot tube                                                   Annubar
+
+
+
+
+
+
+
+                 Pipe wall               Pipe wall                   Pipe wall                  Pipe wall
+
+
+
+
+
+                                                                                              Divider
+
+                   Holes                                                 Holes               (internal)
+
+
+
+
+
+          Flow                                                    Flow                         Holes
+
+
+
+
+
+
+
+
+
+                             Pipe wall                                            Pipe wall
+
+
+
+
+
+
+
+    The following subsections in this flow measurement chapter explore different primary sensing
+
+elements (PSE’s) used to generate differential pressure in a moving fluid stream. Despite their very
+
+different designs, they all operate on the same fundamental principle: causing a fluid to accelerate or
+
+decelerate by forcing a change in its flow path, and thus generating a measurable pressure difference.
+
+The following subsection will introduce a device called a venturi tube used to measure fluid flow
+
+=== SOURCE_PDF_PAGE 1618 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                           1591
+
+
+
+rates, and derive mathematical relationships between fluid pressure and flow rate starting from
+
+basic physical conservation laws.
+
+=== SOURCE_PDF_PAGE 1619 ===
+1592                                CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.1.1      Venturi tubes and basic principles
+
+The standard “textbook example” flow element used to create a pressure change by accelerating a
+
+fluid stream is the venturi tube: a pipe purposefully narrowed to create a region of low pressure. As
+
+shown previously, venturi tubes are not the only structure capable of producing a flow-dependent
+
+pressure drop. You should keep this in mind as we proceed to derive equations relating flow rate
+
+with pressure change: although the venturi tube is the canonical form, the exact same mathematical
+
+relationship applies to all flow elements generating a pressure drop by accelerating fluid, including
+
+orifice plates, flow nozzles, V-cones, segmental wedges, pipe elbows, pitot tubes, etc.
+
+
+
+    If the fluid going through the venturi tube is a liquid under relatively low pressure, we may vividly
+
+show the pressure at different points in the tube by means of piezometers 4 , which are transparent
+
+tubes allowing us to view liquid column heights. The greater the height of liquid column in the
+
+piezometer, the greater the pressure at that point in the flowstream:
+
+
+
+
+
+
+
+
+
+                                                                                                             CL
+
+ Flow
+
+
+
+
+
+
+
+
+
+                       Point 1                         Point 2                          Point 3
+
+
+
+                  Ground level
+
+
+
+
+
+    As indicated by the piezometer liquid heights, pressure at the constriction (point 2) is the least,
+
+while pressures at the wide portions of the venturi tube (points 1 and 3) are the greatest. This is a
+
+counter-intuitive result, but it has a firm grounding in the physics of mass and energy conservation.
+
+If we assume no energy is added (by a pump) or lost (due to friction) as fluid travels through this
+
+pipe, then the Law of Energy Conservation describes a situation where the fluid’s energy must remain
+
+constant at all points in the pipe as it travels through. If we assume no fluid joins this flowstream
+
+from another pipe, or is lost from this pipe through any leaks, then the Law of Mass Conservation
+
+describes a situation where the fluid’s mass flow rate must remain constant at all points in the pipe
+
+as it travels through.
+
+   4 Think of a piezometer tube as nothing more than a manometer tube: the greater the fluid pressure at the bottom
+
+
+
+of the tube, the higher the liquid will rise inside the tube.
+
+=== SOURCE_PDF_PAGE 1620 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                              1593
+
+
+
+   So long as fluid density remains fairly constant5 , fluid velocity must increase as the cross-sectional
+
+area of the pipe decreases, as described by the Law of Continuity (see section 2.11.11 beginning on
+
+page 205 for more details on this concept):
+
+
+
+                                                  A1 v1 = A2 v2
+
+   Rearranging variables in this equation to place velocities in terms of areas, we get the following
+
+result:
+
+                                                    v2   A1
+
+                                                       =
+
+                                                    v1   A2
+
+   This equation tells us that the ratio of fluid velocity between the narrow throat (point 2) and the
+
+wide mouth (point 1) of the pipe is the same ratio as the mouth’s area to the throat’s area. So, if
+
+the mouth of the pipe had an area 5 times as great as the area of the throat, then we would expect
+
+the fluid velocity in the throat to be 5 times as great as the velocity at the mouth. Simply put, the
+
+narrow throat causes the fluid to accelerate from a lower velocity to a higher velocity.
+
+
+
+
+
+
+
+
+
+   5 This is a very sound assumption for liquids, and a fair assumption for gases when pressure changes through the
+
+
+
+venturi tube are modest.
+
+=== SOURCE_PDF_PAGE 1621 ===
+1594                                   CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    We know from our study of energy in physics that kinetic energy is proportional to the square
+
+of a mass’s velocity (Ek = 21 mv 2 ). If we know the fluid molecules increase velocity as they travel
+
+through the venturi tube’s throat, we may safely conclude that those molecules’ kinetic energies must
+
+increase as well. However, we also know that the total energy at any point in the fluid stream must
+
+remain constant, because no energy is added to or taken away from the stream in this simple fluid
+
+system6 . Therefore, if kinetic energy increases at the throat, potential energy must correspondingly
+
+decrease to keep the total amount of energy constant at any point in the fluid.
+
+    Potential energy may be manifest as height above ground, and/or as pressure in a fluid system.
+
+Since this venturi tube is level with the ground, there cannot be a height change to account for a
+
+change in potential energy. Therefore, there must be a change of pressure (P ) as the fluid travels
+
+through the venturi throat. The Laws of Mass and Energy Conservation invariably lead us to this
+
+conclusion: fluid pressure must decrease as it travels through the narrow throat of the venturi tube7 .
+
+    Conservation of energy at different points in a fluid stream is neatly expressed in Bernoulli’s
+
+Equation as a constant sum of elevation, pressure, and velocity “heads” (see section 2.11.13 beginning
+
+on page 208 for more details on this concept):
+
+
+
+                                                 v12 ρ               v2 ρ
+
+                                       z1 ρg +         + P1 = z2 ρg + 2 + P2
+
+                                                  2                   2
+
+Where,
+
+  z = Height of fluid (from a common reference point, usually ground level)
+
+  ρ = Mass density of fluid
+
+  g = Acceleration of gravity
+
+  v = Velocity of fluid
+
+  P = Pressure of fluid
+
+
+
+
+
+
+
+
+
+    6 One of the simplifying assumptions we make in this derivation is that friction plays no significant role in the
+
+
+
+fluid’s behavior as it moves through the venturi tube. In truth, no industrial fluid flow is totally frictionless (especially
+
+through more primitive flow elements such as orifice plates), and so our “theoretical” equations must be adjusted a
+
+bit to match real life.
+
+    7 To see a graphical relationship between fluid acceleration and fluid pressures in a venturi tube, examine the
+
+
+
+illustration found in section B beginning on page 3179.
+
+=== SOURCE_PDF_PAGE 1622 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                  1595
+
+
+
+   We will use Bernoulli’s equation to develop a precise mathematical relationship between pressure
+
+and flow rate in a venturi tube. To simplify our task, we will hold to the following assumptions for
+
+our venturi tube system:
+
+
+
+   • No energy lost or gained in the venturi tube (all energy is conserved)
+
+
+
+   • No mass lost or gained in the venturi tube (all mass is conserved)
+
+   • Fluid is incompressible
+
+
+
+   • Venturi tube centerline is level (no height changes to consider)
+
+
+
+   Applying the last two assumptions to Bernoulli’s equation, we see that the “elevation head” term
+
+drops out of both sides, since z, ρ, and g are equal at all points in the system:
+
+
+
+                                       v12 ρ        v2 ρ
+
+                                             + P1 = 2 + P2
+
+                                        2            2
+
+    Now we will algebraically re-arrange this equation to show pressures at points 1 and 2 in terms
+
+of velocities at points 1 and 2:
+
+
+
+                                        v22 ρ v12 ρ
+
+                                             −      = P1 − P2
+
+                                         2      2
+
+   Factoring ρ2 out of the velocity head terms:
+
+                                       ρ 2
+
+                                        (v − v12 ) = P1 − P2
+
+                                       2 2
+
+   The Continuity equation shows us the relationship between velocities v1 and v2 and the areas at
+
+those points in the venturi tube, assuming constant density (ρ):
+
+
+
+                                            A1 v1 = A2 v2
+
+    Specifically, we need to re-arrange this equation to define v1 in terms of v2 so we may substitute
+
+into Bernoulli’s equation:
+
+                                                   
+
+                                                    A2
+
+                                             v1 =        v2
+
+                                                    A1
+
+   Performing the algebraic substitution:
+
+                                                           2
+
+                                  ρ 2           A2
+
+                                   (v −                  v2        ) = P1 − P 2
+
+                                  2 2           A1
+
+   Distributing the “square” power:
+
+                                                    2
+
+                                    ρ 2         A2
+
+                                     (v −                 v22 ) = P1 − P2
+
+                                    2 2         A1
+
+=== SOURCE_PDF_PAGE 1623 ===
+1596                             CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   Factoring v22 out of the outer parentheses set:
+
+                                                            2
+
+                                       ρv22
+
+                                                   
+
+                                                       A2
+
+                                            (1 −                 ) = P1 − P2
+
+                                        2              A1
+
+   Solving for v2 , step by step:
+
+                                                                   
+
+                                     ρv22               1
+
+                                          =                   2  (P1 − P2 )
+
+                                                                 
+
+                                      2
+
+                                                       
+
+                                                          A2
+
+                                             1−           A1
+
+                                                                   
+
+                                                        1
+
+                                    ρv22 = 2                    2  (P1 − P2 )
+
+                                                                   
+
+                                                       
+
+                                                            A2
+
+                                                 1−         A1
+
+                                                                  
+
+                                                                                     
+
+                                                      1                     P1 − P2
+
+                                    v22 = 2 
+
+                                                                
+
+                                                              2 
+
+                                                                               ρ
+
+                                                     
+
+                                                       A2
+
+                                                1−     A1
+
+                                                                        s
+
+                                        √                 1                  P1 − P2
+
+                                    v2 = 2 r              
+
+                                                              A2
+
+                                                                   2           ρ
+
+                                                   1−         A1
+
+
+
+    The result shows us how to solve for fluid velocity at the venturi throat (v2 ) based on a difference
+
+of pressure measured between the mouth and the throat (P1 − P2 ). We are only one step away from
+
+a volumetric flow equation here, and that is to convert velocity (v) into flow rate (Q). Velocity is
+
+expressed in units of length per time (feet or meters per second or minute), while volumetric flow
+
+is expressed in units of volume per time (cubic feet or cubic meters per second or minute). Simply
+
+multiplying throat velocity (v2 ) by throat area (A2 ) will give us the result we seek:
+
+
+
+   General flow/area/velocity relationship:
+
+
+
+                                                     Q = Av
+
+   Equation for throat velocity:
+
+                                                                        s
+
+                                        √                 1                  P1 − P2
+
+                                    v2 = 2 r              
+
+                                                              A2
+
+                                                                   2           ρ
+
+                                                   1−         A1
+
+
+
+   Multiplying both sides of the equation by throat area:
+
+                                                                             s
+
+                                       √                      1                  P1 − P2
+
+                                A2 v2 = 2A2 r                 
+
+                                                                   A2
+
+                                                                        2          ρ
+
+                                                       1−          A1
+
+=== SOURCE_PDF_PAGE 1624 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                               1597
+
+
+
+   Now we have an equation solving for volumetric flow (Q) in terms of pressures and areas:
+
+                                                      s
+
+                                   √          1         P1 − P2
+
+                              Q = 2A2 r        2
+
+                                                 A2
+
+                                                            ρ
+
+                                           1− A   1
+
+
+
+
+
+   Please note how many constants we have in this equation. For any given venturi tube, the
+
+mouth and throat areas (A1 and A2 ) will be fixed. This means nearly half the variables found
+
+within this rather long equation are actually constant for any given venturi tube, and therefore do
+
+not change with pressure, density, or flow rate. Knowing this, we may re-write the equation as a
+
+simple proportionality:
+
+                                               s
+
+                                                 P1 − P2
+
+                                          Q∝
+
+                                                     ρ
+
+    To make this a more precise mathematical statement, we may insert a constant of proportionality
+
+(k) and once more have a true equation to work with:
+
+                                               s
+
+                                                 P1 − P2
+
+                                        Q=k
+
+                                                    ρ
+
+=== SOURCE_PDF_PAGE 1625 ===
+1598                             CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.1.2     Volumetric flow calculations
+
+As we saw in the previous subsection, we may derive a relatively simple equation for predicting
+
+flow through a fluid-accelerating element given the pressure drop generated by that element and the
+
+density of the fluid flowing through it:
+
+                                                s
+
+                                                   P1 − P2
+
+                                          Q=k
+
+                                                      ρ
+
+   This equation is a simplified version of the one derived from the physical construction of a venturi
+
+tube:
+
+                                                           s
+
+                                       √           1          P1 − P2
+
+                                  Q = 2A2 r          2
+
+                                                     A2
+
+                                                                 ρ
+
+                                                1− A   1
+
+
+
+
+
+    As you can see, the constant of proportionality (k) shown in the simpler equation is nothing
+
+more than a condensation of the first half of the longer equation: k represents the geometry of the
+
+venturi tube. If we define k by the mouth and throat areas (A1 , A2 ) of any particular venturi tube,
+
+we must be very careful to express the pressures and densities in compatible units of measurement.
+
+For example, with k strictly defined by flow element geometry (tube areas measured in square feet),
+
+the calculated flow rate (Q) must be in units of cubic feet per second, the pressure values P1 and
+
+P2 must be in units of pounds per square foot, and mass density must be in units of slugs per cubic
+
+foot. We cannot arbitrarily choose different units of measurement for these variables, because the
+
+units must “agree” with one another. If we wish to use more convenient units of measurement such
+
+as inches of water column for pressure and specific gravity (unitless) for density, the original (longer)
+
+equation simply will not work.
+
+    However, if we happen to know the differential pressure produced by any particular flow element
+
+tube with any particular fluid density at a specified flow rate (real-life conditions), we may calculate
+
+a value for k in the short equation that makes all those measurements “agree” with one another.
+
+In other words, we may use the constant of proportionality (k) as a unit-of-measurement correction
+
+factor as well as a definition of element geometry. This is a useful property of all proportionalities:
+
+simply insert values (expressed in any unit of measurement) determined by physical experiment and
+
+solve for the proportionality constant’s value to satisfy the expression as an equation. If we do this,
+
+the value we arrive at for k will automatically compensate for whatever units of measurement we
+
+arbitrarily choose for pressure and density.
+
+=== SOURCE_PDF_PAGE 1626 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                   1599
+
+
+
+   For example, if we know a particular orifice plate develops 45 inches of water column differential
+
+pressure at a flow rate of 180 gallons per minute of water (specific gravity = 1), we may insert these
+
+values into the equation and solve for k:
+
+                                                 s
+
+                                                   P1 − P2
+
+                                           Q=k
+
+                                                       ρ
+
+                                                     r
+
+                                                       45
+
+                                             180 = k
+
+                                                        1
+
+                                              180
+
+                                          k = q = 26.83
+
+                                                 45
+
+                                                  1
+
+
+
+    Now we possess a value for k (26.83) that yields a flow rate in units of “gallons per minute”
+
+given differential pressure in units of “inches of water column” and density expressed as a specific
+
+gravity for this particular orifice plate. From the known fact of all accelerating flow elements’
+
+behavior (flow rate proportional to the square root of pressure divided by density) and from a set
+
+of values experimentally determined for this particular orifice plate, we now have an equation useful
+
+for calculating flow rate given any set of pressure and density values we may happen to encounter
+
+with this particular orifice plate:
+
+                                                 s
+
+                                      gal               [”W.C.]
+
+                                            = 26.83
+
+                                      min            Specific gravity
+
+   This k value lets us predict flow for any given pressure difference – and vice-versa – for this
+
+particular orifice plate. For example, if we wished to know the water flow rate corresponding to a
+
+pressure difference of 60 inches water column, we could use this equation to calculate a flow rate of
+
+207.8 gallons per minute:
+
+                                                     r
+
+                                                       60
+
+                                           Q = 26.83
+
+                                                        1
+
+
+
+                                           Q = 207.8 GPM
+
+    As another example, a measured differential pressure of 110 inches water column across this
+
+orifice plate generated by a flow of gasoline (specific gravity = 0.657) would correspond to a gasoline
+
+flow rate of 347 gallons per minute:
+
+                                                      r
+
+                                                          110
+
+                                           Q = 26.83
+
+                                                         0.657
+
+
+
+                                           Q = 347 GPM
+
+=== SOURCE_PDF_PAGE 1627 ===
+1600                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Suppose, though, we wished to have an equation for calculating the flow rate through this
+
+same orifice plate given pressure and density data in different units (say, kPa instead of inches
+
+water column, and kilograms per cubic meter instead of specific gravity). In order to do this, we
+
+would need to re-calculate the constant of proportionality (k) to accommodate those new units of
+
+measurement. To do this, all we would need is a single set of experimental data for the orifice plate
+
+relating flow in GPM, pressure in kPa, and density in kg/m3 .
+
+    Applying this to our original data where a water flow rate of 180 GPM resulted in a pressure
+
+drop of 45 inches water column, we could convert the pressure drop of 45 ”W.C. into 11.21 kPa and
+
+express the density as 1000 kg/m3 to solve for a new value of k:
+
+                                               s
+
+                                                  P1 − P2
+
+                                         Q=k
+
+                                                     ρ
+
+                                                 r
+
+                                                    11.21
+
+                                         180 = k
+
+                                                    1000
+
+                                            180
+
+                                         k=q             = 1700
+
+                                                 11.21
+
+                                                 1000
+
+
+
+    Nothing about the orifice plate’s geometry has changed from before, only the units of
+
+measurement we have chosen to work with. Now we possess a value for k (1700) for the same
+
+orifice plate yielding a flow rate in units of “gallons per minute” given differential pressure in units
+
+of “kilopascals” and density in units of “kilograms per cubic meter.”
+
+                                                      s
+
+                                           gal             [kPa]
+
+                                                 = 1700        3
+
+                                          min             kg/m
+
+    If we were to be given a pressure drop in kPa and a fluid density in kg/m3 for this orifice plate,
+
+we could calculate the corresponding flow rate (in GPM) with our new value of k (1700) just as
+
+easily as we could with the old value of k (26.83) given pressure in ”W.C. and specific gravity.
+
+=== SOURCE_PDF_PAGE 1628 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                1601
+
+
+
+22.1.3     Mass flow calculations
+
+Measurements of mass flow are preferred over measurements of volumetric flow in process
+
+applications where mass balance (monitoring the rates of mass entry and exit for a process) is
+
+important. Whereas volumetric flow measurements express the fluid flow rate in such terms as
+
+gallons per minute or cubic meters per second, mass flow measurements always express fluid flow
+
+rate in terms of actual mass units over time, such pounds (mass) per second or kilograms per minute.
+
+Applications for mass flow measurement include custody transfer (where a fluid product is bought
+
+or sold by its mass), chemical reaction processes (where the mass flow rates of reactants must be
+
+maintained in precise proportion in order for the desired chemical reactions to occur), and steam
+
+boiler control systems (where the out-flow of vaporous steam must be balanced by an equivalent
+
+in-flow of liquid water to the boiler – here, volumetric comparisons of steam and water flow would
+
+be useless because one cubic foot of steam is certainly not the same number of H2 O molecules as
+
+one cubic foot of water).
+
+
+
+   If we wish to calculate mass flow instead of volumetric flow, the equation does not change much.
+
+The relationship between volume (V ) and mass (m) for a sample of fluid is its mass density (ρ):
+
+                                                  m
+
+                                              ρ=
+
+                                                  V
+
+   Similarly, the relationship between a volumetric flow rate (Q) and a mass flow rate (W ) is also
+
+the fluid’s mass density (ρ):
+
+                                                   W
+
+                                              ρ=
+
+                                                   Q
+
+   Solving for W in this equation leads us to a product of volumetric flow rate and mass density:
+
+
+
+                                             W = ρQ
+
+   A quick dimensional analysis check using common metric units confirms this fact. A mass flow
+
+rate in kilograms per second will be obtained by multiplying a mass density in kilograms per cubic
+
+meter by a volumetric flow rate in cubic meters per second:
+
+                                                  3
+
+                                         kg      kg    m
+
+                                             =    3
+
+                                          s      m      s
+
+=== SOURCE_PDF_PAGE 1629 ===
+1602                                CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Therefore, all we have to do to turn our general volumetric flow equation into a mass flow equation
+
+is multiply both sides by fluid density (ρ):
+
+                                                  s
+
+                                                     P1 − P2
+
+                                            Q=k
+
+                                                        ρ
+
+                                                   s
+
+                                                      P1 − P2
+
+                                          ρQ = kρ
+
+                                                          ρ
+
+                                                   s
+
+                                                      P1 − P2
+
+                                           W = kρ
+
+                                                         ρ
+
+     It is generally considered “inelegant” to show the same variable more than once in an equation
+
+if it is not necessary, so let’s try to consolidate the two densities (ρ) using algebra. First, we may
+
+write ρ as the product of two square-roots:
+
+                                                      s
+
+                                                √ √      P1 − P2
+
+                                         W =k ρ ρ
+
+                                                            ρ
+
+    Next, we will break up the last radical into a quotient of two separate square roots:
+
+                                                     √
+
+                                              √ √ P1 − P2
+
+                                       W =k ρ ρ         √
+
+                                                          ρ
+
+    Now we see how one of the square-rooted ρ terms cancels out the one in the denominator of the
+
+fraction:
+
+                                             √ p
+
+                                      W = k ρ P1 − P2
+
+   It is also considered “inelegant” to have multiple radicands in an equation where one will suffice,
+
+so we will re-write our equation for esthetic improvement8 :
+
+                                                p
+
+                                         W = k ρ(P1 − P2 )
+
+   As with the volumetric flow equation, all we need in order to arrive at a suitable k value for
+
+any particular flow element is a set of values taken from that real element in service, expressed in
+
+whatever units of measurement we desire.
+
+
+
+
+
+
+
+
+
+                                                                              √        √
+
+   8 This re-write is solidly grounded in the rules of algebra. We know that √a   b=       ab, which is what allows us to
+
+do the re-write.
+
+=== SOURCE_PDF_PAGE 1630 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                  1603
+
+
+
+    For example, if we had a venturi tube generating a differential pressure of 2.30 kilopascals (kPa)
+
+at a mass flow rate of 500 kilograms per minute of naphtha (a petroleum product having a density
+
+of 0.665 kilograms per liter), we could solve for the k value of this venturi tube as such:
+
+                                                p
+
+                                         W = k ρ(P1 − P2 )
+
+
+
+                                                 p
+
+                                       500 = k       (0.665)(2.3)
+
+
+
+                                                      500
+
+                                         k=p
+
+                                                 (0.665)(2.3)
+
+
+
+                                              k = 404.3
+
+    Now that we know a value of 404.3 for k will yield kilograms per minute of liquid flow through
+
+this venturi tube given pressure in kPa and density in kilograms per liter, we may readily predict
+
+the mass flow rate through this tube for any other pressure drop and fluid density we might happen
+
+to encounter. The value of 404.3 for k relates the disparate units of measurement for us:
+
+                                                 s 
+
+                                      kg               kg
+
+                                            = 404.3        [kPa]
+
+                                      min               l
+
+    As with volumetric flow calculations, the calculated value for k neatly accounts for any set of
+
+measurement units we may arbitrarily choose. The key is first knowing the proportional relationship
+
+between flow rate, pressure drop, and density. Once we combine that proportionality with a specific
+
+set of data experimentally gathered from a particular flow element, we have a true equation properly
+
+relating all the variables together in our chosen units of measurement.
+
+    If we happened to measure 6.1 kPa of differential pressure across this same venturi tube as it
+
+flowed sea water (density = 1.03 kilograms per liter), we could calculate the mass flow rate quite
+
+easily using the same equation (with the k factor of 404.3):
+
+                                                  p
+
+                                        W = 404.3 (1.03)(6.1)
+
+
+
+                                                            kg
+
+                                          W = 1013.4
+
+                                                            min
+
+=== SOURCE_PDF_PAGE 1631 ===
+1604                              CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.1.4      Square-root characterization
+
+It should be apparent by now that the relationship between flow rate (whether it be volumetric or
+
+mass) and differential pressure for any fluid-accelerating flow element is non-linear: a doubling of
+
+flow rate will not result in a doubling of differential pressure. Rather, a doubling of flow rate will
+
+result in a quadrupling of differential pressure. Likewise, a tripling of flow rate results in nine times
+
+as much differential pressure developed by the fluid-accelerating flow element.
+
+    When plotted on a graph, the relationship between flow rate (Q) and differential pressure (∆P )
+
+is quadratic, like one-half of a parabola. Differential pressure developed by a venturi, orifice plate,
+
+pitot tube, or any other acceleration-based flow element is proportional to the square of the flow
+
+rate:
+
+
+
+
+
+
+
+
+
+                                 ∆P                           ∆P ∝ Q2
+
+
+
+
+
+
+
+                                             Q
+
+
+
+    An unfortunate consequence of this quadratic relationship is that a pressure-sensing instrument
+
+connected to such a flow element will not directly sense flow rate. Instead, the pressure instrument
+
+will be sensing what is essentially the square of the flow rate. The instrument may register correctly
+
+at the 0% and 100% range points if correctly calibrated for the flow element it connects to, but
+
+it will fail to register linearly in between. Any indicator, recorder, or controller connected to the
+
+pressure-sensing instrument will likewise register incorrectly at any point between 0% and 100% of
+
+range, because the pressure signal is not a direct representation of flow rate.
+
+    In order that we may have indicators, recorders, and controllers that actually do register linearly
+
+with flow rate, we must mathematically “condition” or “characterize” the pressure signal sensed by
+
+the differential pressure instrument. Since the mathematical function inherent to the flow element
+
+is quadratic (square), the proper conditioning for the signal must be the inverse of that: square root.
+
+Just as taking the square-root of the square of a number yields the original number9 , taking the
+
+square-root of the differential pressure signal – which is itself a function of flow squared – yields a
+
+signal directly representing flow.
+
+
+
+
+
+
+
+
+
+  9 For positive numbers only!
+
+=== SOURCE_PDF_PAGE 1632 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                                  1605
+
+
+
+   The traditional means of implementing the necessary signal characterization was to install a
+
+“square root” function relay between the transmitter and the flow indicator, as shown in the following
+
+diagram:
+
+
+
+
+
+                                                Differential
+
+                                                 pressure                                      Indicating
+
+                                                instrument           Characterizer               gauge
+
+
+
+                                                                wires                  wires
+
+
+
+                                                    H      L
+
+
+
+
+
+
+
+
+
+                                                   Orifice
+
+                       Pipe
+
+
+
+
+
+
+
+
+
+                                                                  Vena contracta
+
+
+
+
+
+
+
+
+
+                        Direction of flow
+
+
+
+    The modern solution to this problem is to incorporate square-root signal characterization either
+
+inside the transmitter or inside the receiving instrument (e.g. indicator, recorder, or controller).
+
+Either way, the square-root function must be implemented somewhere 10 in the loop in order that
+
+flow may be accurately measured throughout the operating range.
+
+
+
+
+
+
+
+
+
+  10 With so many modern instruments being capable of digitally implementing this square-root function, one must
+
+
+
+be careful to ensure it is only done once in the loop. I have personally witnessed flow-measurement installations
+
+where both the pressure transmitter and the indicating device were configured for square-root characterization. This
+
+essentially performed a fourth root characterization on the signal, which is just as bad as no characterization at all!
+
+Like anything else technical, the key to successful implementation is a correct understanding of how the system is
+
+supposed to work. Simply memorizing that “the instrument must be set up with square-root to measure flow” and
+
+blindly applying that mantra is a recipe for failure.
+
+=== SOURCE_PDF_PAGE 1633 ===
+1606                                CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    In the days of pneumatic instrumentation, this square-root function was performed in a separate
+
+device called a square root extractor. The Foxboro model 557 (left) and Moore Products model 65
+
+(right) pneumatic square root extractors are classic examples of this technology11 :
+
+
+
+
+
+
+
+
+
+    Pneumatic square root extraction relays approximated the square-root function by means of
+
+triangulated force or motion. In essence, they were trigonometric function relays, not square-root
+
+relays per se. However, for small angular motions, certain trigonometric functions were close enough
+
+to a square-root function that the relays were able to serve their purpose in characterizing the output
+
+signal of a pressure sensor to yield a signal representing flow rate.
+
+
+
+
+
+
+
+
+
+  11 Despite the impressive craftsmanship and engineering that went into the design of pneumatic square root
+
+
+
+extractors, their obsolescence is mourned by no one. These devices were notoriously difficult to set up and calibrate
+
+accurately, especially as they aged.
+
+=== SOURCE_PDF_PAGE 1634 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                               1607
+
+
+
+   The following table shows the ideal response of a pneumatic square root relay:
+
+
+
+                 Input signal       Input %      Output %        Output signal
+
+                     3 PSI              0%          0%                3 PSI
+
+                     4 PSI            8.33%       28.87%           6.464 PSI
+
+                     5 PSI           16.67%       40.82%           7.899 PSI
+
+                     6 PSI             25%          50%               9 PSI
+
+                     7 PSI           33.33%       57.74%           9.928 PSI
+
+                     8 PSI           41.67%       64.55%           10.75 PSI
+
+                     9 PSI             50%        70.71%           11.49 PSI
+
+                    10 PSI           58.33%       76.38%           12.17 PSI
+
+                    11 PSI           66.67%       81.65%           12.80 PSI
+
+                    12 PSI             75%        86.60%           13.39 PSI
+
+                    13 PSI           83.33%       91.29%           13.95 PSI
+
+                    14 PSI           91.67%       95.74%           14.49 PSI
+
+                    15 PSI            100%         100%              15 PSI
+
+
+
+   As you can see from the table, the square-root relationship is most evident in comparing the
+
+input and output percentage values. For example, at an input signal pressure√of 6 PSI (25%), the
+
+output signal percentage will be the square root of 25%, which is 50% (0.5 = 0.25) or 9 PSI as a
+
+pneumatic signal. At an input√signal pressure of 10 PSI (58.33%), the output signal percentage will
+
+be 76.38%, because 0.7638 = 0.5833, yielding an output signal pressure of 12.17 PSI.
+
+   When graphed, the function of a square-root extractor is precisely opposite (inverted) of the
+
+quadratic function of a flow-sensing element such as an orifice plate, venturi, or pitot tube:
+
+
+
+                  Flow element function                    Square-root function
+
+
+
+
+
+
+
+                                                    Output
+
+               ∆P                                   signal
+
+
+
+
+
+
+
+                             Q                                     ∆P signal
+
+
+
+   When cascaded – the square-root function placed immediately after the flow element’s “square”
+
+function – the result is an output signal that tracks linearly with flow rate (Q). An instrument
+
+connected to the square root relay’s signal will therefore register flow rate as it should.
+
+=== SOURCE_PDF_PAGE 1635 ===
+1608                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Although analog electronic square-root relays have been built and used in industry for
+
+characterizing the output of 4-20 mA electronic transmitters, a far more common implementation
+
+of electronic square-root characterization occurs in DP transmitters designed with the square-root
+
+function built in. This way, no external relay device is necessary to characterize the DP transmitter’s
+
+signal into a flow rate signal:
+
+
+
+                                           Differential
+
+                                            pressure
+
+                                           instrument
+
+                                     (with characterization)                    Indicating
+
+                                                                                  gauge
+
+
+
+                                                          wires        wires
+
+
+
+                                                H    L
+
+
+
+
+
+
+
+
+
+                                               Orifice
+
+                      Pipe
+
+
+
+
+
+
+
+
+
+                                                            Vena contracta
+
+
+
+
+
+
+
+
+
+                       Direction of flow
+
+
+
+    Using a characterized DP transmitter, any 4-20 mA sensing instrument connected to the
+
+transmitter’s output wires will directly interpret the signal as flow rate rather than as pressure.
+
+A calibration table for such a DP transmitter (with an input range of 0 to 150 inches water column)
+
+is shown here:
+
+                                                       p
+
+                ∆P           Input %       Output % = Input %                  Output signal
+
+              0 ”W.C.            0%                 0%                             4 mA
+
+            37.5 ”W.C.          25%                 50%                           12 mA
+
+             75 ”W.C.           50%               70.71%                         15.31 mA
+
+           112.5 ”W.C.          75%               86.60%                         17.86 mA
+
+            150 ”W.C.          100%                100%                           20 mA
+
+
+
+   Once again, we see how the square-root relationship is most evident in comparing the input and
+
+output percentages. Note how the percentages in this table precisely match the percentages in the
+
+=== SOURCE_PDF_PAGE 1636 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                1609
+
+
+
+pneumatic relay table: 0% input gives 0% output; 25% input gives 50% output, 50% input gives
+
+70.71% output, etc.
+
+
+
+    An ingenious solution to the problem of square-root characterization, commonly seen in
+
+pneumatic flow-measurement systems where the DP transmitter lacks square-root characterization,
+
+is to use an indicating device with a square-root indicating scale. For example, the following
+
+photograph shows a 3-15 PSI “receiver gauge” designed to directly sense the output of a pneumatic
+
+DP transmitter:
+
+
+
+
+
+
+
+
+
+    Note how the gauge mechanism responds directly and linearly to a 3-15 PSI input signal range
+
+(note the “3 PSI” and “15 PSI” labels in small print at the extremes of the scale, and the linearly-
+
+spaced marks around the outside of the scale arc representing 1 PSI each), but how the flow markings
+
+(0 through 10 on the inside of the scale arc) are spaced in a non-linear fashion.
+
+=== SOURCE_PDF_PAGE 1637 ===
+1610                             CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+  An electronic variation on this theme is to draw a square-root scale on the face of a meter
+
+movement driven by the 4-20 mA output signal of an electronic DP transmitter:
+
+
+
+
+
+
+
+
+
+    As with the square-root receiver gauge, the meter movement’s response to the transmitter signal
+
+is linear. Note the linear scale (drawn in black text labeled “LINEAR”) on the bottom and the
+
+corresponding square-root scale (in green text labeled “FLOW”) on the top. This makes it possible
+
+for a human operator to read the scale in terms of (characterized) flow units. Instead of using
+
+complicated mechanisms or circuitry to characterize the transmitter’s signal, a non-linear scale
+
+“performs the math” necessary to interpret flow.
+
+    A major disadvantage to the use of these non-linear indicator scales is that the transmitter
+
+signal itself remains un-characterized. Any other instrument receiving this un-characterized signal
+
+will either require its own square-root characterization or simply not interpret the signal in terms of
+
+flow at all. An un-characterized flow signal input to a process controller can cause loop instability at
+
+high flow rates, where small changes in actual flow rate result in huge changes in differential pressure
+
+sensed by the transmitter. A fair number of flow control loops operating without characterization
+
+have been installed in industrial applications (usually with square-root scales drawn on the face of
+
+the indicators, and square-root paper installed in chart recorders), but these loops are notorious for
+
+achieving good flow control at only one setpoint value. If the operator raises or lowers the setpoint
+
+value, the “gain” of the control loop changes thanks to the nonlinearities of the flow element, resulting
+
+in either under-responsive or over-responsive action from the controller.
+
+=== SOURCE_PDF_PAGE 1638 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                      1611
+
+
+
+   Despite the limited practicality of non-linear indicating scales, they hold significant value as
+
+teaching tools. Closely examine the scales of both the receiver gauge and the 4-20 mA indicating
+
+meter, comparing the linear and square-root values at common points on each scale. A couple of
+
+examples are highlighted on the electric meter’s scale:
+
+
+
+
+
+
+
+
+
+   A few correlations between the linear and square-root scales of either the pneumatic receiver
+
+gauge or the electric indicating meter verify the fact that the square-root function is encoded in the
+
+spacing of the numbers on each instrument’s non-linear scale.
+
+
+
+    Another valuable lesson we may take from the faces of these indicating instruments is how
+
+uncertain the flow measurement becomes at the low end of the scale. Note how for each indicating
+
+instrument (both the receiver gauge and the meter movement), the square-root scale is “compressed”
+
+at the low end, to the point where it becomes impossible to interpret fine increments of flow at that
+
+end of the scale. At the high end of each scale, it’s a different situation entirely: the numbers
+
+are spaced so far apart that it’s easy to read fine distinctions in flow values (e.g. 94% flow versus
+
+95% flow). However, the scale is so crowded at the low end that it’s really impossible to clearly
+
+distinguish two different flow values such as 4% from 5%.
+
+    This “crowding” is not just an artifact of a visual scale; it is a reflection of a fundamental
+
+limitation in measurement certainty with this type of flow measurement. The amount of differential
+
+pressure separating different low-range values of flow for a flow element is so little, even small amounts
+
+of pressure-measurement error equate to large amounts of flow-measurement error. In other words,
+
+it becomes more and more difficult to precisely interpret flow rate as the flow rate decreases toward
+
+the low end of the scale. The “crowding” we see on these indicator’s square-root scales is a visual
+
+reflection of this fundamental problem: even a small error in interpreting the pointer’s position at
+
+the low end of the scale can yield major errors in flow interpretation.
+
+    A technical term used to quantify this problem is turndown. “Turndown” refers to the ratio of
+
+high-range measurement to low-range measurement possible for an instrument while maintaining
+
+reasonable accuracy. For pressure-based flowmeters, which must deal with the non-linearities of
+
+Bernoulli’s Equation, the practical turndown is often no more than 3 to 1 (3:1). This means a
+
+flowmeter ranged for 0 to 300 GPM might only read with reasonable accurately down to a flow
+
+=== SOURCE_PDF_PAGE 1639 ===
+1612                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+of 100 GPM. Below that, the accuracy becomes so poor that the measurement is almost useless.
+
+Advances in DP transmitter technology have pushed this ratio further, perhaps as far as 10:1 for
+
+certain installations. However, the fundamental problem is not transmitter resolution, but rather
+
+the nonlinearity of the flow element itself. This means any source of pressure-measurement error
+
+– whether originating in the transmitter’s pressure sensor or not – compromises our ability to
+
+accurately measure flow at low rates. Even with a perfectly calibrated transmitter, errors resulting
+
+from wear of the flow element (e.g. a dulled edge on an orifice plate) or from uneven liquid columns
+
+in the impulse tubes connecting the transmitter to the element, will cause large flow-measurement
+
+errors at the low end of the instrument’s range where the flow element produces only small differential
+
+pressures. Everyone involved with the technical details of flow measurement needs to understand
+
+this fact: the fundamental problem of limited turndown is grounded in the physics of turbulent flow
+
+and potential/kinetic energy exchange for these flow elements. Technological improvements will
+
+help, but they cannot overcome the limitations imposed by physics. If better turndown is required
+
+for a particular flow-measurement application, an entirely different flowmeter technology should be
+
+considered.
+
+=== SOURCE_PDF_PAGE 1640 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                     1613
+
+
+
+22.1.5     Orifice plates
+
+
+
+Of all the pressure-based flow elements in existence, the most common is the orifice plate. This is
+
+simply a metal plate with a hole in the middle for fluid to flow through. Orifice plates are typically
+
+sandwiched between two flanges of a pipe joint, allowing for easy installation and removal:
+
+
+
+
+
+
+
+                                                                Orifice plate
+
+                                  Nut
+
+                                                                       Nut
+
+
+
+                                                                                   Stud
+
+                                              Flange   Flange
+
+                   Pipe wall
+
+
+
+
+
+
+
+
+
+                                                                   vena contracta
+
+                                                                (point of maximum constriction)
+
+
+
+
+
+                   Pipe wall
+
+                                              Flange   Flange
+
+
+
+                                                                                   Stud
+
+
+
+                                  Nut                                       Nut
+
+
+
+   The point where the fluid flow profile constricts to a minimum cross-sectional area after flowing
+
+through the orifice is called the vena contracta, and it is the area of minimum fluid pressure. The
+
+vena contracta corresponds to the narrow throat of a venturi tube. The precise location of the vena
+
+contracta for an orifice plate installation will vary with flow rate, and also with the beta ratio (β) of
+
+the orifice plate, defined as the ratio of bore diameter (d) to inside pipe diameter (D):
+
+                                                       d
+
+                                                 β=
+
+                                                       D
+
+=== SOURCE_PDF_PAGE 1641 ===
+1614                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    The simplest design of orifice plate is the square-edged, concentric orifice. This type of orifice
+
+plate is manufactured by machining a precise, straight hole in the middle of a thin metal plate.
+
+Looking at a side view of a square-edged concentric orifice plate reveals sharp edges (90o corners)
+
+at the hole:
+
+
+
+
+
+
+
+                                                                             "Paddle"
+
+         Square-edged, concentric orifice plate
+
+                                                               Label
+
+                                             (front view)
+
+
+
+
+
+         (side view)
+
+
+
+
+
+             Sharp edge
+
+
+
+
+
+
+
+
+
+   Square-edged orifice plates may be installed in either direction, since the orifice plate “appears”
+
+exactly the same from either direction of fluid approach. In fact, this allows square-edged orifice
+
+plates to be used for measuring bidirectional flow rates (where the fluid flow direction reverses itself
+
+from time to time). A text label printed on the “paddle” of any orifice plate customarily identifies
+
+the upstream side of that plate, but in the case of the square-edged orifice plate it does not matter.
+
+=== SOURCE_PDF_PAGE 1642 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                    1615
+
+
+
+    The purpose of having a square edge on the hole in an orifice plate is to minimize contact with
+
+the fast-moving moving fluid stream going through the hole. Ideally, this edge will be knife-sharp.
+
+If the orifice plate is relatively thick (1/8 or an inch or more), it may be necessary to bevel the
+
+downstream side of the hole to further minimize contact with the fluid stream:
+
+
+
+
+
+
+
+                                                                             "Paddle"
+
+         Square-edged, concentric orifice plate
+
+             with downstream bevel                             Label
+
+                                   (front view)
+
+
+
+
+
+         (side view)
+
+
+
+
+
+
+
+
+
+   Looking at the side-view of this orifice plate, the intended direction of flow is left-to-right, with
+
+the sharp edge facing the incoming fluid stream and the bevel providing a non-contact outlet for
+
+the fluid. Beveled orifice plates are obviously uni-directional, and must be installed with the paddle
+
+text facing upstream.
+
+=== SOURCE_PDF_PAGE 1643 ===
+1616                             CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Other square-edged orifice plates exist to address conditions where gas bubbles or solid particles
+
+may be present in liquid flows, or where liquid droplets or solid particles may be present in gas flows.
+
+The first of this type is called the eccentric orifice plate, where the hole is located off-center to allow
+
+the undesired portions of the fluid to pass through the orifice rather than build up on the upstream
+
+face:
+
+
+
+
+
+
+
+                                                                               "Paddle"
+
+         Square-edged, eccentric orifice plate
+
+                                                                 Label
+
+                                              (front view)
+
+
+
+
+
+         (side view)
+
+
+
+
+
+
+
+
+
+    For gas flows, the hole should be offset downward, so any liquid droplets or solid particles may
+
+easily pass through. For liquid flows, the hole should be offset upward to allow gas bubbles to pass
+
+through and offset downward to allow heavy solids to pass through.
+
+=== SOURCE_PDF_PAGE 1644 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                     1617
+
+
+
+    The second off-center orifice plate type is called the segmental orifice plate, where the hole is not
+
+circular but rather just a segment of a concentric circle:
+
+
+
+
+
+
+
+                                                                              "Paddle"
+
+         Square-edged, segmental orifice plate
+
+                                                               Label
+
+                                             (front view)
+
+
+
+
+
+         (side view)
+
+
+
+
+
+
+
+
+
+    As with the eccentric orifice plate design, the segmental hole should be offset downward in gas
+
+flow applications and either upward or downward in liquid flow applications depending on the type
+
+of undesired material(s) in the flowstream.
+
+=== SOURCE_PDF_PAGE 1645 ===
+1618                                 CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    An alternative to offsetting or re-shaping the bore hole of an orifice plate is to simply drill a
+
+small hole near the edge of the plate, flush with the inside diameter of the pipe, allowing undesired
+
+substances to pass through the plate rather than collect on the upstream side. If such a hole is
+
+oriented upward to pass vapor bubbles, it is called a vent hole. If the hole is oriented downward
+
+to pass liquid droplets or solids, it is called a drain hole. Vent and drain holes are useful when the
+
+concentration of these undesirable substances is not significant enough to warrant either an eccentric
+
+or segmental orifice:
+
+
+
+
+
+
+
+                                                                                        "Paddle"
+
+            Orifice plate with vent and drain holes
+
+                                                                        Label
+
+                                                   (front view)
+
+
+
+
+
+          (side view)                                                         Vent hole
+
+
+
+
+
+
+
+
+
+                                                                                Drain hole
+
+
+
+
+
+
+
+    The addition of a vent or drain hole should have negligible impact on the performance of an
+
+orifice plate due to its small size relative to the main bore. If the quantity of undesirable material
+
+in the flowstream (bubbles, droplets, or solids) is excessive, an eccentric or segmental orifice plate
+
+might be a better choice12 .
+
+  12 L.K. Spink, in his book Principles and Practice of Flow Meter Engineering, notes that drain holes intended to
+
+
+
+pass solid objects may be useless in small pipe sizes, where the hole is so small it will probably become plugged with
+
+solid debris and cease to provide benefit. In such installations he recommends re-orienting the pipe vertically instead
+
+=== SOURCE_PDF_PAGE 1646 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                                    1619
+
+
+
+    Some orifice plates employ non-square-edged holes for the purpose of improving performance
+
+at low Reynolds number13 values, where the effects of fluid viscosity are more apparent. These
+
+orifice plate types employ rounded- or conical-entrance holes in an effort to minimize the effects
+
+of fluid viscosity. Experiments have shown that decreased Reynolds number causes the flowstream
+
+to not contract as much when traveling through an orifice, thus limiting fluid acceleration and
+
+decreasing the amount of differential pressure produced by the orifice plate. However, experiments
+
+have also shown that decreased Reynolds number in a venturi-type flow element causes an increase in
+
+differential pressure due to the effects of friction against the entrance cone walls. By manufacturing
+
+an orifice plate in such a way that the hole exhibits “venturi-like” properties (i.e. a dull edge where
+
+the fast-moving fluid stream has more contact with the plate), these two effects tend to cancel each
+
+other, resulting in an orifice plate that maintains consistent accuracy at lower flow rates and/or
+
+higher viscosities than the simple square-edged orifice.
+
+
+
+
+
+
+
+
+
+of horizontally. This allows solids to pass through the main bore of the orifice without “damming” on the upstream
+
+side of the orifice plate. I would add the suggestion to consider a different primary element entirely, such as a venturi
+
+tube. The small size of the line will limit the cost of such an element, and the performance is likely to be far better
+
+than an orifice plate anyway.
+
+  13 To read more about the concept of Reynolds number, refer to section 2.11.10 beginning on page 201.
+
+=== SOURCE_PDF_PAGE 1647 ===
+1620                         CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Two common non-square-edge orifice plate designs are the quadrant-edge and conical-entrance
+
+orifices. The quadrant-edge is shown first:
+
+
+
+
+
+
+
+                                                                      "Paddle"
+
+             Quadrant-edge orifice plate
+
+              with upstream rounding                     Label
+
+                                    (front view)
+
+
+
+
+
+        (side view)
+
+=== SOURCE_PDF_PAGE 1648 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                1621
+
+
+
+   The conical-entrance orifice plate looks like a beveled square-edge orifice plate installed
+
+backwards, with flow entering the conical side and exiting the square-edged side:
+
+
+
+
+
+
+
+                                                                          "Paddle"
+
+              Conical-entrance orifice plate
+
+                 with upstream bevel                        Label
+
+                                      (front view)
+
+
+
+
+
+         (side view)
+
+
+
+
+
+
+
+
+
+    Here, is it vitally important to pay attention to the paddle’s text label. This is the only sure
+
+indication of which direction an orifice plate needs to be installed. One can easily imagine an
+
+instrument technician mistaking a conical-entrance orifice plate for a square-edged, beveled orifice
+
+plate and installing it backward!

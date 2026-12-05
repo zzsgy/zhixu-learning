@@ -1,0 +1,39 @@
+2438                      CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+    In the world of process control, it is more customary to refer to this as a lag time than as a time
+constant, but these are really interchangeable terms. The term “lag time” makes sense if we consider
+a first-order system driven to achieve a constant rate of change. For instance, if we subjected our
+RC circuit to a ramping input voltage rather than a “stepped” input voltage – such that the output
+ramped as well instead of passively settling at some final value – we would find that the amount of
+time separating equal input and output voltage values was equal to this time constant (in an RC
+circuit, τ = RC):
+
+
+            Time constant (lag time)
+                          τ = RC
+
+                           R                                     τ
+                                                         V
+          Vin                          Vout
+                                                                     Vin           Vout
+                               C
+
+       ramping steadily               ramping steadily
+         over time                      over time                          Time
+
+    Lag time is thus defined as the difference in time between when the process variable ramps to
+a certain value and when it would have ramped to that same value were it not for the existence of
+first-order lag in the system. The system’s output variable lags behind the ramping input variable
+by a fixed amount of time, regardless of the ramping rate. If the process in question is an RC circuit,
+the lag time will still be the product of (τ = RC), just as the “time product” defined for a stepped
+input voltage. Thus, we see that “time constant” and “lag time” are really the exact same concept,
+merely manifesting in different forms as the result of two different input conditions (stepped versus
+ramped ).
+
+    When an engineer or a technician describes a process being “fast” or “slow,” they generally refer
+to the magnitude of this lag time. This makes lag time very important to our selection of PID
+controller tuning values. Integral and derivative control actions in particular are sensitive to the
+amount of lag time in a process, since both those actions are time-based. “Slow” processes (i.e.
+process types having large lag times) cannot tolerate aggressive integral action, where the controller
+“impatiently” winds the output up or down at a rate that is too rapid for the process to respond
+to. Derivative action, however, is generally useful on processes having large lag times.

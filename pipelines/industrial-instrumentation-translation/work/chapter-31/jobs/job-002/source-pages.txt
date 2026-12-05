@@ -1,0 +1,2368 @@
+=== SOURCE_PDF_PAGE 2558 ===
+31.5. FEEDFORWARD CONTROL                                                                                       2531
+
+
+
+in the flow rate of ingredients A, B, and/or C is quickly matched by an equal adjustment to the
+
+discharge flow rate. So long as total volumetric flow out of the vessel is held equal to total volumetric
+
+flow into the vessel, the liquid level inside the vessel cannot change14 .
+
+    If this feedforward strategy reminds you of ratio control, you are thinking correctly: the ingredient
+
+flow sum signal is the wild variable, and the discharge flow signal is the captive variable. The flow
+
+controller simply maintains the discharge flow rate at a 1:1 ratio with the (total) ingredient flow
+
+rate. In fact, pure feedforward control is a variation of 1:1 ratio control, except that the real process
+
+variable (tank level) is neither the wild (total incoming flow) nor the captive variable (discharge
+
+flow) in the process.
+
+
+
+    An interesting property of feedforward and ratio control systems alike is that they cannot generate
+
+oscillations as is the case with an over-tuned (excessive gain) feedback system. Since a feedforward
+
+system does not monitor the effects of its actions, it cannot react to something it did to the process,
+
+which is the root cause of feedback oscillation. While it is entirely possible for a feedforward control
+
+system to be configured with too much gain, the effect of this will be overcompensation for a load
+
+change rather than oscillation. In the case of the mixing tank feedforward level control process,
+
+improper instrument scaling and/or offsets will merely cause the discharge and inlet flows to mis-
+
+match, resulting in a liquid level that either continues to increase or decrease over time (“integrate”).
+
+However, no amount of mis-adjustment can cause this feedforward system to produce oscillations
+
+in the liquid level.
+
+    In reality, this pure feedforward control system is impractical even if all instrument calibrations
+
+and control calculations are perfect. There are still loads unaccounted for: evaporation of liquid
+
+from the vessel, for example, or the occasional pipe fitting leak. Furthermore, since the control
+
+system has no “knowledge” of the actual liquid level, it cannot make adjustments to that level. If an
+
+operator, for instance, desired to decrease the liquid level in order to reduce the residence time (also
+
+known as “retention time”)15 , he or she would have to manually drain liquid out of the vessel, or
+
+temporarily place the discharge flow controller in “manual” mode and increase the flow there (then
+
+place back into “cascade” mode where it follows the remote setpoint signal again). The advantage
+
+of proactive control and minimum deviation from setpoint over time comes at a fairly high price of
+
+impracticality and inconvenience.
+
+
+
+
+
+
+
+
+
+  14 Incidentally, this is a good example of an integrating mass-balance process, where the rate of process variable
+
+
+
+change over time is proportional to the imbalance of flow rates in and out of the process. Stated another way,
+
+total accumulated (or lost) mass in a mass-balance system such as this is the time-integral of the difference between
+
+                                                RT
+
+incoming and outgoing mass flow rates: ∆m =          (Win − Wout ) dt.
+
+                                                  0
+
+   15 Residence time or Retention time is the average amount of time each liquid molecule spends inside the vessel. It
+
+
+
+is an important variable in chemical reaction processes, where adequate time must be given to the reactant molecules
+
+in order to ensure a complete reaction. It is also important for non-reactive mixing processes such as paint and food
+
+manufacturing, to ensure the ingredients are thoroughly mixed together and not stratified. For any given flow rate
+
+through a vessel, the residence time is directly proportional to the volume of liquid contained in that vessel: double
+
+the captive volume, and you double the residence time. For any given captive volume, the residence time is inversely
+
+proportional to the flow rate through the vessel: double the flow rate through the vessel, and you halve the residence
+
+time. In some mixing systems where residence time is critical to the thorough mixing of liquids, vessel level control
+
+may be coupled to measured flow rate, such that an increase in flow rate results in an increased level setpoint, thus
+
+maintaining a constant residence time despite changes in production rate.
+
+=== SOURCE_PDF_PAGE 2559 ===
+2532                                         CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    For these reasons, feedforward control is most often found in conjunction with feedback control.
+
+To show how this would work in the liquid level control system, we will incorporate a level transmitter
+
+and level controller back into the system, the output of that level controller being summed with the
+
+feedforward flow signal (by the LY summing relay) before going to the cascaded setpoint input of
+
+the discharge flow controller:
+
+
+
+
+
+       Feedforward control
+
+       with feedback "trim"                                                  FT
+
+
+
+                                         WA                                                     A
+
+                                   Σ
+
+                          Qtotal               WB
+
+                                        FY                                   FT
+
+
+
+                                         WC                                                    B
+
+
+
+                             SP
+
+                                                                             FT
+
+                         Output                     Moto
+
+                                        LC           r                                         C
+
+                 Σ
+
+                                         PV
+
+                        LY
+
+
+
+                                        LT
+
+                   SP
+
+                                   PV
+
+                        FC
+
+                                                           Mixing agitator
+
+                         Output
+
+
+
+
+
+                                         FT
+
+
+
+
+
+
+
+
+
+    This hybrid control strategy is sometimes called feedforward with trim. In this context, “trim”
+
+refers to the level controller’s (LC) output signal contributing to the discharge flow setpoint, helping
+
+to compensate for any unaccounted loads (evaporation, leaks) and provide for level setpoint changes.
+
+This “trim” signal should do very little of the control work in this system, the bulk of the liquid
+
+level stability coming from the feedforward signals provided by the incoming flow transmitters.
+
+=== SOURCE_PDF_PAGE 2560 ===
+31.5. FEEDFORWARD CONTROL                                                                           2533
+
+
+
+    A very similar control strategy commonly used on large steam boilers for the precise control
+
+of steam drum water level goes by the name of three-element feedwater control. The following
+
+illustration shows an example of this control strategy implemented with pneumatic (3-15 PSI signal)
+
+instruments:
+
+
+
+
+
+
+
+
+
+                                                FY
+
+
+
+                                                                    Exhaust stack
+
+                                        A.S.                   A.S.
+
+                                                A.S.
+
+                                                                                         FT     Steam
+
+                                               LIC
+
+                 Σ
+
+                                         SP     PV                         Steam drum
+
+    A.S.             LY                                        LT
+
+
+
+                           A.S.                                                          A.S.
+
+
+
+                                                                        Riser
+
+                                  FIC                                   tubes
+
+           A.S.
+
+                            SP     PV
+
+                                                                            Downcomer
+
+                                                                                 tubes
+
+
+
+
+
+
+
+            FY
+
+                                                                           Mud drum
+
+
+
+                                                          er
+
+                                                       rn
+
+                                                     Bu
+
+            FT
+
+
+
+
+
+
+
+                                                Feedwater
+
+
+
+
+
+
+
+
+
+  Such a control system is called “three-element” because it makes use of three process
+
+measurements:
+
+
+
+   • Feedwater flow rate
+
+   • Steam drum water level
+
+   • Steam flow rate
+
+
+
+    Feedwater flow is controlled by a dedicated flow controller (FIC), receiving a remote setpoint
+
+signal from a summing relay (LY). The summer receives two inputs: a steam flow signal and the
+
+=== SOURCE_PDF_PAGE 2561 ===
+2534                                CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+output signal (trim) from the level controller (LIC). The feedforward portion of this system (steam
+
+flow feeding forward to water flow) is intended to match the mass flow rates of water into the boiler
+
+with steam flow out of the boiler. If steam demand suddenly increases, this feedforward portion
+
+of the system immediately calls for a matching increase in water flow into the boiler, since every
+
+molecule of steam exiting the boiler must come from one molecule of water entering the boiler. The
+
+level controller and transmitter act as a feedback control loop, supplementing the feedforward signal
+
+to the cascaded water flow controller to make up for (“trim”) any shortcomings of the feedforward
+
+loop.
+
+
+
+   A three-element boiler feedwater control system is a good example of a feedforward strategy
+
+designed to ensure mass balance, defined as a state of equality between all incoming mass flow rates
+
+and all outgoing mass flow rates. The steam flow transmitter measures outgoing mass flow, its signal
+
+being used to adjust incoming water mass rate. Since mass cannot be created or destroyed (the Law
+
+of Mass Conservation), every unit of steam mass leaving the boiler must be accounted for as an
+
+equivalent unit of water mass entering the boiler. If the control system perfectly balances these
+
+mass flow rates, water level inside the boiler cannot change.
+
+   In processes where the process variable is affected by energy flow rates rather than mass, the
+
+balance maintained by a feedforward control system will be energy balance rather than mass balance.
+
+Like mass, energy cannot be created or destroyed (the Law of Energy Conservation), but must be
+
+accounted for. A feedforward control system monitoring all incoming energy flows into a process
+
+and adjusting the outgoing energy flow rate (or vice-versa) will ensure no energy is depleted from or
+
+accumulated within the process, thus ensuring the stability of the processes’ internal energy state.
+
+=== SOURCE_PDF_PAGE 2562 ===
+31.5. FEEDFORWARD CONTROL                                                                                    2535
+
+
+
+   An example of energy-balance feedforward control appears in this heat exchanger temperature
+
+control system:
+
+
+
+
+
+
+
+
+
+                  Σ
+
+                                                   Energy demand signal
+
+                      TY              FY
+
+                                               Hot steam in
+
+
+
+
+
+                                                                                    Σ
+
+                                                                               FY             TIC          SP
+
+
+
+
+
+
+
+                                      FT
+
+                      TT                                                  TT
+
+
+
+    Cold oil in                                                                     Warm oil out
+
+
+
+
+
+
+
+
+
+                                              Condensate out
+
+
+
+    The two transmitters on the incoming (cold oil) line measure oil temperature and oil flow rate,
+
+respectively. The first “summing” function subtracts the incoming oil temperature from the setpoint
+
+(desired) temperature, and then the difference of these two temperatures is then multiplied by the
+
+flow rate signal to produce a signal representing the energy demand 16 of the incoming oil (i.e.
+
+how much energy will be required to elevate the oil flow’s temperature to setpoint). The “energy
+
+demand” signal is summed with the temperature controller’s output signal to set the steam valve
+
+position (adding energy to the process).
+
+    There do exist other loads in this process, such as ambient air temperature and chemical
+
+composition of the oil, but these variables are generally less influential on discharge temperature
+
+than feed temperature and flow rate. This illustrates a practical facet of feedforward control:
+
+although there may be a great many loads affecting our process variable, we must generally limit
+
+our application of feedforward to only the most dominant loads in order to limit control system cost.
+
+Simply put, we usually cannot justify the expense and complexity of a feedforward control system
+
+compensating for every single load in a system.
+
+
+
+
+
+  16 Energy demand is an example of what is called an inferred variable: a physical quantity that we cannot measure
+
+
+
+directly but instead calculate from measurements made of other variables.
+
+=== SOURCE_PDF_PAGE 2563 ===
+2536                                              CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+31.5.2     Proportioning feedforward action
+
+Feedforward control works by directly modulating the manipulated variable in a control system
+
+according to changes sensed in the load(s). In order for feedforward to function optimally, it must
+
+adjust the manipulated variable in a manner that is proportionate to the need: no more, and no less.
+
+At this juncture it is appropriate to ask the question, “how do we know the amount of feedforward
+
+action that will be adequate for a process, and how do we adjust it if it is too much or too little?”
+
+    In processes where the feedforward control strategy attempts to achieve direct mass- or energy-
+
+balance, the question of adequate feedforward action is answered in the mathematics of measuring
+
+the incoming and outgoing flows. Consider the following mass-balance level control system where
+
+the combined sum of three inlet flows is routed to the setpoint of the exit flow control loop. In
+
+this diagram, the portions of the control strategy implemented as function blocks (algorithms in
+
+software) appear inside a yellow-colored bounded area, while all real physical instruments appear
+
+outside the yellow area:
+
+
+
+
+
+
+
+
+
+                                                                              FT
+
+
+
+                                         WA                                                A
+
+                              Σ
+
+                          Qtotal                     WB
+
+                                        FY                                    FT
+
+
+
+              Function blocks
+
+              inside controller
+
+                                         WC                                                B
+
+
+
+                           SP
+
+                                                                              FT
+
+                        Output                       Moto
+
+                                        LC            r                                    C
+
+               Σ
+
+                                             PV
+
+                     LY
+
+
+
+                                        LT
+
+                SP
+
+                                   PV
+
+                     FC
+
+                                                            Mixing agitator
+
+               Output
+
+
+
+
+
+                                         FT
+
+=== SOURCE_PDF_PAGE 2564 ===
+31.5. FEEDFORWARD CONTROL                                                                         2537
+
+
+
+    If all flowmeters are calibrated in pounds per minute, then the feedforward signal will likewise
+
+be scaled in pounds per minute, and so will the setpoint be for flow control loop. In a digital control
+
+system, it is quite customary to scale each and every analog input signal with some real “engineering
+
+unit” of measurement, so that the signal will be treated as a physical quantity throughout as opposed
+
+to being treated as some anonymous percentage value. Not only is this consistent scaling a standard
+
+feature in digital control systems, but it also helps the implementation of this feedforward control
+
+strategy, because we desire the out-going mass flow rate to precisely match the (total) in-coming
+
+flow rate. So long as all flowmeters and their associated scaling factors are accurate, the feedforward
+
+control’s action must be exactly right: an increase of +5 pounds per minute in incoming flow rate
+
+will prompt an immediate increase of +5 pounds per minute in outgoing flow rate, simply by virtue
+
+of all these measured flows having been scaled in the same unit of measurement.
+
+=== SOURCE_PDF_PAGE 2565 ===
+2538                                                   CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+   The situation is not as simple in systems where the feedforward control is not precisely balancing
+
+mass-flow or energy rates. By contrast, let us examine the following pH neutralization system
+
+equipped with feedforward control action. Here, the incoming liquid is alkaline (pH greater than 7),
+
+and the control system’s job is to mix just enough acid reagent to “neutralize” the solution (bring
+
+the pH value down to 7):
+
+
+
+
+
+                                                       Σ
+
+                                                               feedback control
+
+                              AY
+
+
+
+
+
+
+
+
+
+                                 feedforward control
+
+    Acid
+
+                                                       pH                            AIC
+
+
+
+                              AT
+
+
+
+
+
+
+
+
+
+                                                                                      feedback control
+
+                                                                               r
+
+                                                                              Moto
+
+ Influent
+
+
+
+
+
+
+
+
+
+                                                                                                         pH
+
+
+
+                                                                                     AT
+
+
+
+                                                            Mixing agitator
+
+                                                                                                              Effluent
+
+
+
+     Controlling the pH (acidity/alkalinity) of a liquid solution is challenging for many reasons, not
+
+the least of which being the need to have adequate mixing time for the reagent to react with the
+
+influent. This mixing time translates to dead time in the feedback control system. If the influent’s
+
+pH suddenly changes for any reason, the feedback control system will be slow to alter the reagent flow
+
+rate due to this dead time, causing long-lasting deviations from setpoint. The goal of the feedforward
+
+signal (from the influent pH transmitter to the summer) is to preemptively adjust reagent flow rate
+
+according to how alkaline the incoming flow is, countering any sudden changes in influent pH so the
+
+feedback control system doesn’t have to take (delayed) action.
+
+     Once again, it is appropriate to ask the question, “how do we know the amount of feedforward
+
+action that will be adequate for this process, and how do we adjust it if it is too much or too
+
+little?” It would be blind luck if the system happened to work perfectly as shown, with the influent
+
+pH transmitter’s signal going straight to the summing function to be added to the pH controller’s
+
+=== SOURCE_PDF_PAGE 2566 ===
+31.5. FEEDFORWARD CONTROL                                                                          2539
+
+
+
+output signal. Certainly, an increase in influent pH would cause more acid to be added to the mix
+
+thanks to feedforward action, but it would likely add either too much or too little acid than it should.
+
+The scale of the influent pH transmitter does not match the scale of the signal sent to the control
+
+valve, and so we do not have a neat “pound-for-pound” balance of mass flow as we did in the case
+
+of the level control system.
+
+    A neat solution to this problem is to add another function block to the feedforward portion of the
+
+control system. This block takes the influent pH transmitter signal and skews it using multiplication
+
+and addition, using the familiar linear equation y = mx + b (where y is the output signal of the
+
+function and x is the input signal; m and b being constants). This function block is typically called
+
+a gain and bias block:
+
+
+
+
+
+
+
+                                      Σ
+
+
+
+                               AY
+
+
+
+                                     Gain+Bias
+
+
+
+
+
+                               AY
+
+
+
+    Acid
+
+                                     pH                               AIC
+
+
+
+                               AT
+
+                                                                r
+
+                                                               Moto
+
+ Influent
+
+
+
+
+
+
+
+
+
+                                                                            pH
+
+
+
+                                                                      AT
+
+
+
+                                             Mixing agitator
+
+                                                                                              Effluent
+
+
+
+    The gain adjustment (m) in this function block serves to amplify or attenuate the feedforward
+
+signal’s magnitude, while the bias adjustment (b) offsets it.
+
+=== SOURCE_PDF_PAGE 2567 ===
+2540                                       CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+     Determining practical values for these “feedforward tuning constants” is relatively easy. First,
+
+disable feedback control17 with the output value at or near 50%. Next, introduce load changes to
+
+the process while watching the process variable’s value after sufficient time has elapsed to see the
+
+effects of those load changes. Increase or decrease the gain value until step-changes in load cease to
+
+yield significant changes in the process variable. The following trends show what too much and too
+
+little feedforward gain would look like in this pH control system:
+
+
+
+
+
+
+
+       Influent pH                                             Influent pH
+
+           (load)               Feedforward action                 (load)               Feedforward action
+
+                               not aggressive enough                                     too aggressive
+
+                              (need to increase gain)                                (need to decrease gain)
+
+       Effluent pH                                             Effluent pH
+
+          (PV)                                                    (PV)
+
+
+
+
+
+    If the gain is properly set in the gain/bias function block, these load changes should have minimal
+
+effect on the process variable. Step-changes in influent pH should have little effect on the process
+
+variable after sufficient time has passed for the load change to have fully propagated through the
+
+process.
+
+    Once a good gain value has been found, change the bias value until the process variable
+
+approaches the normal setpoint value18 .
+
+
+
+
+
+
+
+
+
+  17 Most control systems’ feedforward function blocks are designed in such a way that both the feedback and the
+
+
+
+feedforward signal paths are disabled when the controller is placed into manual mode, in order to give the human
+
+operator 100% control over the final element (valve) in that mode. For the purpose of “tuning” the feedforward
+
+gain/bias function block, one must disable the feedback control only so feedforward action is still able to respond to
+
+load changes. If simply switching the feedback controller to manual mode is not an option (which it usually is not),
+
+one may achieve the equivalent result by setting the gain value of the feedback controller to zero and ensuring the
+
+PID equation is not the “parallel” type. If the PID equation is parallel, you will need to set all three terms (P, I, and
+
+D) at their minimum settings.
+
+  18 This is why it was recommended to leave the feedback controller’s output at or near 50%. The goal is to have
+
+
+
+the feedforward action adjusted such that the feedback controller’s output is “neutral,” and has room to swing either
+
+direction if needed to provide necessary trim to the process.
+
+=== SOURCE_PDF_PAGE 2568 ===
+31.5. FEEDFORWARD CONTROL                                                                       2541
+
+
+
+   Some control systems provide convenient methods of incorporating feedforward action. The
+
+standard FOUNDATION Fieldbus PID function block, for example, has its own dedicated signal
+
+input for feedforward, with feedforward gain as an existing parameter. The following illustration
+
+shows Fieldbus function blocks used to implement normal feedback (PID) control, and also PID
+
+with feedforward control:
+
+
+
+
+
+                Standard PID control algorithm with FF function blocks
+
+
+
+
+
+             OUT_D             BKCAL_IN              BKCAL_OUT        CAS_IN              BKCAL_OUT
+
+                                 CAS_IN
+
+     AI      OUT                                                                 AO       OUT
+
+                                 FF_VAL              OUT
+
+                                      IN    PID
+
+                               TRK_IN_D
+
+
+
+                                TRK_VAL
+
+
+
+
+
+
+
+
+
+             OUT_D
+
+                     (New)             PID with Feedforward
+
+     AI      OUT
+
+
+
+
+
+
+
+             OUT_D             BKCAL_IN              BKCAL_OUT        CAS_IN              BKCAL_OUT
+
+
+
+                                 CAS_IN
+
+     AI      OUT                                                                 AO       OUT
+
+                                 FF_VAL              OUT
+
+
+
+                                      IN    PID
+
+                               TRK_IN_D
+
+                                TRK_VAL
+
+
+
+
+
+
+
+
+
+    As you can see, all that is required to augment a FOUNDATION Fieldbus control system with
+
+feedforward control action is the addition of one more analog input (AI) function block for the load
+
+transmitter, and one connecting line between that block and the PID block’s “FF Val” input.
+
+=== SOURCE_PDF_PAGE 2569 ===
+2542                                     CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    Other control systems require a bit more programming to implement feedforward. For example,
+
+consider the standard “Factory Configured Option 101” function block program for basic PID
+
+feedback control in a Siemens model 353 panel-mounted loop controller, contrasted against the
+
+version necessary for implementing feedforward action:
+
+
+
+
+
+                                      Factory Configured Option 101
+
+                    TC SETPT               Single Loop Controller
+
+                                          with Tracking Setpoint
+
+                    TV           01
+
+
+
+
+
+
+
+                                                                          NA
+
+                                                                    A/M
+
+               01                        P            01 A                01             S
+
+        AIN1                             S     PID                        AS                 AOUT1
+
+
+
+                                         F
+
+                    P                    A
+
+                         ALARM
+
+
+
+                    D
+
+
+
+
+
+
+
+
+
+                                              Modified program with
+
+                    TC SETPT                  feedforward action
+
+                    TV           01
+
+
+
+
+
+
+
+
+
+                                                                                    A          NA
+
+                                                                                         A/M
+
+               01                        P            01        A              01              01    S
+
+        AIN1                             S     PID              B    MTH1                      AS        AOUT1
+
+
+
+                                         F
+
+                    P                    A
+
+                         ALARM
+
+                                                                A + (B * FF_gain) - 50
+
+                    D
+
+
+
+
+
+
+
+
+
+               01                        A            01
+
+        AIN2                             B    MTH2
+
+                         (New)
+
+
+
+
+
+                                       A - (B * FF_gain) + 50
+
+
+
+
+
+
+
+   Note the necessary addition of two “math” function blocks as well as the extra analog input
+
+block for receiving the feedforward (load variable) transmitter’s signal: MTH1 needed to add the
+
+load transmitter’s feedforward signal to the controller’s output signal, and MTH2 needed to ensure
+
+=== SOURCE_PDF_PAGE 2570 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                       2543
+
+
+
+output tracking still works properly between the PID and A/M function blocks when the human
+
+operator switches between automatic and manual modes. The amount of feedforward action is
+
+specified by the “gain” parameter for input B of both math function blocks, which means any
+
+adjustment to feedforward action must be manually entered in two different places!
+
+
+
+
+
+31.6      Feedforward with dynamic compensation
+
+As we have seen, feedforward control is a way to improve the stability of a feedback control system
+
+in the face of changing loads. Rather than rely on feedback to make corrective changes to a process
+
+only after some load change has driven the process variable away from setpoint, feedforward systems
+
+monitor the relevant load(s) and use that information to preemptively make stabilizing changes to the
+
+final control element such that the process variable will not be affected. In this way, the feedback
+
+loop’s role is to merely “trim” the process for factors lying outside the realm of the feedforward
+
+system.
+
+    At least, this is how feedforward control is supposed to work. One way feedforward controls
+
+commonly fail to live up to their promise is if the effects of load changes and of manipulated variable
+
+changes possess different time lags in their respective effects on the process variable. This is a
+
+problem in feedforward control systems because it means the corrective action called for in response
+
+to a change in load will not affect the process variable at the same time, or in the same way over
+
+time, as the load will. In order to correct this problem, we must intelligently insert time lags (or
+
+advancing time-based functions called leads) into the control system to equalize the time lags of load
+
+and feedforward correction. This is called dynamic compensation.
+
+    The following subsections will explore illustrative examples to make both the problem and the
+
+solution(s) clear.
+
+
+
+    A common area of confusion among students first approaching this topic is deciding where to
+
+place the dynamic compensation function in a feedforward control system. The answer to this
+
+question is surprisingly simple, although it may seem elusive at first glance. The key is found in the
+
+following principle: the only time-dynamic we have the ability to alter with our control system is the
+
+dynamic of the final control element. We cannot alter the time-dynamic of the load’s effect on the
+
+process variable, as that is strictly a function of process physics. Therefore, when we test a process
+
+employing feedforward control with an eye toward incorporating dynamic compensation, we must
+
+measure the time lag of the load’s effect on PV and also the time lag of our final control element’s
+
+effect on PV, then compare those two time lags. If the final control element’s time lag is shorter
+
+(quicker) than the load’s, then we must add a delay or lag to the feedforward signal so that the
+
+final control element’s preemptive action does not occur too soon. If the final control element’s time
+
+lag is longer (slower) than the load’s, then we must either find a way to alter the process itself to
+
+decrease the load’s time lag, or add a “lead” function to the feedforward signal in order to advance
+
+the final control element’s response and thereby ensure the preemptive action does not occur too
+
+late. Remember, all we can do with dynamic compensation is alter how the final control element
+
+responds (i.e. how slowly or quickly the preemptive action of feedforward occurs). The load’s effect
+
+on the process variable is fixed by the physics of the process and therefore lies beyond our direct
+
+control.
+
+=== SOURCE_PDF_PAGE 2571 ===
+2544                                              CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+31.6.1     Dead time compensation
+
+Examine the following control system P&ID showing the addition of flocculant (a chemical compound
+
+used in water treatment to help suspended solids clump together for easier removal by filtering and/or
+
+gravity clarification) and lime for pH balance. Flocculant is necessary to expedite the removal of
+
+impurities from the water, but some flocculation compounds have the unfortunate effect of decreasing
+
+the pH value of the water (turning it more acidic). If the water’s pH value is too low, the flocculant
+
+ironically loses its ability to function. Thus, lime (an alkaline substance – high pH value) must
+
+be added to the water to counter-act the flocculant’s effect on pH to ensure efficient flocculation.
+
+Both substances are powders in this water pre-treatment system, metered by variable-speed screw
+
+conveyors and carried to the mixing tank by belt-style conveyors:
+
+
+
+
+
+
+
+                           Flocculant                                                     Lime
+
+                      Screw conveyor                                                     Screw conveyor
+
+          Motor                                                                                              Motor
+
+
+
+
+
+
+
+                   Motor               Belt conveyor                     Belt conveyor               Motor
+
+
+
+
+
+                                                               Motor
+
+                  Raw water
+
+                   influent                                                                                  AIC
+
+
+
+
+
+         HIC
+
+
+
+
+
+                                                                                         pH
+
+
+
+                                                                                AT
+
+                                                       Mixing agitator
+
+
+
+                                                                                                    Pre-treated
+
+                                                                                                      effluent
+
+
+
+    The control system shown in this P&ID consists of a pH analyzer (AT) transmitting a signal to
+
+a pH indicating controller (AIC), adjusting the speed of the lime screw conveyor. The flocculant
+
+screw conveyor speed is manually set by a hand indicating controller (HIC) – sometimes known as
+
+a manual loading station – adjusted when necessary by experienced water treatment operators who
+
+periodically monitor the effectiveness of flocculation in the system.
+
+    This simple feedback control system will work fine in steady-state conditions, but if the operator
+
+suddenly changes flocculant flow rate into the mixing vessel, there will be a temporary deviation of
+
+pH from setpoint before the pH controller is able to find the correct lime flow rate into the vessel to
+
+compensate for the change in flocculant flow. In other words, flocculant feed rate into the mixing
+
+tank is a load for which the pH control loop must compensate.
+
+=== SOURCE_PDF_PAGE 2572 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                                               2545
+
+
+
+   Dynamic response could be greatly improved with the addition of feedforward control to this
+
+system:
+
+
+
+
+
+
+
+                           Flocculant                                                      Lime
+
+                      Screw conveyor                                                      Screw conveyor
+
+          Motor                                                                                               Motor
+
+
+
+
+
+
+
+                   Motor                Belt conveyor                     Belt conveyor               Motor
+
+
+
+
+
+                                                                Motor                                                 Σ
+
+                  Raw water
+
+                   influent                                                                 AIC                AY
+
+
+
+
+
+         HIC
+
+
+
+
+
+                                                                                          pH
+
+
+
+                                                                                 AT
+
+                                                        Mixing agitator
+
+
+
+                                       Gain+Bias                               Pre-treated
+
+                                                                                 effluent
+
+                            HY
+
+
+
+
+
+    Here, the hand controller’s signal gets added to the pH controller’s output signal to directly
+
+influence lime feed rate in addition to acting as a control signal to the flocculant screw conveyor
+
+motor drive. If an operator changes the flocculant feed rate, the lime feed rate will immediately
+
+adjust to compensate, before any change in pH value takes place in the water. Ideally, the pH
+
+controller need only make minor “trim” adjustments to lime feed rate, while the feedforward signal
+
+does most of the work in maintaining a steady pH value. The proper proportioning and offset
+
+between flocculant and lime feed rates is established in the gain/bias function, which is “tuned”19
+
+to ensure the feedforward signal does not over- or under-react, calling for too much (or too little)
+
+lime to compensate.
+
+    Even if all components in the feedforward system have been calibrated and configured properly,
+
+however, a potential problem still lurks in this system which can cause the pH value to temporarily
+
+deviate from setpoint following flocculant feed rate changes. This problem is the transport delay –
+
+otherwise known as dead time – inherent to the two belt conveyors transporting both flocculant and
+
+lime powder from their respective screw conveyors to the mixing vessel. If the rotational speed of a
+
+  19 Tuning this gain/bias block is done with the pH controller in manual mode with its output at 50%. The gain
+
+
+
+value is adjusted such that step-changes in flocculant feed rate have little long-term effect on pH. The bias value is
+
+adjusted until the pH approaches setpoint (even with the pH controller in manual mode).
+
+=== SOURCE_PDF_PAGE 2573 ===
+2546                                       CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+screw conveyor changes, the flow rate of powder exiting that screw conveyor will immediately and
+
+proportionately change. However, the belt conveyor imposes a time delay before the new powder
+
+feed rate enters the mixing vessel. In other words, the water in the vessel will not “see” the effects of
+
+a change in flocculant or lime feed rate until after the belt conveyor’s time delay has elapsed. This
+
+is not a problem if the dead times of both belt conveyors are exactly equal, since this means any
+
+compensatory change in lime feed rate initiated by the feedforward system will reach the water at
+
+exactly the same time the new flocculant rate reaches the water. So long as flocculant and lime feed
+
+rates are precisely balanced with one another at the point in time they reach the mixing vessel, pH
+
+should remain stable. But what if their arrival times are not coordinated – what will happen to pH
+
+then?
+
+    Let us engage in a “thought experiment” to explore the consequences of the flocculant conveyor
+
+belt moving much slower than, and/or being much longer than, the lime conveyor belt. Suppose
+
+the flocculant belt imposed a dead time of 60 seconds on flocculant powder making it to the vessel,
+
+while the lime belt only delayed lime powder transit by 5 seconds from screw conveyor to mixing
+
+tank. This would mean changes in flocculant flow (set by the hand controller) would compensate
+
+with changes in lime flow 55 seconds too soon. Now imagine the human operator making a sudden
+
+increase to the flocculant powder feed rate. The lime feed rate would immediately increase thanks
+
+to the efforts of the feedforward system. However, since the increased flow rate of lime powder will
+
+reach the mixing vessel 55 seconds before the increased flow rate of flocculant powder, the effect will
+
+be a temporary increase in pH value beginning about 5 seconds after the operator’s change, and
+
+then a settling of pH value back to setpoint20 , as shown in this timing diagram:
+
+
+
+
+
+                HIC setting
+
+                                                    5 seconds
+
+
+
+             Lime feed
+
+          rate into vessel
+
+                                                       55 seconds
+
+
+
+          Flocculant feed
+
+          rate into vessel
+
+
+
+                   pH value
+
+                                                           Time
+
+
+
+    The obvious solution to this problem is to mechanically alter the belt conveyor systems for equal
+
+transport times of flocculant and lime powders. If this is impractical, we may achieve a similar
+
+result by incorporating another signal relay (or digital function block) inserting dead time into the
+
+feedforward control system. In other words, we can modify the control system in such a way to
+
+emulate what would be impractical to modify in the process itself.
+
+  20 This “thought experiment” assumes no compensating action on the part of the feedback pH controller for the sake
+
+
+
+of simplicity. However, even if we include the pH controller’s efforts, the problem does not go away. As pH rises due
+
+to the premature addition of extra lime, the controller will try to reduce the lime feed rate. This will initially reduce
+
+the degree to which pH deviates from setpoint, but then the reverse problem will occur when the increased flocculant
+
+enters the vessel 55 seconds later. Now, the pH will drop below setpoint, and the feedback controller will have to
+
+ramp up lime addition (to the amount it was before the additional lime reached the vessel) to achieve setpoint.
+
+=== SOURCE_PDF_PAGE 2574 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                                                    2547
+
+
+
+    This new function will add a dead time of 55 seconds to the feedforward signal before it enters the
+
+summer, thus delaying the lime feed rate’s response to feedforward effect by just the right amount
+
+of time such that any lime feed rate changes called for by feedforward action will arrive at the vessel
+
+simultaneously with the changed flocculant feed rate:
+
+
+
+
+
+
+
+                        Flocculant                                                           Lime
+
+                   Screw conveyor                                                           Screw conveyor
+
+       Motor                        τ0 = 60 seconds                     τ0 = 5 seconds                          Motor
+
+
+
+
+
+
+
+                Motor                Belt conveyor                          Belt conveyor               Motor
+
+
+
+
+
+                                                              Motor                                                     Σ
+
+               Raw water
+
+                influent                                                                      AIC                AY
+
+
+
+
+
+      HIC
+
+
+
+                                                                                                                    55 seconds
+
+                                                                                                                        dead
+
+                                                                                            pH                          time
+
+
+
+
+
+
+
+                                                                                   AT                            AY
+
+                                                      Mixing agitator
+
+
+
+                                    Gain+Bias                                    Pre-treated
+
+                                                                                   effluent
+
+                         HY
+
+
+
+
+
+    Adding time-based functions to a control system in order to equalize inherently unequal time
+
+delays in the physical process is called dynamic compensation. It is important to note that dynamic
+
+compensation cannot make physically unequal time lags equal – all it does is modify the feedforward
+
+system so that signal’s effect arrives at the right time to compensate the load. In simple terms, we
+
+can only use dynamic compensation to modify the FCE’s behavior, not the process behavior. Here,
+
+there is absolutely nothing the feedforward system can do to speed up the slower flocculant belt,
+
+so instead we chose to slow down the feedforward manipulation of lime flow to make it match the
+
+flocculant flow.
+
+    Note how the feedback pH controller’s loop was purposely spared the effects of the added dead
+
+time function, by placing the function outside of that controller’s feedback loop. This is important,
+
+as dead time in any form is the bane of feedback control. The more dead time within a feedback loop,
+
+the easier that loop will tend to oscillate. By strategically placing the dead time function before the
+
+summing relay rather than after (between the summer and the lime screw conveyor motor drive),
+
+the feedback control system still achieves minimum response time while only the feedforward signal
+
+gets delayed.
+
+=== SOURCE_PDF_PAGE 2575 ===
+2548                                     CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    Let us now consider the same flocculant and lime powder control system, this time with transport
+
+delays reversed between the two belt conveyors. If the flocculant conveyor belt is now the fast one
+
+(5 seconds dead time) and the lime belt slow (60 seconds), the effects of flocculant feed rate changes
+
+will be reversed. An increase in flocculant powder feed rate to the vessel will result in a drop in pH
+
+beginning 5 seconds after the HIC setting change, followed by a rise in pH value after the additional
+
+lime feed rate finally reaches the vessel:
+
+
+
+
+
+
+
+                HIC setting
+
+                                                   60 seconds
+
+
+
+             Lime feed                             5 seconds
+
+          rate into vessel
+
+                                                     55 seconds
+
+
+
+          Flocculant feed
+
+          rate into vessel
+
+
+
+                  pH value
+
+                                                         Time
+
+
+
+    What is happening here is that the feedforward signal’s effect is coming too late. In a perfect
+
+world our lime flow rate into the mixing vessel should change at the same time that the flocculant
+
+flow rate changes. Instead, our lime flow rate’s necessary increase happens 55 seconds too late to
+
+prevent the pH from deviating.
+
+    It would be possible to compensate for the difference in conveyor belt transport times using a
+
+special relay in the same location of the feedforward signal path as before, if only there was such a
+
+thing as a relay that could predict the future exactly 55 seconds in advance! 21 . Since no such device
+
+exists (or ever will exist), we must apply dynamic compensation elsewhere in the feedforward control
+
+system.
+
+    If a time delay is the only type of compensation function at our disposal, then the only thing we
+
+can delay in this system to make the two dead times equal is the flocculation feed rate. Thus, we
+
+should place a 55-second dead time relay in the signal path between the hand indicating controller
+
+(HIC) and the flocculant screw conveyor motor drive.
+
+
+
+
+
+
+
+
+
+  21 Let me know if you are ever able to invent such a thing. I’ll even pay your transportation costs to Stockholm,
+
+
+
+Sweden so you can collect your Nobel prize. Of course, I will demand to see the prize before buying tickets for your
+
+travel, but with your time-travel device that should not be a problem for you.
+
+=== SOURCE_PDF_PAGE 2576 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                                                     2549
+
+
+
+   This diagram shows the proper placement of the dead time function:
+
+
+
+
+
+
+
+                            Flocculant                                                           Lime
+
+                        Screw conveyor                                                          Screw conveyor
+
+         Motor                           τ0 = 5 seconds                     τ0 = 60 seconds                         Motor
+
+
+
+
+
+
+
+                   Motor                  Belt conveyor                         Belt conveyor               Motor
+
+
+
+
+
+                                                                  Motor                                                     Σ
+
+                 Raw water
+
+                  influent                                                                        AIC                AY
+
+
+
+            55 seconds
+
+                 dead
+
+                 time
+
+
+
+
+
+
+
+        HY
+
+
+
+                                                                                                pH
+
+
+
+                                                                                       AT
+
+                                                          Mixing agitator
+
+        HIC
+
+                                         Gain+Bias                                   Pre-treated
+
+                                                                                       effluent
+
+                              HY
+
+
+
+
+
+   With this dead time relay in place, any change in flocculation feed rate initiated by a human
+
+operator will immediately adjust the feed rate of lime powder, but delay an adjustment to flocculant
+
+powder feed rate by 55 seconds, so the two powders’ feed rate changes arrive at the mixing vessel
+
+simultaneously.
+
+
+
+    Bear in mind that this solution will really only work in a system like this where the major load
+
+happens to be controlled by the human operator. In most processes the load variable is not under
+
+anyone’s control, making it difficult if not impossible to purposely delay its action. If the load has a
+
+shorter dead time than the compensation, there is usually little we can do within the control strategy
+
+to equalize those effects for better dynamic stability. Typically, the best solution is to physically alter
+
+the process (e.g. slow down the flocculant belt conveyor’s speed) so that the load and compensation
+
+dead times are closer to being equal.
+
+=== SOURCE_PDF_PAGE 2577 ===
+2550                                     CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+31.6.2     Lag time compensation
+
+Process time delays characterized by pure transport delay (dead time) are less common in industry
+
+than other forms of time delays, most notably lag times 22 . A simple “lag” time is the characteristic
+
+exhibited by a low-pass RC filter circuit, where a step-change in input voltage results in an output
+
+voltage asymptotically rising to the new voltage value over time:
+
+
+
+                                   Low-pass RC filter
+
+                                    ("Lag" function)
+
+
+
+                                        R
+
+                Vin                                                                           Vout
+
+
+
+                                                        C            Rload
+
+
+
+
+
+
+
+    The time constant (τ ) of such a system – be it an RC circuit or some other physical process –
+
+is the time required for the output to move 63.2% of the way to its final value (1 − e−1 ). For an
+
+RC circuit such as the one shown, τ = RC (assuming Rload >> R so the load resistance will have
+
+negligible effect on timing).
+
+    Lag times differ fundamentally from dead times. With a dead time, the effect is simply time-
+
+delayed by a finite amount from the cause, like an echo. With a lag time, the effect begins at the
+
+exact same time as the cause, but does not follow the same rapid change over time as the cause.
+
+Like dead times in a feedforward system, it is quite possible (and in fact usually the case) for loads
+
+and final control variables to have differing lag times regarding their respective effects on the process
+
+variable. This presents another form of the same problem we saw in the two-conveyor water pre-
+
+treatment system, where an attempt at feedforward control was not completely successful because
+
+the corrective feedforward action did not occur with the same amount of time delay as the load.
+
+
+
+
+
+
+
+
+
+ 22 For a more detailed discussion of lag times and their meaning, see section 30.1.5 beginning on page 2433.
+
+=== SOURCE_PDF_PAGE 2578 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                       2551
+
+
+
+    To illustrate, we will analyze a heat exchanger used to pre-heat fuel oil before being sent to a
+
+combustion furnace. Hot steam is the heating fluid used to pre-heat the oil in the heat exchanger.
+
+As steam gives up its thermal energy to the oil through the walls of the heat exchanger tubes,
+
+it undergoes a phase change to liquid form (water), where it exits the shell of the exchanger as
+
+“condensate” ready to be re-boiled back into steam.
+
+    A simple feedback control system regulates steam flow to the heat exchanger, maintaining the
+
+discharge temperature of the oil at a constant setpoint value:
+
+
+
+                                     Hot steam in
+
+
+
+
+
+
+
+
+
+                                                               TIC         SP
+
+
+
+
+
+
+
+                    Heat exchanger
+
+                                                       TT
+
+
+
+                 Cold oil in                                         Warm oil out
+
+
+
+
+
+                             Shell               Tubes
+
+
+
+
+
+                                     Condensate out
+
+    Once again, it should come as no surprise to us that the outlet temperature will suffer temporary
+
+deviations from setpoint if load conditions happen to change. The feedback control system may be
+
+able to eventually bring the exiting oil’s temperature back to setpoint, but it cannot begin corrective
+
+action until after a load has driven the oil temperature off setpoint. What we need for improved
+
+control is feedforward action in addition to feedback action. This way, the control system can take
+
+corrective action in response to load changes before the process variable gets affected.
+
+=== SOURCE_PDF_PAGE 2579 ===
+2552                                        CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    Suppose we know that the dominant load in this system is oil flow rate23 , caused by changes in
+
+demand at the combustion furnace where this oil is being used as fuel. Adapting this control system
+
+to include feedforward is as simple as installing an oil flow transmitter, a gain/bias function, and a
+
+summing function block:
+
+
+
+
+
+                                           Gain+Bias
+
+
+
+
+
+                                     FY
+
+                                              Hot steam in
+
+
+
+
+
+                                                                                      Σ
+
+                                                                               FY               TIC            SP
+
+
+
+
+
+
+
+                                     FT
+
+                                                                     TT
+
+
+
+         Cold oil in                                                                  Warm oil out
+
+
+
+
+
+
+
+
+
+                                             Condensate out
+
+
+
+    With feedforward control action in place, the steam flow rate will immediately change with oil
+
+flow rate, preemptively compensating for the increased or decreased heat demand of the oil. In other
+
+words, the feedforward system attempts to maintain energy balance in the process, with the goal of
+
+stabilizing the outlet temperature:
+
+    There is a problem of time delay in this system, however: a change in oil flow rate has a faster
+
+effect on outlet temperature than a proportional change in steam flow rate. This is due to the
+
+relative masses impacting the temperature of each fluid. The oil’s temperature is primarily coupled
+
+to the temperature of the tubes, whereas the steam’s temperature is coupled to both the tubes and
+
+the shell of the heat exchanger. So, the steam has a greater mass to heat than the oil has to cool,
+
+giving the steam a larger thermal time constant than the oil.
+
+    For the sake of illustration, we will assume transport delays are short enough to ignore24 , so we
+
+   23 Knowing this allows us to avoid measuring the incoming cold oil temperature and just measure incoming cold oil
+
+
+
+flow rate as the feedforward variable. If the incoming oil’s temperature were known to vary substantially over time,
+
+we would be forced to measure it as well as flow rate, combining the two variables together to calculate the energy
+
+demand and use this inferred variable as the feedforward variable.
+
+   24 Transport delay (dead time) in heat exchanger systems can be a thorny problem to overcome, as they they tend
+
+
+
+to change with flow rate! For reasons of simplicity in our illustration, we will treat this process as if it only possessed
+
+lag times, not dead times.
+
+=== SOURCE_PDF_PAGE 2580 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                      2553
+
+
+
+are only dealing with different lag times between the oil flow’s effect on temperature and the steam
+
+flow’s effect on temperature.
+
+
+
+    This is what would happen to the heated oil temperature if steam flow were held constant and
+
+oil flow were suddenly increased:
+
+
+
+
+
+               Oil flow
+
+
+
+             Outlet oil
+
+           temperature
+
+                                               Time
+
+   Increased oil flow convects heat away from the steam at a faster rate than before, resulting in
+
+decreased oil temperature. This drop in temperature is fairly quick, and is self-regulating.
+
+
+
+   By contrast, this is what would happen to the heated oil temperature if oil flow were held constant
+
+and steam flow were suddenly increased:
+
+
+
+
+
+           Steam flow
+
+
+
+            Outlet oil
+
+          temperature
+
+                                                Time
+
+    Increased steam flow convects heat into the oil at a faster rate than before, resulting in
+
+increased oil temperature. This rise in temperature is also self-regulating, but much slower than the
+
+temperature change resulting from a proportional adjustment in oil flow. In other words, the time
+
+constant (τ ) of the process with regard to steam flow changes is greater than the time constant of
+
+the process with regard to oil flow changes (τsteam > τoil ).
+
+=== SOURCE_PDF_PAGE 2581 ===
+2554                                       CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+    If we superimpose these two effects, as will be the case when the feedforward system is working
+
+(without the benefit of feedback “trim” control), what we will see when oil flow suddenly increases
+
+is a “fight” between the cooling effect of the increased oil flow and the heating effect of the increased
+
+steam flow. However, it will not be a fair fight: the oil flow’s effect will temporarily win over
+
+the steam’s effect because of the oil’s faster time constant. Another way of stating this is to say
+
+the feedforward action temporarily under-compensates for the change in load. The result will be a
+
+momentary dip in outlet temperature before the system achieves equilibrium again:
+
+
+
+               Oil flow
+
+             Steam flow
+
+
+
+               Outlet oil
+
+             temperature
+
+                                                         Time
+
+
+
+    The solution to this problem is not unlike the solution we applied to the water treatment system:
+
+we must somehow equalize these two lag times so their superimposed effects will directly cancel,
+
+resulting in an undisturbed process variable. An approximate solution for equalizing two different
+
+lag times is to cascade two lags together in order to emulate one larger lag time25 . This may be
+
+done by inserting a lag time relay or function block in the feedforward system.
+
+    When we look at our P&ID, though, a problem is immediately evident. The lag time we need
+
+to slow down is the lag time of the oil flow’s effect on temperature. In this system, oil flow is a wild
+
+variable, not something we have the ability to control (or delay at will). Our feedforward control
+
+system can only manipulate the steam valve position in response to oil flow, not influence oil flow
+
+in order to give the steam time to “catch up.”
+
+    If we cannot slow down the time constant inherent to the wild variable (oil flow), then the best
+
+we can do is speed up the time constant of the variable we do have influence over (steam flow). The
+
+solution is to insert something called a lead function into the feedforward signal driving the steam
+
+valve. A “lead” is the mathematical inverse of a lag. If a lag is modeled by an RC low-pass filter
+
+circuit, then a “lead” is modeled by an RC high-pass filter circuit:
+
+
+
+                                        High-pass RC filter
+
+                                         ("Lead" function)
+
+
+
+                                                     R
+
+                 Vin                                                                              Vout
+
+
+
+                                                                         Rload
+
+                                                 C
+
+
+
+
+
+  25 Technically, two cascaded lag times is not the same as one large lag time, no matter the time constant values.
+
+
+
+Two first-order lags in series with one another create a second-order lag, which is a different effect. However imperfect
+
+as the added lag solution is, it is still better than nothing at all!
+
+=== SOURCE_PDF_PAGE 2582 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                     2555
+
+
+
+   Being mathematical inverses of each other, a lead function should perfectly cancel a lag function
+
+when the output of one is fed to the input of the other, and when the time constants of each are
+
+equal. If the time constants of lead and lag are not equal, their cascaded effect will be a partial
+
+cancellation. In our heat exchanger control application, this is what we need to do: partially cancel
+
+the steam valve’s slow time constant so it will be more equal with the oil flow’s time constant.
+
+Therefore, we need to insert a lead function into the feedforward signal path.
+
+   A lead function will take the form of either a physical signal relay or (more likely with modern
+
+technology) a function block executed inside a digital control system. The proper place for the lead
+
+function is between the oil flow transmitter and the summation function:
+
+
+
+
+
+                                                              lead
+
+                                   Gain+Bias
+
+
+
+
+
+                              FY                        FY
+
+                                      Hot steam in
+
+
+
+
+
+                                                                          Σ
+
+                                                                     FY          TIC       SP
+
+
+
+
+
+
+
+                              FT
+
+                                                        TT
+
+
+
+       Cold oil in                                                        Warm oil out
+
+
+
+
+
+
+
+
+
+                                     Condensate out
+
+
+
+    Now, when the oil flow rate to this heat exchanger suddenly increases, the lead function will
+
+add a “surge” to the feedforward signal before it goes to the summing function, quickly opening the
+
+steam valve further than usual and sending a surge of steam to the exchanger to help overcome the
+
+naturally sluggish response of the oil temperature to changes in steam flow. The feedforward action
+
+won’t be perfect with this lead function added, but it will be substantially better than if there was
+
+no dynamic compensation added to the feedforward signal.
+
+=== SOURCE_PDF_PAGE 2583 ===
+2556                                       CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+
+
+31.6.3     Lead/Lag and dead time function blocks
+
+The addition of dynamic compensation in a feedforward control system may require a lag function,
+
+a lead function, and/or a dead time function, depending on the nature of the time delay differences
+
+between the relevant process load and the system’s corrective action. Modern control systems provide
+
+all these functions as digital function blocks. In the past, these functions could only be implemented
+
+in the form of individual instruments with these time characteristics, called relays. As we have
+
+already seen, lead and lag functions may be rather easily implemented as simple RC filter circuits.
+
+Pneumatic equivalents also exist, which were the only practical solution in the days of pneumatic
+
+transmitters and controllers. Dead time is notoriously difficult to emulate using analog components
+
+of any kind, and so it was common to use lag-time elements (sometimes more than one connected
+
+in series) to provide an approximation of dead time.
+
+    With digital computer technology, all these dynamic compensation functions are easy to
+
+implement and readily available in a control system. Some single-loop controllers even have these
+
+capabilities programmed within, ready to use when needed.
+
+    A dead time function block is most easily implemented using the concept of a first-in, first-out
+
+shift register, sometimes called a FIFO. With this concept, successive values of the input variable
+
+are stored in a series of registers (memory), their progression to the output delayed by a certain
+
+amount of time:
+
+
+
+
+
+                                Input                     Dead                       Output
+
+                                                          time
+
+
+
+
+
+
+
+
+
+                           t1    t2   t3   t4   t5                         t0   t1   t2   t3   t4   t5
+
+                                                     Shift register
+
+                                                          t5 t4 t3 t2 t1
+
+                                                       t5 t4 t3 t2 t1 t0
+
+=== SOURCE_PDF_PAGE 2584 ===
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                     2557
+
+
+
+    Lead and lag functions are also implemented digitally in modern controllers and control systems,
+
+but they are actually easier to comprehend in their analog (RC circuit) forms. The most common
+
+way lead and lag functions are found in modern control systems is in combination as the so-called
+
+lead/lag function, merging both lead and lag characteristics in a single function block (or relay):
+
+
+
+                                     R1
+
+
+
+                                   Lead
+
+                 Vin                 C1                                       Vout
+
+
+
+                                                        Lag
+
+                                                R2                 C2
+
+
+
+
+
+
+
+
+
+   Each parallel RC subcircuit represents a time constant (τ ), one for lead and one for lag. The
+
+overall behavior of the network is determined by the relative magnitudes of these two time constants.
+
+Which ever time constant is larger, determines the overall characteristic of the network.

@@ -1,0 +1,935 @@
+=== SOURCE_PDF_PAGE 1598 ===
+21.5. NON-CONTACT TEMPERATURE SENSORS                                                                            1571
+
+
+
+    If non-contact pyrometers really were “looking” at a point-source of infrared radiation, their
+
+signals would indeed decrease with distance. The saving grace here is that non-contact pyrometers
+
+are focused-optic devices, with a definite field of view, and that field of view should always be
+
+completely filled by the target object (assumed to be at a uniform temperature). As distance
+
+between the pyrometer and the target object changes, the cone-shaped field of view covers a surface
+
+area on that object proportional to the square of the distance26 Backing the pyrometer away to
+
+twice the distance increases the viewing area on the target object by a factor of four; backing away
+
+to three times the distance increases the viewing area nine times:
+
+
+
+                    Target object
+
+                  (e.g. furnace wall)
+
+                                            100%
+
+                                 A
+
+                                      x
+
+                                                           100%
+
+                                4A                            Relative power received
+
+                                                               by focused pyrometers
+
+                                            2x
+
+                                                                          100%
+
+                                 9A
+
+
+
+                                                    3x
+
+
+
+    So, even though the inverse square law correctly declares that radiation emanating from the
+
+hot wall (which may be thought of as a collection of point-sources) decreases in intensity with the
+
+square of the distance, this attenuation is perfectly balanced by an increased viewing area of the
+
+pyrometer. Doubling the separation distance does result in the flux from any given point on the
+
+wall spreading out by a factor of four, but the pyrometer now sees four times as many similar
+
+points on the wall as it did previously. So long as all the points within the field of view are uniform
+
+in temperature, the result is a perfect cancellation with the pyrometer providing the exact same
+
+temperature measurement at any distance from the target.
+
+    If the sensor’s field of view expands far enough to capture objects other than the one whose
+
+temperature we intend to measure, measurement errors will result. The sensor will now yield a
+
+weighted average of all objects within its field of view, and so it is important to ensure that field is
+
+limited to cover just the object we intend to measure.
+
+
+
+
+
+
+
+
+
+  26 The field of view (a circle where the viewing “cone” intercepts the flat surface of the object) increases linearly
+
+
+
+in diameter with increases in distance between the sensor and the object. However, since the area of a circle is
+
+                                                     2
+
+proportional to the square of its diameter (A = πD 4
+
+                                                       or A = πr 2 ), we may say that the viewing area increases with
+
+the square of the distance between the sensor and object.
+
+=== SOURCE_PDF_PAGE 1599 ===
+1572                        CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+   Non-contact sensor fields-of-view are typically specified either as an angle, as a distance ratio,
+
+or both. For example, the following illustration shows a non-contact temperature sensor with a 5:1
+
+(approximately 11o ) field of view:
+
+
+
+
+
+
+
+                     5:1 Field-Of-View (FOV)               D   5
+
+                                                             =            θ ≈ 11o
+
+                        11o viewing angle                  d   1
+
+
+
+
+
+                   Sensor "head"                            θ                                 d
+
+
+
+
+
+                                                                  D
+
+         Cable
+
+
+
+
+
+
+
+
+
+   The mathematical relationship between viewing angle (θ) and distance ratio (D/d) follows the
+
+tangent function:
+
+                                                                
+
+                           D         1                   −1    d
+
+                              =                θ = 2 tan
+
+                                 2 tan θ2
+
+                                          
+
+                            d                                 2D
+
+    A sampling of common field-of-view distance ratios and approximate viewing angles appears in
+
+this table:
+
+
+
+                                   Distance          Angle
+
+                                    ratio         (approximate)
+
+                                      1:1              53o
+
+                                      2:1              30o
+
+                                      3:1              19o
+
+                                      5:1              11o
+
+                                      7:1               8o
+
+                                     10:1               6o
+
+=== SOURCE_PDF_PAGE 1600 ===
+21.5. NON-CONTACT TEMPERATURE SENSORS                                                              1573
+
+
+
+    A trigonometric explanation for these equations is shown in the following diagram, where the
+
+isosceles field-of-vision triangle is split into two “right” triangles, each one having an adjacent side
+
+length of D and an opposite side length of d/2 for angle θ/2:
+
+
+
+
+
+
+
+
+
+                                                                                             d/2
+
+                                         θ/2
+
+                                                                                                    d
+
+                                         θ/2
+
+                                                                                             d/2
+
+
+
+                                                   D
+
+
+
+    Since we know the tangent function is the ratio of opposite to adjacent side lengths for a right
+
+triangle, this means the tangent of the half-angle (θ/2) will be equal to the ratio of the opposite side
+
+length (d/2) to the adjacent side length (D):
+
+                                             
+
+                                              θ     d/2      d
+
+                                        tan      =       =
+
+                                              2      D     2D
+
+   Solving for the length ratio D/d is now just a matter of algebraically manipulating this equation:
+
+                                               
+
+                                                θ      d
+
+                                          tan       =
+
+                                                2     2D
+
+                                               2D      1
+
+                                                  =
+
+                                                    tan θ2
+
+                                                           
+
+                                                d
+
+                                               D       1
+
+                                                 =
+
+                                                   2 tan θ2
+
+                                                            
+
+                                               d
+
+   Solving for the viewing angle (θ) requires another form of manipulation on the basic tangent
+
+equation, where we “un-do” the tangent function by using the inverse tangent (or “arctangent”)
+
+function:
+
+                                              
+
+                                               θ       d
+
+                                         tan       =
+
+                                               2      2D
+
+                                                           
+
+                                             θ                d
+
+                                tan−1 tan         = tan−1
+
+                                             2               2D
+
+                                                        
+
+                                        θ              d
+
+                                          = tan−1
+
+                                        2             2D
+
+                                                        
+
+                                                 −1    d
+
+                                       θ = 2 tan
+
+                                                      2D
+
+=== SOURCE_PDF_PAGE 1601 ===
+1574                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+21.5.3     Emissivity
+
+Aside from their inherent nonlinearity, perhaps the main disadvantage of non-contact temperature
+
+sensors is their inaccuracy. The emissivity factor (e) in the Stefan-Boltzmann equation varies with
+
+the composition of a substance, but beyond that there are several other factors (surface finish,
+
+shape, etc.) that affect the amount of radiation a sensor will receive from an object. For this reason,
+
+emissivity is not a very practical way to gauge the effectiveness of a non-contact pyrometer. Instead,
+
+a more comprehensive measure of an object’s “thermal-optical measureability” is emittance.
+
+    A perfect emitter of thermal radiation is known as a blackbody. Emittance for a blackbody is
+
+unity (1), while emittance figures for any real object is a value between 1 and 0. The only certain way
+
+to know the emittance of an object is to test that object’s thermal radiation at a known temperature.
+
+This assumes we have the ability to measure that object’s temperature by direct contact, which of
+
+course renders void one of the major purposes of non-contact thermometry: to be able to measure
+
+an object’s temperature without having to touch it. Not all hope is lost, though: all we have to do
+
+is obtain an emittance value for that object one time, and then we may calibrate any non-contact
+
+pyrometer for that object’s particular emittance so as to measure its temperature in the future
+
+without contact.
+
+    Beyond the issue of emittance, other idiosyncrasies plague non-contact pyrometers. Objects also
+
+have the ability to reflect and transmit radiation from other bodies, which taints the accuracy of
+
+any non-contact device sensing the radiation from that body. An example of the former is trying
+
+to measure the temperature of a silver mirror using an optical pyrometer: the radiation received by
+
+the pyrometer is mostly from other objects, merely reflected by the mirror. An example of the latter
+
+is trying to measure the temperature of a gas or a clear liquid, and instead primarily measuring the
+
+temperature of a solid object in the background (through the gas or liquid).
+
+    Nevertheless, non-contact pyrometers have been and will continue to be useful in specific
+
+applications where other, contact-based temperature measurement techniques are impractical.
+
+
+
+21.5.4     Thermal imaging
+
+A very useful application of non-contact sensor technology is thermal imaging, where a dense array
+
+of infrared radiation sensors provides a graphic display of objects in its view according to their
+
+temperatures. Each object shown on the digital display of a thermal imager is artificially colored in
+
+the display on a chromatic scale that varies with temperature, hot objects typically registering as
+
+red tones and cold objects typically registering as blue tones. Thermal imaging is very useful in the
+
+electric power distribution industry, where technicians may inspect power line insulators and other
+
+objects at elevated potential for “hot spots” without having to make physical contact with those
+
+objects. Thermal imaging is also useful in performing “energy audits” of buildings and other heated
+
+structures, providing a means of revealing points of heat escape through walls, windows, and roofs.
+
+In such applications, relative differences in temperature are often more important to detect than
+
+specific temperature values. “Hot spots” readily appear on a thermal imager display, and may give
+
+useful data on the test subject even in the absence of accurate temperature measurement at any one
+
+spot.
+
+    Again, it is important to stress that thermal imaging only provides an assessment of the object’s
+
+surface temperature, and not the temperature within that object. Variations in surface temperature
+
+detectable by thermal imaging are a secondary effect of temperature variations within the object,
+
+and as such may not accurately depict the true thermal gradient(s) within the object.
+
+=== SOURCE_PDF_PAGE 1602 ===
+21.5. NON-CONTACT TEMPERATURE SENSORS                                                           1575
+
+
+
+    A digital image taken with a thermal imaging instrument by maintenance personnel at a
+
+municipal water treatment facility shows “hot spots” on an electric motor. A color scale on the
+
+right-hand side of the image serves as a “legend” for interpreting color as temperature. In this
+
+particular shot, dark blue is 68.1 o F and white is 152 o F:
+
+
+
+
+
+
+
+
+
+   This particular electric motor is in a vertical orientation, with the electrical connection box in
+
+the upper-left corner and two prominent hot spots on both the near and the left-facing sides of the
+
+case. A manual valve handle appears in the foreground, silhouetted in dark blue against a lighter
+
+blue (warmer) background. A lifting “eye” on the motor case appears as a green (cooler) shape in
+
+the middle of a white (warmer) area. The two “hot spots” correspond directly to stator windings
+
+and magnetic pole faces inside the motor, which are close enough to the motor’s casing to cause
+
+variations in surface temperature.
+
+=== SOURCE_PDF_PAGE 1603 ===
+1576                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+   Thermal imaging is particularly useful for detecting hot spots on equipment unsafe to directly
+
+touch, as is the case with many “live” electrical components. This next thermal image shows an
+
+operating three-phase motor starter (contactor and overload block):
+
+
+
+
+
+
+
+
+
+    The bright spot in the center of the contactor is the higher temperature of the electromagnetic
+
+coil, providing magnetic force to actuate the contactor mechanism. Perhaps the most telling detail of
+
+this thermal image, however, is the difference in temperature between the overload heater connections
+
+(the six screws located near the bottom of the starter assembly). Note how the middle heater’s screws
+
+register slightly higher temperatures than the screws on either of the other two heater elements.
+
+Large temperature differences may indicate poor electrical connections (i.e. greater resistance) at
+
+the hot spots, or imbalances in phase current. It is also possible that the elevated temperature of
+
+this particular overload heater is simply due to it having less open surface area for it to radiate heat,
+
+since the two overload heaters flanking it enjoy the advantage of having more air cooling. If three
+
+people pack themselves into a narrow bench seat, the middle person is going to be warmer than
+
+either of the outer two!
+
+    Another noteworthy detail in this image is the “Spot Difference” measurement provided by the
+
+=== SOURCE_PDF_PAGE 1604 ===
+21.5. NON-CONTACT TEMPERATURE SENSORS                                                          1577
+
+
+
+thermal imager. A cross-hair cursor on the display serves to locate a particular spot in the image,
+
+which in this case is contrasted against a reference spot chosen in an earlier step. The instrument
+
+automatically subtracts the current and reference spot temperatures to give a ∆T indication, in this
+
+particular case 84.7 o F.
+
+   A thermal image of a three-phase circuit breaker shows a much more even distribution of
+
+temperature:
+
+
+
+
+
+
+
+
+
+   The hottest objects in this image are the three load screw terminals, appearing as white/red
+
+against a blue/green background. Note the range of the temperature scale on the right of the
+
+image: this particular image only spans a temperature range of 61.3 o F to 68.6 o F. This narrow
+
+temperature range tells us the differences in temperature shown by colors in this image are nothing
+
+to worry about.
+
+   Here, the instrument provides a single-point temperature measurement of 68.4 o F at the cursor
+
+(“Spot”) location rather than a differential temperature measurement between two points.
+
+=== SOURCE_PDF_PAGE 1605 ===
+1578                              CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+21.6        Temperature sensor accessories
+
+One of the most important accessories for any temperature-sensing element is a pressure-tight sheath
+
+known as a thermowell. This may be thought of as a thermally conductive protrusion into a process
+
+vessel or pipe27 allowing a temperature-sensitive instrument to detect process temperature without
+
+opening a hole in the vessel or pipe. Thermowells are critically important for installations where
+
+the temperature element (RTD, thermocouple, thermometer, etc.) must be replaceable without
+
+de-pressurizing the process.
+
+    Thermowells may be made out of any material that is thermally conductive, pressure-tight, and
+
+not chemically reactive with the process. Most thermowells are formed out of either metal (stainless
+
+steel or other alloy) or ceramic materials. A simple diagram showing a thermowell in use with a
+
+temperature gauge is shown here:
+
+
+
+
+
+
+
+
+
+                                                            o
+
+                                                                C
+
+                               Thermometer
+
+
+
+                                                                    Compression
+
+                                                                      fitting
+
+
+
+
+
+                                    Pipe wall                           Pipe wall
+
+
+
+
+
+
+
+
+
+                                                                      Thermowell
+
+                                    Process fluid
+
+
+
+
+
+
+
+
+
+                                                        Pipe wall
+
+
+
+
+
+
+
+
+
+  27 In general, it is better to install a thermowell in a pipe rather than in a vessel because the greater fluid turbulence
+
+
+
+of flow in a pipe expedites heat transfer by convection as well as helps to clean solid fouling off of the thermowell’s
+
+surface.
+
+=== SOURCE_PDF_PAGE 1606 ===
+21.6. TEMPERATURE SENSOR ACCESSORIES                                                      1579
+
+
+
+   If the temperature gauge is removed for maintenance or replacement, the thermowell maintains
+
+pressure integrity of the pipe (no process fluid leaking out, and no air leaking in):
+
+
+
+
+
+
+
+
+
+                         Thermometer
+
+                     (removed from process)                    o
+
+                                                               C
+
+
+
+
+
+
+
+
+
+                      Pipe wall                    Pipe wall
+
+
+
+
+
+
+
+
+
+                                                  Thermowell
+
+                      Process fluid
+
+
+
+
+
+
+
+
+
+                                      Pipe wall
+
+=== SOURCE_PDF_PAGE 1607 ===
+1580                        CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+    Photographs of a real (stainless steel) thermowell are shown here, the left-hand photo showing the
+
+entire length of the thermowell, and the right-hand photo showing the end where the temperature-
+
+sensing device is inserted:
+
+
+
+
+
+
+
+
+
+   A photo of a complete RTD assembly (connection head, RTD, and thermowell) appears in the
+
+next photograph:
+
+=== SOURCE_PDF_PAGE 1608 ===
+21.6. TEMPERATURE SENSOR ACCESSORIES                                                                             1581
+
+
+
+   Another photo shows an RTD installed in a thermowell on the side of a commercial freezer, using
+
+a Rosemount model 3044C temperature transmitter to output a 4-20 mA signal to an operator
+
+display:
+
+
+
+
+
+
+
+
+
+    As useful as thermowells are, they are not without their caveats. All thermowells, no matter how
+
+well they may be installed, increase the first-order time lag of the temperature sensor by virtue of
+
+their mass and specific heat value. It should be intuitively obvious that a few pounds of metal will
+
+not heat up and cool down as fast as a few ounces’ worth of RTD or thermocouple, and therefore the
+
+addition of a thermowell to the sensing element will decrease the responsiveness of any temperature-
+
+sensing element. What is not so obvious is that such time lags, if severe enough, may compromise
+
+the stability of feedback control. A control system receiving a “delayed” temperature measurement
+
+will not see the live temperature of the process in real time due to this lag.
+
+    A potential problem with thermowells is incorrect installation of the temperature-sensing element.
+
+The element must be inserted with full contact at the bottom of the thermowell’s blind hole. If any
+
+air gap is allowed to exist between the end of the temperature element and the bottom of the
+
+thermowell’s hole, this will add a second time lag to the measurement system28 . Some thermowells
+
+include a spring clip in the bottom of the blind hole to help maintain constant metal-to-metal contact
+
+between the sensing element and the thermowell wall.
+
+
+
+
+
+
+
+  28 The air gap acts as a thermal resistance while the mass of the element itself acts as a thermal capacitance. Thus,
+
+
+
+the inclusion of an air gap forms a thermal “RC time constant” delay network secondary to the thermal delay incurred
+
+by the thermowell. This adds another “order” of lag to the system, not just an increase in its thermal time constant.
+
+Generally speaking, multiple orders of lag are detrimental to process control because they increase phase shift in a
+
+feedback loop and may lead to oscillation.
+
+=== SOURCE_PDF_PAGE 1609 ===
+1582                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+21.7      Process/instrument suitability
+
+The primary consideration for selecting a proper temperature sensing element for any application is
+
+the expected temperature range. Mechanical (bi-metal) and filled-system temperature sensors are
+
+limited to relatively low process temperatures, and cannot relay signals very far from the point of
+
+measurement.
+
+   Thermocouples are by far the most rugged and wide-ranging of the contact-type temperature
+
+sensors. Accuracies vary with thermocouple type and installation quality.
+
+   RTDs are more fragile than thermocouples, but they require no reference compensation and are
+
+inherently more linear.
+
+   Optical sensors lack the ability to measure temperature of fluids inside vessels unless a transparent
+
+window is provided in the vessel for light emissions to reach the sensor. Otherwise, the best an optical
+
+sensor can do is report the skin temperature of a vessel. For monitoring surface temperatures of solid
+
+objects, especially objects that would be impractical or even dangerous to contact (e.g. electrical
+
+insulators on high-voltage power lines), optical sensors are the only appropriate solution.
+
+
+
+   Chemical reactivity is a concern for contact-type sensors. If the sensing element is held inside
+
+a thermowell, that thermowell must be selected for minimum reaction with the process fluid(s).
+
+Bare thermocouples are particularly vulnerable to chemical reactions given the nature of most
+
+thermocouple metals (iron, nickel, copper, etc.), and must be carefully chosen for the particular
+
+process chemistry to avoid reliability problems later.
+
+=== SOURCE_PDF_PAGE 1610 ===
+21.8. REVIEW OF FUNDAMENTAL PRINCIPLES                                                           1583
+
+
+
+21.8      Review of fundamental principles
+
+Shown here is a partial listing of principles applied in the subject matter of this chapter, given for
+
+the purpose of expanding the reader’s view of this chapter’s concepts and of their general inter-
+
+relationships with concepts elsewhere in the book. Your abilities as a problem-solver and as a
+
+life-long learner will be greatly enhanced by mastering the applications of these principles to a wide
+
+variety of topics, the more varied the better.
+
+
+
+   • Kirchhoff ’s Voltage Law: the algebraic sum of all voltages in a loop is equal to zero.
+
+     Relevant to thermocouple circuit calculations, where the reference junction voltage always
+
+     opposes the measurement junction voltage. Also relevant to RTD circuits when determining
+
+     the amount of voltage sensed by the instrument compared to the amount of voltage dropped
+
+     by the RTD resistance element.
+
+
+
+   • Ideal Gas Law: P V = nRT , describing the relationship between gas pressure, chamber
+
+     volume, gas quantity (in moles), and gas temperature. Relevant to Class III filled-bulb
+
+     temperature sensors, where the increased pressure of an enclosed gas corresponds to the
+
+     temperature of that gas.
+
+
+
+   • Self-balancing opamp circuits: all self-balancing operational amplifier circuits work on
+
+     the principle of negative feedback maintaining a nearly zero differential input voltage to the
+
+     opamp. Making the “simplifying assumption” that the opamp’s differential input voltage is
+
+     exactly zero assists in circuit analysis, as does the assumption that the input terminals draw
+
+     negligible current.
+
+
+
+   • Stefan-Boltzmann Law: dQ                 4
+
+                                  dt = eσAT , that all objects warmer than absolute zero radiate
+
+     thermal energy (photons). Relevant to non-contact pyrometry, where the intensity of the
+
+     received radiation is proportional to the fourth power of the object’s absolute temperature.
+
+
+
+   • Time constant: (τ ), defined as the amount of time it takes a system to change 63.2% of the
+
+     way from where it began to where it will eventually stabilize. The system will be within 1% of
+
+     its final value after 5 time constants’ worth of time has passed (5τ ). Relevant to temperature
+
+     lags caused by sensor mass and thermowells.
+
+
+
+   • Inverse square law: the strength of a field radiating away from a point-source diminishes
+
+     proportionately to the square of the distance from the source. Relevant to determining the
+
+     amount of radiant energy intercepted by a sensor when monitoring a point-source of heat.
+
+=== SOURCE_PDF_PAGE 1611 ===
+1584                       CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+References
+
+Baker, Bonnie C., “Precision Temperature-Sensing With RTD Circuits”, application note AN687,
+
+Microchip Technology Incorporated, 2003.
+
+
+
+Beckerath, Alexander von; Eberlein, Anselm; Julien, Hermann; Kersten, Peter; and Kreutzer,
+
+Jochem, WIKA-Handbook, Pressure and Temperature Measurement, WIKA Alexander Wiegand
+
+GmbH & Co., Klingenberg, Germany, 1995.
+
+
+
+Darling, Charles Robert, Pyrometry – A Practical Treatise on the Measurement of High
+
+Temperatures, E. & F.N. Spon, Ltd, London, 1911.
+
+
+
+Fribance, Austin E., Industrial Instrumentation Fundamentals, McGraw-Hill Book Company, New
+
+York, NY, 1962.
+
+
+
+Irwin, J. David, The Industrial Electronics Handbook, CRC Press, Boca Raton, FL, 1997.
+
+
+
+Kallen, Howard P., Handbook of Instrumentation and Controls, McGraw-Hill Book Company, Inc.,
+
+New York, NY, 1961.
+
+
+
+Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Measurement and Analysis Volume
+
+I, Fourth Edition, CRC Press, New York, NY, 2003.
+
+
+
+“Model 444 Alphaline Temperature Transmitters”, Document 00809-0100-4263, Revision AA,
+
+Rosemount, Inc., 1998
+
+
+
+“Radiamatic Detectors and Accessories”, Specification document 23-75-03-03, Honeywell, Inc., Fort
+
+Washington, PA, 1992.
+
+
+
+“Temperature - Electromotive Force (EMF) Tables for Standardized Thermocouples”, Pyromation,
+
+Inc.
+
+
+
+“Temperature Measurement – Thermocouples”, ISA-MC96.1-1982, Instrument Society of America,
+
+Research Triangle Park, NC, 1982.

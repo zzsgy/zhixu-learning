@@ -1,0 +1,66 @@
+29.13. DIGITAL PID CONTROLLERS                                                                                                            2361
+
+   Even the “stock” configuration for simple, single-loop PID control is a collection of function
+blocks linked together:
+
+
+                                                          Factory Configured Option 101
+                               TC SETPT                        Single Loop Controller
+                                                              with Tracking Setpoint
+                               TV                  01
+
+
+
+                                                                                                        NA
+                                                                                                 A/M
+                         01                                    P                  01 A                  01             S
+               AIN1                                            S          PID                           AS                 AOUT1
+
+                                                               F
+                                P                              A
+                                     ALARM
+
+                                D
+
+
+
+
+    The beauty of function block programming is that the same blocks may be easily re-linked
+to implement custom control strategies. Take for instance the following function block program
+written for a Siemens model 353 controller to provide a pulse-width-modulation (PWM, or time-
+proportioned) output signal instead of the customary 4-20 mA DC analog output signal. The
+application is for an electric oven temperature control system, where the oven’s heating element
+could only be turned on and off fully rather than continuously varied:
+
+                                                                                                              PWM digital output
+                      TC                  01                                                                controller configuration
+                              SETPT                                                                          Tony R. Kuphaldt (2008)
+                      TV
+
+
+
+                                                                                            NA
+                   01                              P                  01 A       A/M        01         A              01   S
+            AIN1                                        PID                                                  CMP01             DOUT1
+                                                   S                                        AS
+                                                                                                       EL
+                                                   F
+                                                   A
+
+                                                                                                            Output is a pulse-width-
+                                                                                                            modulated square wave
+                                                                                                            with a frequency of 8.33 Hz
+                                                                                                            and a duty cycle varying
+                                     PS        S                ET           A                   01         between 0% and 100%,
+                         PB1SW                         RCT01                      GB01                      inclusive.
+
+
+
+
+                        Action = "sus"         Off time = 0.001 min          INA Gain = 50,000
+                                               On time = 0.001 min
+                                                                             OUT Gain = 1
+                                          Note: these short times are
+                                                                             INA Bias = 0
+                                          possible only with rev 1.3 or
+                                          later controller firmware          OUT Bias = 0

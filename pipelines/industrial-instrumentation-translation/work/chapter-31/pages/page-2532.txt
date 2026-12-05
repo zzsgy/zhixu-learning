@@ -1,0 +1,50 @@
+31.1. SUPERVISORY CONTROL                                                                                      2505
+
+  Process controllers configured for supervisory setpoint control typically have three operating
+modes:
+
+   • Manual mode: Controller takes no automatic action. Output value set by human operator.
+   • Automatic mode with local SP: Controller automatically adjusts its output to try to keep
+     PV = SP. Setpoint value set “locally” by human operator.
+   • Automatic mode with remote SP: Controller automatically adjusts its output to try to
+     keep PV = SP. Setpoint value set “remotely” by supervising computer.
+
+
+    Supervisory setpoint control is also used in the chemical processing industries to optimize
+production efficiencies by having a powerful computer provide setpoint adjustments to regulatory
+controls based on mathematical models of the process and optimization constraints. In simple
+terms, this means having a computer make setpoint adjustments to the normal PID loop controllers
+instead (or in addition to) human operators making setpoint changes. This forms a two-layer process
+control system: the “base” or “regulatory” layer of control (PID loop controllers) and the “high” or
+“supervisory” level of control (the powerful computer with the mathematical process models).
+    Such “optimizing” control systems are usually built over a digital network for reasons of
+convenience. A single network cable not only is able to communicate the frequent setpoint changes
+from the supervisory computer to the multitude of process loop controllers, but it may also carry
+process variable information from those controllers back to the supervisory computer so it has data
+for its optimization algorithms to operate on:
+
+
+   Supervisory computer
+sending setpoints to multiple
+regulatory (loop) controllers
+
+                                     Data network
+
+
+
+
+                           SP                             SP                     SP                         SP
+
+                   PV    TIC    MV                  PV   PIC   MV        PV   FIC     MV            PV   AIC     MV
+                         207                             322                  199                        275
+
+
+
+
+    The complexity of these optimization algorithms is limited only by the computational power
+of the supervisory computer and the creativity of the programmers and engineers who implement
+it. A modern trend in process optimization for industries able to produce varying proportions
+of different products from the same raw material feed is to have computer algorithms select and
+optimize production not only for maximum cost efficiency, but also for maximum market sales and
+minimum storage of volatile product2 .
+  2 I once attended a meeting of industry representatives where one person talked at length about a highly automated

@@ -1,0 +1,44 @@
+20.3. HYDROSTATIC PRESSURE                                                                         1447
+
+20.3.6     Hydrostatic interface level measurement
+Hydrostatic pressure sensors may be used to detect the level of a liquid-liquid interface, if and only
+if the total height of liquid never drops down into the sensing range of the interface level instrument.
+This is critically important because any single hydrostatic-based level instrument cannot discriminate
+between a changing interface level and a changing total level within the same range, and therefore
+the latter must be fixed in order to measure the former.
+    One way to ensure this condition is to fix the total liquid height to some constant value by using
+an overflow pipe, and ensuring drain flow is always less than incoming flow (forcing some flow to
+always go through the overflow pipe). This strategy naturally lends itself to separation processes,
+where a mixture of light and heavy liquids are separated by their differing densities:
+
+               Inlet pipe
+
+
+
+                                                                 Overflow
+                                                                   pipe
+                             Light liquid                    (light liquid out)
+                  h2
+                            Density = γ2
+                                                        Interface
+
+                            Heavy liquid                                    Electronic
+                  h1                                                       output signal
+                            Density = γ1
+                                                         H     L
+
+                                                                     (vented)
+
+                                     Pressure = γ1h1 + γ2h2
+
+                     Drain pipe
+                  (heavy liquid out)
+
+    Here we see a practical application for liquid-liquid interface level measurement. If the goal is to
+separate two liquids of differing densities from one another, we need only the light liquid to exit out
+the overflow pipe and only the heavy liquid to exit out the drain pipe. This means we must control
+the interface level to stay between those two piping points on the vessel. If the interface drifts too
+far up, heavy liquid will be carried out the overflow pipe; and if we let the interface drift too far
+down, light liquid will flow out of the drain pipe. The first step in controlling any process variable
+is to measure that variable, and so here we are faced with the necessity of measuring the interface
+point between the light and heavy liquids.

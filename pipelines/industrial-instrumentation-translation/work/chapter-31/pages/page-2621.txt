@@ -1,0 +1,31 @@
+2594                                 CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+   Let us modify our steam-heated reactor control system to include a cascade strategy, where the
+temperature controller drives a setpoint signal to a “slave” steam flow controller:
+
+
+                                                Feed in
+                                           ATO
+ Steam
+
+                                   FV
+                   FT
+                     PV
+                                                                Reactor
+                  FIC
+
+
+                     RSP                 TIC
+                                                   LSP
+
+                                                                                         Condensate
+                                           PV
+
+                                                    TT
+                                                                                   Product out
+
+    In order to determine the proper actions for each controller in this system, it is wise to begin with
+the slave controller (FIC), since the master controller (TIC) depends on the slave controller being
+properly configured in order to do its job properly. Just as we would first tune the slave controller in
+a cascade system prior to tuning the master controller, we should first determine the correct action
+for the slave controller prior to determining the correct action for the master controller.

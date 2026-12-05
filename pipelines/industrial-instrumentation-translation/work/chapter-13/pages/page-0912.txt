@@ -1,0 +1,57 @@
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                                                       885
+
+13.2.8          Thinking in terms of per unit quantities
+Although it is possible to generate a “custom” linear equation in the form of y = mx + b for any
+linear-responding instrument relating input directly to output, a more general approach may be used
+to relate input to output values by translating all values into (and out of) per unit quantities. A
+“per unit” quantity is simply a ratio between a given quantity and its maximum value. A half-full
+glass of water could thus be described as having a fullness of 0.5 per unit. The concept of percent
+(“per one hundred”) is very similar, the only difference between per unit and percent being the base
+value of comparison: half-full glass of water has a fullness of 0.5 per unit (i.e. 21 of the glass’s full
+capacity), which is the same thing as 50 percent (i.e. 50 on a scale of 100, with 100 representing
+complete fullness).
+    Let’s now apply this concept to a realistic 4-20 mA signal application. Suppose you were given
+a liquid level transmitter with an input measurement range of 15 to 85 inches and an output range
+of 4 to 20 milliamps, respectively, and you desired to know how many milliamps this transmitter
+should output at a measured liquid level of 32 inches. Both the measured level and the milliamp
+signal may be expressed in terms of per unit ratios, as shown by the following graphs:
+
+                Input range = 15 to 85 inches liquid level                         Output range = 4 to 20 milliamps
+                                                                          24
+
+
+
+   URVin 85                                                       URVout 20
+                              y = mx + b                                                     y = mx + b
+                                                                          16
+
+
+     Level                                                        Current 12
+    (inches)                                                       (mA)
+
+                                                                           8
+
+
+
+   LRVin   15                                                      LRVout 4
+
+
+                                                                           0
+                       0%       25%      50%      75%     100%                         0%      25%      50%     75%     100%
+                 x=   (0.0)    (0.25)   (0.5)    (0.75)   (1.0)                  x = (0.0)    (0.25)   (0.5)   (0.75)   (1.0)
+
+                 Signal (x) expressed as a per unit ratio                        Signal (x) expressed as a per unit ratio
+                              y = (85 - 15) x + 15                                            y = (20 - 4) x + 4
+                                  y = 70x + 15                                                   y = 16x + 4
+                Input = (URVin-LRVin)(per unit) + LRVin                        Output = (URVout-LRVout)(per unit) + LRVout
+
+
+    So long as we choose to express process variable and analog signal values as a per unit ratios
+ranging from 0 to 1, we see how m (the slope of the line) is simply equal to the span of the process
+variable or analog signal range, and b is simply equal to the lower-range value (LRV) of the process
+variable or analog signal range. The advantage of thinking in terms of “per unit” is the ability to
+quickly and easily write linear equations for any given range. In fact, this is so easy that we don’t
+even have to use a calculator to compute m in most cases, and we never have to calculate b because
+the LRV is explicitly given to us. The instrument’s input equation is y = 70x + 15 because the span
+of the 15-to-85 inch range is 70, and the LRV is 15. The instrument’s output equation is y = 16x + 4
+because the span of the 4-to-20 milliamp range is 16, and the LRV is 4.

@@ -1,0 +1,36 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                        2569
+
+   High-limit and low-limit functions are similar to high- and low-select functions, but they only
+receive one input each, and the limit value is a parameter programmed into the function rather than
+received from another source. The purpose of these functions is to place a set limit on how high
+or how low a signal value is allowed to go before being passed on to another portion of the control
+system. If the signal value lies within the limit imposed by the function, the input signal value is
+simply passed on to the output with no modification.
+   Like the select functions, limit functions may appear in diagrams with nothing more than the
+limit symbol inside the bubble, rather than being drawn in a box off to the side:
+
+                                                                          32%
+
+
+                        39%                   24%                 50%
+
+                                   24%
+                                                                          32%
+
+
+
+
+                                                                          35%
+
+                       80%                    80%              31%
+
+                                   66%
+                                                                          35%
+    Rate limit functions place a maximum rate-of-change limit on the input signal, such that the
+output signal will follow the input signal precisely until and unless the input signal’s rate-of-change
+over time ( dx
+            dt ) exceeds the pre-configured limit value. In that case, the relay still produces a ramping
+output value, but the rate of that ramp remains fixed at the limit dx   dt value no matter how fast the
+input keeps changing. After the output value “catches up” with the input value, the function once
+again will output a value precisely matching the input unless the input begins to rise or fall at too
+fast a rate again.

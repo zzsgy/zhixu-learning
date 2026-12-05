@@ -1,0 +1,52 @@
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                                              2343
+
+pneumatic lag caused by the reset restrictor valve and bellows passes, the reset bellows force will
+remain fixed. This halts the controller’s integral action, which was formerly based on a “race”
+between the output feedback bellows and the reset bellows, causing the feedback bellows to “lead”
+the reset bellows pressure by an amount proportional to the error between PV and SP. This “race”
+caused the output pressure to wind either up or down depending on the sign of the error. Now that
+the reset bellows pressure is frozen due to the control valve stem position being frozen, however,
+the “race” comes to an end and the controller exhibits only proportional action. Thus, the dreaded
+effect of integral windup – where the integral action of a controller continues to act even though the
+change in output is of no effect on the process – is averted.
+
+
+29.12          Analog electronic PID controllers
+Although analog electronic process controllers are considered a newer technology than pneumatic
+process controllers, they are actually “more obsolete” than pneumatic controllers. Panel-mounted
+(inside a control room environment) analog electronic controllers were a great improvement over
+panel-mounted pneumatic controllers when they were first introduced to industry, but they were
+superseded by digital controller technology later on. Field-mounted pneumatic controllers were either
+replaced by panel-mounted electronic controllers (either analog or digital) or left alone. Applications
+still exist for field-mounted pneumatic controllers, even now at the beginning of the 21st century,
+but very few applications exist for analog electronic controllers in any location.
+     Analog electronic controllers enjoy two inherent advantages over digital electronic controllers:
+greater reliability21 and faster response. However, these advantages have been diminishing as digital
+control technology has advanced. Today’s digital electronic technology is far more reliable than the
+digital technology available during the heyday of analog electronic controllers. Now that digital
+controls have achieved very high levels of reliability, the first advantage of analog control is largely
+academic22 , leaving only the second advantage for practical consideration. The advantage of faster
+speed may be fruitful in applications such as motion control, but for most industrial processes
+even the slowest digital controller is fast enough23 . Furthermore, the numerous advantages offered
+by digital technology (data recording, networking capability, self-diagnostics, flexible configuration,
+function blocks for implementing different control strategies) severely weaken the relative importance
+of reliability and speed.
+     Most analog electronic PID controllers utilize operational amplifiers in their designs. It is
+relatively easy to construct circuits performing amplification (gain), integration, differentiation,
+summation, and other useful control functions with just a few opamps, resistors, and capacitors.
+  21 The reason for this is the low component count compared to a comparable digital control circuit. For any given
+
+technology, a simpler device will tend to be more reliable than a complex device if only due to there being fewer
+components to fail. This also suggests a third advantage of analog controllers over digital controllers, and that is the
+possibility of easily designing and constructing your own for some custom application such as a hobby project. A
+digital controller is not outside the reach of a serious hobbyist to design and build, but it is definitely more challenging
+due to the requirement of programming expertise in addition to electronic hardware expertise.
+  22 It is noteworthy that analog control systems are completely immune from “cyber-attacks” (malicious attempts
+
+to foil the integrity of a control system by remote access), due to the simple fact that their algorithms are fixed by
+physical laws and properties of electronic components rather than by code which may be edited. This new threat
+constitutes an inherent weakness of digital technology, and has spurred some thinkers in the field to reconsider analog
+controls for the most critical applications.
+  23 The real problem with digital controller speed is that the time delay between successive “scans” translates into
+
+dead time for the control loop. Dead time is the single greatest impediment to feedback control.

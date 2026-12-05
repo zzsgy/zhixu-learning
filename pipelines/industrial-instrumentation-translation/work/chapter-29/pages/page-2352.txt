@@ -1,0 +1,45 @@
+29.11. PNEUMATIC PID CONTROLLERS                                                                         2325
+
+   Some pneumatic controllers employ the motion-balance principle instead of the force-balance
+principle in their operation. In contrast to a force-balance system where opposing forces cancel
+each other to restrain motion of the mechanism, a motion-balance system freely moves as the signal
+pressures traverse their working ranges. A simple motion-balance proportional controller design
+appears here:
+
+
+                                                                                Setpoint signal
+                                                                                 (3-15 PSI)
+                                         Pneumatic proportional
+                                          controller (motion-balance)
+
+
+
+
+                                                                        Lever
+
+
+
+
+             Output
+        (to control valve)
+                                              Orifice                      Process variable signal
+                                                                                (3-15 PSI)
+
+
+                                                        Air supply
+
+    As the process variable signal increases, the right-hand end of the lever is forced up. This motion
+draws the lever away from the nozzle, resulting in decreased nozzle backpressure. The decreased
+backpressure causes the output bellows to collapse17 , moving the left-hand end of the lever down
+and returning the nozzle/lever gap to (approximately) where it was before the PV signal change.
+This behavior identifies this controller as reverse-acting. If direct action were desired, all we would
+need to do is swap the process variable and setpoint input pressure connections.
+    Unlike the force-balance controller mechanism where the lever is maintained in an essentially
+stationary position by equal and opposite forces, the lever in this motion-balance system is free
+to tilt. In fact, tilting is precisely how a (nearly) constant nozzle gap is maintained: as one end
+of the lever moves (either up or down), the other end moves in the opposite direction to keep the
+nozzle/lever gap constant in the middle.
+  17 Being a motion-balance mechanism, these bellows must act as spring elements in order to produce consistent
+
+pressure/motion behavior. Some pneumatic controllers employ coil springs inside the brass bellows assembly to
+provide the necessary “stiffness” and repeatability.

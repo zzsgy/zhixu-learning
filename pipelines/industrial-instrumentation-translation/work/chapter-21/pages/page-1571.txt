@@ -1,0 +1,45 @@
+1544                             CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+    A practical way to compensate for the reference junction voltage is to include an additional
+voltage source within the thermocouple circuit equal in magnitude and opposite in polarity to the
+reference junction voltage. If this additional voltage is made continually equal to the reference
+junction’s potential, it will precisely counter the reference junction voltage, resulting in the full
+(measurement junction) voltage appearing at the measuring instrument terminals. This is called a
+reference junction compensation or cold junction14 compensation circuit:
+
+                                     Compensating for the effects of J2
+                                  using a ‘‘reference junction compensation’’
+                                   source to generate a counter-voltage
+
+                                                                     Junction
+                                             Iron                       J2
+
+                                                                                       Voltmeter
+                                                                   Vrjc
+                 Junction
+                    J1
+                                            Copper                                  Copper
+
+    In order for such a compensation strategy to work, the compensating voltage must continuously
+track the voltage produced by the reference junction. To do this, the compensating voltage source
+(Vrjc in the above schematic) uses some other temperature-sensing device such as a thermistor or
+RTD to sense the local temperature at the terminal block where junction J2 is formed and produce a
+counter-voltage that is precisely equal and opposite to J2 ’s voltage (Vrjc = VJ2 ) at all times. Having
+canceled the effect of the reference junction, the voltmeter now only registers the voltage produced
+by the measurement junction J1 :
+
+                                           Vmeter = VJ1 − VJ2 + Vrjc
+
+
+                                     Vmeter = VJ1 + 0          (If Vrjc = VJ2 )
+
+
+                                                    Vmeter = VJ1
+
+
+
+
+  14 Please note that “cold junction” is just a synonymous label for “reference junction.” In fact the “cold” reference
+
+junction may very well be at a warmer temperature than the so-called “hot” measurement junction! Nothing prevents
+anyone from using a thermocouple to measure temperatures below the freezing point of water.

@@ -1,0 +1,41 @@
+2294                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.6      Integral (reset) control
+Imagine a liquid-level control system for a vessel, where the position of a level-sensing float sets
+the position of a potentiometer, which then sets the speed of a motor-actuated control valve. If the
+liquid level is above setpoint, the valve continually opens up; if below setpoint, the valve continually
+closes off:
+
+
+
+
+                                 Process
+                                  vessel
+                                                       Float
+
+
+
+
+                                                                 View inside
+                                                               float chamber
+
+                                                                       Printed
+                                                                       circuit     To power supply
+                                                                       board
+                                                               Motor
+
+
+
+
+    Unlike the proportional control system where valve position was a direct function of float position,
+this control system sets the speed of the motor-driven valve according to the float position. The
+further away from setpoint the liquid level is, the faster the valve moves open or closed. In fact,
+the only time the valve will ever halt its motion is when the liquid level is precisely at setpoint;
+otherwise, the control valve will be in constant motion.
+    This control system does its job in a very different manner than the all-mechanical float-based
+proportional control system illustrated previously. Both systems are capable of regulating liquid level
+inside the vessel, but they take very different approaches to doing so. One of the most significant
+differences in control behavior is how the proportional system would inevitably suffer from offset
+(a persistent error between PV and SP), whereas this control system actively works at all times
+to eliminate offset. The motor-driven control valve literally does not rest until all error has been
+eliminated!

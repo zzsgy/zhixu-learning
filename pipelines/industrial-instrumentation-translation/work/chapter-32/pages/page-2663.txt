@@ -1,0 +1,62 @@
+2636                                               CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+    We may mathematically express this using a different formula:
+                                                         Nf
+                                                          t                              Nf 1
+                                                   λ=                  or       λ=
+                                                         No                               t No
+Where,
+  λ = Failure rate
+  Nf = Number of components failed during testing period
+  No = Number of components under test (maintained constant) during testing period by
+immediate replacement of failed components
+  t = Time
+
+    An alternative way of expressing the failure rate for a component or system is the reciprocal of
+lambda ( λ1 ), otherwise known as Mean Time Between Failures (MTBF). If the component or system
+in question is repairable, the expression Mean Time To Failure (MTTF) is often used instead19 .
+Whereas failure rate (λ) is measured in reciprocal units of time (e.g. “per hour” or “per year”),
+MTBF is simply expressed in units of time (e.g. “hours” or “years”).
+    For non-maintained tests where the number of failed components accumulates over time (and the
+number of survivors dwindles), MTBF is precisely equivalent to “time constant” in an RC circuit:
+MTBF is the amount of time it will take for 63.2% of the components to fail due to random causes,
+leaving 36.8% of the component surviving. For maintained tests where the number of functioning
+components remains constant due to swift repairs or replacement of failed components, MTBF (or
+MTTF) is the amount of time it will take for the total number of tested components to fail20 .
+
+
+                     No repair or replacement of failed components                         Failed components immediately repaired/replaced
+
+   100% = No                                                                 100% = No
+
+                                                      Failed = Nf                             Failed = Nf
+       63.2% of No
+
+
+  Number of                                                                  Number of
+ components                                                                 components
+
+                                                    Surviving = Ns
+
+
+           0%                                                                      0%
+                                                                       ∞                                                                      ∞
+                                     MTBF                                                                   MTBF
+           Start of test                    Time                                   Start of test                   Time
+
+                     MTBF = Amount of time required for 63.2% of the                        MTBF = Amount of time required for a number of
+                            original components to fail                                            accumulated failures equal to the number
+                                                                                                   of components maintained for the test
+
+
+
+
+   It should be noted that these definitions for lambda and MTBF are idealized, and do not
+necessarily represent all the complexity we see in real-life applications. The task of calculating
+  19 Since most high-quality industrial devices and systems are repairable for most faults, MTBF and MTTF are
+
+interchangeable terms.
+  20 This does not mean the amount of time for all components to fail, but rather the amount of time to log a total
+
+number of failures equal to the total number of components tested. Some of those failures may be multiple for single
+components, while some other components in the batch might never fail within the MTBF time.

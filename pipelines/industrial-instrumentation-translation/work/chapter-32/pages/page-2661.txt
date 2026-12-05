@@ -1,0 +1,42 @@
+2634                                 CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+    An illustrative example is helpful here: if we were to test a large batch of identical components
+for proper operation over some extended period of time with no maintenance or other intervention,
+the number of failed components in that batch would gradually accumulate while the number of
+surviving components in the batch would gradually decline. The reason for this is obvious: every
+component that fails remains failed (with no repair), leaving one fewer surviving component to
+function. If we limit the duration of this test to a time-span much shorter than the expected lifetime
+of the components, any failures that occur during the test must be due to random causes (“Acts of
+God”) rather than component wear-out.
+    This scenario is analogous to another random process: rolling a large set of dice, counting any
+“1” roll as a “fail” and any other rolled number as a “survive.” Imagine rolling the whole batch
+of dice at once, setting aside any dice landing on “1” aside (counting them as “failed” components
+in the batch), then only rolling the remaining dice the next time. If we maintain this protocol –
+setting aside “failed” dice after each roll and only continuing to roll “surviving” dice the next time
+– we will find ourselves rolling fewer and fewer “surviving” dice in each successive roll of the batch.
+Even though each of the six-sided die has a fixed failure probability of 16 , the population of “failed”
+dice keeps growing over time while the population of “surviving” dice keeps dwindling over time.
+    Not only does the number of surviving components in such a test dwindle over time, but that
+number dwindles at an ever-decreasing rate. Likewise with the number of failures: the number of
+components failing (dice coming up “1”) is greatest at first, but then tapers off after the population
+of surviving components gets smaller and smaller. Plotted over time, the graph looks something like
+this:
+
+                   100%
+
+                                               Failed
+
+
+                                              (Assuming no components repaired or
+           Number of                           replaced for the entire test duration)
+          components
+
+                                              Surviving
+
+
+                     0%
+                     Start of test                 Time                                   ∞
+    Rapid changes in the failed and surviving component populations occurs at the start of the test
+when there is the greatest number of functioning components “in play.” As components fail due to
+random events, the smaller and smaller number of surviving components results in a slower approach
+for both curves, simply because there are fewer surviving components remaining to fail.

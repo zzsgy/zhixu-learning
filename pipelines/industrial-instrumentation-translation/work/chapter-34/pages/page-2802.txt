@@ -1,0 +1,71 @@
+34.3. GENERAL PROBLEM-SOLVING TECHNIQUES                                                                                            2775
+
+    Now we turn to the question of controller action, since we know the direction of each controller’s
+action (e.g. direct or reverse) is significant to how each controller will react to any given change
+in signal. Here, ‘thought experiments” are useful as we imagine the process variable changing due
+to some load condition, and then determine how the controller must respond to bring that process
+variable back to setpoint.
+    When we annotate the action of each controller, it is best to use symbols more descriptive than the
+words “direct” and “reverse,” especially due to the confusion this often causes when distinguishing
+the effects of a changing PV signal versus a changing SP signal. In this case, we will write a
+short formula next to each controller denoting its action according to how the error is calculated
+(e = PV − SP for direct action and e = SP − PV for reverse action). We may also write “+” and
+“−” symbols next to each input on each controller to further reinforce the direction of each signal’s
+influence:
+
+
+
+
+                                                         Output        AIC    PV
+                                                                                                                 Neutralizer product
+                                                                        28                                          pH signal
+                                                                   Direct action
+                                                                    e = PV-SP
+
+                                                                                                Neutralizer
+
+                            Reverse action  Remote SP                                    MW                            Median
+                               e = SP-PV                                                                                                  pH
+                                                                                         24"
+                                   Output FFC Wild flow                                                       AY                    AIT
+                                                                                                              28                    28a
+                                            23
+                                              PV (captive                                                                                 pH
+                                                 flow)    FT                                                                        AIT
+                      FV
+                                         Acid flow signal 23                                                                        28b
+                      23
+                            P                                                                                                             pH
+ Nitric acid supply
+                                                          M                                                   FOUNDATION Fieldbus   AIT
+ Dwg. 12051                ATO                                                                                                      28c
+                                                                              Lead/Lag
+
+
+                                                                        FY
+                                                                        23
+                                    FE
+                                    24
+ Ammonia /
+ off-gas
+ Dwg. 10927                                                               Ammonia flow signal
+
+                                           FT
+                                           24
+                                                               H
+                                                       FIR
+                                 Ammonia flow signal   24      L
+
+
+
+
+    FFC-23 is the best controller to start with, since it is the slave controller (in the “inner-most”
+control loop of this cascade/ratio system). Here, we see that FFC-23 must be reverse-acting, for if
+FT-23 reports a higher flow we will want FV-23 to close down. This means the remote SP input must
+have a non-inverting effect on the output: a greater signal from AIC-28 will increase nitric acid flow
+into the neutralizer. Following this reasoning, we see that AIC-28 should be direct-acting, calling
+for more nitric acid flow into the neutralizer as product pH becomes more alkaline (pH increases).
+    The purpose of the ratio control strategy is to balance the “wild” flow of ammonia into the
+neutralizer with a proportional flow of nitric acid. This is in keeping with principles of chemical
+reactions (stoichiometry) and mass balance. Therefore, we would expect an increase in ammonia
+flow to call for a proportionate increase in nitric acid flow, giving the wild flow signal a non-inverting

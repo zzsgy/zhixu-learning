@@ -1,0 +1,34 @@
+804                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+name I/O channels in ways that are meaningful to the system as a whole. To use our simple
+motor “Start” switch example, it is now possible for the programmer to designate input I:1/3 (an
+example of a direct address) as “Motor start switch” (an example of a symbolic address) within
+the program, thus greatly enhancing the readability of the PLC program. Initial implementations
+of this concept maintained direct addresses for I/O data points, with symbolic names appearing as
+supplements to the absolute addresses.
+    The modern trend in PLC addressing is to avoid the use of direct addresses such as I:1/3
+altogether, so they do not appear anywhere in the programming code. The Allen-Bradley “Logix”
+series of programmable logic controllers is the most prominent example of this new convention
+at the time of this writing. Each I/O point, regardless of type or physical location, is assigned
+a tag name which is meaningful in a real-world sense, and these tag names (or symbols as they
+are alternatively called) are referenced to absolute I/O channel locations by a database file. An
+important requirement of tag names is that they contain no space characters between words (e.g.
+instead of “Motor start switch”, a tag name should use hyphens or underscore marks as spacing
+characters: “Motor start switch”), since spaces are generally assumed by computer programming
+languages to be delimiters (separators between different variables).
+
+   Having introduced Allen-Bradley’s addressing notation for SLC 500 model PLCs, I will now
+abandon it in favor of the modern convention of symbolic addressing throughout the rest of this
+chapter, so as to avoid making the programming examples brand- or model-specific. Each data
+point within my PLC programs will bear its own tag name rather than a direct (channel-based)
+address label.
+
+
+12.4      Ladder Diagram (LD) programming
+In the United States, the most common language used to program PLCs is Ladder Diagram
+(LD), also known as Relay Ladder Logic (RLL). This is a graphical language showing the logical
+relationships between inputs and outputs as though they were contacts and coils in a hard-wired
+electromechanical relay circuit. This language was invented for the express purpose of making PLC
+programming feel “natural” to electricians familiar with relay-based logic and control circuits. While
+Ladder Diagram programming has many shortcomings, it remains extremely popular and so will be
+the primary focus of this chapter.

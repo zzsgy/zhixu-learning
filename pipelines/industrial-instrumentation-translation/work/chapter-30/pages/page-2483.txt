@@ -1,0 +1,46 @@
+2456                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+30.2.1     Identifying operational needs
+As defined elsewhere in this book, “robust” control is a stability of the process variable despite
+changes in load, fast response to changes in setpoint, minimal oscillation following either type of
+change, and minimal offset (error between setpoint and process variable) over time. However, these
+criteria are not equally valued in all processes, and neither are they equally attainable with simple
+PID control in all processes. It may be critical, for example, in a boiler water level control process
+to have fast response to changes in load, but minimal offset over time is not as important. It may
+be completely permissible to have a persistent 5% error between PV and SP in such a system, so
+long as the water level does not deviate much over 20% for any length of time due to load changes.
+In another process, such as liquid level control inside one stage (“effect”) of a multi-stage (“multi-
+effect”) evaporator system, a priority may be placed upon relatively steady flow control through the
+valve rather than steady level in the process. A level controller tuned for aggressive response to
+setpoint changes will cause large fluctuations in liquid flow rate to all successive stages (“effects”)
+of the evaporator process in the event of a sudden load or setpoint change, which would be more
+detrimental to product quality than some deviation from setpoint in that one effect.
+    Thus, we must first determine what the operational needs of a control system are before we aim to
+adjust the performance of that control system. The operations personnel (operators, unit managers,
+process engineers) are your best resources here. Ultimately, they are your “internal customers.”
+Your task is to give the customers the system performance they need to do their jobs best.
+    Keep in mind the following process control objectives, knowing that it will likely be impossible
+to achieve all of them with any particular PID tuning. Try to rank the relative importance of
+these objectives, then concentrate on achieving those most important, at the expense of those least
+important:
+
+   • Minimum change in PV (dynamic stability) with changes in load
+
+   • Fast response to setpoint changes (minimum dynamic error)
+   • Minimum overshoot/undershoot/oscillation following sudden load or setpoint changes
+
+   • Minimum error (PV − SP) over time
+
+   • Minimum valve velocity (i.e. minimal effect to upstream or downstream processes)
+
+    The control actions best suited for rapid response to load and/or setpoint changes are
+proportional and derivative. Integral action takes effect only after error has had time to develop,
+and as such cannot act as immediately as either proportional or derivative.
+    If the priority is to minimize overshoot, undershoot, and/or oscillations, the controller’s response
+will likely need to be more sluggish than is typical. New setpoint values will take longer to achieve,
+and load changes will not be responded to with quite the same vigor. Derivative action may be helpful
+in some applications to “tame” the oscillatory tendencies of proportional and integral actions.
+    Minimum error over time can really only be addressed by integral action. No other controller
+action pays specific “attention” to the magnitude and duration of error. This is not to say that
+the process will work well on integral-only control, but rather that integral action will be absolutely
+necessary (i.e. a P-only or PD controller will not suffice).

@@ -1,0 +1,48 @@
+2822                      CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+    The obvious solution to this problem is to use a different voltmeter – one with a much lesser
+input impedance. But what is a technician to do if their only voltmeter is a high-impedance DMM?
+Connect a modest resistance in parallel with the meter input terminals, of course! Fluke happens to
+market just this type of accessory7 , the SV225 “Stray Voltage Adapter” for the purpose of eliminating
+stray voltage readings on a high-impedance DMM:
+
+
+                                                              Conduit
+                                                                                                             5        L1
+                                 Cstray       Cstray          Cstray     Cstray   Cstray   Cstray   Cstray
+                                                                                                             8
+                                                                                                                 120 VAC
+
+                                                                                                             L2
+
+
+                                                          V
+
+
+
+
+                                    V                     A            Low-impedance
+                                                                         accessory
+                                      V       OFF
+                                                       A
+
+                                                          10 kΩ
+                                          A         COM
+
+
+
+
+    With the voltmeter’s input impedance artificially decreased by the application of this accessory,
+the capacitive coupling is insufficient to produce any substantial voltage dropped across the
+voltmeter’s input terminals, thus eliminating. The technician may now proceed to test for the
+presence of AC control signal (or power) voltages with confidence.
+
+
+
+
+    7 Before there was such an accessory available, I used a 20 kΩ high-power resistor network connected in parallel
+
+with my DMM’s input terminals, which I fabricated myself. It was ugly and cumbersome, but it worked well. When I
+made this, I took great care in selecting resistors with power ratings high enough that accidental contact with a truly
+“live” AC power source (up to 600 volts) would not cause damage to them. A pre-manufactured device such as the
+Fluke SV225, however, is a much better option.

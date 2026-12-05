@@ -1,0 +1,49 @@
+32.4. HIGH-RELIABILITY SYSTEMS                                                                                2653
+
+float, and level transmitter 23c is a differential pressure sensor. All three level transmitters sense
+liquid level using different technologies, each one with its own strengths and weaknesses. Better
+redundancy of measurement is obtained this way, since no single process condition or other random
+event is likely to fault more than one of the transmitters at any given time.
+     For instance, if the process liquid density happened to suddenly change, it would affect
+the measurement accuracy of the differential pressure transmitter (LT-23c), but not the radar
+transmitter nor the tape-and-float transmitter. If the process vapor density were to suddenly change,
+it might affect the radar transmitter (since vapor density generally affects dielectric constant, and
+dielectric constant affects the propagation velocity of electromagnetic waves, which in turn will affect
+the time taken for the radar pulse to strike the liquid surface and return), but this will not affect
+the float transmitter’s accuracy nor will it affect the differential pressure transmitter’s accuracy.
+Surface turbulence of the liquid inside the vessel may severely affect the float transmitter’s ability
+to accurately sense liquid level, but it will have little effect on the differential pressure transmitter’s
+reading nor the radar transmitter’s measurement (assuming the radar transmitter is shrouded in a
+stilling well.
+     If the selector function takes either the median (middle) measurement or an average of the
+best 2-out-of-3 (“2oo3”), none of these random process occurrences will greatly affect the selected
+measurement of liquid level inside the vessel. True redundancy is achieved here, since the three level
+transmitters are not only less likely to (all) fail simultaneously than for any single transmitter to
+fail, but also because the level is being sensed in three completely different ways.
+
+     A crucial requirement for redundancy to be effective is that all redundant components must have
+precisely the same process function. In the case of redundant DCS components such as processors,
+I/O cards, and network cables, each of these redundant components must do nothing more than
+serve as “backup” spares for their primary counterparts. If a particular DCS node were equipped
+with two processors – one as the primary and another as a secondary (backup) – but yet the backup
+processor were tasked with some detail specific to it and not to the primary processor (or vice-versa),
+the two processors would not be truly redundant to each other. If one processor were to fail, the
+other would not perform exactly the same function, and so the system’s operation would be affected
+(even if only in a small way) by the processor failure.
+     Likewise, redundant sensors must perform the exact same process measurement function in
+order to be truly redundant. A process equipped with triplicate measurement transmitters such
+as the previous example were a vessel’s liquid level was being measured by a guided-wave radar,
+tape-and-float, and differential pressure based level transmitters, would enjoy the protection of
+redundancy if and only if all three transmitters sensed the exact same liquid level over the exact
+same calibrated range. This often represents a challenge, in finding suitable locations on the process
+vessel for three different instruments to sense the exact same process variable. Quite often, the pipe
+fittings penetrating the vessel (often called nozzles) are not conveniently located to accept multiple
+instruments at the points necessary to ensure consistency of measurement between them. This is
+often the case when an existing process vessel is retrofitted with redundant process transmitters.
+New construction is usually less of a problem, since the necessary nozzles and other accessories may
+be placed in their proper positions during the design stage29 .
+     If fluid flow conditions inside a process vessel are excessively turbulent, multiple sensors installed
+  29 Of course, this assumes good communication and proper planning between all parties involved. It is not uncommon
+
+for piping engineers and instrument engineers to mis-communicate during the crucial stages of process vessel design,
+so that the vessel turns out not to be configured as needed for redundant instruments.

@@ -1,0 +1,45 @@
+2616                              CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+  The following matrix should help clarify the meanings of these three terms, defined in terms of
+what the protective component or system does under various conditions:
+
+                                                      Reliable          Unreliable
+
+
+                                                    No action taken    Shut-down (trip)!
+                      Ordinary condition               (secure)          (unsecure)
+                        (context of security)
+                                                          S                   S
+
+
+
+                                                   Shut-down (trip)!    No action taken
+                    Emergency condition              (dependable)       (undependable)
+                      (context of dependability)
+                                                         D                   D
+
+
+    In summary: a protective function that does not trip when it doesn’t need to is secure; a
+protective function that trips when it needs to is dependable; a protective system that does both is
+reliable.
+
+    The Boolean variables used to symbolize dependability (D), security (S), undependability (D),
+and unsecurity (S) tell us something about the relationships between those four quantities. A bar
+appearing over a Boolean variable represents the complement of that variable. For example, security
+(S) and unsecurity (S) are complementary to each other: if we happen to know the probability that
+a device or system will be secure, then we may calculate with assurance the probability that it is
+unsecure. A fire alarm system that is 99.3% secure (i.e. 99.3% of the time it generates no false
+alarms) must generate false alarms the other 0.7% of the time in order to account for all possible
+system responses 100% of the time no fires occur. If that same fire alarm system is 99.8% dependable
+(i.e. it alerts people to the presence of a real fire 99.8% of the time), then we may conclude it will
+fail to report 0.02% of real fire incidents in order to account for all possible responses during 100%
+of fire incidents.
+    However, it should be clearly understood that there is no such simple relationship between
+security (S) and dependability (D) because these two measures refer to completely different
+conditions and (potentially) different modes of failure. The specific faults causing a fire alarm system
+to generate a false alarm (an example of an unsecure outcome, S) are quite different from the faults
+disabling that same fire alarm system in the event of a real fire (an example of an undependable
+outcome, D). Through the application of redundant components and clever system design we may
+augment dependability and/or security (sometimes improving one at the expense of the other), but
+it should be understood that these are really two fundamentally different probability measures and
+as such are not necessarily related.

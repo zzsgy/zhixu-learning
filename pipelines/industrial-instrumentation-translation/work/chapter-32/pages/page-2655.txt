@@ -1,0 +1,37 @@
+2628                               CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+    A practical example of the exclusive-or (XOR) probability function may be found in the failure
+analysis of a single block valve. If we consider the probability this valve may fail in either condition
+(stuck open or stuck shut), and we have data on the probabilities of the valve failing open and failing
+shut, we may use the XOR function to model the system’s general unreliability17 . We know that the
+exclusive-or function is the appropriate one to use here because the two “input” scenarios (failing
+open versus failing shut) absolutely cannot occur at the same time:
+
+                                                 Block valve
+
+                                                       S
+
+
+
+                                          P(fail open) = 0.0002
+                                          P(fail shut) = 0.0003
+
+
+                         P (valve fail) = P (valve fail open) + P (valve fail shut)
+
+
+                                      P (valve fail) = 0.0002 + 0.0003
+
+                                     P (valve fail) = 0.0005 = 5 × 10−4
+     If the intended safety function of this block valve is to shut off the flow of fluid if a dangerous
+condition is detected, then the probability of this valve’s failure to shut when needed is a measure
+of its undependability. Conversely, the probability of this valve’s failure to open under normal (safe)
+operating conditions is a measure of its unsecurity. The XOR of the valve’s undependability and its
+unsecurity therefore represents its unreliability. The complement of this value will be the valve’s
+reliability: 1 − 0.0005 = 0.9995. This reliability value tells us we can expect the valve to operate as
+it’s called to 99.95% of the time, and we should expect 5 failures out of every 10,000 calls for action.
+
+
+
+
+ 17 Here we have an example where dependability and security are lumped together into one “reliability” quantity.

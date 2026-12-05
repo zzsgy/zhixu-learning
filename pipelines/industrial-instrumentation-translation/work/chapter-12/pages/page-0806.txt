@@ -1,0 +1,44 @@
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                              779
+
+12.2.1      Discrete I/O
+A “discrete” data point is one with only two states on and off. Process switches, pushbutton switches,
+limit switches, and proximity switches are all examples of discrete sensing devices. In order for a PLC
+to be aware of a discrete sensor’s state, it must receive a signal from the sensor through a discrete
+input channel. Inside each discrete input module is (typically) a set of light-emitting diodes (LEDs)
+which will be energized when the corresponding sensing device turns on. Light from each LED shines
+on a photo-sensitive device such as a phototransistor inside the module, which in turn activates a bit
+(a single element of digital data) inside the PLC’s memory. This opto-coupled arrangement makes
+each input channel of a PLC rather rugged, capable of isolating the sensitive computer circuitry of
+the PLC from transient voltage “spikes” and other electrical phenomena capable of causing damage:
+
+
+
+                                                                    Hand switch
+                              PLC
+                  Processor     Discrete input card (DC sinking)
+     Power
+     supply                                             Ch1
+                                    Optocoupler
+
+                                                     ... Ch2
+                                                                                       + DC power
+                                                     ... Ch3                           −  supply
+                                                                   Pressure switch
+                                                                       NO   NC   Com
+
+
+     L1
+     L2/N
+                                                        Com
+     Gnd
+
+
+
+          Energizing an input channel lights the LED inside the optocoupler,
+          turning on the phototransistor, sending a "high" signal to the PLC’s
+          microprocessor, setting (1) that bit in the PLC’s input register.
+
+   The internal schematic diagram for a discrete input module (“card”) shown above reveals the
+componentry typical for a single input channel on that card. Each input channel has its own
+optocoupler, writing to its own unique memory register bit inside the PLC’s memory. Discrete
+input cards for PLCs typically have 4, 8, 16, or 32 channels.

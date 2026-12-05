@@ -1,0 +1,50 @@
+2174                                                                  CHAPTER 27. CONTROL VALVES
+
+    The common pneumatic signal approach (one controller, one I/P transducer) is simple but
+suffers from the disadvantage of slow response, since one I/P transducer must drive two pneumatic
+actuators. Response time may be improved by adding a pneumatic volume booster between the I/P
+and the valve actuators, or by adding a positioner to at least one of the valves. Either of these
+solutions works by the same principle: reducing the air volume demand on the one common I/P
+transducer.
+
+    Wiring two I/P transducers in series so they share a common signal current is another way to
+split-range two control valves. This approach does not suffer from slow response, since each valve
+has its own dedicated I/P transducer to supply it with actuating air. We now have a choice where
+we implement the split ranges: we can do it in the I/P transducers (i.e. each I/P transducer having
+a different calibration) or in the control valves (i.e. selecting control valve actuators having different
+factory bench-set pressure ranges). The convenience of re-ranging I/P transducers compared to
+purchasing new valve actuators with custom bench-set ranges, and the superior response time of
+dedicated transducers over a common I/P, makes the dual-transducer approach more popular.
+    A disadvantage of the series-wired I/P strategy is the extra burden placed on the controller’s
+output signal circuitry: one must be careful to ensure the two series-connected I/P converters do
+not drop too much voltage at full current, or else the controller may have difficulty driving both
+devices in series. Another (potential) disadvantage of series-connected valve devices in one current
+loop is the inability to install “smart” instruments communicating with the HART protocol, since
+multiple devices on the same loop will experience address conflicts24 . HART devices can only work
+in hybrid analog/digital mode when there is one device per 4-20 mA circuit.
+
+    A popular way to implement split-ranging is to use multiple 4-20 mA outputs on the same
+controller. This is very easy to do if the controller is part of a large system (e.g. a DCS or a PLC)
+with multiple analog output channels. If multiple outputs are configured on one controller, each
+valve will have its own dedicated wire pair for control. This tends to result in simpler wiring than
+series-wired I/P transducers or positioners, since each valve loop is a standard 4-20 mA circuit just
+like any other (non-split-ranged) control valve loop circuit. It may also be the most practical way to
+implement split-ranging when “smart” valve positioners are used, since the dedicated loop circuits
+allow for normal operation of the HART protocol with no address conflicts.
+    An advantage of dual controller outputs is the ability to perform the split-range sequencing within
+the controller itself, which is often easier than re-ranging an I/P or calibrating a valve positioner.
+This way, the 4-20 mA signals going to each valve will be unique for any given controller output
+value. If sequenced as such, the I/P transducer calibration and valve bench-set values may be
+standard rather than customized. Of course, just because the controller is capable of performing
+the necessary sequencing doesn’t mean the sequencing must be done within the controller. It is
+possible to program the controller’s dual analog outputs to send the exact same current signal to
+each valve, configuring each valve (or each positioner, or each I/P transducer) to respond differently
+to the identical current signals.
+
+  24 Although the HART standard does support “multidrop” mode where multiple devices exist on the same current
+
+loop, this mode is digital-only with no analog signal support. Not only do many host systems not support HART
+multidrop mode, but the relatively slow data communication rate of HART makes this choice unwise for most process
+control applications. If analog control of multiple HART valve positioner devices from the same 4-20 mA signal is
+desired, the address conflict problem may be resolved through the use of one or more isolator devices, allowing all
+devices to share the same analog current signal but isolating each other from HART signals.

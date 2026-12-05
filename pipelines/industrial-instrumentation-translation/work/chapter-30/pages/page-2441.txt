@@ -1,0 +1,48 @@
+2414                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+process variable value without any corrective action on the part of the controller. In other words, a
+self-regulating process will exhibit a unique process variable value for each possible output (valve)
+value. The inherently fast response of a liquid flow control process makes its self-regulating nature
+obvious: the self-stabilization of flow generally takes place within a matter of seconds following
+the valve’s motion. Many other processes besides liquid flow are self-regulating as well, but their
+slow response times require patience on the part of the observer to tell that the process will indeed
+self-stabilize following a step-change in valve position.
+    A corollary to the principle of self-regulation is that a unique output value will be required to
+achieve a new process variable value. For example, to achieve a greater flow rate, the control valve
+must be opened further and held at that further-open position for as long as the greater flow rate is
+desired. This presents a fundamental problem for a proportional-only controller. Recall the formula
+for a proportional-only controller, defining the output value (m) by the error (e) between process
+variable and setpoint multiplied by the gain (Kp ) and added to the bias (b):
+
+                                             m = Kp e + b
+
+Where,
+  m = Controller output
+  e = Error (difference between PV and SP)
+  Kp = Proportional gain
+  b = Bias
+
+    Suppose we find the controller in a situation where there is no error (PV = SP), and the flow
+rate is holding steady at some value. If we then increase the setpoint value (calling for a greater
+flow rate), the error will increase, driving the valve further open. As the control valve opens further,
+flow rate naturally increases to match. This increase in process variable drives the error back toward
+zero, which in turn causes the controller to decrease its output value back toward where it was before
+the setpoint change. However, the error can never go all the way back to zero because if it did, the
+valve would return to its former position, and that would cause the flow rate to self-regulate back
+to its original value before the setpoint change was made. What happens instead is that the control
+valve begins to close as flow rate increases, and eventually the process finds some equilibrium point
+where the flow rate is steady at some value less than the setpoint, creating just enough error to drive
+the valve open just enough to maintain that new flow rate. Unfortunately, due to the need for an
+error to exist, this new flow rate will fall shy of our setpoint. We call this error proportional-only
+offset, or droop, and it is an inevitable consequence of a proportional-only controller attempting to
+control a self-regulating process.
+    For any fixed bias value, there will be only one setpoint value that is perfectly achievable for a
+proportional-only controller in a self-regulating process. Any other setpoint value will result in some
+degree of offset in a self-regulating process. If dynamic stability is more important than absolute
+accuracy (zero offset) in a self-regulating process, a proportional-only controller may suffice. A great
+many self-regulating processes in industry have been and still are controlled by proportional-only
+controllers, despite some inevitable degree of offset between PV and SP.
+    The amount of offset experienced by a proportional-only controller in a self-regulating process
+may be minimized by increasing the controller’s gain. If it were possible to increase the gain of a
+proportional-only controller to infinity, it would be able to achieve any setpoint desired with zero
+offset! However, there is a practical limit to the extent we may increase the gain value, and that

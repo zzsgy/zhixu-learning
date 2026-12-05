@@ -1,0 +1,60 @@
+2304                                                        CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.9.1      Responses to a single step-change
+                100
+                 95
+                 90
+                 85                   Derivative response
+                 80
+                 75
+                 70
+                 65                   Integral response
+                 60
+                 55
+             % 50
+                 45
+                 40                   Proportional response
+                 35
+                 30
+                 25            PV
+                 20
+                 15                   SP
+                 10
+                  5
+                  0
+
+                                                   Time
+
+   Proportional action directly mimics the shape of the input change (a step). Integral action ramps
+at a rate proportional to the magnitude of the input step. Since the input step holds a constant
+value, the integral action ramps at a constant rate (a constant slope). Derivative action interprets
+the step as an infinite rate of change, and so generates a “spike11 ” driving the output to saturation.
+   When combined into one PID output, the three actions produce this response:
+
+                100
+                 95
+                 90
+                 85
+                 80
+                 75
+                 70
+                 65
+                 60
+                 55                      PID response
+             % 50
+                 45
+                 40
+                 35
+                 30
+                 25            PV
+                 20
+                 15                   SP
+                 10
+                  5
+                  0
+
+                                                   Time
+
+  11 This is the meaning of the vertical-pointing arrowheads shown on the trend graph: momentary saturation of the
+
+output all the way up to 100%.

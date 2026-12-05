@@ -1,0 +1,49 @@
+13.7. TROUBLESHOOTING CURRENT LOOPS                                                                           905
+
+    Another example for consideration is this loop-powered 4-20 mA transmitter and controller
+circuit, where the controller supplies DC power for the loop:
+
+                                                                                Controller
+
+                                                                                                        PV
+
+                                                                                                        SP
+                                                                                                        Out
+
+                   2-wire transmitter                                       A
+                                                                              /M
+                                                                                Acts as an electrical source
+                                                                                 26 VDC
+                                                                         +V
+                                            2-wire cable
+                                                                                    Voltage-sensing
+                                                                 250 Ω   PV input   analog-to-digital
+  Acts as an electrical load                                                            converter
+
+
+                                           Acts as an electrical load
+
+    It is very common to find controllers with their own built-in loop power supplies, due to the
+popularity of loop-powered (2-wire) 4-20 mA transmitters. If we know the transmitter requires a
+DC voltage source somewhere in the circuit to power it up, it makes sense to include one in the
+controller, right?
+    The only voltage measurement that directly and accurately corresponds to loop current is the
+voltage directly across the 250 ohm precision resistor. A loop current of 4 mA will yield a voltage
+drop of 1 volt, 12 mA will drop 3 volts, 20 mA will drop 5 volts, etc.
+    A voltage measurement across the transmitter terminals will show us the difference in voltage
+between the 26 volt power supply and the voltage dropped across the 250 ohm resistor. In other
+words, the transmitter’s terminal voltage is simply what is left over from the source voltage of 26
+volts after subtracting the resistor’s voltage drop. This makes the transmitter terminal voltage
+inversely proportional to loop current: the transmitter sees approximately 25 volts at 4 mA loop
+current (0% signal) and approximately 21 volts at 20 mA loop current (100% signal).
+    The use of the word “approximate” is very intentional here, for loop power supplies are usually
+non-regulated. In other words, the “26 volt” rating is approximate and subject to change! One of
+the advantages of the loop-powered transmitter circuit is that the source voltage is largely irrelevant,
+so long as it exceeds the minimum value necessary to ensure adequate power to the transmitter. If
+the source voltage drifts for any reason, it will have no impact on the measurement signal at all,
+because the transmitter is built as a current regulator, regulating current in the loop to whatever
+value represents the process measurement, regardless of slight changes in loop source voltage, wire
+resistance, etc. This rejection of power supply voltage changes means the loop power supply need
+not be regulated, and so in practice it rarely is.
+    This brings us to a common problem in loop-powered 4-20 mA transmitter circuits: maintaining
+sufficient operating voltage at the transmitter terminals. Recall that a loop-powered transmitter

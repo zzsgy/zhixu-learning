@@ -1,0 +1,48 @@
+2690                                CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+32.6.4      Safety Integrity Levels
+A common way of ranking the dependability of a Safety Instrumented Function (SIF) is to use a
+simple numerical scale from one to four, with four being extremely dependable and one being only
+moderately dependable:
+
+                 SIL number           Required Safety              Probability of Failure
+                                      Availability (RSA)            on Demand (PFD)
+                        1                 90% to 99%                     0.1 to 0.01
+                        2                99% to 99.9%                   0.01 to 0.001
+                        3              99.9% to 99.99%                 0.001 to 0.0001
+                        4             99.99% to 99.999%               0.0001 to 0.00001
+
+   The Required Safety Availability (RSA) value is synonymous with dependability: the
+probability47 that a Safety Instrumented Function will perform its duty when faced with a dangerous
+process condition. Conversely, the Probability of Failure on Demand (PFD) is synonymous
+with undependability: the mathematical complement of RSA (PFD = 1 − RSA), expressing the
+probability that the SIF will fail to perform as needed, when needed.
+   Conveniently, the SIL number matches the minimum number of “nines” in the Required Safety
+Availability (RSA) value. For instance, a safety instrumented function with a Probability of Failure
+on Demand (PFD) of 0.00073, will have an RSA value of 99.927%, which equates to a SIL 3 rating.
+
+    It is important to understand what SIL is, and what SIL is not. The SIL rating refers to the
+reliability of a safety function, not to individual components of a system nor to the entire process
+itself. An overpressure protection system on a chemical reactor process with a SIL rating of 2, for
+example, has a Probability of Failure on Demand between 0.01 and 0.001 for the specific shutdown
+function as a whole. This PFD value incorporates failure probabilities of the sensor(s), logic solver,
+final control element(s), and the process piping including the reactor vessel itself plus any relief
+valves and other auxiliary equipment. If there arises a need to improve the PFD of this reactor’s
+overpressure protection, safety engineers have a variety of options at their disposal for doing so. The
+safety instruments themselves might be upgraded, a different redundancy strategy implemented,
+preventive maintenance schedules increased in frequency, or even process equipment changed to
+make an overpressure event less likely.
+    SIL ratings do not apply to an entire process. It is quite possible that the chemical reactor
+mentioned in the previous paragraph with an overpressure protection system SIL rating of 3 might
+have an overtemperature protection system SIL rating of only 2, due to differences in how the two
+different safety systems function.
+    Adding to this confusion is the fact that many instrument manufacturers rate their products as
+approved for use in certain SIL-rated applications. It is easy to misunderstand these claims, thinking
+that a safety instrumented function will be rated at some SIL value simply because instruments rated
+for that SIL value are used to implement it. In reality, the SIL value of any safety function is a
+much more complex determination. It is possible, for instance, to purchase and install a pressure
+transmitter rated for use in SIL 2 applications, and have the safety function as a whole be less than
+ 47 Probability is a quantitative measure of a particular outcome’s likelihood. A probability value of 1, or 100%,
+
+means the outcome in question is certain to happen. A probability value of 0 (0%) means the outcome is impossible.
+A probability value of 0.3 (30%) means it will happen an average of three times out of ten.

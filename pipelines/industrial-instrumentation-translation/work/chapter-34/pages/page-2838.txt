@@ -1,0 +1,76 @@
+34.6. SCIENTIFIC SYSTEM DIAGNOSIS                                                                                                                               2811
+
+    Here we see the same system with green and red lines overlaid showing good data paths and
+failed data paths:
+
+
+                                               Computer
+                                                display
+                                                stations
+                                                                                          802.11g                                 Good
+                                                                                    Wireless Access Point
+                                                        ISDN router                  (WAP)
+           . . . to the world               ISDN network
+               wide web . . .
+                                                                                           IP address 196.244.10.4
+                                                                                           MAC address F1-36-68-20-CD-01
+                                                                                                                                              802.11g
+                                                                                                                                               wireless
+                                                                                                                                               weather
+                                                                                                                                               station
+            Personal computer                     Personal computer                        Personal computer
+                IP address 196.244.10.1               IP address 196.244.10.2                  IP address 196.244.10.3
+            MAC address 5F-41-0E-7C-22-B3         MAC address 5F-41-0E-11-59-C4            MAC address 5E-39-82-7C-92-00
+
+
+
+
+                                    Ethernet                              Ethernet                                 Ethernet
+                               (802.3 10base-T)                        (802.3 10base-T)                         (802.3 10base-T)
+                       TIA/EIA-232                           TIA/EIA-232                               DeviceNet
+                         Modbus                                                                                                     CT
+                                                                                                                                              Circuit breaker
+
+                                                                                                                                                    52
+                           232/485 converter                     HART modem
+                                                                                           Bad                  Protective
+                                                                                                                  relay
+                                                                                                                                         PT
+
+                       TIA/EIA-485
+                         Modbus                                           HART transmitter
+                                                                                                            DeviceNet address 1               Circuit breaker
+                                                                                                                                    CT
+                                                                          HART address 1                                                            52
+                 Programmable                     HART
+                                                                                                                Protective               PT
+                Logic Controller                 multidrop                                                        relay
+                                                                          HART transmitter
+                                                 network                  HART address 2
+                                                                                                            DeviceNet address 2               Circuit breaker
+                                                                                                                                    CT
+                                                                          HART transmitter                                                          52
+                                                                          HART address 3                        Protective               PT
+             Proximity switches,
+                                                                                                                  relay
+              pushbuttons, and
+             other on/off sensors                                HART transmitter
+                                                                 HART address 4                             DeviceNet address 3
+
+
+
+
+    Note how these two paths overlap in the display station, the world-wide-web, and the ISDN
+router. Since data from the weather station is getting through this part of the path just fine, yet
+protective relay data is not, the most likely location of the fault is in a part of the system where
+these two data paths are not common. In other words, it is unlikely that the problem lies within
+the display station, the Internet, or the ISDN router, because all those component are proven to
+work just fine for the weather station data. A more probable location of the fault is in an area of
+the “bad” data path that is not common to the “good” data path. In this particular case, it points
+to a problem from the ISDN router to the DeviceNet network.
+    A good test to do at this point is to try “pinging” the right-most personal computer from one of
+the other two personal computers connected directly to the ISDN router. This would be testing a
+data path from one PC to the other, thereby testing the integrity of the right-most PC and the cable
+connecting it to the ISDN router. If this test is successful, the problem likely lies farther beyond the
+PC (e.g. in the DeviceNet network) ; if this test is unsuccessful, the problem likely lies within that
+PC or within the cabling connecting it to the router.

@@ -1,0 +1,30 @@
+2578                                      CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+of the three. If one of the inputs carries a “bad” status29 , the ISEL block outputs the averaged value
+of the remaining two (good) inputs. Note how this function block also possesses individual “disable”
+inputs, giving external boolean (on/off) signals the ability to disable any one of the transmitter
+inputs to this block. Thus, the ISEL function block may be configured to de-select a particular
+transmitter input based on some programmed condition other than internal diagnostics.
+    If receiving four “good” inputs, the ISEL function block normally outputs the average value of
+the two middle (median) signal values. If one of the four inputs becomes “bad” is disabled, the block
+behaves as a normal three-input median select.
+
+   A general design principle for redundant transmitters is that you never install exactly two
+transmitters to measure the same process variable. Instead, you should install three (minimum). The
+problem with having two transmitters is a lack of information for “voting” if the two transmitters
+happen to disagree. In a three-transmitter system, the function blocks may select the median signal
+value, or average the “best 2 out of 3.” If there are just two transmitters installed, and they do not
+substantially agree with one another, it is anyone’s guess which one should be trusted30 .
+
+
+
+
+   29 In FOUNDATION Fieldbus, each and every signal path not only carries the signal value, but also a “status”
+
+flag declaring it to be “Good,” “Bad,” or “Uncertain.” This status value gets propagated down the entire chain of
+connected function blocks, to alert dependent blocks of a possible signal integrity problem if one were to occur.
+   30 This principle holds true even for systems with no function blocks “voting” between the redundant transmitters.
+
+Perhaps the installation consists of two transmitters with remote indications for a human operator to view. If the two
+displays substantially disagree, which one should the operator trust? A set of three indicators would be much better,
+providing the operator with enough information to make an intelligent decision on which display(s) to trust.

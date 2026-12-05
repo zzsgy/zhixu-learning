@@ -1,0 +1,29 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                        839
+
+(Allen-Bradley) Logix5000 programming, for example, has the “Compute” (CPT) function, which
+allows any typed expression to be computed in a single instruction as opposed to using several
+dedicated math instructions such as “Add,” “Subtract,” etc. General-purpose math instructions
+dramatically shorten the length of a ladder program compared to the use of dedicated math
+instructions for any applications requiring non-trivial calculations.
+    For example, the same Fahrenheit-to-Celsius temperature conversion program implemented in
+Logix5000 programming only requires a single math instruction and no declarations of intermediate
+variables:
+
+
+       Rockwell Logix5000 PLC program
+
+          Always_ON                                                           Always_ON
+
+
+
+
+          Always_ON
+
+
+
+
+          Always_ON
+                                             Compute
+                                             Dest                          OUT_deg_C
+                                                                             58.89
+                                             Expression              (IN_deg_F - 32)/1.8

@@ -1,0 +1,72 @@
+34.7. COMMON DIAGNOSTIC MISTAKES                                                          2815
+
+34.7.3       Fixating on the first hypothesis
+When diagnosing a faulted system, an efficient strategy is to brainstorm multiple hypotheses
+accounting for the symptoms, then devise tests to support or discredit those hypotheses in the
+fewest steps.
+   Let me illustrate by example. Suppose a pump motor is controlled by a PLC, the PLC sending
+a command signal to a variable-frequency motor drive (VFD) to command the motor to start and
+stop:
+
+
+                                                      Touch-screen panel
+                                                            (HMI)
+
+                                         data cable           Pump start
+
+                                                              Pump stop
+
+
+             Processor   Output
+    Power                 0       4
+
+    supply                1
+                          2
+                          3
+                                  5
+                                  6
+                                  7
+
+
+
+                          VDC
+                         OUT0
+                                      control cable
+                         OUT1
+                         OUT2                                                    Motor
+                         OUT3
+
+
+                                                        VFD
+                         OUT4
+     L1                  OUT5
+                         OUT6
+     L2/N
+                         OUT7
+     Gnd                  COM
+                                                                   power cable
+
+
+
+
+                            From
+                          480 VAC     power cable
+                         power source
+
+   If the motor refuses to start when the “Pump start” icon is pressed on the HMI screen, a
+competent troubleshooter will begin to mentally list a range of problems that could prevent the
+motor from starting:
+
+   • Motor faulted
+
+   • VFD lacking power
+
+   • VFD not configured properly to receive signal from PLC
+
+   • PLC output defective, not sending signal to VFD
+
+   • PLC program halted or faulty
+
+   • HMI not sending signal to PLC
+
+   • . . . etc.

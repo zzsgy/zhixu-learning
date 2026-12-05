@@ -1,0 +1,43 @@
+31.8. TECHNIQUES FOR ANALYZING CONTROL STRATEGIES                                                  2597
+
+31.8.2     Determining the design purpose of override controls
+Override control strategies are a source of much confusion for students first learning the concept.
+Perhaps the most fundamental question students find difficult to answer when faced with an override
+strategy is how to determine the intended purpose for that strategy if no explanation is given.
+
+    Take for example this surge tank level/flow control system. While it may be obvious that the
+flow controller is there for the purpose of regulating flow out of the tank, it is not so clear what the
+two level controllers are doing, or what purposes are served by the two selector functions:
+
+
+
+              Feed in
+
+                                                         Surge
+                                                          tank        LG
+
+
+                                   LT
+
+
+                                                                            ATO
+
+
+
+
+           SP = 10%      LIC              LIC             SP = 90%   FT
+
+                                   <                 >
+                                                              RSP
+               50%        LY               LY                        FIC
+
+                      Low-select       High-select
+
+   A good starting point in our analysis is to first determine the proper directions of action for
+each controller. This is wise because the selector functions perform their tasks based on the relative
+values of the controller output signals: controllers become selected or de-selected on the basis of
+their output signals being greater or less than some other signal. Therefore, before we may be
+able to determine the purpose of a selector function, we must know how the loop controller feeding
+that selector function is supposed to react to process conditions. Once we have determined each
+controller’s proper action, we may then interpret each selector’s function in light of what process
+conditions will cause a particular controller to become selected.

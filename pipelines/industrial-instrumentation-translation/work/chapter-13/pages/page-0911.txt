@@ -1,0 +1,42 @@
+884                             CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+    This same “number line” approach may be used to visualize any conversion from one analog scale
+to another. Consider the case of an electronic pressure transmitter calibrated to a pressure range of
+−5 to +25 PSI, having an (obsolete) current signal output range of 10 to 50 mA. The appropriate
+current signal value for an applied pressure of +12 PSI would be represented on the number line as
+such:
+
+
+                                   +12 PSI
+
+        -5 PSI      +2.5 PSI +10 PSI         +17.5 PSI +25 PSI
+
+        10 mA        20 mA       30 mA        40 mA        50 mA
+                                                                           Proportion:
+                   17 PSI length                                       17 PSI   ? mA
+                                                                              =
+                   ? mA length                                         30 PSI 40 mA
+
+                              30 PSI span
+                              40 mA span
+
+    Finding the “length” of this line segment in units of milliamps is as simple as setting up a
+proportion between the length of the line in units of PSI over the total (span) in PSI, to the length
+of the line in units of mA over the total (span) in mA:
+                                            17 PSI     ? mA
+                                                    =
+                                            30 PSI     40 mA
+    Solving for the unknown (?) current by cross-multiplication and division yields a value of 22.67
+mA. Of course, this value of 22.67 mA only tells us the length of the line segment on the number
+line; it does not directly tell us the current signal value. To find that, we must add the “live zero”
+offset of 10 mA, for a final result of 32.67 mA.
+
+                                                +12 PSI
+
+                     -5 PSI     +2.5 PSI +10 PSI          +17.5 PSI +25 PSI
+
+                    10 mA        20 mA        30 mA        40 mA        50 mA
+
+                                                32.67 mA
+    Thus, an applied pressure of +12 PSI to this transmitter should result in a 32.67 mA output
+signal.

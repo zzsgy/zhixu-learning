@@ -1,0 +1,46 @@
+826                                CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   This is the status of the same program after thirty objects have passed by the sensor on the
+conveyor belt. As you can see, the current value of the counter has increased to 30, exceeding the
+preset value and activating the discrete output:
+
+
+             IN_sensor_object
+
+                                                     CU
+                                                         CTU
+             IN_switch_reset                                          OUT_counts_reached
+
+                                                     R            Q
+
+
+                                              25     PV          CV    30 parts_counted
+
+    If all we did not care about maintaining an accurate total count of objects past 25 – but merely
+wished the program to indicate when 25 objects had passed by – we could also use a down counter
+instruction preset to a value of 25, which turns on an output coil when the count reaches zero:
+
+
+             IN_sensor_object
+
+                                                     CU
+                                                         CTD
+             IN_switch_load                                           OUT_counts_reached
+
+                                                     LD           Q
+
+
+
+                                              25     PV          CV     0   parts_counted
+
+
+    Here, a “load” input causes the counter’s current value to equal the preset value (25) when
+activated. With each sensor pulse received, the counter instruction decrements. When it reaches
+zero, the Q output activates.
+
+    A potential problem in either version of this object-counting system is that the PLC cannot
+discriminate between forward and reverse motion on the conveyor belt. If, for instance, the conveyor
+belt were ever reversed in direction, the sensor would continue to count objects that had already
+passed by before (in the forward direction) as those objects retreated on the belt. This would be
+a problem because the system would “think” more objects had passed along the belt (indicating
+greater production) than actually did.

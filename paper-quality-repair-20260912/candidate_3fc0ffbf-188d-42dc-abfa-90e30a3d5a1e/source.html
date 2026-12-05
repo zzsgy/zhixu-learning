@@ -1,0 +1,950 @@
+<article>
+<h2>Sequence to Sequence Learning
+<br>with Neural Networks</h2>
+
+
+Abstract
+    
+<p>Deep Neural Networks (DNNs) are powerful models that have achieved
+excellent performance on difficult learning tasks. Although DNNs work
+well whenever large labeled training sets are available,
+they cannot be used to map sequences to sequences. In this paper, we
+present a general end-to-end approach to sequence learning that makes
+minimal assumptions on the sequence structure. Our method uses a
+multilayered Long Short-Term Memory (LSTM) to map the input sequence
+to a vector of a fixed dimensionality, and then another deep LSTM to
+decode the target sequence from the vector. Our main result is that
+on an English to French translation task from the WMT’14 dataset, the
+translations produced by the LSTM achieve a BLEU score of 34.8 on the
+entire test set, where the LSTM’s BLEU score was penalized on
+out-of-vocabulary words. Additionally, the LSTM did not have
+difficulty on long sentences. For comparison, a phrase-based
+SMT system achieves a BLEU score of 33.3 on the same dataset. When we
+used the LSTM to rerank the 1000 hypotheses produced by the
+aforementioned SMT system, its BLEU score increases to 36.5, which
+is close to the previous best result on this task. The LSTM also learned sensible
+phrase and sentence representations that are sensitive to word order
+and are relatively invariant to the active and the passive voice.
+Finally, we found that reversing the order of the words in all source
+sentences (but not target sentences) improved the LSTM’s performance
+markedly, because doing so introduced many short term dependencies
+between the source and the target sentence which made the optimization
+problem easier.</p>
+  
+
+
+<section>
+<h2>1 Introduction</h2>
+
+<p>Deep Neural Networks (DNNs) are extremely powerful machine learning
+models that achieve excellent performance on difficult problems such
+as speech recognition [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib13">13</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib7">7</a>] and visual object
+recognition [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib19">19</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib6">6</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib21">21</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib20">20</a>]. DNNs are
+powerful because they can perform arbitrary parallel computation for a
+modest number of steps. A surprising example of the power of DNNs is
+their ability to sort \(N\) ​​​​ \(N\)-bit numbers using only 2
+hidden layers of quadratic size [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib27">27</a>]. So, while neural
+networks are related to conventional statistical models, they learn an
+intricate computation. Furthermore, large DNNs can be trained with
+supervised backpropagation whenever the labeled training set has
+enough information to specify the network’s parameters. Thus, if
+there exists a parameter setting of a large DNN that achieves good
+results (for example, because humans can solve the task very rapidly),
+supervised backpropagation will find these parameters and solve the
+problem.</p>
+<p>Despite their flexibility and power, DNNs can only be applied to
+problems whose inputs and targets can be sensibly encoded with vectors
+of fixed dimensionality. It is a significant limitation, since many
+important problems are best expressed with sequences whose lengths are
+not known a-priori. For example, speech recognition and machine
+translation are sequential problems. Likewise, question answering can
+also be seen as mapping a sequence of words representing the question
+to a sequence of words representing the answer. It is therefore clear
+that a domain-independent method that learns to map sequences to
+sequences would be useful.</p>
+<p>Sequences pose a challenge for DNNs because they require that the
+dimensionality of the inputs and outputs is known and fixed.
+In this paper, we show that a straightforward application of the Long
+Short-Term Memory (LSTM) architecture [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib16">16</a>] can solve
+general sequence to sequence problems. The idea is to use one LSTM to
+read the input sequence, one timestep at a time, to obtain large
+fixed-dimensional vector representation, and then to use another LSTM
+to extract the output sequence from that vector
+(fig.&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S1.F1">1</a>). The second LSTM is essentially a
+recurrent neural network language model
+[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib28">28</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib23">23</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib30">30</a>] except
+that it is conditioned on the input sequence. The LSTM’s ability to
+successfully learn on data with long range temporal dependencies makes
+it a natural choice for this application due to the considerable time
+lag between the inputs and their corresponding outputs
+(fig.&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S1.F1">1</a>).</p>
+<p>There have been a number of related attempts to address the general
+sequence to sequence learning problem with neural networks. Our
+approach is closely related to Kalchbrenner and Blunsom [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib18">18</a>] who were
+the first to map the entire input sentence to vector, and is related
+to Cho et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib5">5</a>] although the latter was used only for rescoring hypotheses
+produced by a phrase-based system. Graves
+[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib10">10</a>] introduced a novel differentiable attention mechanism
+that allows neural networks to focus on different parts
+of their input, and an elegant variant of this idea was successfully
+applied to machine translation by Bahdanau et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib2">2</a>]. The Connectionist
+Sequence Classification is another popular technique for mapping sequences
+to sequences with neural networks, but it assumes a monotonic alignment
+between the inputs and the outputs [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib11">11</a>].</p>
+<figure><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/1409.3215v3/Diagram1.png">
+<figcaption>Figure 1: Our model reads an input sentence “ABC” and produces
+“WXYZ” as the output sentence. The model stops making predictions
+after outputting the end-of-sentence token. Note that the LSTM
+reads the input sentence in reverse, because doing so introduces
+many short term dependencies in the data that make the optimization
+problem much easier. </figcaption>
+</figure>
+<p>The main result of this work is the following. On the WMT’14 English
+to French translation task, we obtained a BLEU score of 34.81 by
+directly extracting translations from an ensemble of 5 deep LSTMs
+(with 384M parameters and 8,000 dimensional state each) using a simple left-to-right beam-search
+decoder. This is by far the best result achieved by direct
+translation with large neural networks. For comparison, the BLEU
+score of an SMT baseline on
+this dataset is 33.30 [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib29">29</a>]. The
+34.81 BLEU score was achieved by an LSTM with a vocabulary of 80k
+words, so the score was penalized whenever the reference translation
+contained a word not covered by these 80k. This result shows that a
+relatively unoptimized small-vocabulary neural network architecture which has much room
+for improvement outperforms a phrase-based SMT system.</p>
+<p>Finally, we used the LSTM to rescore the publicly available 1000-best
+lists of the SMT baseline on the same task [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib29">29</a>]. By
+doing so, we obtained a BLEU score of 36.5, which improves the
+baseline by 3.2 BLEU points and is close to the previous best published
+result on this task (which is 37.0 [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib9">9</a>]).</p>
+<p>Surprisingly, the LSTM did not suffer on very long sentences, despite
+the recent experience of other researchers with related architectures
+[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib26">26</a>]. We were able to do well on long sentences because we
+reversed the order of words in the source sentence but not the target
+sentences in the training and test set. By doing so, we introduced
+many short term dependencies that made the optimization problem much
+simpler (see sec.&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S2">2</a> and <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S3.SS3">3.3</a>). As a result, SGD could learn
+LSTMs that had no trouble with long sentences. The simple trick of
+reversing the words in the source sentence is one of the key technical
+contributions of this work.</p>
+<p>A useful property of the LSTM is that it learns to map an input
+sentence of variable length into a fixed-dimensional vector
+representation. Given that translations tend to be paraphrases of the
+source sentences, the translation objective encourages the LSTM to
+find sentence representations that capture their meaning, as sentences
+with similar meanings are close to each other while different
+sentences meanings will be far. A qualitative evaluation supports
+this claim, showing that our model is aware of word order and is
+fairly invariant to the active and passive voice.</p>
+</section>
+<section>
+<h2>2 The model</h2>
+
+
+<p>The Recurrent Neural Network (RNN) [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib31">31</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib28">28</a>]
+is a natural generalization of feedforward neural networks to
+sequences. Given a sequence of inputs \((x_{1},\ldots,x_{T})\), a
+standard RNN computes a sequence of outputs \((y_{1},\ldots,y_{T})\) by
+iterating the following equation:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle h_{t}\)</td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle\mathrm{sigm}\left(W^{\mathrm{hx}}x_{t}+W^{\mathrm{hh}}h_{t-1}\right)\)</td>
+<td></td></tr></tbody>
+<tbody><tr>
+<td></td>
+<td>\(\displaystyle y_{t}\)</td>
+<td>\(\displaystyle=\)</td>
+<td>\(\displaystyle W^{\mathrm{yh}}h_{t}\)</td>
+<td></td></tr></tbody>
+</table>
+<p>The RNN can easily map sequences to sequences whenever the alignment
+between the inputs the outputs is known ahead of time. However, it is
+not clear how to apply an RNN to problems whose input and the output
+sequences have different lengths with complicated and non-monotonic
+relationships.</p>
+
+<p>The simplest strategy for general sequence learning is to map the input
+sequence to a fixed-sized vector using one RNN, and then to map the
+vector to the target sequence with another RNN (this approach has also been
+taken by Cho et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib5">5</a>]). While it could work
+in principle since the RNN is provided with all the relevant
+information, it would be difficult to train the RNNs due to the
+resulting long term dependencies
+(figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S1.F1">1</a>)
+[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib14">14</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib4">4</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib16">16</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib15">15</a>]. However, the Long
+Short-Term Memory (LSTM) [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib16">16</a>] is known to learn
+problems with long range temporal dependencies, so an LSTM may succeed
+in this setting.</p>
+
+<p>The goal of the LSTM is to estimate the conditional probability
+\(p(y_{1},\ldots,y_{T^{\prime}}|x_{1},\ldots,x_{T})\) where \((x_{1},\ldots,x_{T})\) is an
+input sequence and \(y_{1},\ldots,y_{T^{\prime}}\) is its corresponding output
+sequence whose length \(T^{\prime}\) may differ from \(T\). The LSTM computes this
+conditional probability by first obtaining the fixed-dimensional
+representation \(v\) of the input sequence \((x_{1},\ldots,x_{T})\) given by
+the last hidden state of the LSTM, and then computing the probability
+of \(y_{1},\ldots,y_{T^{\prime}}\) with a standard LSTM-LM formulation whose
+initial hidden state is set to the representation \(v\) of
+\(x_{1},\ldots,x_{T}\):</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[p(y_{1},\ldots,y_{T^{\prime}}|x_{1},\ldots,x_{T})=\prod_{t=1}^{T^{\prime}}p(y_{t}|v,y_{1},\ldots,y_{t-1})\]</td>
+<td></td>
+<td rowspan="1">(1)</td></tr></tbody>
+</table>
+<p>In this equation, each \(p(y_{t}|v,y_{1},\ldots,y_{t-1})\) distribution
+is represented with a softmax over all the words in the
+vocabulary. We use the LSTM formulation from Graves [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib10">10</a>].
+Note that we require that each sentence ends with a special
+end-of-sentence symbol “\(&lt;\)EOS\(&gt;\)”, which enables the model to define a
+distribution over sequences of all possible lengths. The overall
+scheme is outlined in figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S1.F1">1</a>, where the
+shown LSTM computes the representation of “A”, “B”, “C”, “\(&lt;\)EOS\(&gt;\)”
+and then uses this representation to compute the probability of “W”,
+“X”, “Y”, “Z”, “\(&lt;\)EOS\(&gt;\)”.</p>
+
+<p>Our actual models differ from the above description in three important
+ways. First, we used two different LSTMs: one for the input sequence
+and another for the output sequence, because doing so increases the
+number model parameters at negligible computational cost and makes it
+natural to train the LSTM on multiple language pairs simultaneously
+[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib18">18</a>]. Second, we found that deep LSTMs significantly
+outperformed shallow LSTMs, so we chose an LSTM with four layers.
+Third, we found it extremely valuable to reverse the order of the
+words of the input sentence. So for example, instead of mapping the
+sentence \(a,b,c\) to the sentence \(\alpha,\beta,\gamma\), the LSTM is
+asked to map \(c,b,a\) to \(\alpha,\beta,\gamma\), where \(\alpha,\beta,\gamma\) is the translation of \(a,b,c\). This way, \(a\) is in close
+proximity to \(\alpha\), \(b\) is fairly close to \(\beta\), and so on, a
+fact that makes it easy for SGD to “establish communication” between
+the input and the output. We found this simple data transformation to
+greatly improve the performance of the LSTM.</p>
+</section>
+<section>
+<h2>3 Experiments</h2>
+
+<p>We applied our method to the WMT’14 English to French MT task in two
+ways. We used it to directly translate the input sentence without
+using a reference SMT system and we it to rescore the n-best lists of
+an SMT baseline. We report the accuracy of these translation methods,
+present sample translations, and visualize the resulting sentence
+representation.</p>
+<section>
+<h3>3.1 Dataset details</h3>
+
+<p>We used the WMT’14 English to French dataset. We trained our models
+on a subset of 12M sentences consisting of 348M French words and 304M
+English words, which is a clean “selected” subset from
+[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib29">29</a>]. We chose this translation task and this specific
+training set subset because of the public availability of a tokenized training and
+test set together with 1000-best lists from the baseline SMT
+[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib29">29</a>].</p>
+<p>As typical neural language models rely on a vector representation for
+each word, we used a fixed vocabulary for both languages. We used
+160,000 of the most frequent words for the source language and 80,000
+of the most frequent words for the target language. Every
+out-of-vocabulary word was replaced with a special “UNK” token.</p>
+</section>
+<section>
+<h3>3.2 Decoding and Rescoring</h3>
+
+
+<p>The core of our experiments involved training a large deep LSTM on
+many sentence pairs. We trained it by maximizing the log
+probability of a correct translation \(T\) given the source sentence
+\(S\), so the training objective is</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[1/|\mathcal{S}|\sum_{(T,S)\in\mathcal{S}}\log p(T|S)\]</td>
+<td></td></tr></tbody>
+</table>
+<p>where \(\mathcal{S}\) is the training set. Once training is complete, we produce
+translations by finding the most likely translation according to
+the LSTM:</p>
+<table>
+
+<tbody><tr>
+<td></td>
+<td>\[\hat{T}=\arg\max_{T}p(T|S)\]</td>
+<td></td>
+<td rowspan="1">(2)</td></tr></tbody>
+</table>
+<p>We search for the most likely translation using a simple left-to-right
+beam search decoder which maintains a small number \(B\) of partial
+hypotheses, where a partial hypothesis is a prefix of some
+translation. At each timestep we extend each partial hypothesis in
+the beam with every possible word in the vocabulary. This greatly
+increases the number of the hypotheses so we discard all but the \(B\)
+most likely hypotheses according to the model’s log probability. As soon
+as the “\(&lt;\)EOS\(&gt;\)” symbol is appended to a hypothesis, it is removed from
+the beam and is added to the set of complete hypotheses. While this
+decoder is approximate, it is simple to implement. Interestingly, our
+system performs well even with a beam size of 1, and a beam of
+size 2 provides most of the benefits of beam search (Table
+<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S3.T1">1</a>).</p>
+
+<p>We also used the LSTM to rescore the 1000-best lists produced by the
+baseline system [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib29">29</a>]. To rescore an n-best list, we
+computed the log probability of every hypothesis with our LSTM and
+took an even average with their score and the LSTM’s score.</p>
+</section>
+<section>
+<h3>3.3 Reversing the Source Sentences</h3>
+
+<p>While the LSTM is capable of solving problems with long term
+dependencies, we discovered that the LSTM learns much better when the
+source sentences are reversed (the target sentences are not reversed). By
+doing so, the LSTM’s test perplexity dropped from 5.8 to 4.7, and the
+test BLEU scores of its decoded translations increased from 25.9 to 30.6.</p>
+<p>While we do not have a complete explanation to this phenomenon, we
+believe that it is caused by the introduction of many short term
+dependencies to the dataset. Normally, when we concatenate a source
+sentence with a target sentence, each word in the source sentence is
+far from its corresponding word in the target sentence. As a result,
+the problem has a large “minimal time lag” [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib17">17</a>]. By reversing the
+words in the source sentence, the average distance between
+corresponding words in the source and target language is unchanged.
+However, the first few words in the source language are now very close to
+the first few words in the target language, so the problem’s minimal
+time lag is greatly reduced. Thus, backpropagation has an easier time
+“establishing communication” between the source sentence and the
+target sentence, which in turn results in substantially improved overall
+performance.</p>
+<p>Initially, we believed that reversing the input sentences would
+only lead to more confident predictions in the early parts of the target
+sentence and to less confident predictions in the later parts.
+However, LSTMs trained on reversed source sentences did much better on
+long sentences than LSTMs trained on the raw source sentences (see
+sec.&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S3.SS7">3.7</a>), which suggests that reversing the
+input sentences results in LSTMs with better memory utilization.</p>
+</section>
+<section>
+<h3>3.4 Training details</h3>
+
+
+<p>We found that the LSTM models are fairly easy to train. We used deep
+LSTMs with 4 layers, with 1000 cells at each layer and 1000
+dimensional word embeddings, with an input vocabulary of 160,000
+and an output vocabulary of 80,000. Thus the deep LSTM uses 8000 real
+numbers to represent a sentence. We found deep LSTMs to
+significantly outperform shallow LSTMs, where each additional layer
+reduced perplexity by nearly 10%, possibly due to their much larger
+hidden state. We used a naive softmax over 80,000 words at each
+output. The resulting LSTM has 384M parameters of which 64M are pure
+recurrent connections (32M for the “encoder” LSTM and 32M for the
+“decoder” LSTM). The complete training details are given below:</p>
+<ul>
+<li>• 
+<p>We initialized all of the LSTM’s parameters with the uniform distribution between
+-0.08 and 0.08</p></li>
+<li>• 
+<p>We used stochastic gradient descent without momentum,
+with a fixed learning rate of 0.7. After 5 epochs, we begun
+halving the learning rate every half epoch. We trained our models for a
+total of 7.5 epochs.</p></li>
+<li>• 
+<p>We used batches of 128 sequences for the gradient and divided it
+the size of the batch (namely, 128).</p></li>
+<li>• 
+<p>Although LSTMs tend to not suffer from the vanishing gradient
+problem, they can have exploding gradients. Thus we enforced a hard
+constraint on the norm of the gradient
+[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib10">10</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib25">25</a>] by scaling it when its norm exceeded
+a threshold. For each training batch, we compute \(s=\left\|g\right\|_{2}\), where \(g\) is the gradient divided by 128. If \(s&gt;5\), we set
+\(g=\frac{5g}{s}\).</p></li>
+<li>• 
+<p>Different sentences have different lengths. Most sentences are
+short (e.g., length 20-30) but some sentences are long (e.g., length
+\(&gt;\) 100), so a minibatch of 128 randomly chosen training sentences
+will have many short sentences and few long sentences, and as a
+result, much of the computation in the minibatch is wasted. To
+address this problem, we made sure that all sentences in a
+minibatch are roughly of the same length, yielding a 2x speedup.</p></li>
+</ul>
+
+</section>
+<section>
+<h3>3.5 Parallelization</h3>
+
+<p>A C++ implementation of deep LSTM with the configuration from the
+previous section on a single GPU processes a speed of approximately
+1,700 words per second. This was too slow for our purposes, so we
+parallelized our model using an 8-GPU machine. Each layer of the LSTM
+was executed on a different GPU and communicated its activations
+to the next GPU / layer as soon as they were computed. Our models
+have 4 layers of LSTMs, each of which resides on a separate GPU. The remaining
+4 GPUs were used to parallelize the softmax, so each GPU was
+responsible for multiplying by a \(1000\times 20000\) matrix. The
+resulting implementation achieved a speed of 6,300 (both English and
+French) words per second with a minibatch size of 128.
+Training took about a ten days with this implementation.</p>
+</section>
+<section>
+<h3>3.6 Experimental Results</h3>
+
+<p>We used the cased BLEU score [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib24">24</a>] to evaluate the quality of our
+translations. We computed our BLEU scores using multi-bleu.pl<sup>1</sup><sup>1</sup>
+                1
+                
+                
+              There several variants of the BLEU score, and each variant is defined with a perl script. 
+on the <em>tokenized</em> predictions and ground truth.
+This way of evaluating the BELU score is consistent with [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib5">5</a>] and [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib2">2</a>], and reproduces
+the 33.3 score of [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib29">29</a>].
+However, if we evaluate the best WMT’14 system [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib9">9</a>]
+(whose predictions can be downloaded from statmt.org\matrix) in this manner, we get
+37.0, which is greater than the 35.8 reported by statmt.org\matrix.</p>
+<p>The results are presented in tables <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S3.T1">1</a> and
+<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S3.T2">2</a>. Our best results are obtained with an
+ensemble of LSTMs that differ in their random initializations and
+in the random order of minibatches. While the decoded translations of the
+LSTM ensemble do not outperform the best WMT’14 system, it is the first time
+that a pure neural translation system outperforms a
+phrase-based SMT baseline on a large scale MT task by a sizeable margin,
+despite its inability to handle out-of-vocabulary words. The LSTM
+is within 0.5 BLEU points of the best WMT’14 result if it is used to rescore the 1000-best
+list of the baseline system.</p>
+<figure>
+
+<figcaption>Table 1: The performance of the LSTM on WMT’14 English to French test
+set (ntst14). Note that an ensemble of 5 LSTMs with a beam of size
+2 is cheaper than of a single LSTM with a beam of size 12. </figcaption>
+</figure>
+<figure>
+
+<figcaption>Table 2: Methods that use neural networks together with an SMT system
+on the WMT’14 English to French test set (ntst14).</figcaption>
+</figure>
+</section>
+<section>
+<h3>3.7 Performance on long sentences</h3>
+
+<p>We were surprised to discover that the LSTM did well on long
+sentences, which is shown quantitatively in figure <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S3.F3">3</a>.
+Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S3.T3">3</a> presents several examples of long sentences and
+their translations.</p>
+<figure>
+
+<figcaption>Table 3: A few examples of long translations produced by the LSTM
+alongside the ground truth translations. The reader can verify that
+the translations are sensible using Google translate. </figcaption>
+</figure>
+</section>
+<section>
+<h3>3.8 Model Analysis</h3>
+
+<figure>
+
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/1409.3215v3/figure2.png"></p><p><img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/1409.3215v3/figure3.png"></p>
+<figcaption>Figure 2: The figure shows a 2-dimensional PCA projection of the
+LSTM hidden states that are obtained after processing the phrases in
+the figures. The phrases are clustered by meaning, which in these
+examples is primarily a function of word order, which would be
+difficult to capture with a bag-of-words model. Notice that both
+clusters have similar internal structure.</figcaption>
+</figure>
+<figure>
+<p>
+<img referrerpolicy="no-referrer" loading="lazy" alt="Refer to caption" src="https://arxiv.org/html/1409.3215v3/good2.png"></p>
+<figcaption>Figure 3: The left plot shows the performance of our system as a
+function of sentence length, where the x-axis corresponds to the
+test sentences sorted by their length and is marked by the actual
+sequence lengths. There is no degradation on sentences with less
+than 35 words, there is only a minor degradation on the longest
+sentences. The right plot shows the LSTM’s performance on sentences
+with progressively more rare words, where the x-axis corresponds to
+the test sentences sorted by their “average word frequency rank”.
+</figcaption>
+</figure>
+<p>One of the attractive features of our model is its ability to turn a
+sequence of words into a vector of fixed dimensionality.
+Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S3.F2">2</a> visualizes some of the learned
+representations. The figure clearly shows that the representations
+are sensitive to the order of words, while being fairly insensitive to
+the replacement of an active voice with a passive voice. The
+two-dimensional projections are obtained using PCA.</p>
+</section>
+</section>
+<section>
+<h2>4 Related work</h2>
+
+<p>There is a large body of work on applications of neural networks to
+machine translation. So far, the simplest and most effective way of
+applying an RNN-Language Model (RNNLM) [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib23">23</a>] or
+a Feedforward Neural Network Language Model (NNLM) [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib3">3</a>] to an
+MT task is by rescoring the n-best lists of a strong MT baseline
+[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib22">22</a>], which reliably improves translation quality.</p>
+<p>More recently, researchers have begun to look into ways of including
+information about the source language into the NNLM. Examples of this
+work include Auli et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib1">1</a>], who combine an NNLM with a
+topic model of the input sentence, which improves rescoring
+performance. Devlin et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib8">8</a>] followed a similar
+approach, but they incorporated their NNLM into the decoder of an MT
+system and used the decoder’s alignment information to provide the
+NNLM with the most useful words in the input sentence. Their approach
+was highly successful and it achieved large improvements over their
+baseline.</p>
+<p>Our work is closely related to Kalchbrenner and Blunsom [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib18">18</a>],
+who were the first to map the input sentence into a vector and then
+back to a sentence, although they map sentences to vectors using
+convolutional neural networks, which lose the ordering of the words.
+Similarly to this work, Cho et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib5">5</a>] used an LSTM-like RNN
+architecture to map sentences into vectors and back, although their
+primary focus was on integrating their neural network into an SMT
+system. Bahdanau et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib2">2</a>] also attempted direct
+translations with a neural network that used an attention mechanism to
+overcome the poor performance on long sentences experienced by Cho et
+al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib5">5</a>] and achieved encouraging results. Likewise,
+Pouget-Abadie et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib26">26</a>] attempted to address the memory
+problem of Cho et al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib5">5</a>] by translating pieces of the source
+sentence in way that produces smooth translations, which is similar to
+a phrase-based approach. We suspect that they could achieve similar
+improvements by simply training their networks on reversed source
+sentences.</p>
+<p>End-to-end training is also the focus of Hermann et
+al.&#160;[<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib12">12</a>], whose model represents the inputs and outputs by
+feedforward networks, and map them to similar points in
+space. However, their approach cannot generate translations directly:
+to get a translation, they need to do a look up for closest vector in
+the pre-computed database of sentences, or to rescore a sentence.</p>
+</section>
+<section>
+<h2>5 Conclusion</h2>
+
+<p>In this work, we showed that a large deep LSTM, that has a limited
+vocabulary and that makes almost no
+assumption about problem structure can outperform a standard SMT-based system whose vocabulary
+is unlimited on a large-scale MT task. The success of our simple
+LSTM-based approach on MT suggests that it should do well on many
+other sequence learning problems, provided they have enough training
+data.</p>
+<p>We were surprised by the extent of the improvement obtained by
+reversing the words in the source sentences. We conclude that it is
+important to find a problem encoding that has the greatest number of
+short term dependencies, as they make the learning problem much
+simpler. In particular, while we were unable to train a standard
+RNN on the non-reversed translation problem (shown in
+fig.&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#S1.F1">1</a>), we believe that a standard RNN
+should be easily trainable when the source sentences are reversed (although we
+did not verify it experimentally).</p>
+<p>We were also surprised by the ability of the LSTM to correctly
+translate very long sentences. We were initially convinced that the
+LSTM would fail on long sentences due to its limited memory, and other
+researchers reported poor performance on long sentences with a model
+similar to ours [<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib5">5</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib2">2</a>, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/1409.3215v3#bib.bib26">26</a>]. And yet,
+LSTMs trained on the reversed dataset had little difficulty translating long
+sentences.</p>
+<p>Most importantly, we demonstrated that a simple, straightforward and a
+relatively unoptimized approach can outperform an SMT system, so
+further work will likely lead to even greater translation accuracies.
+These results suggest that our approach will likely
+do well on other challenging sequence to sequence problems.</p>
+</section>
+<section>
+<h2>6 Acknowledgments</h2>
+
+<p>We thank Samy Bengio, Jeff Dean, Matthieu Devin, Geoffrey Hinton, Nal Kalchbrenner, Thang Luong, Wolfgang
+Macherey, Rajat Monga, Vincent Vanhoucke, Peng Xu, Wojciech Zaremba,
+and the Google Brain team for useful comments and discussions.</p>
+</section>
+<section>
+<h2>References</h2>
+
+<ul>
+      
+<li>[1]
+
+M.&#160;Auli, M.&#160;Galley, C.&#160;Quirk, and G.&#160;Zweig.
+
+
+Joint language and translation modeling with recurrent neural
+networks.
+
+
+In EMNLP, 2013.
+
+</li>
+      
+<li>[2]
+
+D.&#160;Bahdanau, K.&#160;Cho, and Y.&#160;Bengio.
+
+
+Neural machine translation by jointly learning to align and
+translate.
+
+
+arXiv preprint arXiv:1409.0473, 2014.
+
+</li>
+      
+<li>[3]
+
+Y.&#160;Bengio, R.&#160;Ducharme, P.&#160;Vincent, and C.&#160;Jauvin.
+
+
+A neural probabilistic language model.
+
+
+In Journal of Machine Learning Research, pages 1137–1155,
+2003.
+
+</li>
+      
+<li>[4]
+
+Y.&#160;Bengio, P.&#160;Simard, and P.&#160;Frasconi.
+
+
+Learning long-term dependencies with gradient descent is difficult.
+
+
+IEEE Transactions on Neural Networks, 5(2):157–166, 1994.
+
+</li>
+      
+<li>[5]
+
+K.&#160;Cho, B.&#160;Merrienboer, C.&#160;Gulcehre, F.&#160;Bougares, H.&#160;Schwenk, and Y.&#160;Bengio.
+
+
+Learning phrase representations using RNN encoder-decoder for
+statistical machine translation.
+
+
+In Arxiv preprint arXiv:1406.1078, 2014.
+
+</li>
+      
+<li>[6]
+
+D.&#160;Ciresan, U.&#160;Meier, and J.&#160;Schmidhuber.
+
+
+Multi-column deep neural networks for image classification.
+
+
+In CVPR, 2012.
+
+</li>
+      
+<li>[7]
+
+G.&#160;E. Dahl, D.&#160;Yu, L.&#160;Deng, and A.&#160;Acero.
+
+
+Context-dependent pre-trained deep neural networks for large
+vocabulary speech recognition.
+
+
+IEEE Transactions on Audio, Speech, and Language Processing -
+Special Issue on Deep Learning for Speech and Language Processing, 2012.
+
+</li>
+      
+<li>[8]
+
+J.&#160;Devlin, R.&#160;Zbib, Z.&#160;Huang, T.&#160;Lamar, R.&#160;Schwartz, and J.&#160;Makhoul.
+
+
+Fast and robust neural network joint models for statistical machine
+translation.
+
+
+In ACL, 2014.
+
+</li>
+      
+<li>[9]
+
+Nadir Durrani, Barry Haddow, Philipp Koehn, and Kenneth Heafield.
+
+
+Edinburgh’s phrase-based machine translation systems for wmt-14.
+
+
+In WMT, 2014.
+
+</li>
+      
+<li>[10]
+
+A.&#160;Graves.
+
+
+Generating sequences with recurrent neural networks.
+
+
+In Arxiv preprint arXiv:1308.0850, 2013.
+
+</li>
+      
+<li>[11]
+
+A.&#160;Graves, S.&#160;Fernández, F.&#160;Gomez, and J.&#160;Schmidhuber.
+
+
+Connectionist temporal classification: labelling unsegmented sequence
+data with recurrent neural networks.
+
+
+In ICML, 2006.
+
+</li>
+      
+<li>[12]
+
+K.&#160;M. Hermann and P.&#160;Blunsom.
+
+
+Multilingual distributed representations without word alignment.
+
+
+In ICLR, 2014.
+
+</li>
+      
+<li>[13]
+
+G.&#160;Hinton, L.&#160;Deng, D.&#160;Yu, G.&#160;Dahl, A.&#160;Mohamed, N.&#160;Jaitly, A.&#160;Senior,
+V.&#160;Vanhoucke, P.&#160;Nguyen, T.&#160;Sainath, and B.&#160;Kingsbury.
+
+
+Deep neural networks for acoustic modeling in speech recognition.
+
+
+IEEE Signal Processing Magazine, 2012.
+
+</li>
+      
+<li>[14]
+
+S.&#160;Hochreiter.
+
+
+Untersuchungen zu dynamischen neuronalen netzen.
+
+
+Master’s thesis, Institut fur Informatik, Technische
+Universitat, Munchen, 1991.
+
+</li>
+      
+<li>[15]
+
+S.&#160;Hochreiter, Y.&#160;Bengio, P.&#160;Frasconi, and J.&#160;Schmidhuber.
+
+
+Gradient flow in recurrent nets: the difficulty of learning long-term
+dependencies, 2001.
+
+</li>
+      
+<li>[16]
+
+S.&#160;Hochreiter and J.&#160;Schmidhuber.
+
+
+Long short-term memory.
+
+
+Neural Computation, 1997.
+
+</li>
+      
+<li>[17]
+
+S.&#160;Hochreiter and J.&#160;Schmidhuber.
+
+
+LSTM can solve hard long time lag problems.
+
+
+1997.
+
+</li>
+      
+<li>[18]
+
+N.&#160;Kalchbrenner and P.&#160;Blunsom.
+
+
+Recurrent continuous translation models.
+
+
+In EMNLP, 2013.
+
+</li>
+      
+<li>[19]
+
+A.&#160;Krizhevsky, I.&#160;Sutskever, and G.&#160;E. Hinton.
+
+
+ImageNet classification with deep convolutional neural networks.
+
+
+In NIPS, 2012.
+
+</li>
+      
+<li>[20]
+
+Q.V. Le, M.A. Ranzato, R.&#160;Monga, M.&#160;Devin, K.&#160;Chen, G.S. Corrado, J.&#160;Dean, and
+A.Y. Ng.
+
+
+Building high-level features using large scale unsupervised learning.
+
+
+In ICML, 2012.
+
+</li>
+      
+<li>[21]
+
+Y.&#160;LeCun, L.&#160;Bottou, Y.&#160;Bengio, and P.&#160;Haffner.
+
+
+Gradient-based learning applied to document recognition.
+
+
+Proceedings of the IEEE, 1998.
+
+</li>
+      
+<li>[22]
+
+T.&#160;Mikolov.
+
+
+Statistical Language Models based on Neural Networks.
+
+
+PhD thesis, Brno University of Technology, 2012.
+
+</li>
+      
+<li>[23]
+
+T.&#160;Mikolov, M.&#160;Karafiát, L.&#160;Burget, J.&#160;Cernockỳ, and S.&#160;Khudanpur.
+
+
+Recurrent neural network based language model.
+
+
+In INTERSPEECH, pages 1045–1048, 2010.
+
+</li>
+      
+<li>[24]
+
+K.&#160;Papineni, S.&#160;Roukos, T.&#160;Ward, and W.&#160;J. Zhu.
+
+
+BLEU: a method for automatic evaluation of machine translation.
+
+
+In ACL, 2002.
+
+</li>
+      
+<li>[25]
+
+R.&#160;Pascanu, T.&#160;Mikolov, and Y.&#160;Bengio.
+
+
+On the difficulty of training recurrent neural networks.
+
+
+arXiv preprint arXiv:1211.5063, 2012.
+
+</li>
+      
+<li>[26]
+
+J.&#160;Pouget-Abadie, D.&#160;Bahdanau, B.&#160;van Merrienboer, K.&#160;Cho, and Y.&#160;Bengio.
+
+
+Overcoming the curse of sentence length for neural machine
+translation using automatic segmentation.
+
+
+arXiv preprint arXiv:1409.1257, 2014.
+
+</li>
+      
+<li>[27]
+
+A.&#160;Razborov.
+
+
+On small depth threshold circuits.
+
+
+In Proc. 3rd Scandinavian Workshop on Algorithm Theory, 1992.
+
+</li>
+      
+<li>[28]
+
+D.&#160;Rumelhart, G.&#160;E. Hinton, and R.&#160;J. Williams.
+
+
+Learning representations by back-propagating errors.
+
+
+Nature, 323(6088):533–536, 1986.
+
+</li>
+      
+<li>[29]
+
+H.&#160;Schwenk.
+
+
+University le mans.
+
+
+http://www-lium.univ-lemans.fr/~schwenk/cslm_joint_paper/,
+2014.
+
+
+[Online; accessed 03-September-2014].
+
+</li>
+      
+<li>[30]
+
+M.&#160;Sundermeyer, R.&#160;Schluter, and H.&#160;Ney.
+
+
+LSTM neural networks for language modeling.
+
+
+In INTERSPEECH, 2010.
+
+</li>
+      
+<li>[31]
+
+P.&#160;Werbos.
+
+
+Backpropagation through time: what it does and how to do it.
+
+
+Proceedings of IEEE, 1990.
+
+</li>
+    
+</ul>
+</section>
+</article>

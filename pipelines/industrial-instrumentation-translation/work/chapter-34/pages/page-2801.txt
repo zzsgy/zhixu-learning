@@ -1,0 +1,70 @@
+2774                       CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+   Before it is possible to analyze the effects of a transmitter failure, we must first determine what
+the system ought to do in normal operation. Natural questions to ask might include the following:
+    • Where do the instrument signals come from and where do they go to?
+    • What does each instrument signal represent?
+    • What is the direction of action for each controller in the system?
+    With just a basic understanding of ratio control systems, we may answer all of these questions
+by close examination of the P&ID segment, and also annotate those thoughts and conclusions on
+the diagram in order to help us analyze the system’s response. Starting with the first two questions
+of where signals originate and terminate and what each signal represents, we may annotate this with
+arrows and text (shown in red):
+
+
+
+
+                                                           Output   AIC   PV
+                                                                                                             Neutralizer product
+                                                                    28                                          pH signal
+
+
+
+                                                                                            Neutralizer
+
+
+                                               Remote SP                             MW                            Median
+                                                                                                                                      pH
+                                                                                     24"
+                                 Output     FFC Wild flow                                                 AY                    AIT
+                                                                                                          28                    28a
+                                             23
+                                               PV (captive                                                                            pH
+                                                  flow)    FT                                                                   AIT
+                      FV
+                                          Acid flow signal 23                                                                   28b
+                      23
+                            P                                                                                                         pH
+ Nitric acid supply
+                                                            M                                             FOUNDATION Fieldbus   AIT
+ Dwg. 12051                ATO                                                                                                  28c
+                                                                          Lead/Lag
+
+
+                                                                    FY
+                                                                    23
+                                    FE
+                                    24
+ Ammonia /
+ off-gas
+ Dwg. 10927                                                           Ammonia flow signal
+
+                                            FT
+                                            24
+                                                                H
+                                                        FIR
+                                 Ammonia flow signal    24      L
+
+
+
+
+    We know that all transmitters output data, and so all signal arrows should point away from all
+transmitters and toward all controllers. We know that all valves receive data, which means arrows
+must point toward the control valve. The first tag letter of each transmitter (AIT, FT) tells us
+its measurement function: chemical pH and flow, respectively. The fact that FT-23 is mounted on
+the same pipe as FV-23 tells us FT-23 must send controller FFC-23 its process variable (captive
+flow), making the other flow signal (from FT-24) the “wild” flow in this ratio control scheme. AIC-
+28’s task is to control pH exiting the neutralizer, so we know its output signal must call for a
+neutralizing reagent, in this case nitric acid. This tells us the signal between AIC-28 and FFC-23
+must be a cascade output-setpoint link, with AIC-28 as the master controller and FFC-23 as the
+slave controller.

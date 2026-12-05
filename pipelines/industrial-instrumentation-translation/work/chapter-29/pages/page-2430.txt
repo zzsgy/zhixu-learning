@@ -1,0 +1,52 @@
+29.16. NOTE TO STUDENTS                                                                                         2403
+
+29.16         Note to students
+PID control can be a frustrating subject for many students, even those with previous knowledge of
+calculus. At times it can seem like an impossibly abstract concept to master.
+    Thankfully, there is a relatively simple way to make PID control more “real,” and that is hands-on
+experience with a real PID controller. I advise you acquire an electronic single-loop PID controller50
+and set it up with an adjustable DC power supply and milliammeter as such:
+
+                                                         Single-loop
+                                                        PID controller
+
+                                                                                                       mA
+                                                                          PV
+
+                                                                                       V                   A
+                                                                          SP
+                                                                          Out
+                                                                                       V                   A
+                                                                                               OFF
+                                                         A
+                                                          /M
+                Adjustable DC                                                              A         COM
+                 power supply
+
+
+
+                                           wires
+                                                          Input      Output
+
+
+            (Keep between 1 and 5 volts)
+
+    Most electronic controllers input a 1 to 5 VDC signal for the process variable (often with a 250
+ohm resistor connected across the input terminals to generate a 1-5 VDC drop from a 4-20 mA
+current signal, which you will not need here). By adjusting the DC power supply between 1 and 5
+volts DC, you will simulate a transmitter signal to the controller’s input between 0% and 100%.
+    The milliammeter reads current output by the controller, 4 mA representing a 0% output signal
+and 20 mA representing a 100% output signal. With the power supply and milliammeter both
+connected to the appropriate terminals on the controller, you are all set to simulate input conditions
+and watch the controller’s output response.
+    This arrangement does not simulate a process, and so there will be no feedback for you to observe.
+The purpose of this setup is to simply learn how the controller is supposed to respond to different
+PV and SP conditions, so that you may gain an intuitive “feel” for the PID algorithm to supplement
+your theoretical understanding of it. Experimentation with a real process (or even a simulated
+process) comes later (see section 30.6 beginning on page 2493).
+
+  50 Many instrument manufacturers sell simple, single-loop controllers for reasonable prices, comparable to the price
+
+of a college textbook. You need to get one that accepts 1-5 VDC input signals and generates 4-20 mA output signals,
+and has a “manual” mode of operation in addition to automatic – these features are very important! Avoid controllers
+that can only accept thermocouple inputs, and/or only have time-proportioning (PWM) outputs.

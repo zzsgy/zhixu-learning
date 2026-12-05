@@ -1,0 +1,31 @@
+2488                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+   After some experimenting, the values I arrived at were 3 (gain), 10 minutes (integral), and
+0 minutes (derivative). These tuning values represent a proportional action only one-eighth as
+aggressive as the Ziegler-Nichols recommendation, and an integral action fifty times less aggressive
+than the Ziegler-Nichols recommendation. The results of these tuning values in automatic mode are
+shown here:
+
+
+
+
+    You can see on this trend five 10% increasing setpoint value changes, with crisp response every
+time, followed by a single 50% decreasing setpoint step-change. In all cases, the process response
+clearly meets the criteria of rapid attainment of new setpoint values and no overshoot or oscillation.
+    If it was decided that the noise in the output signal was too detrimental for the valve, we
+would have the option of further reducing the gain value and (possibly) compensating for slow offset
+recovery with more aggressive integral action. We could also attempt the insertion of a damping
+constant into either the level transmitter or the controller itself, so long as this added lag did not
+cause oscillation problems in the loop39 . The best solution would be to find a way to isolate the
+level transmitter from noise, so that the process variable signal was much “quieter.” Whether or
+not this is possible depends on the process and on the particular transmitter used.
+
+
+
+
+  39 We would have to be very careful with the addition of damping, since the oscillations could create may not appear
+
+on the trend. Remember that the insertion of damping (low-pass filtering) in the PV signal is essentially an act of
+“lying” to the controller: telling the controller something that differs from the real, measured signal. If our PV trend
+shows us this damped signal and not the “raw” signal from the transmitter, it is possible for the process to oscillate
+and the PV trend to be deceptively stable!

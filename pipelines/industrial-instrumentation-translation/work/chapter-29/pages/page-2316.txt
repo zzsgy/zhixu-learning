@@ -1,0 +1,48 @@
+29.5. PROPORTIONAL-ONLY OFFSET                                                                                  2289
+
+system.
+    Of course, it is the job of the controller to counteract any tendency for the outlet temperature
+to stray from setpoint, but as we shall soon see this cannot be perfectly achieved with proportional
+control alone.
+
+    Let us perform a “thought experiment” to demonstrate this phenomenon of proportional-only
+offset. Imagine the controller has been controlling outlet temperature exactly at setpoint (PV =
+SP), and then suddenly the inlet feed temperature drops and remains colder than before. Recall
+that the equation for a reverse-acting proportional controller is as follows:
+
+                                             m = Kp (SP − PV) + b
+Where,
+  m = Controller output
+  Kp = Proportional gain
+  SP = Setpoint
+  PV = Process variable
+  b = Bias
+
+    The introduction of colder feed fluid to the heat exchanger makes the outlet temperature (PV)
+begin to fall. As the PV falls, the controller calculates a positive error (SP − PV). This positive
+error, when multiplied by the controller’s gain value, drives the output to a greater value. This
+opens up the steam valve, adding more heat to the exchanger.
+    As more heat is added, the rate of temperature drop slows down. The further the PV drops, the
+more the steam valve opens, until enough additional heat is being added to the heat exchanger to
+maintain a constant outlet temperature. However, this new stable PV value will be less than it was
+prior to the introduction of colder feed (i.e. less than the SP). In fact, the controller’s automatic
+action can never return the PV to its original (SP) value so long as the feed remains colder than
+before. The reason for this is that a greater flow of steam is necessary to balance a colder feed coming
+in, and the only way a proportional controller is ever going to automatically drive the steam valve
+to this greater-flow position is if an error develops between PV and SP. Thus, an offset inevitably
+develops between PV and SP due to the load (colder feed).
+    We may prove the inevitability of this offset another way: imagine somehow that the PV did
+actually return to the SP value despite the colder feed fluid (remaining colder). If this happened,
+the steam valve would also return to its former throttling position where it was before the feed
+temperature dropped. However, we know that this former position will not allow enough steam
+through to the exchanger to overcome the colder feed – if it did, the PV never would have decreased
+to begin with! A further-open valve is precisely what we need to stabilize the PV given this colder
+feed, yet the only way the proportional-only controller can achieve this is if the PV actually falls
+below SP.
+    To summarize: the only way a proportional-only controller can automatically generate a new
+output value (m) is if the PV deviates from SP. Therefore, load changes (requiring new output
+values to compensate) force the PV to deviate from SP.
+
+
+would be nothing to compensate for, and therefore no need for an automatic control system at all! In the total absence
+of loads, a manually-set final control element would be enough to hold most process variables at setpoint.

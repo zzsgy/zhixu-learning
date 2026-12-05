@@ -1,0 +1,45 @@
+2658                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+Instrument self-diagnostics
+One of the great advantages of digital electronic technology in industrial instrumentation is the
+inclusion of self-diagnostic ability in field instruments. A “smart” instrument containing its own
+microprocessor may be programmed to detect certain conditions known to indicate sensor failure or
+other problems, then signal the control system that something is wrong. Though self-diagnostics can
+never be perfectly effective in that there will inevitably be cases of undetected faults and even false
+positives (declarations of a fault where none exists), the current state of affairs is considerably better
+than the days of purely analog technology where instruments possessed little or no self-diagnostic
+capability.
+    Digital field instruments have the ability to communicate self-diagnostic error messages to
+their host systems over the same “fieldbus” networks they use to communicate regular process
+data. FOUNDATION Fieldbus instruments in particular have extensive error-reporting capability,
+including a “status” variable associated with every process signal that propagates down through all
+function blocks responsible for control of the process. Detected faults are efficiently communicated
+throughout the information chain in the system when instruments have full digital communication
+ability.
+    “Smart” instruments with self-diagnostic ability but limited to analog (e.g. 4-20 mA DC)
+signaling may also convey error information, just not as readily or as comprehensively as a fully
+digital instrument. The NAMUR recommendations for 4-20 mA signaling (NE-43) provide a means
+to do this:
+
+                    Signal level                            Fault condition
+                  Output ≤ 3.6 mA                     Sensing transducer failed low
+             3.6 mA < Output < 3.8 mA            Sensing transducer failed (detected) low
+             3.8 mA ≤ Output < 4.0 mA                   Measurement under-range
+              21.0 > Output ≥ 20.5 mA                   Measurement over-range
+                  Output ≥ 21.0 mA                    Sensing transducer failed high
+
+   Proper interpretation of these special current ranges, of course, demands a receiver capable of
+accurate current measurement outside the standard 4-20 mA range. Many control systems with
+analog input capability are programmed to recognize the NAMUR error-indicating current levels.
+
+    A challenge for any self-diagnostic system is how to check for faults in the “brain” of the unit
+itself: the microprocessor. If a failure occurs within the microprocessor of a “smart” instrument
+– the very component responsible for performing logic functions related to self-diagnostic testing –
+how would it be able to detect a fault in logic? The question is somewhat philosophical, equivalent
+to determining whether or not a neurologist is able to diagnose his or her own neurological problems.
+    One simple method of detecting gross faults in a microprocessor system is known as a watchdog
+timer. The principle works like this: the microprocessor is programmed to output continuous a low-
+frequency pulse signal, with an external circuit “watching” that pulse signal for any interruptions or
+freezing. If the microprocessor fails in any significant way, the pulse signal will either skip pulses or
+“freeze” in either the high or low state, thus indicating a microprocessor failure to the “watchdog”
+circuit.

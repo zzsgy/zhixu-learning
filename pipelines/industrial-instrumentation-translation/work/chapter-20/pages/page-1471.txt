@@ -1,0 +1,53 @@
+1444                                         CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+   Algebraic manipulation shows us how the measured pressures may be used by the level computer
+(LY) to continuously calculate liquid density (γ):
+
+                            Pbottom − Pmiddle = (Pgas + γh) − [Pgas + γ(h − x)]
+
+
+                             Pbottom − Pmiddle = Pgas + γh − Pgas − γ(h − x)
+
+                              Pbottom − Pmiddle = Pgas + γh − Pgas − γh + γx
+
+
+                                             Pbottom − Pmiddle = γx
+
+                                      Pbottom − Pmiddle
+                                                        =γ
+                                              x
+   Once the computer knows the value of γ, it may calculate the height of liquid in the tank with
+great accuracy based on the pressure measurements taken by the bottom and top transmitters:
+
+                                     Pbottom − Ptop = (Pgas + γh) − Pgas
+
+
+                                              Pbottom − Ptop = γh
+
+                                               Pbottom − Ptop
+                                                              =h
+                                                      γ
+   With all the computing power available in the LY, it is possible to characterize the tank such
+that this height measurement converts to a precise volume measurement11 (V ), which may then be
+converted into a total mass (m) measurement based on the mass density of the liquid (ρ) and the
+acceleration of gravity (g). First, the computer calculates mass density based on the proportionality
+between mass and weight (shown here starting with the equivalence between the two forms of the
+hydrostatic pressure formula):
+
+                                                    ρgh = γh
+
+
+                                                      ρg = γ
+
+                                                            γ
+                                                      ρ=
+                                                            g
+
+
+
+
+  11 The details of this math depend entirely on the shape of the tank. For vertical cylinders – the most common
+
+shape for vented storage tanks – volume and height are related by the simple formula V = πr 2 h where r is the radius
+of the tank’s circular base. Other tank shapes and orientations may require much more sophisticated formulae to
+calculate stored volume from height. See section 26.3 beginning on page 2069, for more details on this subject.

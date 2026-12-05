@@ -1,0 +1,50 @@
+888                                  CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+13.3      Controller output current loops
+The simplest form of 4-20 mA current loop is the type used to represent the output of a process
+controller, sending a command signal to a final control element. Here, the controller supplies both
+the electrical power and signal information to the final control element, which acts as an electrical
+load. To illustrate, consider the example of a controller sending a 4-20 mA signal to an I/P (current-
+to-pressure) signal converter, which then pneumatically drives a control valve:
+
+
+               Controller
+
+                            PV
+                                                                                         Control valve
+                            SP
+                                                         20 PSI
+                            Out                        instrument
+                                                        air supply
+           A                                                                     air tubing
+            /M                                       air tubing
+                                                                   I
+                                                                       /P
+           Dependent
+            current         Output    2-wire cable
+            source
+
+                                                       Acts as an electrical load
+       Acts as an electrical source
+                                                       Transducer
+                                               (Current-to-Pressure converter)
+
+
+    This particular controller has two digital displays, one for process variable (PV) and one for
+setpoint (SP), with a bargraph for displaying the output value (Out). One pushbutton provides
+the operator with a way to switch between Automatic and Manual modes (A/M), while two other
+pushbuttons provide means to decrement and increment either the setpoint value (in Automatic
+mode) or the Output value (in Manual mode).
+    Inside the controller, a dependent current source provides the 4-20 mA DC current signal to the
+I/P transducer. Like all current sources, its purpose is to maintain current in the “loop” circuit
+regardless of circuit resistance or any external voltage sources. Unlike a constant current source, a
+“dependent” current source (represented by a diamond shape instead of a circle shape) varies its
+current value according to some external stimulus. In this case, either the mathematical function
+of the controller (Automatic mode) or the arbitrary action of the human operator (Manual mode)
+tells the current source how much DC current it should maintain in the circuit.
+    For example, if the operator happened to switch the controller into Manual mode and set the
+output value at 50%, the proper amount of DC current for this signal percentage would be 12 mA
+(exactly half-way between 4 mA and 20 mA). If everything is working properly, the current in the
+“loop” circuit to the I/P transducer should remain exactly at 12 mA regardless of slight changes
+in wire resistance, I/P coil resistance, or anything else: the current source inside the controller will
+“fight” as hard as it has to in order to maintain this set amount of current. This current, as it flows

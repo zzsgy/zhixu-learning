@@ -1,0 +1,35 @@
+2550                                     CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+31.6.2     Lag time compensation
+Process time delays characterized by pure transport delay (dead time) are less common in industry
+than other forms of time delays, most notably lag times 22 . A simple “lag” time is the characteristic
+exhibited by a low-pass RC filter circuit, where a step-change in input voltage results in an output
+voltage asymptotically rising to the new voltage value over time:
+
+                                   Low-pass RC filter
+                                    ("Lag" function)
+
+                                        R
+                Vin                                                                           Vout
+
+                                                        C            Rload
+
+
+
+    The time constant (τ ) of such a system – be it an RC circuit or some other physical process –
+is the time required for the output to move 63.2% of the way to its final value (1 − e−1 ). For an
+RC circuit such as the one shown, τ = RC (assuming Rload >> R so the load resistance will have
+negligible effect on timing).
+    Lag times differ fundamentally from dead times. With a dead time, the effect is simply time-
+delayed by a finite amount from the cause, like an echo. With a lag time, the effect begins at the
+exact same time as the cause, but does not follow the same rapid change over time as the cause.
+Like dead times in a feedforward system, it is quite possible (and in fact usually the case) for loads
+and final control variables to have differing lag times regarding their respective effects on the process
+variable. This presents another form of the same problem we saw in the two-conveyor water pre-
+treatment system, where an attempt at feedforward control was not completely successful because
+the corrective feedforward action did not occur with the same amount of time delay as the load.
+
+
+
+
+ 22 For a more detailed discussion of lag times and their meaning, see section 30.1.5 beginning on page 2433.

@@ -1,0 +1,1917 @@
+=== SOURCE_PDF_PAGE 2438 ===
+Chapter 30
+
+
+
+Process dynamics and PID
+
+controller tuning
+
+
+
+To tune a feedback control system means to adjust parameters in the controller to achieve robust
+
+control over the process. “Robust” in this context is usually defined as stability of the process
+
+variable despite changes in load, fast response to changes in setpoint, minimal oscillation following
+
+either type of change, and minimal offset (error between setpoint and process variable) over time.
+
+    “Robust control” is far easier to define than it is to achieve. With PID (Proportional-Integral-
+
+Derivative) control being the most common feedback control algorithm used in industry, it is
+
+important for all instrumentation practitioners to understand how to tune these controllers effectively
+
+and with a minimum investment of time.
+
+
+
+    Different types of processes, having different dynamic (time-dependent) behaviors, require
+
+different levels of proportional, integral, and derivative control action to achieve stability and robust
+
+response. It is therefore imperative for anyone seeking to tune a PID controller to understand
+
+the dynamic nature of the process being controlled. For this reason, the chapter begins with
+
+an exploration of common process characteristics before introducing techniques useful in choosing
+
+practical P, I, and D tuning parameter values.
+
+
+
+
+
+
+
+
+
+                                                  2411
+
+=== SOURCE_PDF_PAGE 2439 ===
+2412                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.1        Process characteristics
+
+Perhaps the most important rule of controller tuning is to know the process before attempting to
+
+adjust the controller’s tuning. Unless you adequately understand the nature of the process you
+
+intend to control, you will have little hope in actually controlling it well. This section of the book
+
+is dedicated to an investigation of different process characteristics and how to identify each.
+
+    Quantitative PID tuning methods (see section 30.3 beginning on page 2461) attempt to map the
+
+characteristics of a process so good PID parameters may be chosen for the controller. The goal of
+
+this section is for you to understand various process types by observation and qualitative analysis
+
+so you may comprehend why different tuning parameters are necessary for each type, rather than
+
+mindlessly following a step-by-step PID tuning procedure.
+
+
+
+    The three major classifications of process response are self-regulating, integrating, and runaway.
+
+Each of these process types is defined by its response to a step-change in the manipulated variable
+
+(e.g. control valve position or state of some other final control element). A “self-regulating” process
+
+responds to a step-change in the final control element’s status by settling to a new, stable value. An
+
+“integrating” process responds by ramping either up or down at a rate proportional to the magnitude
+
+of the final control element’s step-change. Finally, a “runaway” process responds by ramping either
+
+up or down at a rate that increases over time, headed toward complete instability without some
+
+form of corrective action from the controller.
+
+    Self-regulating, integrating, and runaway processes have very different control needs. PID tuning
+
+parameters that may work well to control a self-regulating process, for example, will not work well
+
+to control an integrating or runaway process, no matter how similar any of the other characteristics
+
+of the processes may be1 . By first identifying the characteristics of a process, we may draw some
+
+general conclusions about the P, I, and D setting values necessary to control it well.
+
+
+
+    Perhaps the best method for testing a process to determine its natural characteristics is to place
+
+the controller in manual mode and introduce a step-change to the controller output signal. It is
+
+critically important that the loop controller be in manual mode whenever process characteristics are
+
+being explored. If the controller is left in the automatic mode, the response seen from the process
+
+to a setpoint or load change will be partly due to the natural characteristics of the process itself
+
+and partly due to the corrective action of the controller. The controller’s corrective action thus
+
+interferes with our goal of exploring process characteristics. By placing the controller in “manual”
+
+mode, we turn off its corrective action, effectively removing its influence by breaking the feedback
+
+loop between process and controller, controller and process. In manual mode, the response we see
+
+from the process to an output (manipulated variable) or load change is purely a function of the
+
+natural process dynamics, which is precisely what we wish to discern.
+
+    A test of process characteristics with the loop controller in manual mode is often referred to as
+
+an open-loop test, because the feedback loop has been “opened” and is no longer a complete loop.
+
+Open-loop tests are the fundamental diagnostic technique applied in the following subsections.
+
+    1 To illustrate, self-regulating processes require significant integral action from a controller in order to avoid large
+
+
+
+offsets between PV and SP, with minimal proportional action and no derivative action. Integrating processes, in
+
+contrast, may be successfully controlled primarily on proportional action, with minimal integral action to eliminate
+
+offset. Runaway processes absolutely require derivative action for dynamic stability, but derivative action alone is
+
+not enough: some integral action will be necessary to eliminate offset. Even if knowledge of a process’s dominant
+
+characteristic does not give enough information for us to quantify P, I, or D values, it will tell us which tuning constant
+
+will be most important for achieving stability.
+
+=== SOURCE_PDF_PAGE 2440 ===
+30.1. PROCESS CHARACTERISTICS                                                                       2413
+
+
+
+30.1.1     Self-regulating processes
+
+If a liquid flow-control valve is opened in a step-change fashion, flow through the pipe tends to
+
+self-stabilize at a new rate very quickly. The following illustration shows a typical liquid flow-control
+
+installation, with a process trend showing the flow response following a manual-mode (also known
+
+as “open-loop”) step-change in valve position:
+
+
+
+
+
+                                                            PV        SP
+
+                                                                           FIC
+
+
+
+
+
+                                                   I
+
+                                                       /P
+
+
+
+                            FT                                   FY
+
+
+
+
+
+                                                                                    FV
+
+                        H        L
+
+
+
+
+
+
+
+
+
+                                        Flow
+
+
+
+
+
+
+
+              100
+
+              95
+
+              90
+
+              85
+
+              80
+
+              75
+
+              70
+
+              65            PV        Process variable self-stabilizes at a new value
+
+              60
+
+              55
+
+          %   50
+
+              45
+
+              40
+
+              35    Output           Step-change
+
+              30
+
+              25
+
+              20
+
+              15
+
+              10
+
+               5
+
+               0
+
+
+
+                                                        Time
+
+
+
+   The defining characteristic of a self-regulating process is its inherent ability to settle at a new
+
+=== SOURCE_PDF_PAGE 2441 ===
+2414                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+process variable value without any corrective action on the part of the controller. In other words, a
+
+self-regulating process will exhibit a unique process variable value for each possible output (valve)
+
+value. The inherently fast response of a liquid flow control process makes its self-regulating nature
+
+obvious: the self-stabilization of flow generally takes place within a matter of seconds following
+
+the valve’s motion. Many other processes besides liquid flow are self-regulating as well, but their
+
+slow response times require patience on the part of the observer to tell that the process will indeed
+
+self-stabilize following a step-change in valve position.
+
+    A corollary to the principle of self-regulation is that a unique output value will be required to
+
+achieve a new process variable value. For example, to achieve a greater flow rate, the control valve
+
+must be opened further and held at that further-open position for as long as the greater flow rate is
+
+desired. This presents a fundamental problem for a proportional-only controller. Recall the formula
+
+for a proportional-only controller, defining the output value (m) by the error (e) between process
+
+variable and setpoint multiplied by the gain (Kp ) and added to the bias (b):
+
+
+
+                                             m = Kp e + b
+
+
+
+Where,
+
+  m = Controller output
+
+  e = Error (difference between PV and SP)
+
+  Kp = Proportional gain
+
+  b = Bias
+
+
+
+    Suppose we find the controller in a situation where there is no error (PV = SP), and the flow
+
+rate is holding steady at some value. If we then increase the setpoint value (calling for a greater
+
+flow rate), the error will increase, driving the valve further open. As the control valve opens further,
+
+flow rate naturally increases to match. This increase in process variable drives the error back toward
+
+zero, which in turn causes the controller to decrease its output value back toward where it was before
+
+the setpoint change. However, the error can never go all the way back to zero because if it did, the
+
+valve would return to its former position, and that would cause the flow rate to self-regulate back
+
+to its original value before the setpoint change was made. What happens instead is that the control
+
+valve begins to close as flow rate increases, and eventually the process finds some equilibrium point
+
+where the flow rate is steady at some value less than the setpoint, creating just enough error to drive
+
+the valve open just enough to maintain that new flow rate. Unfortunately, due to the need for an
+
+error to exist, this new flow rate will fall shy of our setpoint. We call this error proportional-only
+
+offset, or droop, and it is an inevitable consequence of a proportional-only controller attempting to
+
+control a self-regulating process.
+
+    For any fixed bias value, there will be only one setpoint value that is perfectly achievable for a
+
+proportional-only controller in a self-regulating process. Any other setpoint value will result in some
+
+degree of offset in a self-regulating process. If dynamic stability is more important than absolute
+
+accuracy (zero offset) in a self-regulating process, a proportional-only controller may suffice. A great
+
+many self-regulating processes in industry have been and still are controlled by proportional-only
+
+controllers, despite some inevitable degree of offset between PV and SP.
+
+    The amount of offset experienced by a proportional-only controller in a self-regulating process
+
+may be minimized by increasing the controller’s gain. If it were possible to increase the gain of a
+
+proportional-only controller to infinity, it would be able to achieve any setpoint desired with zero
+
+offset! However, there is a practical limit to the extent we may increase the gain value, and that
+
+=== SOURCE_PDF_PAGE 2442 ===
+30.1. PROCESS CHARACTERISTICS                                                                                          2415
+
+
+
+limit is oscillation. If a controller is configured with too much gain, the process variable will begin
+
+to oscillate over time, never stabilizing at any value at all, which of course is highly undesirable for
+
+any automatic control system. Even if the gain is not great enough to cause sustained oscillations,
+
+excessive values of gain will still cause problems by causing the process variable to oscillate with
+
+decreasing amplitude for a period of time following a sudden change in either setpoint or load.
+
+Determining the optimum gain value for a proportional-only controller in a self-regulating process
+
+is, therefore, a matter of compromise between excessive offset and excessive oscillation.
+
+
+
+    Recall that the purpose of integral (or “reset”) control action was the elimination of offset.
+
+Integral action works by ramping the output of the controller at a rate determined by the magnitude
+
+of the offset: the greater the difference between PV and SP for an integral controller, the faster that
+
+controller’s output will ramp over time. In fact, the output will stabilize at some value only if the
+
+error is diminished to zero (PV = SP). In this way, integral action works tirelessly to eliminate offset.
+
+    It stands to reason then that a self-regulating process absolutely requires some amount of integral
+
+action in the controller in order to achieve zero offset for all possible setpoint values. The more
+
+aggressive (faster) a controller’s integral action, the sooner offset will be eliminated. Just how much
+
+integral action a self-regulating process can tolerate depends on the magnitudes of any time lags
+
+in the system. The faster a process’s natural response is to a manual step-change in controller
+
+output, the better it will respond to aggressive integral controller action once the controller is placed
+
+in automatic mode. Aggressive integral control action in a slow process, however, will result in
+
+oscillation due to integral wind-up2 .
+
+    It is not uncommon to find self-regulating processes being controlled by integral-only controllers.
+
+An “integral-only” process controller is an instrument lacking proportional or derivative control
+
+modes. Liquid flow control is a nearly ideal candidate process for integral-only control action, due
+
+to its self-regulating and fast-responding nature.
+
+
+
+Summary:
+
+
+
+    • Self-regulating processes are characterized by their natural ability to stabilize at a new process
+
+      variable value following changes in the control element value or load(s).
+
+
+
+    • Self-regulating processes absolutely require integral controller action to eliminate offset between
+
+      process variable and setpoint, because only integral action is able to create a different controller
+
+      output value once the error returns to zero.
+
+
+
+    • Faster integral controller action results in quicker elimination of offset.
+
+
+
+    • The amount of integral controller action tolerable in a self-regulating process depends on the
+
+      degree of time lag in the system. Too much integral action will result in oscillation, just like
+
+      too much proportional control action.
+
+
+
+
+
+   2 Recall that wind-up is what happens when integral action “demands” more from a process than the process can
+
+
+
+deliver. If integral action is too aggressive for a process (i.e. fast integral controller action in a process with slow time
+
+lags), the output will ramp too quickly, causing the process variable to overshoot setpoint which then causes integral
+
+action to wind the other direction. As with proportional action, too much integral action will cause a self-regulating
+
+process to oscillate.
+
+=== SOURCE_PDF_PAGE 2443 ===
+2416                                 CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.1.2        Integrating processes
+
+A good example of an integrating process is liquid level control, where either the flow rate of liquid
+
+into or out of a vessel is constant and the other flow rate varies. If a control valve is opened in
+
+a step-change fashion, liquid level in the vessel ramps at a rate proportional to the difference in
+
+flow rates in and out of the vessel. The following illustration shows a typical liquid level-control
+
+installation, with a process trend showing the level response to a step-change in valve position (with
+
+the controller in manual mode, for an “open-loop” test):
+
+
+
+
+
+
+
+         Flow
+
+
+
+
+
+                       I
+
+                           /P
+
+
+
+                                LY
+
+
+
+                                                        LV
+
+
+
+
+
+                                                                   LT
+
+
+
+    PV       SP
+
+                   LIC                                                                              Constant draw
+
+                                                               L        H
+
+
+
+
+
+
+
+
+
+              100
+
+                  95
+
+                  90
+
+                  85
+
+                  80
+
+                  75
+
+                  70
+
+                  65                     PV             Process variable ramps at a constant rate
+
+                  60
+
+                  55
+
+         %        50
+
+                  45
+
+                  40
+
+                  35            Output    Step-change
+
+                  30
+
+                  25
+
+                  20
+
+                  15
+
+                  10
+
+                  5
+
+                  0
+
+
+
+                                                        Time
+
+
+
+   It is critically important to realize that this ramping action of the process variable over time is a
+
+=== SOURCE_PDF_PAGE 2444 ===
+30.1. PROCESS CHARACTERISTICS                                                                         2417
+
+
+
+characteristic of the process itself, not the controller. When liquid flow rates in and out of a vessel are
+
+mis-matched, the liquid level within that vessel will change at a rate proportional to the difference
+
+in flow rates. The trend shown here reveals a fundamental characteristic of the process, not the
+
+controller (this should be obvious once it is realized that the step-change in output is something
+
+that would only ever happen with the controller in manual mode).
+
+    Mathematically, we may express the integrating nature of this process using calculus notation.
+
+First, we may express the rate of change of volume in the tank over time ( dV     dt ) in terms of the flow
+
+rates in and out of the vessel:
+
+                                           dV
+
+                                                = Qin − Qout
+
+                                            dt
+
+   For example, if the flow rate of liquid going into the vessel was 450 gallons per minute, and the
+
+constant flow rate drawn out of the vessel was 380 gallons per minute, the volume of liquid contained
+
+within the vessel would increase over time at a rate equal to 70 gallons per minute: the difference
+
+between the in-flow and the out-flow rates.
+
+   Another way to express this mathematical relationship between flow rates and liquid volume in
+
+the vessel is to use the calculus function of integration:
+
+                                              Z T
+
+                                       ∆V =         (Qin − Qout ) dt
+
+                                                0
+
+    The amountR of liquid volume accumulated in the vessel (∆V ) between time 0 and time T is equal
+
+to the sum ( ) of the products (multiplication) of difference in flow rates in and out of the vessel
+
+(Qin − Qout ) during infinitesimal increments of time (dt).
+
+    In the given scenario of a liquid level control system where the out-going flow is held constant,
+
+this means the level will be stable only at one in-coming flow rate (where Qin = Qout ). At any other
+
+controlled flow rate, the level will either be increasing over time or decreasing over time.
+
+    This process characteristic perfectly matches the characteristic of a proportional-only controller,
+
+where there is one unique output value when the error is zero (PV = SP). We may illustrate this
+
+by performing a “thought experiment” on the liquid level-control process shown earlier having a
+
+constant draw out the bottom of the vessel. Imagine this process controlled by a proportional-only
+
+controller in automatic mode, with the bias value (b) of the controller set to the exact value needed
+
+by the control valve to make in-coming flow exactly equal to the constant out-going flow (draw).
+
+This means that when the process variable is precisely equal to setpoint (PV = SP), the in-flow
+
+will match the out-flow and therefore the liquid level will hold constant. If now an operator were to
+
+increase the setpoint value (with the controller in automatic mode), it will cause the valve to open
+
+further, adding liquid at a faster rate to the vessel. The naturally integrating nature of the process
+
+will result in an increasing liquid level. As level increases, the amount of error in the controller
+
+decreases, causing the valve to approach its original (bias) position. When the level reaches the
+
+new setpoint, proportional-only action will return the controller output to its original (bias) value,
+
+thus returning the in-flow control valve to its original position. This return to the bias position
+
+makes in-flow once again equal to out-flow, and so the level remains constant at the new setpoint
+
+with absolutely no offset (“droop”) even though the controller only exhibits proportional action.
+
+Proportional-only offset exists in a self-regulating process because a new valve position is needed to
+
+achieve any new setpoint value. Proportional-only offset does not occur on setpoint changes in an
+
+integrating process because only one valve position is needed to hold the process variable constant
+
+at any setpoint value.
+
+=== SOURCE_PDF_PAGE 2445 ===
+2418                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+    The more aggressive the controller’s proportional action, the sooner the integrating process will
+
+reach new setpoints. Just how much proportional action (gain) an integrating process can tolerate
+
+depends on the magnitudes of any time lags in the system as well as the magnitude of noise in
+
+the process variable signal. Any process system with time lags will oscillate if the controller has
+
+sufficient gain. Noise is a problem because proportional action directly reproduces process variable
+
+noise on the output signal: too much gain, and just a little bit of PV noise translates into a control
+
+valve whose stem position constantly jumps around.
+
+    Purely integrating processes do not require integral control action to eliminate offset as is the
+
+case with self-regulating processes, following a setpoint change. The natural integrating action of
+
+the process eliminates offset that would otherwise arise from setpoint changes. More than that, the
+
+presence of any integral action in the controller will actually force the process variable to overshoot
+
+setpoint following a setpoint change in a purely integrating process! Imagine a controller with
+
+integral action responding to a step-change in setpoint for the liquid level control process shown
+
+earlier. As soon as an error develops, the integral action will begin “winding up” the output value,
+
+forcing the valve to open more than proportional action alone would demand. By the time the
+
+liquid level reaches the new setpoint, the valve will have reached a position greater than where it
+
+originally was before the setpoint change3 , which means the liquid level will not stop rising when it
+
+reaches setpoint, but in fact will overshoot setpoint. Only after the liquid level has spent sufficient
+
+time above setpoint will the integral action of the controller “wind” back down to its previous level,
+
+allowing the liquid level to finally achieve the new setpoint.
+
+    This is not to say that integral control action is completely unnecessary in integrating processes
+
+– far from it. If the integrating process is subject to load changes, only integral action can return the
+
+PV back to the SP value (eliminate offset). Consider, in our level control example, if the out-going
+
+flow rate were to change. Now, a new valve position will be required to achieve stable (unchanging)
+
+level in the vessel. A proportional-only controller is able to generate a new valve position only if an
+
+error develops between PV and SP. Without at least some degree of integral action configured in
+
+the controller, that error will persist indefinitely. Or consider if the liquid supply pressure upstream
+
+of the control valve were to change, resulting in a different rate of incoming flow for the same valve
+
+stem position as before. Once again, the controller would have to generate a different output value
+
+to compensate for this process change and stabilize liquid level, and the only way a proportional-only
+
+controller could do that is to let the process variable drift a bit from setpoint (the definition of an
+
+error or offset).
+
+
+
+    The example of an integrating process used here is just one of many possible processes where
+
+we are dealing with either a mass balance or an energy balance problem. “Mass balance” is the
+
+accounting of all mass into and out of a process. Since the Law of Mass Conservation states the
+
+impossibility of mass creation or destruction, all mass into and out of a process must be accounted
+
+for. If the mass flow rate into a process does not equal the mass flow rate out of a process, the process
+
+must be either gaining or losing an internal store of mass. The same may be said for energy: all
+
+energy flowing into and out of a process must be accounted for, since the Law of Energy Conservation
+
+    3 In a proportional-only controller, the output is a function of error (PV − SP) and bias. When PV = SP, bias
+
+
+
+alone determines the output value (valve position). However, in a controller with integral action, the zero-offset output
+
+value is determined by how long and how far the PV has previously strayed from SP. In other words, there is no
+
+fixed bias value anymore. Thus, the output of a controller with integral action will not return to its previous value
+
+once the new SP is reached. In a purely integrating process, this means the PV will not reach stability at the new
+
+setpoint, but will continue to rise until all the “winding up” of integral action is un-done.
+
+=== SOURCE_PDF_PAGE 2446 ===
+30.1. PROCESS CHARACTERISTICS                                                                                                             2419
+
+
+
+states the impossibility of energy creation or destruction. If the energy flow rate (input power) into
+
+a process does not equal the energy flow rate (output power) out of a process, the process must be
+
+either gaining or losing an internal store of energy.
+
+
+
+
+
+                    Mass balance                                                       Energy balance
+
+
+
+   Mass in                   Process                     Mass out    Energy in                   Process                    Energy out
+
+
+
+      Process variable (e.g. pressure, level) will remain constant     Process variable (e.g. temperature, speed) will remain constant
+
+      if and only if incoming mass = outgoing mass                     if and only if incoming energy = outgoing energy
+
+      If Mass in ≠ Mass out, process variable (pressure, level)        If Energy in ≠ Energy out, process variable (temperature, speed)
+
+      will change over time                                            will change over time
+
+
+
+
+
+
+
+   Common examples of integrating processes include the following:
+
+
+
+   • Liquid level control – mass balance – when the flow of liquid either into or out of a vessel is
+
+     manipulated, and the other flows in or out of the vessel are constant
+
+   • Gas pressure control – mass balance – when the flow of gas either into or out of a vessel is
+
+     manipulated, and the other flows in or out of the vessel are constant
+
+
+
+   • Storage bin level control – mass balance – when the conveyor feed rate into the bin is
+
+     manipulated, and the draw from the bin is constant
+
+
+
+   • Temperature control – energy balance – when the flow of heat into or out of a process is
+
+     manipulated, and all other heat flows are constant
+
+
+
+   • Speed control – energy balance – when the force (linear) or torque (angular) applied to a mass
+
+     is manipulated, and all other loads are constant in force or torque
+
+
+
+   In a self-regulating process, the control element (valve) exerts control over both the in-flow and
+
+the out-flow of either mass or energy. In the previous subsection, where liquid flow control was the
+
+process example, the mass balance consisted of liquid flow into the valve and liquid flow out of the
+
+valve. Since the piping was essentially a “series” path for an incompressible fluid, where input flow
+
+must equal output flow at any given time, mass in and mass out were guaranteed to be in a state of
+
+balance, with one valve controlling both. This is why a change in valve position resulted in an almost
+
+immediate change and re-stabilization of flow rate: the valve exerts immediate control over both the
+
+incoming and the outgoing flow rates, with both in perfect balance. Therefore, nothing “integrates”
+
+over time in a liquid flow control process because there can never be an imbalance between in-flow
+
+and out-flow.
+
+   In an integrating process, the control element (valve) exerts control over either the in-flow or the
+
+out-flow of mass or energy, but never both. Thus, changing valve position in an integrating process
+
+causes an imbalance of mass flow and/or energy flow, resulting in the process variable ramping over
+
+time as either mass or energy accumulates in (or depletes from) the process.
+
+=== SOURCE_PDF_PAGE 2447 ===
+2420                                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+    Our “simple” example of an integrating (level-control) process becomes a bit more complicated
+
+if the outgoing flow depends on level, as is the case with a gravity-drained vessel where the outgoing
+
+flow is a function of liquid level in the vessel rather than being fixed at a constant rate as it was in
+
+the previous example:
+
+
+
+
+
+
+
+            Flow
+
+
+
+
+
+                          I
+
+                              /P
+
+
+
+                                   LY
+
+
+
+                                                            LV
+
+
+
+
+
+                                                                        LT
+
+
+
+       PV       SP
+
+                                                                                                   Out-flow determined
+
+                      LIC                                                                          by liquid level in vessel
+
+
+
+                                                                    L        H
+
+
+
+
+
+
+
+
+
+                 100
+
+                     95
+
+                     90
+
+                     85
+
+                     80
+
+                     75
+
+                     70
+
+                     65                     PV        Process variable ramps, then settles at a new value
+
+                     60
+
+                     55
+
+            %        50
+
+                     45
+
+                     40
+
+                     35            Output    Step-change
+
+                     30
+
+                     25
+
+                     20
+
+                     15
+
+                     10
+
+                     5
+
+                     0
+
+
+
+                                                           Time
+
+
+
+   If we subject the control valve to a manual step-change increase, the flow rate of liquid into the
+
+vessel immediately increases. This causes an imbalance of incoming and outgoing flow, resulting in
+
+the liquid level rising over time. As level rises, however, increasing hydrostatic pressure across the
+
+=== SOURCE_PDF_PAGE 2448 ===
+30.1. PROCESS CHARACTERISTICS                                                                       2421
+
+
+
+manual valve at the vessel outlet causes the outgoing flow rate to increase. This causes the mass
+
+imbalance rate to be less than it was before, resulting in a decreased integration rate (rate of level
+
+rise). Thus, the liquid level still rises, but at a slower and slower rate as time goes on. Eventually,
+
+the liquid level will become high enough that the pressure across the manual valve forces a flow rate
+
+out of the vessel equal to the flow rate into the vessel. At this point, with matched flow rates, the
+
+liquid level stabilizes with no corrective action from the controller (remember, the step-change in
+
+output was made in manual mode!). Note the final result of letting the outgoing flow be a function
+
+of liquid level: what used to be an integrating process has now become a self-regulating process, albeit
+
+one with a substantial lag time.
+
+    Many processes ideally categorized as integrating actually behave in this manner. Although the
+
+manipulated variable may control the flow rate into or out of a process, the other flow rates often
+
+change with the process variable. Returning to our list of integrating process examples, we see how
+
+a PV-variable load in each case can make the process self-regulate:
+
+
+
+   • Liquid level control – mass balance – if the in-flow naturally decreases as liquid level rises
+
+     and/or the out-flow naturally increases as liquid level rises, the vessel’s liquid level will tend
+
+     to self-regulate instead of integrate
+
+
+
+   • Gas pressure control – mass balance – if in-flow naturally decreases as pressure rises and/or
+
+     the out-flow naturally increases as pressure rises, the vessel’s pressure will tend to self-regulate
+
+     instead of integrate
+
+
+
+   • Storage bin level control – mass balance – if the draw from the bin increases with bin level
+
+     (greater weight pushing material out at a faster rate), the bin’s level will tend to self-regulate
+
+     instead of integrate
+
+
+
+   • Temperature control – energy balance – if the process naturally loses heat at a faster rate as
+
+     temperature increases and/or the process naturally takes in less heat as temperature rises, the
+
+     temperature will tend to self-regulate instead of integrate
+
+
+
+   • Speed control – energy balance – if drag forces on the object increase with speed (as they
+
+     usually do for any fast-moving object), the speed will tend to self-regulate instead of integrate
+
+
+
+    We may generalize all these examples of integrating processes turned self-regulating by noting
+
+the one aspect common to all of them: some natural form of negative feedback exists internally to
+
+bring the system back into equilibrium. In the mass-balance examples, the physics of the process
+
+ensure a new balance point will eventually be reached because the in-flow(s) and/or out-flow(s)
+
+naturally change in ways that oppose any change in the process variable. In the energy-balance
+
+examples, the laws of physics again conspire to ensure a new equilibrium because the energy gains
+
+and/or losses naturally change in ways that oppose any change in the process variable. The presence
+
+of a control system is, of course, the ultimate example of negative feedback working to stabilize the
+
+process variable. However, the control system may not be the only form of negative feedback at
+
+work in a process. All self-regulating processes are that way because they intrinsically possess some
+
+degree of negative feedback acting as a sort of natural, proportional-only control system.
+
+=== SOURCE_PDF_PAGE 2449 ===
+2422                 CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+    This one detail completely alters the fundamental characteristic of a process from integrating to
+
+self-regulating, and therefore changes the necessary controller parameters. Self-regulation guarantees
+
+at least some integral controller action is necessary to attain new setpoint values. A purely
+
+integrating process, by contrast, requires no integral controller action at all to achieve new setpoints,
+
+and in fact is guaranteed to suffer overshoot following setpoint changes if the controller is programmed
+
+with any integral action at all! Both types of processes, however, need some amount of integral action
+
+in the controller in order to recover from load changes.
+
+
+
+Summary:
+
+
+
+   • Integrating processes are characterized by a ramping of the process variable in response to a
+
+     step-change in the control element value or load(s).
+
+
+
+   • This integration occurs as a result of either mass flow imbalance or energy flow imbalance in
+
+     and out of the process.
+
+
+
+   • Integrating processes are ideally controllable with proportional controller action alone.
+
+
+
+   • Integral controller action guarantees setpoint overshoot in a purely integrating process.
+
+
+
+   • Some integral controller action will be required in integrating processes to compensate for load
+
+     changes.
+
+
+
+   • The amount of proportional controller action tolerable in an integrating process depends on
+
+     the degree of time lag and process noise in the system. Too much proportional action will
+
+     result in oscillation (time lags) and/or erratic control element motion (noise).
+
+
+
+   • An integrating process will become self-regulating if sufficient negative feedback is naturally
+
+     introduced. This usually takes the form of loads varying with the process variable.
+
+=== SOURCE_PDF_PAGE 2450 ===
+30.1. PROCESS CHARACTERISTICS                                                                   2423
+
+
+
+30.1.3     Runaway processes
+
+A classic “textbook” example of a runaway process is an inverted pendulum: a vertical stick balanced
+
+on its end by moving the bottom side-to-side. Inverted pendula are typically constructed in a
+
+laboratory environment by fixing a stick to a cart by a pivot, then equipping the cart with wheels
+
+and a reversible motor to give it lateral control ability. A sensor (usually a potentiometer) detects
+
+the stick’s angle from vertical, reporting that angle to the controller as the process variable. The
+
+cart’s motor is the final control element:
+
+
+
+
+
+
+
+
+
+                                                       Pendulum
+
+
+
+
+
+
+
+
+
+                                                            Pivot
+
+
+
+
+
+
+
+                                                Cart
+
+
+
+
+
+   The defining characteristic of a runaway process is its tendency to accelerate away from a
+
+condition of stability with no corrective action applied. Viewed on a process trend, a runaway
+
+process tends to respond as follows to an open-loop step-change:
+
+
+
+               100
+
+               95
+
+               90
+
+               85
+
+               80
+
+                                   Process variable accelerates in one direction
+
+               75
+
+               70
+
+               65
+
+               60             PV
+
+               55
+
+           %   50
+
+               45
+
+               40
+
+               35    Output      Step-change
+
+               30
+
+               25
+
+               20
+
+               15
+
+               10
+
+                5
+
+                0
+
+
+
+                                                 Time
+
+   A synonym for “runaway” is negative self-regulation or negative lag, because the process variable
+
+curve over time for a runaway process resembles the mathematical inverse of a self-regulating curve
+
+=== SOURCE_PDF_PAGE 2451 ===
+2424                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+with a lag time: it races away from the horizontal, while a self-regulating process variable draws
+
+closer and closer to the horizontal over time.
+
+    The “SegwayT M ” personal transport device is a practical example of an inverted pendulum,
+
+with wheel motion controlled by a computer attempting to maintain the body of the vehicle in a
+
+vertical position. As the human rider leans forward, it causes the controller to spin the wheels with
+
+just the right amount of acceleration to maintain balance. There are many examples of runaway
+
+processes in motion-control applications, especially automated controls for vertical-flight vehicles
+
+such as helicopters and vectored-thrust aircraft such as the Harrier military fighter jet.
+
+    Some chemical reaction processes are runaway as well, especially exothermic (heat-releasing)
+
+reactions. Most chemical reactions increase in rate as temperature rises, and so exothermic reactions
+
+tend to accelerate with time (either becoming hotter or becoming colder) unless checked by some
+
+external influence. This poses a significant challenge to process control, as many exothermic reactions
+
+used to manufacture products must be temperature-controlled to ensure efficient production of the
+
+desired product. Off-temperature chemical reactions may not “favor” production of the desired
+
+products, producing unwanted byproducts and/or failing to efficiently consume the reactants.
+
+Furthermore, safety concerns usually surround exothermic chemical reactions, as no one wants their
+
+process to melt down or explode.
+
+    What makes a runaway process behave as it does is internal positive feedback. In the case
+
+of the inverted pendulum, gravity works to pull an off-center pendulum even farther off center,
+
+accelerating it until it falls down completely. In the case of exothermic chemical reactions, the direct
+
+relationship between temperature and reaction rate forms a positive feedback loop: the hotter the
+
+reaction, the faster it proceeds, releasing even more heat, making it even hotter. It should be noted
+
+that endothermic chemical reactions (absorbing heat rather than releasing heat) tend to be self-
+
+regulating for the exact same reason exothermic reactions tend to be runaway: reaction rate usually
+
+has a positive correlation with reaction temperature.
+
+    It is easy to demonstrate for yourself how challenging a runaway process can be to control.
+
+Simply try to balance a long stick vertically in the palm of your hand. You will find that the only
+
+way to maintain stability is to react swiftly to any changes in the stick’s angle – essentially applying
+
+a healthy dose of derivative control action to counteract any motion from vertical.
+
+    Fortunately, runaway processes are less common in the process industries. I say “fortunately”
+
+because these processes are notoriously difficult to control and usually pose more danger than
+
+inherently self-regulating processes. Many runaway processes are also nonlinear, making their
+
+behavior less intuitive to human operators.
+
+=== SOURCE_PDF_PAGE 2452 ===
+30.1. PROCESS CHARACTERISTICS                                                                                        2425
+
+
+
+     Just as integrating processes may be forced to self-regulate by the addition of (natural) negative
+
+feedback, intrinsically runaway processes may also be forced to self-regulate given the presence of
+
+sufficient natural negative feedback. An interesting example of this is a pressurized water nuclear
+
+fission reactor.
+
+     Nuclear fission is a process by which the nuclei of specific types of atoms (most notably uranium-
+
+235 and plutonium-239) undergo spontaneous disintegration upon the absorption of an extra neutron,
+
+with the release of significant thermal energy and additional neutrons. A quantity of fissile material
+
+such as 235 U or 239 Pu is subjected to a source of neutron particle radiation, which initiates the
+
+fission process, releasing massive quantities of heat which may then be used to boil water into steam
+
+and drive steam turbine engines to generate electricity. The “chain reaction” of neutrons splitting
+
+fissile atoms, which then eject more neutrons to split more fissile atoms, is inherently exponential
+
+in nature. The more atoms split, the more neutrons are released, which then proceed to split even
+
+more atoms. The rate at which neutron activity within a fission reactor grows or decays over time
+
+is determined by the multiplication factor 4 , and this factor is easily controlled by the insertion of
+
+neutron-absorbing control rods into the reactor core.
+
+     Thus, a fission chain-reaction naturally behaves as an inverted pendulum. If the multiplication
+
+factor is greater than 1, the reaction grows exponentially. If the multiplication factor is less than 1,
+
+the reaction dies exponentially. In the case of a nuclear weapon, the desired multiplication factor
+
+is as large as physically possible to ensure explosive reaction growth. In the case of an operating
+
+nuclear power plant, the desired multiplication factor is exactly 1 to ensure stable power generation.
+
+
+
+
+
+
+
+
+
+   4 When a nucleus of uranium or plutonium undergoes fission (“splits”), it releases more neutrons capable of splitting
+
+
+
+additional uranium or plutonium nuclei. The ratio of new nuclei “split” versus old nuclei “split” is the multiplication
+
+factor. If this factor has a value of one (1), the chain reaction will sustain at a constant power level, with each new
+
+generation of atoms “split” equal to the number of atoms “split” in the previous generation. If this multiplication
+
+factor exceeds unity, the rate of fission will increase over time. If the factor is less than one, the rate of fission will
+
+decrease over time. Like an inverted pendulum, the chain reaction has a tendency to “fall” toward infinite activity or
+
+toward no activity, depending on the value of its multiplication factor.
+
+=== SOURCE_PDF_PAGE 2453 ===
+2426                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+    A simplified diagram of a pressurized-water reactor (PWR) is shown here:
+
+
+
+
+
+             Control rods
+
+
+
+
+
+
+
+
+
+                                      Cooling water
+
+                                        out (hot)
+
+
+
+                                                                                             Steam to
+
+                                                                                             turbines
+
+
+
+                                    Reactor
+
+                                    pressure               Steam
+
+                                     vessel               Generator
+
+
+
+
+
+                                                                                              Water from
+
+                                                                                              condensers
+
+                 Core
+
+               (contains
+
+              fuel pellets)           Cooling water
+
+                                        in (cold)
+
+
+
+
+
+    Water under high pressure (too high of pressure to boil) circulates through the reactor vessel,
+
+carrying heat away from the nuclear core, then transferring the heat energy to a heat exchanger
+
+(“steam generator”) where a second water loop is allowed to boil into steam and drive turbine
+
+engines to spin electrical generators. Control rods inserted into the core by linear actuators adjust
+
+the multiplication factor of the reactor.
+
+    If the multiplication factor of a fission reactor were solely controlled by the positions of these
+
+control rods, it would be a classic “runaway” process, with the reactor’s power level tending to
+
+increase toward infinity or decrease toward zero if the rods were at any position other than one
+
+yielding a multiplication factor of precisely unity (1). This would make nuclear reactors extremely
+
+difficult (if not impossible) to safely control. Fortunately, there are ways to engineer negative
+
+feedback directly into the design of the reactor core so that neutron activity naturally self-stabilizes
+
+without active control rod action. In water-cooled reactors, the water itself achieves this goal.
+
+Pressurized water plays a dual role in a fission reactor: it not only transfers heat out of the
+
+reactor core and into a boiler to produce steam, but it also offsets the multiplication factor inversely
+
+proportional to temperature. As the reactor core heats up, the water’s density changes, affecting
+
+the probability5 of neutrons being captured by fissile nuclei. This is called a negative temperature
+
+   5 The mechanism by which this occurs varies with the reactor design, and is too detailed to warrant a full explanation
+
+
+
+here. In pressurized light-water reactors – the dominant design in the United States of America – this action occurs
+
+=== SOURCE_PDF_PAGE 2454 ===
+30.1. PROCESS CHARACTERISTICS                                                                                      2427
+
+
+
+coefficient for the reactor, and it forces the otherwise runaway process of nuclear fission to become
+
+self-regulating.
+
+     With this self-regulating characteristic in effect, control rod position essentially determines the
+
+reactor’s steady-state temperature. The further the control rods are withdrawn from the core, the
+
+hotter the core will run. The cooling water’s natural negative temperature coefficient prevents the
+
+fission reaction from “running away” either to destruction or to shutdown.
+
+     Some nuclear fission reactor designs are capable of “runaway” behavior, though. The ill-fated
+
+reactor at Chernobyl (Ukraine, Russia) was of a design where its power output could “run away”
+
+under certain operating conditions, and that is exactly what happened on April 26, 1986. The
+
+Chernobyl reactor used solid graphite blocks as the main neutron-moderating substance, and as such
+
+its cooling water did not provide enough natural negative feedback to overcome the intrinsically
+
+runaway characteristic of nuclear fission. This was especially true at low power levels where the
+
+reactor was being tested on the day of the accident. A combination of poor management decisions,
+
+unusual operating conditions, and unstable design characteristics led to the reactor’s destruction
+
+with massive amounts of radiation released into the surrounding environment. It stands at the time
+
+of this writing as the world’s worst nuclear accident6 .
+
+
+
+Summary:
+
+
+
+    • Runaway processes are characterized by an exponential ramping of the process variable in
+
+      response to a step-change in the control element value or load(s).
+
+
+
+    • This “runaway” occurs as a result of some form of positive feedback happening inside the
+
+      process.
+
+
+
+    • Runaway processes cannot be controlled with proportional or integral controller action alone,
+
+      and always requires derivative action for stability.
+
+
+
+    • Some integral controller action will be required in runaway processes to compensate for load
+
+      changes.
+
+
+
+    • A runaway process will become self-regulating if sufficient negative feedback is naturally
+
+      introduced, as is the case with water-moderated fission reactors.
+
+
+
+
+
+
+
+
+
+due to the water’s ability to moderate (slow down) the velocity of neutrons. Slow neutrons have a greater probability
+
+of being “captured” by fissile nuclei than fast neutrons, and so the water’s moderating ability will have a direct
+
+effect on the reactor core’s multiplication factor. As a light-water reactor core increases temperature, the water
+
+becomes less dense and therefore less effective at moderating (slowing down) fast neutrons emitted by “splitting”
+
+nuclei. These fast(er) neutrons then “miss” the nuclei of atoms they would have otherwise split, effectively reducing
+
+the reactor’s multiplication factor without any need for regulatory control rod motion. The reactor’s power level
+
+therefore self-stabilizes as it warms, rather than “running away” to dangerously high levels, and may thus be classified
+
+as a self-regulating process.
+
+    6 Discounting, of course, the intentional discharge of nuclear weapons, whose sole design purpose is to self-destruct
+
+
+
+in a “runaway” chain reaction.
+
+=== SOURCE_PDF_PAGE 2455 ===
+2428                  CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.1.4      Steady-state process gain
+
+When we speak of a controller’s gain, we refer to the aggressiveness of its proportional control action:
+
+the ratio of output change to input change. However, we may go a step further and characterize
+
+each component within the feedback loop as having its own gain (a ratio of output change to input
+
+change):
+
+
+
+
+
+                                                     ∆ Out
+
+                                            Gain = ∆ In
+
+                                       In                    Out
+
+                                             Controller
+
+
+
+
+
+
+
+                         Out                                                 In
+
+
+
+                       Measuring                                   Final control
+
+       Gain = ∆∆Out
+
+                In      device                                        device     Gain = ∆∆Out
+
+                                                                                          In
+
+                          In                                                 Out
+
+
+
+
+
+                               Out                                      In
+
+
+
+
+
+                                            The Process
+
+
+
+
+
+
+
+
+
+                                             Gain = ∆∆Out
+
+                                                      In
+
+
+
+
+
+    The gains intrinsic to the measuring device (transmitter), final control device (e.g. control
+
+valve), and the process itself are all important in helping to determine the necessary controller gain
+
+to achieve robust control. The greater the combined gain of transmitter, process, and valve, the
+
+less gain is needed from the controller. The less combined gain of transmitter, process, and valve,
+
+the more gain will be needed from the controller. This should make some intuitive sense: the more
+
+“responsive” a process appears to be, the less aggressive the controller needs to be in order to achieve
+
+stable control (and vice-versa).
+
+    These combined gains may be empirically determined by means of a simple test performed with
+
+the controller in manual mode, also known as an “open-loop” test. By placing the controller in
+
+manual mode (and thus disabling its automatic correction of process changes) and adjusting the
+
+output signal by some fixed amount, the resulting change in process variable may be measured and
+
+compared. If the process is self-regulating, a definite ratio of PV change to controller output change
+
+may be determined.
+
+=== SOURCE_PDF_PAGE 2456 ===
+30.1. PROCESS CHARACTERISTICS                                                                                        2429
+
+
+
+   For instance, examine this process trend graph showing a manual “step-change” and process
+
+variable response:
+
+
+
+                  100
+
+                   95
+
+                   90
+
+                   85
+
+                   80
+
+                   75
+
+                   70
+
+                   65
+
+                   60
+
+                   55
+
+             %     50            PV
+
+                   45
+
+                   40
+
+                   35
+
+                   30
+
+                   25        Output
+
+                   20
+
+                   15
+
+                   10
+
+                   5
+
+                   0
+
+
+
+                                                         Time
+
+    Here, the output step-change is 10% of scale, while the resulting process variable step-change is
+
+about 7.5%. Thus, the “gain” of the process7 (together with transmitter and final control element)
+
+is approximately 0.75, or 75% (Gain = 7.5%10% ). Incidentally, it is irrelevant that the PV steps down
+
+in response to the controller output stepping up. All this means is the process is reverse-responding,
+
+which necessitates direct action on the part of the controller in order to achieve negative feedback.
+
+When we calculate gains, we usually ignore directions (mathematical signs) and speak in terms of
+
+absolute values.
+
+    We commonly refer to this gain as the steady-state gain of the process, because the determination
+
+of gain is made after the PV settles to its self-regulating value.
+
+
+
+    Since from the controller’s perspective the individual gains of transmitter, final control element,
+
+and physical process meld into one over-all gain value, the process may be made to appear more or
+
+less responsive (more or less steady-state gain) just by altering the gain of the transmitter and/or
+
+the gain of the final control element.
+
+    Consider, for example, if we were to reduce the span of the transmitter in this process. Suppose
+
+this was a flow control process, with the flow transmitter having a calibrated range of 0 to 200 liters
+
+per minute (LPM). If a technician were to re-range the transmitter to a new range of 0 to 150 LPM,
+
+what effect would this have on the apparent process gain?
+
+
+
+
+
+   7 The general definition of gain is the ratio of output change over input change ( ∆Out ). Here, you may have noticed
+
+                                                                                       ∆In
+
+we calculate process gain by dividing the process variable change (7.5%) by the controller output change (10%). If
+
+this seems “inverted” to you because we placed the output change value in the denominator of the fraction instead of
+
+the numerator, you need to keep in mind the perspective of our gain measurement. We are not calculating the gain
+
+of the controller, but rather the gain of the process. Since the output of the controller is the “input” to the process, it
+
+is entirely appropriate to refer to the 10% manual step-change as the change of input when calculating process gain.
+
+=== SOURCE_PDF_PAGE 2457 ===
+2430                 CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   To definitively answer this question, we must re-visit the process trend graph for the old calibrated
+
+range:
+
+
+
+               100
+
+                95
+
+                90
+
+                85
+
+                80
+
+                75
+
+                70                7.5% of 200 LPM span = 15 LPM
+
+                65
+
+                60
+
+                55
+
+           %    50          PV
+
+                45
+
+                40
+
+                35
+
+                30
+
+                25       Output
+
+                20
+
+                15
+
+                10
+
+                5
+
+                0
+
+
+
+                                                Time
+
+
+
+   We see here that the 7.5% PV step-change equates to a change of 15 LPM given the flow
+
+transmitter’s span of 200 LPM. However, if a technician re-ranges the flow transmitter to have just
+
+three-quarters that amount of span (150 LPM), the exact same amount of output step-change will
+
+appear to have a more dramatic effect on flow, even though the physical response of the process has
+
+the same as it was before:
+
+
+
+               100
+
+                95
+
+                90                10% of 150 LPM = 15 LPM
+
+                85
+
+                80
+
+                75
+
+                70
+
+                65
+
+                            PV
+
+                60
+
+                55
+
+           %    50
+
+                45
+
+                40
+
+                35
+
+                30
+
+                25       Output
+
+                20
+
+                15
+
+                10
+
+                5
+
+                0
+
+
+
+                                                Time

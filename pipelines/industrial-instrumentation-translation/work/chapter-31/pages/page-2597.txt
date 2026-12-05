@@ -1,0 +1,51 @@
+2570                                   CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+31.7.1     Limit controls
+A common application for select and limit functions is in cascade control strategies, where the output
+of one controller becomes the setpoint for another. It is entirely possible for the primary (master)
+controller to call for a setpoint that is unreasonable or unsafe for the secondary (slave) to attain.
+If this possibility exists, it is wise to place a limit function between the two controllers to limit the
+cascaded setpoint signal.
+    In the following example, a cascade control system regulates the temperature of molten metal
+in a furnace, the output of the master (metal temperature) controller becoming the setpoint of the
+slave (air temperature) controller. A high limit function limits the maximum value this cascaded
+setpoint can attain, thereby protecting the refractory brick of the furnace from being exposed to
+excessive air temperatures:
+
+          (Master)
+                     PV
+    LSP      TIC
+
+
+                                       PV
+
+                                     TIC (Slave)
+
+
+                                                                              Exhaust stack
+                          TY                                   Blower
+                                SP
+                            o
+                      1800 F           Output
+
+                                         Valve
+                                                 Air flow
+
+
+                                                      Refractory brick                        TT
+
+                          Burner
+
+
+
+
+                                                Molten metal                                  TT
+               Fuel gas
+                 inlet
+    It should be noted that although the different functions are drawn as separate bubbles in the
+P&ID, it is possible for multiple functions to exist within one physical control device. In this example,
+it is possible to find a controller able to perform the functions of both PID control blocks (master
+and slave) and the high limit function as well. It is also possible to use a distributed technology such
+as FOUNDATION Fieldbus to place all control functions inside field instruments, so only three field
+instruments exist in the loop: the air temperature transmitter, the metal temperature transmitter,
+and the control valve (with a Fieldbus positioner).

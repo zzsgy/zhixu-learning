@@ -1,0 +1,25 @@
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                          785
+
+    Here, each output channel terminal is designated with a letter/number code beginning with the
+letter “Y”. Several “common” terminals labeled with “C” codes service clusters of output channels.
+In this particular case, each “common” terminal is common only to four output channels. With
+sixteen total output channels on this PLC, this means there are four different “common” terminals.
+While this may seem somewhat strange (why not just have one “common” terminal for all sixteen
+output channels?), it more readily permits different DC power supplies to service different sets of
+output channels.
+
+   Electrical polarity is not an issue with AC discrete I/O, since the polarity of AC reverses
+periodically anyway. However, there is still the matter of whether the “common” terminal on
+a discrete PLC module will connect to the neutral (grounded) or hot (ungrounded) AC power
+conductor.
+   The next photograph shows a discrete AC output module for an Allen-Bradley SLC 500 PLC,
+using TRIACs as power switching devices rather than transistors as is customary with DC discrete
+output modules:
+
+
+
+
+   This particular eight-channel module provides two sets of TRIACs for switching power to AC
+loads, each set of four TRIACs receiving AC power from a “hot” terminal (VAC 1 or VAC 2), the
+other side of the load device being connected to the “neutral” (grounded) conductor of the AC power
+source.

@@ -1,0 +1,46 @@
+13.3. CONTROLLER OUTPUT CURRENT LOOPS                                                                889
+
+through the wire coil of the I/P transducer mechanism, creates a magnetic field inside the I/P to
+actuate the pneumatic mechanism and produce a 9 PSI pressure signal output to the control valve
+(9 PSI being exactly half-way between 3 PSI and 15 PSI in the 3-15 PSI signal standard range).
+This should move the control valve to the half-way position.
+    The details of the controller’s internal current source are not terribly important. Usually, it takes
+the form of an operational amplifier circuit driven by the voltage output of a DAC (Digital-to-Analog
+Converter). The DAC converts a binary number (either from the controller’s automatic calculations,
+or from the human operator’s manual setting) into a small DC voltage, which then commands the
+opamp circuit to regulate output current at a proportional value.
+
+    The scenario is much the same if we replace the I/P and control valve with a variable-speed
+motor drive. From the controller’s perspective, the only difference it sees is a resistive load instead
+of an inductive load. The input resistance of the motor drive circuit converts the 4-20 mA signal
+into an analog voltage signal (typically 1-5 V, but not always). This voltage signal then commands
+the motor drive circuitry, telling it to modulate the power going to the electric motor in order to
+drive it at the desired speed:
+
+
+        Controller
+
+                     PV
+
+                                                  To source of
+                     SP                        3-phase AC power
+                     Out
+
+    A
+      /M
+                                                                                      DC motor
+                                                  Input     Output
+    Dependent
+     current         Output     2-wire cable              Motor
+     source                                               drive
+
+ Acts as an electrical source                  Acts as an electrical load
+
+
+
+    Here, the variable-speed motor drive is a high-power electronic circuit that takes 3-phase AC
+power in and converts it to DC power at a variable voltage (that voltage level controlled by the
+4-20 mA signal from the controller output). Another style of motor “drive” is one that takes in AC
+power and outputs 3-phase AC power at variable voltage and frequency to power an AC induction
+motor. This latter style is usually called a variable frequency drive or VFD, but it looks the same
+to the controller output: a fixed resistive load accepting the 4-20 mA output signal.

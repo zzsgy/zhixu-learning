@@ -1,0 +1,51 @@
+2346                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+    Combining all these analog functions together into one circuit, and adding a few extra features
+such as direct/reverse action selection, bias adjustment, and manual control with a null voltmeter to
+facilitate bumpless mode transfer, gives us this complete analog electronic proportional controller:
+
+
+                                                      -V
+                                                                     −                          +V   Manual output adjust
+                                                     R1    Bias
+                                                                     +
+                                                                                           R5                   Manual
+                                                                                                                         Output
+                       +
+                                   10 kΩ   10 kΩ                                                                 Auto
+
+                       −                              error
+                                                                                                         Null
+                                           −               R2
+                                                                                   10 kΩ
+                                           +                        Kp
+                       −           10 kΩ    10 kΩ               −              10 kΩ                 10 kΩ
+                       +                                        +                                    Summer
+                                                                    Proportional (gain)              −
+Reverse       Direct
+
+                                                                                                     +
+                       +V
+
+                            Setpoint
+                             adjust
+  PV signal
+    input
+
+
+
+
+29.12.2        Derivative and integral control actions
+Differentiating and integrating live voltage signals with respect to time is quite simple using
+operational amplifier circuits. Instead of using all resistors in the negative feedback network, we may
+implement these calculus functions by using a combination of capacitors and resistors, exploiting
+the capacitor’s natural derivative relationship between voltage and current:
+                                                           dV
+                                                    I=C
+                                                           dt
+Where,
+  I = Current through the capacitor (amperes)
+  C = Capacitance of capacitor (farads)
+  V = Voltage across the capacitor (volts)
+  dV
+   dt = Rate-of-change of voltage across the capacitor (volts per second)

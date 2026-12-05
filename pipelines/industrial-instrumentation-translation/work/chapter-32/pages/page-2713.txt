@@ -1,0 +1,78 @@
+2686                               CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+    Some logic solvers such as the Siemens Quadlog are adaptations of standard control systems (in
+the case of the Quadlog, its standard counterpart is called APACS). In the United States, where
+Rockwell’s Allen-Bradley line of programmable logic controllers holds the dominant share of the PLC
+market, a version of the ControlLogix 5000 series called GuardLogix is manufactured specifically for
+safety system applications. Not only are there differences in hardware between standard and safety
+controllers (e.g. redundant processors), but some of the programming instructions are unique to
+these safety-oriented controllers as well.
+    An example of a safety-specific programming instruction is the GuardLogix DCSRT instruction,
+which compares two redundant input channels for agreement before activating a “start” bit which
+may be used to start some equipment function such as an electric motor:
+
+                                         Allen-Bradley GuardLogix PLC
+                                                Processor   Processor     Input        Output
+                                  Power                                    0      4        0     4
+
+                                  supply                                   1
+                                                                           2
+                                                                           3
+                                                                                  5
+                                                                                  6
+                                                                                  7
+                                                                                           1
+                                                                                           2
+                                                                                           3
+                                                                                                 5
+                                                                                                 6
+                                                                                                 7
+
+
+
+                                                                           IN0             VDC
+                                                                           IN1         OUT0
+                                                                           IN2         OUT1
+                                                                           IN3         OUT2
+                                                                           IN4         OUT3
+                                                                           IN5         OUT4
+                                  L1                                       IN6         OUT5
+              120 VAC             L2/N
+                                                                           IN7         OUT6
+                                                                          COM          OUT7
+                                  Gnd                                     COM              COM
+
+
+
+                             Start pushbutton
+
+                                                                                       Instruction as it appears on a ladder
+                                                                                       logic editor program, residing in the
+                                                                                       program memory of the PLC
+
+
+
+
+                                         DCSRT
+                         Dual Channel Input Start
+
+                         DCSRT                                          Safety_01                    O1
+                         Safety Function                        MOTOR_START
+                         Input Type                         Complementary                            FP
+
+                         Discrepancy Time (Msec)                                      50
+                         Enable
+                         Channel A              Safety_PLC:I.ch1Data
+                         Channel B              Safety_PLC:I.ch0Data
+                         Input Status           Safety_PLC:I.module
+                         Reset
+
+
+
+
+    In this case, the DCSRT instruction looks for two discrete inputs to be in the correct complementary
+states (Channel A = 1 and Channel B = 0) before allowing a motor to start. These states must not
+conflict for a time-span longer than 50 milliseconds, or else the DCSRT instruction will set a “Fault
+Present” (FP) bit. As you can see, the form-C pushbutton contacts are wired to two discrete inputs
+on the GuardLogix PLC, giving the PLC dual (complementary) indication of the switch status.
+    For specialized and highly critical applications, dedicated safety controllers exist which share no

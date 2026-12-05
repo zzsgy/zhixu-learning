@@ -1,0 +1,37 @@
+32.6. SAFETY INSTRUMENTED FUNCTIONS AND SYSTEMS                                                  2679
+
+32.6.1      SIS sensors
+Perhaps the simplest form of sensor providing process information for a safety instrumented function
+is a process switch. Examples of process switches include temperature switches, pressure switches,
+level switches, and flow switches40 . SIS sensors must be properly calibrated and configured to
+indicate the presence of a dangerous condition. They must be separate and distinct from the sensors
+used for regulatory control, in order to ensure a level of safety protection beyond that of the basic
+process control system.
+    Referring to the clothes dryer and domestic water heater over-temperature shutdown switches,
+these high-temperature shutdown sensors are distinctly separate from the regulatory (temperature-
+controlling) sensors used to maintain the appliance’s temperature at setpoint. As such, they should
+only ever spring into action in the event of a high-temperature failure of the basic control system.
+That is, the over-temperature safety switch on a clothes dryer or a water heater should only ever
+reach its high-temperature limit if the normal temperature control system of the appliance fails to
+do its job of regulating temperature to normal levels.
+    Industrial Safety Instrumented Systems (SIS) always use dedicated transmitters and/or process
+switches to detect abnormal process conditions. As a rule, one should always use independent sensors
+for safety shutdown, and never rely on the regulatory control sensor(s) for safety functions. In the
+electric power industry we see this same segregation of functions: separate instrument transformers
+(PTs and CTs) are used to sense line voltage and line current for metering and control (regulatory)
+versus for protective relay (safety shutdown) equipment. It would be foolish to depend on one
+sensor for both functions. We see this general rule applied even in home appliances such as electric
+water heaters: the safety shutdown temperature switch is a separate component from the thermostat
+switch used to regulate water temperature. This way, a failure in the regulatory sensor does not
+compromise the integrity of the safety function.
+
+    A modern trend in safety instrumented systems is to use continuous process transmitters rather
+than discrete process switches to detect dangerous process conditions. Any process transmitter –
+analog or digital – may be used as a safety shutdown sensor if its signal is compared against a “trip”
+limit value by a comparator relay or function block. This comparator function provides an on-or-off
+(discrete) output based on the transmitter’s signal value relative to the trip point.
+
+
+
+
+ 40 For a general introduction to process switches, refer to chapter 9 beginning on page 655.

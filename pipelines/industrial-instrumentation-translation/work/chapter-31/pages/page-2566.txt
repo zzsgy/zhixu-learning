@@ -1,0 +1,44 @@
+31.5. FEEDFORWARD CONTROL                                                                          2539
+
+output signal. Certainly, an increase in influent pH would cause more acid to be added to the mix
+thanks to feedforward action, but it would likely add either too much or too little acid than it should.
+The scale of the influent pH transmitter does not match the scale of the signal sent to the control
+valve, and so we do not have a neat “pound-for-pound” balance of mass flow as we did in the case
+of the level control system.
+    A neat solution to this problem is to add another function block to the feedforward portion of the
+control system. This block takes the influent pH transmitter signal and skews it using multiplication
+and addition, using the familiar linear equation y = mx + b (where y is the output signal of the
+function and x is the input signal; m and b being constants). This function block is typically called
+a gain and bias block:
+
+
+
+                                      Σ
+
+                               AY
+
+                                     Gain+Bias
+
+
+                               AY
+
+    Acid
+                                     pH                               AIC
+
+                               AT
+                                                                r
+                                                               Moto
+ Influent
+
+
+
+
+                                                                            pH
+
+                                                                      AT
+
+                                             Mixing agitator
+                                                                                              Effluent
+
+    The gain adjustment (m) in this function block serves to amplify or attenuate the feedforward
+signal’s magnitude, while the bias adjustment (b) offsets it.

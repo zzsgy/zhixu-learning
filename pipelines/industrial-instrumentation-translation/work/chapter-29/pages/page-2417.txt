@@ -1,0 +1,46 @@
+2390                                                          CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.14.3       Alarm capabilities
+A common feature on many instrument systems is the ability to alert personnel to the onset of
+abnormal process conditions. The general term for this function is alarm. Process alarms may be
+triggered by process switches directly sensing abnormal conditions (e.g. high-temperature switches,
+low-level alarms, low-flow alarms, etc.), in which case they are called hard alarms. A soft alarm,
+by contrast, is an alarm triggered by some continuous measurement (i.e. a signal from a process
+transmitter rather than a process switch) exceeding a pre-programmed alarm limit value.
+    Since PID controllers are designed to input continuous process measurements, it makes sense
+that a controller could be equipped with programmable alarm limit values as well, to provide “soft”
+alarm capability without adding additional instruments to the loop45 . Not only is PV alarming
+easy to implement in most PID controllers, but deviation alarming is easy to implement as well.
+A “deviation alarm” is a soft alarm triggered by excessive deviation (error) between PV and SP.
+Such an event indicates control problems, since a properly-operating feedback loop should be able
+to maintain reasonable agreement between PV and SP at all times.
+    Alarm capabilities find their highest level of refinement in modern distributed control systems
+(DCS), where the networked digital controllers of a DCS provide convenient access and advanced
+management of hard and soft alarms alike. Not only can alarms be accessed from virtually any
+location in a facility in a DCS, but they are usually time-stamped and archived for later analysis,
+which is an extremely important feature for the analysis of emergency events, and the continual
+improvement of process safety.
+
+29.14.4       Output and setpoint limiting
+In some process applications, it may not be desirable to allow the controller to automatically
+manipulate the final control element (control valve, variable-speed motor, heater) over its full 0% -
+100% range. In such applications, a useful controller feature is an output limit. For example, a PID
+flow controller may be configured to have a minimum output limit of 5%, so that it is not able to
+close the control valve any further than the 5% open position in order to maintain “minimum flow”
+through a pump. The valve may still be fully closed (0% stem position) in manual mode, but just
+not in automatic mode46 .
+    Similarly, setpoint values may be internally limited in some PID controllers, such that an operator
+cannot adjust the setpoint above some limiting value or below some other limiting value. In the
+event that the process variable must be driven outside these limits, the controller may be placed in
+manual mode and the process “manually” guided to the desired state by an operator.
+
+
+
+
+  45 It is very important to note that soft alarms are not a replacement for hard alarms. There is much wisdom in
+
+maintaining both hard and soft alarms for a process, so there will be redundant, non-interactive levels of alarming.
+Hard and soft alarms should complement each other in any critical process.
+  46 Some PID controllers limit manual-mode output values as well, so be sure to check the manufacturer’s
+
+documentation for output limiting on your particular PID controller!

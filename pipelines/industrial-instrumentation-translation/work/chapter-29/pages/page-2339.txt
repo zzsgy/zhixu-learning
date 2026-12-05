@@ -1,0 +1,49 @@
+2312                                                          CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.9.8      Responses to a sine wavelet
+                 100
+                  95
+                  90
+                 85                    Derivative response
+                 80
+                  75
+                  70
+                  65                   Integral response
+                  60
+                  55
+             % 50
+                  45
+                  40                   Proportional response
+                  35
+                  30
+                  25                        PV
+                  20
+                 15                         SP
+                 10
+                  5
+                  0
+
+                                                     Time
+    As always, proportional action directly mimics the shape of the input. The 90o phase shift seen
+in the integral and derivative responses, compared to the PV wavelet, is no accident or coincidence.
+The derivative of a sinusoidal function is always a cosine function, which is mathematically identical
+to a sine function with the angle advanced by 90o :
+                                        d
+                                          (sin x) = cos x = sin(x + 90o )
+                                       dx
+  Conversely, the integral of a sine function is always a negative cosine function14 , which is
+mathematically identical to a sine function with the angle retarded by 90o :
+                                Z
+                                   sin x dx = − cos x = sin(x − 90o )
+
+    In summary, the derivative operation always adds a positive (leading) phase shift to a sinusoidal
+input waveform, while the integral operation always adds a negative (lagging) phase shift to a
+sinusoidal input waveform.
+
+
+
+
+  14 In this example, I have omitted the constant of integration (C) to keep things simple. The actual integral is as
+       R
+such:    sin x dx = − cos x + C = sin(x − 90o ) + C. This constant value is essential to explaining why the integral
+response does not immediately “step” like the derivative response does at the beginning of the PV sine wavelet.

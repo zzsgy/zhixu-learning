@@ -1,0 +1,54 @@
+29.10. DIFFERENT PID EQUATIONS                                                                                2321
+
+29.10.3       Series PID equation
+A third version, with origins in the peculiarities of pneumatic controller mechanisms and analog
+electronic circuits, is called the Series or Interacting equation:
+
+                                           
+                   τd       1              de
+                               Z
+     m = Kp           +1 e+      e dt + τd      +b              Series or Interacting PID equation
+                   τi       τi             dt
+
+    Here, the gain constant (Kp ) affects all three actions (P, I, and D) just as with the “ideal”
+equation. The difference, though, is the fact that both the integral and derivative constants have an
+effect on proportional action as well! That is to say, adjusting either τi or τd does not merely adjust
+those actions, but also influences the aggressiveness of proportional action16 .
+    We may show this mathematically, by breaking the “series” equation up into three different
+parts, each one describing its contribution to the output (∆m):
+                                                 
+                                            τd
+                            ∆m = Kp            + 1 ∆e           Proportional action
+                                            τi
+
+                                            Kp
+                                                 Z
+                                   ∆m =               e dt     Integral action
+                                            τi
+
+                                                     de
+                                   ∆m = Kp τd                Derivative action
+                                                     dt
+    As you can see, all three portions of this PID equation are influenced by the gain (Kp ) owing to
+algebraic distribution. However, the proportional term is also affected by the values of the integral
+and derivative tuning parameters (τi and τd ). Therefore, adjusting τi affects both the I and P
+actions, adjusting τd affects both the D and P actions, and adjusting Kp affects all three actions.
+    This “interacting” equation is an artifact of certain pneumatic and electronic controller designs.
+Back when these were the dominant technologies, and PID controllers were modularly designed
+such that integral and derivative actions were separate hardware modules included in a controller
+at additional cost beyond proportional-only action, the easiest way to implement the integral and
+derivative actions was in a way that just happened to have an interactive effect on controller gain.
+In other words, this odd equation form was a sort of compromise made for the purpose of simplifying
+the physical design of the controller.
+    Interestingly enough, many digital PID controllers are programmed to implement the
+“interacting” PID equation even though it is no longer an artifact of controller hardware. The
+rationale for this programming is to have the digital controller behave identically to the legacy
+analog electronic or pneumatic controller it is replacing. This way, the proven tuning parameters
+of the old controller may be plugged into the new digital controller, yielding the same results. In
+essence, this is a form of “backward compatibility” between digital PID control and analog (electronic
+or pneumatic) PID control.
+ 16 This becomes especially apparent when using derivative action with low values of τ (aggressive integral action).
+                                                                                      i
+                           τ
+The error-multiplying term τd + 1 may become quite large if τi is small, even with modest τd values.
+                             i

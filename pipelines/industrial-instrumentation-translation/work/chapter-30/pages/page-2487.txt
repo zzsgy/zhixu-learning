@@ -1,0 +1,31 @@
+2460                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+trend fails to show fine details such as noise in the process, it is possible that the graphing device
+will be insufficient for your needs.
+    If this is the case, you may still perform response tests of the loop, but you will have to use
+some other instrument(s) to graph the controller and process actions. A modern tool useful for this
+purpose is a portable computer with a data acquisition device connected, giving the computer the
+ability to read instrument signal voltages. Many data graphing programs exist for taking acquired
+data and plotting it over the time domain. Data acquisition modules with sample rates in the
+thousands of samples per second are available for very modest prices.
+
+30.2.4     Final precautions
+Be prepared to document your work! This means capturing and recording “screen shot” images of
+process trend graphs, both for the initial open-loop tests and the closed-loop PID trials. It also
+means documenting the original PID settings of the controller, and all PID setting values attempted
+during the tuning process (linked to their respective trend graphs, so it will be easy to tell which
+sets of PID constants produced which process responses). If there are any instrument configuration
+settings (e.g. damping time values in process transmitters) changed during the tuning exercise, both
+the original values and all your changes need to be documented as well.
+
+    As a final word, I would like to cast a critical vote against auto-tuning controllers. With all due
+respect for the engineers who work hard to make controllers “intelligent” enough to adjust their
+own PID settings, there is no controller in the world able to account for all the factors described in
+this “Before you tune . . .” section. Feel free to use the automatic tuning feature of a controller,
+but only after you have ensured all instrument and process problems are corrected, and after you
+have confirmed the tuning goal of the controller matches the behavioral goal of the control loop as
+defined by the operators (e.g. fast response versus minimum overshoot, etc.). Some people in the
+automation business are over-confident with regard to the capabilities of auto-tuning controllers.
+We would all do well to recognize this feature as a tool, and just like any other tool it is only as
+useful as the person handling it is knowledgeable regarding how and why it works. Wielding any
+tool in ignorance is a recipe for disaster.

@@ -1,0 +1,32 @@
+2394                                                        CHAPTER 29. CLOSED-LOOP CONTROL
+
+Testing values (conditional statements)
+If we mean to simply test for an equality between two quantities, we may use the same symbol (=)
+in the context of a different command, such as “IF”:
+
+   Pseudocode listing
+DECLARE x t o be an i n t e g e r v a r i a b l e
+
+LOOP
+
+   // ( o t h e r code m a n i p u l a t i n g t h e v a l u e o f x g o e s h e r e )
+
+  IF x = 5 THEN
+    PRINT ”The v a l u e o f t h e number i s 5”
+    OUTPUT a u d i b l e beep on t h e s p e a k e r
+  ENDIF
+ENDLOOP
+
+
+    This program repeatedly tests whether or not the variable x is equal to 5, printing a line of text
+and producing a “beep” on the computer’s speaker if that test evaluates as true. Here, the context
+of the IF command tells us the equals sign is a test for equality rather than a command to assign a
+new value to x. If the condition is met (x = 5) then all commands contained within the IF/ENDIF
+set are executed.
+    Some programming languages draw a more explicit distinction between the operations of equality
+test versus assignment by using different symbol combinations. In C and C++, for example, a single
+equals sign (=) represents assignment while a double set of equals signs (==) represents a test for
+equality. In Structured Text (ST) PLC programming, a single equals sign (=) represents a test
+for equality, while a colon plus equals sign (:=) represents assignment. The combination of an
+exclamation point and an equals sign (!=) represents “not equal to,” used as a test condition to
+check for inequality between two quantities.

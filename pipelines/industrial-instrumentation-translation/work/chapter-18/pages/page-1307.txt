@@ -1,0 +1,58 @@
+1280                                                             CHAPTER 18. INSTRUMENT CALIBRATION
+
+arithmetic, and set the timer accordingly. Setting the alarm time on this mechanism necessitates
+re-calibrating it to the local standard time without exception. Here, there is no distinction between
+synchronization and alarm setting; no distinction between calibration and ranging – to do one is to
+do the other.
+
+
+18.7        Calibration procedures
+As described earlier in this chapter, calibration refers to the adjustment of an instrument so its
+output accurately corresponds to its input throughout a specified range. The only way we can know
+that an instrument’s output accurately corresponds to its input over a continuous range is to subject
+that instrument to known input values while measuring the corresponding output signal values. This
+means we must use trusted standards to establish known input conditions and to measure output9
+signals. The following examples show both input and output standards used in the calibration of
+pressure and temperature transmitters:
+
+
+
+              Typical calibration setup for an electronic pressure transmitter
+                            Pressure regulator
+
+   Compressed                         In       Out
+
+    air supply              (Alternative: use a hand air pump
+                            to generate low pressures rather
+                            than a precision regulator)
+                                                                               Multimeter
+                                                                              (Output standard)
+                             Precision
+         (Input standard)
+                            test gauge                                                           mA
+
+
+                                            4 PSI                                 V                   A
+                                                                                                          + DC power
+                                                                  H    L          V
+                                                                                          OFF
+                                                                                                      A   −  supply
+                                                                                      A         COM
+
+
+
+
+                                                                 Pressure
+                                                                transmitter               Loop resistance
+                                                                                  (necessary for HART communications)
+
+
+
+
+   9 A noteworthy exception is the case of digital instruments, which output digital rather than analog signals. In
+
+this case, there is no need to compare the digital output signal against a standard, as digital numbers are not liable
+to calibration drift. However, the calibration of a digital instrument still requires comparison against a trusted
+standard in order to validate an analog quantity. For example, a digital pressure transmitter must still have its input
+calibration values validated by a pressure standard, even if the transmitter’s digital output signal cannot drift or be
+misinterpreted.

@@ -1,0 +1,1078 @@
+=== SOURCE_PDF_PAGE 1765 ===
+1738                                  CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   If the measured mass of this vessel decreased from 74688 kilograms to 70100 kilograms between
+
+4:05 AM and 4:07 AM, we could say that the average mass flow rate of water leaving the vessel is
+
+2294 kilograms per minute over that time span.
+
+                            ∆m      70100 kg − 74688 kg     −4588 kg             kg
+
+                       W =       =                       =             = −2294
+
+                            ∆t          4:07 − 4:05           2 min             min
+
+    Note that this average flow measurement may be determined without any flowmeter of any kind
+
+installed in the pipe to intercept the water flow. All the concerns of flowmeters studied thus far
+
+(turbulence, Reynolds number, fluid properties, etc.) are completely irrelevant. We may measure
+
+practically any flow rate we desire simply by measuring stored weight (or volume) over time. A
+
+computer may do this calculation automatically for us if we wish, on practically any time scale
+
+desired.
+
+    Now suppose the practice of determining average flow rates every two minutes was considered
+
+too infrequent. Imagine that operations personnel require flow data calculated and displayed more
+
+often than just 30 times an hour. All we must do to achieve better time resolution is take weight
+
+(mass) measurements more often. Of course, each mass-change interval will be expected to be less
+
+with more frequent measurements, but the amount of time we divide by in each calculation will be
+
+proportionally smaller as well. If the flow rate happens to be absolutely steady, we may sample mass
+
+as frequently as we might like and we will still arrive at the same flow rate value as before (sampling
+
+mass just once every two minutes). If, however, the flow rate is not steady, sampling more often will
+
+allow us to better see the immediate “ups” and “downs” of flow behavior.
+
+    Imagine now that we had our hypothetical “flow computer” take weight (mass) measurements at
+
+an infinitely fast pace: an infinite number of samples per second. Now, we are no longer averaging
+
+flow rates over finite periods of time; instead we would be calculating instantaneous flow rate at any
+
+given point in time.
+
+    Calculus has a special form of symbology to represent such hypothetical scenarios: we replace
+
+the Greek letter “delta” (∆, meaning “change”) with the roman letter “d” (meaning differential ).
+
+A simple way of picturing the meaning of “d” is to think of it as meaning an infinitesimal change in
+
+whatever variable follows the “d” in the equation78 . When we set up two differentials in a quotient,
+
+we call the dd fraction a derivative. Re-writing our average flow rate equations in derivative (calculus)
+
+form:
+
+                                                 dm                       dV
+
+                                          W =                      Q=
+
+                                                 dt                       dt
+
+Where,
+
+  W = Instantaneous mass flow rate
+
+  Q = Instantaneous volumetric flow rate
+
+  dm = Infinitesimal (infinitely small) change in mass
+
+  dV = Infinitesimal (infinitely small) change in volume
+
+  dt = Infinitesimal (infinitely small) change in time
+
+
+
+
+
+
+
+
+
+  78 While this may seem like a very informal definition of differential, it is actually rooted in a field of mathematics
+
+
+
+called nonstandard analysis, and closely compares with the conceptual notions envisioned by calculus’ founders.
+
+=== SOURCE_PDF_PAGE 1766 ===
+22.9. CHANGE-OF-QUANTITY FLOW MEASUREMENT                                                                           1739
+
+
+
+   We need not dream of hypothetical computers capable of infinite calculations per second in order
+
+to derive a flow measurement from a mass (or volume) measurement. Analog electronic circuitry
+
+exploits the natural properties of resistors and capacitors to essentially do this very thing in real
+
+time79 :
+
+
+
+
+
+                                                 Differentiator circuit
+
+
+
+                                             C                   R
+
+       Voltage signal
+
+       in from mass                                         −
+
+         transmitter
+
+              m                                                                            Voltage signal
+
+                                                            +                              out representing
+
+                                                                                           mass flow rate
+
+                                                                                                  dm
+
+                                                                                                  dt
+
+
+
+    In the vast majority of applications you will see digital computers used to calculate average
+
+flow rates rather than analog electronic circuits calculating instantaneous flow rates. The
+
+broad capabilities of digital computers virtually ensures they will be used somewhere in the
+
+measurement/control system, so the rationale is to use the existing digital computer to calculate
+
+flow rates (albeit imperfectly) rather than complicate the system design with additional (analog)
+
+circuitry. As fast as modern digital computers are able to process simple calculations such as these
+
+anyway, there is little practical reason to prefer analog signal differentiation except in specialized
+
+applications where high speed performance is paramount.
+
+
+
+    Perhaps the single greatest disadvantage to inferring flow rate by differentiating mass or volume
+
+measurements over time is the requirement that the storage vessel have only one flow path in and
+
+out. If the vessel has multiple paths for liquid to move in and out (simultaneously), any flow rate
+
+calculated on change-in-quantity will be a net flow rate only. It is impossible to use this flow
+
+measurement technique to measure one flow out of multiple flows common to one liquid storage
+
+vessel.
+
+    A simple “thought experiment” confirms this fact. Imagine a water storage vessel receiving a flow
+
+rate in at 200 gallons per minute. Next, imagine that same vessel emptying water out of a second
+
+pipe at the exact same flow rate: 200 gallons per minute. With the exact same flow rate both entering
+
+and exiting the vessel, the water level in the vessel will remain constant. Any change-of-quantity
+
+flow measurement system would register zero change in mass or volume over time, consequently
+
+calculating a flow rate of absolutely zero. Truly, the net flow rate for this vessel is zero, but this
+
+tells us nothing about the flow in each pipe, except that those flow rates are equal in magnitude and
+
+opposite in direction.
+
+  79 To be precise, the equation describing the function of this analog differentiator circuit is: V            dVin
+
+                                                                                                    out = −RC dt . The
+
+negative sign is an artifact of the circuit design – being essentially an inverting amplifier with negative gain – and not
+
+an essential element of the math.
+
+=== SOURCE_PDF_PAGE 1767 ===
+1740                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.10       Insertion flowmeters
+
+This section does not describe a particular type of flowmeter, but rather a design that may be
+
+implemented for several different kinds of flow measurement technologies. When the pipe carrying
+
+process fluid is large in size, it may be impractical or cost-prohibitive to install a full-diameter
+
+flowmeter to measure fluid flow rate. A practical alternative for many applications is the installation
+
+of an insertion flowmeter: a probe that may be inserted into or extracted from a pipe, to measure
+
+fluid velocity in one region of the pipe’s cross-sectional area (usually the center).
+
+    A classic example of an insertion flowmeter element is the Annubar, a form of averaging pitot
+
+tube pioneered by the Dieterich Standard corporation. The Annubar flow element is inserted into a
+
+pipe carrying fluid where it generates a differential pressure for a pressure sensor to measure:
+
+
+
+
+
+
+
+
+
+                                    L     H
+
+                                                              Compression nut
+
+                                                               ("Gland" nut)
+
+
+
+
+
+
+
+
+
+                                                             Handle
+
+                                        Ball valve
+
+
+
+
+
+                                   Pipe wall                   Pipe wall
+
+
+
+                             Flow
+
+
+
+
+
+
+
+
+
+                                                 Pipe wall
+
+=== SOURCE_PDF_PAGE 1768 ===
+22.10. INSERTION FLOWMETERS                                                                     1741
+
+
+
+    The Annubar element may be extracted from the pipe by loosening a “gland nut” and pulling the
+
+assembly out until the end passes through a hand ball valve. Once the element has been extracted
+
+this far, the ball valve may be shut and the Annubar completely removed from the pipe:
+
+
+
+
+
+
+
+
+
+                                                   Loosen this nut to
+
+                                                  extract the Annubar
+
+
+
+
+
+
+
+                                                       Close this ball valve
+
+                             Ball valve
+
+                                                     when the Annubar is clear
+
+
+
+                         Pipe wall                Pipe wall
+
+
+
+                    Flow
+
+
+
+
+
+
+
+
+
+                                      Pipe wall
+
+
+
+   For safety reasons, a “stop” is usually built into the assembly to prevent someone from accidently
+
+pulling the element all the way out with the valve still open.
+
+=== SOURCE_PDF_PAGE 1769 ===
+1742                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+  Other flowmeter technologies manufactured in insertion form include vortex, turbine, and thermal
+
+mass. An insertion-type turbine flowmeter appears in the following photographs:
+
+
+
+
+
+
+
+
+
+    If the flow-detection element is compact rather than distributed (as is certainly the case with the
+
+turbine flowmeter shown above), care must be taken to ensure correct positioning within the pipe.
+
+Since flow profiles are never completely flat, any insertion meter element will register a greater flow
+
+rate at the center of the pipe than near the walls. Wherever the insertion element is placed in the
+
+pipe diameter, that placement must remain consistent through repeated extractions and re-insertions
+
+or else the effective calibration of the insertion flowmeter will change every time it is removed and
+
+re-inserted into the pipe. Care must also be taken to insert the flowmeter so the flow element points
+
+directly upstream, and not at an angle.
+
+
+
+    A unique advantage of insertion instruments is that they may be installed in an operating pipe
+
+by using specialized hot-tapping equipment. A “hot tap” is a procedure whereby a safe penetration
+
+is made into a pipe while the pipe is carrying fluid under pressure. The first step in a hot-tapping
+
+operation is to weld a “saddle tee” fitting on the side of the pipe:
+
+
+
+
+
+
+
+
+
+                             Weld                         Weld
+
+
+
+
+
+
+
+
+
+                                 Fluid
+
+=== SOURCE_PDF_PAGE 1770 ===
+22.10. INSERTION FLOWMETERS                                                                        1743
+
+
+
+    Next, a ball valve is bolted onto the saddle tee flange. This ball valve will be used to isolate the
+
+insertion instrument from the fluid pressure inside the pipe:
+
+
+
+
+
+
+
+
+
+                      Ball valve
+
+
+
+
+
+
+
+
+
+                                 Fluid
+
+=== SOURCE_PDF_PAGE 1771 ===
+1744                             CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    A special hot-tapping drill is then bolted to the open end of the ball valve. This drill uses a
+
+high-pressure seal to contain fluid pressure inside the drill chamber as a motor spins the drill bit.
+
+The ball valve is opened, then the drill bit is advanced toward the pipe wall where it cuts a hole
+
+into the pipe. Fluid pressure rushes into the empty chamber of the ball valve and hot-tapping drill
+
+as soon as the pipe wall is breached:
+
+
+
+
+
+                                                      High-pressure seals
+
+                Hot-tapping
+
+                 drill motor
+
+
+
+
+
+
+
+
+
+                     Ball valve
+
+                      (open)
+
+
+
+
+
+
+
+                               Drill bit
+
+
+
+
+
+
+
+
+
+                                 Fluid
+
+=== SOURCE_PDF_PAGE 1772 ===
+22.10. INSERTION FLOWMETERS                                                                     1745
+
+
+
+   Once the hole has been completely drilled, the bit is extracted and the ball valve shut to allow
+
+removal of the hot-tapping drill:
+
+
+
+
+
+
+
+
+
+                Hot-tapping
+
+                 drill motor
+
+
+
+
+
+
+
+
+
+                     Ball valve
+
+                      (shut)
+
+
+
+
+
+
+
+
+
+                                Fluid
+
+
+
+
+
+
+
+
+
+    Now there is a flanged and isolated connection into the “hot” pipe, through which an insertion
+
+flowmeter (or other instrument/device) may be installed.
+
+    Hot-tapping is a technical skill, with many safety concerns specific to different process fluids,
+
+pipe types, and process applications. This brief introduction to the technique is not intended to be
+
+instructional, but merely informational.
+
+=== SOURCE_PDF_PAGE 1773 ===
+1746                                 CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.11         Process/instrument suitability
+
+Every flow-measuring instrument exploits a physical principle to measure the flow rate of fluid
+
+stream. Understanding each of these principles as they apply to different flow-measurement
+
+technologies is the first and most important step in properly applying a suitable technology to
+
+the measurement of a particular process stream flow rate. The following table lists the specific
+
+operating principles exploited by different flow measurement technologies:
+
+
+
+
+
+       Flow measurement                           Operating                          Linearity         2-way
+
+           technology                              principle                                            flow
+
+       Differential pressure             Fluid mass self-acceleration,                 √
+
+                                       potential-kinetic energy exchange                 ∆P            (some)
+
+             Laminar                         Viscous fluid friction                    linear            yes
+
+           Weirs & flumes                Fluid mass self-acceleration,
+
+                                       potential-kinetic energy exchange                 Hn              no
+
+         Turbine (velocity)                 Fluid velocity spinning
+
+                                                 a vaned wheel                         linear            yes
+
+               Vortex                         von Kármán effect                      linear            no
+
+              Magnetic                    Electromagnetic induction                    linear            yes
+
+              Ultrasonic                   Sound wave time-of-flight                   linear            yes
+
+               Coriolis                          Fluid inertia,
+
+                                                 Coriolis effect                       linear            yes
+
+           Turbine (mass)                         Fluid inertia                        linear          (some)
+
+              Thermal                         Convective cooling,
+
+                                             specific heat of fluid                    linear            no
+
+       Positive displacement              Movement of fixed volumes                    linear          (some)
+
+
+
+    A potentially important factor in choosing an appropriate flowmeter technology is energy loss
+
+caused by pressure drop. Some flowmeter designs, such as the common orifice plate, are inexpensive
+
+to install but carry a high price in terms of the energy lost in permanent pressure drop (the total,
+
+non-recoverable loss in pressure from the inlet of the device to the outlet, not the temporary pressure
+
+difference between inlet and vena contracta). Energy costs money, and so industrial facilities would
+
+be wise to consider the long-term cost of a flowmeter before settling on the one that is cheapest to
+
+install. It could very well be, for example, that an expensive venturi tube will cost less after years
+
+of operation than a cheap orifice plate80 .
+
+    In this regard, certain flowmeters stand above the rest: those with obstructionless flowtubes.
+
+Magnetic and ultrasonic flowmeters have no obstructions whatsoever in the path of the flow. This
+
+translates to (nearly) zero permanent pressure loss along the length of the tube, and therefore.
+
+Thermal mass and straight-tube Coriolis flowmeters are nearly obstructionless, while vortex and
+
+turbine meters are only slightly worse.
+
+  80 This is not always the case, as primary elements are often found on throttled process lines. In such cases where
+
+
+
+a control valve normally throttles the flow rate, any energy dissipated by the orifice plate is simply less energy that
+
+the valve would otherwise be required to dissipate. Therefore, the presence or absence of an orifice plate has no net
+
+impact on energy dissipation when used on a process flow throttled by a control valve, and therefore does not affect
+
+cost over time due to energy loss.
+
+=== SOURCE_PDF_PAGE 1774 ===
+22.12. REVIEW OF FUNDAMENTAL PRINCIPLES                                                            1747
+
+
+
+22.12       Review of fundamental principles
+
+Shown here is a partial listing of principles applied in the subject matter of this chapter, given for
+
+the purpose of expanding the reader’s view of this chapter’s concepts and of their general inter-
+
+relationships with concepts elsewhere in the book. Your abilities as a problem-solver and as a
+
+life-long learner will be greatly enhanced by mastering the applications of these principles to a wide
+
+variety of topics, the more varied the better.
+
+
+
+   • Basic geometrical quantities:              distance and velocity are both one-dimensional
+
+     measurements. Area is a two-dimensional measurement. Volume is a three-dimensional
+
+     measurement. Relevant to unit conversions for flow measurements. For example, fluid velocity
+
+     in ft/s, fluid pressure in pounds per ft2 , volumetric flow in ft3 /s.
+
+
+
+   • Density: the ratio of mass to volume for a particular substance. Relevant to the kinetic
+
+     energy of a moving fluid, as well as true-mass flow measurement.
+
+
+
+   • Viscosity: the resistance of a fluid to shear, which may be thought of as the “internal friction”
+
+     of that fluid. Relevant to whether a fluid moves in laminar or turbulent fashion.
+
+
+
+   • Laminar flow: a condition where a fluid’s molecules move in parallel paths, never crossing.
+
+     Relevant to flowmeter selection, because many flowmeters require the flow regime to be
+
+     turbulent rather than laminar (e.g. orifice plates, thermal mass). Also relevant to certain
+
+     industrial processes such as mixing and heat transfer, because laminar flow impedes both
+
+     these processes.
+
+
+
+   • Turbulent flow: a condition where a fluid’s molecules move chaotically, randomly crossing
+
+     pathways. Relevant to flowmeter selection, because many flowmeters require the flow regime to
+
+     be turbulent rather than laminar (e.g. orifice plates, thermal mass). Also required for certain
+
+     industrial processes such as mixing and heat transfer to efficiently occur.
+
+
+
+   • Conservation of energy: energy cannot be created or destroyed, only converted between
+
+     different forms. Relevant to fluid velocities and pressures inside of flow elements such as venturi
+
+     tubes, orifice plates, Pitot tubes, etc.
+
+                                      v2 ρ                v2 ρ
+
+   • Bernoulli’s equation: z1 ρg + 12 + P1 = z2 ρg + 22 + P2 , which is an application of the Law
+
+     of Energy Conservation, stating that the sum of all forms of energy in a moving fluid stream
+
+     (height, kinetic, and pressure) must remain the same. Relevant to calculations of pressure
+
+     drop and pressure recovery across restrictions such as venturi tubes, orifice plates, etc.
+
+
+
+   • Conservation of mass: mass is an intrinsic property of matter, and as such cannot be
+
+     created or destroyed. Relevant to the Continuity Principle for moving fluids, where the mass
+
+     flow rate of a fluid entering a pipe must equal the mass flow rate exiting the pipe, assuming
+
+     no accumulation or depletion (storage) of mass occurs within the pipe.
+
+
+
+   • Reynolds number: a unitless value representing the ratio of kinetic to viscous forces in
+
+     a fluid. The greater the Reynolds number, the more turbulent the flow. The smaller the
+
+     Reynolds number, the more likely the fluid will move in a laminar fashion. Relevant to many
+
+     types of flowmeters, which operate accurately only within certain ranges of Reynolds number.
+
+=== SOURCE_PDF_PAGE 1775 ===
+1748                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   • Flow profile or velocity profile: the relative velocities of a fluid as it moves through a pipe,
+
+     the velocity at the center being greater than the velocity at the pipe wall. Laminar flow is
+
+     characterized by large differences in velocity along the profile, while turbulent flow exhibits a
+
+     “flatter” profile with more consistent velocity across the pipe diameter. Relevant to insertion-
+
+     type flowmeters such as Pitot tubes where the flowing velocity is sampled at only one point in
+
+     the flowstream.
+
+   • Ideal Gas Law: P V = nRT , describing the relationship between gas pressure, chamber
+
+     volume, gas quantity (in moles), and gas temperature. Relevant to measurements of gas flow
+
+     rate at different pressures and temperatures (e.g. converting between “actual” or “flowing”
+
+     units and “standard” units of gas measurement).
+
+   • Newton’s Second Law of motion: F = ma, describing how the acceleration of an object
+
+     is directly proportional to the amount of applied (resultant) force and inversely proportional
+
+     to its mass. Relevant to the development of a pressure difference across a flow element where
+
+     the fluid molecules must either accelerate (positive a) or decelerate (negative a).
+
+   • Inverse mathematical functions: an inverse function, when applied to the result of its
+
+     counterpart function, “un-does” the operation and leaves you with the original quantity.
+
+     Relevant to the application of “square-root” in DP-based flow measurements. The natural
+
+     characteristic of an accelerating or decelerating flow element (e.g. orifice plate) is to generate
+
+     a pressure drop proportional to the square of the flow rate. Therefore, we must “square-root”
+
+     that pressure signal in order to infer flow rate.
+
+   • Wavelength vs. frequency: v = λf , describing the relationship between wavelength (λ)
+
+     and frequency (f ) for a wave. Relevant to vortex-shedding flowmeters, where the frequency is
+
+     directly proportional to the velocity of the fluid. Also relevant to ultrasonic flowmeters.
+
+   • Time, velocity, and distance: x = vt, describing the relationship between velocity (v), time
+
+     of travel (t), and distance traveled (x). Relevant to ultrasonic flowmeters, where travel time
+
+     of an ultrasonic sound wave is used to calculate fluid velocity.
+
+   • Speed of sound through a substance: varies directly with the bulk modulus of the
+
+     substance
+
+         q     and inversely with the mass density of the substance as described by the formula
+
+           B
+
+     c=    ρ . Relevant to Doppler-style ultrasonic flowmeters, where the Doppler frequency shift
+
+     depends on the speed of sound through the fluid.
+
+   • Resonance: when something oscillates at its natural frequency. Relevant to Coriolis
+
+     flowmeters, whose tubes are made to vibrate at their resonant frequency in order to measure
+
+     fluid density. For a vibrating string (which closely approximates a vibrating tube), resonant
+
+     frequency is directly proportional to string tension
+
+                                                    q       and inversely proportional to both length
+
+                                                  1    FT
+
+     and mass as described by the formula f = 2L        µ .
+
+
+
+   • Specific heat: the amount of heat necessary to change the temperature of a some substance
+
+     per unit mass and per unit of temperature. Relevant to thermal flowmeters, which work on
+
+     the principle of heat transfer from a heated object to the moving fluid. The greater the mass
+
+     flow rate of the fluid, the greater the heat transfer rate for any given specific heat value of the
+
+     fluid. Specific heat is a function of the fluid’s chemical composition.
+
+=== SOURCE_PDF_PAGE 1776 ===
+22.12. REVIEW OF FUNDAMENTAL PRINCIPLES                                                          1749
+
+
+
+  • Scintillation: the random and time-varying warping of light rays due to pockets of fluid
+
+    having different refractive indices. Variations in temperature will cause this, as will turbulent
+
+    motion of the fluid. Relevant to certain types of optical flowmeter, which pass light through a
+
+    flowstream and look for patterns of scintillation after the light has traveled through the moving
+
+    fluid.
+
+
+
+  • Differentiation (calculus): where one variable is proportional to the rate-of-change of two
+
+    others. Differentiation always results in a division (quotient) of units. Relevant to calculations
+
+    of flow rate based on mass or volume. Volumetric flow rate (Q) is equal to the rate of change
+
+    in fluid volume over time (Q = dVdt ). Mass flow rate (W ) is equal to the rate of change in fluid
+
+    mass over time (W = dm  dt )
+
+
+
+  • Integration (calculus): where one variable is proportional to the accumulation of the
+
+    product of two others. Integration always results in a multiplication of units. Relevant to
+
+    calculations of mass or volume based on flow rate. Total volume of fluid passed
+
+                                                                              R     by a point in
+
+    a pipe (V ) equal to the integral of volumetric flow rate times time: V = Q dt. Total mass
+
+    of fluid
+
+          R passed by a point in a pipe (m) equal to the integral of mass flow rate times time:
+
+    m = W dt.
+
+=== SOURCE_PDF_PAGE 1777 ===
+1750                           CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+References
+
+AGA Report No. 3 – Orifice metering of natural gas and other related hydrocarbon fluids,
+
+Part 1 (General Equations and Uncertainty Guidelines), Catalog number XQ9017, American Gas
+
+Association and American Petroleum Institute, Washington D.C., Third Edition October 1990,
+
+Second Printing June 2003.
+
+
+
+AGA Report No. 3 – Orifice metering of natural gas and other related hydrocarbon fluids, Part 2
+
+(Specification and Installation Requirements), Catalog number XQ0002, American Gas Association
+
+and American Petroleum Institute, Washington D.C., Fourth Edition April 2000, Second Printing
+
+June 2003.
+
+
+
+AGA Report No. 3 – Orifice metering of natural gas and other related hydrocarbon fluids, Part
+
+3 (Natural Gas Applications), Catalog number XQ9210, American Gas Association and American
+
+Petroleum Institute, Washington D.C., Third Edition August 1992, Second Printing June 2003.
+
+
+
+AGA Report No. 3 – Orifice metering of natural gas and other related hydrocarbon fluids,
+
+Part 4 (Background, Development, Implementation Procedure, and Subroutine Documentation for
+
+Empirical Flange-Tapped Discharge Coefficient Equation), Catalog number XQ9211, American Gas
+
+Association and American Petroleum Institute, Washington D.C., Third Edition October 1992,
+
+Second Printing August 1995, Third Printing June 2003.
+
+
+
+Chow, Ven Te., Open-Channel Hydraulics, McGraw-Hill Book Company, Inc., New York, NY, 1959.
+
+
+
+“Daniel Gas Ultrasonic Flow Meter Brochure”, document DAN-USM-B-FAMILY-0405, Daniel
+
+Measurement and Control, Inc., Emerson Process Management, 2005.
+
+
+
+“Daniel Ultrasonic Gas Flowmeter Reference, Installation and Operations Manual”, part number
+
+3-9000-740, revision H, Daniel Measurement and Control, Inc., Emerson Process Management, 2007.
+
+
+
+“Flow Measurement User Manual”, Form Number A6043, Part Number D301224X012, Emerson
+
+Process Management, 2005.
+
+
+
+Freund, William; Zanker, Klaus; Goodson, Dale; Hall, James E.; Jamieson, Andrew W.; “Operation
+
+of Ultrasonic Flow Meters at Conditions Different from their Calibration”, Paper 2.2, North Sea
+
+Flow Measurement Workshop, October 22-25, 2002.
+
+
+
+Fribance, Austin E., Industrial Instrumentation Fundamentals, McGraw-Hill Book Company, New
+
+York, NY, 1962.
+
+
+
+General Specifications: “EJX910A Multivariable Transmitter”, Document GS 01C25R01-01E, 5th
+
+edition, Yokogawa Electric Corporation, Tokyo, Japan, 2005.
+
+
+
+Giancoli, Douglas C., Physics for Scientists & Engineers, Third Edition, Prentice Hall, Upper Saddle
+
+River, NJ, 2000.
+
+
+
+Hanlon, Paul C., Compressor Handbook, The McGraw-Hill Companies, New York, NY, 2001.
+
+=== SOURCE_PDF_PAGE 1778 ===
+22.12. REVIEW OF FUNDAMENTAL PRINCIPLES                                                      1751
+
+
+
+Hofmann, Friedrich, Fundamentals of Ultrasonic Flow Measurement for industrial applications,
+
+Krohne Messtechnik GmbH & Co. KG, Duisburg, Germany, 2000.
+
+
+
+Hofmann, Friedrich, Fundamental Principles of Electromagnetic Flow Measurement, 3rd Edition,
+
+Krohne Messtechnik GmbH & Co. KG, Duisburg, Germany, 2003.
+
+
+
+“How Today’s Ultrasonic Meter Diagnostics Solve Metering Problems”, Daniel Measurement and
+
+Control, Inc., Emerson Process Management, 2010.
+
+
+
+Improving Compressed Air System Performance – a sourcebook for industry, U.S. Department of
+
+Energy, Washington, DC, 2003.
+
+
+
+Kallen, Howard P., Handbook of Instrumentation and Controls, McGraw-Hill Book Company, Inc.,
+
+New York, NY, 1961.
+
+
+
+Keisler, H. Jerome, Elementary Calculus – An Infinitesimal Approach, Second Edition, University
+
+of Wisconsin, 2000.
+
+
+
+Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Measurement and Analysis Volume
+
+I, Fourth Edition, CRC Press, New York, NY, 2003.
+
+
+
+Miller, Richard W., Flow Measurement Engineering Handbook, Second Edition, McGraw-Hill
+
+Publishing Company, New York, NY, 1989.
+
+
+
+Parker, Jody; Stobie, Gordon; Melnyk, Ivan; Letton, Chip; “Flare Metering With Optics – From
+
+Blue-Sky Technology to the Real World”, 25th International North Sea Flow Measurement workshop,
+
+Oslo, Norway, October 16-19, 2007.
+
+
+
+Parshall, R. L., “Measuring Water in Irrigation Channels”, Farmers’ Bulletin number 1683, pages
+
+1-29, Washington D.C., 1941.
+
+
+
+Price, James F., A Coriolis Tutorial, version 3.3, Woods Hole Oceanographic Institution, Woods
+
+Hole, MA, 2006.
+
+
+
+“Proving Coriolis Flowmeters”, document 1004732, Revision A, Micro Motion, Inc., Boulder, CO,
+
+October 1998.
+
+
+
+Spink, L. K., Principles and Practice of Flow Meter Engineering, Ninth Edition, The Foxboro
+
+Company, Foxboro, MA, 1967.
+
+
+
+Tech-Spec: “SCFM (Standard CFM) vs. ACFM (Actual CFM)”, Reference 15-010504.006, Sullair
+
+Corporation, 2004.
+
+
+
+“Top Mount Installation for DP Flowmeters in Steam Service”, whitepaper number 00870-0200-4809,
+
+Emerson Process Management, August 2009.
+
+
+
+Vennard, John K., Elementary Fluid Mechanics, 3rd Edition, John Wiley & Sons, Inc., New York,
+
+NY, 1954.
+
+=== SOURCE_PDF_PAGE 1779 ===
+1752                         CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+Wang, Ting-I; Buhr, Eric; “Optical Flow Sensing: A New Approach to an Old Problem”, May 2001.
+
+
+
+Zanker, Klaus J., “Diagnostic Ability of the Daniel Four Path Ultrasonic Flow Meter”, Daniel
+
+Measurement and Control, Inc., Emerson Process Management, 2010.

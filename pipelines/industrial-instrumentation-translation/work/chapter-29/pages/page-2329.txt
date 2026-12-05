@@ -1,0 +1,42 @@
+2302                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.8.2     Integral control mode (I)
+Integral – sometimes called reset or floating control – is a control action causing the output signal
+to change over time at a rate proportional to the amount of error (the difference between PV and
+SP values). Integral controller action responds to error accumulated over time, ramping the output
+signal are far as it needs to go to completely eliminate error. If proportional (P) action tells the
+output how far to move when an error appears, integral (I) action tells the output how fast to move
+when an error appears. If proportional (P) action acts on the present, integral (I) action acts on
+the past. Thus, how far the output signal gets driven by integral action depends on the history of
+the error over time: how much error existed, and for how long. When you think of “integral action”
+(I), think impatience: this control action drives the output further and further the longer PV fails
+to match SP.
+
+   Mathematically defined, integral action is the ratio of output velocity to input error:
+                                                               Output velocity
+                       Integral value (repeats per minute) =
+                                                                Input error
+                                                                      dm
+                                                                      dt
+                              Integral value (repeats per minute) =
+                                                                      e
+    An alternate way to express integral action is to use the reciprocal unit of “minutes per repeat.”
+If we define integral action in these terms, the defining equations must be reciprocated:
+                                                                       Input error
+                Integral time constant (minutes per repeat) = τi =
+                                                                      Output velocity
+                                                                           e
+                       Integral time constant (minutes per repeat) = τi = dm
+                                                                              dt
+
+    For example, if an error of 5% appears between PV and SP on an integral-only process controller
+with an integral value of 3 repeats per minute (i.e. an integral time constant of 0.333 minutes per
+repeat), the output will begin ramping at a rate of 15% per minute ( dm    dt = Integral value × e, or
+dm      e
+ dt =  τi ). In most PI and PID  controllers, integral response is also multiplied by proportional gain,
+so the same conditions applied to a PI controller that happened to also have a gain of 2 would
+result in an output ramping rate of 30% per minute ( dm   dt = Gain value × Integral value × e, or dt
+                                                                                                     dm
+                   e
+= Gain value × τi ). The direction of this ramping in relation to the direction (sign) of the error
+depends on whether the controller is configured for direct or reverse action.

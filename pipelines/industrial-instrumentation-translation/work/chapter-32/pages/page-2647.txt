@@ -1,0 +1,45 @@
+2620                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+The logical “NOT” function
+For instance, if we know the probability of rolling a “four” on a six-sided die is 61 , then we may safely
+say the probability of not rolling a “four” is 56 , the complement of 61 . The common “inverter” logic
+symbol is shown here representing the complementation function, turning a probability of rolling a
+“four” into the probability of not rolling a “four”:
+
+
+
+
+                                                  NOT
+                                P(four)                          P(not four)
+                                        (1/6)           (5/6)
+
+
+
+
+   Symbolically, we may express this as a sum of probabilities equal to one:
+
+
+       P (total) = P (“one”) + P (“two”) + P (“three”) + P (“four”) + P (“five”) + P (“six”) = 1
+
+                                             1 1 1 1 1 1
+                               P (total) =    + + + + + =1
+                                             6 6 6 6 6 6
+                                                                     1 5
+                         P (total) = P (“four”) + P (not “four”) =    + =1
+                                                                     6 6
+                                                               5    1
+                                                                 =
+                             P (“four”) = 1 − P (not “four”) = 1 −
+                                                               6    6
+   We may state this as a general “law” of complementation for any event (A):
+
+                                             P (A) = 1 − P (A)
+    Complements of probability values find frequent use in reliability engineering. If we know the
+probability value for the failure of a component (i.e. how likely it is to fail when called upon to
+function – termed the Probability of Failure on Demand, or PFD – which is a measure of that
+component’s undependability), then we know the dependability value (i.e. how likely it is to function
+on demand) will be the mathematical complement. To illustrate, consider a device with a PFD
+            1                                                                    99999
+value of 100000 . Such a device could be said to have a dependability value of 100000  , or 99.999%,
+             1      99999
+since 1 − 100000 = 100000 .

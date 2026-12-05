@@ -1,0 +1,29 @@
+798                                    CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+12.3.2      Memory maps and I/O addressing
+A wise PLC programmer once told me that the first thing any aspiring programmer should learn
+about the PLC they intend to program is how the digital memory of that PLC is organized.
+This is sage advice for any programmer, especially on systems where memory is limited, and/or
+where I/O has a fixed association with certain locations in the system’s memory. Virtually every
+microprocessor-based control system comes with a published memory map showing the organization
+of its limited memory: how much is available for certain functions, which addresses are linked to
+which I/O points, how different locations in memory are to be referenced by the programmer.
+    Discrete input and output channels on a PLC correspond to individual bits in the PLC’s
+memory array. Similarly, analog input and output channels on a PLC correspond to multi-bit
+words (contiguous blocks of bits) in the PLC’s memory. The association between I/O points
+and memory locations is by no means standardized between different PLC manufacturers, or even
+between different PLC models designed by the same manufacturer. This makes it difficult to write
+a general tutorial on PLC addressing, and so my ultimate advice is to consult the engineering
+references for the PLC system you intend to program.
+    The most common brand of PLC in use in the United States at the time of this writing (2010)
+is Allen-Bradley (Rockwell), which happens to use a unique form of I/O addressing10 students tend
+to find confusing. For these two reasons (popularity and confusion), I will focus on Allen-Bradley
+addressing conventions for the bulk of this section.
+
+
+
+
+  10 The most modern Allen-Bradley PLCs have all but done away with fixed-location I/O addressing, opting instead
+
+for tag name based I/O addressing. However, enough legacy Allen-Bradley PLC systems still exist in industry to
+warrant coverage of these addressing conventions.

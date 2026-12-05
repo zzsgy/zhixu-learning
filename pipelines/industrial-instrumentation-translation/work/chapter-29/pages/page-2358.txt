@@ -1,0 +1,52 @@
+29.11. PNEUMATIC PID CONTROLLERS                                                                      2331
+
+restriction of the integral adjustment valve and the volume of the bellows (a sort of pneumatic “RC
+time constant”), the nullifying force of this bellows becomes delayed over time. As this bellows
+slowly fills (or empties) with pressurized air from the nozzle, the change in force on the beam causes
+the regular output bellows to have to “stay ahead” of the reset bellows action by constantly filling
+(or emptying) at some rate over time.
+    To better understand this integrating action, let us perform a “thought experiment” on a
+simplified version of the controller. The following mechanism has been stripped of all unnecessary
+complexity so that we may focus on just the proportional and integral actions. Here, we envision the
+PV and SP air pressure signals differing by 3 PSI, causing the force-balance mechanism to instantly
+respond with a 3 PSI output pressure to the feedback bellows (assuming a central fulcrum location,
+giving a controller gain of 1). The reset (integral) valve has been completely shut off at the start of
+this thought experiment:
+
+                                                                                  4 PSI
+                              Reset valve shut off
+
+
+
+
+                                               0 PSI
+
+
+
+
+                                                                       Lever
+
+
+
+
+                                               3 PSI
+
+
+               3 PSI
+
+
+
+                                                                                   7 PSI
+
+
+                                Air supply
+
+    With 0 PSI of air pressure in the reset bellows, it is as though the reset bellows does not exist
+at all. The mechanism is a simple proportional-only pneumatic controller.
+    Now, imagine opening up the reset valve just a little bit, so that the output air pressure of 3 PSI
+begins to slowly fill the reset bellows. As the reset bellows fills with pressurized air, it begins to push
+down on the left-hand end of the force beam. This forces the baffle closer to the nozzle, causing the
+output pressure to rise. The regular output bellows has no restrictor valve to impede its filling, and
+so it immediately applies more upward force on the beam with the rising output pressure. With this
+greater output pressure, the reset bellows has an even greater “final” pressure to achieve, and so its
+rate of filling continues.

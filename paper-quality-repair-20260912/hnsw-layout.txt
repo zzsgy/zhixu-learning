@@ -1,0 +1,1178 @@
+IEEE TRANSACTIONS ON JOURNAL NAME, MANUSCRIPT ID                                                                                                          1
+
+
+
+
+  Efficient and robust approximate nearest
+neighbor search using Hierarchical Navigable
+             Small World graphs
+                                                  Yu. A. Malkov, D. A. Yashunin
+
+      Abstract — We present a new approach for the approximate K-nearest neighbor search based on navigable small world
+      graphs with controllable hierarchy (Hierarchical NSW, HNSW). The proposed solution is fully graph-based, without any need for
+      additional search structures, which are typically used at the coarse search stage of the most proximity graph techniques.
+      Hierarchical NSW incrementally builds a multi-layer structure consisting from hierarchical set of proximity graphs (layers) for
+      nested subsets of the stored elements. The maximum layer in which an element is present is selected randomly with an
+      exponentially decaying probability distribution. This allows producing graphs similar to the previously studied Navigable Small
+      World (NSW) structures while additionally having the links separated by their characteristic distance scales. Starting search
+      from the upper layer together with utilizing the scale separation boosts the performance compared to NSW and allows a
+      logarithmic complexity scaling. Additional employment of a heuristic for selecting proximity graph neighbors significantly
+      increases performance at high recall and in case of highly clustered data. Performance evaluation has demonstrated that the
+      proposed general metric space search index is able to strongly outperform previous opensource state-of-the-art vector-only
+      approaches. Similarity of the algorithm to the skip list structure allows straightforward balanced distributed implementation.
+
+      Index Terms — Graph and tree search strategies, Artificial Intelligence, Information Search and Retrieval, Information Storage
+      and Retrieval, Information Technology and Systems, Search process, Graphs and networks, Data Structures, Nearest neighbor
+      search, Big data, Approximate search, Similarity search
+
+                                         ——————————  ——————————
+
+1 INTRODUCTION
+
+C   onstantly growing amount of the available infor-
+    mation resources has led to high demand in scalable
+and efficient similarity search data structures. One of the
+                                                                         errors. The quality of an inexact search (the recall) is de-
+                                                                         fined as the ratio between the number of found true near-
+                                                                         est neighbors and K. The most popular K-ANNS solu-
+generally used approaches for information search is the                  tions are based on approximated versions of tree algo-
+K-Nearest Neighbor Search (K-NNS). The K-NNS as-                         rithms [6, 7], locality-sensitive hashing (LSH) [8, 9] and
+sumes you have a defined distance function between the                   product quantization (PQ) [10-17]. Proximity graph K-
+data elements and aims at finding the K elements from                    ANNS algorithms [10, 18-26] have recently gained popu-
+the dataset which minimize the distance to a given query.                larity offering a better performance on high dimensional
+Such algorithms are used in many applications, such as                   datasets. However, the power-law scaling of the proximi-
+non-parametric machine learning algorithms, image fea-                   ty graph routing causes extreme performance degrada-
+tures matching in large scale databases [1] and semantic                 tion in case of low dimensional or clustered data.
+document retrieval [2]. A naïve approach to K-NNS is to                     In this paper we propose the Hierarchical Navigable
+compute the distances between the query and every ele-                   Small World (Hierarchical NSW, HNSW), a new fully
+ment in the dataset and select the elements with minimal                 graph based incremental K-ANNS structure, which can
+distance. Unfortunately, the complexity of the naïve ap-                 offer a much better logarithmic complexity scaling. The
+proach scales linearly with the number of stored elements                main contributions are: explicit selection of the graph’s
+making it infeasible for large-scale datasets. This has led              enter-point node, separation of links by different scales
+to a high interest in development of fast and scalable K-                and use of an advanced heuristic to select the neighbors.
+NNS algorithms.                                                          Alternatively, Hierarchical NSW algorithm can be seen as
+   Exact solutions for K-NNS [3-5] may offer a substantial               an extension of the probabilistic skip list structure [27]
+search speedup only in case of relatively low dimensional                with proximity graphs instead of the linked lists. Perfor-
+data due to “curse of dimensionality”. To overcome this                  mance evaluation has demonstrated that the proposed
+problem a concept of Approximate Nearest Neighbors                       general metric space method is able to strongly outper-
+Search (K-ANNS) was proposed, which relaxes the condi-                   form previous opensource state-of-the-art approaches
+tion of the exact search by allowing a small number of                   suitable only for vector spaces.
+                    ————————————————
+ Y. Malkov is with the Federal state budgetary institution of science
+                                                                           This work has been submitted to the IEEE for possible publication. Copyright
+  Institute of Applied Physics of the Russian Academy of Sciences, 46
+                                                                           may be transferred without notice, after which this version may no longer be
+  Ul'yanov Street, 603950 Nizhny Novgorod, Russia. E-mail:                                                 accessible.
+  yurymalkov@mail.ru.
+ D. Yashunin. Addres: 31-33 ul. Krasnozvezdnaya, 603104 Nizhny
+  Novgorod, Russia. E-mail: yashuninda@yandex.ru
+2                                                                            IEEE TRANSACTIONS ON JOURNAL NAME, MANUSCRIPT ID
+
+
+
+2 RELATED WORKS                                                 severe performance degradation on low dimensional da-
+                                                                tasets (on which NSW could lose to tree-based algorithms
+2.1 Proximity graph techniques                                  by several orders of magnitude [34]).
+In the vast majority of studied graph algorithms search-
+ing takes a form of greedy routing in k-Nearest Neighbor        2.2 Navigable small world models
+(k-NN) graphs [10, 18-26]. For a given proximity graph,         Networks with logarithmic or polylogarithmic scaling of
+we start the search at some enter point (it can be random       the greedy graph routing are known as the navigable
+or supplied by a separate algorithm) and iteratively trav-      small world networks [31, 32]. Such networks are an im-
+erse the graph. At each step of the traversal the algorithm     portant topic of complex network theory aiming at un-
+examines the distances from a query to the neighbors of a       derstanding of underlying mechanisms of real-life net-
+current base node and then selects as the next base node        works formation in order to apply them for applications
+the adjacent node that minimizes the distance, while con-       of scalable routing [32, 35, 36] and distributed similarity
+stantly keeping track of the best discovered neighbors.         search [25, 26, 30, 37-40].
+The search is terminated when some stopping condition               The first works to consider spatial models of navigable
+is met (e.g. the number of distance calculations). Links to     networks were done by J. Kleinberg [31, 41] as social net-
+the closest neighbors in a k-NN graph serve as a simple         work models for the famous Milgram experiment [42].
+approximation of the Delaunay graph [25, 26] (a graph           Kleinberg studied a variant of random Watts-Strogatz
+which guranties that the result of a basic greedy graph         networks [43], using a regular lattice graph in d-
+traversal is always the nearest neighbor). Unfortunately,       dimensional vector space together with augmentation of
+Delaunay graph cannot be efficiently constructed without        long-range links following a specific long link length dis-
+prior information about the structure of a space [4], but its   tribution r-. For =d the number of hops to get to the
+approximation by the nearest neighbors can be done by           target by greedy routing scales polylogarithmically (in-
+using only distances between the stored elements. It was        stead of a power law for any other value of ). This idea
+shown that proximity graph approaches with such                 has inspired development of many K-NNS and K-ANNS
+approximation perform competitive to other k-ANNS               algorithms based on the navigation effect [37-40]. But
+thechniques, such as kd-trees or LSH [18-26].                   even though the Kleinberg’s navigability criterion in
+   The main drawbacks of the k-NN graph approaches              principle can be extended for more general spaces, in or-
+are: 1) the power law scaling of the number of steps with       der to build such a navigable network one has to know
+the dataset size during the routing process [28, 29]; 2) a      the data distribution beforehand. In addition, greedy
+possible loss of global connectivity which leads to poor        routing in Kleinberg’s graphs suffers from polylogarith-
+search results on clusetered data. To overcome these            mic complexity scalability at best.
+problems many hybrid approaches have been proposed                  Another well-known class of navigable networks are
+that use auxiliary algorithms applicable only for vector        the scale-free models [32, 35, 36], which can reproduce
+data     (such     as   kd-trees [18, 19]   and     product     several features of real-life networks and advertised for
+quantization [10]) to find better candidates for the enter      routing applications [35]. However, networks produced
+nodes by doing a coarse search.                                 by such models have even worse power law complexity
+   In [25, 26, 30] authors proposed a proximity graph           scaling of the greedy search [44] and, just like the Klein-
+K-ANNS algorithm called Navigable Small World (NSW,             berg’s model, scale-free models require global knowledge
+also known as Metricized Small World, MSW), which               of the data distribution, making them unusable for search
+utilized navigable graphs, i.e. graphs with logarithmic or      applications.
+polylogarithmic scaling of the number of hops during the            The above-described NSW algorithm uses a simpler,
+greedy traversal with the respect of the network                previously unknown model of navigable networks, al-
+size [31, 32]. The NSW graph is constructed via consecu-        lowing decentralized graph construction and suitable for
+tive insertion of elements in random order by bidirection-      data in arbitrary spaces. It was suggested [44] that the
+ally connecting them to the M closest neighbors from the        NSW network formation mechanism may be responsible
+previously inserted elements. The M closest neighbors are       for navigability of large-scale biological neural networks
+found using the structure’s search procedure (a variant of      (presence of which is disputable): similar models were
+a greedy search from multiple random enter nodes).              able to describe growth of small brain networks, while the
+Links to the closest neighbors of the elements inserted in      model predicts several high-level features observed in
+the beginning of the construction later become bridges          large scale neural networks. However, the NSW model
+between the network hubs that keep the overall graph            also suffers from the polylogarithmic search complexity
+connectivity and allow the logarithmic scaling of the           of the routing process.
+number of hops during greedy routing.
+   Construction phase of the NSW structure can be effi-         3 MOTIVATION
+ciently parallelized without global synchronization and
+without mesuarable effect on accuracy [26], being a good        The ways of improving the NSW search complexity can
+choice for distributed search systems. The NSW approach         be identified through the analysis of the routing process,
+delivered the state-of-the-art performance on some da-          which was studied in detail in [32, 44]. The routing can be
+tasets [33, 34], however, due to the overall polylogarith-      divided into two phases: “zoom-out” and “zoom-in” [32].
+mic complexity scaling, the algorithm was still prone to        The greedy algorithm starts in the “zoom-out” phase
+AUTHOR ET AL.: TITLE                                                                                                                                             3
+
+
+
+from a low degree node and traverses the graph simulta-                                   the longest links (the “zoom-in” phase). The algorithm
+neously increasing the node’s degree until the characteris-                               greedily traverses through the elements from the upper
+tic radius of the node links length reaches the scale of the                              layer until a local minimum is reached (see Fig. 1 for illus-
+distance to the query. Before the latter happens, the aver-                               tration). After that, the search switches to the lower layer
+age degree of a node can stay relatively small, which                                     (which has shorter links), restarts from the element which
+leads to an increased probability of being stuck in a dis-                                was the local minimum in the previous layer and the pro-
+tant false local minimum.                                                                 cess repeats. The maximum number of connections per
+    One can avoid the described problem in NSW by start-                                  element in all layers can be made constant, thus allowing
+ing the search from a node with the maximum degree                                        a logarithmic complexity scaling of routing in a navigable
+(good candidates are the first nodes inserted in the NSW                                  small world network.
+structure [44]), directly going to the “zoom-in” phase of                                     One way to form such a layered structure is to explicit-
+the search. Tests show that setting hubs as starting points                               ly set links with different length scales by introducing
+substantially increases probability of successful routing in                              layers. For every element we select an integer level l
+the structure and provides significantly better perfor-                                   which defines the maximum layer for which the element
+mance at low dimensional data. However, it still has only                                 belongs to. For all elements in a layer a proximity graph
+a polylogarithmic complexity scalability of a single                                      (i.e. graph containing only “short” links that approximate
+greedy search at best, and performs worse on high di-                                     Delaunay graph) is built incrementally. If we set an expo-
+mensional data compared to Hierarchical NSW.                                              nentially decaying probability of l (i.e. following a geo-
+    The reason for the polylogarithmic complexity scaling                                 metric distribution) we get a logarithmic scaling of the
+of a single greedy search in NSW is that the overall num-                                 expected number of layers in the structure. The search
+ber of distance computations is roughly proportional to a                                 procedure is an iterative greedy search starting from the
+product of the average number of greedy algorithm hops                                    top layer and finishing at the zero layer.
+by the average degree of the nodes on the greedy path.                                        In case we merge connections from all layers, the struc-
+The average number of hops scales logarithmically                                         ture becomes similar to the NSW graph (in this case the l
+[26, 44], while the average degree of the nodes on the                                    can be put in correspondence to the node degree in
+greedy path also scales logarithmically due to the facts                                  NSW). In contrast to NSW, Hierarchical NSW construc-
+that: 1) the greedy search tends to go through the same                                   tion algorithm does not require the elements to be shuf-
+hubs as the network grows [32, 44]; 2) the average num-                                   fled before the insertion - the stochasticity is achieved by
+ber of hub connections grows logarithmically with an                                      using level randomization, thus allowing truly incremen-
+increase of the network size. Thus we get an overall pol-                                 tal indexing even in case of temporarily alterating data
+ylogarithmic dependence of the resulting complexity.                                      distribution (though changing the order of the insertion
+    The idea of Hierarchical NSW algorithm is to separate                                 slightly alters the performace due to only partially de-
+the links according to their length scale into different lay-                             termenistic construction procedure).
+ers and then search in a multilayer graph. In this case we                                    The Hierarchical NSW idea is also very similar to a
+can evaluate only a needed fixed portion of the connec-                                   well-known 1D probabilistic skip list structure [27] and
+tions for each element independently of the networks                                      can be described using its terms. The major difference to
+size, thus allowing a logarithmic scalability. In such struc-                             skip list is that we generalize the structure by replacing
+ture the search starts from the upper layer which has only                                the linked list with proximity graphs. The Hierarchical
+              Layer=2
+                                                      Decreasing characteristic radius
+
+
+
+
+                                                                                                                                       e2
+
+              Layer=1                                                                                                                    Cluster 2
+
+
+
+
+                                                                                                                    Inserted
+             Layer=0                                                                                                element
+
+
+
+                                                                                                                        Cluster 1
+
+  Fig. 1. Illustration of the Hierarchical NSW idea. The search starts                   Fig. 2. Illustration of the heuristic used to select the graph neigh-
+  from an element from the top layer (shown red). Red arrows show                        bors for two isolated clusters. A new element is inserted on the
+  direction of the greedy algorithm from the entry point to the query                    boundary of Cluster 1. All of the closest neighbors of the element
+  (shown green).                                                                         belong to the Cluster 1, thus missing the edges of Delaunay graph
+                                                                                         between the clusters. The heuristic, however, selects element e2
+                                                                                         from Cluster 2, thus, maintaining the global connectivity in case the
+                                                                                         inserted element is the closest to e2 compared to any other element
+                                                                                         from Cluster 1.
+4                                                                                             IEEE TRANSACTIONS ON JOURNAL NAME, MANUSCRIPT ID
+
+
+
+NSW approach thus can utilize the same methods for                            (published shortly after the first versions of the current
+making the distributed approximate search/overlay                             manuscript were posted online) with a slightly different
+structures [45].                                                              interpretation, based on the sparse neighborhood graph’s
+   For the selection of the proximity graph connections                       property of the exact routing [18].
+during the element insertion we utilize a heuristic that
+takes into account the distances between the candidate
+elements to create diverse connections (a similar algo-
+                                                                              4 ALGORITHM DESCRIPTION
+rithm was utilized in the spatial approximation tree [4] to                   Network construction algorithm (alg. 1) is organized via
+select the tree children) instead of just selecting the closest               consecutive insertions of the stored elements into the
+neighbors. The heuristic examines the candidates starting                     graph structure. For every inserted element an integer
+from the nearest (with respect to the inserted element)                       maximum layer l is randomly selected with an exponen-
+and creates a connection to a candidate only if it is closer                  tially decaying probability distribution (normalized by
+to the base (inserted) element compared to any of the al-                     the mL parameter, see line 4 in alg. 1).
+ready connected candidates (see Section 4 for the details).                       The first phase of the insertion process starts from the
+   When the number of candidates is large enough the                          top layer by greedily traversing the graph in order to find
+heuristic allows getting the exact relative neighborhood                      the ef closest neighbors to the inserted element q in the
+graph [46] as a subgraph, a minimal subgraph of the De-                       layer. After that, the algorithm continues the search from
+launay graph deducible by using only the distances be-                        the next layer using the found closest neighbors from the
+tween the nodes. The relative neighborhood graph allows                       previous layer as enter points, and the process repeats.
+easily keeping the global connected component, even in                        Closest neighbors at each layer are found by a variant of
+case of highly clustered data (see Fig. 2 for illustration).                  the greedy search algorithm described in alg. 2, which is
+Note that the heuristic creates extra edges compared to                       an updated version of the algorithm from [26]. To obtain
+the exact relative neighborhood graphs, allowing control-                     the approximate ef nearest neighbors in some layer lс, a
+ling the number of the connections which is important for                     dynamic list W of ef closest found elements (initially
+search performance. For the case of 1D data the heuristic                     filled with enter points) is kept during the search. The list
+allows getting the exact Delaunay subgraph (which in                          is updated at each step by evaluating the neighborhood of
+this case coincides with the relative neighborhood graph)                     the closest previously non-evaluated element in the list
+by using only information about the distances between                         until the neighborhood of every element from the list is
+the elements, thus making a direct transition from Hierar-                    evaluated. Compared to limiting the number of distance
+chical NSW to the 1D probabilistic skip list algorithm.                       calculations, Hierarchical NSW stop condition has an ad-
+   Base variant of the Hierarchical NSW proximity                             vantage - it allows discarding candidates for evalution
+graphs was also used in ref. [18] (called ‘sparse neighbor-                   that are further from the query than the furthest element
+hood graphs’) for proximity graph searching. Similar                          in the list, thus avoiding bloating of search structures. As
+heuristic was also a focus of the FANNG algorithm [47]                        in NSW, the list is emulated via two priority queues for
+                                                                              better performance. The distinctions from NSW (along
+Algorithm 1                                                                   with some queue optimizations) are: 1) the enter point is a
+INSERT(hnsw, q, M, Mmax, efConstruction, mL)                                  fixed parameter; 2) instead of changing the number of
+Input: multilayer graph hnsw, new element q, number of established            multi-searches, the quality of the search is controlled by a
+connections M, maximum number of connections for each element                 different parameter ef (which was set to K in NSW [26]).
+per layer Mmax, size of the dynamic candidate list efConstruction, nor-
+malization factor for level generation mL                                     Algorithm 2
+Output: update hnsw inserting element q                                       SEARCH-LAYER(q, ep, ef, lc)
+1 W ← ∅ // list for the currently found nearest elements                      Input: query element q, enter points ep, number of nearest to q ele-
+2 ep ← get enter point for hnsw                                               ments to return ef, layer number lc
+3 L ← level of ep // top layer for hnsw                                       Output: ef closest neighbors to q
+4 l ← ⌊-ln(unif(0..1))∙mL⌋ // new element’s level                             1 v ← ep // set of visited elements
+5 for lc ← L … l+1                                                            2 C ← ep // set of candidates
+6 W ← SEARCH-LAYER(q, ep, ef=1, lc)                                           3 W ← ep // dynamic list of found nearest neighbors
+7 ep ← get the nearest element from W to q                                    4 while │C│ > 0
+8 for lc ← min(L, l) … 0                                                      5 c ← extract nearest element from C to q
+9    W ← SEARCH-LAYER(q, ep, efConstruction, lc)                              6 f ← get furthest element from W to q
+10 neighbors ← SELECT-NEIGHBORS(q, W, M, lc) // alg. 3 or alg. 4              7 if distance(c, q) > distance(f, q)
+11 add bidirectionall connectionts from neighbors to q at layer lc            8     break // all elements in W are evaluated
+12 for each e ∈ neighbors // shrink connections if needed                     9 for each e ∈ neighbourhood(c) at layer lc // update C and W
+13      eConn ← neighbourhood(e) at layer lc                                  10     if e ∉ v
+14      if │eConn│ > Mmax // shrink connections of e                          11      v←v⋃e
+                           // if lc = 0 then Mmax = Mmax0                     12      f ← get furthest element from W to q
+15        eNewConn ← SELECT-NEIGHBORS(e, eConn, Mmax, lc)                     13      if distance(e, q) < distance(f, q) or │W│ < ef
+                                                        // alg. 3 or alg. 4   14         C←C⋃e
+16        set neighbourhood(e) at layer lc to eNewConn                        15         W←W⋃e
+17 ep ← W                                                                     16         if │W│ > ef
+18 if l > L                                                                   17           remove furthest element from W to q
+19 set enter point for hnsw to q                                              18 return W
+AUTHOR ET AL.: TITLE                                                                                                                           5
+
+
+
+Algorithm 3                                                           Algorithm 4
+SELECT-NEIGHBORS-SIMPLE(q, C, M)                                      SELECT-NEIGHBORS-HEURISTIC(q, C, M, lc, extendCandidates, keep-
+Input: base element q, candidate elements C, number of neighbors to   PrunedConnections)
+return M                                                              Input: base element q, candidate elements C, number of neighbors to
+Output: M nearest elements to q                                       return M, layer number lc, flag indicating whether or not to extend
+return M nearest elements from C to q                                 candidate list extendCandidates, flag indicating whether or not to add
+                                                                      discarded elements keepPrunedConnections
+Algorithm 5                                                           Output: M elements selected by the heuristic
+K-NN-SEARCH(hnsw, q, K, ef)                                           1 R←∅
+Input: multilayer graph hnsw, query element q, number of nearest      2 W ← C // working queue for the candidates
+neighbors to return K, size of the dynamic candidate list ef          3 if extendCandidates // extend candidates by their neighbors
+Output: K nearest elements to q                                       4 for each e ∈ C
+1 W ← ∅ // set for the current nearest elements                       5     for each eadj ∈ neighbourhood(e) at layer lc
+2 ep ← get enter point for hnsw                                       6       if eadj ∉ W
+3 L ← level of ep // top layer for hnsw                               7         W ← W ⋃ eadj
+4 for lc ← L … 1                                                      8 Wd ← ∅ // queue for the discarded candidates
+5 W ← SEARCH-LAYER(q, ep, ef=1, lc)                                   9 while │W│ > 0 and │R│< M
+6 ep ← get nearest element from W to q                                10 e ← extract nearest element from W to q
+7 W ← SEARCH-LAYER(q, ep, ef, lc =0)                                  11 if e is closer to q compared to any element from R
+8 return K nearest elements from W to q                               12     R←R⋃e
+                                                                      13 else
+During the first phase of the search the ef parameter is set          14     Wd ← Wd ⋃ e
+to 1 (simple greedy search) to avoid introduction of addi-            15 if keepPrunedConnections // add some of the discarded
+                                                                                                      // connections from Wd
+tional parameters.
+                                                                      16 while │Wd│> 0 and │R│< M
+   When the search reaches the layer that is equal or less
+                                                                      17     R ← R ⋃ extract nearest element from Wd to q
+than l, the second phase of the construction algorithm is
+                                                                      18 return R
+initiated. The second phase differs in two points: 1) the ef
+parameter is increased from 1 to efConstruction in order              4.1 Influence of the construction parameters
+to control the recall of the greedy search procedure; 2) the
+                                                                      Algorithm construction parameters mL and Mmax0 are re-
+found closest neighbors on each layer are also used as
+                                                                      sponsible for maintaining the small world navigability in
+candidates for the connections of the inserted element.
+                                                                      the constructed graphs. Setting mL to zero (this corre-
+   Two methods for the selection of M neighbors from the
+                                                                      sponds to a single layer in the graph) and Mmax0 to M
+candidates were considered: simple connection to the
+                                                                      leads to production of directed k-NN graphs with a pow-
+closest elements (alg. 3) and the heuristic that accounts for
+                                                                      er-law search complexity well studied before [21, 29] (as-
+the distances between the candidate elements to create
+                                                                      suming using the alg. 3 for neighbor selection). Setting mL
+connections in diverse directions (alg. 4), described in the
+                                                                      to zero and Mmax0 to infinity leads to production of NSW
+Section 3. The heuristic has two additional parameters:
+                                                                      graphs with polylogarithmic complexity [25, 26]. Finally,
+extendCandidates (set to false by default) which extends
+                                                                      setting mL to some non-zero value leads to emergence of
+the candidate set and useful only for extremely clustered
+                                                                      controllable hierarchy graphs which allow logarithmic
+data, and keepPrunedConnections which allows getting
+                                                                      search complexity by introduction of layers (see the Sec-
+fixed number of connection per element. The maximum
+                                                                      tion 3).
+number of connections that an element can have per layer
+                                                                          To achieve the optimum performance advantage of the
+is defined by the parameter Mmax for every layer higher
+                                                                      controllable hierarchy, the overlap between neighbors on
+than zero (a special parameter Mmax0 is used for the
+                                                                      different layers (i.e. percent of element neighbors that are
+ground layer separately). If a node is already full at the
+                                                                      also belong to other layers) has to be small. In order to
+moment of making of a new connection, then its extended
+                                                                      decrease the overlap we need to decrease the mL. Howev-
+connection list gets shrunk by the same algorithm that
+                                                                      er, at the same time, decreasing mL leads to an increase of
+used for the neighbors selection (algs. 3 or 4).
+                                                                      average hop number during a greedy search on each lay-
+   The insertion procedure terminates when the connec-
+                                                                      er, which negatively affects the performance. This leads to
+tions of the inserted elements are established on the zero
+                                                                      existence of the optimal value for the mL parameter.
+layer.
+                                                                          A simple choice for the optimal mL is 1/ln(M), this cor-
+   The K-ANNS search algorithm used in Hierarchical
+                                                                      responds to the skip list parameter p=1/M with an aver-
+NSW is presented in alg. 5. It is roughly equivalent to the
+                                                                      age single element overlap between the layers. Simula-
+insertion algorithm for an item with layer l=0. The differ-
+                                                                      tions done on an Intel Core i7 5930K CPU show that the
+ence is that the closest neighbors found at the ground
+                                                                      proposed selection of mL is a reasonable choice (see Fig. 3
+layer which are used as candidates for the connections are
+                                                                      for data on 10M random d=4 vectors). In addition, the
+now returned as the search result. The quality of the
+                                                                      plot demonstrates a massive speedup on low dimensional
+search is controlled by the ef parameter (corresponding to
+                                                                      data when increasing the mL from zero and the effect of
+efConstruction in the construction algorithm).
+                                                                      using the heuristic for selection of the graph connections.
+                                                                      It is hard to expect the same behavior for high dimen-
+                                                                      sional data since in this case the k-NN graph already has
+6                                                                                                                                                                                                                 IEEE TRANSACTIONS ON JOURNAL NAME, MANUSCRIPT ID
+
+
+                                                                                                                                                14,5                                                                                              0,15
+                  0,04
+                                                                                        10M d=4 random vectors,
+                                                                                        M=6, Mmax0=12                                                                                                                                             0,14
+                                                                                        Recall 0.9, 1-NN                                        14,4
+                                                                                             Simple neighbors
+Query time, ms
+
+
+
+
+                  0,03                                                                                                                                                                                                                            0,13                                          5M SIFT, d=128,
+
+
+
+
+                                                                                                                               Query time, ms
+
+
+
+
+                                                                                                                                                                                                                        Query time, ms
+                                                                                             Heuristic                                                                                100k random vectors, d=1024
+                                                                                                                                                                                                                                                                                                M=16, Mmax0=32,
+                                                                                                                                                                                      M=20, Mmax0=40,
+                                                                                                                                                                                                                                                                                                Recall=0.9, 1-NN
+                                                                                                                                                                                      Recall=0.9, 1-NN
+                                                                                                                                                14,3                                                                                                                                                 Simple Neighbors
+
+
+
+
+                                                                                                                                                                                                                                                                       Autoselect
+                                                                                                                                                             Autoselect
+                                                                                                                                                                                           Simple neighbors                                       0,12
+                                                                      Autoselect
+
+
+
+                                                                                                                                                                                                                                                                                                     Heuristic
+                                                                                                                                                                                           Heuristic
+                  0,02
+                                                                                                                                                                                                                                                  0,11
+                                                                                                                                                14,2
+
+                                                                                                                                                                                                                                                  0,10
+                  0,01
+                                                                                                                                                14,1                                                                                              0,09
+                                        0,0             0,5                               1,0            1,5             2,0                           0,0                0,5        1,0           1,5           2,0                                     0,0                  0,5             1,0           1,5         2,0
+                                                                                         mL                                                                                           mL                                                                                                      mL
+Fig. 3. Plots for query time vs mL parameter                                                                                   Fig. 4. Plots for query time vs mL parame-                                               Fig. 5. Plots for query time vs mL parameter
+for 10M random vectors with d=4. The au-                                                                                       ter for 100k random vectors with d=1024.                                                 for 5M SIFT learn dataset. The autoselected
+toselected value 1/ln(M) for mL is shown by                                                                                    The autoselected value 1/ln(M) for mL is                                                 value 1/ln(M) for mL is shown by an arrow.
+an arrow.                                                                                                                      shown by an arrow.
+
+very short greedy algorithm paths [28]. Surprisingly, in-                                                                                                                              naïve connection to the nearest neighbors (alg. 3). The
+creasing the mL from zero leads to a measurable increase                                                                                                                               effect is the most prominent for low dimensional data, at
+in speed on very high dimensional data (100k dense ran-                                                                                                                                high recall for mid-dimensional data and for the case of
+dom d=1024 vectors, see plot in Fig. 4), and does not in-                                                                                                                              highly clustered data (ideologically discontinuity can be
+troduce any penalty for the Hierarchical NSW approach.                                                                                                                                 regarded as a local low dimensional feature), see the
+For real data such as SIFT vectors [1] (which have com-                                                                                                                                comparison in Fig. 7 (Core i5 2400 CPU). When using the
+plex mixed structure), the performance improvement by                                                                                                                                  closest neighbors as connections for the proximity graph,
+increasing the mL is higher, but less prominent at current                                                                                                                             the Hierarchical NSW algorithm fails to achieve a high
+settings compared to improvement from the heuristic (see                                                                                                                               recall for clustered data because the search stucks at the
+Fig. 5 for 1-NN search performance on 5 million 128-                                                                                                                                   clusters boundaries. Contrary, when the heuristic is used
+dimensional SIFT vectors from the learning set of BIG-                                                                                                                                 (together with candidates’ extension, line 3 in Alg. 4),
+ANN [13]).                                                                                                                                                                             clustering leads to even higher performance. For uniform
+    Selection of the Mmax0 (the maximum number of con-                                                                                                                                 and very high dimensional data there is a little difference
+nections that an element can have in the zero layer) also                                                                                                                              between the neighbors selecting methods (see Fig. 4), pos-
+has a strong influence on the search performance, espe-                                                                                                                                sibly due to the fact that in this case almost all of the
+cially in case of high quality (high recall) search. Simula-                                                                                                                           nearest neighbors are selected by the heuristic.
+tions show that setting Mmax0 to M (this corresponds to k-                                                                                                                                The only meaningful construction parameter left for
+NN graphs on each layer if the neighbors selection heuris-                                                                                                                             the user is M. A reasonable range of M is from 5 to 48.
+tic is not used) leads to a very strong performance penalty                                                                                                                            Simulations show that smaller M generally produces bet-
+at high recall. Simulations also suggest that 2∙ M is a good                                                                                                                           ter results for lower recalls and/or lower dimensional
+choice for Mmax0: setting the parameter higher leads to                                                                                                                                data, while bigger M is better for high recall and/or high
+performance degradation and excessive memory usage.                                                                                                                                    dimensional data (see Fig. 8 for illustration, Core i5 2400
+In Fig. 6 there are presented results of search performance                                                                                                                            CPU). The parameter also defines the memory consump-
+for the 5M SIFT learn dataset depending on the Mmax0 pa-                                                                                                                               tion of the algorithm (which is proportional to M), so it
+rameter (done on an Intel Core i5 2400 CPU). The sug-                                                                                                                                  should be selected with care.
+gested value gives performance close to optimal at differ-                                                                                                                                Selection of the efConstruction parameter is straight-
+ent recalls.                                                                                                                                                                           forward. As it was suggested in [26] it has to be large
+    In all of the considered cases, use of the heuristic for                                                                                                                           enough to produce K-ANNS recall close to unity during
+proximity graph neighbors selection (alg. 4) leads to a                                                                                                                                the construction process (0.95 is enough for the most use-
+higher or similar search performance compared to the                                                                                                                                   cases). And just like in [26], this parameter can possibly
+
+                                   1
+                                                                                                                                                1,0                                                                                               100
+                                                                                                5M SIFT, d=128, M=20,
+                                                                                                mL=0.33, 10-NN
+                                                         Autoselect
+
+
+
+
+                                                                                                                                                                                        10M random vectors, d=10
+                                                                                                     Recall=0.4
+                                                                                                                                                0,8                                     M=16, 10-NN
+                                                                                                     Recall=0.8
+                                                                                                                                                                                                                        Recall error (1-recall)
+
+
+
+
+                                                                                                                                                                                             baseline - no clusters
+                                                                                                     Recall=0.94
+                 Query time, ms
+
+
+
+
+                                                                                                                                                                                             heuristic - no clusters                              10-1
+                                                                                                                                                                                             baseline - 100 clusters
+                                                                                                                                   Recall
+
+
+
+
+                                                                                                                                                0,6                                          heuristic - 100 clusters
+                                                                                                                                                                                                                                                                  5M SIFT, d=128,
+                                                                                                                                                                                                                                                                  10-NN
+                                                                                                                                                                                                                                                                       M=2
+                                  0.1                                                                                                                                                                                                             10-2                 M=3
+                                                                                                                                                0,4
+                                                                                                                                                                                                                                                                       M=6
+                                                                                                                                                                                                                                                                       M=12
+                                                                                                                                                                                                                                                                       M=20
+                                                                                                                                                                                                                                                                       M=40
+                                                                                                                                                0,2
+                                                                                                                                                                                                                                                  10-3
+                                        0     20   40            60                80     100    120   140   160   180   200                       0,01                                     0,1                                                                0,01                     0,1                       1
+                                                                                        Mmax0                                                                                   Query time, ms                                                                                      Query time, ms
+            Fig. 6. Plots for query time vs Mmax0 pa-                                                                          Fig. 7. Effect of the method of neighbor                                                 Fig. 8. Plots for recall error vs query time
+            rameter for 5M SIFT learn dataset. The                                                                             selections (baseline corresponds to alg. 3,                                              for different parameters of M for Hierar-
+            autoselected value 2∙M for Mmax0 is shown                                                                          heuristic to alg. 4) on clustered (100 ran-                                              chical NSW on 5M SIFT learn dataset.
+            by an arrow.                                                                                                       dom isolated clusters) and non-clustered
+                                                                                                                               d=10 random vector data.
+AUTHOR ET AL.: TITLE                                                                                                                                                                                                                                       7
+
+
+                       90                                                                                                                                                              12
+                                                                                                 0.7
+                       80
+
+
+
+
+                                                                                                                                                   Average ef to reach target recall
+                                                                                                                                                                                       10
+                       70
+                                                                                                                                                                                                                           Random vectors, d=4
+                                                                                                 0.6
+                                                                                                                                                                                                                           M=6, Mmax0=12, 1-NN
+                                    10M SIFT, d=128, M=16,
+ Build time, minutes
+
+
+
+
+                                                                                                               10M SIFT, d=128, M=16,
+
+
+
+
+                                                                                Query time, ms
+                       60           efConstruction=100                                                                                                                                 8                                           Recall=0.9
+                                                                                                               Recall 0.9, 1-NN                                                                                                    Recall=0.99
+                                         4X Xeon E5-4650 v2 (4x10 cores)                         0.5
+                       50                Core i7-6850K (6 cores+HT)                                                                                                                                                                Recall=0.999
+                                                                                                                                                                                       6
+                       40
+                                                                                                 0.4
+
+                       30                                                                                                                                                              4
+                                                                                                 0.3
+                       20
+                                                                                                                                                                                       2
+                       10
+                                                                                                 0.2
+                       0                                                                                                                                                               0
+                            0   5   10   15     20     25    30     35     40                          0   2   4         6       8       10   12                                            100   101   102   103    104   105     106   107   108   109
+                                           Thread count                                                            Build time, minutes                                                                              Dataset size
+ Fig. 9. Construction time for Hierarchical                                     Fig. 10. Plots of the query time vs construc-                      Fig. 11. Plots of the ef parameter required
+ NSW on 10M SIFT dataset for different                                          tion time tradeoff for Hierarchical NSW on                         to get fixed accuracies vs the dataset size
+ numbers of threads on two CPUs.                                                10M SIFT dataset.                                                  for d=4 random vector data.
+
+
+be auto-configured by using sample data.                                                                                     by the construction scales as O(log(N)), the overall com-
+   The construction process can be easily and efficiently                                                                    plexity scaling is O(log(N)), in agreement with the simu-
+parallelized with only few synchronization points (as                                                                        lations on low dimensional datasets.
+demonstrated in Fig. 9) and no measurable effect on index                                                                        The inital assumption of having the exact Delaunay
+quality. Construction speed/index quality tradeoff is con-                                                                   graph violates in Hierarchical NSW due to usage of ap-
+trolled via the efConstruction parameter. The tradeoff                                                                       proximate edge selection heuristic with a fixed number of
+between the search time and the index construction time                                                                      neighbors per element. Thus, to avoid stucking into a lo-
+is presented in Fig. 10 for a 10M SIFT dataset and shows                                                                     cal minimum the greedy search algorithm employs a
+that a reasonable quality index can be constructed for                                                                       backtracking procedure on the zero layer. Simulations
+efConstruction=100 on a 4X 2.4 GHz 10-core Xeon E5-                                                                          show that at least for low dimensional data (Fig. 11, d=4)
+4650 v2 CPU server in just 3 minutes. Further increase of                                                                    the dependence of the required ef parameter (which de-
+the efConstruction leads to little extra performance but in                                                                  termines the complexity via the minimal number of hops
+exchange of significantly longer construction time.                                                                          during the backtracking) to get a fixed recall saturates
+                                                                                                                             with the rise of the dataset size. The backtracking com-
+                                                                                                                             plexity is an additive term in respect to the final complex-
+4.2 Complexity analysis                                                                                                      ity, thus, as follows from the empirical data, inaccuracies
+4.2.1 Search complexity                                                                                                      of the Delaunay graph approximation do not alter the
+                                                                                                                             scaling.
+The complexity scaling of a single search can be strictly
+                                                                                                                                 Such empirical investigation of the Delaunay graph
+analyzed under the assumption that we build exact De-
+                                                                                                                             approximation resilience requires having the average
+launay graphs instead of the approximate ones. Suppose
+                                                                                                                             number of Delaunay graph edges independent of the da-
+we have found the closest element on some layer (this is
+                                                                                                                             taset to evidence how well the edges are approximated
+guaranteed by having the Delaunay graph) and then de-
+                                                                                                                             with a constant number of connections in Hierarchical
+scended to the next layer. One can show that the average
+                                                                                                                             NSW. However, the average degree of Delaunay graph
+number of steps before we find the closest element in the
+                                                                                                                             scales exponentially with the dimensionality [39]), thus
+layer is bounded by a constant.
+                                                                                                                             for high dimensional data (e.g. d=128) the aforemen-
+    Indeed, the layers are not correlated with the spatial
+                                                                                                                             tioned condition requires having extremely large da-
+positions of the data elements and, thus, when we trav-
+                                                                                                                             tasets, making such empricial investigation unfeasible.
+erse the graph there is a fixed probability p=exp(-mL) that
+                                                                                                                             Further analitical evidence is required to confirm whether
+the next node belongs to the upper layer. However, the
+                                                                                                                             the resilience of Delaunay graph aproximations general-
+search on the layer always terminates before it reaches the
+                                                                                                                             izes to higher dimensional spaces.
+element which belongs to the higher layer (otherwise the
+search on the upper layer would have stopped on a dif-                                                                       4.2.2 Construction complexity
+ferent element), so the probability of not reaching the tar-                                                                 The construction is done by iterative insertions of all ele-
+get on s-th step is bounded by exp(-s· mL). Thus the ex-                                                                     ments, while the insertion of an element is merely a se-
+pected number of steps in a layer is bounded by a sum of                                                                     quence of K-ANN-searches at different layers with a sub-
+geometric progression S =1/(1-exp(-mL)), which is inde-                                                                      sequent use of heuristic (which has fixed complexity at
+pendent of the dataset size.                                                                                                 fixed efConstruction). The average number of layers for
+    If we assume that the average degree of a node in the                                                                    an element to be added in is a constant that depends on
+Delaunay graph is capped by a constant C in the limit of                                                                     mL:
+the large dataset (this is the case for random Euclid da-
+ta [48], but can be in principle violated in exotic spaces),                                                                           E l  1  E   ln(unif (0,1)) mL   1  mL  1 (1)
+then the overall average number of distance evaluations                                                                      Thus, the insertion complexiy scaling is the same as the
+in a layer is bounded by a constant C· S, independently of                                                                   one for the search, meaning that at least for relatively low
+the dataset size.                                                                                                            dimensional datasets the construction time scales as
+    And since the expectation of the maximum layer index                                                                     O(N∙log(N)).
+8                                                                                                                                                                           IEEE TRANSACTIONS ON JOURNAL NAME, MANUSCRIPT ID
+
+
+
+4.2.3 Memory cost                                                                                                                                   set of tests [34] in general metric spaces in which NSW
+The memory consumption of the Hierarchical NSW is                                                                                                   failed (5.3) and comparison to state-of-the-art PQ-
+mostly defined by the storage of graph connections. The                                                                                             algorithms on a large 200M SIFT dataset (5.4).
+number of connections per element is Mmax0 for the zero
+                                                                                                                                                    5.1 Comparison with baseline NSW
+layer and Mmax for all other layers. Thus, the average
+memory        consumption         per       element      is                                                                                         For the baseline NSW algorithm implementation, we used
+(Mmax0+mL ∙Mmax)∙bytes_per_link. If we limit the maximum                                                                                            the “sw-graph” from nmslib 1.1 (which is slightly updat-
+total number of elements by approximately four billions,                                                                                            ed compared to the implementation tested in [33, 34]) to
+we can use four-byte unsigned integers to store the con-                                                                                            demonstrate the improvements in speed and algorithmic
+nections. Tests suggest that typical close to optimal M                                                                                             complexity (measured by the number of distance compu-
+values usually lie in a range between 6 and 48. This                                                                                                tations).
+means that the typical memory requirements for the in-                                                                                                 Fig. 12(a) presents a comparison of Hierarchical NSW
+dex (excluding the size of the data) are about 60-450 bytes                                                                                         to the basic NSW algorithm for d=4 random hypercube
+per object, which is in a good agreement with the simula-                                                                                           data made on a Core i5 2400 CPU (10-NN search). Hierar-
+tions.                                                                                                                                              chical NSW uses much less distance computations during
+                                                                                                                                                    a search on the dataset, especially at high recalls.
+                                                                                                                                                       The scalings of the algorithms on a d=8 random hyper-
+5 PERFORMANCE EVALUATION                                                                                                                            cube dataset for a 10-NN search with a fixed recall of 0.95
+The Hierarchical NSW algorithm was implemented in                                                                                                   are presented in Fig. 12(b). It clearly demostrates that Hi-
+C++ on top of the Non Metric Space Library                                                                                                          erarchical NSW has a complexity scaling for this setting
+(nmslib) [49]1, which already had a functional NSW im-                                                                                              not worse than logarithmic and outperforms NSW at any
+plementation (under name “sw-graph”). Due to several                                                                                                dataset size. The performance advantage in absolute time
+limitations posed by the library, to achieve a better per-                                                                                          (Fig. 12(c)) is even higher due to improved algorithm im-
+formance, the Hierarchical NSW implementation uses                                                                                                  plementaion.
+custom distance functions together with C-style memory
+                                                                                                                                                    5.2 Comparison in Euclid spaces
+management, which avoids unnecessary implicit address-
+ing and allows efficient hardware and software prefetch-                                                                                            The main part of the comparison was carried out on vec-
+ing during the graph traversal.                                                                                                                     tor datasets with use of the popular K-ANNS benchmark
+   Comparing the performance of K-ANNS algorithms is                                                                                                ann-benchmark3 as a testbed. The testing system utilizes
+a nontrivial task since the state-of-the-art is constantly                                                                                          python bindings of the algorithms – it consequentially
+changing as new algorithms and implementations are                                                                                                  runs the K-ANN search for one thousand queries (ran-
+emerging. In this work we concentrated on comparison                                                                                                domly extracted from the initial dataset) with preset algo-
+with the best algorithms in Euclid spaces that have open                                                                                            rithm parameters producing an output containing recall
+source implementations. An implementation of the Hier-                                                                                              and average time of a single search. The considered algo-
+archical NSW algorithm presented in this paper is also                                                                                              rithms are:
+distributed as a part of the open source nmslib library1                                                                                                 1. Baseline NSW algorithm from nmslib 1.1
+together with an external C++ memory-efficient header-                                                                                                       (“sw-graph”).
+only version with support for incremental index construc-                                                                                                2. FLANN 1.8.4 [6]. A popular library4 containing
+tion2.                                                                                                                                                       several algorithms, built-in in OpenCV5. We used
+   The comparison section consists of four parts: compar-                                                                                                    the available auto-tuning procedure with several
+ison to the baseline NSW (5.1), comparison to the state-of-                                                                                                  reruns to infer the best parameters.
+the-art algorithms in Euclid spaces (5.2), rerun of the sub-                                                                                             3. Annoy6, 02.02.2016 build. A popular algorithm
+
+                                  100000                                                                               1200                                                                         2,5
+
+
+                                                                 (a) 10M random vectors, d=4                           1000     (b) Random vectors, d=8                                                     (c) Random vectors, d=8
+                                                                                               Distance computations
+          Distance computations
+
+
+
+
+                                                                                                                                                                                                    2,0
+                                                                 M=6, 10-NN                                                     M=6, Recall=0.95, 10-NN                                                     M=6, Recall=0.95, 10-NN
+                                                                                                                                                                                   Query time, ms
+
+
+
+
+                                                                       NSW                                                            NSW                                                                         NSW
+                                   10000                                                                               800
+                                                                       Hierarchical NSW                                               Hierarchical NSW                                                            Hierarchical NSW
+                                                                                                                                                                                                    1,5
+
+                                                                                                                       600
+
+                                                                                                                                                                                                    1,0
+                                   1000                                                                                400
+
+                                                                                                                                                                                                    0,5
+                                                                                                                       200
+
+
+                                    100                                                                                  0                                                                          0,0
+                                           10-5   10-4    10-3       10-2     10-1      100                               102     103      104       105        106   107    108                      102     103      104       105        106   107   108
+                                                    Recall error (1-recall)                                                                      Dataset size                                                                Dataset size
+
+
+
+
+    Fig. 12. Comparison between NSW and Hierarchical NSW: (a) distance calculation number vs accuracy tradeoff for a 10 million 4-
+    dimensional random vectors dataset; (b-c) performance scaling in terms of number of distance calculations (b) and raw query(c) time on
+    a 8-dimensional random vectors dataset.
+                                                                                                                                                       3
+                                                                                                                                                         https://github.com/erikbern/ann-benchmarks
+                                                                                                                                                       4
+                                                                                                                                                         https://github.com/mariusmuja/flann
+    1                                                                                                                                                  5
+        https://github.com/searchivarius/nmslib                                                                                                          https://github.com/opencv/opencv
+    2                                                                                                                                                  6
+        https://github.com/nmslib/hnsw                                                                                                                   https://github.com/spotify/annoy
+AUTHOR ET AL.: TITLE                                                                                                                                                                                                                                           9
+
+
+
+                           TABLE 1                                                                                                                                TABLE 2.
+       Parameters of the used datasets on vector spaces                                                                                     Used datasets for repetition of the Non-Metric data tests
+                         benchmark.                                                                                                                                 subset.
+     Dataset                      Description                                        Size     d            BF time   Space                  Dataset           Description                                       Size   d       BF time     Distance
+     SIFT                         Image feature vectors [13]                         1M       128          94 ms     L2                     Wiki-sparse       TF-IDF (term frequency–inverse document           4M     105     5.9 s       Sparse cosine
+     GloVe                        Word embeddings trained on tweets [52]             1.2M     100          95 ms     cosine                                   frequency) vectors (created via GENSIM [58])
+     CoPhIR                       MPEG-7 features extracted from the images [53]     2M       272          370 ms    L2                     Wiki-8            Topic histograms created from sparse TF-IDF       2M     8       -           Jensen–
+
+     Random vectors               Random vectors in hypercube                        30M      4            590 ms    L2                                       vectors of the wiki-sparse dataset (created via                              Shannon      (JS)
+
+     DEEP                         One million subset of the billion deep image       1M       96           60 ms     L2                                       GENSIM [58])                                                                 divergence
+
+                                  features dataset [14]                                                                                     Wiki-128          Topic histograms created from sparse TF-IDF       2M     128     1.17 s      Jensen–
+
+     MNIST                        Handwritten digit images [54]                      60k      784          22 ms     L2                                       vectors of the wiki-sparse dataset (created via                              Shannon      (JS)
+                                                                                                                                                              GENSIM [58])                                                                 divergence
+
+         based on random projection tree forest.                                                                                            ImageNet          Signatures extracted from LSVRC-2014 with         1M     272     18.3 s      SQFD
+                                                                                                                                                              SQFD (signature quadratic form) distance [59]
+     4. VP-tree. A general metric space algorithm with                                                                                      DNA               DNA (deoxyribonucleic acid) dataset sampled       1M     -       2.4 s       Levenshtein
+         metric pruning [50] implemented as a part of                                                                                                         from the Human Genome 5 [34].
+
+         nmslib 1.1.
+                                                                                                                                      slightly faster at high recall compared to the Annoy while
+     5. FALCONN7, version 1.2. A new efficient LSH al-
+                                                                                                                                      strongly outperforms the other algorithms.
+         gorithm for cosine similarity data [51].
+   The comparison was done on a 4X Xeon E5-4650 v2                                                                                    5.3 Comparison in general spaces
+Debian OS system with 128 Gb of RAM. For every algo-                                                                                  A recent comparison of algorithms [34] in general spaces
+rithm we carefully chose the best results at every recall                                                                             (i.e. non-symmetric or with violation of triangle inequali-
+range to evaluate the best possible performance (with                                                                                 ty) showed that the baseline NSW algorithm has severe
+initial values from the testbed defaults). All tests were                                                                             problems on low dimensional datasets. To test the per-
+done in a single thread regime. Hierarchical NSW was                                                                                  formance of the Hierarchical NSW algorithm we have
+compiled using the GCC 5.3 with -Ofast optimization                                                                                   repeated a subset of tests from [34] on which NSW per-
+flag.                                                                                                                                 formed poorly or suboptimal. For that purpose we used a
+   The parameters and description of the used datasets                                                                                built-in nmslib testing system which had scripts to run
+are outlined in Table 1. For all of the datasets except                                                                               tests from [34]. The evaluated algorithms included the
+GloVe we used the L2 distance. For GloVe we used the                                                                                  VP-tree, permutation techniques (NAPP and bruteforce
+cosine similarity which is equivalent to L2 after vector                                                                              filtering) [49, 55-57], the basic NSW algorithm and
+normalization. The brute-force (BF) time is measured by                                                                               NNDescent-produced proximity graphs [29] (both in pair
+the nmslib library.                                                                                                                   with the NSW graph search algorithm). As in the original
+   Results for the vector data are presented in Fig. 13. For                                                                          tests, for every dataset the test includes the results of ei-
+SIFT, GloVE, DEEP and CoPhIR datasets Hierarchical                                                                                    ther NSW or NNDescent, depending on which structure
+NSW clearly outperforms the rivals by a large margin.                                                                                 performed better. No custom distance functions or special
+For low dimensional data (d=4) Hierarchical NSW is
+                     1,0                                                                             1,0                                                                               1,0
+
+
+
+                     0,8                                                                             0,8                                                                               0,8
+
+
+
+                     0,6                                                                             0,6                                                                               0,6
+         Recall
+
+
+
+
+                                                                                            Recall
+
+
+
+
+                                                                                                                                                                              Recall
+
+
+
+
+                     0,4                                          1M SIFT, 10-NN                     0,4                                              1.2M GloVe, 10-NN                0,4                                   2M CoPhIR, 10-NN
+                                                                  BF: 94 ms                                                                           BF: 95 ms                                                              BF: 370 ms
+                                                                       Hierarchical NSW                                                                    Hierarchical NSW                                                       Hierarchical NSW
+                                                                       NSW                                                                                 NSW                                                                    NSW
+                     0,2                                               Annoy                         0,2                                                   Annoy                       0,2                                        Annoy
+                                                                       VP-tree                                                                             VP-tree                                                                VP-tree
+                                                                       FLANN                                                                               FLANN                                                                  FLANN
+                                                                                                                                                           FALCONN
+                     0,0                                                                             0,0                                                                               0,0
+                        0,01            0,1                1         10             100                     0,01           0,1          1               10            100                 0,01    0,1            1                 10          100
+                                                  Query time, ms                                                                 Query time, ms                                                            Query time, ms
+                     1,0                                                                             1,0                                                                               1,0
+
+
+
+                     0,8                                                                             0,8                                                                               0,8
+
+
+
+                     0,6                                                                             0,6                                                                               0,6
+                                                                                            Recall
+
+
+
+
+                                                                                                                                                                              Recall
+            Recall
+
+
+
+
+                     0,4                                                                             0,4                                                                               0,4                                   1M Deep,10-NN
+                                                                  30M random d=4,10-NN                                                            60k MNIST, 10-NN
+                                                                  BF: 590 ms                                                                      BF: 22 ms                                                                  BF: 60 ms
+                                                                       Hierachical NSW                                                                 Hierarchical NSW                                                           Hierarchical NSW
+                                                                       NSW                                                                             NSW                                                                        NSW
+                                                                                                     0,2                                                                               0,2
+                     0,2                                               Annoy                                                                           Annoy                                                                      Annoy
+                                                                       VP-tree                                                                         VP-tree                                                                    VP-tree
+                                                                       FLANN                                                                           FLANN                                                                      FLANN
+                                                                                                     0,0                                                                               0,0
+                           0,01                      0,1                      1                                      0,1                    1                   10                        0,01    0,1             1                10          100
+                                                   Query time, ms                                                                Query time, ms                                                              Query time, ms
+
+  Fig. 13. Results of the comparison of Hierarchical NSW with open source implementations of K-ANNS algorithms on five datasets for 10-
+  NN searches. The time of a brute-force search is denoted as the BF.
+ 7
+     https://github.com/FALCONN-LIB/FALCONN
+10                                                                                                                                                                         IEEE TRANSACTIONS ON JOURNAL NAME, MANUSCRIPT ID
+
+
+               1,0                                                                              1,0                                                                                         1,0
+
+
+
+               0,8
+                                                                                                0,9
+
+
+               0,6
+
+
+
+
+                                                                                                                                                                                   Recall
+      Recall
+
+
+
+
+                                                                                       Recall
+                                                                                                                                                                                            0,8
+                                                                                                0,8
+
+               0,4                                                                                                                                                                                                                                        1M DNA (edit dist), 10-NN
+                                                   4M Wiki-sparse, 10-NN                                                                   2M Wiki-8 (JS-div), 10-NN
+                                                                                                                                                                                                                                                          BF: 2.4 s
+                                                   BF: 5.9 s                                                                                   Hierarchical NSW
+                                                                                                                                                                                                                                                               Hierarchical NSW
+                                                        Hierarchical NSW                        0,7                                            Old kNN(NNDescent)
+                                                                                                                                                                                                                                                               Old kNN (NNDescent)
+               0,2                                      NSW                                                                                    VP-tree
+                                                                                                                                                                                                                                                               VP-tree
+                                                        NAPP                                                                                   NAPP
+                                                                                                                                                                                                                                                               NAPP
+                                                                                                                                                                                            0,6                                                                brute-force filt. bin.
+               0,0                                                                              0,6
+                     1               10              100          1000                                  100              1000             10000                   100000                                          10                                            100                      1000
+                                     Query time, ms                                                              Number of distance computations                                                                                     Query time, ms
+
+                                                   1,0                                                                                   1,00
+
+
+
+
+                                                   0,8                                                                                   0,95
+                                          Recall
+
+
+
+
+                                                                                                                                Recall
+                                                   0,6                                                                                   0,90
+
+
+                                                                                                 2M Wiki-128 (JS-div), 10-NN                                                                      1M ImageNet, 10-NN
+                                                                                                 BF: 1.17 s                                                                                       BF: 18.3 s
+                                                   0,4                                                Hierarchical NSW                   0,85                                                          Hierarchical NSW
+                                                                                                      NSW                                                                                              NSW
+                                                                                                      VP-tree                                                                                          VP-tree
+                                                                                                      NAPP                                                                                             NAPP
+                                                                                                                                                                                                       bruto-force filtering
+                                                   0,2                                                                                   0,80
+                                                         0,1               1                    10                 100                            10                         100                           1000
+                                                                               Query time, ms                                                                                Query time, ms
+ Fig. 14. Results of the comparison of Hierarchical NSW with general space K-ANNS algorithms from the Non Metric Space Library on
+ five datasets for 10-NN searches. The time of a brute-force search is denoted as the BF.
+
+
+                         TABLE 3.                                                                                                                           1,0
+
+     Parameters for comparison between Hierarchical NSW
+       and Faiss on a 200M subset of 1B SIFT dataset.                                                                                                       0,8
+ Algorithm               Build time       Peak memory (runtime)                Parameters                                                                                                                                                                                  200M SIFT, 1-NN
+                                                                                                                                                                                                                                                                               Faiss 1
+ Hierarchical NSW        5.6 hours        64 Gb                                M=16, efConstruction=500 (1)                                                                                                                                                                    Faiss 2
+ Hierarchical NSW        42 minutes       64 Gb                                M=16, efConstruction=40 (2)                                                                                                                                                                     HNSW 1
+                                                                                                                                                            0,6                                                                                                                HNSW 2
+                                                                                                                                                   Recall
+
+
+
+
+ Faiss                   12 hours         30 Gb                                OPQ64, IMI2x14, PQ64 (1)
+
+ Faiss                   11 hours         23.5 Gb                              OPQ32, IMI2x14, PQ32 (2)                                                                                                                                         0,6
+
+                                                                                                                                                            0,4                                                                                 0,5
+                                                                                                                                                                                                                               Query time, ms
+
+
+
+
+memory management were used in this case for Hierar-                                                                                                                                                                                            0,4
+
+                                                                                                                                                                                                                                                0,3
+chical NSW leading to some performance loss.
+                                                                                                                                                            0,2                                                                                 0,2
+
+    The datasets are summarized in Table 2. Further de-                                                                                                                                                                                         0,1
+
+tails of the datasets, spaces and algorithm parameter se-                                                                                                                                                                                             1               10         100
+                                                                                                                                                                                                                                                             Dataset size, millions
+lection can be found in the original work [34]. The brute-                                                                                                  0,0
+force (BF) time is measured by the nmslib library.                                                                                                                         0,1                               1                                             10                          100
+
+    The results are presented in Fig. 14. Hierarchical NSW                                                                                                                                                    Query time, ms
+significantly improves the performance of NSW and is a                                                                                     Fig. 15 Results of comparison with Faiss library on the 200M
+                                                                                                                                           SIFT dataset from [13]. The inset shows the scaling of the query
+leader for any of the tested datasets. The strongest en-                                                                                   time vs the dataset size for Hierarchical NSW.
+hancement over NSW, almost by 3 orders of magnitude is
+observed for the dataset with the lowest dimensionality,                                                                            against PQ algorithms we used the facebook Faiss library 8
+the wiki-8 with JS-divergence. This is an important result                                                                          as the baseline (a new library with state-of-the-art PQ
+that demonstrates the robustness of Hierarchical NSW, as                                                                            algorithms [12, 15] implementations, released after the
+for the original NSW this dataset was a stumbling block.                                                                            current manuscript was submitted) compiled with the
+Note that for the wiki-8 to nullify the effect of implemen-                                                                         OpenBLAS backend. The tests where done for a 200M
+tation results are presented for the distance computations                                                                          subset of 1B SIFT dataset [13] on a 4X Xeon E5-4650 v2
+number instead of the CPU time.                                                                                                     server with 128Gb of RAM. The ann-benchmark testbed
+                                                                                                                                    was not feasible for these experiments because of its reli-
+5.4 Comparison with product quantization based                                                                                      ance on 32-bit floating point format (requiring more than
+    algorithms.                                                                                                                     100 Gb just to store the data). To get the results for Faiss
+Product quantization K-ANNS algorithms [10-17] are                                                                                  PQ algorithms we have utilized built-in scripts with the
+considered as the state-of-the-art on billion scale datasets                                                                        parameters from Faiss wiki9. For the Hierarchical NSW
+since they can efficiently compress stored data, allowing                                                                           algorithm we used a special build outside of the nmslib
+modest RAM usage while achieving millisecond search                                                                                 with a small memory footprint, simple non-vectorized
+times on modern CPUs.
+   To compare the performance of Hierarchical NSW                                                                                          8
+                                                                                                                                                https://github.com/facebookresearch/faiss 2017 May build. From 2018
+                                                                                                                                                Faiss library has its own implementation of Hierarchical NSW.
+                                                                                                                                           9
+                                                                                                                                                https://github.com/facebookresearch/faiss/wiki/Indexing-1G-vectors
+AUTHOR ET AL.: TITLE                                                                                                                         11
+
+
+
+integer distance functions and support for incremental         proach compared to the basic NSW is the loss of the pos-
+index construction10.                                          sibility of distributed search. The search in the Hierar-
+   The results are presented in Fig. 15 with summariza-        chical NSW structure always starts from the top layer,
+tion of the parameters in Table 3. The peak memory con-        thus the structure cannot be made distributed by using
+sumption was measured by using linux “time –v” tool in         the same techniques as described in [26] due to cognes-
+separate test runs after index construction for both of the    tion of the higher layer elements. Simple workarounds
+algorithms. Even though Hierarchical NSW requires sig-         can be used to distribute the structure, such as partition-
+nificantly more RAM, it can achieve much higher accura-        ing the data across cluster nodes studied in [6], however
+cy, while offering a massive advance in search speed and       in this case, the total parallel throughput of the system
+much faster index construction.                                does not scale well with the number of computer nodes.
+   The inset in Fig. 15 presents the scaling of the query         Still, there are other possible known ways to make this
+time vs the dataset size for Hierarchical NSW. Note that       particular structure distributed. Hierarchical NSW is ide-
+the scaling deviates from the pure logarithm, possibly         ologically very similar to the well-known one-
+due to relatively high dimensionality of the dataset.          dimensional exact search probabilistic skip list structure,
+                                                               and thus can use the same techniques to make the struc-
+                                                               ture distributed [45]. Potentially this can lead to even bet-
+6 DISCUSSION                                                   ter distributed performance compared to the base NSW
+By using structure decomposition of navigable small            due to logarithmic scalability and ideally uniform load on
+world graphs together with the smart neighbor selection        the nodes.
+heuristic the proposed Hierarchical NSW approach over-
+comes several important problems of the basic NSW
+structure advancing the state-of–the-art in K-ANN search.      7 ACKNOWLEDGEMENTS
+Hierarchical NSW offers an excellent performance and is        We thank Leonid Boytsov for many helpful discussions,
+a clear leader on a large variety of the datasets, surpas-     assistance with Non-Metric Space Library integration and
+sing the opensource rivals by a large margin in case of        comments on the manuscript. We thank Seth Hoffert and
+high dimensional data. Even for the datasets where the         Azat Davletshin for the suggestions on the manuscript
+previous algorithm (NSW) has lost by orders of magni-          and the algorithm and fellows who contributed to the
+tude, Hierarchical NSW was able to come first. Hierar-         algorithm on the github repository. We also thank Valery
+chical NSW supports continuous incremental indexing            Kalyagin for support of this work.
+and can also be used as an efficient method for getting           The reported study was funded by RFBR, according to
+approximations of the k-NN and relative neighborhood           the research project No. 16-31-60104 mol_а _dk.
+graphs, which are byproducts of the index construction.
+    Robustness of the approach is a strong feature which
+makes it very attractive for practical applications. The
+                                                               8 REFERENCES
+algorithm is applicable in generalized metric spaces per-      [1]   D. G. Lowe, "Distinctive image features from scale-invariant
+forming the best on any of the datasets tested in this pa-           keypoints," International journal of computer vision, vol. 60, no. 2,
+                                                                     pp. 91-110, 2004.
+per, and thus eliminating the need for complicated selec-
+                                                               [2]   S. Deerwester, S. T. Dumais, T. K. Landauer, G. W. Furnas, and
+tion of the best algorithm for a specific problem. We stress         R. A. Harshman, "Indexing by Latent Semantic Analysis," J.
+the importance of the algorithm’s robustness since the               Amer. Soc. Inform. Sci., vol. 41, pp. 391-407, 1990.
+data may have a complex structure with different effec-        [3]   P. N. Yianilos, "Data structures and algorithms for nearest
+tive dimensionality across the scales. For instance, a da-           neighbor search in general metric spaces," in SODA, 1993, vol.
+taset can consist of points lying on a curve that randomly           93, no. 194, pp. 311-321.
+fills a high dimensional cube, thus being high dimension-      [4]   G. Navarro, "Searching in metric spaces by spatial approxima-
+al at large scale and low dimensional at small scale. In             tion," The VLDB Journal, vol. 11, no. 1, pp. 28-46, 2002.
+order to perform efficient search in such datasets an ap-      [5]   E. S. Tellez, G. Ruiz, and E. Chavez, "Singleton indexes for
+                                                                     nearest neighbor search," Information Systems, 2016.
+proximate nearest neighbor algorithm has to work well
+                                                               [6]   M. Muja and D. G. Lowe, "Scalable nearest neighbor algorithms
+for both cases of high and low dimensionality.                       for high dimensional data," Pattern Analysis and Machine Intelli-
+    There are several ways to further increase the efficien-         gence, IEEE Transactions on, vol. 36, no. 11, pp. 2227-2240, 2014.
+cy and applicability of the Hierarchical NSW approach.         [7]   M. E. Houle and M. Nett, "Rank-based similarity search: Reduc-
+There is still one meaningful parameter left which strong-           ing the dimensional dependence," Pattern Analysis and Machine
+ly affects the construction of the index – the number of             Intelligence, IEEE Transactions on, vol. 37, no. 1, pp. 136-150,
+added connections per layer M. Potentially, this parame-             2015.
+ter can be inferred directly by using different                [8]   A. Andoni, P. Indyk, T. Laarhoven, I. Razenshteyn, and L.
+heuristics [4]. It would also be interesting to compare Hi-          Schmidt, "Practical and optimal LSH for angular distance," in
+                                                                     Advances in Neural Information Processing Systems, 2015, pp.
+erarchical NSW on the full 1B SIFT and 1B DEEP
+                                                                     1225-1233.
+datasets [10-14] and add support for element updates and       [9]   P. Indyk and R. Motwani, "Approximate nearest neighbors:
+removal.                                                             towards removing the curse of dimensionality," in Proceedings of
+    One of the apparent shortcomings of the proposed ap-             the thirtieth annual ACM symposium on Theory of computing, 1998,
+                                                                     pp. 604-613: ACM.
+
+ 10
+      https://github.com/nmslib/hnsw
+12                                                                                        IEEE TRANSACTIONS ON JOURNAL NAME, MANUSCRIPT ID
+
+
+
+[10] J. Wang, J. Wang, G. Zeng, R. Gan, S. Li, and B. Guo, "Fast          [28] C. C. Cartozo and P. De Los Rios, "Extended navigability of
+     neighborhood graph search using cartesian concatenation," in              small world networks: exact results and new insights," Physical
+     Multimedia Data Mining and Analytics: Springer, 2015, pp. 397-            review letters, vol. 102, no. 23, p. 238703, 2009.
+     417.                                                                 [29] W. Dong, C. Moses, and K. Li, "Efficient k-nearest neighbor
+[11] M. Norouzi, A. Punjani, and D. J. Fleet, "Fast exact search in            graph construction for generic similarity measures," in Proceed-
+     hamming space with multi-index hashing," Pattern Analysis and             ings of the 20th international conference on World wide web, 2011,
+     Machine Intelligence, IEEE Transactions on, vol. 36, no. 6, pp.           pp. 577-586: ACM.
+     1107-1119, 2014.                                                     [30] A. Ponomarenko, Y. Malkov, A. Logvinov, and V. Krylov, "Ap-
+[12] A. Babenko and V. Lempitsky, "The inverted multi-index," in               proximate Nearest Neighbor Search Small World Approach," in
+     Computer Vision and Pattern Recognition (CVPR), 2012 IEEE Con-            International Conference on Information and Communication Tech-
+     ference on, 2012, pp. 3069-3076: IEEE.                                    nologies & Applications, Orlando, Florida, USA, 2011.
+[13] H. Jegou, M. Douze, and C. Schmid, "Product quantization for         [31] J. M. Kleinberg, "Navigation in a small world," Nature, vol. 406,
+     nearest neighbor search," Pattern Analysis and Machine Intelli-           no. 6798, pp. 845-845, 2000.
+     gence, IEEE Transactions on, vol. 33, no. 1, pp. 117-128, 2011.      [32] M. Boguna, D. Krioukov, and K. C. Claffy, "Navigability of
+[14] A. Babenko and V. Lempitsky, "Efficient indexing of billion-              complex networks," Nature Physics, vol. 5, no. 1, pp. 74-80, 2009.
+     scale datasets of deep descriptors," in Proceedings of the IEEE      [33] A. Ponomarenko, N. Avrelin, B. Naidan, and L. Boytsov,
+     Conference on Computer Vision and Pattern Recognition, 2016, pp.          "Comparative Analysis of Data Structures for Approximate
+     2055-2063.                                                                Nearest Neighbor Search," In Proceedings of The Third Interna-
+[15] M. Douze, H. Jégou, and F. Perronnin, "Polysemous codes," in              tional Conference on Data Analytics, 2014.
+     European Conference on Computer Vision, 2016, pp. 785-801:           [34] B. Naidan, L. Boytsov, and E. Nyberg, "Permutation search
+     Springer.                                                                 methods are efficient, yet faster search is possible," VLDB Pro-
+[16] Y. Kalantidis and Y. Avrithis, "Locally optimized product quan-           cedings, vol. 8, no. 12, pp. 1618-1629, 2015.
+     tization for approximate nearest neighbor search," in Proceed-       [35] D. Krioukov, F. Papadopoulos, M. Kitsak, A. Vahdat, and M.
+     ings of the IEEE Conference on Computer Vision and Pattern Recog-         Boguná, "Hyperbolic geometry of complex networks," Physical
+     nition, 2014, pp. 2321-2328.                                              Review E, vol. 82, no. 3, p. 036106, 2010.
+[17] P. Wieschollek, O. Wang, A. Sorkine-Hornung, and H. Lensch,          [36] A. Gulyás, J. J. Bíró, A. Kőrösi, G. Rétvári, and D. Krioukov,
+     "Efficient large-scale approximate nearest neighbor search on             "Navigable networks as Nash equilibria of navigation games,"
+     the gpu," in Proceedings of the IEEE Conference on Computer Vision        Nature Communications, vol. 6, p. 7651, 2015.
+     and Pattern Recognition, 2016, pp. 2027-2035.                        [37] Y. Lifshits and S. Zhang, "Combinatorial algorithms for nearest
+[18] S. Arya and D. M. Mount, "Approximate Nearest Neighbor                    neighbors, near-duplicates and small-world design," in Proceed-
+     Queries in Fixed Dimensions," in SODA, 1993, vol. 93, pp. 271-            ings of the Twentieth Annual ACM-SIAM Symposium on Discrete
+     280.                                                                      Algorithms, 2009, pp. 318-326: Society for Industrial and Ap-
+[19] J. Wang and S. Li, "Query-driven iterated neighborhood graph              plied Mathematics.
+     search for large scale indexing," in Proceedings of the 20th ACM     [38] A. Karbasi, S. Ioannidis, and L. Massoulie, "From Small-World
+     international conference on Multimedia, 2012, pp. 179-188: ACM.           Networks to Comparison-Based Search," Information Theory,
+[20] Z. Jiang, L. Xie, X. Deng, W. Xu, and J. Wang, "Fast Nearest              IEEE Transactions on, vol. 61, no. 6, pp. 3056-3074, 2015.
+     Neighbor Search in the Hamming Space," in MultiMedia Model-          [39] O. Beaumont, A.-M. Kermarrec, and É. Rivière, "Peer to peer
+     ing, 2016, pp. 325-336: Springer.                                         multidimensional overlays: Approximating complex struc-
+[21] E. Chávez and E. S. Tellez, "Navigating k-nearest neighbor                tures," in Principles of Distributed Systems: Springer, 2007, pp.
+     graphs to solve nearest neighbor searches," in Advances in Pat-           315-328.
+     tern Recognition: Springer, 2010, pp. 270-280.                       [40] O. Beaumont, A.-M. Kermarrec, L. Marchal, and É. Rivière,
+[22] K. Aoyama, K. Saito, H. Sawada, and N. Ueda, "Fast approxi-               "VoroNet: A scalable object network based on Voronoi tessella-
+     mate similarity search based on degree-reduced neighborhood               tions," in Parallel and Distributed Processing Symposium, 2007.
+     graphs," in Proceedings of the 17th ACM SIGKDD international              IPDPS 2007. IEEE International, 2007, pp. 1-10: IEEE.
+     conference on Knowledge discovery and data mining, 2011, pp. 1055-   [41] J. Kleinberg, "The small-world phenomenon: An algorithmic
+     1063: ACM.                                                                perspective," in Proceedings of the thirty-second annual ACM sym-
+[23] G. Ruiz, E. Chávez, M. Graff, and E. S. Téllez, "Finding Near             posium on Theory of computing, 2000, pp. 163-170: ACM.
+     Neighbors Through Local Search," in Similarity Search and Ap-        [42] J. Travers and S. Milgram, "An experimental study of the small
+     plications: Springer, 2015, pp. 103-109.                                  world problem," Sociometry, pp. 425-443, 1969.
+[24] R. Paredes, "Graphs for metric space searching," PhD thesis,         [43] D. J. Watts and S. H. Strogatz, "Collective dynamics of ‘small-
+     University of Chile, Chile, 2008. Dept. of Computer Science               world’networks," Nature, vol. 393, no. 6684, pp. 440-442, 1998.
+     Tech         Report       TR/DCC-2008-10.         Available     at   [44] Y. A. Malkov and A. Ponomarenko, "Growing homophilic net-
+     http://www.dcc.uchile.cl/~raparede/publ/08PhDthesis.pdf,                  works are natural navigable small worlds," PloS one, p.
+     2008.                                                                     e0158162, 2016.
+[25] Y. Malkov, A. Ponomarenko, A. Logvinov, and V. Krylov,               [45] M. T. Goodrich, M. J. Nelson, and J. Z. Sun, "The rainbow skip
+     "Scalable distributed algorithm for approximate nearest neigh-            graph: a fault-tolerant constant-degree distributed data struc-
+     bor search problem in high dimensional general metric spaces,"            ture," in Proceedings of the seventeenth annual ACM-SIAM sympo-
+     in Similarity Search and Applications: Springer Berlin Heidelberg,        sium on Discrete algorithm, 2006, pp. 384-393: Society for Indus-
+     2012, pp. 132-147.                                                        trial and Applied Mathematics.
+[26] Y. Malkov, A. Ponomarenko, A. Logvinov, and V. Krylov, "Ap-          [46] G. T. Toussaint, "The relative neighbourhood graph of a finite
+     proximate nearest neighbor algorithm based on navigable small             planar set," Pattern recognition, vol. 12, no. 4, pp. 261-268, 1980.
+     world graphs," Information Systems, vol. 45, pp. 61-68, 2014.        [47] B. Harwood and T. Drummond, "FANNG: fast approximate
+[27] W. Pugh, "Skip lists: a probabilistic alternative to balanced             nearest neighbour graphs," in Proceedings of the IEEE Conference
+     trees," Communications of the ACM, vol. 33, no. 6, pp. 668-676,           on Computer Vision and Pattern Recognition, 2016, pp. 5713-5722.
+     1990.                                                                [48] R. A. Dwyer, "Higher-dimensional Voronoi diagrams in linear
+                                                                               expected time," Discrete & Computational Geometry, vol. 6, no. 3,
+                                                                               pp. 343-367, 1991.
+AUTHOR ET AL.: TITLE                                                      13
+
+
+
+[49] L. Boytsov and B. Naidan, "Engineering Efficient and Effective
+     Non-metric Space Library," in Similarity Search and Applications:
+     Springer, 2013, pp. 280-293.
+[50] L. Boytsov and B. Naidan, "Learning to prune in metric and
+     non-metric spaces," in Advances in Neural Information Processing
+     Systems, 2013, pp. 1574-1582.
+[51] A. Andoni and I. Razenshteyn, "Optimal Data-Dependent
+     Hashing for Approximate Near Neighbors," presented at the
+     Proceedings of the Forty-Seventh Annual ACM on Symposium
+     on Theory of Computing, Portland, Oregon, USA, 2015.
+[52] J. Pennington, R. Socher, and C. D. Manning, "Glove: Global
+     vectors for word representation," Proceedings of the Empiricial
+     Methods in Natural Language Processing (EMNLP 2014), vol. 12,
+     pp. 1532-1543, 2014.
+[53] P. Bolettieri et al., "CoPhIR: a test collection for content-based
+     image retrieval," arXiv preprint arXiv:0905.4627, 2009.
+[54] Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, "Gradient-based
+     learning applied to document recognition," Proceedings of the
+     IEEE, vol. 86, no. 11, pp. 2278-2324, 1998.
+[55] E. Chávez, M. Graff, G. Navarro, and E. Téllez, "Near neighbor
+     searching with K nearest references," Information Systems, vol.
+     51, pp. 43-61, 2015.
+[56] E. C. Gonzalez, K. Figueroa, and G. Navarro, "Effective proxim-
+     ity retrieval by ordering permutations," Pattern Analysis and
+     Machine Intelligence, IEEE Transactions on, vol. 30, no. 9, pp.
+     1647-1658, 2008.
+[57] E. S. Tellez, E. Chávez, and G. Navarro, "Succinct nearest
+     neighbor search," Information Systems, vol. 38, no. 7, pp. 1019-
+     1030, 2013.
+[58] P. Sojka, "Software framework for topic modelling with large
+     corpora," in In Proceedings of the LREC 2010 Workshop on New
+     Challenges for NLP Frameworks, 2010: Citeseer.
+[59] C. Beecks, "Distance-based similarity models for content-based
+     multimedia retrieval," Hochschulbibliothek der Rheinisch-
+     Westfälischen Technischen Hochschule Aachen, 2013.
+
+
+                     Yury A. Malkov received a Master’s degree in
+                     physics from Nizhny Novgorod State University in
+                     2009, and a PhD degree in laser physics from the
+                     Institute of Applied Physics RAS in 2015. He is
+                     author of 20+ papers on physics and computer
+                     science. Yury currently occupies a position of a
+                     Project Leader in Samsung AI Center in Moscow.
+                     His current research interests include deep learn-
+                     ing, scalable similarity search, biological and
+artificial neural networks.
+
+                   Dmitry A. Yashunin received a Master’s degree
+                   in physics from Nizhny Novgorod State University
+                   in 2009, and a PhD degree in laser physics from
+                   the Institute of Applied Physics RAS in 2015.
+                   From 2008 to 2012 he was working in Mera Net-
+                   works. He is author of 10+ papers on physics.
+                   Dmitry currently woks at Intelli-Vision in the posi-
+tion of a leading research engineer. His current research interests
+include scalable similarity search, computer vision and deep learn-
+ing.
+

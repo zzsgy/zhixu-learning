@@ -1,0 +1,48 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                                                                                                                                  847
+
+   To illustrate, let us examine a set of bits held in the B3 file of an Allen-Bradley SLC 500 PLC,
+showing how each row (element) of this data file would be read by an SQO instruction as it stepped
+through its positions:
+
+
+      Data File B3 (bin) -- BINARY
+                                                                                                                                                                                         If File = #B3:0, then . . .
+      B3:0      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+      B3:1      0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 1                                                                                                                                              Read at position = 1
+      B3:2      1 0 0 0 0 0 1 1 0 0 0 0 0 0 1 0                                                                                                                                              Read at position = 2
+      B3:3      0 0 0 1 0 0 0 0 0 1 0 1 0 1 1 0                                                                                                                                              Read at position = 3
+                Bit 15      Bit 14      Bit 13      Bit 12      Bit 11      Bit 10     Bit 9     Bit 8     Bit 7     Bit 6     Bit 5     Bit 4     Bit 3     Bit 2     Bit 1     Bit 0
+
+
+    The sequencer’s position number is added to the file reference address as an offset. Thus, if the
+data file is specified in the SQO instruction box as #B3:0, then B3:1 will be the row of bits read
+when the sequencer’s position value is 1, B3:2 will be the row of bits read when the position value
+is 2, and so on.
+    The mask value specified in the SQO instruction tells the instruction which bits out of each row
+will be copied to the destination address. A mask value of FFFFh (FFFF in hexadecimal format)
+means all 16 bits of each B3 word will be read and written to the destination. A mask value of 0001h
+means only the first (least-significant) bit will be read and written, with the rest being ignored.
+    Let’s see what would happen with an SQO instruction having a mask value of 000Fh, starting
+from file index #B3:0, and writing to a destination that is output register O:0.0, given the bit array
+values in file B3 shown above:
+
+
+     B3:0    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+     B3:1    0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 1
+     B3:2    1 0 0 0 0 0 1 1 0 0 0 0 0 0 1 0                                                                                                                                                 Read at position = 2
+     B3:3    0 0 0 1 0 0 0 0 0 1 0 1 0 1 1 0
+             Bit 15      Bit 14      Bit 13      Bit 12      Bit 11      Bit 10      Bit 9     Bit 8     Bit 7     Bit 6     Bit 5     Bit 4     Bit 3     Bit 2     Bit 1     Bit 0
+
+
+
+     Mask 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1                                                                                                                                                000Fh
+
+                                                                                                                                                                                         Output register as written
+     O:0.0 X X X X X X X X X X X X 0 0 1 0                                                                                                                                               at sequencer position = 2
+
+    When this SQO instruction is at position 2, it reads the bit values 0010 from B3:2 and writes
+only those four bits to O:0.0. The “X” symbols shown in the illustration mean that all the other
+bits in that output register are untouched – the SQO instruction does not write to those bits because
+they are “masked off” from being written. You may think of the mask’s zero bits inhibiting source
+bits from being written to the destination word in the same sense that masking tape prevents paint
+from being applied to a surface.

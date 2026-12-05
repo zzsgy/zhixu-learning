@@ -1,0 +1,36 @@
+32.3. PRACTICAL MEASURES OF RELIABILITY                                                            2635
+
+   These curves are precisely identical to those seen in RC (resistor-capacitor) charging circuits,
+with voltage and current tracing complementary paths: one climbing to 100% and the other falling
+to 0%, but both of them doing so at ever-decreasing rates. Despite the asymptotic approach of
+both curves, however, we can describe their approaches in an RC circuit with a constant value τ ,
+otherwise known as the time constant for the RC circuit. Failure rate (λ) plays a similar role in
+describing the failed/surviving curves of a batch of tested components:
+
+                         Nsurviving = No e−λt        Nf ailed = No 1 − e−λt
+                                                                              
+
+Where,
+  Nsurviving = Number of components surviving at time t
+  Nf ailed = Number of components failed at time t
+  No = Total number of components in test batch
+  e = Euler’s constant (≈ 2.71828)
+  λ = Failure rate (assumed to be a constant during the useful life period)
+
+   Following these formulae, we see that 63.2% of the components will fail (36.8% will survive) when
+λt = 1 (i.e. after one “time constant” has elapsed).
+
+    Unfortunately, this definition for lambda doesn’t make much intuitive sense. There is a way,
+however, to model failure rate in a way that not only makes more immediate sense, but is also more
+realistic to industrial applications. Imagine a different testing protocol where we maintain a constant
+sample quantity of components over the entire testing period by immediately replacing each failed
+device with a working substitute as soon as it fails. Now, the number of functioning devices under
+test will remain constant rather than declining as components fail. Imagine counting the number
+of “fails” (dice falling on a “1”) for each batch roll, and then rolling all the dice in each successive
+trial rather than setting aside the “failed” dice and only rolling those remaining. If we did this, we
+would expect a constant fraction 16 of the six-sided dice to “fail” with each and every roll. The
+                                        
+
+number of failures per roll divided by the total number of dice would be the failure rate (lambda, λ)
+for these dice. We do not see a curve over time because we do not let the failed components remain
+failed, and thus we see a constant number of failures with each period of time (with each group-roll).

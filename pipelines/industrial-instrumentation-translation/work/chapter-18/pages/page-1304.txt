@@ -1,0 +1,63 @@
+18.5. LRV AND URV SETTINGS, DIGITAL TRIM (DIGITAL TRANSMITTERS)                                                 1277
+
+   In this next example, we see what an output (DAC) error would look like with another differential
+pressure transmitter subjected to the same test:
+
+                                                                                 DMM
+                                                                                                        mA
+
+
+                          Transmitter with DAC (output) error
+                                                                                        V                   A
+                                                             Loop resistor
+
+
+                                                                             + 24 VDC   V                   A
+                                                                             −                  OFF
+
+
+
+
+                                                                                            A         COM
+
+
+
+
+                                                                                HART communicator
+                                      H   L
+                          Precision           (vent)
+
+                          pressure                                  Online
+                          regulator
+                                                                     1 Device setup
+                                                                     2 PV   25.002 inH2O
+                                                                     3 AO      12.001 mA
+                                                                     4 LRV   0.000 inH2O
+                                                                     5 URV 50.000 inH2O
+
+                                                       "WC
+                    Compressed
+                     air supply
+                                  Digital pressure gauge
+
+
+
+
+    Once again, the calibration standard for pressure input to the transmitter is a digital pressure
+gauge, registering 25.00 inches of water column. A digital multimeter (DMM) still serves as our
+calibration standard for the current output, and it registers 11.93 milliamps. Since we expect 12.00
+milliamps output at this pressure (given the transmitter’s range values of 0 to 50 inches W.C.), we
+immediately know from the pressure gauge and multimeter readings that some sort of calibration
+error exists in this transmitter (just as before). Comparing the HART communicator’s displays of
+PV and AO against our calibration standards reveals more information about the nature of this
+error: we see that the PV value (25.002 inches W.C.) agrees with the digital pressure gauge while
+the AO value (12.001 mA) does not agree with the digital multimeter. This tells us the calibration
+error lies within the digital-to-analog converter (DAC) of the transmitter and not with the sensor
+(input). Thus, the correct calibration procedure to perform on this errant transmitter is an output
+trim.
+    Note how in both scenarios it was absolutely necessary to interrogate the transmitter’s
+microprocessor registers with a HART communicator to determine where the error was located.
+Merely comparing the pressure and current standards’ indications was not enough to tell us any
+more than the fact we had some sort of calibration error inside the transmitter. Not until we viewed
+the microprocessor’s own values of PV and AO could we determine whether the calibration error
+was related to the ADC (input), the DAC (output), or perhaps even both.

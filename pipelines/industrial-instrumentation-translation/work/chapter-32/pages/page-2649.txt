@@ -1,0 +1,47 @@
+2622                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+    A practical application of this would be the calculation of failure probability for a double-block
+valve assembly, designed to positively stop the flow of a dangerous process fluid. Double-block
+valves are used to provide increased assurance of shut-off, since the shutting of either block valve is
+sufficient in itself to stop fluid flow. The probability of failure for a double-block valve assembly –
+“failure” defined as not being able to stop fluid flow when needed – is the product of each valve’s
+un-dependability (i.e. probability of failing in the open position when commanded to shut off):
+
+                         Block valve #1                    Block valve #2
+
+                                 S                                 S
+
+
+
+                     P(fail open) = 0.0002             P(fail open) = 0.0003
+
+    With these two valves in service, the probability of neither valve successfully shutting off flow
+(i.e. both valve 1 and valve 2 failing on demand; remaining open when they should shut) is the
+product of their individual failure probabilities.
+
+                   P (assembly fail) = P (valve 1 fail open) × P (valve 2 fail open)
+
+
+                                 P (assembly fail) = 0.0002 × 0.0003
+
+                             P (assembly fail) = 0.00000006 = 6 × 10−8
+    An extremely important assumption in performing such an AND calculation is that the
+probabilities of failure for each valve are completely unrelated. For instance, if the failure
+probabilities of both valve 1 and valve 2 were largely based on the possibility of a certain residue
+accumulating inside the valve mechanism (causing the mechanism to freeze in the open position),
+and both valves were equally susceptible to this residue accumulation, there would be virtually no
+advantage to having double block valves. If said residue were to accumulate in the piping, it would
+affect both valves practically the same. Thus, the failure of one valve due to this effect would
+virtually ensure the failure of the other valve as well. The probability of simultaneous or sequential
+events being the product of the individual events’ probabilities is true if and only if the events in
+question are completely independent.
+    We may illustrate the same caveat with the sequential rolling of a die. Our previous calculation
+showed the probability of rolling a “four” on the first toss and a “one” on the second toss to be
+1    1      1
+6 × 6 , or 36 . However, if the person throwing the die is extremely consistent in their throwing
+technique and the way they orient the die after each throw, such that rolling a “four” on one toss
+makes it very likely to roll a “one” on the next toss, the sequential events of a “four” followed by
+a “one” would be far more likely than if the two events were completely random and independent.
+The probability calculation of 61 × 61 = 361
+                                             holds true only if all the throws’ results are completely
+unrelated to each other.

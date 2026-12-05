@@ -1,0 +1,35 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                           827
+
+    One solution to this problem is to use an up/down counter, capable of both incrementing
+(counting up) and decrementing (counting down), and equip this counter with two light-beam sensors
+capable of determining direction of travel. If two light beams are oriented parallel to each other,
+closer than the width of the narrowest object passing along the conveyor belt, we will have enough
+information to determine direction of object travel:
+
+
+                              Reverse
+                               travel
+         Sources         (B breaks before A)            Sensors
+
+                                                             A
+
+                                                             B
+
+                                                         Forward travel timing
+
+                                                         A
+
+                                                         B
+                                                                 Time
+                                 Forward
+                                  travel                 Reverse travel timing
+                               (A breaks before B)
+
+                                                         A
+
+                                                         B
+                                                                 Time
+
+   This is called quadrature signal timing, because the two pulse waveforms are approximately 90o
+(one-quarter of a period) apart in phase. We can use these two phase-shifted signals to increment or
+decrement an up/down counter instruction, depending on which pulse leads and which pulse lags.

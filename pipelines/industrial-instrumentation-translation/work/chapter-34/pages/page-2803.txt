@@ -1,0 +1,66 @@
+2776                            CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+effect on FFC-23.
+
+    Only at this point in time are we fully ready to analyze the effects of FT-24 failing with a low-
+flow signal. Once again, we may annotate the failure on the diagram as well, arbitrarily electing to
+use blue “up” and “down” arrows and bold text to indicate the directions of change for each signal
+immediately following the failure of FT-24:
+
+
+                                         Immediate effects of FT-24 failing low
+
+                                                                  Output        AIC    PV
+                                                                                                                          Neutralizer product
+                                                                                 28                                          pH signal
+                                                                            Direct action
+                                                                             e = PV-SP
+                                                                                                         Neutralizer
+
+                                     Reverse action  Remote SP                                    MW                            Median
+                                        e = SP-PV                                                                                                  pH
+                                                                                                  24"
+                                            Output FFC Wild flow                                                       AY                    AIT
+                                                                                                                       28                    28a
+                                                     23
+                      Closes valve
+                                                       PV (captive                                                                                 pH
+                                                          flow)    FT                                                                        AIT
+                        FV                                                                                                                   28b
+                                                  Acid flow signal 23
+                        23
+                                     P                                                                                                             pH
+ Nitric acid supply
+                                                                   M                                                   FOUNDATION Fieldbus   AIT
+ Dwg. 12051                      ATO                                                                                                         28c
+                                                                                       Lead/Lag
+
+
+                                                                                 FY
+                                                                                 23
+                                             FE
+                                             24
+ Ammonia /
+ off-gas
+ Dwg. 10927                                                                        Ammonia flow signal
+
+                                                      FT
+                                                      24
+                                                                        H
+                                          Fails low             FIR
+                                          Ammonia flow signal   24      L
+
+
+
+
+    As FT-24’s signal fails low, the “wild” flow signal to FFC-23 goes low as well. Since we have
+already determined that input has a non-inverting effect on the ratio controller, we may conclude
+control valve FV-23 will close as a result, decreasing the flow of nitric acid into the neutralizer. This
+analysis becomes trivial after we’ve done the work of annotating the diagram with our own notes
+showing how the instruments are supposed to function. Without this set-up, the task of analyzing
+the effects of FT-24 failing low would be much more difficult.
+
+
+34.4             Mathematical problem-solving techniques
+Some problem-solving techniques are unique to quantitative problems, involving mathematical
+calculations. In this section we will explore some useful tips to help you solve such problems.

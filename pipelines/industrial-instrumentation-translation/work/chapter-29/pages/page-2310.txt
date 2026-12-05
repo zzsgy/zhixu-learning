@@ -1,0 +1,42 @@
+29.4. PROPORTIONAL-ONLY CONTROL                                                                      2283
+
+    The direction of action required of the controller is determined by the nature of the process,
+transmitter, and final control element. In the case of the crude mechanical level controller, the action
+needs to be direct so that a greater liquid level will result in a further-open control valve to drain the
+vessel faster. In the case of the automated heat exchanger shown earlier, we are assuming that an
+increasing output signal sent to the control valve results in increased steam flow, and consequently
+higher temperature, so our controller will need to be reverse-acting (i.e. an increase in measured
+temperature results in a decrease in output signal; error calculated as SP−PV):
+
+                                    Steam in
+                                                                       Reverse-acting
+                                                                        (e = SP-PV)
+
+                                                                            TC
+                                                                                        SP
+
+
+
+                                                                           PV
+                                              TV
+
+
+
+                                                                            TT
+
+
+
+
+                                    Steam out
+
+    After the error has been calculated, the controller then multiplies the error signal by a constant
+value called the gain, which is programmed into the controller. The resulting figure, plus a “bias”
+quantity, becomes the output signal sent to the valve to proportion it. The “gain” value is exactly
+what it seems to be for anyone familiar with electronic amplifier circuits: a ratio of output to input.
+In this case, the gain of a proportional controller is the ratio of output signal change to input signal
+change, or how aggressive the controller reacts to changes in input (PV or SP).
+    To give a numerical example, a loop controller set to have a gain of 4 will change its output
+signal by 40% if it sees an input change of 10%: the ratio of output change to input change will be
+4:1. Whether the input change comes in the form of a setpoint adjustment, a drift in the process
+variable, or some combination of the two does not matter to the magnitude of the output change.
+    The bias value of a proportional controller is simply the value of its output whenever process

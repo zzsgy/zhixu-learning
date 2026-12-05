@@ -1,0 +1,45 @@
+30.1. PROCESS CHARACTERISTICS                                                                                      2443
+
+orders and lag times. As discussed in the previous subsection, almost every physical function
+exhibits some form of lag. Even the instruments we use to measure process variables have their
+own (usually very short) lag times. Control valves may have substantial lag times, measured in the
+tens of seconds for some large valves. Thus, a “slow” control valve exerting control over a first-order
+process effectively creates a second-order loop response. Thermowells used with temperature sensors
+such as thermocouples and RTDs can also introduce lag times into a loop (especially if the sensing
+element is not fully contacting the bottom of the well!).
+    This means it is nearly impossible to have a control loop with a purely first-order response.
+Many real loops come close to being first-order, but only because the lag time of the physical
+process swamps (dominates) the relatively tiny lag times of the instruments. For inherently fast
+processes such as liquid flow and liquid pressure control, however, the process response is so fast
+that even short time lags in valve positioners, transmitters, and other loop instruments significantly
+alter the loop’s dynamic character.
+
+    Multiple-order lags are relevant to the issue of PID loop tuning because they encourage oscillation.
+The more lags there are in a system, the more delayed and “detached” the process variable becomes
+from the controller’s output signal.
+    A system with lag time exhibits phase shift when driven by a sinusoidal stimulus: the outgoing
+waveform lags behind the input waveform by a certain number of degrees at one frequency. The
+exact amount of phase shift depends on frequency – the higher the frequency, the more phase shift
+(to a maximum of −90o for a first-order lag):
+
+
+
+                                                     Function
+                                  Input              with lag               Output
+
+
+
+                               Input                                 Phase shift
+
+                                          Output
+
+
+
+
+                                                Time
+    The phase shifts of multiple, cascaded lag functions (or processes, or physical effects) add up.
+This means each lag in a system contributes an additional negative phase shift to the loop. This
+can be detrimental to negative feedback, which by definition is a 180o phase shift. If sufficient lags
+exist in a system, the total loop phase shift may approach 360o , in which case the feedback becomes
+positive (regenerative): a necessary15 condition for oscillation.
+ 15 The so-called Barkhausen criterion for oscillation in a feedback system is that the total loop gain is at least unity

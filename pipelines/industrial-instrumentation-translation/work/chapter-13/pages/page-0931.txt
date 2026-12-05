@@ -1,0 +1,49 @@
+904                                 CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+13.7.5     Troubleshooting current loops with voltage measurements
+If neither component (diode nor shunt resistor) is pre-installed in the circuit, and if a Hall-
+effect (clamp-on) precision milliammeter is unavailable, a technician may still perform useful
+troubleshooting measurements using nothing but a DC voltmeter. Here, however, one must be
+careful of how to interpret these voltage measurements, for they may not directly correspond to the
+loop current as was the case with measurements taken in parallel with the precision resistor.
+    Take for example this 4-20 mA loop where a controller sends a command signal to an I/P
+transducer:
+
+
+              Controller
+
+                           PV
+                                                                                         Control valve
+                           SP
+                                                         20 PSI
+                           Out                         instrument
+                                                        air supply
+          A                                                                      air tubing
+            /M                                       air tubing
+                                                                   I
+                                                                       /P
+          Dependent
+           current         Output     2-wire cable
+           source
+
+                                                       Acts as an electrical load
+       Acts as an electrical source
+                                                       Transducer
+                                               (Current-to-Pressure converter)
+
+
+    There is no standardized resistance value for I/P transducer coils, and so the amount of voltage
+dropped across the I/P terminals for any given amount of loop current will be unique for every
+different model of I/P. The Fisher model 567 I/P transducer built for 4-20 mA signals has a normal
+coil resistance of 176 ohms. Thus, we would expect to see a voltage drop of approximately 0.7
+volts at 4 mA and a drop of approximately 3.5 volts at 20 mA across the I/P terminals. Since the
+controller output terminals are directly in parallel with the I/P terminals, we would expect to see
+approximately the same voltage there as well (slightly greater due to wire resistance). The lack of
+known precision in the I/P coil resistance makes it difficult to tell exactly how much current is in
+the loop for any given voltage measurement we take with a voltmeter. However, if we do know the
+approximate coil resistance of the I/P, we can at least obtain an estimate of loop current, which is
+usually good enough for diagnostic purposes.
+    If the I/P coil resistance is completely unknown, voltage measurements become useless for
+quantitative determination of loop current. Voltage measurements would be useful only for
+qualitatively determining loop continuity (i.e. whether there is a break in the wiring between the
+controller and I/P).

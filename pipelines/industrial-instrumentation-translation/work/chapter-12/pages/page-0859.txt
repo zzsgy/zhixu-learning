@@ -1,0 +1,41 @@
+832                                  CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    The other major type of PLC timer instruction is the off-delay timer. This timer instruction
+differs from the on-delay type in that the timing function begins as soon as the instruction is de-
+activated, not when it is activated. An application for an off-delay timer is a cooling fan motor
+control for a large industrial engine. In this system, the PLC starts an electric cooling fan as soon as
+the engine is detected as rotating, and keeps that fan running for two minutes following the engine’s
+shut-down to dissipate residual heat:
+
+          Real-world I/O wiring
+                            Discrete input                           Discrete output
+                                card                                      card    Cooling fan
+                                                                                      contactor coil
+            Engine speed switch
+                                                     OUT_contactor_fan
+
+                                         IN_switch_enginespeed
+
+
+
+
+          PLC program
+
+                 IN_switch_enginespeed                                        OUT_contactor_fan
+
+                                                          IN              Q
+                                                               TOF
+                                                  120     PT             ET       0
+                                         (120 seconds = 2 minutes)
+
+
+
+
+    When the input (IN) to this timer instruction is activated, the output (Q) immediately activates
+(with no time delay at all) to turn on the cooling fan motor contactor. This provides the engine
+with cooling as soon as it begins to rotate (as detected by the speed switch connected to the PLC’s
+discrete input). When the engine stops rotating, the speed switch returns to its normally-open
+position, de-activating the timer’s input signal which starts the timing sequence. The Q output
+remains active while the timer counts from 0 seconds to 120 seconds. As soon as it reaches 120
+seconds, the output de-activates (shutting off the cooling fan motor) and the elapsed time value
+remains at 120 seconds until the input re-activates, at which time it resets back to zero.

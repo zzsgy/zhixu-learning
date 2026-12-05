@@ -1,0 +1,27 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                    2573
+
+    Another method used to prevent integral windup is to make use of the feedback input available on
+some PID function blocks. This is an input used to calculate the integral term of the PID equation.
+In the days of pneumatic PID controllers, this option used to be called external reset. Normally
+connected to the output of the PID block, if connected to the output of the high-limit function it
+will let the controller know whether or not any attempt to wind up the output is having an effect.
+If the output has been de-selected by the high-limit block, integral windup will cease:
+
+                                     Another technique for mitigating
+                                    master controller integral wind-up
+                         LSP
+
+
+            Feedback           PV
+              input      TIC                                     From metal temp. transmitter
+
+                                                                 From air temp. transmitter
+
+
+                                                 PV
+                                          SP
+                                TY             TIC
+                                                 Output
+
+                                                     Valve
+                                                             Air flow

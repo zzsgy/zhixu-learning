@@ -1,0 +1,445 @@
+{
+  "formulas": [
+    {
+      "value": "\\(x\\)",
+      "context": "e combine a pre-trained retriever&#160;(<em>Query Encoder</em> + <em>Document Index</em>) with a pre-trained seq2seq model (<em>Generator</em>) and fine-tune end-to-end. For query \\(x\\), we use Maximum Inner Product Search (MIPS) to find the top-K documents \\(z_{i}\\). For final prediction \\(y\\), we treat \\(z\\) as a latent variable and marginalize over seq2seq pre"
+    },
+    {
+      "value": "\\(z_{i}\\)",
+      "context": "Index</em>) with a pre-trained seq2seq model (<em>Generator</em>) and fine-tune end-to-end. For query \\(x\\), we use Maximum Inner Product Search (MIPS) to find the top-K documents \\(z_{i}\\). For final prediction \\(y\\), we treat \\(z\\) as a latent variable and marginalize over seq2seq predictions given different documents.</figcaption>\n</figure>\n</section>\n<section>\n<h"
+    },
+    {
+      "value": "\\(y\\)",
+      "context": "eq2seq model (<em>Generator</em>) and fine-tune end-to-end. For query \\(x\\), we use Maximum Inner Product Search (MIPS) to find the top-K documents \\(z_{i}\\). For final prediction \\(y\\), we treat \\(z\\) as a latent variable and marginalize over seq2seq predictions given different documents.</figcaption>\n</figure>\n</section>\n<section>\n<h2>2 Methods</h2>\n\n<p>We expl"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "m>Generator</em>) and fine-tune end-to-end. For query \\(x\\), we use Maximum Inner Product Search (MIPS) to find the top-K documents \\(z_{i}\\). For final prediction \\(y\\), we treat \\(z\\) as a latent variable and marginalize over seq2seq predictions given different documents.</figcaption>\n</figure>\n</section>\n<section>\n<h2>2 Methods</h2>\n\n<p>We explore RAG models, "
+    },
+    {
+      "value": "\\(x\\)",
+      "context": "ginalize over seq2seq predictions given different documents.</figcaption>\n</figure>\n</section>\n<section>\n<h2>2 Methods</h2>\n\n<p>We explore RAG models, which use the input sequence \\(x\\) to retrieve text documents \\(z\\) and use them as additional context when generating the target sequence \\(y\\). As shown in Figure <a rel=\"noopener noreferrer nofollow\" target=\"_bl"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": " given different documents.</figcaption>\n</figure>\n</section>\n<section>\n<h2>2 Methods</h2>\n\n<p>We explore RAG models, which use the input sequence \\(x\\) to retrieve text documents \\(z\\) and use them as additional context when generating the target sequence \\(y\\). As shown in Figure <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html"
+    },
+    {
+      "value": "\\(y\\)",
+      "context": " Methods</h2>\n\n<p>We explore RAG models, which use the input sequence \\(x\\) to retrieve text documents \\(z\\) and use them as additional context when generating the target sequence \\(y\\). As shown in Figure <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#S1.F1\">1</a>, our models leverage two components: (i) a retriever"
+    },
+    {
+      "value": "\\(p_{\\eta}(z|x)\\)",
+      "context": " As shown in Figure <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#S1.F1\">1</a>, our models leverage two components: (i) a retriever \\(p_{\\eta}(z|x)\\) with parameters \\(\\eta\\) that returns (top-K truncated) distributions over text passages given a query \\(x\\) and (ii) a generator \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) parametrized "
+    },
+    {
+      "value": "\\(\\eta\\)",
+      "context": "er noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#S1.F1\">1</a>, our models leverage two components: (i) a retriever \\(p_{\\eta}(z|x)\\) with parameters \\(\\eta\\) that returns (top-K truncated) distributions over text passages given a query \\(x\\) and (ii) a generator \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) parametrized by \\(\\theta\\) that genera"
+    },
+    {
+      "value": "\\(x\\)",
+      "context": "1</a>, our models leverage two components: (i) a retriever \\(p_{\\eta}(z|x)\\) with parameters \\(\\eta\\) that returns (top-K truncated) distributions over text passages given a query \\(x\\) and (ii) a generator \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) parametrized by \\(\\theta\\) that generates a current token based on a context of the previous \\(i-1\\) tokens \\(y_{1:i-1}\\),"
+    },
+    {
+      "value": "\\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)",
+      "context": "two components: (i) a retriever \\(p_{\\eta}(z|x)\\) with parameters \\(\\eta\\) that returns (top-K truncated) distributions over text passages given a query \\(x\\) and (ii) a generator \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) parametrized by \\(\\theta\\) that generates a current token based on a context of the previous \\(i-1\\) tokens \\(y_{1:i-1}\\), the original input \\(x\\) and a retrieved passage \\(z\\).<"
+    },
+    {
+      "value": "\\(\\theta\\)",
+      "context": "th parameters \\(\\eta\\) that returns (top-K truncated) distributions over text passages given a query \\(x\\) and (ii) a generator \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) parametrized by \\(\\theta\\) that generates a current token based on a context of the previous \\(i-1\\) tokens \\(y_{1:i-1}\\), the original input \\(x\\) and a retrieved passage \\(z\\).</p>\n<p>To train the retriev"
+    },
+    {
+      "value": "\\(i-1\\)",
+      "context": " passages given a query \\(x\\) and (ii) a generator \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) parametrized by \\(\\theta\\) that generates a current token based on a context of the previous \\(i-1\\) tokens \\(y_{1:i-1}\\), the original input \\(x\\) and a retrieved passage \\(z\\).</p>\n<p>To train the retriever and generator end-to-end, we treat the retrieved document as a latent v"
+    },
+    {
+      "value": "\\(y_{1:i-1}\\)",
+      "context": " a query \\(x\\) and (ii) a generator \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) parametrized by \\(\\theta\\) that generates a current token based on a context of the previous \\(i-1\\) tokens \\(y_{1:i-1}\\), the original input \\(x\\) and a retrieved passage \\(z\\).</p>\n<p>To train the retriever and generator end-to-end, we treat the retrieved document as a latent variable.\nWe propose t"
+    },
+    {
+      "value": "\\(x\\)",
+      "context": "r \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) parametrized by \\(\\theta\\) that generates a current token based on a context of the previous \\(i-1\\) tokens \\(y_{1:i-1}\\), the original input \\(x\\) and a retrieved passage \\(z\\).</p>\n<p>To train the retriever and generator end-to-end, we treat the retrieved document as a latent variable.\nWe propose two models that marginalize"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "i-1})\\) parametrized by \\(\\theta\\) that generates a current token based on a context of the previous \\(i-1\\) tokens \\(y_{1:i-1}\\), the original input \\(x\\) and a retrieved passage \\(z\\).</p>\n<p>To train the retriever and generator end-to-end, we treat the retrieved document as a latent variable.\nWe propose two models that marginalize over the latent documents in "
+    },
+    {
+      "value": "\\(p_{\\eta}\\)",
+      "context": "en. The second approach, <em>RAG-Token</em>, can predict each target token based on a different document. In the following, we formally introduce both models and then describe the \\(p_{\\eta}\\) and \\(p_{\\theta}\\) components, as well as the training and decoding procedure.</p>\n<section>\n<h3>2.1 Models</h3>\n\n<section>\n<h4>RAG-Sequence Model</h4>\n\n\n<p>The RAG-Sequence model"
+    },
+    {
+      "value": "\\(p_{\\theta}\\)",
+      "context": "proach, <em>RAG-Token</em>, can predict each target token based on a different document. In the following, we formally introduce both models and then describe the \\(p_{\\eta}\\) and \\(p_{\\theta}\\) components, as well as the training and decoding procedure.</p>\n<section>\n<h3>2.1 Models</h3>\n\n<section>\n<h4>RAG-Sequence Model</h4>\n\n\n<p>The RAG-Sequence model uses the same retr"
+    },
+    {
+      "value": "\\(p(y|x)\\)",
+      "context": " document to generate the complete <em>sequence</em>. Technically, it treats the retrieved document as a single latent variable that is marginalized to get the seq2seq probability \\(p(y|x)\\) via a top-K approximation. Concretely, the top K documents are retrieved using the retriever, and the generator produces the output sequence probability for each document, which a"
+    },
+    {
+      "value": "\\[p_{\\text{\\tiny{RAG-Sequence}}}(y|x)\\;\\approx\\;\\sum_{\\mathclap{z\\in\\text{top-}k(p(\\cdot|x))}}p_{\\eta}(z|x)p_{\\theta}(y|x,z)\\;=\\;\\sum_{\\mathclap{z\\in\\text{top-}k(p(\\cdot|x))}}p_{\\eta}(z|x)\\prod_{i}^{N}p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\]",
+      "context": "re retrieved using the retriever, and the generator produces the output sequence probability for each document, which are then marginalized,</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[p_{\\text{\\tiny{RAG-Sequence}}}(y|x)\\;\\approx\\;\\sum_{\\mathclap{z\\in\\text{top-}k(p(\\cdot|x))}}p_{\\eta}(z|x)p_{\\theta}(y|x,z)\\;=\\;\\sum_{\\mathclap{z\\in\\text{top-}k(p(\\cdot|x))}}p_{\\eta}(z|x)\\prod_{i}^{N}p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\]</td>\n<td></td></tr></tbody>\n</table>\n\n</section>\n<section>\n<h4>RAG-Token Model</h4>\n\n\n<p>In the RAG-Token model we can draw a different latent document for each target <em>token</"
+    },
+    {
+      "value": "\\[p_{\\text{\\tiny{RAG-Token}}}(y|x)\\;\\approx\\;\\prod_{i}^{N}\\;\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z|x)p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\]",
+      "context": "e next output token for each document, before marginalizing, and repeating the process with the following output token, Formally, we define:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[p_{\\text{\\tiny{RAG-Token}}}(y|x)\\;\\approx\\;\\prod_{i}^{N}\\;\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z|x)p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\]</td>\n<td></td></tr></tbody>\n</table>\n\n<p>Finally, we note that RAG can be used for sequence classification tasks by considering the target class as a target sequence of length one"
+    },
+    {
+      "value": "\\(p_{\\eta}(z|x)\\)",
+      "context": "arget sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent.</p>\n</section>\n</section>\n<section>\n<h3>2.2 Retriever: DPR</h3>\n\n\n<p>The retrieval component \\(p_{\\eta}(z|x)\\) is based on DPR&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib26\">26</a>]. DPR follows a bi-encoder architecture:</p>\n"
+    },
+    {
+      "value": "\\[p_{\\eta}(z|x)\\propto\\exp\\left(\\mathbf{d}(z)^{\\top}\\mathbf{q}(x)\\right)\\;\\;\\;\\;\\;\\;\\;\\;\\;\\mathbf{d}(z)=\\text{BERT}_{d}(z),\\;\\;\\mathbf{q}(x)=\\text{BERT}_{q}(x)\\]",
+      "context": "ener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib26\">26</a>]. DPR follows a bi-encoder architecture:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[p_{\\eta}(z|x)\\propto\\exp\\left(\\mathbf{d}(z)^{\\top}\\mathbf{q}(x)\\right)\\;\\;\\;\\;\\;\\;\\;\\;\\;\\mathbf{d}(z)=\\text{BERT}_{d}(z),\\;\\;\\mathbf{q}(x)=\\text{BERT}_{q}(x)\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(\\mathbf{d}(z)\\) is a dense representation of a document produced by a BERT<sub>BASE</sub> <em>document encoder</em>&#160;[<a rel=\"n"
+    },
+    {
+      "value": "\\(\\mathbf{d}(z)\\)",
+      "context": "eft(\\mathbf{d}(z)^{\\top}\\mathbf{q}(x)\\right)\\;\\;\\;\\;\\;\\;\\;\\;\\;\\mathbf{d}(z)=\\text{BERT}_{d}(z),\\;\\;\\mathbf{q}(x)=\\text{BERT}_{q}(x)\\]</td>\n<td></td></tr></tbody>\n</table>\n<p>where \\(\\mathbf{d}(z)\\) is a dense representation of a document produced by a BERT<sub>BASE</sub> <em>document encoder</em>&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv"
+    },
+    {
+      "value": "\\(\\mathbf{q}(x)\\)",
+      "context": "oduced by a BERT<sub>BASE</sub> <em>document encoder</em>&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib8\">8</a>], and \\(\\mathbf{q}(x)\\) a query representation produced by a <em>query encoder</em>, also based on BERT<sub>BASE</sub>.\nCalculating \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\), the list of \\(k\\) documents \\(z\\) "
+    },
+    {
+      "value": "\\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\)",
+      "context": "tps://arxiv.org/html/2005.11401#bib.bib8\">8</a>], and \\(\\mathbf{q}(x)\\) a query representation produced by a <em>query encoder</em>, also based on BERT<sub>BASE</sub>.\nCalculating \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\), the list of \\(k\\) documents \\(z\\) with highest prior probability \\(p_{\\eta}(z|x)\\), is a Maximum Inner Product Search&#160;(MIPS) problem, which can be approximately solved in su"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": " and \\(\\mathbf{q}(x)\\) a query representation produced by a <em>query encoder</em>, also based on BERT<sub>BASE</sub>.\nCalculating \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\), the list of \\(k\\) documents \\(z\\) with highest prior probability \\(p_{\\eta}(z|x)\\), is a Maximum Inner Product Search&#160;(MIPS) problem, which can be approximately solved in sub-linear time&#160;"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "}(x)\\) a query representation produced by a <em>query encoder</em>, also based on BERT<sub>BASE</sub>.\nCalculating \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\), the list of \\(k\\) documents \\(z\\) with highest prior probability \\(p_{\\eta}(z|x)\\), is a Maximum Inner Product Search&#160;(MIPS) problem, which can be approximately solved in sub-linear time&#160;[<a rel=\"noopene"
+    },
+    {
+      "value": "\\(p_{\\eta}(z|x)\\)",
+      "context": "d by a <em>query encoder</em>, also based on BERT<sub>BASE</sub>.\nCalculating \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\), the list of \\(k\\) documents \\(z\\) with highest prior probability \\(p_{\\eta}(z|x)\\), is a Maximum Inner Product Search&#160;(MIPS) problem, which can be approximately solved in sub-linear time&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"http"
+    },
+    {
+      "value": "\\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)",
+      "context": ".11401#bib.bib29\">29</a>]. We refer to the document index as the <em>non-parametric memory</em>.</p>\n\n</section>\n<section>\n<h3>2.3 Generator: BART</h3>\n\n<p>The generator component \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\) could be modelled using any encoder-decoder. We use BART-large&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib32\">32</a"
+    },
+    {
+      "value": "\\(x\\)",
+      "context": "q2seq transformer&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib58\">58</a>] with 400M parameters. To combine the input \\(x\\) with the retrieved content \\(z\\) when generating from BART, we simply concatenate them.\nBART was pre-trained using a denoising objective and a variety of different noising functio"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "oopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib58\">58</a>] with 400M parameters. To combine the input \\(x\\) with the retrieved content \\(z\\) when generating from BART, we simply concatenate them.\nBART was pre-trained using a denoising objective and a variety of different noising functions. It has obtained state-of-the-"
+    },
+    {
+      "value": "\\(\\theta\\)",
+      "context": "y-sized T5 models&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib32\">32</a>].\nWe refer to the BART generator parameters \\(\\theta\\) as the <em>parametric memory</em> henceforth.</p>\n</section>\n<section>\n<h3>2.4 Training</h3>\n\n<p>We jointly train the retriever and generator components without any direct supervi"
+    },
+    {
+      "value": "\\((x_{j},y_{j})\\)",
+      "context": "jointly train the retriever and generator components without any direct supervision on what document should be retrieved.\nGiven a fine-tuning training corpus of input/output pairs \\((x_{j},y_{j})\\), we minimize the negative marginal log-likelihood of each target, \\(\\sum_{j}-\\log p(y_{j}|x_{j})\\) using stochastic gradient descent with Adam&#160;[<a rel=\"noopener noreferrer no"
+    },
+    {
+      "value": "\\(\\sum_{j}-\\log p(y_{j}|x_{j})\\)",
+      "context": "on what document should be retrieved.\nGiven a fine-tuning training corpus of input/output pairs \\((x_{j},y_{j})\\), we minimize the negative marginal log-likelihood of each target, \\(\\sum_{j}-\\log p(y_{j}|x_{j})\\) using stochastic gradient descent with Adam&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib28\">28</a>].\nUpdating the do"
+    },
+    {
+      "value": "\\(\\text{BERT}_{d}\\)",
+      "context": "ic gradient descent with Adam&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib28\">28</a>].\nUpdating the document encoder \\(\\text{BERT}_{d}\\) during training is costly as it requires the document index to be periodically updated as REALM does during pre-training&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank"
+    },
+    {
+      "value": "\\(\\text{BERT}_{q}\\)",
+      "context": "/html/2005.11401#bib.bib20\">20</a>]. We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder \\(\\text{BERT}_{q}\\) and the BART generator.</p>\n</section>\n<section>\n<h3>2.5 Decoding</h3>\n\n<p>At test time, RAG-Sequence and RAG-Token require different ways to approximate \\(\\argmax_{y}p(y|x)\\).</p"
+    },
+    {
+      "value": "\\(\\argmax_{y}p(y|x)\\)",
+      "context": "coder \\(\\text{BERT}_{q}\\) and the BART generator.</p>\n</section>\n<section>\n<h3>2.5 Decoding</h3>\n\n<p>At test time, RAG-Sequence and RAG-Token require different ways to approximate \\(\\argmax_{y}p(y|x)\\).</p>\n<section>\n<h4>RAG-Token</h4>\n\n<p>The RAG-Token model can be seen as a standard, autoregressive seq2seq generator with transition probability:\n\\(p^{\\prime}_{\\theta}(y_{i}|x,y_"
+    },
+    {
+      "value": "\\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})=\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z_{i}|x)p_{\\theta}(y_{i}|x,z_{i},y_{1:i-1})\\)",
+      "context": "pproximate \\(\\argmax_{y}p(y|x)\\).</p>\n<section>\n<h4>RAG-Token</h4>\n\n<p>The RAG-Token model can be seen as a standard, autoregressive seq2seq generator with transition probability:\n\\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})=\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z_{i}|x)p_{\\theta}(y_{i}|x,z_{i},y_{1:i-1})\\)\nTo decode, we can plug \\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\) into a standard beam decoder.</p>\n</section>\n<section>\n<h4>RAG-Sequence</h4>\n\n<p>For RAG-Sequence, the likelihood"
+    },
+    {
+      "value": "\\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\)",
+      "context": "h transition probability:\n\\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})=\\sum_{z\\in\\text{top-}k(p(\\cdot|x))}p_{\\eta}(z_{i}|x)p_{\\theta}(y_{i}|x,z_{i},y_{1:i-1})\\)\nTo decode, we can plug \\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\) into a standard beam decoder.</p>\n</section>\n<section>\n<h4>RAG-Sequence</h4>\n\n<p>For RAG-Sequence, the likelihood \\(p(y|x)\\) does not break into a conventional per- token likeliho"
+    },
+    {
+      "value": "\\(p(y|x)\\)",
+      "context": "To decode, we can plug \\(p^{\\prime}_{\\theta}(y_{i}|x,y_{1:i-1})\\) into a standard beam decoder.</p>\n</section>\n<section>\n<h4>RAG-Sequence</h4>\n\n<p>For RAG-Sequence, the likelihood \\(p(y|x)\\) does not break into a conventional per- token likelihood, hence we cannot solve it with a single beam search. Instead, we run beam search for each document \\(z\\), scoring each hyp"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "e likelihood \\(p(y|x)\\) does not break into a conventional per- token likelihood, hence we cannot solve it with a single beam search. Instead, we run beam search for each document \\(z\\), scoring each hypothesis using \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\). This yields a set of hypotheses \\(Y\\), some of which may not have appeared in the beams of all documents. To es"
+    },
+    {
+      "value": "\\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\)",
+      "context": "k into a conventional per- token likelihood, hence we cannot solve it with a single beam search. Instead, we run beam search for each document \\(z\\), scoring each hypothesis using \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\). This yields a set of hypotheses \\(Y\\), some of which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis \\(y\\)\nwe run an additional "
+    },
+    {
+      "value": "\\(Y\\)",
+      "context": " with a single beam search. Instead, we run beam search for each document \\(z\\), scoring each hypothesis using \\(p_{\\theta}(y_{i}|x,z,y_{1:i-1})\\). This yields a set of hypotheses \\(Y\\), some of which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis \\(y\\)\nwe run an additional forward pass for each document \\(z\\) fo"
+    },
+    {
+      "value": "\\(y\\)",
+      "context": "eta}(y_{i}|x,z,y_{1:i-1})\\). This yields a set of hypotheses \\(Y\\), some of which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis \\(y\\)\nwe run an additional forward pass for each document \\(z\\) for which \\(y\\) does not appear in the beam, multiply generator probability with \\(p_{\\eta}(z|x)\\) and then sum the proba"
+    },
+    {
+      "value": "\\(z\\)",
+      "context": "es \\(Y\\), some of which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis \\(y\\)\nwe run an additional forward pass for each document \\(z\\) for which \\(y\\) does not appear in the beam, multiply generator probability with \\(p_{\\eta}(z|x)\\) and then sum the probabilities across beams for the marginals. We refer to this "
+    },
+    {
+      "value": "\\(y\\)",
+      "context": "f which may not have appeared in the beams of all documents. To estimate the probability of an hypothesis \\(y\\)\nwe run an additional forward pass for each document \\(z\\) for which \\(y\\) does not appear in the beam, multiply generator probability with \\(p_{\\eta}(z|x)\\) and then sum the probabilities across beams for the marginals. We refer to this decoding procedu"
+    },
+    {
+      "value": "\\(p_{\\eta}(z|x)\\)",
+      "context": "e the probability of an hypothesis \\(y\\)\nwe run an additional forward pass for each document \\(z\\) for which \\(y\\) does not appear in the beam, multiply generator probability with \\(p_{\\eta}(z|x)\\) and then sum the probabilities across beams for the marginals. We refer to this decoding procedure as “Thorough Decoding.”\nFor longer output sequences, \\(|Y|\\) can become large, r"
+    },
+    {
+      "value": "\\(|Y|\\)",
+      "context": "lity with \\(p_{\\eta}(z|x)\\) and then sum the probabilities across beams for the marginals. We refer to this decoding procedure as “Thorough Decoding.”\nFor longer output sequences, \\(|Y|\\) can become large, requiring many forward passes. For more efficient decoding, we can make a further approximation that \\(p_{\\theta}(y|x,z_{i})\\approx 0\\) where \\(y\\) was not gener"
+    },
+    {
+      "value": "\\(p_{\\theta}(y|x,z_{i})\\approx 0\\)",
+      "context": "as “Thorough Decoding.”\nFor longer output sequences, \\(|Y|\\) can become large, requiring many forward passes. For more efficient decoding, we can make a further approximation that \\(p_{\\theta}(y|x,z_{i})\\approx 0\\) where \\(y\\) was not generated during beam search from \\(x,z_{i}\\). This avoids the need to run additional forward passes once the candidate set \\(Y\\) has been generated. We refer "
+    },
+    {
+      "value": "\\(y\\)",
+      "context": " sequences, \\(|Y|\\) can become large, requiring many forward passes. For more efficient decoding, we can make a further approximation that \\(p_{\\theta}(y|x,z_{i})\\approx 0\\) where \\(y\\) was not generated during beam search from \\(x,z_{i}\\). This avoids the need to run additional forward passes once the candidate set \\(Y\\) has been generated. We refer to this deco"
+    },
+    {
+      "value": "\\(x,z_{i}\\)",
+      "context": "many forward passes. For more efficient decoding, we can make a further approximation that \\(p_{\\theta}(y|x,z_{i})\\approx 0\\) where \\(y\\) was not generated during beam search from \\(x,z_{i}\\). This avoids the need to run additional forward passes once the candidate set \\(Y\\) has been generated. We refer to this decoding procedure as “Fast Decoding.”</p>\n</section>\n</se"
+    },
+    {
+      "value": "\\(Y\\)",
+      "context": " \\(p_{\\theta}(y|x,z_{i})\\approx 0\\) where \\(y\\) was not generated during beam search from \\(x,z_{i}\\). This avoids the need to run additional forward passes once the candidate set \\(Y\\) has been generated. We refer to this decoding procedure as “Fast Decoding.”</p>\n</section>\n</section>\n</section>\n<section>\n<h2>3 Experiments</h2>\n\n<p>We experiment with RAG in a w"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "ion for fast retrieval&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib37\">37</a>].\nDuring training, we retrieve the top \\(k\\) documents for each query. We consider \\(k\\in\\{5,10\\}\\) for training and set \\(k\\) for test time using dev data. We now discuss experimental details for each task.</p>\n<section>\n<h"
+    },
+    {
+      "value": "\\(k\\in\\{5,10\\}\\)",
+      "context": "r noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib37\">37</a>].\nDuring training, we retrieve the top \\(k\\) documents for each query. We consider \\(k\\in\\{5,10\\}\\) for training and set \\(k\\) for test time using dev data. We now discuss experimental details for each task.</p>\n<section>\n<h3>3.1 Open-domain Question Answering</h3>\n\n<p>Open-doma"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": " href=\"https://arxiv.org/html/2005.11401#bib.bib37\">37</a>].\nDuring training, we retrieve the top \\(k\\) documents for each query. We consider \\(k\\in\\{5,10\\}\\) for training and set \\(k\\) for test time using dev data. We now discuss experimental details for each task.</p>\n<section>\n<h3>3.1 Open-domain Question Answering</h3>\n\n<p>Open-domain question answering (QA) "
+    },
+    {
+      "value": "\\((x,y)\\)",
+      "context": "s&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib20\">20</a>].\nWe treat questions and answers as input-output text pairs \\((x,y)\\) and train RAG by directly minimizing the negative log-likelihood of answers.\nWe compare RAG to the popular extractive QA paradigm&#160;[<a rel=\"noopener noreferrer nofollow\" targe"
+    },
+    {
+      "value": "\\(p(z_{i}|x,y_{i},y_{-i})\\)",
+      "context": "referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Refer to caption\" src=\"https://arxiv.org/html/2005.11401v4/posterior_plot.png\">\n<figcaption>Figure 2: RAG-Token document posterior \\(p(z_{i}|x,y_{i},y_{-i})\\) for each generated token for input “Hemingway\" for Jeopardy generation with 5 retrieved documents. The posterior for document 1 is high when generating “A Farewell to Arms\" and fo"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "vidence.\nWe also analyze whether documents retrieved by RAG correspond to documents annotated as gold evidence in FEVER.\nWe calculate the overlap in article titles between the top \\(k\\) documents retrieved by RAG and gold evidence annotations.\nWe find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top "
+    },
+    {
+      "value": "\\(p(z|x)\\)",
+      "context": "nk\" href=\"https://arxiv.org/html/2005.11401#bib.bib53\">53</a>]. Here, we replace RAG’s retriever with a fixed BM25 system, and use BM25 retrieval scores as logits when calculating \\(p(z|x)\\). Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#S4.T6\">6</a>\nshows the results.\nFor FEVER, BM25 performs best, perhaps since F"
+    },
+    {
+      "value": "\\({}^{\\mbox{3}}\\)",
+      "context": "bs/1905.00537</a>.\n\n</li>\n      \n<li>[62]\n\nShuohang Wang, Mo&#160;Yu, Xiaoxiao Guo, Zhiguo Wang, Tim Klinger, Wei Zhang, Shiyu\nChang, Gerry Tesauro, Bowen Zhou, and Jing Jiang.\n\n\nR\\({}^{\\mbox{3}}\\): Reinforced ranker-reader for open-domain question\nanswering.\n\n\nIn Sheila&#160;A. McIlraith and Kilian&#160;Q. Weinberger, editors,\n<em>Proceedings of the Thirty-Second AAAI Confe"
+    },
+    {
+      "value": "\\(\\sim 100\\)",
+      "context": "g and inference can be run on one GPU.\nWe find that doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so we store document index vectors on CPU, requiring \\(\\sim 100\\) GB of CPU memory for all of Wikipedia.\nAfter submission, We have ported our code to HuggingFace Transformers&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"http"
+    },
+    {
+      "value": "\\((q,a)\\)",
+      "context": "hes within documents when preparing training data. For RAG, we also make use of multiple annotation examples for Natural Questions and WebQuestions by training the model with each \\((q,a)\\) pair separately, leading to a small increase in accuracy. For TriviaQA, there are often many valid answers to a given question, some of which are not suitable training targets, su"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "llow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib20\">20</a>] in order to model cases where no useful information could be retrieved for a given input. Here, if \\(k\\) documents were retrieved, we would additionally \"retrieve\" an empty document and predict a logit for the null document, before marginalizing over \\(k+1\\) predictions. We explored "
+    },
+    {
+      "value": "\\(k+1\\)",
+      "context": "for a given input. Here, if \\(k\\) documents were retrieved, we would additionally \"retrieve\" an empty document and predict a logit for the null document, before marginalizing over \\(k+1\\) predictions. We explored modelling this null document logit by learning (i) a document embedding for the null document, (ii) a static learnt bias term, or (iii) a neural network t"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "⋆",
+      "html": "<sup>⋆</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "‡",
+      "html": "<sup>‡</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "⋆",
+      "html": "<sup>⋆</sup>",
+      "context": "<p>\n  \nEthan Perez<sup>⋆</sup>\n\n  \nAleksandra Piktus<sup>†</sup>, Fabio Petroni<sup>†</sup>, Vladimir Karpukhin<sup>†</sup>, Naman Goyal<sup>†</sup>, Heinrich Küttler<sup>†</sup>\n\n  \nMike Lewis<sup>†</sup>\n\n  \nWen-tau Yih<sup>†</sup>\n\n  \nTim Rocktäschel\n\n  \nSebastian Riedel\n\n  \nDouwe Kiela<sup>†</sup><sup>†</sup>Facebook AI Research; <sup>‡</sup>University College London; <sup>⋆</sup>New York University\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>Our results highlight the benefits of combining parametric and non-parametric memory with generation for <em>knowledge-intensive tasks</em>—tasks that humans could not reasonably be expected to perform without access to an external knowledge source.\nOur RAG models achieve state-of-the-art results on open Natural Questions&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib29\">29</a>], WebQuestions&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib3\">3</a>] and CuratedTrec&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib2\">2</a>] and strongly outperform recent approaches that use specialised pre-training objectives on TriviaQA&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib24\">24</a>]. Despite these being extractive tasks, we find that unconstrained genera"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>Our results highlight the benefits of combining parametric and non-parametric memory with generation for <em>knowledge-intensive tasks</em>—tasks that humans could not reasonably be expected to perform without access to an external knowledge source.\nOur RAG models achieve state-of-the-art results on open Natural Questions&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib29\">29</a>], WebQuestions&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib3\">3</a>] and CuratedTrec&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib2\">2</a>] and strongly outperform recent approaches that use specialised pre-training objectives on TriviaQA&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib24\">24</a>]. Despite these being extractive tasks, we find that unconstrained genera"
+    },
+    {
+      "tag": "SUB",
+      "value": "BASE",
+      "html": "<sub>BASE</sub>",
+      "context": "<p>where \\(\\mathbf{d}(z)\\) is a dense representation of a document produced by a BERT<sub>BASE</sub> <em>document encoder</em>&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib8\">8</a>], and \\(\\mathbf{q}(x)\\) a query representation produced by a <em>query encoder</em>, also based on BERT<sub>BASE</sub>.\nCalculating \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\), the list of \\(k\\) documents \\(z\\) with highest prior probability \\(p_{\\eta}(z|x)\\), is a Maximum Inner Product Search&#160;(MIPS) problem, which can be approximately solved in sub-linear time&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib23\">23</a>].\nWe use a pre-trained bi-encoder from DPR to initialize our retriever and to build the document index. This retriever was trained to retrieve documents which contain answers to TriviaQA&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/20"
+    },
+    {
+      "tag": "SUB",
+      "value": "BASE",
+      "html": "<sub>BASE</sub>",
+      "context": "<p>where \\(\\mathbf{d}(z)\\) is a dense representation of a document produced by a BERT<sub>BASE</sub> <em>document encoder</em>&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib8\">8</a>], and \\(\\mathbf{q}(x)\\) a query representation produced by a <em>query encoder</em>, also based on BERT<sub>BASE</sub>.\nCalculating \\(\\text{top-k}(p_{\\eta}(\\cdot|x))\\), the list of \\(k\\) documents \\(z\\) with highest prior probability \\(p_{\\eta}(z|x)\\), is a Maximum Inner Product Search&#160;(MIPS) problem, which can be approximately solved in sub-linear time&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib23\">23</a>].\nWe use a pre-trained bi-encoder from DPR to initialize our retriever and to build the document index. This retriever was trained to retrieve documents which contain answers to TriviaQA&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/20"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>We train all RAG models and BART baselines using Fairseq&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib45\">45</a>].<sup>2</sup><sup>2</sup>\n            2\n            \n            \n            \n          <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://github.com/pytorch/fairseq\">https://github.com/pytorch/fairseq</a>\nWe train with mixed precision floating point arithmetic&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib40\">40</a>], distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU.\nWe find that doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so we store document index vectors on CPU, requiring \\(\\sim 100\\) GB of CPU memory for all of Wikipedia.\nAfter submission, We have ported our code to HuggingFace Transformers&#160;[<a rel=\"noopener noreferrer nofollow\" target="
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>We train all RAG models and BART baselines using Fairseq&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib45\">45</a>].<sup>2</sup><sup>2</sup>\n            2\n            \n            \n            \n          <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://github.com/pytorch/fairseq\">https://github.com/pytorch/fairseq</a>\nWe train with mixed precision floating point arithmetic&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib40\">40</a>], distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU.\nWe find that doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so we store document index vectors on CPU, requiring \\(\\sim 100\\) GB of CPU memory for all of Wikipedia.\nAfter submission, We have ported our code to HuggingFace Transformers&#160;[<a rel=\"noopener noreferrer nofollow\" target="
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>We train all RAG models and BART baselines using Fairseq&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib45\">45</a>].<sup>2</sup><sup>2</sup>\n            2\n            \n            \n            \n          <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://github.com/pytorch/fairseq\">https://github.com/pytorch/fairseq</a>\nWe train with mixed precision floating point arithmetic&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib40\">40</a>], distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU.\nWe find that doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so we store document index vectors on CPU, requiring \\(\\sim 100\\) GB of CPU memory for all of Wikipedia.\nAfter submission, We have ported our code to HuggingFace Transformers&#160;[<a rel=\"noopener noreferrer nofollow\" target="
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>We train all RAG models and BART baselines using Fairseq&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib45\">45</a>].<sup>2</sup><sup>2</sup>\n            2\n            \n            \n            \n          <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://github.com/pytorch/fairseq\">https://github.com/pytorch/fairseq</a>\nWe train with mixed precision floating point arithmetic&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2005.11401#bib.bib40\">40</a>], distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU.\nWe find that doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so we store document index vectors on CPU, requiring \\(\\sim 100\\) GB of CPU memory for all of Wikipedia.\nAfter submission, We have ported our code to HuggingFace Transformers&#160;[<a rel=\"noopener noreferrer nofollow\" target="
+    }
+  ],
+  "headings": [
+    "1 Introduction",
+    "2 Methods",
+    "2.1 Models",
+    "RAG-Sequence Model",
+    "RAG-Token Model",
+    "2.2 Retriever: DPR",
+    "2.3 Generator: BART",
+    "2.4 Training",
+    "2.5 Decoding",
+    "RAG-Token",
+    "RAG-Sequence",
+    "3 Experiments",
+    "3.1 Open-domain Question Answering",
+    "3.2 Abstractive Question Answering",
+    "3.3 Jeopardy Question Generation",
+    "3.4 Fact Verification",
+    "4 Results",
+    "4.1 Open-domain Question Answering",
+    "4.2 Abstractive Question Answering",
+    "4.3 Jeopardy Question Generation",
+    "4.4 Fact Verification",
+    "4.5 Additional Results",
+    "Generation Diversity",
+    "Retrieval Ablations",
+    "Index hot-swapping",
+    "Effect of Retrieving more documents",
+    "5 Related Work",
+    "Single-Task Retrieval",
+    "General-Purpose Architectures for NLP",
+    "Learned Retrieval",
+    "Memory-based Architectures",
+    "Retrieve-and-Edit approaches",
+    "6 Discussion",
+    "Broader Impact",
+    "Acknowledgments",
+    "References",
+    "Appendix A Implementation Details",
+    "Appendix B Human Evaluation",
+    "Appendix C Training setup Details",
+    "Appendix D Further Details on Open-Domain QA",
+    "CuratedTrec preprocessing",
+    "TriviaQA Evaluation setups",
+    "Appendix E Further Details on FEVER",
+    "Appendix F Null Document Probabilities",
+    "Appendix G Parameters",
+    "Appendix H Retrieval Collapse",
+    "Appendix I Number of instances per dataset"
+  ],
+  "images": [
+    {
+      "src": "https://arxiv.org/html/2005.11401v4/posterior_plot.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/2005.11401v4/images/annotation_interface.png",
+      "alt": "Refer to caption"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+2800                    CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+   Suppose a student evaluates the voltage divider formula according to the order of operations
+enforced by the parentheses. Note the sequence of steps in this procedure, and how each step yields
+a value relevant to the voltage divider circuit:
+
+    Step        Calculation         Unit of measurement                       Meaning
+      1            R1 + R2                  Ohms                   Total circuit resistance (Rtotal )
+      2          R2 ÷ Rtotal              (unitless)                   Voltage division ratio
+      3        Vsupply × Ratio              Volts                      Output voltage (Vout )
+
+
+   Now let us suppose a student calculates the exact same output voltage for this divider circuit using
+a modified version of the voltage divider formula. This formula may be derived from the original
+version by applying the commutative property of multiplication, simply swapping the positions of
+R2 and Vsupply :
+                                                              
+                                                       Vsupply
+                                         Vout = R2
+                                                      R1 + R2
+   The proper order of operations for this modified formula will be different from the original version,
+but the final result (Vout ) will be identical. Each step of the evaluation still yields a value relevant
+and applicable to the voltage divider circuit:
+
+       Step      Calculation        Unit of measurement                       Meaning
+         1         R1 + R2                  Ohms                   Total circuit resistance (Rtotal )
+         2      Vsupply ÷ Rtotal            Amps                         Circuit current (I)
+         3          R2 × I                  Volts                      Output voltage (Vout )
+
+
+   Finally, let us suppose a student calculates the exact same output voltage for this divider circuit
+using another modified version of the voltage divider formula. This formula may be derived from
+the original version by applying the associative property of multiplication, grouping R2 and Vsupply
+together into the denominator of the fraction:
+                                                    R2 Vsupply
+                                           Vout =
+                                                     R1 + R2
+   The proper order of operations for this modified formula will be different from the original version,
+but the final result (Vout ) will be identical. Note, however, the irrelevance of the result in step #2:
+
+  Step              Calculation            Unit of measurement                       Meaning
+    1                 R1 + R2                      Ohms                   Total circuit resistance (Rtotal )
+    2               R2 × Vsupply                 Volt-ohms                               ???
+    3         Rtotal × previous result             Volts                      Output voltage (Vout )
+
+    Despite the mathematical equivalence of this last formula to the prior two, step #2 makes no
+conceptual sense whatsoever. The product of resistance and voltage, while mathematically useful in
+solving for Vout , has no practical meaning within this or any other circuit.

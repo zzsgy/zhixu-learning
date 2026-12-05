@@ -1,0 +1,50 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                         2579
+
+    A classic example of selectors in industrial control systems is that of a cross-limited ratio control
+strategy for air/fuel mixture applications. Before we explore the use of selector functions in such a
+strategy, we will begin by analyzing a simplified version of that strategy, where we control air and
+fuel flows to a precise ratio with no selector action at all:
+
+
+
+                                                                 Firing command
+                                                                       signal
+                                                 Simple air/fuel ratio
+                                            SP    control system SP
+
+                                       FC                               FC
+                                 PV                                          PV
+
+                                      Out                              Out
+
+
+
+                    FT                                                            FT
+
+
+  From air                                                                                   From fuel
+   blower                                                                                      pump
+
+                                                 Air            Fuel
+
+                                                       Burner
+
+
+
+    Here, the fuel flow controller receives its setpoint directly from the firing command signal, which
+may originate from a human operator’s manual control or from the output of a temperature controller
+regulating temperature of the combustion-heated process. The air flow controller receives its setpoint
+from the fuel flow transmitter, with the calibrations of the air and fuel flow transmitters being
+appropriate to establish the proper air:fuel flow ratio when the transmitters register equally. From
+the perspective of the air flow controller, fuel flow is the wild flow while air flow is the captive flow.
+    There is a problem with this control system that may not be evident upon first inspection: the
+air:fuel ratio will tend to vary as the firing command signal increases or decreases in value over time.
+This is true even if the controllers are well-tuned and the air:fuel ratio remains well-controlled under
+steady-state conditions. The reason for this is linked to the roles of “wild” and “captive” flows,
+fuel and air flow respectively. Since the air flow controller receives its setpoint from the fuel flow
+transmitter, changes in air flow will always lag behind changes in fuel flow.
+    This sort of problem can be difficult to understand because it involves changes in multiple
+variables over time. A useful problem-solving technique to apply here is a “thought experiment,”
+coupled with a time-based graph to display the results. Our thought experiment consists of imagining
+what would happen if the firing command signal were to suddenly jump in value, then sketching the
+results on a graph.

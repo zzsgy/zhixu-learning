@@ -1,0 +1,2309 @@
+=== SOURCE_PDF_PAGE 1472 ===
+20.3. HYDROSTATIC PRESSURE                                                                    1445
+
+
+
+    Armed with the mass density of the liquid inside the tank, the computer may now calculate total
+
+liquid mass stored inside the tank:
+
+
+
+                                             m = ρV
+
+  Dimensional analysis shows how units of mass density and volume cancel to yield only units of
+
+mass in this last equation:
+
+                                                
+
+                                              kg  3 
+
+                                     [kg] =        m
+
+                                              m3
+
+    Here we see a vivid example of how several measurements may be inferred from just a few actual
+
+process (in this case, pressure) measurements. Three pressure measurements on this tank allow us
+
+to compute four inferred variables: liquid density, liquid height, liquid volume, and liquid mass.
+
+
+
+    The accurate measurement of liquids in storage tanks is not just useful for process operations,
+
+but also for conducting business. Whether the liquid represents raw material purchased from a
+
+supplier, or a processed product ready to be pumped out to a customer, both parties have a vested
+
+interest in knowing the exact quantity of liquid bought or sold. Measurement applications such as
+
+this are known as custody transfer, because they represent the transfer of custody (ownership) of
+
+a substance exchanged in a business agreement. In some instances, both buyer and seller operate
+
+and maintain their own custody transfer instrumentation, while in other instances there is only one
+
+instrument, the calibration of which validated by a neutral party.
+
+=== SOURCE_PDF_PAGE 1473 ===
+1446                                  CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    A photograph showing the two lower pressure transmitters of a tank expert system on a
+
+refrigerated butane storage vessel appears here:
+
+
+
+
+
+
+
+
+
+   The upper and lower instruments are pressure transmitters, while the middle instrument is a
+
+temperature sensor used to report the temperature of the refrigerated butane to the control system.
+
+=== SOURCE_PDF_PAGE 1474 ===
+20.3. HYDROSTATIC PRESSURE                                                                         1447
+
+
+
+20.3.6     Hydrostatic interface level measurement
+
+Hydrostatic pressure sensors may be used to detect the level of a liquid-liquid interface, if and only
+
+if the total height of liquid never drops down into the sensing range of the interface level instrument.
+
+This is critically important because any single hydrostatic-based level instrument cannot discriminate
+
+between a changing interface level and a changing total level within the same range, and therefore
+
+the latter must be fixed in order to measure the former.
+
+    One way to ensure this condition is to fix the total liquid height to some constant value by using
+
+an overflow pipe, and ensuring drain flow is always less than incoming flow (forcing some flow to
+
+always go through the overflow pipe). This strategy naturally lends itself to separation processes,
+
+where a mixture of light and heavy liquids are separated by their differing densities:
+
+
+
+               Inlet pipe
+
+
+
+
+
+
+
+                                                                 Overflow
+
+                                                                   pipe
+
+                             Light liquid                    (light liquid out)
+
+                  h2
+
+                            Density = γ2
+
+                                                        Interface
+
+
+
+                            Heavy liquid                                    Electronic
+
+                  h1                                                       output signal
+
+                            Density = γ1
+
+                                                         H     L
+
+
+
+                                                                     (vented)
+
+
+
+                                     Pressure = γ1h1 + γ2h2
+
+
+
+                     Drain pipe
+
+                  (heavy liquid out)
+
+
+
+    Here we see a practical application for liquid-liquid interface level measurement. If the goal is to
+
+separate two liquids of differing densities from one another, we need only the light liquid to exit out
+
+the overflow pipe and only the heavy liquid to exit out the drain pipe. This means we must control
+
+the interface level to stay between those two piping points on the vessel. If the interface drifts too
+
+far up, heavy liquid will be carried out the overflow pipe; and if we let the interface drift too far
+
+down, light liquid will flow out of the drain pipe. The first step in controlling any process variable
+
+is to measure that variable, and so here we are faced with the necessity of measuring the interface
+
+point between the light and heavy liquids.
+
+=== SOURCE_PDF_PAGE 1475 ===
+1448                                        CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    Another way to address the problem of varying total liquid height is to use a compensating leg
+
+located at a point on the vessel below the total liquid height. In this example, a transmitter with
+
+remote seals is used:
+
+
+
+               Inlet pipe
+
+                                                             (light liquid out)
+
+
+
+
+
+                                 Floating                                Fill fluid
+
+                                  pump                                  Density =γ4
+
+                                                       h3
+
+                             Light liquid
+
+                            Density = γ2               h2
+
+                                                                          h4
+
+                                                                                 Electronic
+
+                            Heavy liquid              h1                        output signal
+
+                            Density = γ1
+
+                                                            H       L
+
+
+
+
+
+
+
+
+
+                            Pressure = γ1h1 + γ2h2 + γ2h3
+
+
+
+                 Drain pipe                            Pressure = γ4h4 + γ2h3
+
+              (heavy liquid out)
+
+
+
+    Since both sides of the differential pressure transmitter “see” the hydrostatic pressure generated
+
+by the liquid column above the top connection point (γ2 h3 ), this term naturally cancels. The result
+
+of this is that total liquid height becomes irrelevant, so long as it remains above the upper connection
+
+point:
+
+
+
+                                (γ1 h1 + γ2 h2 + γ2 h3 ) − (γ4 h4 + γ2 h3 )
+
+
+
+
+
+                                  γ1 h1 + γ2 h2 + γ2 h3 − γ4 h4 − γ2 h3
+
+
+
+
+
+                                            γ1 h1 + γ2 h2 − γ4 h4
+
+   The hydrostatic pressure in the compensating leg is constant (γ4 h4 = Constant), since the fill fluid
+
+never changes density and the compensating leg’s height never changes. This means the transmitter’s
+
+sensed pressure will differ from that of an uncompensated transmitter merely by a constant offset,
+
+which may be “calibrated out” so as to have no impact on the measurement:
+
+
+
+                                        γ1 h1 + γ2 h2 − Constant
+
+=== SOURCE_PDF_PAGE 1476 ===
+20.3. HYDROSTATIC PRESSURE                                                                                               1449
+
+
+
+    At first, it may seem as though determining the calibration points (lower- and upper-range
+
+values: LRV and URV) for a hydrostatic interface level transmitter is impossibly daunting given all
+
+the different pressures involved. A recommended problem-solving technique to apply here is that
+
+of a thought experiment, where we imagine what the process will “look like” at lower-range value
+
+condition and at the upper-range value condition, drawing two separate illustrations:
+
+
+
+
+
+              Interface level = LRV                                        Interface level = URV
+
+
+
+
+
+
+
+                                               Fill fluid                                                   Fill fluid
+
+                             1.5 ft           S.G. = 1.09                                 1.5 ft           S.G. = 1.09
+
+
+
+                                                                     Light liquid
+
+         Light liquid                                                S.G. = 0.78
+
+                             URV                                                          URV
+
+         S.G. = 0.78
+
+                            3 ft                9 ft                                     3 ft                9 ft
+
+                             LRV                                     Heavy liquid         LRV
+
+
+
+         Heavy liquid      4.5 ft                                     S.G. = 1.1        4.5 ft
+
+          S.G. = 1.1                  H   L                                                        H   L
+
+
+
+
+
+
+
+
+
+    For example, suppose we must calibrate a differential pressure transmitter to measure the
+
+interface level between two liquids having specific gravities of 1.1 and 0.78, respectively, over a
+
+span of 3 feet. The transmitter is equipped with remote seals, each containing a halocarbon fill fluid
+
+with a specific gravity of 1.09. The physical layout of the system is as follows:
+
+
+
+
+
+
+
+                                                                            Fill fluid
+
+                                                        1.5 ft             S.G. = 1.09
+
+
+
+                        Light liquid
+
+                        S.G. = 0.78                      URV
+
+
+
+                                                        3 ft                  9 ft
+
+                                                         LRV                           Electronic
+
+                        Heavy liquid                                                  output signal
+
+                         S.G. = 1.1                    4.5 ft
+
+                                                                 H     L
+
+=== SOURCE_PDF_PAGE 1477 ===
+1450                                    CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    As the first step in our “thought experiment,” we imagine what the process would look like with
+
+the interface at the LRV level, calculating hydrostatic pressures seen at each side of the transmitter.
+
+For this I recommend actually sketching a simple diagram showing what the fluid levels would look
+
+like with the interface at the LRV point, so the height dimensions of each liquid layer become obvious:
+
+
+
+
+
+                       LRV interface level condition
+
+
+
+
+
+
+
+                                                                  Fill fluid
+
+                                             1.5 ft              S.G. = 1.09
+
+
+
+
+
+                    Light liquid
+
+                                              URV
+
+                    S.G. = 0.78
+
+                                             3 ft                  9 ft
+
+                                              LRV                          Electronic
+
+                    Heavy liquid                                          output signal
+
+                                            4.5 ft
+
+                     S.G. = 1.1                         H    L
+
+
+
+
+
+
+
+
+
+    We know from our previous exploration of this setup that any hydrostatic pressure resulting from
+
+liquid level above the top remote seal location is irrelevant to the transmitter, since it is “seen” on
+
+both sides of the transmitter and thus cancels out. All we must do, then, is calculate hydrostatic
+
+pressures as though the total liquid level stopped at that upper diaphragm connection point.
+
+=== SOURCE_PDF_PAGE 1478 ===
+20.3. HYDROSTATIC PRESSURE                                                                                        1451
+
+
+
+    First, calculating the hydrostatic pressure “seen” at the high port of the transmitter12 :
+
+
+
+                          Phigh = 4.5 feet of heavy liquid + 4.5 feet of light liquid
+
+
+
+
+
+                        Phigh = 54 inches of heavy liquid + 54 inches of light liquid
+
+
+
+
+
+           Phigh ”W.C. = (54 inches of heavy liquid)(1.1) + (54 inches of light liquid)(0.78)
+
+
+
+
+
+                                  Phigh ”W.C. = 59.4 ”W.C. + 42.12 ”W.C.
+
+
+
+
+
+                                              Phigh = 101.52 ”W.C.
+
+    Next, calculating the hydrostatic pressure “seen” at the low port of the transmitter:
+
+
+
+                                             Plow = 9 feet of fill fluid
+
+
+
+
+
+                                          Plow = 108 inches of fill fluid
+
+
+
+
+
+                                 Plow ”W.C. = (108 inches of fill fluid)(1.09)
+
+
+
+
+
+                                               Plow = 117.72 ”W.C.
+
+   The differential pressure applied to the transmitter in this condition is the difference between
+
+the high and low port pressures, which becomes the lower range value (LRV) for calibration:
+
+
+
+                          PLRV = 101.52 ”W.C. − 117.72 ”W.C. = −16.2 ”W.C.
+
+
+
+
+
+
+
+
+
+  12 Here I will calculate all hydrostatic pressures in units of inches water column. This is relatively easy because we
+
+
+
+have been given the specific gravities of each liquid, which make it easy to translate actual liquid column height into
+
+column heights of pure water.
+
+=== SOURCE_PDF_PAGE 1479 ===
+1452                                    CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+   As the second step in our “thought experiment,” we imagine what the process would look like with
+
+the interface at the URV level, calculating hydrostatic pressures seen at each side of the transmitter.
+
+Again, sketching a simple diagram of what the liquid layers would look like in this condition helps
+
+us visualize the scenario:
+
+
+
+                       URV interface level condition
+
+
+
+
+
+
+
+                                                                   Fill fluid
+
+                                              1.5 ft              S.G. = 1.09
+
+
+
+                     Light liquid
+
+                     S.G. = 0.78
+
+                                               URV
+
+
+
+                                             3 ft                   9 ft
+
+                    Heavy liquid               LRV                          Electronic
+
+                     S.G. = 1.1                                            output signal
+
+                                            4.5 ft
+
+                                                         H    L
+
+
+
+
+
+
+
+
+
+                       Phigh = 7.5 feet of heavy liquid + 1.5 feet of light liquid
+
+
+
+
+
+                     Phigh = 90 inches of heavy liquid + 18 inches of light liquid
+
+
+
+
+
+         Phigh ”W.C. = (90 inches of heavy liquid)(1.1) + (18 inches of light liquid)(0.78)
+
+
+
+                               Phigh ”W.C. = 99 ”W.C. + 14.04 ”W.C.
+
+
+
+
+
+                                        Phigh = 113.04 ”W.C.
+
+     The hydrostatic pressure of the compensating leg is exactly the same as it was before: 9 feet of
+
+fill fluid having a specific gravity of 1.09, which means there is no need to calculate it again. It will
+
+still be 117.72 inches of water column. Thus, the differential pressure at the URV point is:
+
+
+
+                       PU RV = 113.04 ”W.C. − 117.72 ”W.C. = −4.68 ”W.C.
+
+=== SOURCE_PDF_PAGE 1480 ===
+20.4. DISPLACEMENT                                                                                               1453
+
+
+
+   Using these two pressure values and some interpolation, we may generate a 5-point calibration
+
+table (assuming a 4-20 mA transmitter output signal range) for this interface level measurement
+
+system:
+
+
+
+             Interface level          Percent          Differential pressure             Transmitter
+
+                                      of range            at transmitter                   output
+
+                    4.5 ft               0%                 −16.2 ”W.C.                      4 mA
+
+                   5.25 ft              25 %               −13.32 ”W.C.                      8 mA
+
+                     6 ft               50 %               −10.44 ”W.C.                     12 mA
+
+                   6.75 ft              75 %                −7.56 ”W.C.                     16 mA
+
+                    7.5 ft             100 %                −4.68 ”W.C.                     20 mA
+
+
+
+    When the time comes to bench-calibrate this instrument in the shop, the easiest way to do so
+
+will be to set the two remote diaphragms on the workbench (at the same level), then apply 16.2 to
+
+4.68 inches of water column pressure to the low remote seal diaphragm with the other diaphragm
+
+at atmospheric pressure to simulate the desired range of negative differential pressures13 .
+
+
+
+    The more mathematically inclined reader will notice that the span of this instrument (Span =
+
+URV − LRV) is equal to the span of the interface level (3 feet, or 36 inches) multiplied by the
+
+difference in specific gravities (1.1 − 0.78):
+
+
+
+                                   Span in ”W.C. = (36 inches)(1.1 − 0.78)
+
+
+
+
+
+                                               Span = 11.52 ”W.C.
+
+    Looking at our two “thought experiment” illustrations, we see that the only difference between
+
+the two scenarios is the type of liquid filling that 3-foot region between the LRV and URV marks.
+
+Therefore, the only difference between the transmitter’s pressures in those two conditions will be
+
+the difference in height multiplied by the difference in density. Not only is this an easy way for us
+
+to quickly calculate the necessary transmitter span, but it also is a way for us to check our previous
+
+work: we see that the difference between the LRV and URV pressures is indeed a difference of 11.52
+
+inches water column just as this method predicts.
+
+
+
+
+
+20.4        Displacement
+
+Displacer level instruments exploit Archimedes’ Principle to detect liquid level by continuously
+
+measuring the weight of an object (called the displacer ) immersed in the process liquid. As liquid
+
+level increases, the displacer experiences a greater buoyant force, making it appear lighter to the
+
+sensing instrument, which interprets the loss of weight as an increase in level and transmits a
+
+proportional output signal.
+
+   13 Remember that a differential pressure instrument cannot “tell the difference” between a positive pressure applied
+
+
+
+to the low side, an equal vacuum applied to the high side, or an equivalent difference of two positive pressures with
+
+the low side’s pressure exceeding the high side’s pressure. Simulating the exact process pressures experienced in the
+
+field to a transmitter on a workbench would be exceedingly complicated, so we “cheat” by simplifying the calibration
+
+setup and applying the equivalent difference of pressure only to the “low” side.
+
+=== SOURCE_PDF_PAGE 1481 ===
+1454                                         CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+20.4.1       Buoyant-force instruments
+
+In practice a displacer level instrument usually takes the following form. Process piping in and out
+
+of the vessel has been omitted for simplicity – only the vessel and its displacer level instrument are
+
+shown:
+
+
+
+                                                             Cap
+
+
+
+
+
+                                                      Nozzle
+
+
+
+
+
+
+
+                       Vessel                                                       Weight-
+
+                                                                                   measuring
+
+
+
+
+
+                                                                     displacer
+
+                                                                                   mechanism
+
+                                                        Block
+
+                                                       valves
+
+                                      Process
+
+                                       liquid
+
+
+
+                                                                                     Displacer
+
+                                                                                      "cage"
+
+                                                       Nozzle
+
+                                                                                 Drain
+
+                                                                                 valve
+
+
+
+
+
+    The displacer itself is usually a sealed metal tube, weighted sufficiently so it cannot float in the
+
+process liquid. It hangs within a pipe called a “cage” connected to the process vessel through two
+
+block valves and nozzles. These two pipe connections ensure the liquid level inside the cage matches
+
+the liquid level inside the process vessel, much like a sightglass.
+
+    If liquid level inside the process vessel rises, the liquid level inside the cage rises to match. This
+
+will submerge more of the displacer’s volume, causing a buoyant force to be exerted upward on
+
+the displacer. Remember that the displacer is too heavy to float, so it does not “bob” on the
+
+surface of the liquid nor does it rise the same amount as the liquid’s level – rather, it hangs in place
+
+inside the cage, becoming “lighter14 ” as the buoyant force increases. The weight-sensing mechanism
+
+detects this buoyant force when it perceives the displacer becoming lighter, interpreting the decreased
+
+(apparent) weight as an increase in liquid level. The displacer’s apparent weight reaches a minimum
+
+when it is fully submerged, when the process liquid has reached the 100% point inside the cage.
+
+    It should be noted that static pressure inside the vessel will have negligible effect on a displacer
+
+instrument’s accuracy. The only factor that matters is the density of the process fluid, since buoyant
+
+force is directly proportional to fluid density (F = γV ).
+
+
+
+  14 This is not unlike the experience of feeling lighter when you are standing in a pool of water just deep enough to
+
+
+
+submerge most of your body with your feet touching the bottom. This reduction of apparent weight is due to the
+
+buoyant force of the water upward on your body, equal to the weight of water that your body displaces.
+
+=== SOURCE_PDF_PAGE 1482 ===
+20.4. DISPLACEMENT                                                                                              1455
+
+
+
+    The following photograph shows a Fisher “Level-Trol” model pneumatic transmitter measuring
+
+condensate level in a knockout drum 15 for natural gas service. The instrument itself appears on the
+
+right-hand side of the photo, topped by a grey-colored “head” with two pneumatic pressure gauges
+
+visible. The displacer “cage” is the vertical pipe immediately behind and below the head unit. Note
+
+that a sightglass level gauge appears on the left-hand side of the knockout chamber (or condensate
+
+boot) for visual indication of condensate level inside the process vessel:
+
+
+
+
+
+
+
+
+
+    The purpose of this particular displacer instrument is to measure the amount of condensate liquid
+
+collected inside the “boot.” This model of Fisher Level-Trol comes complete with a pneumatic
+
+controller mechanism sending an air pressure signal to a drain valve to automatically drain the
+
+condensate out of the boot.
+
+
+
+
+
+
+
+
+
+  15 So-called for its ability to “knock out” (separate and collect) condensible vapors from the gas stream. This
+
+
+
+particular photograph was taken at a natural gas compression facility, where it is very important the gas to be
+
+compressed is dry (since liquids are essentially incompressible). Sending even relatively small amounts of liquid into
+
+a compressor may cause the compressor to catastrophically fail!
+
+=== SOURCE_PDF_PAGE 1483 ===
+1456                                    CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+   Two photos of a disassembled Level-Trol displacer instrument appear here, showing how the
+
+displacer fits inside the cage pipe:
+
+
+
+
+
+
+
+
+
+   The cage pipe is coupled to the process vessel through two block valves, allowing isolation from
+
+the process. A drain valve allows the cage to be emptied of process liquid for instrument service and
+
+zero calibration.
+
+
+
+    Some displacer-type level sensors do not use a cage, but rather hang the displacer element directly
+
+in the process vessel. These are called “cageless” sensors. Cageless instruments are of course simpler
+
+than cage-style instruments, but they cannot be serviced without de-pressurizing (and perhaps even
+
+emptying) the process vessel in which they reside. They are also susceptible to measurement errors
+
+and “noise” if the liquid inside the vessel is agitated, either by high flow velocities in and out of the
+
+vessel, or by the action of motor-turned impellers installed in the vessel to provide thorough mixing
+
+of the process liquid(s).
+
+=== SOURCE_PDF_PAGE 1484 ===
+20.4. DISPLACEMENT                                                                                  1457
+
+
+
+    Full-range calibration may be performed by flooding the cage with process liquid (a wet
+
+calibration), or by suspending the displacer with a string and precise scale (a dry calibration),
+
+pulling upward on the displacer at just the right amount to simulate buoyancy at 100% liquid level:
+
+
+
+
+
+
+
+
+
+                                                                       Pull up on string
+
+                                                                     until scale registers
+
+                                                                      the desired force
+
+                          "Dry" calibration
+
+                                                                     Scale
+
+
+
+
+
+
+
+
+
+                 Vessel                                                Weight-
+
+                                                                      measuring
+
+                                                                      mechanism
+
+
+
+                                                         displacer
+
+                                              valves
+
+                                               shut
+
+
+
+                               Process
+
+                                liquid
+
+                                                                      Liquid drained
+
+                                                                       out of cage
+
+
+
+
+
+
+
+                                                    valve open
+
+
+
+    Calculation of this buoyant force is a simple matter. According to Archimedes’ Principle, buoyant
+
+force is always equal to the weight of the fluid volume displaced. In the case of a displacer-based level
+
+instrument at full range, this usually means the entire volume of the displacer element is submerged
+
+in the liquid. Simply calculate the volume of the displacer (if it is a cylinder, V = πr2 l, where r is
+
+the cylinder radius and l is the cylinder length) and multiply that volume by the weight density (γ):
+
+
+
+
+
+                                            Fbuoyant = γV
+
+
+
+
+
+                                           Fbuoyant = γπr2 l
+
+=== SOURCE_PDF_PAGE 1485 ===
+1458                                  CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    For example, if the weight density of the process fluid is 57.3 pounds per cubic foot and the
+
+displacer is a cylinder measuring 3 inches in diameter and 24 inches in length, the necessary force
+
+to simulate a condition of buoyancy at full level may be calculated as follows:
+
+
+
+                                                  1 ft3
+
+                                                       
+
+                                     57.3 lb                         lb
+
+                              γ=         3         3    3   = 0.0332 3
+
+                                       ft       12 in               in
+
+
+
+                             V = πr2 l = π(1.5 in)2 (24 in) = 169.6 in3
+
+                                                        
+
+                                                    lb
+
+                                                             169.6 in3 = 5.63 lb
+
+                                                                      
+
+                       Fbuoyant = γV =       0.0332 3
+
+                                                   in
+
+    Note how important it is to maintain consistency of units! The liquid density was given in units
+
+of pounds per cubic foot and the displacer dimensions in inches, which would have caused serious
+
+problems without a conversion between feet and inches. In my example work, I opted to convert
+
+density into units of pounds per cubic inch, but I could have just as easily converted the displacer
+
+dimensions into feet to arrive at a displacer volume in units of cubic feet.
+
+    In a “wet” calibration, the 5.63 pound buoyant force will be created by the liquid itself, the
+
+technician ensuring there is enough liquid inside the cage to simulate a 100% level condition. In a
+
+“dry” calibration, the buoyant force will be simulated by tension applied upward on the displacer
+
+with a hand scale and string, the technician pulling with an upward force of 5.63 pounds to make
+
+the instrument “think” it is sensing 100% liquid level when in fact the displacer is completely dry,
+
+hanging in air.
+
+=== SOURCE_PDF_PAGE 1486 ===
+20.4. DISPLACEMENT                                                                                                 1459
+
+
+
+20.4.2       Torque tubes
+
+An interesting design problem for displacement-type level transmitters is how to transfer the sensed
+
+weight of the displacer to the transmitter mechanism while positively sealing process vapor pressure
+
+from that same mechanism. The most common solution to this problem is an ingenious mechanism
+
+called a torque tube. Unfortunately, torque tubes can be rather difficult to understand unless you
+
+have direct hands-on access to one, and so this section will explore the concept in more detail than
+
+is customarily available in reference manuals.
+
+    Imagine a solid, horizontal, metal rod with a flange at one end and a perpendicular lever at the
+
+other end. The flange is mounted to a stationary surface, and a weight suspended from the end of
+
+the lever. A dashed-line circle shows where the rod is welded to the center of the flange:
+
+
+
+
+
+                         Lever
+
+
+
+                                                       R
+
+                                        Torque           od
+
+
+
+             Weight                                                                Flange
+
+                                                                                      (attached to stationary
+
+                                                                                         vertical surface)
+
+
+
+
+
+
+
+
+
+    The downward force of the weight acting on the lever imparts a twisting force (torque) to the
+
+rod, causing it to slightly twist along its length. The more weight hung at the end of the lever, the
+
+more the rod will twist16 . So long as the torque applied by the weight and lever never exceeds the
+
+elastic limit of the rod, the rod will continue to act as a spring. If we know the “spring constant” of
+
+the rod, and measured its torsional deflection, we can in fact use this slight motion to measure the
+
+magnitude of the weight hung at the end of the lever.
+
+    Applied to a displacer-type level instrument, a displacer takes the place of the weight at the lever’s
+
+end, the torsional deflection of this rod serving to indicate buoyant force. As liquid rises, buoyant
+
+force on the displacer increases, making the displacer seem lighter from the rod’s perspective. The
+
+rod’s slight motion resulting from this apparent weight change, then, indicates liquid level.
+
+
+
+
+
+
+
+
+
+  16 To anyone familiar with the front suspension of a 1960’s vintage Chevrolet truck, or the suspension of the original
+
+
+
+Volkswagen “Beetle” car, the concept of a torsion bar should be familiar. These vehicles used straight, spring-steel
+
+rods to provide suspension force instead of the more customary coil springs used in modern vehicles. However, even
+
+the familiar coil spring is an example of torsional forces at work: a coil spring is nothing more than a torsion bar bent
+
+in a coil shape. As a coil spring is stretched or compressed, torsional forces develop along the circumferential length
+
+of the spring coil, which is what makes the spring “try” to maintain a fixed height.
+
+=== SOURCE_PDF_PAGE 1487 ===
+1460                                  CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+   Now imagine drilling a long hole through the rod, lengthwise, that almost reaches the end where
+
+the lever attaches. In other words, imagine a blind hole through the center of the rod, starting at
+
+the flange and ending just shy of the lever:
+
+
+
+                                                   Blind hole drilled
+
+                                                 lengthwise through
+
+                                                       the rod
+
+
+
+
+
+
+
+
+
+   The presence of this long hole does not change much about the behavior of the assembly, except
+
+perhaps to alter the rod’s spring constant. With less solid metal, the rod will be a weaker spring,
+
+and will twist to a greater degree with applied weight at the end of the lever. More importantly for
+
+the purpose of this discussion, though, the long hole transforms the rod into a tube with a sealed
+
+end. Instead of a being a “torsion bar,” the rod is now more properly called a torque tube, twisting
+
+ever so slightly with applied weight at the end of the lever.
+
+=== SOURCE_PDF_PAGE 1488 ===
+20.4. DISPLACEMENT                                                                           1461
+
+
+
+   In order to give the torque tube vertical support so it does not sag downward with the applied
+
+weight, a supporting knife-edge bearing is often placed underneath the end of the lever where it
+
+attaches to the torque tube. The purpose of this fulcrum is to provide vertical support for the
+
+weight while forming a virtually frictionless pivot point, ensuring the only stress applied to the
+
+torque tube is torque from the lever:
+
+
+
+
+
+
+
+
+
+                                                     ue
+
+                                                   rq
+
+                                                 To
+
+                                                        tube
+
+                                Knife-edge
+
+                             bearing (fulcrum)
+
+                              anchored to a
+
+                            stationary surface
+
+                              to support the
+
+                                torque tube
+
+=== SOURCE_PDF_PAGE 1489 ===
+1462                                    CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    Finally, imagine another solid metal rod (slightly smaller diameter than the hole) spot-welded
+
+to the far end of the blind hole, extending out beyond the end of the flange:
+
+
+
+                                            Solid rod welded to
+
+                                           the blind end of hole
+
+
+
+
+
+
+
+
+
+                                                          Flange (anchored by a wall)
+
+            Weight
+
+
+
+
+
+
+
+
+
+                                                                     Small rod twists
+
+                                                                     with applied weight
+
+
+
+    The purpose of this smaller-diameter rod is to transfer the twisting motion of the torque tube’s
+
+far end to a point past the flange where it may be sensed. Imagine the flange anchored to a vertical
+
+wall, while a variable weight tugs downward at the end of the lever. The torque tube will flex in
+
+a twisting motion with the variable force, but now we are able to see just how much it twists by
+
+watching the rotation of the smaller rod on the near side of the wall. The weight and lever may
+
+be completely hidden from our view by this wall, but the small rod’s twisting motion nevertheless
+
+reveals how much the torque tube yields to the force of the weight.
+
+    We may apply this torque tube mechanism to the task of measuring liquid level in a pressurized
+
+vessel by replacing the weight with a displacer, attaching the flange to a nozzle welded to the vessel,
+
+and aligning a motion-sensing device with the small rod end to measure its rotation. As liquid level
+
+rises and falls, the apparent weight of the displacer varies, causing the torque tube to slightly twist.
+
+This slight twisting motion is then sensed at the end of the small rod, in an environment isolated
+
+from the process fluid pressure.
+
+=== SOURCE_PDF_PAGE 1490 ===
+20.4. DISPLACEMENT                                                                                 1463
+
+
+
+   A photograph taken of a real torque tube from a Fisher “Level-Trol” level transmitter shows its
+
+external appearance:
+
+
+
+
+
+
+
+
+
+    The dark-colored metal is the elastic steel used to suspend the weight by acting as a torsional
+
+spring, while the shiny portion is the inner rod used to transfer motion. As you can see, the torque
+
+tube itself is not very wide in diameter. If it were, it would be far too stiff of a spring to be of
+
+practical use in a displacer-type level instrument, since the displacer is not typically very heavy, and
+
+the lever is not long.
+
+    Looking closer at each end of the torque tube reveals the open end where the small-diameter rod
+
+protrudes (left) and the “blind” end of the tube where it attaches to the lever (right):
+
+
+
+
+
+
+
+
+
+   If we were to slice the torque tube assembly in half, lengthwise, its cross-section would look
+
+something like this:
+
+=== SOURCE_PDF_PAGE 1491 ===
+1464                                          CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+   This next illustration shows the torque tube as part of a whole displacement-style level
+
+transmitter17 :
+
+
+
+
+
+
+
+
+
+                                                                                               Process vessel
+
+
+
+                   Process vapor                         Le
+
+                                                           ve
+
+                              Torque tube                    r
+
+
+
+                                                                                      Nozzle
+
+                         Process vapor           Knife-edge
+
+                                                  support                                        Process vapor
+
+                                                                               Process vapor
+
+  Torque tube twist
+
+   measured here
+
+
+
+
+
+
+
+                                                         Cage      Displacer          Nozzle
+
+
+
+
+
+
+
+
+
+                                                                 Process liquid
+
+
+
+
+
+
+
+                                                                                                 Process liquid
+
+
+
+
+
+
+
+
+
+    As you can see from this illustration, the torque tube serves three distinct purposes when applied
+
+to a displacer-type level measurement application: (1) to serve as a torsional spring suspending the
+
+weight of the displacer, (2) to seal off process fluid pressure from the position-sensing mechanism,
+
+and (3) to transfer motion from the far end of the torque tube into the sensing mechanism.
+
+
+
+
+
+
+
+
+
+  17 This illustration is simplified, omitting such details as access holes into the cage, block valves between the cage
+
+
+
+and process vessel, and any other pipes or instruments attached to the process vessel. Also, the position-sensing
+
+mechanism normally located at the far left of the assembly is absent from this drawing.
+
+=== SOURCE_PDF_PAGE 1492 ===
+20.4. DISPLACEMENT                                                                             1465
+
+
+
+   In pneumatic level transmitters, the sensing mechanism used to convert the torque tube’s twisting
+
+motion into a pneumatic (air pressure) signal is typically of the motion-balance design. The Fisher
+
+Level-Trol mechanism, for example, uses a C-shaped bourdon tube with a nozzle at the end to follow
+
+a baffle attached to the small rod. The center of the bourdon tube is aligned with the center of
+
+the torque tube. As the rod rotates, the baffle advances toward the nozzle at the bourdon tube tip,
+
+causing backpressure to rise, which in turn causes the bourdon tube to flex. This flexing draws the
+
+nozzle away from the advancing baffle until a balanced condition exists. Rod motion is therefore
+
+balanced by bourdon tube motion, making this a motion-balance pneumatic system:
+
+=== SOURCE_PDF_PAGE 1493 ===
+1466                                    CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+20.4.3     Displacement interface level measurement
+
+Displacer level instruments may be used to measure liquid-liquid interfaces just the same as
+
+hydrostatic pressure instruments. One important requirement is that the displacer always be fully
+
+submerged (“flooded”). If this rule is violated, the instrument will not be able to discriminate
+
+between a low (total) liquid level and a low interface level. This criterion is analogous to the use of
+
+compensated-leg differential pressure instruments to measure liquid-liquid interface levels: in order
+
+for the instrument to solely respond to changes in interface level and not be “fooled” by changes in
+
+total liquid level, both process connection points must be submerged.
+
+    If the displacer instrument has its own “cage,” it is important that both pipes connecting the cage
+
+to the process vessel (sometimes called “nozzles”) be submerged. This ensures the liquid interface
+
+inside the cage matches the interface inside the vessel. If the upper nozzle ever goes dry, the same
+
+problem can happen with a caged displacer instrument as with a “sightglass” level gauge (see section
+
+20.1.2 beginning on page 1412 for a detailed explanation of this problem.).
+
+    Calculating buoyant force on a displacer element due to a combination of two liquids is not as
+
+difficult as it may sound. Archimedes’ Principle still holds: that buoyant force is equal to the weight
+
+of the fluid(s) displaced. All we need to do is calculate the combined weights and volumes of the
+
+displaced liquids to calculate buoyant force. For a single liquid, buoyant force is equal to the weight
+
+density of that liquid (γ) multiplied by the volume displaced (V ):
+
+
+
+                                            Fbuoyant = γV
+
+   For a two-liquid interface, the buoyant force is equal to the sum of the two liquid weights
+
+displaced, each liquid weight term being equal to the weight density of that liquid multiplied by
+
+the displaced volume of that liquid:
+
+
+
+                                       Fbuoyant = γ1 V1 + γ2 V2
+
+=== SOURCE_PDF_PAGE 1494 ===
+20.4. DISPLACEMENT                                                                                1467
+
+
+
+    Assuming a displacer of constant cross-sectional area throughout its length, the volume for each
+
+liquid’s displacement is simply equal to the same area (πr2 ) multiplied by the length of the displacer
+
+submerged in that liquid:
+
+
+
+
+
+
+
+
+
+                Vessel     Light liquid
+
+                           Density = γ2                                   l2
+
+
+
+                                                         displacer   l1
+
+                          Heavy liquid
+
+                          Density = γ1
+
+                                                                      Displacer area = πr2
+
+
+
+
+
+
+
+
+
+                                    Fbuoyant = γ1 πr2 l1 + γ2 πr2 l2
+
+    Since the area (πr2 ) is common to both buoyancy terms in this equation, we may factor it out
+
+for simplicity’s sake:
+
+
+
+                                     Fbuoyant = πr2 (γ1 l1 + γ2 l2 )
+
+    Determining the calibration points of a displacer-type level instrument for interface applications
+
+is relatively easy if the LRV and URV conditions are examined as a pair of “thought experiments”
+
+just as we did with hydrostatic interface level measurement. First, we imagine what the displacer’s
+
+condition would “look like” with the interface at the lower range value, then we imagine a different
+
+scenario with the interface at the upper range value. Sketching illustrations of each scenario is
+
+recommended for clarity.
+
+    Suppose we have a displacer instrument measuring the interface level between two liquids having
+
+specific gravities of 0.850 and 1.10, with a displacer length of 30 inches and a displacer diameter
+
+of 2.75 inches (radius = 1.375 inches). Let us further suppose the LRV in this case is where the
+
+interface is at the displacer’s bottom and the URV is where the interface is at the displacer’s top.
+
+The placement of the LRV and URV interface levels at the extreme ends of the displacer’s length
+
+simplifies our LRV and URV calculations, as the LRV “thought experiment” will simply be the
+
+displacer completely submerged in light liquid and the URV “thought experiment” will simply be
+
+the displacer completely submerged in heavy liquid.
+
+=== SOURCE_PDF_PAGE 1495 ===
+1468                                        CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+
+
+
+
+   LRV interface level condition                                 URV interface level condition
+
+
+
+
+
+
+
+
+
+                                                               Light liquid
+
+                          γ2                                                            γ2
+
+                                                               SG = 0.85
+
+                                           URV                                                          URV
+
+ Light liquid
+
+
+
+                           displacer                                                     displacer
+
+ SG = 0.85
+
+                F = γ2V                30 in                                  F = γ1V                30 in
+
+                                                               Heavy liquid
+
+                                                                SG = 1.10
+
+                            γ1             LRV                                           γ1             LRV
+
+ Heavy liquid
+
+  SG = 1.10
+
+
+
+
+
+
+
+   Calculating the LRV buoyant force:
+
+
+
+                                       Fbuoyant (LRV) = γ2 V = γ2 πr2 l
+
+   Calculating the URV buoyant force:
+
+
+
+                                       Fbuoyant (URV) = γ1 V = γ1 πr2 l
+
+   Showing the actual calculations for this hypothetical example:
+
+                                        
+
+                                      lb                  lb       lb
+
+                         γ1 = 62.4 3 (1.10) = 68.6 3 = 0.0397 3
+
+                                     ft                  ft       in
+
+                                        
+
+                                      lb                  lb       lb
+
+                         γ2 = 62.4 3 (0.85) = 53.0 3 = 0.0307 3
+
+                                     ft                  ft       in
+
+                                                 
+
+                                               lb
+
+                  Fbuoyant (LRV) = 0.0307 3 π(1.375 in)2 (30 in) = 5.47 lb
+
+                                              in
+
+                                                 
+
+                                               lb
+
+                 Fbuoyant (URV) = 0.0397 3 π(1.375 in)2 (30 in) = 7.08 lb
+
+                                              in
+
+=== SOURCE_PDF_PAGE 1496 ===
+20.4. DISPLACEMENT                                                                   1469
+
+
+
+    The buoyancy for any measurement percentage between the LRV (0%) and URV (100%) may be
+
+calculated by interpolation:
+
+
+
+                   Interface level (inches)   Buoyant force (pounds)
+
+                              0                       5.47
+
+                             7.5                      5.87
+
+                             15                       6.27
+
+                            22.5                      6.68
+
+                             30                       7.08
+
+=== SOURCE_PDF_PAGE 1497 ===
+1470                                         CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+20.5       Echo
+
+A completely different way of measuring liquid level in vessels is to bounce a traveling wave off the
+
+surface of the liquid – typically from a location at the top of the vessel – using the time-of-flight for
+
+the waves as an indicator of distance18 , and therefore an indicator of liquid height inside the vessel.
+
+Echo-based level instruments enjoy the distinct advantage of immunity to changes in liquid density,
+
+a factor crucial to the accurate calibration of hydrostatic and displacement level instruments. In
+
+this regard, they are quite comparable with float-based level measurement systems.
+
+    From a historical perspective, hydrostatic and displacement level instruments have a richer
+
+pedigree. These instruments are simpler in nature than echo-based instruments, and were
+
+practical long before the advent of modern electronic technology. Echo-based instruments require
+
+precision timing and wave-shaping circuitry, plus sensitive (and rugged!) transceiver elements,
+
+demanding a much higher level of technology. However, modern electronic design and instrument
+
+manufacturing practices are making echo-based level instruments more and more practical for
+
+industrial applications. At the time of this writing (2008), it is common practice in some industries
+
+to replace old displacer level instruments with guided-wave radar instruments, even in demanding
+
+applications operating at high pressures19 .
+
+    Liquid-liquid interfaces may also be measured with some types of echo-based level instruments,
+
+most commonly guided-wave radar.
+
+    The single most important factor to the accuracy of any echo-based level instrument is the speed
+
+at which the wave travels en route to the liquid surface and back. This wave propagation speed is as
+
+fundamental to the accuracy of an echo instrument as liquid density is to the accuracy of a hydrostatic
+
+or displacer instrument. So long as this velocity is known and stable, good level measurement
+
+accuracy is possible. Although it is true that the calibration of an echo-based level instrument does
+
+not depend on process fluid density for the reason it does in hydrostatic- or displacement-based
+
+level instruments, this does not necessarily mean the calibration of an echo-based level instrument
+
+remains fixed as process fluid density changes. The propagation velocity of the wave used in an echo-
+
+based level instrument may indeed be subject to change as the process fluids change temperature or
+
+composition. For ultrasonic (sound) echo instruments, the speed of sound is a function of medium
+
+density. Thus, an ultrasonic level transmitter measuring time-of-flight through a vapor above the
+
+liquid may drift out of calibration if the speed of sound through that vapor changes substantially,
+
+which may happen if the vapor’s temperature or pressure happens to change. If the sound wave
+
+time-of-flight is measured while the waves pass through liquid, the calibration may drift if the speed
+
+of sound in that liquid changes substantially, which may happen if the liquid’s temperature changes.
+
+For radar (radio wave) echo instruments, the speed of radio wave propagation varies according to
+
+the dielectric permittivity of the medium. Permittivity is also affected by changes in density for
+
+the fluid medium, and so even radar level instruments may suffer calibration drift with process fluid
+
+density changes.
+
+
+
+    To summarize these effects, the speed of sound through any medium is a function of density and
+
+bulk modulus (the “compressibility” of the medium), with density generally being the more variable
+
+of the two. For gases and vapors, this means the speed of sound is strongly affected by changes in
+
+ 18 The general term for this form of measurement is time domain reflectometry.
+
+ 19 My own experience with this trend is within the oil refining industry, where legacy displacer instruments (typically
+
+
+
+Fisher brand “Level-Trol” units) are being replaced with new guided-wave radar transmitters, both for vapor-liquid
+
+and liquid-liquid interface applications.
+
+=== SOURCE_PDF_PAGE 1498 ===
+20.5. ECHO                                                                                        1471
+
+
+
+gas pressure and/or gas temperature. For liquids, this means the speed of sound is strongly affected
+
+by temperature. For solids, this means the speed of sound is weakly affected by temperature. The
+
+degree to which the speed of sound will be affected by temperature changes is directly related to
+
+the degree the medium’s density changes with temperature: solid materials generally expand and
+
+contract less than liquids over the same temperature range, thus the strong temperature effect for
+
+liquids and the weak temperature effect for solids.
+
+    Radio wave velocity is a function of dielectric permittivity, which is also a function of density.
+
+However, the degree of change in dielectric permittivity resulting from changes in pressure and/or
+
+temperature are generally much less than the degree of change in speed of sound for the same media
+
+and the same changes in pressure and/or temperature. This means that – all other factors being
+
+equal – an echo-based level instrument using radio waves will suffer far less calibration error than
+
+an echo-based level instrument using sound waves when process fluid pressure and/or temperature
+
+change. However, it should be noted that process fluid composition (i.e. its chemical make-up) may
+
+have a strong effect on radio wave propagation, not just on its time-of-flight but also on its ability
+
+to produce an adequate echo at the interface between two fluids.
+
+
+
+    Echo-based level instruments may also be “fooled” by layers of foam resting on top of the
+
+liquid, and the liquid-to-liquid interface detection models may have difficulty detecting non-distinct
+
+interfaces (such as emulsions). Irregular structures residing within the vapor space of a vessel (such
+
+as access portals, mixer paddles and shafts, ladders, etc.) may wreak havoc with echo-based level
+
+instruments by casting false echoes back to the instrument, although this problem may be mitigated
+
+by installing guide tubes for the waves to travel in, or using wave probes as in the cases of guided-
+
+wave radar instruments. Liquid streams pouring in to the vessel through the vapor space may
+
+similarly cause problems for an echo instrument. Additionally, all echo-based instruments have dead
+
+zones where liquid level is too close to the transceiver to be accurately measured or even detected
+
+(the echo time-of-flight being too short for the receiving electronics to distinguish from the incident
+
+pulse).
+
+
+
+    As you can see, echo-based level instruments have strengths and weaknesses just like any other
+
+type of level instrument. There is no “perfect” level instrument, but rather a wide array of choices
+
+from which the end-user must judiciously select for the particular application in mind. Beware of
+
+sales pitches urging you to buy the “perfect” level meter! The wise approach is to first research the
+
+underlying physics of the instrument, then determine how strongly its accuracy will be affected by
+
+realistic changes in process conditions (e.g. pressure, temperature, composition).
+
+=== SOURCE_PDF_PAGE 1499 ===
+1472                                          CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+20.5.1       Ultrasonic level measurement
+
+Ultrasonic level instruments measure the distance from the transmitter (located at some high point)
+
+to the surface of a process material located farther below using reflected sound waves. The frequency
+
+of these waves extend beyond the range of human hearing, which is why they are called ultrasonic.
+
+The time-of-flight for a sound pulse indicates this distance, and is interpreted by the transmitter
+
+electronics as process level. These transmitters may output a signal corresponding either to the
+
+fullness of the vessel (fillage) or the amount of empty space remaining at the top of a vessel (ullage).
+
+
+
+
+
+
+
+
+
+                                        Transmitted    Received
+
+                                           sound        sound              Ullage
+
+
+
+
+
+
+
+
+
+                                                                         Fillage
+
+
+
+
+
+
+
+
+
+    Ullage is the “natural” mode of measurement for this sort of level instrument, because the sound
+
+wave’s time-of-flight is a direct function of how much empty space exists between the liquid surface
+
+and the top of the vessel. Total tank height will always be the sum of fillage and ullage, though. If
+
+the ultrasonic level transmitter is programmed with the vessel’s total height, it may calculate fillage
+
+via simple subtraction:
+
+
+
+                                         Fillage = Total height − Ullage
+
+    If a sound wave encounters a sudden change in the material’s speed of sound, some of that wave’s
+
+energy will be reflected in the form of another wave in the opposite direction. In other words, the
+
+sound wave will “echo” when it encounters a material having a different sonic velocity20 . This is
+
+the basis of all ultrasonic ranging devices. Thus, in order for an ultrasonic level transmitter to
+
+function reliably, the difference in sonic velocities at the interface between liquid and gas must be
+
+large. Distinct interfaces of liquid and gas almost always exhibit huge differences in their speeds of
+
+sound, and so are relatively easy to detect using ultrasonic waves. Liquids with a heavy layer of
+
+foam floating on top are more difficult, since the foam is less dense than the liquid, but considerably
+
+  20 The speed of sound through any substance is a function of both the substance’s density and its bulk modulus (i.e.
+
+                                                           q
+
+                                                               B
+
+the compressibility of a substance). Mathematically, c =       ρ
+
+                                                                   where c is the sonic velocity, B is the bulk modulus,
+
+and ρ is the mass density. Water and air provide an excellent illustration of this principle: the speed of sound through
+
+water happens to be much faster than the speed of sound through air despite the vastly greater mass density of water,
+
+only because of the even greater disparity in bulk modulus between water and air.
+
+=== SOURCE_PDF_PAGE 1500 ===
+20.5. ECHO                                                                                                       1473
+
+
+
+denser than the gas above. A weak echo will be generated at the interface of foam and gas, and
+
+another generated at the interface of liquid and foam, with the foam acting to scatter and dissipate
+
+much of the second echo’s energy.
+
+    The instrument itself consists of an electronics module containing all the power, computation, and
+
+signal processing circuits; plus an ultrasonic transducer21 to send and receive the sound waves. This
+
+transducer is typically piezoelectric in nature, being the equivalent of a very high-frequency audio
+
+speaker. The following photographs show a typical electronics module (left) and sonic transducer
+
+(right):
+
+
+
+
+
+
+
+
+
+    The ISA-standard designations for each component would be “LT” (level transmitter) for the
+
+electronics module and “LE” (level element) for the transducer, respectively. Even though we call
+
+the device responsible for transmitting and receiving the sound waves a transducer (in the scientific
+
+sense of the word), its function as a process instrument is to be the primary sensing element for the
+
+level measurement system, and therefore it is more properly designated a “level element” (LE).
+
+
+
+
+
+
+
+
+
+  21 In the industrial instrumentation world, the word “transducer” usually has a very specific meaning: a device
+
+
+
+used to process or convert standardized instrumentation signals, such as 4-20 mA converted into 3-15 PSI, etc. In
+
+the general scientific world, however, the word “transducer” describes any device converting one form of energy into
+
+another. It is this latter definition of the word that I am using when I describe an ultrasonic “transducer” – a device
+
+used to convert electrical energy into ultrasonic sound waves, and vice-versa.
+
+=== SOURCE_PDF_PAGE 1501 ===
+1474                                  CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+   This photograph shows a typical installation for an ultrasonic level-sensing element (LE), here
+
+sensing the level of wastewater in an open channel:
+
+
+
+
+
+
+
+
+
+   Electrical conduit serves to protect the signal cable from exposure to the elements as it routes
+
+back to an indoor location where the level transmitter (LT) is located.
+
+=== SOURCE_PDF_PAGE 1502 ===
+20.5. ECHO                                                                                          1475
+
+
+
+    If the ultrasonic transducer is rugged enough, and the process vessel sufficiently free of sludge and
+
+other sound-damping materials accumulating at the vessel bottom, the transducer may be mounted
+
+at the bottom of the vessel, bouncing sound waves off the liquid surface through the liquid itself
+
+rather than through the vapor space. As stated previously, any significant difference in sonic velocity
+
+between the two materials is sufficient to reflect a sound wave. This being the case, it shouldn’t
+
+matter which material the incident sound wave propagates through first:
+
+
+
+
+
+
+
+                                                                   Ullage
+
+
+
+
+
+
+
+
+
+                                     Transmitted   Received
+
+                                        sound       sound        Fillage
+
+
+
+
+
+
+
+
+
+    This arrangement makes fillage the natural measurement, and ullage a derived measurement
+
+(calculated by subtraction from total vessel height).
+
+
+
+                                    Ullage = Total height − Fillage
+
+    As mentioned previously, the calibration of an ultrasonic level transmitter depends on the speed of
+
+sound through the medium between the transducer and the interface. For top-mounted transducers,
+
+this is the speed of sound through the air (or vapor) over the liquid, since this is the medium through
+
+which the incident and reflected wave travel time is measured. For bottom-mounted transducers,
+
+this is the speed of sound through the liquid. In either case, to ensure good accuracy, one must
+
+make sure the speed of sound through the “timed” travel path remains reasonably constant (or
+
+else compensate for changes in the speed of sound through that medium by use of temperature or
+
+pressure measurements and a compensating algorithm).
+
+=== SOURCE_PDF_PAGE 1503 ===
+1476                                    CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    Ultrasonic level instruments enjoy the advantage of being able to measure the height of solid
+
+materials such as powders and grains stored in vessels, not just liquids. Again, the fundamental
+
+criterion for detecting a level of material is that the speeds of sound through the upper and lower
+
+materials must differ (the greater the difference, the stronger the echo). A unique challenge to solids
+
+measurement is the distinct possibility of uneven material profiles. A classic problem encountered
+
+when measuring the level of a powdered or granular material in a vessel is the angle of repose formed
+
+by the material as a result of being fed into the vessel at one point:
+
+
+
+
+
+       Feed
+
+              Level sensor                                     Level sensor
+
+
+
+
+
+
+
+
+
+                                   Angle of repose
+
+                                                                                    Angle of repose
+
+
+
+
+
+
+
+
+
+                                                                                       Draw
+
+
+
+    This angled surface is difficult for an ultrasonic device to detect because it tends to scatter the
+
+sound waves laterally instead of reflecting them strongly back toward the instrument. However, even
+
+if the scattering problem is not significant, there still remains the problem of interpretation: what
+
+is the instrument actually measuring? The detected level near the vessel wall will certainly register
+
+less than at the center, but the level detected mid-way between the vessel wall and vessel center
+
+may not be an accurate average of those two heights. Moreover, this angle may decrease over time
+
+if mechanical vibrations cause the material to “flow” and tumble from center to edge.
+
+    For this reason, solids storage measurement applications demanding high accuracy generally
+
+use other techniques, such as weight-based measurement (see section 20.6 for more information) or
+
+three-dimensional scanning (see section 26.3 for more information).
+
+=== SOURCE_PDF_PAGE 1504 ===
+20.5. ECHO                                                                                                        1477
+
+
+
+20.5.2       Radar level measurement
+
+Radar 22 level instruments measure the distance from the transmitter (located at some high point)
+
+to the surface of a process material located farther below in much the same way as ultrasonic
+
+transmitters – by measuring the time-of-flight of a traveling wave. The fundamental difference
+
+between a radar instrument and an ultrasonic instrument is the type of wave used: radio waves
+
+instead of sound waves. Radio waves are electromagnetic in nature (comprised of alternating electric
+
+and magnetic fields), and very high frequency (in the microwave frequency range – GHz). Sound
+
+waves are mechanical vibrations (transmitted from molecule to molecule in a fluid or solid substance)
+
+and of much lower frequency (tens or hundreds of kilohertz – still too high for a human being to
+
+detect as a tone) than radio waves. In any case, a wave will refect off of an interface of two different
+
+substances if those two substances possess different wave-propagation velocities.
+
+    Some radar level instruments use waveguide “probes” to guide the electromagnetic waves to and
+
+from the process liquid while others send electromagnetic waves out through open space to reflect off
+
+the process material. The instruments using waveguides are called guided-wave radar instruments,
+
+whereas the radar instruments relying on open space for signal propagation are called non-contact
+
+radar. The differences between these two varieties of radar instruments is shown in the following
+
+illustration:
+
+
+
+                  Non-contact radar                                Guided-wave radar (GWR)
+
+              liquid level measurement                              liquid level measurement
+
+
+
+
+
+
+
+
+
+                                                                                        Radio
+
+                                  Radio                                                 waves
+
+                                  waves                                    Probe
+
+
+
+
+
+
+
+
+
+  22 “Radar” is an acronym: RAdio Detection And Ranging. First used as a method for detecting enemy ships and
+
+
+
+aircraft at long distances over the ocean in World War II, this technology is used for detecting the presence, distance,
+
+and/or speed of objects in a wide variety of applications.
+
+=== SOURCE_PDF_PAGE 1505 ===
+1478                                         CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    Photographs of non-contact (left) and guided-wave (right) radar level transmitters are shown
+
+below. The non-contact transmitter is placed on a table for inspection while the guided-wave
+
+transmitter is installed in a “cage”23 similar to that of a displacement-style level transmitter attached
+
+to the vessel by two pipes:
+
+
+
+
+
+
+
+
+
+    Non-contact radar devices suffer much more signal loss than guided-wave radar devices, due to
+
+the natural tendency of electromagnetic radiation to disperse over space. Waveguides combat this
+
+signal loss by channeling the radio energy along a straight-line path. Probes used in guided-wave
+
+radar instruments may be single metal rods, parallel pairs of metal rods, or a coaxial metal rod-
+
+and-tube structure. Single-rod probes suffer the greatest energy losses, while coaxial probes excel at
+
+guiding the microwave energy to the liquid interface and back. However, single-rod probes are much
+
+more tolerant of process fouling than two-rod or (especially) coaxial probes, where sticky masses
+
+of viscous liquid and/or solid matter cling to the probe. Such fouling deposits, if severe enough,
+
+will cause electromagnetic wave reflections that “look” to the transmitter like the reflection from an
+
+actual liquid level or interface.
+
+
+
+
+
+
+
+
+
+  23 In fact, it is a common retrofit practice to install a guided-wave radar level transmitter in the exact same cage
+
+
+
+that once housed a displacement-style level transmitter.

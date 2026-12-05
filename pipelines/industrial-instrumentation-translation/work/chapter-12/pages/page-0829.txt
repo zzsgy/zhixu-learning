@@ -1,0 +1,76 @@
+802                                                            CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   If an input or output card possesses more than 16 bits – as in the case of the 32-bit discrete
+output card shown in slot 3 of the example SLC 500 rack – the addressing scheme further subdivides
+each element into words and bits (each “word” being 16 bits in length). Thus, the address for bit
+number 27 of a 32-bit input module plugged into slot 3 would be I:3.1/11 (since bit 27 is equivalent
+to bit 11 of word 1 – word 0 addressing bits 0 through 15 and word 1 addressing bits 16 through
+31):
+
+                          SLC 500 4-slot chassis
+                                            Slot 0                     Slot 1                      Slot 2                      Slot 3
+                                        Processor                      Input                       Input                     Output
+              Power                                                         0           4               0           4
+
+              supply                                                        1
+                                                                            2
+                                                                            3
+                                                                                        5
+                                                                                        6
+                                                                                        7
+                                                                                                        1
+                                                                                                        2
+                                                                                                        3
+                                                                                                                    5
+                                                                                                                    6
+                                                                                                                    7
+
+
+                                                                                                                              VDC1           VDC2
+                                                                            IN0                         IN0                   VDC1           VDC2
+                                                                                                                               0             16
+                                                                            IN1                         IN1                    1             17
+                                                                                                                               2             18
+                                                                            IN2                         IN2                    3             19
+                                                                                                                               4             20
+                                                                            IN3                         IN3                    5             21
+                                                                                                                               6             22
+                                                                            IN4                         IN4                    7             23
+                                                                                                                               8             24
+                                                                            IN5                         IN5                    9             25
+
+              L1                                                            IN6                         IN6
+                                                                                                                               10
+                                                                                                                               11
+                                                                                                                                             26
+                                                                                                                                             27
+                                                                                                                               12            28
+                                                                            IN7                         IN7
+              L2/N                                                                                                             13
+                                                                                                                               14
+                                                                                                                                             29
+                                                                                                                                             30
+                                                                       COM                          COM                        15            31
+
+              Gnd                                                      COM                          COM
+                                                                                                                              COM1
+                                                                                                                              COM1
+                                                                                                                                             COM2
+                                                                                                                                             COM2
+
+
+
+
+                                                                                                                                                                              24 VDC
+                                                                                                                                             Lamp                         +    power
+                                                                                                                                                                          −   supply
+
+                                                     Output bit O:3.1/11
+                                                     inside the PLC’s
+                                                     memory is "set"
+
+
+                                        Output image element for slot 3
+             Word 0    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+             Word 1    0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0
+                      Bit 15   Bit 14   Bit 13   Bit 12   Bit 11   Bit 10       Bit 9   Bit 8   Bit 7       Bit 6   Bit 5   Bit 4    Bit 3        Bit 2   Bit 1   Bit 0

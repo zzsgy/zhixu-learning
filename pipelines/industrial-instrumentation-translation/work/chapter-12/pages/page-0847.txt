@@ -1,0 +1,48 @@
+820                                    CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    A special class of virtual “coil” used in PLC ladder programming that bears mentioning is the
+“latching” coil. These usually come in two forms: a set coil and a reset coil. Unlike a regular
+“output” coil that positively writes to a bit in the PLC’s memory with every scan of the program,
+“set” and “reset” coils only write to a bit in memory when energized by virtual power. Otherwise,
+the bit is allowed to retain its last value.
+    A very simple motor start/stop program could be written with just two input contacts and two
+of these latching coils (both bearing the same tag name, writing to the same bit in memory):
+
+          Real-world I/O wiring
+                              Discrete input                          Discrete output
+              "Start" pushbutton  card                                    card
+                                           IN_switch_Start                            Contactor coil
+
+              "Stop" pushbutton                              OUT_contactor
+
+                                           IN_switch_Stop
+
+
+
+
+          PLC program
+
+                  IN_switch_Start                                            OUT_contactor
+
+                                                                                  S
+
+                  IN_switch_Stop                                             OUT_contactor
+
+                                                                                  R
+
+
+
+    Note the use of a normally-open (NO) pushbutton switch contact (again!), with no auxiliary
+contact providing status indication of the contactor to the PLC. This is a very minimal program,
+shown for the strict purpose of illustrating the use of “set” and “reset” latching coils in Ladder
+Diagram PLC programming.
+    “Set” and “Reset” coils23 are examples of what is known in the world of PLC programming as
+retentive instructions. A “retentive” instruction retains its value after being virtually “de-energized”
+in the Ladder Diagram “circuit.” A standard output coil is non-retentive, which means it does not
+“latch” when de-energized. The concept of retentive and non-retentive instructions will appear again
+as we explore PLC programming, especially in the area of timers.
+    Ordinarily, we try to avoid multiple coils bearing the same label in a PLC Ladder Diagram
+program. With each coil representing a “write” instruction, multiple coils bearing the same name
+represents multiple “write” operations to the same bit in the PLC’s memory. Here, with latching
+coils, there is no conflict because each of the coils only writes to the OUT contactor bit when its
+ 23 Referred to as “Latch” and “Unlatch” coils by Allen-Bradley.

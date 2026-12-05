@@ -1,0 +1,38 @@
+2288                                                          CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.5       Proportional-only offset
+A fundamental limitation of proportional control has to do with its response to changes in setpoint
+and changes in process load. A “load” in a controlled process is any variable not controlled by the
+loop controller which nevertheless affects the process variable the controller is trying to regulate. In
+other words, a “load” is any factor the loop controller must compensate for while maintaining the
+process variable at setpoint.
+   In our hypothetical heat exchanger system, the temperature of the incoming process fluid is an
+example of a load:
+
+                                              Steam in
+
+
+                                                                                          TC
+
+
+                                                         TV
+
+
+       Changes in incoming
+       feed temperature                                                                   TT
+       constitute a "load"
+       on the process
+
+
+
+
+                                              Steam out
+    If the incoming fluid temperature were to suddenly decrease, the immediate effect this would
+have on the process would be to decrease the outlet temperature (which is the temperature we
+are trying to maintain at a steady value). It should make intuitive sense that a colder incoming
+fluid will require more heat input to raise it to the same outlet temperature as before. If the heat
+input remains the same (at least in the immediate future), this colder incoming flow must make the
+outlet flow colder than it was before. Thus, incoming feed temperature has an impact on the outlet
+temperature whether we like it or not, and the control system must compensate for these unforeseen
+and uncontrolled changes. This is precisely the definition of a “load”: a burden3 on the control
+  3 One could argue that the presence of loads actually justifies a control system, for if there were no loads, there

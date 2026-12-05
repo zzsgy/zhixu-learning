@@ -1,0 +1,37 @@
+786                                     CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+   Fortunately, the hardware reference manual supplied by the manufacturer of every PLC shows
+diagrams illustrating how to connect discrete input and output channels to field devices. One should
+always consult these diagrams before connecting devices to the I/O points of a PLC!
+
+12.2.2       Analog I/O
+In the early days of programmable logic controllers, processor speed and memory were too limited
+to support anything but discrete (on/off) control functions. Consequently, the only I/O capability
+found on early PLCs were discrete in nature4 . Modern PLC technology, though, is powerful enough
+to support the measurement, processing, and output of analog (continuously variable) signals.
+    All PLCs are digital devices at heart. Thus, in order to interface with an analog sensor or control
+device, some “translation” is necessary between the analog and digital worlds. Inside every analog
+input module is an ADC, or Analog-to-Digital Converter, circuit designed to convert an analog
+electrical signal into a multi-bit binary word. Conversely, every analog output module contains
+a DAC, or Digital-to-Analog Converter, circuit to convert the PLC’s digital command words into
+analog electrical quantities.
+    Analog I/O is commonly available for modular PLCs for many different analog signal types,
+including:
+
+      • Voltage (0 to 10 volt, 0 to 5 volt)
+
+      • Current (0 to 20 mA, 4 to 20 mA)
+
+      • Thermocouple (millivoltage)
+
+      • RTD (millivoltage)
+
+      • Strain gauge (millivoltage)
+
+
+
+
+    4 Some modern PLCs such as the Koyo “CLICK” are also discrete-only. Analog I/O and processing is significantly
+
+more complex to engineer and more expensive to manufacture than discrete control, and so low-end PLCs are more
+likely to lack analog capability.

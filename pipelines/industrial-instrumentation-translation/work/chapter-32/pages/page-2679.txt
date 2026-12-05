@@ -1,0 +1,44 @@
+2652                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+    In order for redundant components to actually increase system MTBF, the potential for common-
+cause failures must be addressed. For example, consider the effects of powering redundant AC-to-
+DC power supplies from the exact same AC line. Redundant power supplies would increase system
+reliability in the face of a random power supply failure, but this redundancy would do nothing at all
+to improve system reliability in the event of the common AC power line failing! In order to enjoy
+the fullest benefit of redundancy in this example, we must source each AC-to-DC power supply from
+a different (unrelated) AC line.
+
+    Another example of redundancy in industrial instrumentation is the use of multiple transmitters
+to sense the same process variable, the notion being that the critical process variable will still be
+monitored even in the event of a transmitter failure. Thus, installing redundant transmitters should
+increase the MTBF of the system’s sensing ability.
+    Here again, we must address common-cause failures in order to reap the full benefits of
+redundancy. If three liquid level transmitters are installed to measure the exact same liquid level,
+their combined signals represent an increase in measurement system MTBF only for independent
+faults. A failure mechanism common to all three transmitters will leave the system just as vulnerable
+to random failure as a single transmitter. In order to achieve optimum MTBF in redundant sensor
+arrays, the sensors must be immune to common faults.
+    In this example, three different types of level transmitter monitor the level of liquid inside a
+vessel, their signals processed by a selector function programmed inside a DCS:
+
+
+
+
+                                                                (select)
+                           LT                  LT
+                           23a                 23b
+
+                         Radar          Tape/float
+
+
+
+
+                           Process vessel                LT
+                                                         23c
+                                                               Differential
+                                                                pressure
+
+
+
+
+   Here, level transmitter 23a is a guided-wave radar (GWR), level transmitter 23b is a tape-and-

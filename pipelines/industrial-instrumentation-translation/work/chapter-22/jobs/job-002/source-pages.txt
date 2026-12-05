@@ -1,0 +1,2490 @@
+=== SOURCE_PDF_PAGE 1649 ===
+1622                                                                  CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Several standards exist for pressure tap locations. Ideally, the upstream pressure tap will detect
+
+fluid pressure at a point of minimum velocity, and the downstream tap will detect pressure at the
+
+vena contracta (maximum velocity). In reality, this ideal is never perfectly achieved. An overview
+
+of the most popular tap locations for orifice plates is shown in the following illustration:
+
+
+
+
+
+                               Flange taps                                                                                 Vena contracta taps
+
+                                Pipe
+
+                               threads                                                                                           1D
+
+                                                      Orifice plate                                                                                         Orifice plate
+
+                                                                                                                            Pipe                                              Pipe
+
+                                                                                                                           threads                                           threads
+
+                                                                                                                                                   Flange
+
+         Pipe wall
+
+
+
+
+
+
+
+
+
+                                                          vena contracta                                                                                       vena contracta
+
+                                                      (point of maximum constriction)                                                                       (point of maximum constriction)
+
+
+
+
+
+         Pipe wall                                                                                             Pipe wall
+
+                                    Flange   Flange                                                                                       Flange   Flange
+
+
+
+                                                                        Stud                                                                                                  Stud
+
+
+
+                         Nut                                      Nut                                                          Nut                                      Nut
+
+
+
+
+
+
+
+
+
+                               Radius taps                                                                                     Corner taps
+
+                                                      1
+
+                           1D                           /2D                                                                           Pipe
+
+                                                                                                                                     threads                Orifice plate
+
+                      Pipe                                                 Pipe
+
+                     threads                                              threads
+
+                                             Flange
+
+
+
+
+
+
+
+                                                                                                           Pipe wall                                                                          Pipe wall
+
+
+
+
+
+
+
+
+
+                                                          vena contracta
+
+                                                      (point of maximum constriction)                                                                          vena contracta
+
+                                                                                                                                                            (point of maximum constriction)
+
+
+
+         Pipe wall                                                                                         Pipe wall                                                                          Pipe wall
+
+                                    Flange   Flange
+
+                                                                                                                                          Flange   Flange
+
+                                                                        Stud
+
+                                                                                                                                                                              Stud
+
+                         Nut                                      Nut
+
+                                                                                                                               Nut                                      Nut
+
+
+
+
+
+
+
+
+
+                                                                                        Pipe taps or   Full-flow taps
+
+                       2.5D                                                                               8D
+
+
+
+
+
+
+
+
+
+   Flange taps are the most popular tap location for orifice meter runs on large pipes in the United
+
+States. Flanges may be manufactured with tap holes pre-drilled and finished before the flange is
+
+even welded to the pipe, making this a very convenient pressure tap configuration. Most of the other
+
+tap configurations require drilling into the pipe after installation, which is not only labor-intensive,
+
+but may possibly weaken the pipe at the locations of the tap holes.
+
+=== SOURCE_PDF_PAGE 1650 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                                        1623
+
+
+
+     Vena contracta taps offer the greatest differential pressure for any given flow rate, but
+
+require precise calculations to properly locate the downstream tap position. Radius taps are an
+
+approximation of vena contracta taps for large pipe sizes (one-half pipe diameter downstream for
+
+the low-pressure tap location). An unfortunate characteristic of both these taps is the requirement
+
+of drilling through the pipe wall. Not only does this weaken the pipe, but the practical necessity of
+
+drilling the tap holes in the installed location rather than in a controlled manufacturing environment
+
+means there is considerable room for installation error14 .
+
+     Corner taps must be used on small pipe diameters where the vena contracta is so close to the
+
+downstream face of the orifice plate that a downstream flange tap would sense pressure in the highly
+
+turbulent region (too far downstream). Corner taps obviously require special (i.e. expensive) flange
+
+fittings, which is why they tend to be used only when necessary.
+
+     Care should be taken to avoid measuring downstream pressure in the highly turbulent region
+
+following the vena contracta. This is why the pipe tap (also known as full-flow tap) standard calls
+
+for a downstream tap location eight pipe diameters away from the orifice: to give the flow stream
+
+room to stabilize for more consistent pressure readings15 .
+
+     Wherever the taps are located, it is vitally important that the tap holes be completely flush
+
+with the inside wall of the pipe or flange. Even the smallest recess or burr left from drilling will
+
+cause measurement errors, which is why tap holes are best drilled in a controlled manufacturing
+
+environment rather that at the installation site where the task will likely be performed by non-
+
+experts.
+
+
+
+
+
+
+
+
+
+   14 One significant source of error for customer-drilled tap holes is the interior finish of the holes. Even a small “burr”
+
+
+
+of metal left where the hole penetrates the inner surface of the pipe wall will cause substantial flow measurement
+
+errors!
+
+   15 What this means is that a “pipe tap” installation is actually measuring permanent pressure loss, which also
+
+
+
+happens to scale with the square of flow rate because the primary mechanism for energy loss in turbulent flow
+
+conditions is the translation of linear velocity to angular (swirling) velocity in the form of eddies. This kinetic energy
+
+is eventually dissipated in the form of heat as the eddies eventually succumb to viscosity.
+
+=== SOURCE_PDF_PAGE 1651 ===
+1624                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    A photograph of an orifice plate used to measure the flow of natural gas to a large turbine engine
+
+is shown here, with a Rosemount model 3051 differential pressure transmitter sensing the pressure
+
+drop generated by the orifice:
+
+
+
+
+
+
+
+
+
+    Flange taps are used in this orifice installation, with the taps and pressure transmitter located
+
+above the pipe centerline to avoid picking up any liquid droplets that may pass through the pipe.
+
+The direction of gas flow in this particular installation is from left to right, making the left-hand
+
+pressure tap the “high pressure” side and the right-hand pressure tap the “low pressure” side.
+
+    As you can see by the pressure gauge’s indication in the photograph, the static line pressure of
+
+the natural gas inside the pipe is over 300 PSI. The amount of pressure drop generated by the orifice
+
+plate at full flow, however, is likely only a few PSI (100 inches water column is typical for many
+
+orifice plate installations). This is why we must use a differential pressure transmitter to measure
+
+the orifice plate’s pressure drop: only a DP transmitter will sense the difference in pressure across
+
+the orifice while rejecting the static (common-mode) line pressure inside the pipe.
+
+=== SOURCE_PDF_PAGE 1652 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                                 1625
+
+
+
+    A photograph of another orifice plate with flange taps appears here, shown on a vertical pipe.
+
+In this example, the pipe and flanges are formed of acrylic (transparent plastic):
+
+
+
+
+
+
+
+
+
+    As is customary with orifice plates mounted in vertical pipes, the direction of flow is upward
+
+(from bottom to top), making the bottom tap the “high pressure” side and the top tap the “low
+
+pressure” side. Since this is a liquid application, the transmitter is located below16 the taps in order
+
+to avoid collecting bubbles of air or other gases in the impulse lines.
+
+    This particular orifice and flow transmitter (Rosemount model 1151) is used on a process “trainer”
+
+unit at Brazosport College in Lake Jackson, Texas. The transparent flanges, pipes, and process
+
+vessels make it easier for students to visualize the fluid motion.
+
+
+
+
+
+
+
+
+
+  16 One installation error seen in this photograph is a green plastic impulse tube with a bend extending above the
+
+
+
+upper flange tap. Any elevated portion of the impulse tube system will tend to collect gas bubbles over time, possibly
+
+causing measurement errors. A better installation would ensure the impulse tubes never extend above the flange tap
+
+they connect to on the liquid-bearing pipe.
+
+=== SOURCE_PDF_PAGE 1653 ===
+1626                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    For relatively low flow rates, an alternative arrangement is the integral orifice plate. This is
+
+where a small orifice plate directly attaches to the differential pressure-sensing element, eliminating
+
+the need for impulse lines. A photograph of an integral orifice plate and transmitter is shown here,
+
+in an application measuring the flow of purified oxygen gas through a copper pipe:
+
+=== SOURCE_PDF_PAGE 1654 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                        1627
+
+
+
+    Even smaller integral orifices exist for the measurement of very low flow rates, another type of
+
+integral orifice is available. This style uses the pass-through nature of a typical differential pressure
+
+transmitter’s capsule flanges to advantage. Note the paths of fluid flow, as well as the unusual
+
+orientation of the three-valve manifold, in these two example illustrations:
+
+
+
+
+
+                                U-bend integral orifice assembly
+
+                                                                 Bypass valve
+
+
+
+                 Process line                                                           Process line
+
+                                             Block valve
+
+
+
+
+
+
+
+                                                                     Block valve
+
+
+
+
+
+
+
+                                        H     L
+
+
+
+                         Orifice
+
+
+
+
+
+
+
+
+
+                       Straight-through integral orifice assembly
+
+
+
+                                         Process line
+
+                                                            e
+
+                                                            lv
+
+                                                        va                               Block valve
+
+                                                       ss
+
+                                                   pa
+
+                                                  By
+
+
+
+
+
+                                                                                H   L
+
+
+
+                                                   Orifice
+
+
+
+                                                                      Block valve
+
+                Process line
+
+
+
+    In both examples, the third hand valve serves the purpose of bypassing process fluid flow rather
+
+than equalizing both ports of the differential pressure transmitter. Process fluid actually flows
+
+through at least one chamber of the DP transmitter’s body. Clearly, this kind of integral orifice
+
+plate is practical only for very low rates of flow, typically where the process flow line is no larger
+
+than the size of the pressure ports on the transmitter’s body.
+
+=== SOURCE_PDF_PAGE 1655 ===
+1628                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    The task of properly sizing an orifice plate for any given application is complex enough to
+
+recommend the use of special orifice sizing computer software provided by orifice plate manufacturers.
+
+There are a number of factors to consider in orifice plate sizing, and these software packages account
+
+for all of them. Best of all, the software provided by manufacturers is often linked to data for that
+
+manufacturer’s product line, helping to assure installed results in close agreement with predictions.
+
+    In the days before ubiquitous personal computers and the Internet, some orifice plate
+
+manufacturers provided customers with paper “slide rule” calculators to help them select appropriate
+
+orifice plate sizes from known process parameters. The following photographs show the front and
+
+back sides of one such slide rule:
+
+=== SOURCE_PDF_PAGE 1656 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                          1629
+
+
+
+22.1.6     Other differential producers
+
+
+
+Other pressure-based flow elements exist as alternatives to the orifice plate. The Pitot tube, for
+
+example, senses pressure as the fluid stagnates (comes to a complete stop) against the open end of
+
+a forward-facing tube. A shortcoming of the classic single-tube Pitot assembly is sensitivity to fluid
+
+velocity at just one point in the pipe, so a more common form of Pitot tube seen in industry is the
+
+averaging Pitot tube consisting of several stagnation holes sensing velocity at multiple points across
+
+the width of the flow:
+
+
+
+
+
+
+
+                                  Pitot tube                                           Averaging
+
+             L      H                                            L      H              pitot tube
+
+
+
+
+
+
+
+                 Pipe wall               Pipe wall                   Pipe wall               Pipe wall
+
+
+
+
+
+
+
+         Flow                                                          Holes
+
+
+
+
+
+                                                              Flow
+
+
+
+
+
+                 Hole
+
+
+
+
+
+
+
+                             Pipe wall                                           Pipe wall
+
+=== SOURCE_PDF_PAGE 1657 ===
+1630                          CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   A variation on the latter theme is the Annubar flow element, a trade name of the Dieterich
+
+Standard corporation. An “Annubar” is an averaging pitot tube consolidating high and low pressure-
+
+sensing ports in a single probe assembly:
+
+
+
+
+
+
+
+
+
+                                                 H    L
+
+
+
+                                                             Annubar
+
+
+
+
+
+
+
+
+
+                                    Pipe wall                Pipe wall
+
+
+
+
+
+                                                           Divider
+
+                                       Holes              (internal)
+
+
+
+
+
+                                Flow                        Holes
+
+
+
+
+
+
+
+
+
+                                                Pipe wall
+
+=== SOURCE_PDF_PAGE 1658 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                 1631
+
+
+
+   What appears at first glance to be a single, square-shaped tube inserted into the pipe is actually
+
+a double-ported tube with holes on both the upstream and downstream edges:
+
+
+
+
+
+
+
+
+
+    A section of Annubar tube clearly shows the porting and dual chambers, designed to bring
+
+upstream (stagnation) and downstream pressures out of the pipe to a differential pressure-sensing
+
+instrument:
+
+=== SOURCE_PDF_PAGE 1659 ===
+1632                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   A less sophisticated realization of the stagnation principle is the target flow sensor, consisting of
+
+a blunt “paddle” (or “drag disk”) inserted into the flowstream. The force exerted on this paddle
+
+by the moving fluid is sensed by a special transmitter mechanism, which then outputs a signal
+
+corresponding to flow rate (proportional to the square of fluid velocity, just like an orifice plate):
+
+
+
+                                         Force-           Target
+
+                                         measuring
+
+                                         mechanism
+
+
+
+
+
+                                      Pipe wall                Pipe wall
+
+
+
+
+
+
+
+                                  Flow
+
+
+
+                                                              Drag disk
+
+
+
+
+
+
+
+
+
+                                                  Pipe wall
+
+
+
+
+
+
+
+   The following photograph shows a Foxboro model 18 target flow transmitter installed on a line
+
+conveying liquid wood pulp:
+
+=== SOURCE_PDF_PAGE 1660 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                   1633
+
+
+
+    The classic venturi tube pioneered by Clemens Herschel in 1887 has been adapted in a variety
+
+of forms broadly classified as flow tubes. All flow tubes work on the same principle: developing a
+
+differential pressure by channeling fluid flow from a wide tube to a narrow tube. The differ from the
+
+classic venturi only in construction details, the most significant detail being a significantly shorter
+
+length than the classic venturi tube. Examples of flow tube designs include the Dall tube, Lo-Loss
+
+flow tube, Gentile or Bethlehem flow tube, and the B.I.F. Universal Venturi.
+
+    Another variation on the venturi theme is called a flow nozzle, designed to be clamped between
+
+the faces of two pipe flanges in a manner similar to an orifice plate. The goal here is to achieve
+
+simplicity of installation approximating that of an orifice plate while improving performance (less
+
+permanent pressure loss) over orifice plates:
+
+
+
+
+
+
+
+
+
+                                                 H     L
+
+
+
+
+
+
+
+
+
+                                                           1
+
+                                       1D                      /2 D
+
+
+
+                                                                            Flow nozzle
+
+
+
+                                              Flange   Flange
+
+                         Pipe wall
+
+
+
+
+
+
+
+
+
+                         Pipe wall
+
+                                              Flange   Flange
+
+
+
+                                                                        Stud
+
+
+
+                                     Nut                              Nut
+
+=== SOURCE_PDF_PAGE 1661 ===
+1634                                 CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Two more variations on the venturi theme are the V-cone and Segmental wedge flow elements.
+
+The V-cone (or “venturi cone,” a trade name of the McCrometer division of the Danaher corporation)
+
+may be thought of as a venturi tube or orifice plate in reverse17 : instead of narrowing the tube’s
+
+diameter to cause fluid acceleration, fluid must flow around a cone-shaped obstruction placed in the
+
+middle of the tube. The tube’s effective area will be reduced by the presence of this cone, causing
+
+fluid to accelerate through the restriction just as it would through the throat of a classic venturi
+
+tube:
+
+
+
+
+
+
+
+
+
+                                        H    L
+
+                                                             V-cone
+
+
+
+
+
+
+
+
+
+    This cone is hollow, with a pressure-sensing port on the downstream side allowing for easy
+
+detection of fluid pressure near the vena contracta. Upstream pressure is sensed by another port in
+
+the pipe wall upstream of the cone. The following photograph shows a V-cone flow tube, cut away
+
+for demonstration purposes:
+
+
+
+
+
+
+
+
+
+ 17 If an orifice plate is a “donut,” the V-cone is a “donut hole.”
+
+=== SOURCE_PDF_PAGE 1662 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                                1635
+
+
+
+    Segmental wedge elements are special pipe sections with wedge-shaped restrictions built in. These
+
+devices, albeit crude, are useful for measuring the flow rates of slurries 18 , especially when pressure
+
+is sensed by the transmitter through remote-seal diaphragms (to eliminate the possibility of impulse
+
+tube plugging):
+
+
+
+
+
+
+
+                                                               Segmental wedge
+
+                                                     H    L
+
+
+
+
+
+
+
+
+
+                                Flow
+
+
+
+
+
+
+
+
+
+   Finally, the lowly pipe elbow may be pressed into service as a flow-measuring element, since fluid
+
+turning a corner19 in the elbow experiences radial acceleration and therefore generates a differential
+
+pressure along the axis of acceleration:
+
+
+
+                                                   Pipe elbow
+
+
+
+
+
+
+
+
+
+                                  H    L
+
+
+
+
+
+
+
+
+
+   Pipe elbows should be considered for flow measurement only as a last resort. Their inaccuracies
+
+tend to be extreme, owing to the non-precise construction of most pipe elbows and the relatively
+
+  18 A “slurry” is a suspension of solid particles within a liquid. Mud is a common example of a slurry.
+
+  19 This phenomenon may be observed when watching the flow of water through a turn in a river, especially if the
+
+
+
+river is fast-moving. Water level at the far (outside) bank of the turn will be higher than the water level at the
+
+near (inside) bank of the turn, due to radial acceleration of the water and the pressure difference that acceleration
+
+generates. In fact, that difference in water height may even be used to estimate the river’s flow rate!
+
+=== SOURCE_PDF_PAGE 1663 ===
+1636                                  CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+weak differential pressures generated20 .
+
+
+
+    A final point should be mentioned on the subject of differential-producing elements, and that is
+
+their energy dissipation. Orifice plates are simple and relatively inexpensive to install, but their
+
+permanent pressure loss is high compared with other primary elements such as venturi tubes.
+
+Permanent pressure loss is permanent energy loss from the flowstream, which usually represents
+
+a loss in energy invested into the process by pumps, compressors, and/or blowers. Fluid energy
+
+dissipated by an orifice plate thus (usually) translates into a requirement of greater energy input to
+
+that process21 .
+
+    With the financial and ecological costs of energy being non-trivial in our modern world, it is
+
+important to consider energy loss as a significant factor in choosing the appropriate primary element
+
+for a pressure-based flowmeter. It might very well be that an “expensive” venturi tube saves more
+
+money in the long term than a “cheap” orifice plate, while delivering greater measurement accuracy
+
+as an added benefit.
+
+
+
+
+
+
+
+
+
+  20 The fact that a pipe elbow generates small differential pressure is an accuracy concern because other sources of
+
+
+
+pressure become larger by comparison. Noise generated by fluid turbulence in the elbow, for example, becomes a
+
+significant portion of the pressure sensed by the transmitter when the differential pressure is so low (i.e. the signal-to-
+
+noise ratio becomes smaller). Errors caused by differences in elbow tap elevation and different impulse line fill fluids,
+
+for example, become more significant as well.
+
+  21 This is not always the case, as primary elements are often found on throttled process lines. In such cases where
+
+
+
+a control valve normally throttles the flow rate, any energy dissipated by the orifice plate is simply less energy that
+
+the valve would otherwise be required to dissipate. Therefore, the presence or absence of an orifice plate has no net
+
+impact on energy dissipation when used on a process flow throttled by a control valve.
+
+=== SOURCE_PDF_PAGE 1664 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                                       1637
+
+
+
+22.1.7       Proper installation
+
+Perhaps the most common way in which the flow measurement accuracy of any flowmeter becomes
+
+compromised is incorrect installation, and pressure-based flowmeters are no exception to this rule.
+
+The following list shows some of the details one must consider in installing a pressure-based flowmeter
+
+element:
+
+
+
+    • Necessary upstream and downstream straight-pipe lengths
+
+                                                                       d
+
+    • Beta ratio (ratio of orifice bore diameter to pipe diameter: β = D )
+
+
+
+    • Impulse tube tap locations
+
+
+
+    • Tap finish
+
+
+
+    • Transmitter location in relation to the pipe
+
+
+
+    Sharp turns in piping networks introduce large-scale turbulence22 into the flowstream. Elbows,
+
+tees, valves, fans, and pumps are some of the most common causes of large-scale turbulence in piping
+
+systems. Successive pipe elbows in different planes are some of the worst offenders in this regard.
+
+When the natural flow path of a fluid is disturbed by such piping arrangements, the velocity profile
+
+of that fluid becomes distorted; e.g. the velocity gradient from one wall boundary of the pipe to the
+
+other will not be orderly. Large eddies in the flowstream (called swirl ) will appear. This may cause
+
+problems for pressure-based flow elements which rely on linear acceleration (change in velocity in
+
+one dimension) to measure fluid flow rate. If the flow profile is distorted enough, the acceleration
+
+detected at the element may be too great or too little, and therefore not properly represent the full
+
+fluid flowstream23 . For this reason, pressure-based flowmeters should always be located upstream of
+
+major disturbances such as control valves and pipe elbows where possible.
+
+
+
+                                                       Large-scale disturbances
+
+
+
+                                                                    pipe wall
+
+
+
+                                                                      swirl
+
+
+
+                                                                                                   Fluid flow
+
+                                                       swirl
+
+                                                                    pipe wall
+
+
+
+
+
+                                                                                Velocity profile
+
+
+
+
+
+
+
+   22 This is not to be confused with micro-turbulence in the fluid, which cannot be eliminated at high Reynolds
+
+
+
+number values. In fact, “fully-developed turbulent flow” is desirable for head-based meter elements such as orifice
+
+plates because it means the flow profile will be relatively flat (even velocities across the pipe’s diameter) and frictional
+
+forces (viscosity) will be negligible. The thing we are trying to avoid is large-scale turbulent effects such as eddies,
+
+swirl, and asymmetrical flow profiles, which compromise the ability of most flowmeters to accurate measure flow rate.
+
+   23 L.K. Spink mentions in his book Principles and Practice of Flow Meter Engineering that certain tests have shown
+
+
+
+flow measurement errors induced from severe disturbances as far as 60 to 100 pipe diameters upstream of the primary
+
+flow element. The April 2000 update of API standard 14.3 (for custody-transfer measurement of natural gas using
+
+orifice plates) calls for upward of 145 pipe diameters of straight-length pipe upstream of the orifice plate!
+
+=== SOURCE_PDF_PAGE 1665 ===
+1638                                  CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Even disturbances located downstream of the flow element may affect measurement accuracy if
+
+the disturbances are severe enough and/or close enough to the flow element. Unfortunately, both
+
+upstream and downstream flow disturbances are unavoidable on all but the simplest fluid systems.
+
+This means we must devise ways to stabilize a flowstream’s velocity profile near the flow element in
+
+order to achieve accurate measurements of flow rate. A very simple and effective way to stabilize a
+
+flow profile is to provide adequate lengths of straight pipe ahead of (and behind) the flow element.
+
+Given enough time, even the most chaotic flowstream will “settle down” to a symmetrical profile all
+
+on its own. The following illustration shows the effect of a pipe elbow on a flowstream, and how the
+
+velocity profile returns to a normal (symmetrical) form after traveling through a sufficient length of
+
+straight pipe:
+
+
+
+
+
+                                                                    Straight pipe length
+
+                                                                      pipe wall
+
+
+
+
+
+
+
+
+
+                                                       Fluid flow
+
+
+
+                                                                      pipe wall
+
+
+
+
+
+                                              Velocity profile                                             Velocity profile      Velocity profile
+
+                                              (asymmetrical)                                     (still somewhat asymmetrical)    (symmetrical)
+
+
+
+
+
+
+
+
+
+    Recommendations for minimum upstream and downstream straight-pipe lengths vary
+
+significantly with the nature of the turbulent disturbance, piping geometry, and flow element. As a
+
+general rule, elements having a smaller beta ratio (ratio of throat diameter d to pipe diameter D) are
+
+more tolerant of disturbances, with profiled flow devices (e.g. venturi tubes, flow tubes, V-cones)
+
+having the greatest tolerance24 . Ultimately, you should consult the flow element manufacturer’s
+
+documentation for a more detailed recommendation appropriate to any specific application.
+
+    In applications where sufficient straight-run pipe lengths are impractical, another option exists
+
+for “taming” turbulence generated by piping disturbances. Devices called flow conditioners may be
+
+installed upstream of the flow element to help the flow profile achieve symmetry in a far shorter
+
+distance than simple straight pipe could do alone. Flow conditioners take the form of a series of
+
+tubes or vanes installed inside the pipe, parallel to the direction of flow. These tubes or vanes force
+
+the fluid molecules to travel in straighter paths, thus stabilizing the flowstream prior to entering a
+
+flow element:
+
+
+
+
+
+                                                                          Flow conditioner
+
+                                                                        pipe wall
+
+
+
+
+
+
+
+
+
+                                                                        pipe wall
+
+
+
+
+
+                                               Velocity profile                              Velocity profile
+
+                                               (asymmetrical)                                 (symmetrical)
+
+
+
+
+
+
+
+
+
+  24 Flow elements with low beta ratio values tolerate greater disturbance in the flow pattern because they accelerate
+
+
+
+the flowstream to a greater degree. This may be best visualized by a thought experiment where we imagine an orifice
+
+plate with a very large beta ratio (i.e. one where the bore size is nearly as large as the pipe diameter): such an orifice
+
+plate would hardly accelerate the fluid at all, which would mean a mis-shapen flow profile entering the bore would
+
+probably remain mis-shapen exiting it. The acceleration imparted to a flowstream by a low-beta element tends to
+
+overshadow any asymmetries in the flow profile. However, there are disadvantages to using low-beta elements, one of
+
+them being increased permanent pressure loss which may translate to increased operating costs due to energy loss.
+
+=== SOURCE_PDF_PAGE 1666 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                          1639
+
+
+
+   This next photograph shows a very poor orifice plate installation, where the straight-run pipe
+
+requirements were completely ignored:
+
+
+
+
+
+
+
+
+
+    Not only is the orifice plate placed much too close to an elbow, the elbow happens to be on the
+
+upstream side of the orifice plate, where disturbances have the greatest effect! The saving grace
+
+of this installation is that it is not used for critical monitoring or control: it is simply a manual
+
+indication of air flow rate where accuracy is not terribly important. Nevertheless, it is sad to see
+
+how an orifice meter installation could have been so easily improved with just a simple re-location
+
+of the orifice plate along the piping length.
+
+    Poor installations such as this are surprisingly common, owing to the ignorance many piping
+
+designers have of flowmeter design and operating principles. Of all the criteria which must be
+
+balanced when designing a piping layout, optimum flowmeter location is often placed low in the
+
+order of importance (if it appears at all!). In applications where accuracy is important, flowmeter
+
+location needs to be a very high priority even if it means a more expensive, cumbersome, and/or
+
+unattractive25 piping design.
+
+
+
+
+
+
+
+
+
+  25 Beauty is truly in the eye of the beholder. While a piping designer might see straight-run lengths of pipe
+
+
+
+in awkward locations – necessitating more pipe and/or more bends elsewhere in the system to accommodate – as
+
+wasteful and ugly, the instrument engineer sees it as a thing of beauty.
+
+=== SOURCE_PDF_PAGE 1667 ===
+1640                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Another common source of trouble for pressure-based flowmeters is improper transmitter
+
+location. Here, the type of process fluid flow being measured dictates how the pressure-sensing
+
+instrument should be located in relation to the pipe. For gas and vapor flows, it is important that
+
+no stray liquid droplets collect in the impulse lines leading to the transmitter, lest a vertical liquid
+
+column begin to collect in those lines and generate an error-producing pressure. For liquid flows, it is
+
+important that no gas bubbles collect in the impulse lines, or else those bubbles may displace liquid
+
+from the lines and thereby cause unequal vertical liquid columns, which would (again) generate an
+
+error-producing differential pressure.
+
+    In order to let gravity do the work of preventing these problems, we must locate the transmitter
+
+above the pipe for gas flow applications and below the pipe for liquid flow applications. This
+
+illustration shows both installations for a horizontal pipe:
+
+
+
+
+
+                                                            Proper mounting
+
+                                                          position for measuring
+
+                                                                gas flow
+
+                                                H     L
+
+
+
+
+
+
+
+
+
+                             Pipe                                      Flow
+
+
+
+
+
+
+
+                                                             Proper mounting
+
+                                                           position for measuring
+
+                                                                liquid flow
+
+                                                H     L
+
+=== SOURCE_PDF_PAGE 1668 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                      1641
+
+
+
+   This next illustration shows both installations on a vertical pipe:
+
+
+
+
+
+
+
+   Proper mounting
+
+ position for measuring                             Flow
+
+       gas flow
+
+                               H    L
+
+
+
+
+
+
+
+
+
+                                                                               Proper mounting
+
+                                                                             position for measuring
+
+                                                    Pipe          H     L
+
+                                                                                  liquid flow
+
+
+
+
+
+
+
+
+
+    Condensible vapor applications (such as steam flow measurement) have traditionally been treated
+
+similarly to liquid measurement applications. Here, condensed liquid will collect in the transmitter’s
+
+impulse lines so long as the impulse lines are cooler than the vapor flowing through the pipe (which
+
+is typically the case). Placing the transmitter below the pipe allows vapors to condense and fill the
+
+impulse lines with liquid (condensate), which then acts as a natural seal protecting the transmitter
+
+from exposure to hot process vapors.
+
+    In such applications it is important for the technician to pre-fill both impulse lines with condensed
+
+liquid prior to placing the flowmeter into service. “Tee” fittings with removable plugs or fill valves
+
+are provided to do this. Failure to pre-fill the impulse lines will likely result in measurement errors
+
+during initial operation, as condensed vapors will inevitably fill the impulse lines at slightly different
+
+rates and cause a difference in vertical liquid column heights within those lines.
+
+    It should be noted that some steam flow element installations, however, will work well if the
+
+impulse lines are above the pipe. If such an installation is possible, the advantage of not having to
+
+deal with pre-filling impulse lines (or waiting for steam to condense to equal levels in both lines) are
+
+significant. For more information, I recommend consulting the Rosemount whitepaper entitled “Top
+
+Mount Installation for DP Flowmeters in Steam Service” (document 00870-0200-4809 first published
+
+August 2009).
+
+
+
+    If tap holes must be drilled into the pipe (or flanges) at the process site, great care must be
+
+taken to properly drill and de-burr the holes. A pressure-sensing tap hole should be flush with the
+
+inner pipe wall, with no rough edges or burrs to create turbulence. Also, there should be no reliefs
+
+or countersinking near the hole on the inside of the pipe. Even small irregularities at the tap holes
+
+may generate surprisingly large flow-measurement errors.
+
+=== SOURCE_PDF_PAGE 1669 ===
+1642                                CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.1.8      High-accuracy flow measurement
+
+When we derived a formula for predicting flow rate from pressure dropped by a venturi tube (or
+
+orifice), we had to make many assumptions, chief among them being a total lack of friction (i.e. no
+
+energy dissipated due to friction) within the moving fluid and perfect stream-line flow (i.e. complete
+
+lack of turbulence). Suffice it to say, the flow formulae you have seen so far in this chapter are only
+
+approximations of reality. Orifice plates are some of the worst offenders in this regard, since the
+
+fluid encounters such abrupt changes in geometry passing through the orifice. Venturi tubes are
+
+nearly ideal, since the machined contours of the tube ensure gradual changes in fluid pressure and
+
+minimize turbulence.
+
+    However, in the real world we must often do the best we can with imperfect technologies. Orifice
+
+plates, despite being less than perfect as flow-sensing elements, are convenient and economical to
+
+install in flanged pipes. Orifice plates are also the easiest type of flow element to replace in the
+
+event of damage or routine servicing. In applications such as custody transfer (also called “fiscal”
+
+measurement), where the flow of fluid represents product being bought and sold, flow measurement
+
+accuracy is paramount. It is therefore important to figure out how to coax the most accuracy from
+
+the common orifice plate in order that we may measure fluid flows both accurately and economically.
+
+
+
+    If we compare the true flow rate through a pressure-generating primary sensing element
+
+against the theoretical flow rate predicted by an idealized equation, we may notice a substantial
+
+discrepancy26 . Causes of this discrepancy include, but are not limited to:
+
+
+
+    • Energy losses due to turbulence and viscosity
+
+    • Energy losses due to friction against the pipe and element surfaces
+
+
+
+    • Unstable location of vena contracta with changes in flow
+
+
+
+    • Uneven velocity profiles caused by irregularities in the pipe
+
+
+
+    • Fluid compressibility
+
+
+
+    • Thermal expansion (or contraction) of the element and piping
+
+
+
+    • Non-ideal pressure tap location(s)
+
+
+
+    • Excessive turbulence caused by rough internal pipe surfaces
+
+
+
+   The ratio between true flow rate and theoretical flow rate for any measured amount of differential
+
+pressure is known as the discharge coefficient of the flow-sensing element, symbolized by the variable
+
+C. Since a value of 1 represents a theoretical ideal, the actual value of C for any real pressure-
+
+generating flow element will be less than 1:
+
+                                                     True flow
+
+                                             C=
+
+                                                   Theoretical flow
+
+
+
+
+
+  26 Richard W. Miller, in his outstanding book Flow Measurement Engineering Handbook, states that venturi tubes
+
+
+
+may come within 1 to 3 percent of ideal, while a square-edged orifice plate may perform as poorly as only 60 percent
+
+of theoretical!
+
+=== SOURCE_PDF_PAGE 1670 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                   1643
+
+
+
+    For gas and vapor flows, true flow rate deviates even more from the theoretical (ideal) flow value
+
+than liquids do, for reasons that have to do with the compressible nature of gases and vapors. A gas
+
+expansion factor (Y ) may be calculated for any flow element by comparing its discharge coefficient
+
+for gases against its discharge coefficient for liquids. As with the discharge coefficient, values of Y
+
+for any real pressure-generating element will be less than 1:
+
+                                                    Cgas
+
+                                             Y =
+
+                                                   Cliquid
+
+                                            True gas flow
+
+                                                             
+
+                                         Theoretical gas flow
+
+                                   Y =
+
+                                          True liquid flow
+
+                                                                
+
+                                        Theoretical liquid flow
+
+   Incorporating these factors into the ideal volumetric flow equation developed on in section 22.1.1,
+
+we arrive at the following formulation:
+
+                                                        s
+
+                                        √      CY A2        P1 − P2
+
+                                  Q = 2r           2
+
+                                                   A2
+
+                                                               ρ
+
+                                              1− A  1
+
+
+
+
+
+    If we wished, we could even √ add another factor to account for any necessary unit conversions
+
+(N ), getting rid of the constant 2 in the process:
+
+                                                       s
+
+                                             CY A2       P1 − P2
+
+                                   Q=Nr          2        ρ
+
+                                            1− A A1
+
+                                                   2
+
+
+
+
+
+
+
+
+
+    Sadly, neither the discharge coefficient (C) nor the gas expansion factor (Y ) will remain constant
+
+across the entire measurement range of any given flow element. These variables are subject to some
+
+change with flow rate, which further complicates the task of accurately inferring flow rate from
+
+differential pressure measurement. However, if we know the values of C and Y for typical flow
+
+conditions, we may achieve good accuracy most of the time.
+
+    Likewise, the fact that C and Y change with flow places limits on the accuracy obtainable with
+
+the “proportionality constant” formulae seen earlier. Whether we are measuring volumetric or mass
+
+flow rate, the k factor calculated at one particular flow condition will not hold constant for all flow
+
+conditions:
+
+                                                  s
+
+                                                     P1 − P2
+
+                                            Q=k
+
+                                                        ρ
+
+                                                 p
+
+                                          W = k ρ(P1 − P2 )
+
+    This means after we have calculated a value for k based on a particular flow condition, we can
+
+only trust the results of the equation for flow conditions not too different from the one we used to
+
+calculate k.
+
+=== SOURCE_PDF_PAGE 1671 ===
+1644                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    As you can see in both flow equations, the density of the fluid (ρ) is an important factor. If
+
+fluid density is relatively stable, we may treat ρ as a constant, incorporating its value into the
+
+proportionality factor (k) to make the two formulae even simpler:
+
+                                                p
+
+                                         Q = kQ P1 − P2
+
+
+
+                                                  p
+
+                                         W = kW       P1 − P2
+
+    However, if fluid density is subject to change over time, we will need some means to continually
+
+calculate ρ so our inferred flow measurement will remain accurate. Variable fluid density is a typical
+
+state of affairs in gas flow measurement, since all gases are compressible by definition. A simple
+
+change in static gas pressure within the pipe is all that is needed to make ρ change, which in turn
+
+affects the relationship between flow rate and differential pressure drop.
+
+    The American Gas Association (AGA) provides a formula for calculating volumetric flow of any
+
+gas using orifice plates in their #3 Report, compensating for changes in gas pressure and temperature.
+
+A variation of that formula is shown here (consistent with previous formulae in this section):
+
+                                                     s
+
+                                            CY A2       Zs P1 (P1 − P2 )
+
+                                  Q=Nr          2        Gf Zf 1 T
+
+                                           1− A  2
+
+                                                A1
+
+
+
+Where,
+
+    Q = Volumetric flow rate (SCFM = standard cubic feet per minute)
+
+    N = Unit conversion factor
+
+    C = Discharge coefficient (accounts for energy losses, Reynolds number corrections, pressure tap
+
+locations, etc.)
+
+    Y = Gas expansion factor
+
+    A1 = Cross-sectional area of mouth
+
+    A2 = Cross-sectional area of throat
+
+    Zs = Compressibility factor of gas under standard conditions
+
+    Zf 1 = Compressibility factor of gas under flowing conditions, upstream
+
+    Gf = Specific gravity of gas (density compared to ambient air)
+
+    T = Absolute temperature of gas
+
+    P1 = Upstream pressure (absolute)
+
+    P2 = Downstream pressure (absolute)
+
+=== SOURCE_PDF_PAGE 1672 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                                 1645
+
+
+
+    This equation implies the continuous measurement of absolute gas pressure (P1 ) and absolute
+
+gas temperature (T ) inside the pipe, in addition to the differential pressure produced by the orifice
+
+plate (P1 − P2 ). These measurements may be taken by three separate devices, their signals routed
+
+to a gas flow computer:
+
+
+
+                                                                                           Flow signal to
+
+                                                                                            flow indicator,
+
+                                        Computer                                           flow controller,
+
+                                                                                                 etc.
+
+                                                           FY
+
+
+
+
+
+
+
+                                Absolute pressure     Differential pressure
+
+                                   transmitter             transmitter
+
+
+
+                               PT                   PDT
+
+                                                                               Absolute temperature
+
+                                                                                   transmitter
+
+                           L        H           H      L
+
+                                                                              TT
+
+
+
+                                                                               RTD
+
+
+
+                  Gas flow
+
+
+
+                                                    Orifice plate
+
+
+
+    Note the location of the RTD (thermowell), positioned downstream of the orifice plate so the
+
+turbulence it generates will not create additional turbulence at the orifice plate. The American Gas
+
+Association (AGA) allows for upstream placement of the thermowell, but only if located at least
+
+three feet upstream of a flow conditioner27 .
+
+    In order to best control all the physical parameters necessary for good orifice metering accuracy,
+
+it is standard practice for custody transfer flowmeter installations to use honed meter runs rather
+
+than standard pipe and pipe fittings. A “honed run” is a complete piping assembly consisting of
+
+a manufactured fitting to hold the orifice plate and sufficient straight lengths of pipe upstream
+
+and downstream, the interior surfaces of that pipe machined (“honed”) to have a glass-smooth
+
+surface with precise and symmetrical dimensions. Honed runs ensure minimum disruption to the
+
+flowing gas or liquid, thus improving measurement accuracy by avoiding unnecessary turbulence
+
+and/or distorted flow profiles. Such piping “runs” are quite expensive, but necessary to achieve flow
+
+measurement accuracy worthy of custody transfer.
+
+
+
+
+
+  27 Specified in Part 2 of the AGA Report #3, section 2.6.5, page 22. A major reason for this is von Kármán vortex
+
+
+
+shedding caused by the gas having to flow around the width of the thermowell. The “street” of vortices shed by the
+
+thermowell will cause serious pressure fluctuations at the orifice plate unless mitigated by a flow conditioner, or by
+
+locating the thermowell downstream so that the vortices do not reach the orifice.
+
+=== SOURCE_PDF_PAGE 1673 ===
+1646                                CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   This photograph shows a set of AGA3-compliant orifice meter runs measuring the flow of natural
+
+gas:
+
+
+
+
+
+
+
+
+
+    Note the special transmitter manifolds, built to accept both the differential pressure and absolute
+
+pressure (Rosemount model 3051) transmitters. Also note the quick-change fittings (the ribbed metal
+
+housings) holding the orifice plates, to facilitate convenient change-out of the orifice plates which is
+
+periodically necessary due to wear. It is not unheard of to replace orifice plates on a daily basis in
+
+some industries to ensure the sharp orifice edges necessary for accurate measurement28 .
+
+    Although not visible in this photograph, these meter runs are connected together by a network
+
+of shut-off valves directing the flow of natural gas through as few meter runs as desired. When the
+
+total gas flow rate is great, all meter runs are placed into service and their respective flow rates
+
+summed to yield a total flow measurement. When the total flow rate decreases, individual meter
+
+runs are shut off, resulting in increased flow rates through the remaining meter runs. This “staging”
+
+of meter runs expands the effective turndown or rangeability of the orifice plate as a flow-sensing
+
+element, resulting in much more accurate flow measurement over a wide range of flow rates than if
+
+a single (large) orifice meter run were used.
+
+
+
+
+
+
+
+
+
+ 28 This is especially true in the gas exploration industry, where natural gas coming out of the well is laden with
+
+
+
+mineral debris.
+
+=== SOURCE_PDF_PAGE 1674 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                     1647
+
+
+
+    An alternative to multiple instruments (differential pressure, absolute pressure, and temperature)
+
+installed on each meter run is to use a single multi-variable transmitter capable of measuring gas
+
+temperature as well as both static and differential pressures. This approach enjoys the advantage of
+
+simpler installation over the multi-instrument approach:
+
+
+
+                                                                  Digital bus
+
+
+
+
+
+
+
+                 Multivariable transmitter
+
+               (measures static pressure,              UT
+
+                differential pressure, and
+
+                temperature in one unit)           H        L
+
+
+
+
+
+
+
+
+
+                                                                           RTD
+
+
+
+                            Gas flow
+
+
+
+                                                       Orifice plate
+
+
+
+    The Rosemount model 3095MV and Yokogawa model EJX910 are examples of multi-variable
+
+transmitters designed to perform compensated gas flow measurement, equipped with multiple
+
+pressure sensors, a connection port for an RTD temperature sensor, and sufficient digital computing
+
+power to continuously calculate flow rate based on the AGA equation. Such multi-variable
+
+transmitters may provide an analog output for computed flow rate, or a digital output where all
+
+three primary variables and the computed flow rate may be transmitted to a host system (as shown
+
+in the previous illustration). The Yokogawa EJX910A provides an interesting signal output option:
+
+a digital pulse signal, where each pulse represents a specific quantity (either volume or mass) of fluid.
+
+The frequency of this pulse train represents flow rate, while the total number of pulses counted over
+
+a period of time represents the total amount of fluid that has passed through the orifice plate over
+
+that amount of time.
+
+=== SOURCE_PDF_PAGE 1675 ===
+1648                                 CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   This photograph shows a Rosemount 3095MV transmitter used to measure mass flow on a pure
+
+oxygen (gas) line. The orifice plate is an “integral” unit immediately below the transmitter body,
+
+sandwiched between two flange plates on the copper line. A three-valve manifold interfaces the
+
+model 3095MV transmitter to the integral orifice plate structure:
+
+
+
+
+
+
+
+
+
+    The temperature-compensation RTD may be clearly seen on the left-hand side of the photograph,
+
+installed at the elbow fitting in the copper pipe.
+
+
+
+    Liquid flow measurement applications may also benefit from compensation, because liquid
+
+density changes with temperature. Static pressure is not a concern here, because liquids are
+
+considered incompressible for all practical purposes29 . Thus, the formula for compensated liquid
+
+flow measurement does not include any terms for static pressure, just differential pressure and
+
+temperature:
+
+
+
+                                         CY A2
+
+                                                     q
+
+                             Q=Nr           2          (P1 − P2 )[1 + kT (T − Tref )]
+
+                                        1− A  2
+
+                                             A1
+
+
+
+
+
+    The constant kT shown in the above equation is the proportionality factor for liquid expansion
+
+with increasing temperature. The difference in temperature between the measured condition (T )
+
+and the reference condition (Tref ) multiplied by this factor determines how much less dense the
+
+liquid is compared to its density at the reference temperature. It should be noted that some liquids
+
+– notably hydrocarbons – have thermal expansion factors significantly greater than water. This
+
+makes temperature compensation for hydrocarbon liquid flow measurement very important if the
+
+measurement principle is volumetric rather than mass-based.
+
+  29 Liquids can and do compress, the measurement of their “compressibility” being what is called the bulk modulus.
+
+
+
+However, this compressibility is too slight to be of any consequence in most flow measurement applications. A notable
+
+exception is the metering of diesel fuel through a high-pressure injection pump, where liquid pressures range in the
+
+tens of thousands of PSI, and the compressibility of the liquid diesel fuel may affect the precise timing of individual
+
+injections into the engine cylinders.
+
+=== SOURCE_PDF_PAGE 1676 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                1649
+
+
+
+22.1.9     Equation summary
+
+Volumetric flow rate (Q) full equation:
+
+                                                           s
+
+                                        CY A2                  P1 − P2
+
+                                  Q=Nr     2                    ρf
+
+                                       1− A  2
+
+                                            A1
+
+
+
+
+
+
+
+
+
+Volumetric flow rate (Q) simplified equation:
+
+                                                 s
+
+                                                      P1 − P2
+
+                                           Q=k
+
+                                                         ρf
+
+
+
+
+
+
+
+Mass flow rate (W ):
+
+                                            CY A2
+
+                                                          q
+
+                                W =Nr          2            ρf (P1 − P2 )
+
+                                                A2
+
+                                           1− A  1
+
+
+
+
+
+
+
+
+
+Mass flow rate (W ) simplified equation:
+
+                                                 q
+
+                                          W =k       ρf (P1 − P2 )
+
+
+
+
+
+
+
+Where,
+
+    Q = Volumetric flow rate (e.g. gallons per minute, flowing cubic feet per second)
+
+    W = Mass flow rate (e.g. kilograms per second, slugs per minute)
+
+    N = Unit conversion factor
+
+    C = Discharge coefficient (accounts for energy losses, Reynolds number corrections, pressure tap
+
+locations, etc.)
+
+    Y = Gas expansion factor (Y = 1 for liquids)
+
+    A1 = Cross-sectional area of mouth
+
+    A2 = Cross-sectional area of throat
+
+    ρf = Fluid density at flowing conditions (actual temperature and pressure at the element)
+
+    k = Constant of proportionality (determined by experimental measurements of flow rate,
+
+pressure, and density)
+
+=== SOURCE_PDF_PAGE 1677 ===
+1650                                CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    The beta ratio (β) of a differential-producing element is the ratio of throat diameter to mouth
+
+                d
+
+diameter (β = D   ). This is the primary factor determining acceleration as the fluid increases velocity
+
+entering the constricted throat of a flow element (venturi tube, orifice plate, wedge, etc.). The
+
+following expression is often called the velocity of approach factor (commonly symbolized as Ev ),
+
+because it relates the velocity of the fluid through the constriction to the velocity of the fluid as it
+
+approaches the flow element:
+
+                                           1
+
+                              Ev = p                 = Velocity of approach factor
+
+                                        1 − β4
+
+   This same velocity approach factor may be expressed in terms of mouth and throat areas (A1
+
+and A2 , respectively):
+
+                                           1
+
+                            Ev = r                 2 = Velocity of approach factor
+
+                                               A2
+
+                                      1−       A1
+
+
+
+
+
+
+
+    Beta ratio has a significant impact on the number of straight-run pipe lengths needed to condition
+
+the flow profile upstream and downstream of the flow element. Large beta ratios (where the bore
+
+diameter approaches the flowtube’s inside diameter) are more sensitive to piping disturbances,
+
+since there is less acceleration of the flowstream through the element, and therefore flow profile
+
+asymmetries caused by piping disturbances are significant in comparison to the fluid’s through-bore
+
+velocity. Small beta ratio values correspond to larger acceleration factors, where disturbances in the
+
+flow profile become “swamped30 ” by the high throat velocities created by the element’s constriction.
+
+A disadvantage of small beta ratio values is that the flow element exhibits a greater permanent
+
+pressure loss, which is an operational cost if the flow is provided by a machine such as an engine- or
+
+motor-driven pump (more energy required to turn the pump, equating to a greater operating cost
+
+to run the process).
+
+
+
+
+
+
+
+
+
+  30 “Swamping” is a term commonly used in electrical engineering, where a bad effect is overshadowed by some other
+
+
+
+effect much larger in magnitude, to the point where the undesirable effect is negligible in comparison.
+
+=== SOURCE_PDF_PAGE 1678 ===
+22.1. PRESSURE-BASED FLOWMETERS                                                                   1651
+
+
+
+    When computing the volumetric flow of a gas in standard volume units (e.g. SCFM), the
+
+equation becomes much more complex than the simple (flowing) volumetric rate equation. Any
+
+equation computing flow in standard units must predict the effective expansion of the gas if it were
+
+to transition from flowing conditions (the actual pressure and temperature it experiences flowing
+
+through the pipe) to standard conditions (one atmosphere pressure at 60 degrees Fahrenheit). The
+
+compensated gas flow measurement equation published by the American Gas Association (AGA
+
+Report #3) in 1992 for orifice plates with flange taps calculates this expansion to standard conditions
+
+with a series of factors accounting for flowing and standard (“base”) conditions, in addition to the
+
+more common factors such as velocity of approach and gas expansion. Most of these factors are
+
+represented in the AGA3 equation by different variables beginning with the letter F :
+
+                                                                     p
+
+                           Q = Fn (Fc + Fsl )Y Fpb Ftb Ftf Fgr Fpv       hW Pf 1
+
+Where,
+
+   Q = Volumetric flow rate (standard cubic feet per hour – SCFH)
+
+   Fn = Numeric conversion factor (accounts for certain numeric constants, unit-conversion
+
+coefficients, and the velocity of approach factor Ev )
+
+   Fc = Orifice calculation factor (a polynomial function of the orifice plate’s β ratio and Reynolds
+
+number), appropriate for flange taps
+
+   Fsl = Slope factor (another polynomial function of the orifice plate’s β ratio and Reynolds
+
+number), appropriate for flange taps
+
+   Fc + Fsl = Cd = Discharge coefficient, appropriate for flange taps
+
+   Y = Gas expansion factor (a function of β, differential pressure, static pressure, and specific
+
+heats)
+
+   Fpb = Base pressure factor = 14.73PbPSI , with pressure in PSIA (absolute)
+
+                                       Tb
+
+   Ftb = Base temperature factor = 519.67  , with temperature in degrees Rankine
+
+                                         q
+
+   Ftf = Flowing temperature factor = 519.67 Tf , with temperature in degrees Rankine
+
+                                             q
+
+   Fgr = Real gas relative density factor = G1r
+
+                                         q
+
+   Fpv = Supercompressibility factor = ZZfb1
+
+
+
+   hW = Differential pressure produced by orifice plate (inches water column)
+
+   Pf 1 = Flowing pressure of gas at the upstream tap (PSI absolute)
+
+=== SOURCE_PDF_PAGE 1679 ===
+1652                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.2      Laminar flowmeters
+
+A unique form of differential pressure-based flow measurement deserves its own section in this flow
+
+measurement chapter, and that is the laminar flowmeter.
+
+    Laminar flow is a condition of fluid motion where viscous (internal fluid friction) forces greatly
+
+overshadow inertial (kinetic) forces. A flowstream in a state of laminar flow exhibits no turbulence,
+
+with each fluid molecule traveling in its own path, with limited mixing and collisions with adjacent
+
+molecules. The dominant mechanism for resistance to fluid motion in a laminar flow regime is
+
+friction with the pipe or tube walls. Laminar flow is qualitatively predicted by low values of Reynolds
+
+number.
+
+    This pressure drop created by fluid friction in a laminar flowstream is quantifiable, and is
+
+expressed in the Hagen-Poiseuille equation:
+
+
+
+                                                      ∆P D4
+
+                                                             
+
+                                          Q=k
+
+                                                       µL
+
+Where,
+
+  Q = Flow rate
+
+  ∆P = Pressure dropped across a length of pipe
+
+  D = Pipe diameter
+
+  µ = Fluid viscosity
+
+  L = Pipe length
+
+  k = Coefficient accounting for units of measurement
+
+
+
+    Laminar flowmeter elements generally consist of one or more tubes whose length greatly exceeds
+
+the inside diameter, arranged in such a way as to produce a slow-moving flow velocity. An example
+
+is shown here:
+
+
+
+
+
+
+
+                                                          Laminar flowmeter
+
+                                              H       L
+
+
+
+
+
+
+
+
+
+                                                                  Tubes
+
+
+
+   The expanded diameter of the flow element ensures a lower fluid velocity than in the pipes
+
+entering and exiting the element. This decreases the Reynolds number to the point where the flow
+
+=== SOURCE_PDF_PAGE 1680 ===
+22.3. VARIABLE-AREA FLOWMETERS                                                                                 1653
+
+
+
+regime exhibits laminar behavior. The large number of small-diameter tubes packed in the wide area
+
+of the element provide adequate wall surface area for the fluid’s viscosity to act upon, creating an
+
+overall pressure drop from inlet to outlet which is measured by the differential pressure transmitter.
+
+This pressure drop is permanent (no recovery of pressure downstream) because the mechanism of
+
+pressure drop is friction: total dissipation (loss) of energy in the form of heat.
+
+    Another common form of laminar flow element is simply a coiled capillary tube: a long tube
+
+with a very small inside diameter. The small inside diameter of such a tube makes wall-boundary
+
+effects dominant, such that the flow regime will remain laminar over a wide range of flow rates. The
+
+extremely restrictive nature of a capillary tube, of course, limits the use of such flow elements to very
+
+low flow rates such as those encountered in the sampling networks of certain analytical instruments.
+
+
+
+    A unique advantage of the laminar flowmeter is its linear relationship between flow rate and
+
+developed pressure drop. It is the only pressure-based flow measurement device for filled pipes
+
+that exhibits a linear pressure/flow relationship. This means no “square-root” characterization
+
+is necessary to obtain linear flow measurements with a laminar flowmeter. The big disadvantage
+
+of this meter type is its dependence on fluid viscosity, which in turn is strongly influenced by
+
+fluid temperature. Thus, all laminar flowmeters require temperature compensation in order to
+
+derive accurate measurements, and some even use temperature control systems to force the fluid’s
+
+temperature to be constant as it moves through the element31 .
+
+
+
+    Laminar flow elements find their widest application inside pneumatic instruments, where a linear
+
+pressure/flow relationship is highly advantageous (behaving like a “resistor” for instrument air flow)
+
+and the viscosity of the fluid (instrument air) is relatively constant. Pneumatic controllers, for
+
+instance, use laminar restrictors as part of the derivative and integral calculation modules, the
+
+combination of “resistance” from the restrictor and “capacitance” from volume chambers forming a
+
+sort of pneumatic time-constant (τ ) network.
+
+
+
+
+
+22.3        Variable-area flowmeters
+
+An variable-area flowmeter is one where the fluid must pass through a restriction whose area increases
+
+with flow rate. This stands in contrast to flowmeters such as orifice plates and venturi tubes where
+
+the cross-sectional area of the flow element remains fixed.
+
+
+
+
+
+
+
+
+
+  31 This includes elaborate oil-bath systems where the laminar flow element is submerged in a temperature-controlled
+
+
+
+oil bath, the purpose of which is to hold temperature inside the laminar element constant despite sudden changes in
+
+the measured fluid’s temperature.
+
+=== SOURCE_PDF_PAGE 1681 ===
+1654                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.3.1     Rotameters
+
+The simplest example of a variable-area flowmeter is the rotameter, which uses a solid object (called
+
+a plummet or float) as a flow indicator, suspended in the midst of a tapered tube:
+
+
+
+                                               Pipe
+
+                                                  Flow
+
+
+
+
+
+
+
+
+
+                                                      Clear, tapered
+
+                              Scale                     glass tube
+
+
+
+
+
+
+
+                                                      Plummet, or
+
+                                                         "float"
+
+
+
+                                  Flow               Stop
+
+                                      Pipe
+
+   As fluid flows upward through the tube, a pressure differential develops across the plummet. This
+
+pressure differential, acting on the effective area of the plummet body, develops an upward force
+
+(F = P A). If this force exceeds the weight of the plummet, the plummet moves up. As the plummet
+
+moves farther up in the tapered tube, the area between the plummet and the tube walls (through
+
+which the fluid must travel) grows larger. This increased flowing area allows the fluid to make it past
+
+the plummet without having to accelerate as much, thereby developing less pressure drop across the
+
+plummet’s body. At some point, the flowing area reaches a point where the pressure-induced force
+
+on the plummet body exactly matches the weight of the plummet. This is the point in the tube
+
+where the plummet stops moving, indicating flow rate by it position relative to a scale mounted (or
+
+etched) on the outside of the tube.

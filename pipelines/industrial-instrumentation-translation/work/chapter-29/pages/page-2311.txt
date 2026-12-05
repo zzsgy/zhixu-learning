@@ -1,0 +1,44 @@
+2284                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+variable happens to be equal to setpoint (i.e. a condition of zero error ). Without a bias term in the
+proportional control formula, the valve would always return to a fully shut (0%) condition if ever
+the process variable reached the setpoint value. The bias term allows the final control element to
+achieve a non-zero state at setpoint.
+
+   If the controller could be configured for infinite gain, its response would duplicate on/off control.
+That is, any amount of error will result in the output signal becoming “saturated” at either 0%
+or 100%, and the final control element will simply turn on fully when the process variable drops
+below setpoint and turn off fully when the process variable rises above setpoint. Conversely, if the
+controller is set for zero gain, it will become completely unresponsive to changes in either process
+variable or setpoint: the valve will hold its position at the bias point no matter what happens to
+the process.
+   Obviously, then, we must set the gain somewhere between infinity and zero in order for this
+algorithm to function any better than on/off control. Just how much gain a controller needs to have
+depends on the process and all the other instruments in the control loop.
+
+   If the gain is set too high, there will be oscillations as the PV converges on a new setpoint value:
+
+               100
+                95
+                90
+                85
+                80
+                                                    PV
+                75                     SP
+                70
+                65
+                60
+                55
+           %    50
+                45
+                40
+                35
+                30
+                25
+                20
+                15
+                10
+                5
+                0
+
+                                                Time

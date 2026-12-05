@@ -1,0 +1,48 @@
+31.5. FEEDFORWARD CONTROL                                                                                             2529
+
+    First, let us consider a liquid level control system on an open tank, where three different fluid
+ingredients (shown in the following P&ID simply as A, B, and C) are mixed to produce a final
+product. A level transmitter (LT) measures liquid level, while a level controller (LC) compares this
+level to a setpoint value, and outputs a signal calling for a certain amount of discharge flow. A
+cascaded (slave) flow controller (FC) senses outgoing flow via a flow transmitter (FT) and works to
+maintain whatever rate of flow is “asked” for by the level controller:
+
+
+
+                                                                                   FT
+
+          No feedforward control --                                                                             A
+          feedback/cascade only
+                                                                                   FT
+
+                                                                                                                B
+
+                                                                                   FT
+                                                   Moto
+                                                    r                                                           C
+                           PV
+                                        LT
+
+
+                         LC         SP
+
+                          Output
+                    SP
+                                   PV
+                         FC
+                                                          Mixing agitator
+                          Output
+
+
+                                         FT
+
+
+
+    The level control system acts to keep liquid level constant in the vessel, ensuring adequate mixing
+of the three ingredients12 . Being a feedback level control system, it adjusts the discharge flow rate in
+response to measured changes in liquid level. Like all feedback control systems, this one is reactive
+in nature: it can only take corrective action after a deviation between process variable (level) and
+setpoint is detected. As a result, temporary deviations from setpoint are guaranteed to occur with
+  12 If the liquid level drops too low, there will be insufficient retention time in the vessel for the fluids to mix before
+
+they exit the product line at the bottom.

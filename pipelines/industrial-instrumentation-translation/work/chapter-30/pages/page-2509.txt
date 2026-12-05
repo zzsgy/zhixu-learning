@@ -1,0 +1,32 @@
+2482                   CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+Ziegler-Nichols closed-loop tuning procedure
+Next, the closed-loop, or “Ultimate” tuning method of Ziegler and Nichols was applied to
+this process. Eliminating both integral and derivative control actions from the controller, and
+experimenting with different gain (proportional) values until self-sustaining oscillations of consistent
+amplitude38 were obtained, gave a gain value of 11:
+
+
+
+
+    From the trend, we can see that the ultimate period (Pu ) is approximately 7 minutes in length.
+Following the Ziegler-Nichols recommendations for PID tuning based on these process characteristics:
+
+                                         Kp = 0.6Ku = (0.6)(11) = 6.6
+
+                                                 Pu   7 min
+                                          τi =      =       = 3.5 min
+                                                  2     2
+                                       Pu     7 min
+                                        τd =
+                                           =        = 0.875 min
+                                        8       8
+   It should be immediately apparent that these tuning parameters will yield poor control. While
+the integral and derivative values are close to those predicted by the open-loop (Reaction Rate)
+method, the gain value calculated here is even larger than what was calculated before. Since we
+   38 The astute observer will note the presence of some limiting (saturation) in the output waveform, as it attempts
+
+to go below zero percent. Normally, this is unacceptable while determining the ultimate gain of a process, but here
+it was impossible to make the process oscillate at consistent amplitude without saturating on the output signal. The
+gain of this process falls off quite a bit at the ultimate frequency, such that a high controller gain is necessary to
+sustain oscillations, causing the output waveform to have a large amplitude.

@@ -1,0 +1,53 @@
+32.1. CLASSIFIED AREAS AND ELECTRICAL SAFETY MEASURES                                                                    2611
+
+    Most modern 4 to 20 mA analog signal instruments may be used as part of intrinsically safe
+circuits so long as they are connected to control equipment through suitable safety barrier interfaces,
+the purpose of which is to limit the amount of voltage and current available at the field device to
+low enough levels that an explosion-triggering spark is impossible even under fault conditions (e.g.
+a short-circuit in the field instrument or wiring). A simple intrinsic safety barrier circuit made from
+passive components is shown in the following diagram10 :
+
+
+                        Hazardous area                                        Safe area
+
+            Loop-powered                                                                                 Indicator or
+         4-20 mA transmitter                                  Intrinsic safety barrier
+                                                                                                          controller
+
+
+                                    2-wire cable
+                                                                                                            24 VDC
+                                                                                                                     +
+                                                                                                                     −
+                                                                                         Safety ground
+
+
+
+
+                                                                                                           250 Ω
+
+
+
+
+    In normal operation, the 4-20 mA field instrument possesses insufficient terminal voltage and
+insufficient loop current to pose any threat of hazardous atmosphere ignition. However, the normally
+modest voltage and current values within a healthy 4-20 mA loop circuit are enough for that circuit
+to be considered intrinsically safe. In order to be intrinsically safe, the circuit’s voltage and current
+levels must be limited even in the event of device or wiring faults. This is the purpose of the intrinsic
+safety barrier circuit: to serve as a safeguard in the event of unforseen wiring and/or component
+faults so that there is no possible way for enough voltage or current to develop to trigger an explosion.
+    If a short-circuit develops in the field instrument, the series resistance of the barrier circuit will
+limit fault current to a value low enough not to pose a threat in the hazardous area. If something
+fails in the receiving instrument to cause a much greater power supply voltage to develop at its
+terminals, the zener diode inside the barrier will break down and provide a shunt path for fault
+current that bypasses the field instrument (and may possibly blow the fuse in the barrier). Thus,
+the intrinsic safety barrier circuit provides protection against overcurrent and overvoltage faults, so
+that neither type of fault will result in enough electrical energy available at the field device to ignite
+an explosive atmosphere.
+
+
+
+
+  10 Real passive barriers often used redundant zener diodes connected in parallel to ensure protection against excessive
+
+voltage even in the event of a zener diode failing open.

@@ -1,0 +1,33 @@
+12.9. HUMAN-MACHINE INTERFACES                                                                  853
+
+    Modern HMI panels and software are almost exclusively tag-based, with each graphic object on
+the screen associated with at least one data tag name, which in turn is associated to data points
+(bits, or words) in the PLC by way of a tag name database file resident in the HMI. Graphic objects
+on the HMI screen either accept (read) data from the PLC to present useful information to the
+operator, send (write) data to the PLC from operator input, or both. The task of programming
+an HMI unit consists of building a tag name database and then drawing screens to illustrate the
+process to as good a level of detail as operators will need to run it.
+    An example screenshot of a tag name database table for a modern HMI is shown here:
+
+
+
+
+    The tag name database is accessed and edited using the same software to create graphic images
+in the HMI. In this particular example you can see several tag names (e.g. START PUSHBUTTON,
+MOTOR RUN TIMER, ERROR MESSAGE, MOTOR SPEED) associated with data points within the PLC’s
+memory (in this example, the PLC addresses are shown in Modbus register format). In many
+cases the tag name editor will be able to display corresponding PLC memory points in the same
+manner as they appear in the PLC programming editor software (e.g. I:5/10, SM0.4, C11, etc.).
+
+    An important detail to note in this tag name database display is the read/write attributes of
+each tag. Note in particular how four of the tags shown are read-only: this means the HMI only has
+permission to read the values of those four tags from the PLC’s memory, and not to write (alter)
+those values. The reason for this in the case of these four tags is that those tags refer to PLC
+input data points. The START PUSHBUTTON tag, for instance, refers to a discrete input in the PLC
+energized by a real pushbutton switch. As such, this data point gets its state from the energization
+of the discrete input terminal. If the HMI were to be given write permission for this data point,
+there would likely be a conflict. Suppose input terminal on the PLC were energized (setting the
+START PUSHBUTTON bit to a “1” state) and the HMI simultaneously attempted to write a “0” state
+to the same tag. One of these two data sources would win, and other would lose, possibly resulting
+in unexpected behavior from the PLC program. For this reason, data points in the PLC linked to
+real-world inputs should always be limited as “read-only” permission in the HMI’s database, so the

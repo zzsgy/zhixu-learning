@@ -1,0 +1,65 @@
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                                                                                                  2561
+
+    This exact form of lead/lag circuit finds application in a context far removed from process control:
+compensation for coaxial cable capacitance in a ×10 oscilloscope probe. Such probes are used to
+extend the voltage measurement range of standard oscilloscopes, and/or to increase the impedance
+of the instrument for minimal loading effect on sensitive electronic circuits. Using a ×10 probe, an
+                                                1
+oscilloscope will display a waveform that is 10    the amplitude of the actual signal, and present ten
+times the normal impedance to the circuit under test.
+    If a 9 MΩ resistor is connected in series with a standard oscilloscope input (having an input
+impedance of 1 MΩ) to create a 10:1 voltage division ratio, problems will result from the cable
+capacitance connecting the probe to the oscilloscope input. What should display as a square-wave
+input instead looks “rounded” by the effect of capacitance in the coaxial cable and at the oscilloscope
+input:
+
+
+                                             Volts/Div A                                                                                          Sec/Div
+                                                                                                                                                                250 µ
+                                                       0.5 0.2 0.1                                                                                         1m           50 µ
+                                                  1                  50 m                                                                             5m                    10 µ
+                                             2                         20 m   Position                                                         25 m                           2.5 µ
+                                             5                         10 m                                                                   100 m                           0.5 µ
+
+                                             10                       5m                                                                      500 m                           0.1 µ
+                                                  20                 2m                                                                               1                    0.025 µ
+                                                                                                                                                          2.5       off
+                                                              DC Gnd AC
+                                                                                                                                                  X-Y
+                                                                                                                                                                        Position
+                                                 A B Alt Chop Add
+                  9 MΩ                                                                                                                    Triggering                      Level
+                                                                                                                                                 A
+                                                                                                                                                 B
+                                             Volts/Div B                                                                                         Alt                    Holdoff
+                                                       0.5 0.2 0.1
+                                                                     50 m                                                                        Line
+                                                  1                           Position
+                                                                       20 m                                                                      Ext.
+Square wave                                  2
+                                             5                         10 m
+                                                                                                                                                                  Ext. input
+ generator                                   10                       5m
+                                                                               Invert    Intensity    Focus    Beam find        Norm     AC
+                                                  20                 2m                                                         Auto     DC
+                                                              DC Gnd AC                  Off                                    Single                           LF Rej
+                                                                                                 Cal 1 V Gnd    Trace rot.      Reset     Slope
+                                                                                                                                                                 HF Rej
+
+
+
+
+   The reason for this is signal distortion the combined effect of the 9 MΩ resistor and the cable’s
+natural capacitance forming an RC network:
+
+
+                                          Coaxial probe cable
+                                                                                                                              Oscilloscope
+                             9 MΩ
+
+                                                                                                                             BNC connector
+
+
+                                                                     Ccable                                                              Rscope
+  Square wave
+   generator                                                                                                                             1 MΩ

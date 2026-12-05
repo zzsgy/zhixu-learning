@@ -1,0 +1,51 @@
+2178                                                                CHAPTER 27. CONTROL VALVES
+
+   However, suppose we desired both of these valves fail in the closed position in the event of
+an output signal or instrument air failure, rather than have the cooling valve fail open while the
+heating valve fails closed. Clearly this would require both TV-37a and TV-37b to be fail-closed
+(FC), which would mean we must find some other way to sequence their operation to achieve split
+ranging. Examine this reconfiguration of the reactor temperature control system, using identical
+control valves (signal-to-open, fail-closed) for both hot and cold water supply, and a controller with
+exclusively-sequenced 4-20 mA output signals:
+
+                                Output "b"
+                                0% = 20 mA
+                               50% = 4 mA
+               0%        100% 100% = 4 mA
+
+                                             TIC               TT
+                                             37                37
+                                Output "a"
+                                0% = 4 mA
+               0%        100%  50% = 4 mA
+                              100% = 20 mA
+
+
+
+                              TV-37a                                   TV-37b
+                                                       Reactor
+                                       P                                         P
+
+                                     FC                                       FC
+                               4 mA = fully closed                      4 mA = fully closed
+                              20 mA = fully open                       20 mA = fully open
+
+
+
+
+                     From hot                          Return to                  From cold
+                    water supply                     heating/cooling             water supply
+                                                       systems
+    Consider the effects from the controller (TIC-37) losing power. Both 4-20 mA signals will go
+dead, driving both valves to their fail-safe modes: fully closed. Now consider the effects of air
+pressure loss to both valves. With no air pressure to operate, the actuators will spring-return to
+their fail-safe modes: once again both control valves fully close. In both failure events, the two
+control valves consistently close. The failure modes of both valves are still consistent regardless of
+the nature of the fault, but note how this scheme allows both valves to fail in the same mode if that
+is what we deem safest for the process.
+    As with all fail-safe system designs, we begin by choosing the proper fail-safe mode for each
+control valve as determined by the safety requirements of the process, not by what we would consider
+the simplest or easiest-to-understand instrument configurations. Only after we have chosen each
+valve’s failure mode do we choose the other instruments’ configurations. This includes split-range
+sequencing: where and how we sequence the valves is a decision to be made only after the valves’
+fail-safe states are chosen based on process safety.

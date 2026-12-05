@@ -1,0 +1,1300 @@
+=== SOURCE_PDF_PAGE 2839 ===
+2812                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+   Note the careful use of the words “likely” and “probable” in the hypotheses. Hypotheses are
+
+uncertain by their very nature, and are never “proven” in any final sense. Even though our initial
+
+approach of sketching and comparing data pathways suggests a problem between the ISDN router
+
+and the DeviceNet network connecting the protective relays together, it is still possible for the
+
+problem to lie somewhere closer to the display station. If, for example, the display station relied on
+
+dedicated software “drivers” to properly poll and interpret data from the protective relay network
+
+that were not used to do the same for weather station data, the problem could actually lie within
+
+the display station! A corrupted relay driver would prevent that station from properly displaying
+
+protective relay data and yet permit the display of weather station data. In order for our data
+
+path tracing procedure to encompass this possibility, we would need to show the pathways splitting
+
+within the display station, so they would no longer be common to each other:
+
+
+
+                                    Relay                  Weather
+
+                                     driver                 station
+
+                                   software                 driver
+
+                                                           software
+
+
+
+
+
+
+
+
+
+                                                            Good
+
+                                                Bad
+
+   As always, the assumptions we embed into our hypotheses can skew their validity. If we assume
+
+completely overlapping data paths for protective relay and weather data within the display station,
+
+we would not recognize the possibility of a driver problem.
+
+
+
+
+
+34.7      Common diagnostic mistakes
+
+Volumes could be written about poor diagnostic technique. The following mistakes are not intended
+
+to comprise a comprehensive list, but are merely warnings against errors that are all too common
+
+among students and within the profession.
+
+=== SOURCE_PDF_PAGE 2840 ===
+34.7. COMMON DIAGNOSTIC MISTAKES                                                               2813
+
+
+
+34.7.1     Failing to gather data
+
+Perhaps the most common mistake made by technicians attempting to diagnose a system problem
+
+is failing to gather data (i.e. taking measurements and performing simple system tests) during the
+
+troubleshooting process. Even a small amount of data gathered from a system may profoundly
+
+accelerate the process of diagnosis.
+
+    A colleague of mine has a very descriptive term for the poor habit of looking for faults before
+
+gathering data: Easter-Egging. The idea is that a technician goes about finding the problem in a
+
+system the same way they might go about searching for eggs hidden on Easter morning: randomly.
+
+With Easter egg hunting, the eggs could literally be hidden anywhere, and so there is no rational
+
+way to proceed on a search. In like manner, a technician who lacks information about the nature
+
+or source of a system problem is likely to hunt in random fashion for its source. Not only will this
+
+likely require significant time and effort, but it may very well fail entirely.
+
+    A much more efficient way to proceed is to gather new data with each and every step in the
+
+troubleshooting process. By “gathering data,” I mean the following:
+
+
+
+   • Taking measurements with test equipment (multimeter, pressure gauges, etc.)
+
+
+
+   • Observing equipment indicator lights
+
+
+
+   • Stimulating the system and observing its response(s)
+
+
+
+   • Using your other senses (smell, hearing, touch) to gather clues
+
+
+
+   • Documenting new data in a notepad to help track and analyze the results of your measurements
+
+     and tests
+
+=== SOURCE_PDF_PAGE 2841 ===
+2814                   CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+34.7.2     Failing to use relevant documentation
+
+Diagrams are indispensable “maps” for solving problems in complex systems. A critical first step in
+
+diagnosing any system problem is to obtain correct diagrams of the system, so that you may see the
+
+pathways of power and signals in the system. Attempting to diagnose a system problem without
+
+consulting the relevant diagrams is like trying to find your way around a city without a map.
+
+    A corollary to the rule of obtaining relevant diagrams is to use them when reasoning through
+
+fault scenarios. All too often I see students locate the diagram for a system, glance at it, then set
+
+it aside and proceed to stumble through the rest of the diagnosis because they try to trace all the
+
+signal paths in the real world as they assess fault possibilities and devise tests. Diagrams are laid out
+
+in a clean and logical format for a reason: it is much easier to follow the flow of signals and power
+
+in a diagram than it is to follow the same flow through the convoluted paths of real-world wires and
+
+cables. If you reject the diagram in favor of tracing all pathways by looking at the real-world system,
+
+you are needlessly adding complexity to the problem: not only do you have to reason through the
+
+fault hypotheses and diagnostic tests, but you also must mentally “un-tangle” the signal paths as
+
+they are laid out in the real world (which can be a daunting task in itself!). Do all your diagnostic
+
+thinking while looking at the diagram, and refer to the real-life system only when the time comes to
+
+execute a diagnostic test. The result will be a much faster and less frustrating experience than if
+
+you try to trace everything in real life.
+
+
+
+    When diagnosing a problem in a system where one or more of the key components are unfamiliar
+
+to you, it is important to consult the relevant technical literature on those components. This is
+
+especially true if the component in question has been identified as suspect by your diagnostic test(s)
+
+and it is quite complex (e.g. loop controller, PLC, motor drive, data acquisition module, etc.). Just
+
+a few minutes’ worth of reading the manual may save you hours of fruitless diagnosis.
+
+    This point also underscores the necessity of technical reading as a skill to be practiced and
+
+honed at every opportunity. Being able to quickly locate pertinent information in a dense technical
+
+document is key to fast and efficient troubleshooting!
+
+=== SOURCE_PDF_PAGE 2842 ===
+34.7. COMMON DIAGNOSTIC MISTAKES                                                          2815
+
+
+
+34.7.3       Fixating on the first hypothesis
+
+When diagnosing a faulted system, an efficient strategy is to brainstorm multiple hypotheses
+
+accounting for the symptoms, then devise tests to support or discredit those hypotheses in the
+
+fewest steps.
+
+   Let me illustrate by example. Suppose a pump motor is controlled by a PLC, the PLC sending
+
+a command signal to a variable-frequency motor drive (VFD) to command the motor to start and
+
+stop:
+
+
+
+
+
+                                                      Touch-screen panel
+
+                                                            (HMI)
+
+
+
+                                         data cable           Pump start
+
+
+
+                                                              Pump stop
+
+
+
+
+
+             Processor   Output
+
+    Power                 0       4
+
+
+
+    supply                1
+
+                          2
+
+                          3
+
+                                  5
+
+                                  6
+
+                                  7
+
+
+
+
+
+
+
+                          VDC
+
+                         OUT0
+
+                                      control cable
+
+                         OUT1
+
+                         OUT2                                                    Motor
+
+                         OUT3
+
+
+
+
+
+                                                        VFD
+
+                         OUT4
+
+     L1                  OUT5
+
+                         OUT6
+
+     L2/N
+
+                         OUT7
+
+     Gnd                  COM
+
+                                                                   power cable
+
+
+
+
+
+
+
+
+
+                            From
+
+                          480 VAC     power cable
+
+                         power source
+
+
+
+   If the motor refuses to start when the “Pump start” icon is pressed on the HMI screen, a
+
+competent troubleshooter will begin to mentally list a range of problems that could prevent the
+
+motor from starting:
+
+
+
+   • Motor faulted
+
+
+
+   • VFD lacking power
+
+
+
+   • VFD not configured properly to receive signal from PLC
+
+
+
+   • PLC output defective, not sending signal to VFD
+
+
+
+   • PLC program halted or faulty
+
+
+
+   • HMI not sending signal to PLC
+
+
+
+   • . . . etc.
+
+=== SOURCE_PDF_PAGE 2843 ===
+2816                      CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+    After brainstorming such a list, a competent troubleshooter will then devise a simple test to
+
+“divide the problem space in half.” One such test3 in this system would be to use a multimeter
+
+to measure the electrical signal from the PLC’s output card to the VFD input terminals. If a
+
+signal appears when the “Pump start” icon on the HMI is pressed, it means everything in the HMI
+
+and PLC is working as it should, and that the problem must lie with the VFD or beyond. If no
+
+signal appears, it means the problem lies with the VFD, HMI, or associated cabling. Again, the
+
+wise strategy is to brainstorm multiple hypotheses explain why the motor won’t start, then execute
+
+simple tests to eliminate most of those hypotheses so you may focus on those that are most likely.
+
+    By contrast, a novice might only think of one possibility – such as the VFD being improperly
+
+configured – and then immediately fixate on that hypothesis by inspecting the drive parameters
+
+looking for one that is improperly set. If the fault lies elsewhere, the novice could spend all day
+
+reviewing VFD parameters and never find the problem. Given the wide range of possible faults,
+
+fixating on any one fault from the start is very likely a waste of time. I have watched technicians and
+
+students alike waste hours of time trying to find a fault that was not where they were looking, simply
+
+because that was the first area they thought of to look toward. Only after squandering valuable
+
+time on one failed hypothesis will the novice then consider other possibilities and other tests.
+
+
+
+
+
+
+
+
+
+   3 Other possible tests include inspecting the LED status light on that PLC output card channel (a light indicates
+
+
+
+the HMI and PLC program are working correctly, and that the problem could lie within the output card or beyond
+
+to the motor) or measuring voltage at the drive output (voltage there indicates the problem must lie with the motor
+
+or the cable to the motor rather than further back).
+
+=== SOURCE_PDF_PAGE 2844 ===
+34.7. COMMON DIAGNOSTIC MISTAKES                                                                        2817
+
+
+
+34.7.4     Failing to build and test a new system in stages
+
+Technicians must sometimes assemble new systems from components. A very common mistake is
+
+to assemble the system completely before attempting to test it for proper operation. This is almost
+
+always a grievous mistake.
+
+    The number of potential mistakes one can make when assembling a brand-new system is quite
+
+large. Given this large set of potential mistakes, the probability of making multiple mistakes when
+
+assembling the system is very high. Since diagnosis of a system with multiple faults is always more
+
+complicated than diagnosing a system with one fault, waiting for the entire system to be assembled
+
+before checking it invites multi-fault scenarios.
+
+    To illustrate, consider this pressure-control system, where an electronic pressure transmitter
+
+sends a 4-20 mA signal to a loop controller, which in turn drives a control valve with another 4-20
+
+mA signal:
+
+
+
+
+
+
+
+                            Pressure
+
+                              gauge                TB1
+
+                                                     1           Single-loop controller               E.S.
+
+                                                     2                                                 Black
+
+                                                                                           H
+
+                                                     3
+
+            Pressure                   250 Ω                          Input                            White
+
+          transmitter                                4                                     N
+
+                                                     5                                                 Green
+
+                                                                                           G
+
+                                                     6                Output
+
+                        H       L                    7
+
+
+
+                                                     8
+
+
+
+                                                     9
+
+
+
+                                                    10
+
+
+
+
+
+
+
+
+
+                                               I/P transducer            H      N      G
+
+                                                                                               Power supply
+
+
+
+                                                                              24 VDC
+
+                                                         A.S.
+
+
+
+
+
+
+
+                                                    Air from blower
+
+
+
+
+
+   Imagine building this system, placing each component in the proper location, connecting all
+
+wires together, and testing it for proper operation. If one were to wait until the entire system were
+
+assembled before testing, the probability of having to diagnose multiple faults would be great.
+
+=== SOURCE_PDF_PAGE 2845 ===
+2818                   CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+   A better strategy would be to assemble and test the system in stages. Consider this sequence of
+
+steps as a more practical alternative:
+
+
+
+  1. Install the I/P transducer, connecting air tubes to supply and valve diaphragm.
+
+
+
+  2. Test the I/P and control valve operation using a loop calibrator in “source” mode to drive a
+
+     4-20 mA signal to the I/P.
+
+
+
+  3. Install and wire power to the loop controller, ensuring it powers up properly.
+
+
+
+  4. Connect cabling between the I/P and the loop controller’s output.
+
+
+
+  5. Test the controller’s ability in manual mode to “stroke” the control valve throughout its entire
+
+     range.
+
+
+
+  6. Connect wires between the loop controller’s input and the 250 ohm resistor on the terminal
+
+     block.
+
+
+
+  7. Test the controller’s ability to properly read an input signal by using a loop calibrator to drive
+
+     4-20 mA through the 250 ohm resistor.
+
+
+
+  8. Install the pressure transmitter, connecting impulse line between it and the process line.
+
+
+
+  9. Power the transmitter with a portable DC power supply (or loop calibrator set to the appropriate
+
+     mode) and check its calibration by applying known pressures to the input tube.
+
+
+
+ 10. Connect wires between the permanent DC power supply, the transmitter, and the controller’s
+
+     input.
+
+
+
+ 11. Apply pressure to the transmitter input and check to see that it reads properly on the controller’s
+
+     digital display.
+
+
+
+ 12. Test the controller’s ability to monitor and control process pressure in manual mode.
+
+
+
+ 13. Perform manual-mode (open-loop) tests to verify process characteristics and obtain data
+
+     needed for loop tuning (e.g. lag time, dead time, etc.).
+
+
+
+ 14. Enter preliminary PID tuning parameter values.
+
+
+
+ 15. Test the controller’s ability to monitor and control process pressure in automatic mode.
+
+
+
+ 16. Modify PID tuning parameter values and re-test in automatic mode until robust control is
+
+     obtained.
+
+
+
+   Note how the pressure control instrumentation is constructed and then immediately tested as
+
+a series of sub-systems, rather than assembling the entire thing and testing only at the very end.
+
+Although the built-test-build sequence shown here may appear to be more time-intensive at first
+
+blush, it will actually save a lot of time and confusion over the build-everything-then-test-last method
+
+favored by novices.
+
+=== SOURCE_PDF_PAGE 2846 ===
+34.8. HELPFUL “TRICKS” USING A DIGITAL MULTIMETER (DMM)                                                          2819
+
+
+
+34.8        Helpful “tricks” using a digital multimeter (DMM)
+
+The digital multimeter (DMM) is quite possibly the most useful tool in the instrument technician’s
+
+collection4 . This one piece of test equipment, properly wielded, yields valuable insight into the status
+
+and operation of many electrical and electronic systems. Not only is a good-quality multimeter
+
+capable of precisely indicating electrical voltage, current, and resistance, but it is also useful for
+
+more advanced tests. The subject of this section is how to use a digital multimeter for some of these
+
+advanced tests5 .
+
+    For all these tests, I suggest the use of a top-quality field multimeter. I am personally a great fan
+
+of Fluke brand meters, having used this particular brand for nearly my whole professional career.
+
+The ability of these multimeters to accurately measure true RMS amplitude, discriminate between
+
+AC and DC signals, measure AC signals over a wide frequency range, and survive abuse both
+
+mechanical and electrical, is outstanding.
+
+
+
+34.8.1       Recording unattended measurements
+
+Many modern multimeters have a feature that records the highest and lowest measurements sensed
+
+during the duration of a test. On Fluke brand multimeters, this is called the Min/Max function.
+
+This feature is extremely useful when diagnosing intermittent problems, where the relevant voltages
+
+or currents indicating or causing the problem are not persistent, but rather come and go. Many
+
+times I have used this feature to monitor a signal with an intermittent “glitch,” while I attended to
+
+other tasks.
+
+     The most basic high-low capture function on a multimeter only tells you what the highest and
+
+lowest measured readings were during the test interval (and that only within the meter’s scan time –
+
+it is possible for a very brief transient signal to go undetected by the meter if its duration is less than
+
+the meter’s scan time). More advanced multimeters actually log the time when an event occurs,
+
+which is obviously a more useful feature. If your tool budget can support a digital multimeter with
+
+“logging” capability, spend the extra money and take the time to learn how this feature works!
+
+
+
+
+
+
+
+
+
+   4 As a child, I often watched episodes of the American science-fiction television show Star Trek, in which the
+
+
+
+characters made frequent use of a diagnostic tool called a tricorder. Week after week the protagonists of this show
+
+would avoid trouble and solve problems using this nifty device. The sonic screwdriver was a similar tool in the British
+
+science-fiction television show Doctor Who. Little did I realize while growing up that my career would make just as
+
+frequent use of another diagnostic tool: the electrical multimeter.
+
+   5 I honestly considered naming this section “Stupid Multimeter Tricks,” but changed my mind when I realized how
+
+
+
+confusing this could be for some of my readers not familiar with colloquial American English.
+
+=== SOURCE_PDF_PAGE 2847 ===
+2820                  CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+34.8.2     Avoiding “phantom” voltage readings
+
+My first “trick” is not a feature of a high-quality DMM so much as it is a solution to a common
+
+problem caused by the use of a high-quality DMM. Most digital multimeters exhibit very high input
+
+impedance in their voltage-measuring modes. This is commendable, as an ideal voltmeter should
+
+have infinite input impedance (so as to not “load” the voltage signal it measures). However, in
+
+industrial applications, this high input impedance may cause the meter to register the presence of
+
+voltage where none should rightfully appear.
+
+    Consider the case of testing for the absence of AC voltage on an isolated power conductor that
+
+happens to lie near other (energized) AC power conductors within a long run of conduit:
+
+
+
+
+
+                                                         Conduit
+
+                                                                                                      5        L1
+
+                            Cstray       Cstray          Cstray   Cstray   Cstray   Cstray   Cstray
+
+                                                                                                      8
+
+                                                                                                          120 VAC
+
+
+
+                                                                                                      L2
+
+
+
+
+
+                                                     V
+
+
+
+
+
+
+
+
+
+                               V                     A
+
+
+
+                                 V       OFF
+
+                                                  A
+
+
+
+
+
+                                     A         COM
+
+
+
+
+
+
+
+
+
+    With the power switch feeding wire 5 in the open state, there should be no AC voltage measured
+
+between wire 5 and neutral (L2), yet the voltmeter registers slightly over 10 volts AC. This “phantom
+
+voltage” is due to capacitive coupling between wire 5 and wire 8 (still energized) throughout the
+
+length of their mutual paths within the conduit.
+
+    Such phantom voltages may be very misleading if the technician encounters them while
+
+troubleshooting a faulty electrical system. Phantom voltages give the impression of connection
+
+(or at least high-resistance connection) where no continuity actually exists. The example shown,
+
+where the phantom voltage is 10.3 volts compared to the source voltage value of 120 volts, is actually
+
+quite modest. With increased stray capacitance between the conductors (longer wire runs in close
+
+proximity, and/or more than one energized “neighboring” wire), phantom voltage magnitude begins
+
+=== SOURCE_PDF_PAGE 2848 ===
+34.8. HELPFUL “TRICKS” USING A DIGITAL MULTIMETER (DMM)                                                      2821
+
+
+
+to approach that of the source voltage6 .
+
+    The equivalent circuit is shown here, with the DMM modeled as a 10 MΩ resistance:
+
+
+
+
+
+                                                                                    Voltage triangle
+
+
+
+
+
+                                 Cstray       22.9 pF       119.6 volts AC
+
+
+
+
+
+                                                                                                 119.6 VAC
+
+      120 VAC                                                                              AC
+
+        60 Hz                                                                            120 V
+
+
+
+                                 Rmeter      10 MΩ       10.3 volts AC
+
+
+
+                                                                                           10.3 VAC
+
+
+
+
+
+
+
+
+
+    An analog voltmeter would never have registered 10.3 volts under the same conditions, due to its
+
+substantially lower input impedance. Thus, “phantom voltage” readings are a product of modern
+
+test equipment more than anything else.
+
+
+
+
+
+
+
+
+
+  6 I have personally measured “phantom” voltages in excess of 100 volts AC, in systems where the source voltage
+
+
+
+was 120 volts AC.
+
+=== SOURCE_PDF_PAGE 2849 ===
+2822                      CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+    The obvious solution to this problem is to use a different voltmeter – one with a much lesser
+
+input impedance. But what is a technician to do if their only voltmeter is a high-impedance DMM?
+
+Connect a modest resistance in parallel with the meter input terminals, of course! Fluke happens to
+
+market just this type of accessory7 , the SV225 “Stray Voltage Adapter” for the purpose of eliminating
+
+stray voltage readings on a high-impedance DMM:
+
+
+
+
+
+                                                              Conduit
+
+                                                                                                             5        L1
+
+                                 Cstray       Cstray          Cstray     Cstray   Cstray   Cstray   Cstray
+
+                                                                                                             8
+
+                                                                                                                 120 VAC
+
+
+
+                                                                                                             L2
+
+
+
+
+
+                                                          V
+
+
+
+
+
+
+
+
+
+                                    V                     A            Low-impedance
+
+                                                                         accessory
+
+                                      V       OFF
+
+                                                       A
+
+
+
+                                                          10 kΩ
+
+                                          A         COM
+
+
+
+
+
+
+
+
+
+    With the voltmeter’s input impedance artificially decreased by the application of this accessory,
+
+the capacitive coupling is insufficient to produce any substantial voltage dropped across the
+
+voltmeter’s input terminals, thus eliminating. The technician may now proceed to test for the
+
+presence of AC control signal (or power) voltages with confidence.
+
+
+
+
+
+
+
+
+
+    7 Before there was such an accessory available, I used a 20 kΩ high-power resistor network connected in parallel
+
+
+
+with my DMM’s input terminals, which I fabricated myself. It was ugly and cumbersome, but it worked well. When I
+
+made this, I took great care in selecting resistors with power ratings high enough that accidental contact with a truly
+
+“live” AC power source (up to 600 volts) would not cause damage to them. A pre-manufactured device such as the
+
+Fluke SV225, however, is a much better option.
+
+=== SOURCE_PDF_PAGE 2850 ===
+34.8. HELPFUL “TRICKS” USING A DIGITAL MULTIMETER (DMM)                                               2823
+
+
+
+34.8.3     Non-contact AC voltage detection
+
+While the last multimeter “trick” was the elimination of a parasitic effect, this trick is the exploitation
+
+of that same effect: “phantom voltage” readings obtained through capacitive coupling of a high-
+
+impedance voltmeter to a conductor energized with AC voltage (with respect to ground). You may
+
+use a high-impedance AC voltmeter to perform qualitative measurements of ground-referenced AC
+
+power voltage by setting the meter to the most sensitive AC range possible, grounding one test lead,
+
+and simply touching the other test lead to the insulation of the conductor under test. The presence
+
+of voltage (usually in the range of millivolts AC) upon close proximity to the energized conductor
+
+will indicate the energization of that conductor.
+
+    This trick is useful for determining whether or not particular AC power or control wires are
+
+energized in a location where the only access you have to those wires is their insulating sheaths.
+
+An example of where you might encounter this situation is where you have removed the cover from
+
+a conduit elbow or other fitting to gain access to a wire bundle, and you find those wires labeled
+
+for easy identification, but the wires do not terminate to any exposed metal terminals for you to
+
+contact with your multimeter’s probe tips. In this case, you may firmly connect one probe to the
+
+metal conduit fitting body, while individually touching the other probe tip to the desired conductors
+
+(one at a time), watching the meter’s indication in AC millivolts.
+
+    Several significant caveats limit the utility of this “trick:”
+
+
+
+   • The impossibility of quantitative measurement
+
+
+
+   • The potential for “false negative” readings (failure to detect a voltage that is present)
+
+
+
+   • The potential for “false positive” readings (detection of a “phantom voltage” from an adjacent
+
+     conductor)
+
+
+
+   • The exclusive applicability to AC voltages of significant magnitude (≥ 100 VAC)
+
+
+
+    Being a qualitative test only, the millivoltage indication displayed by the high-impedance
+
+voltmeter tells you nothing about the actual magnitude of AC voltage between the conductor and
+
+ground. Although the meter’s input impedance is quite constant, the parasitic capacitance formed
+
+by the surface area of the test probe tip and the thickness (and dielectric constant) of the conductor
+
+insulation is quite variable. However, in conditions where the validity of the measurement may be
+
+established (e.g. cases where you can touch the probe tip to a conductor known to be energized in
+
+order to establish a “baseline” millivoltage signal), the technique is useful for quickly checking the
+
+energization status of conductors where ohmic (metal-to-metal) contact is impossible.
+
+    For the same reason of wildly variable parasitic capacitance, this technique should never be used
+
+to establish the de-energization of a conductor for safety purposes. The only time you should trust
+
+a voltmeter’s non-indication of line voltage is when that same meter is validated against a known
+
+source of similar voltage in close proximity, and when the test is performed with direct metal-to-
+
+metal (probe tip to wire) contact. A non-indicating voltmeter may indicate the absence of dangerous
+
+voltage, or it may indicate an insensitive meter.
+
+=== SOURCE_PDF_PAGE 2851 ===
+2824                     CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+34.8.4      Detecting AC power harmonics
+
+The presence of harmonic voltages8 in an AC power system may cause many elusive problems.
+
+Power-quality instruments exist for the purpose of measuring harmonic content in a power system,
+
+but a surprisingly good qualitative check for harmonics may be performed using a multimeter with
+
+a frequency-measuring function.
+
+     Setting a multimeter to read AC voltage (or AC current, if that is the quantity of interest) and
+
+then activating the “frequency” measurement function should produce a measurement of exactly 60.0
+
+Hz in a properly functioning power system (50.0 Hz in Europe and some other parts of the world).
+
+The only way the meter should ever read anything significantly different from the base frequency
+
+is if there is significant harmonic content in the circuit. For example, if you set your multimeter to
+
+read frequency of AC voltage, then obtained a measurement of 60 Hz that intermittently jumped
+
+up to some higher value (say 78 Hz) and then back down to 60 Hz, it would suggest your meter was
+
+detecting harmonic voltages of sufficient amplitude to make it difficult for your meter to “lock on”
+
+to the fundamental frequency.
+
+     It is very important to note that this is a crude test of power system harmonics, and that
+
+measurements of “solid” base frequency do not guarantee the absence of harmonics. Certainly, if
+
+your multimeter produces unstable readings when set to measure frequency, it suggests the presence
+
+of strong harmonics in the circuit. However, the absence of such instability does not necessarily
+
+mean the circuit is free of harmonics. In other words, a stable reading for frequency is inconclusive:
+
+the circuit might be harmonic-free, or the harmonics may be weak enough that your multimeter
+
+ignores them and only displays the fundamental circuit frequency.
+
+
+
+
+
+
+
+
+
+   8 These are AC voltages having frequencies that are integer-multiples of the fundamental powerline frequency. In
+
+
+
+the United States, where 60 Hz is standard, harmonic frequencies would be whole-number multiples of 60: 120 Hz,
+
+180 Hz, 240 Hz, 300 Hz, etc.
+
+=== SOURCE_PDF_PAGE 2852 ===
+34.8. HELPFUL “TRICKS” USING A DIGITAL MULTIMETER (DMM)                                           2825
+
+
+
+34.8.5     Identifying noise in DC signal paths
+
+An aggravating source of trouble in analog electronic circuits is the presence of AC “noise” voltage
+
+superimposed on DC signals. Such “noise” is immediately evident when the signal is displayed
+
+on an oscilloscope screen, but how many technicians carry a portable oscilloscope with them for
+
+troubleshooting?
+
+    A high-quality multimeter exhibiting good discrimination between AC and DC voltage
+
+measurement is very useful as a qualitative noise-detection instrument. Setting the multimeter
+
+to read AC voltage, and connecting it to an signal source where pure (unchanging) DC voltage is
+
+expected, should yield a reading of nearly zero millivolts. If noise is superimposed on this DC signal,
+
+it will reveal itself as an AC voltage, which your meter will display.
+
+    Not only is the AC voltage capability of a high-quality (discriminating) multimeter useful in
+
+detecting the presence of “noise” voltage superimposed on analog DC signals, it may also give clues
+
+as to the source of the noise. By activating the frequency-measuring function of the multimeter
+
+while measuring AC voltage (or AC millivoltage), you will be able to track the frequency of the
+
+noise to see its value and stability.
+
+    Once on a job I was diagnosing a problem in an analog power control system, where the control
+
+device was acting strangely. Suspecting that noise on the measurement signal line might be causing
+
+the problem, I set my Fluke multimeter to measure AC volts, and read a noise voltage of several
+
+tenths of a volt (superimposed on a DC signal a few volts in magnitude). This told me the noise
+
+was indeed a significant problem. Pressing the “Hz” button on my multimeter, I measured a noise
+
+frequency of 360 Hz, which happens to be the “ripple” frequency of a six-pulse (three-phase) AC-
+
+to-DC rectifier operating on a base frequency of 60 Hz. This told me where the likely source of the
+
+noise was, which led me to the physical location of the problem (a bad shield on a cable run near
+
+the rectified power output wiring).
+
+=== SOURCE_PDF_PAGE 2853 ===
+2826                      CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+34.8.6       Generating test voltages
+
+Modern digital multimeters are fantastically capable measurement tools, but did you know they
+
+are also capable of generating simple test signals? Although this is not the design purpose of the
+
+resistance and diode-check functions of a multimeter, the meter does output a low DC voltage in
+
+each of these settings.
+
+    This is useful when qualitatively testing certain instruments such as electronic indicators,
+
+recorders, controllers, data acquisition modules, and alarm relays, all designed to input a DC voltage
+
+signal from a 250 ohm resistor conducting the 4-20 mA electronic transmitter signal. By setting a
+
+multimeter to either the resistance (Ω) or diode check function and then connecting the test leads
+
+to the input terminals of the instrument, the instrument’s response may be noted.
+
+    Of course, this is a qualitative test only, since multimeters are not designed to output any precise
+
+amount of voltage in either the resistance or diode-check modes. However, for testing the basic
+
+response of a process indicator, recorder, controller, data acquisition channel, DCS input, or any
+
+other DC-signal-receiving devices, it is convenient and useful. In every multimeter I have ever tried
+
+this with, the diode-check function outputs more voltage than the resistance measurement function9 .
+
+This gives you two levels of “test signal” generation: a low level (resistance) and a high level (diode
+
+check). If you are interested in using your multimeter to generate test voltages, I recommend you
+
+take the time to connect your multimeter to a high-impedance voltmeter (such as another digital
+
+multimeter set to measure DC volts) and note just how much voltage your meter outputs in each
+
+mode. Knowing this will allow you to perform tests that are more quantitative than qualitative.
+
+
+
+
+
+
+
+
+
+   9 There is a design reason for this. Most digital multimeters are designed to be used on semiconductor circuits,
+
+
+
+where the minimum “turn-on” voltage of a silicon PN junction is approximately 500 to 700 millivolts. The diode-check
+
+function must output more than that, in order to force a PN junction into forward conduction. However, it is useful to
+
+be able to check ohmic resistance in a circuit without activating any PN junctions, and so the resistance measurement
+
+function typically uses test voltages less than 500 millivolts.
+
+=== SOURCE_PDF_PAGE 2854 ===
+34.8. HELPFUL “TRICKS” USING A DIGITAL MULTIMETER (DMM)                                         2827
+
+
+
+34.8.7     Using the meter as a temporary jumper
+
+Often in the course of diagnosing problems in electrical and electronic systems, there is a need to
+
+temporarily connect two or more points in a circuit together to force a response. This is called
+
+“jumpering,” and the wires used to make these temporary connections are called jumper wires.
+
+    More than once I have found myself in a position where I needed to make a temporary “jumper”
+
+connection between two points in a circuit, but I did not have any wires with me to make that
+
+connection. In such cases, I learned that I could use my multimeter test leads while plugged into
+
+the current-sensing jacks of the meter. Most digital multimeters have a separate jack for the red
+
+test lead, internally connected to a low-resistance shunt leading to the common (black) test lead
+
+jack. With the red test lead plugged into this jack, the two test leads are effectively common to one
+
+another, and act as a single length of wire.
+
+
+
+
+
+
+
+                                                   These test lead probes are
+
+                                                    now electrically common!
+
+                           V                   A
+
+
+
+
+
+                           V                   A
+
+                                   OFF
+
+
+
+
+
+
+
+
+
+                               A         COM
+
+
+
+
+
+
+
+
+
+    Touching the meter’s test leads to two points in a circuit will now “jumper” those two points
+
+together, any current flowing through the shunt resistance of the multimeter. If desired, the meter
+
+may be turned on to monitor how much current goes through the “jumper” if this is diagnostically
+
+relevant.
+
+    An additional benefit to using a multimeter in the current-measuring mode as a test jumper is
+
+that this setting is usually current-protected by a fuse inside the meter. Applying jumper wires to
+
+a live circuit may harbor some danger if significant potential and current-sourcing capability exist
+
+between those two points: the moment a jumper wire bridges those points, a dangerous current may
+
+develop within the wire. Using the multimeter in this manner gives you a fused jumper wire: an
+
+added degree of safety in your diagnostic procedure.
+
+=== SOURCE_PDF_PAGE 2855 ===
+2828               CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+
+
+References
+
+Adler, Mortimer, “How to Mark a Book”, The McGraw-Hill Reader, McGraw-Hill Book Company,
+
+New York, NY, 1982.

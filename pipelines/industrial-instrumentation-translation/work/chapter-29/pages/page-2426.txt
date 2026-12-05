@@ -1,0 +1,42 @@
+29.15. DIGITAL PID ALGORITHMS                                                                       2399
+
+    However the equation is written, there are two major ways in which it is commonly implemented
+in a digital computer. One way is the position algorithm, where the result of each pass through
+the program “loop” calculates the actual output value. If the final control element for the loop is a
+control valve, this value will be the position of that valve’s stem, hence the name position algorithm.
+The other way is the so-called velocity algorithm, where the result of each pass through the program
+“loop” calculates the amount the output value will change. Assuming a control valve for the final
+control element once again, the value calculated by this algorithm is the distance the valve stem will
+travel per scan of the program. In other words, the magnitude of this value describes how fast the
+valve stem will travel, hence the name velocity algorithm.
+    Mathematically, the distinction between the position and velocity algorithms is a matter of
+differentials: the position equation solves for the output value (m) directly while the velocity equation
+solves for small increments (differentials) of m, or dm.
+    A comparison of the position and velocity equations shows both the similarities and the
+differences:
+                                                         
+                                                      de
+                                        Z
+                      m = Kp e + Ki e dt + Kd                     Position equation
+                                                      dt
+
+                                                     d2 e
+                                                         
+                      dm = Kp de + Ki e dt + Kd                   Velocity equation
+                                                      dt
+    Of the two approaches to implementing PID control, the position algorithm makes the most
+intuitive sense and is the easiest to understand.
+
+    We will begin our exploration of both algorithms by examining their application to proportional-
+only control. This will be a simpler and “gentler” introduction than showing how to implement
+full PID control. The two respective proportional-only control equations we will consider are shown
+here:
+
+                     m = Kp e + Bias         Position equation for P-only control
+
+
+                       dm = Kp de          Velocity equation for P-only control
+    You will notice how a “bias” term is required in the position equation to keep track of the
+output’s “starting point” each time a new output value is calculated. No such term is required in
+the velocity equation, because the computer merely calculates how far the output moves from its
+last value rather than the output’s value from some absolute reference.

@@ -1,0 +1,46 @@
+2580                                 CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    If the firing command signal suddenly increases, the fuel flow controller responds by opening up
+the fuel valve, which after a slight delay results in increased fuel flow to the burner. This increased
+fuel flow signal gets sent to the setpoint input of the air flow controller, which in turn opens up the
+air valve to increase air flow proportionately. If the firing command signal suddenly decreased, the
+same changes in flow would occur in reverse direction but in the same chronological sequence, since
+the fuel flow change still “leads” the subsequent air flow change:
+
+
+
+
+                                            Firing command signal
+
+
+
+
+                                                   Fuel flow                          Proper
+                                                                                      air:fuel
+        Proper                                                                          ratio
+        air:fuel
+         ratio
+                                                    Air flow
+
+
+
+                              Fuel flow exceeds     Time                   Air flow exceeds
+                                   air flow                                     fuel flow
+                             Burner runs rich                           Burner runs lean
+                            (explosion hazard)
+
+    Inevitable delays in controller response, valve response, and flow transmitter response conspire
+to upset the air:fuel ratio during the times immediately following a step-change in firing command
+signal. When the firing command steps up, the fuel flow increases before the air flow, resulting in a
+short time when the burner runs “rich” (too much fuel, not enough air). When the firing command
+steps down, the fuel flow decreases before the air flow, resulting in a short time when the burner runs
+“lean” (too much air, not enough fuel). The scenario problem is dangerous because it may result in
+an explosion if an accumulation of unburnt fuel collects in a pocket of the combustion chamber and
+then ignites. The second scenario is generally not a problem unless the flame burns so lean that it
+risks blowing out.
+
+    The solution to this vexing problem is to re-configure the control scheme so that the air flow
+controller “takes the lead” whenever the firing command signal rises, and that the fuel flow controller
+“takes the lead” whenever the firing command signal falls. This way, any upsets in air:fuel ratio
+resulting from changes in firing command will always err on the side of a lean burn rather than a
+rich burn.

@@ -1,0 +1,70 @@
+912                               CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+    An alternative method of sending a known current signal into an indicating instrument providing
+loop power is to set the loop calibrator such that it mimics (or simulates) the behavior of a
+loop-powered (2-wire) transmitter. In this mode, the calibrator regulates loop current at a user-
+determined value, but provides no motivating voltage to drive this current. Instead, it passively
+relies on the loop’s regular voltage source to provide the necessary power:
+
+                                                                                                      Controller
+
+                                                                                                                              PV
+
+                                                                                                                              SP
+             2-wire, loop-powered                                                                                             Out
+              pressure transmitter
+            (disconnected from loop)                                                              A
+                                                                                                    /M
+
+                                                                                                          24 VDC
+                                                                                               +V
+                                                                        2-wire cable
+                                                                                                          Voltage-sensing
+                                                                                       250 Ω   PV input   analog-to-digital
+                                                                                                              converter
+
+
+
+
+                                                            mA
+                                                           READ
+
+
+                                        mA              OFF
+                                 READ VDC                % 4 to 20 mA
+
+
+
+                                 LOOP CALIBRATOR
+                                                                        Loop calibrator
+                                 POWER 2-WIRE
+                                 TRANSMITTERS
+                                                                100%     acting as an
+       Toggle switch
+                                SOURCE                          20 mA
+
+
+                                                READ   ADJUST
+                                                                        electrical load
+      set to "2-WIRE            2-WIRE                          4 mA
+                                                                 0%
+
+        SIMULATE"
+                                 TRANSMITTER
+                                  SIMULATOR
+
+
+
+
+    Note the polarity of the calibrator’s test leads: current entering the red lead and exiting the
+black lead, behaving as an electrical load just the same as a loop-powered transmitter. Like a 2-wire
+transmitter, the calibrator in simulate mode regulates the circuit current while depending on an
+external voltage source for energy.
+    A loop calibrator’s simulate transmitter mode is especially useful for testing the transmitter cable
+and controller input to ensure any 4-20 mA signal sent by a transmitter will be correctly received
+and displayed by the controller. This sort of test is commonly performed on newly-installed control
+systems as part of the commissioning procedure, prior to start-up of the controlled process, in order
+to verify the controller’s process variable input, 24 VDC power supply, and transmitter wiring are
+all properly functioning. Typically an instrument technician would simulate several different current
+values (e.g. 4 mA, 8 mA, 12 mA, 16 mA, 20 mA) with the calibrator in “simulate” mode while
+someone else monitors the controller’s PV display and alarms to check for proper function.

@@ -1,0 +1,60 @@
+2512                                             CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    A classic example of cascade control strategy is found in motion control applications, where an
+electric motor is used as the final control element to precisely position a piece of machinery. In this
+capacity, the motor is usually called a servo. Robotic systems make extensive use of servo motors
+and cascaded control loops to modulate power to those motors. The following illustration shows a
+triple-cascade control system3 for a motor-actuated elevator, precisely controlling the position of the
+elevator through cascaded velocity and motor current control:
+
+
+                                                                       Hall effect device
+                 Position             Velocity            Power         (current sensor)               Tachogenerator
+                                                                                                       (velocity sensor)
+                 controller          controller          controller
+                                                                                      Electric motor
+    Position        +                   +                   +
+   command
+     signal             PI                  PI               PID
+                    −                   −                   −
+
+
+
+
+                                                                                               Winch drum
+                                                        Current feedback
+
+
+                                                        Velocity feedback
+
+
+
+
+                                                                                                Elevator platform
+                                                                                                                   Position sensor
+                                                        Position feedback
+
+
+
+   Hypothetically, the position of the elevator could be controlled with a single PID controller
+sensing platform position and directly sending power to the motor. However, much more precise
+control of the platform is achievable by sensing position, velocity, and motor current, and controlling
+each one of those variables with its own loop. In motion control systems, each successive variable is
+the time-derivative of its precursor. Velocity, for instance, is the time-derivative of position (v = dx
+                                                                                                      dt ).
+Motor current, which is usually proportional to motor torque, which in turn is proportional to the
+angular acceleration (α) of the winch and consequently the linear acceleration of the platform (a), is
+the time-derivative of velocity (a = dvdt ). If it were not for cascading, a single PID controller would
+have to control position by manipulating the acceleration of the platform (i.e. motor current). This
+would make the process characteristic “runaway” in nature, as any fixed amount of current will
+cause the platform to accelerate4 .
+   3 Interestingly, servo motor control is one application where analog loop controllers have historically been favored
+
+over digital loop controllers, simply for their superior speed. An opamp-based P, PI, or PID controller is lightning-fast
+because it has no need to digitize any analog process variables (analog-to-digital conversion) nor does it require time
+for a clock to sequence step-by-step through a written program as a microprocessor does. Servomechanism processes
+are inherently fast-responding, and so the controller(s) used to control servos must be faster yet.
+   4 At one specific current level, the motor will develop just enough torque to hold the platform’s weight, at which
+
+point the acceleration will be zero. Any amount of current above this value will cause an upward acceleration, while
+any amount of current below this value will cause a downward acceleration.

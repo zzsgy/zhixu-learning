@@ -1,0 +1,54 @@
+2300                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+    It is also possible to build a controller with proportional and derivative actions, but lacking
+integral action. These are most commonly used in applications prone to wind-up8 , and where the
+elimination of offset is not critical:
+                                                                de
+                                               m = Kp e + τ d      +b
+                                                                dt
+
+    Many PID controllers offer the option of calculating derivative response based on rates of change
+for the process variable (PV) only, rather than the error (PV − SP or SP − PV). This avoids huge
+“spikes” in the output of the controller if ever a human operator makes a sudden change in setpoint9 .
+The mathematical expression for such a controller would look like this10 :
+                                                1              dPV
+                                                   Z
+                                 m = Kp e +          e dt + τd     +b
+                                                τi              dt
+    Even when derivative control action is calculated on PV alone (rather than on error), it is still
+useful for controlling processes dominated by large lag times. The presence of derivative control
+action in a PID controller generally means the proportional (P) and integral (I) terms may be
+adjusted more aggressively than before, since derivative (D) will act to limit overshoot. In other
+words, the judicious presence of derivative action in a PID controller lets us “get away” with using
+a bit more P and I action than we ordinarily could, resulting in faster approach to setpoint with
+minimal overshoot.
+
+    It should be mentioned that derivative mode should be used with caution. Since it acts on rates
+of change, derivative action will “go crazy” if it sees substantial noise in the PV signal. Even small
+amounts of noise possess extremely large rates of change (defined as percent PV change per minute
+of time) owing to the relatively high frequency of noise compared to the timescale of physical process
+changes.
+    Ziegler and Nichols, the engineers who wrote the ground-breaking paper entitled “Optimum
+Settings for Automatic Controllers” had these words to say regarding “pre-act” control (page 762
+of the November 1942 Transactions of the A.S.M.E.):
+
+       The latest control effect made its appearance under the trade name “Pre-Act.” On
+       some control applications, the addition of pre-act response made such a remarkable
+       improvement that it appeared to be in embodiment of mythical “anticipatory”
+       controllers. On other applications it appeared to be worse than useless. Only the
+       difficulty of predicting the usefulness and adjustment of this response has kept it from
+       being more widely used.
+
+   8 An example of such an application is where the output of a loop controller may be “de-selected” or otherwise
+
+“over-ridden” by some other control function. This sort of control strategy is often used in energy-conserving controls,
+where multiple controllers monitoring different process variables selectively command a single FCE.
+    9 It should not be assumed that such spikes are always undesirable. In processes characterized by long lag times,
+
+such a response may be quite helpful in overcoming that lag for the purpose of rapidly achieving new setpoint values.
+Slave (secondary) controllers in cascaded systems – where the controller receives its setpoint signal from the output
+of another (primary, or master) controller – may similarly benefit from derivative action calculated on error instead
+of just PV. As usual, the specific needs of the application dictate the ideal controller configuration.
+  10 The expression shown is valid for a direct-acting controller. A reverse-acting controller with derivative action on
+
+PV rather than error must subtract the derivative term rather than add it to the output value.

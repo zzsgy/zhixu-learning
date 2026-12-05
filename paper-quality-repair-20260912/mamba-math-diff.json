@@ -1,0 +1,328 @@
+[
+  {
+    "kind": "missing",
+    "index": 2,
+    "translationIndex": 2,
+    "value": "\\(&gt;\\)",
+    "context": "ying and induction heads that have been proposed as being key to large language models, Mamba not only solves them easily but can <em>extrapolate solutions indefinitely long</em> (\\(&gt;\\)1M tokens).</p></li>\n<li>• \n<p>Audio and Genomics. Mamba out-performs prior state-of-the-art models such as SaShiMi, Hyena, and Transformers on modeling audio waveforms and DNA seq"
+  },
+  {
+    "kind": "missing",
+    "index": 4,
+    "translationIndex": 3,
+    "value": "\\(D=5\\)",
+    "context": "s://github.com/state-spaces/mamba\">https://github.com/state-spaces/mamba</a>.</p>\n\n<figure>\n<figcaption>Figure 1: \n(Overview.)\nStructured SSMs independently map each channel (e.g. \\(D=5\\)) of an input \\(x\\) to output \\(y\\) through a higher dimensional latent state \\(h\\) (e.g. \\(N=4\\)).\nPrior SSMs avoid materializing this large effective state (\\(DN\\), times batch s"
+  },
+  {
+    "kind": "missing",
+    "index": 5,
+    "translationIndex": 3,
+    "value": "\\(x\\)",
+    "context": "spaces/mamba\">https://github.com/state-spaces/mamba</a>.</p>\n\n<figure>\n<figcaption>Figure 1: \n(Overview.)\nStructured SSMs independently map each channel (e.g. \\(D=5\\)) of an input \\(x\\) to output \\(y\\) through a higher dimensional latent state \\(h\\) (e.g. \\(N=4\\)).\nPrior SSMs avoid materializing this large effective state (\\(DN\\), times batch size \\(B\\) and seque"
+  },
+  {
+    "kind": "missing",
+    "index": 6,
+    "translationIndex": 3,
+    "value": "\\(y\\)",
+    "context": "tps://github.com/state-spaces/mamba</a>.</p>\n\n<figure>\n<figcaption>Figure 1: \n(Overview.)\nStructured SSMs independently map each channel (e.g. \\(D=5\\)) of an input \\(x\\) to output \\(y\\) through a higher dimensional latent state \\(h\\) (e.g. \\(N=4\\)).\nPrior SSMs avoid materializing this large effective state (\\(DN\\), times batch size \\(B\\) and sequence length \\(L\\)"
+  },
+  {
+    "kind": "added",
+    "index": 5,
+    "value": "\\(x\\)",
+    "context": "当（例如，在常识推理任务上的平均得分比 Pythia-3B 高 4 分，甚至超过 Pythia-7B）。</p></li></ul><p>模型代码和预训练检查点已在 https://github.com/state-spaces/mamba 开源。</p><p>图 1：（概览。）结构化 SSM 通过更高维的隐状态 \\(h\\)（例如 \\(N=4\\)），将输入 \\(x\\) 的每个通道（例如 \\(D=5\\)）独立映射到输出 \\(y\\)。以往的 SSM 通过巧妙的替代计算路径，避免将这一庞大的有效状态（\\(DN\\)，还需乘以批大小 \\(B\\) 和序列长度 \\(L\\)）实际物化；这些路径要求具备时间不变性，即 \\((\\Delta,\\bm{A},\\bm{B},\\bm{C})\\) 参数在不同时间步保持不变。我们的选择机制重新引入了依赖"
+  },
+  {
+    "kind": "added",
+    "index": 6,
+    "value": "\\(D=5\\)",
+    "context": "均得分比 Pythia-3B 高 4 分，甚至超过 Pythia-7B）。</p></li></ul><p>模型代码和预训练检查点已在 https://github.com/state-spaces/mamba 开源。</p><p>图 1：（概览。）结构化 SSM 通过更高维的隐状态 \\(h\\)（例如 \\(N=4\\)），将输入 \\(x\\) 的每个通道（例如 \\(D=5\\)）独立映射到输出 \\(y\\)。以往的 SSM 通过巧妙的替代计算路径，避免将这一庞大的有效状态（\\(DN\\)，还需乘以批大小 \\(B\\) 和序列长度 \\(L\\)）实际物化；这些路径要求具备时间不变性，即 \\((\\Delta,\\bm{A},\\bm{B},\\bm{C})\\) 参数在不同时间步保持不变。我们的选择机制重新引入了依赖于输入的动态特性，这也需要一种经过"
+  },
+  {
+    "kind": "added",
+    "index": 7,
+    "value": "\\(y\\)",
+    "context": " 4 分，甚至超过 Pythia-7B）。</p></li></ul><p>模型代码和预训练检查点已在 https://github.com/state-spaces/mamba 开源。</p><p>图 1：（概览。）结构化 SSM 通过更高维的隐状态 \\(h\\)（例如 \\(N=4\\)），将输入 \\(x\\) 的每个通道（例如 \\(D=5\\)）独立映射到输出 \\(y\\)。以往的 SSM 通过巧妙的替代计算路径，避免将这一庞大的有效状态（\\(DN\\)，还需乘以批大小 \\(B\\) 和序列长度 \\(L\\)）实际物化；这些路径要求具备时间不变性，即 \\((\\Delta,\\bm{A},\\bm{B},\\bm{C})\\) 参数在不同时间步保持不变。我们的选择机制重新引入了依赖于输入的动态特性，这也需要一种经过精心设计、具备硬件感知能力的"
+  },
+  {
+    "kind": "missing",
+    "index": 13,
+    "translationIndex": 12,
+    "value": "\\(x(t)\\in\\mathbb{R}\\mapsto y(t)\\in\\mathbb{R}\\)",
+    "context": "lar continuous system (<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#S2.E1\">1</a>)\nthat maps a 1-dimensional function or sequence \\(x(t)\\in\\mathbb{R}\\mapsto y(t)\\in\\mathbb{R}\\) through an implicit latent state \\(h(t)\\in\\mathbb{R}^{N}\\).</p>\n<p>Concretely,\nS4 models are defined with four parameters \\((\\Delta,\\bm{A},\\bm{B},\\bm{C})\\), which define a sequenc"
+  },
+  {
+    "kind": "added",
+    "index": 13,
+    "value": "\\(x(t)\\in\\mathbb{R}\\mapsto y(t)\\in\\mathbb{R}\\)",
+    "context": "展状态仅在 GPU 内存层次结构中效率更高的层级上物化。</p><h2>2 状态空间模型</h2><p>结构化状态空间序列模型（S4）是近年来出现的一类深度学习序列模型，与 RNN、CNN 以及经典状态空间模型有广泛联系。它们受到某个特定连续系统（公式（1））的启发；该系统通过隐式隐状态 \\(h(t)\\in\\mathbb{R}^{N}\\) 对一维函数或序列 \\(x(t)\\in\\mathbb{R}\\mapsto y(t)\\in\\mathbb{R}\\) 进行映射。</p><p>具体而言，S4 模型由四个参数 \\((\\Delta,\\bm{A},\\bm{B},\\bm{C})\\) 定义，这些参数通过两个阶段定义了一个序列到序列的变换。</p><table><tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>\\"
+  },
+  {
+    "kind": "missing",
+    "index": 28,
+    "translationIndex": 27,
+    "value": "\\((\\Delta,\\bm{A},\\bm{B})\\)",
+    "context": "tyle=x\\ast\\bm{\\overline{K}}\\)</td>\n<td></td>\n<td rowspan=\"1\">(3b)</td></tr></tbody>\n</table>\n\n<section>\nDiscretization.\n\n\n<p>The first stage transforms the “continuous parameters” \\((\\Delta,\\bm{A},\\bm{B})\\) to “discrete parameters” \\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\) through fixed formulas \\(\\overline{\\bm{A}}=f_{A}(\\Delta,\\bm{A})\\) and \\(\\overline{\\bm{B}}=f_{B}(\\Delta,\\bm{A},\\b"
+  },
+  {
+    "kind": "missing",
+    "index": 29,
+    "translationIndex": 27,
+    "value": "\\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\)",
+    "context": "span=\"1\">(3b)</td></tr></tbody>\n</table>\n\n<section>\nDiscretization.\n\n\n<p>The first stage transforms the “continuous parameters” \\((\\Delta,\\bm{A},\\bm{B})\\) to “discrete parameters” \\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\) through fixed formulas \\(\\overline{\\bm{A}}=f_{A}(\\Delta,\\bm{A})\\) and \\(\\overline{\\bm{B}}=f_{B}(\\Delta,\\bm{A},\\bm{B})\\),\nwhere the pair \\((f_{A},f_{B})\\) is called a <em>discretiz"
+  },
+  {
+    "kind": "added",
+    "index": 29,
+    "value": "\\((\\Delta,\\bm{A},\\bm{B})\\)",
+    "context": "K}}\\)</td><td></td><td>（3b）</td></tr></tbody></table><p>离散化。</p><p>第一阶段通过固定公式 \\(\\overline{\\bm{A}}=f_{A}(\\Delta,\\bm{A})\\) 和 \\(\\overline{\\bm{B}}=f_{B}(\\Delta,\\bm{A},\\bm{B})\\)，将“连续参数”\\((\\Delta,\\bm{A},\\bm{B})\\) 转换为“离散参数”\\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\)；其中，二元组 \\((f_{A},f_{B})\\) 称为<em>离散化规则</em>。<br><br>可以使用多种规则，例如公式（4）中定义的零阶保持（ZOH）。</p><table><tbody><tr><td></td><td>\\[\\overline{\\"
+  },
+  {
+    "kind": "added",
+    "index": 30,
+    "value": "\\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\)",
+    "context": "></tbody></table><p>离散化。</p><p>第一阶段通过固定公式 \\(\\overline{\\bm{A}}=f_{A}(\\Delta,\\bm{A})\\) 和 \\(\\overline{\\bm{B}}=f_{B}(\\Delta,\\bm{A},\\bm{B})\\)，将“连续参数”\\((\\Delta,\\bm{A},\\bm{B})\\) 转换为“离散参数”\\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\)；其中，二元组 \\((f_{A},f_{B})\\) 称为<em>离散化规则</em>。<br><br>可以使用多种规则，例如公式（4）中定义的零阶保持（ZOH）。</p><table><tbody><tr><td></td><td>\\[\\overline{\\bm{A}}=\\exp(\\Delta\\bm{A})\\qquad\\overline{\\bm{B}}=(\\"
+  },
+  {
+    "kind": "missing",
+    "index": 41,
+    "translationIndex": 40,
+    "value": "\\(x\\)",
+    "context": "m{A}\\in\\mathbb{R}^{N\\times N},\\bm{B}\\in\\mathbb{R}^{N\\times 1},\\bm{C}\\in\\mathbb{R}^{1\\times N}\\) matrices can all be represented by \\(N\\) numbers.\nTo operate over an input sequence \\(x\\) of batch size \\(B\\) and length \\(L\\) with \\(D\\) channels,\nthe SSM is applied independently to each channel.\nNote that in this case, the total hidden state has dimension \\(DN\\) per"
+  },
+  {
+    "kind": "added",
+    "index": 43,
+    "value": "\\(x\\)",
+    "context": "结构。</p><p>在这种情况下，所有 \\(\\bm{A}\\in\\mathbb{R}^{N\\times N},\\bm{B}\\in\\mathbb{R}^{N\\times 1},\\bm{C}\\in\\mathbb{R}^{1\\times N}\\) 矩阵都可以用 \\(N\\) 个数表示。对于批大小为 \\(B\\)、长度为 \\(L\\) 且具有 \\(D\\) 个通道的输入序列 \\(x\\)，SSM 会独立应用于每个通道。请注意，在这种情况下，每个输入对应的总隐藏状态维度为 \\(DN\\)，在整个序列长度上进行计算需要 \\(O(BLDN)\\) 的时间和内存；这正是第 3.3 节所解决的基本效率瓶颈的根源。</p><h4>通用状态空间模型</h4>\n<p>我们注意到，术语<em>状态空间模型</em>的含义非常宽泛，它仅表示任何具有潜在状态的循环过"
+  },
+  {
+    "kind": "missing",
+    "index": 83,
+    "translationIndex": 82,
+    "value": "\\(h\\)",
+    "context": "rrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#bib.bibx37\">Gu et al., 2022</a>).\nHowever, this would require computing and materializing the latent state \\(h\\) with shape \\(\\mathtt{(B,L,D,N)}\\), which is much larger (by a factor of \\(N\\), the SSM state dimension) than the input \\(x\\) and output \\(y\\) of shape \\(\\mathtt{(B,L,D)}\\).\nThus t"
+  },
+  {
+    "kind": "missing",
+    "index": 85,
+    "translationIndex": 83,
+    "value": "\\(N\\)",
+    "context": "ibx37\">Gu et al., 2022</a>).\nHowever, this would require computing and materializing the latent state \\(h\\) with shape \\(\\mathtt{(B,L,D,N)}\\), which is much larger (by a factor of \\(N\\), the SSM state dimension) than the input \\(x\\) and output \\(y\\) of shape \\(\\mathtt{(B,L,D)}\\).\nThus the more efficient convolution mode was introduced which could bypass the state"
+  },
+  {
+    "kind": "added",
+    "index": 83,
+    "value": "\\(h\\)",
+    "context": "也更慢。因此，我们希望在不付出速度和内存代价的情况下，<em>最大化隐藏状态维度</em>。</p></li><li><p>请注意，循环模式比卷积模式更加灵活，因为后者（3）是通过展开前者（2）推导而来的（Gu et al., 2021；Gu et al., 2022）。然而，这需要计算并物化形状为 \\(\\mathtt{(B,L,D,N)}\\) 的潜在状态 \\(h\\)；与形状为 \\(\\mathtt{(B,L,D)}\\) 的输入 \\(x\\) 和输出 \\(y\\) 相比，该状态大得多（大 \\(N\\) 倍，其中该因子为 SSM 状态维度）。因此，人们引入了效率更高的卷积模式，它可以绕过状态计算，只需物化一个大小仅为 \\(\\mathtt{(B,L,D)}\\) 的卷积核（3a）。</p></li><li><p>以往的 LTI 状态空"
+  },
+  {
+    "kind": "added",
+    "index": 84,
+    "value": "\\(\\mathtt{(B,L,D)}\\)",
+    "context": "在不付出速度和内存代价的情况下，<em>最大化隐藏状态维度</em>。</p></li><li><p>请注意，循环模式比卷积模式更加灵活，因为后者（3）是通过展开前者（2）推导而来的（Gu et al., 2021；Gu et al., 2022）。然而，这需要计算并物化形状为 \\(\\mathtt{(B,L,D,N)}\\) 的潜在状态 \\(h\\)；与形状为 \\(\\mathtt{(B,L,D)}\\) 的输入 \\(x\\) 和输出 \\(y\\) 相比，该状态大得多（大 \\(N\\) 倍，其中该因子为 SSM 状态维度）。因此，人们引入了效率更高的卷积模式，它可以绕过状态计算，只需物化一个大小仅为 \\(\\mathtt{(B,L,D)}\\) 的卷积核（3a）。</p></li><li><p>以往的 LTI 状态空间模型利用循环—卷积对偶形式，将有效状态维度提高 \\"
+  },
+  {
+    "kind": "missing",
+    "index": 88,
+    "translationIndex": 87,
+    "value": "\\(\\mathtt{(B,L,D)}\\)",
+    "context": "izing the latent state \\(h\\) with shape \\(\\mathtt{(B,L,D,N)}\\), which is much larger (by a factor of \\(N\\), the SSM state dimension) than the input \\(x\\) and output \\(y\\) of shape \\(\\mathtt{(B,L,D)}\\).\nThus the more efficient convolution mode was introduced which could bypass the state computation and materializes a convolution kernel (<a rel=\"noopener noreferrer nofollow\" targ"
+  },
+  {
+    "kind": "added",
+    "index": 87,
+    "value": "\\(N\\)",
+    "context": "意，循环模式比卷积模式更加灵活，因为后者（3）是通过展开前者（2）推导而来的（Gu et al., 2021；Gu et al., 2022）。然而，这需要计算并物化形状为 \\(\\mathtt{(B,L,D,N)}\\) 的潜在状态 \\(h\\)；与形状为 \\(\\mathtt{(B,L,D)}\\) 的输入 \\(x\\) 和输出 \\(y\\) 相比，该状态大得多（大 \\(N\\) 倍，其中该因子为 SSM 状态维度）。因此，人们引入了效率更高的卷积模式，它可以绕过状态计算，只需物化一个大小仅为 \\(\\mathtt{(B,L,D)}\\) 的卷积核（3a）。</p></li><li><p>以往的 LTI 状态空间模型利用循环—卷积对偶形式，将有效状态维度提高 \\(N\\) 倍（\\(\\approx 10-100\\)），使其远大于传统 RNN"
+  },
+  {
+    "kind": "missing",
+    "index": 97,
+    "translationIndex": 96,
+    "value": "\\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\)",
+    "context": "se\nkernel fusion to reduce the amount of memory IOs, leading to a significant speedup\ncompared to a standard implementation.</p>\n<p>Concretely, instead of preparing the scan input\n\\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\) of size \\(\\mathtt{(B,L,D,N)}\\) in GPU HBM\n(high-bandwidth memory),\nwe load the SSM parameters \\((\\Delta,\\bm{A},\\bm{B},\\bm{C})\\) directly from slow HBM to fast SRAM,\nperform the di"
+  },
+  {
+    "kind": "added",
+    "index": 97,
+    "value": "\\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\)",
+    "context": "限制（Williams et al., 2009；Ivanov et al., 2021；Dao et al., 2022）。我们的扫描操作也属于此类；我们使用核融合来减少内存 I/O 量，与标准实现相比，这带来了显著的加速。</p><p>具体来说，我们不在 GPU HBM（高带宽内存）中准备大小为 \\(\\mathtt{(B,L,D,N)}\\) 的扫描输入 \\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\)，而是将 SSM 参数 \\((\\Delta,\\bm{A},\\bm{B},\\bm{C})\\) 直接从较慢的 HBM 加载到快速 SRAM，在 SRAM 中执行离散化和循环计算，随后将大小为 \\((\\mathtt{B,L,D})\\) 的最终输出写回 HBM。</p><p>为避免顺序循环，我们观察到，尽管该循环并非线性的，它仍然可以使用工作高效的并行扫描算法进行并"
+  },
+  {
+    "kind": "missing",
+    "index": 142,
+    "translationIndex": 141,
+    "value": "\\(\\Delta\\)",
+    "context": "section>\nInterpretation of \\(\\bm{A}\\).\n\n<p>We remark that while the \\(\\bm{A}\\) parameter could also be selective, it ultimately affects the model only through its interaction with \\(\\Delta\\) via \\(\\overline{\\bm{A}}=\\exp(\\Delta\\bm{A})\\) (the discretization&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#S2.E4\">4</a>"
+  },
+  {
+    "kind": "added",
+    "index": 143,
+    "value": "\\(\\Delta\\)",
+    "context": "，而较小的 \\(\\Delta\\to 0\\) 则表示一个会被忽略的瞬时输入。</p><p>\\(\\bm{A}\\) 的解释。</p><p>我们指出，尽管 \\(\\bm{A}\\) 参数也可以具有选择性，但它最终只会通过 \\(\\overline{\\bm{A}}=\\exp(\\Delta\\bm{A})\\)（离散化公式（4））与 \\(\\Delta\\) 的交互来影响模型。因此，\\(\\Delta\\) 的选择性足以确保 \\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\) 的选择性，并且是性能提升的主要来源。我们推测，除 \\(\\Delta\\) 之外（或将其替换），再使 \\(\\bm{A}\\) 具有选择性，会获得相近的性能；为简化起见，我们没有采用这一做法。</p><p>\\(\\bm{B}\\) 和 \\(\\bm{C}\\) 的解释。<"
+  },
+  {
+    "kind": "missing",
+    "index": 146,
+    "translationIndex": 145,
+    "value": "\\(\\bm{A}\\)",
+    "context": ">)).\nThus selectivity in \\(\\Delta\\) is enough to ensure selectivity in \\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\), and is the main source of improvement.\nWe hypothesize that making \\(\\bm{A}\\) selective in addition to (or instead of) \\(\\Delta\\) would have similar performance,\nand leave it out for simplicity.</p>\n</section>\n<section>\nInterpretation of \\(\\bm{B}\\) and \\(\\b"
+  },
+  {
+    "kind": "added",
+    "index": 146,
+    "value": "\\(\\bm{A}\\)",
+    "context": "rline{\\bm{A}}=\\exp(\\Delta\\bm{A})\\)（离散化公式（4））与 \\(\\Delta\\) 的交互来影响模型。因此，\\(\\Delta\\) 的选择性足以确保 \\((\\overline{\\bm{A}},\\overline{\\bm{B}})\\) 的选择性，并且是性能提升的主要来源。我们推测，除 \\(\\Delta\\) 之外（或将其替换），再使 \\(\\bm{A}\\) 具有选择性，会获得相近的性能；为简化起见，我们没有采用这一做法。</p><p>\\(\\bm{B}\\) 和 \\(\\bm{C}\\) 的解释。</p>\n<p>如第 3.1 节所述，选择性最重要的性质是滤除无关信息，从而将序列模型的上下文压缩为高效的状态。在 SSM 中，通过修改 \\(\\bm{B}\\) 和 \\(\\bm{C}\\) 使其具有选择性，可以更细粒度地控制是否"
+  },
+  {
+    "kind": "missing",
+    "index": 156,
+    "translationIndex": 155,
+    "value": "\\(n\\)",
+    "context": " based on the HIPPO theory&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#bib.bibx36\">Gu et al., 2020</a>).\nThese define the \\(n\\)-th element of \\(\\bm{A}\\) as \\(-1/2+ni\\)\nand \\(-(n+1)\\) respectively.\nHowever, we expect many initializations to work fine, particularly in the large-data and real-valued SSM regim"
+  },
+  {
+    "kind": "added",
+    "index": 156,
+    "value": "\\(n\\)",
+    "context": "ng></p><p>大多数先前的 SSM 还建议采用特殊的初始化方式，尤其是在复数值情形下；这种方式在低数据量等若干设置中可能有所帮助。对于复数情形，我们默认采用 S4D-Lin；对于实数情形，则采用 S4D-Real（Gu et al., 2022a），二者均基于 HIPPO 理论（Gu et al., 2020）。它们分别将 \\(\\bm{A}\\) 的第 \\(n\\) 个元素定义为 \\(-1/2+ni\\) 和 \\(-(n+1)\\)。不过，我们预计许多初始化方式都能良好工作，尤其是在大数据量和实数值 SSM 的设置下；第 4.6 节考察了其中一些消融实验。</p><p><strong>\\(\\Delta\\) 的参数化。</strong></p><p>我们将对 \\(\\Delta\\) 的选择性调整定义为 \\(s_{\\Delta}"
+  },
+  {
+    "kind": "missing",
+    "index": 298,
+    "translationIndex": 297,
+    "value": "\\(&lt;100K\\)",
+    "context": "noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#bib.bibx24\">Ding et al., 2023</a>), which claimed to scale to 1B length but only evaluated on length \\(&lt;100K\\) for actual tasks.</p></li>\n<li>• \n<p>Hyena and HyenaDNA&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#bib.bibx84\">Poli et a"
+  },
+  {
+    "kind": "missing",
+    "index": 319,
+    "translationIndex": 317,
+    "value": "\\(\\overline{\\bm{A}},\\overline{\\bm{B}}\\)",
+    "context": "ent the scan algorithm in <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#S3.SS2\">Section&#160;3.2</a>\nis to prepare the scan input \\(\\overline{\\bm{A}},\\overline{\\bm{B}}\\) of size \\((B,L,D,N)\\) in GPU HBM\n(high-bandwidth memory, commonly referred to as GPU memory), call a\nparallel associative scan implementation to write the scan output of size\n\\((B"
+  },
+  {
+    "kind": "added",
+    "index": 318,
+    "value": "\\(\\overline{\\bm{A}},\\overline{\\bm{B}}\\)",
+    "context": "l., 2009；Ivanov et al., 2021；Dao et al., 2022）。我们的扫描操作也是如此，因此我们使用内核融合来减少内存 I/O 量，相比标准实现获得了显著加速。</p><p>实现第 3.2 节所述扫描算法的标准方式是：先在 GPU HBM（高带宽内存，通常称为 GPU 内存）中准备大小为 \\((B,L,D,N)\\) 的扫描输入 \\(\\overline{\\bm{A}},\\overline{\\bm{B}}\\)，调用并行结合扫描实现，将大小为 \\((B,L,D,N)\\) 的扫描输出写入 GPU HBM，然后将该扫描输出与 \\(\\bm{C}\\) 相乘，产生大小为 \\((B,L,D)\\) 的输出。然而，这需要进行数量级为 \\(O(BLDN)\\) 的内存读写。我们可以改为将离散化步骤、扫描以及与 \\(\\bm{C}\\) 的乘法融合到一个内核中：</p><ol><li><p"
+  },
+  {
+    "kind": "missing",
+    "index": 328,
+    "translationIndex": 326,
+    "value": "\\(\\overline{\\bm{A}},\\overline{\\bm{B}}\\)",
+    "context": "one kernel:</p>\n<ol>\n<li>1. \n<p>We read in \\(O(BLD+DN)\\) bytes of memory (\\(\\Delta,\\bm{A},\\bm{B},\\bm{C}\\)) from slow\nHBM to fast SRAM.</p></li>\n<li>2. \n<p>We discretize to produce \\(\\overline{\\bm{A}},\\overline{\\bm{B}}\\) of size \\((B,L,D,N)\\) in SRAM.</p></li>\n<li>3. \n<p>We perform a parallel associative scan, yielding intermediate states of\nsize \\((B,L,D,N)\\) in SRAM.</p></li>\n<li>4. \n<p>We multi"
+  },
+  {
+    "kind": "added",
+    "index": 327,
+    "value": "\\(\\overline{\\bm{A}},\\overline{\\bm{B}}\\)",
+    "context": "扫描以及与 \\(\\bm{C}\\) 的乘法融合到一个内核中：</p><ol><li><p>1. 我们从较慢的 HBM 向快速 SRAM 读入 \\(O(BLD+DN)\\) 字节的数据（\\(\\Delta,\\bm{A},\\bm{B},\\bm{C}\\)）。</p></li><li><p>2. 我们执行离散化，在 SRAM 中产生大小为 \\((B,L,D,N)\\) 的 \\(\\overline{\\bm{A}},\\overline{\\bm{B}}\\)。</p></li><li><p>3. 我们执行并行结合扫描，在 SRAM 中得到大小为 \\((B,L,D,N)\\) 的中间状态。</p></li><li><p>4. 我们与 \\(\\bm{C}\\) 相乘并求和，产生大小为 \\((B,L,D)\\) 的输出，并将其写入 HBM。</p></li></ol><p>通过这种方式，我们将 I/O 减少了 \\(O(N)\\"
+  },
+  {
+    "kind": "missing",
+    "index": 408,
+    "translationIndex": 406,
+    "value": "\\(2^{23}\\)",
+    "context": " batch and at length \\(2^{10}\\) there are \\(16384\\) segments per batch).\nThis is a large batch size relative to the model size by usual LM standards, but\nnote that a batch size of \\(2^{23}\\) is the minimum possible on a machine with 8 GPUs and sequence length of \\(2^{2}0\\),\nand that HyenaDNA used much larger batches of \\(2^{28}\\).</p>\n<p>The learning rate used was \\(0"
+  },
+  {
+    "kind": "added",
+    "index": 407,
+    "value": "\\(2^{23}\\)",
+    "context": "}\\approx 16M\\) 个 token 的批次大小（例如，长度为 \\(2^{20}\\) 时，每个批次包含 \\(16\\) 个片段；长度为 \\(2^{10}\\) 时，每个批次包含 \\(16384\\) 个片段）。按照通常的语言模型标准，相对于模型规模而言，这是一个很大的批次大小；但请注意，在配有 8 块 GPU 且序列长度为 \\(2^{2}0\\) 的机器上，\\(2^{23}\\) 是可采用的最小批次大小，而且 HyenaDNA 使用了大得多的 \\(2^{28}\\) 批次。</p><p>Mamba 使用的学习率为 \\(0.008\\)，HyenaDNA 使用的学习率为 0.001；我们最初尝试对 HyenaDNA 使用与上一节相同的学习率 \\(0.002\\)，但发现它在最长上下文长度下不稳定。</p><p>序列长度预热。</p><p>遵"
+  },
+  {
+    "kind": "missing",
+    "index": 415,
+    "translationIndex": 413,
+    "value": "\\(4\\times\\)",
+    "context": "curated, at the longest sequence lengths more steps and tokens are spent proportionally.\nIn particular, each stage up to length \\(2^{17}\\) processes the same number of tokens,\nbut \\(4\\times\\) as many tokens are processed at length \\(2^{18}\\), \\(8\\times\\) as many at length \\(2^{19}\\), and \\(16\\times\\) as many at length \\(2^{20}\\).)</p>\n<p>Unlike HyenaDNA, we always cont"
+  },
+  {
+    "kind": "missing",
+    "index": 417,
+    "translationIndex": 414,
+    "value": "\\(8\\times\\)",
+    "context": "are spent proportionally.\nIn particular, each stage up to length \\(2^{17}\\) processes the same number of tokens,\nbut \\(4\\times\\) as many tokens are processed at length \\(2^{18}\\), \\(8\\times\\) as many at length \\(2^{19}\\), and \\(16\\times\\) as many at length \\(2^{20}\\).)</p>\n<p>Unlike HyenaDNA, we always control for the number of tokens per gradient update,\nso the batch "
+  },
+  {
+    "kind": "added",
+    "index": 414,
+    "value": "\\(4\\times\\)",
+    "context": "简单的调度方案：从 \\(2^{10}=1024\\) 开始，在每个以 2 的幂递增的序列长度上训练 2 个 epoch。（请注意，由于数据的整理方式，在最长的序列长度下，所花费的步数和处理的 token 数按比例更多。具体而言，直至长度 \\(2^{17}\\) 的每个阶段都处理相同数量的 token，但在长度 \\(2^{18}\\) 下处理的 token 数是其 \\(4\\times\\) 倍，在长度 \\(2^{19}\\) 下是其 \\(8\\times\\) 倍，在长度 \\(2^{20}\\) 下是其 \\(16\\times\\) 倍。）</p><p>与 HyenaDNA 不同，我们始终控制每次梯度更新所处理的 token 数量，因此随着每个阶段的序列长度加倍，批次大小依次减半。</p><h4>E.3.4 物种（大型类人猿）分类</h4>\n<p>模型是"
+  },
+  {
+    "kind": "missing",
+    "index": 419,
+    "translationIndex": 416,
+    "value": "\\(16\\times\\)",
+    "context": "stage up to length \\(2^{17}\\) processes the same number of tokens,\nbut \\(4\\times\\) as many tokens are processed at length \\(2^{18}\\), \\(8\\times\\) as many at length \\(2^{19}\\), and \\(16\\times\\) as many at length \\(2^{20}\\).)</p>\n<p>Unlike HyenaDNA, we always control for the number of tokens per gradient update,\nso the batch size is successively halved as the sequence len"
+  },
+  {
+    "kind": "added",
+    "index": 416,
+    "value": "\\(8\\times\\)",
+    "context": " 2 的幂递增的序列长度上训练 2 个 epoch。（请注意，由于数据的整理方式，在最长的序列长度下，所花费的步数和处理的 token 数按比例更多。具体而言，直至长度 \\(2^{17}\\) 的每个阶段都处理相同数量的 token，但在长度 \\(2^{18}\\) 下处理的 token 数是其 \\(4\\times\\) 倍，在长度 \\(2^{19}\\) 下是其 \\(8\\times\\) 倍，在长度 \\(2^{20}\\) 下是其 \\(16\\times\\) 倍。）</p><p>与 HyenaDNA 不同，我们始终控制每次梯度更新所处理的 token 数量，因此随着每个阶段的序列长度加倍，批次大小依次减半。</p><h4>E.3.4 物种（大型类人猿）分类</h4>\n<p>模型是因果模型，因此模型输出中仅使用最后一个元素（沿序列长度方向）作为分"
+  },
+  {
+    "kind": "added",
+    "index": 418,
+    "value": "\\(16\\times\\)",
+    "context": "数据的整理方式，在最长的序列长度下，所花费的步数和处理的 token 数按比例更多。具体而言，直至长度 \\(2^{17}\\) 的每个阶段都处理相同数量的 token，但在长度 \\(2^{18}\\) 下处理的 token 数是其 \\(4\\times\\) 倍，在长度 \\(2^{19}\\) 下是其 \\(8\\times\\) 倍，在长度 \\(2^{20}\\) 下是其 \\(16\\times\\) 倍。）</p><p>与 HyenaDNA 不同，我们始终控制每次梯度更新所处理的 token 数量，因此随着每个阶段的序列长度加倍，批次大小依次减半。</p><h4>E.3.4 物种（大型类人猿）分类</h4>\n<p>模型是因果模型，因此模型输出中仅使用最后一个元素（沿序列长度方向）作为分类头的输入。请注意，我们对每个梯度步骤中损失函数所包含的元素总数进行"
+  },
+  {
+    "kind": "missing",
+    "index": 431,
+    "translationIndex": 429,
+    "value": "\\(\\{1e-5,2e-5,4e-5,1e-4,2e-4\\}\\)",
+    "context": " all Hyena models is \\(\\mathtt{4e-5}\\),\nwhile the learning rate for all Mamba models is \\(\\mathtt{1e-4}\\).\nThese were found by performing learning rate sweeps for each model among \\(\\{1e-5,2e-5,4e-5,1e-4,2e-4\\}\\) for the smaller sequence lengths \\((2^{10},2^{12},2^{14},2^{16})\\),\nand these values were consistently found to be the best for each model.\nAn abridged learning rate sweep was don"
+  },
+  {
+    "kind": "added",
+    "index": 430,
+    "value": "\\(\\{1e-5,2e-5,4e-5,1e-4,2e-4\\}\\)",
+    "context": "\\) 个 epoch 的序列长度预热，然后以其最大序列长度再训练 \\(4\\) 个 epoch。</p><p>所有 Hyena 模型的学习率均为 \\(\\mathtt{4e-5}\\)，而所有 Mamba 模型的学习率均为 \\(\\mathtt{1e-4}\\)。这些学习率是通过针对较短序列长度 \\((2^{10},2^{12},2^{14},2^{16})\\)，在 \\(\\{1e-5,2e-5,4e-5,1e-4,2e-4\\}\\) 范围内分别对每种模型进行学习率扫描确定的；结果始终表明这些值对相应模型最优。我们还在长度 \\(2^{18}\\) 下进行了简化的学习率扫描，其结果与上述取值一致；并在长度 \\(2^{20}\\) 下进行了一次运行（如上所述，这些实验的计算成本与序列长度成正比）。学习率采用带预热的余弦衰减调度：先经过 5 个 epoch 的线性预热，达到最大学习率，再经过 5 "
+  },
+  {
+    "kind": "missing",
+    "index": 464,
+    "translationIndex": 462,
+    "value": "\\(0.001\\)",
+    "context": "rger models (\\(8\\) layers and \\(D=64\\) for 6M params, the SaShiMi default),\nshorter sequences (\\(2^{11}=2048\\) to \\(2^{18}=262144\\) instead of \\(2^{13}\\) to \\(2^{20}\\)), lower LR (\\(0.001\\) from \\(0.002\\)),\nand shorter training cycles (100K instead of 200K steps).</p>\n<p><a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#A"
+  },
+  {
+    "kind": "added",
+    "index": 463,
+    "value": "\\(0.001\\)",
+    "context": "究了长音频波形预训练中的 SSM 参数化。该设置经过了少量修改：使用更大的模型（\\(8\\) 层，\\(D=64\\) 对应 600 万参数，即 SaShiMi 的默认设置）、更短的序列（从 \\(2^{11}=2048\\) 到 \\(2^{18}=262144\\)，而非从 \\(2^{13}\\) 到 \\(2^{20}\\)）、更低的学习率（从 \\(0.002\\) 降至 \\(0.001\\)），以及更短的训练周期（10 万步而非 20 万步）。</p><p>图 18 表明，从 S4 \\(\\to\\) S6 的改变（即选择机制）并非总能带来收益。事实上，在长音频波形上，它会显著损害性能；这可能很直观，因为音频是均匀采样且非常平滑的，因此能受益于连续的线性时不变（LTI）方法。消融掉选择机制后，请注意，所得模型就是 Mamba 块内部的 S4 层。为"
+  },
+  {
+    "kind": "missing",
+    "index": 471,
+    "translationIndex": 469,
+    "value": "\\(200000\\)",
+    "context": " total steps</p></li>\n<li>• \n<p>AdamW optimizer with \\(\\beta=(0.9,0.95)\\)</p></li>\n<li>• \n<p>Gradient clip value \\(0.1\\)</p></li>\n</ul>\n<p>We used a learning rate of \\(0.002\\) and \\(200000\\) training steps at a batch size of \\(16\\).</p>\n\n<p>The large Mamba model in <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2312.00752v2#S4.F11\">"
+  },
+  {
+    "kind": "added",
+    "index": 470,
+    "value": "\\(200000\\)",
+    "context": "重衰减 \\(0.1\\)</p></li><li><p>在总训练步数的前 10% 进行学习率预热</p></li><li><p>使用 \\(\\beta=(0.9,0.95)\\) 的 AdamW 优化器</p></li><li><p>梯度裁剪值 \\(0.1\\)</p></li></ul><p>我们使用的学习率为 \\(0.002\\)，批大小为 \\(16\\)，共训练 \\(200000\\) 步。</p><p>图 11 中的大型 Mamba 模型在每个阶段包含 15 层，其外层维度为 \\(D=96\\)，池化因子为 \\(4\\)。需要指出的是，该数据集规模较小（训练历经 100 个 epoch）；对于这个大型模型，BPB 或 NLL 出现了显著过拟合。然而，生成样本的自动评估指标在整个训练过程中持续改善。</p><p>图 11 的架构消融实验中的所"
+  },
+  {
+    "kind": "missing",
+    "index": 483,
+    "translationIndex": 481,
+    "value": "\\(O(L\\log(L))\\)",
+    "context": ", which separately performs FFTs on the inputs and the filters, multiply them in frequency domain, then performs an inverse FFT to obtain the result. The theoretical complexity is \\(O(L\\log(L))\\) for sequence length \\(L\\).</p>\n<p>For attention, we compare against the fastest implementation that we are aware of (FlashAttention-2&#160;(<a rel=\"noopener noreferrer nofollow\" t"
+  },
+  {
+    "kind": "added",
+    "index": 482,
+    "value": "\\(O(L\\log(L))\\)",
+    "context": "{A}},\\overline{\\bm{B}},\\bm{C}\\)。</p><p>我们的扫描实现融合了离散化步骤与并行扫描，从而避免了在 HBM 中具体存储所有大型参数的成本。</p><p>对于卷积，我们使用 PyTorch 中的标准实现：分别对输入和滤波器执行 FFT，在频域中将二者相乘，然后执行逆 FFT 得到结果。对于序列长度 \\(L\\)，其理论复杂度为 \\(O(L\\log(L))\\)。</p>\n<p>对于注意力机制，我们采用了据我们所知速度最快的实现（FlashAttention-2（Dao，2024））作为比较基线，并使用因果掩码。请注意，使用因果掩码的 FlashAttention-2 比不使用因果掩码时快约 1.7\\(\\times\\)，因为大约只需计算一半的注意力条目。</p><p>我们采用大小为 1 的批次，并将序列长度从 \\("
+  }
+]

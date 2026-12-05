@@ -1,0 +1,34 @@
+846                                       CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+enabling input transitions from inactive to active (from “false” to “true”), just like a count-up
+(CTU) instruction increments its accumulator value with each new false-to-true transition of the
+input. Here we see another important difference between the Allen-Bradley SQO instruction and
+the Koyo drum instruction: the Allen-Bradley instruction is fundamentally event-driven, and does
+not proceed on its own like the Koyo drum instruction is able to when configured for a time base.
+    Sequencer instructions in Allen-Bradley PLCs use a notation called indexed addressing to specify
+the locations in memory for the set of 16-bit words it will read. In the example shown above, we see
+the “File” parameter specified as #B3:0. The “#” symbol tells the instruction that this is a starting
+location in memory for the first 16-bit word, when the instruction’s position value is zero. As the
+position value increments, the SQO instruction reads 16-bit words from successive addresses in the
+PLC’s memory. If B3:0 is the word referenced at position 0, then B3:1 will be the memory address
+read at position 1, B3:2 will be the memory address read at position 2, etc. Thus, the “position”
+value causes the SQO instruction to “point” or “index” to successive memory locations.
+
+    The bits read from each indexed word in the sequence are compared against a static mask30
+specifying which bits in the indexed word are relevant. At each position, only these bits are written
+to the destination address.
+    As with most other Allen-Bradley instructions, the sequencer requires the human programmer to
+declare a special area in memory reserved for the instruction’s internal use. The “R6” file exists just
+for this purpose, each element in that file holding bit and integer values associated with a sequencer
+instruction (e.g. the “enable” and “done” bits, the array length, the current position, etc.).
+
+
+
+
+  30 In this particular example, the mask value is FFFF hexadecimal, which means all 1’s in a 16-bit field. This mask
+
+value tells the sequencer instruction to regard all bits of each B3 word that is read. To contrast, if the mask were set
+to a value of 000F hexadecimal instead, the sequencer would only pay attention to the four least-significant bits of
+each B3 word that is read, while ignoring the 12 more-significant bits of each 16-bit word. The mask allows the SQO
+instruction to only write to selected bits of the destination word, rather than always writing all 16 bits of the indexed
+word to the destination word.

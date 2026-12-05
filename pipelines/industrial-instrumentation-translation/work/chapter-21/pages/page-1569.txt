@@ -1,0 +1,23 @@
+1542                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+and temperatures for standardized thermocouple types. While it is possible to mathematically model
+a thermocouple junction’s voltage in the same way we may model an RTD’s resistance, the functions
+for thermocouples are less linear than for RTDs, and so tables are greatly preferred for practical use.
+
+    To illustrate, suppose we connected a voltmeter to a type K thermocouple and measured 14.30
+millivolts. A thermometer situated near the thermocouple wire / voltmeter junction point shows
+an ambient temperature of 73 degrees Fahrenheit. Referencing a table of voltages for type K
+thermocouples (in this case, the NIST “ITS-90” reference standard), we see that a type K junction at
+73 degrees Fahrenheit corresponds to 0.910 millivolts. Adding this figure to our meter measurement
+of 14.30 millivolts, we arrive at a sum of 15.21 millivolts for the measurement (“hot”) junction.
+Going back to the same table of values, we see 15.21 millivolts falls between 701 and 702 degrees
+Fahrenheit. Linearly interpolating between the table values (15.203 mV at 701 o F and 15.226 mV at
+702 o F), we may more precisely determine the measurement junction to be 701.3 degrees Fahrenheit.
+
+
+    The process of manually taking voltage measurements, referencing a table of millivoltage values,
+performing addition, then re-referencing the same table is rather tedious. Compensation for the
+reference junction’s inevitable presence in the thermocouple circuit is something we must do, but
+it is not something that must always be done by a human being. The next subsection discusses
+ways to automatically compensate for the effect of the reference junction, which is the only practical
+alternative for continuous thermocouple-based temperature instruments.

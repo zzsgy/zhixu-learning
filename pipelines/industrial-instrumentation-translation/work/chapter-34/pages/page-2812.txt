@@ -1,0 +1,47 @@
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                     2785
+
+   The only variable unmarked and unlinked now is V , which is the voltage sensed by the computer’s
+analog input module. This is now the one independent variable which will tell us the position of the
+valve stem (x).
+
+   Each arrow linking formulae together shows us where one formula will be substituted for a variable
+in another formula. The only thing we must do now prior to this substitution is algebraically
+manipulate each formula to solve for the one circled variable within it. I will skip these algebraic
+steps for brevity, and simply re-write the three formulae in manipulated form:
+
+
+                                    Power supply
+                                      voltage
+
+
+
+
+             Rpot                         Vsource 2200               What we are trying to find
+      x=                       Rtotal =
+           10000                               V                     What we already know
+
+
+                                Rpot = Rtotal - 2200
+
+    The logic chain of dependency linking these three formulae together is now crystal-clear: we
+begin with a measured voltage drop value of V to give us the value of Rtotal , which then plugs
+into the total resistance formula to give us the potentiometer’s value Rpot , which then plugs into
+the potentiometer formula to give us valve stem position (x) as a per unit value. The algebraic
+substitutions are shown here:
+                                                    pot  R
+   Substituting Rtotal − 2200 for Rpot in the x = 10000 formula:
+                                                   Rtotal − 2200
+                                           x=
+                                                       10000
+
+   Substituting Vsource
+                     V
+                        2200
+                             for Rtotal in the x = Rtotal −2200
+                                                      10000     formula:
+                                               Vsource 2200
+                                                    V       − 2200
+                                          x=
+                                            10000
+    This final formula can now be programmed into the computer, telling the computer how to
+calculate x as a function of V .

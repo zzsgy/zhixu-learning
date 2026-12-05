@@ -1,0 +1,56 @@
+30.1. PROCESS CHARACTERISTICS                                                                                 2451
+
+30.1.8      Hysteresis
+A detrimental effect to feedback control is a characteristic known as hysteresis: a lack of
+responsiveness to a change in direction. Although hysteresis typically resides with instruments rather
+than the physical process they connect to, it is most easily detected by a simple open-loop (“step-
+change”) test with the controller in manual mode just like all the important process characteristics
+(self-regulating versus integrating, steady-state gain, lag time, dead time, etc.).
+    The most common source of hysteresis is found in pneumatically-actuated control valves
+possessing excess stem friction. The “jerky” motion of such a valve to smooth increases or decreases
+in signal is sometimes referred to as stiction. Similarly, a pneumatically-actuated control valve with
+excess friction will be unresponsive to small reversals in signal direction. To illustrate, this means
+the control valve’s stem position will not be the same at a rising signal value of 50% (typically 12
+mA, or 9 PSI) as it will be at a falling signal value of 50%.
+    Control valve stiction may be quite severe in valves with poor maintenance histories, and/or
+lacking positioners to correct for deviations between controller signal value and actual stem position.
+I have personally encountered control valves with hysteresis values in excess of 10%23 , and have heard
+of even more severe cases.
+    Detecting hysteresis in a control loop is as simple as performing “up-and-down” tests of the
+controller output signal in manual mode. The following trend shows how hysteresis might appear
+in a self-regulating process such as liquid flow control:
+
+                 100
+                  95
+                  90
+                                                          PV should
+                  85
+                                                        have changed!
+                  80
+                  75                 PV
+                  70
+                  65
+                  60
+                  55
+             %    50
+                  45
+                  40
+                  35
+                  30
+                  25
+                  20                Output                         Control valve
+                 15                                                 hysteresis
+                 10
+                  5
+                  0
+
+                                                      Time
+   Note how the PV responds to large up-and-down output step-changes, but stops responding as
+soon as the magnitude of these open-loop step-changes falls below a threshold equal to the control
+valve’s hysteresis.
+
+
+
+ 23 A 10% hysteresis value means that the signal must be changed by 10% following a reversal of direction before any
+
+movement is seen from the valve stem.

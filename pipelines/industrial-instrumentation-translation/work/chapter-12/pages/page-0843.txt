@@ -1,0 +1,53 @@
+816                                       CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    In order for the PLC program to work properly with this new switch wiring, the virtual contact
+for IN switch Stop must be changed from a normally-closed (NC) to a normally-open (NO):
+
+
+                   IN_switch_Start     IN_switch_Stop                             OUT_contactor
+
+
+
+
+                   OUT_contactor
+                                          This virtual contact maintained in
+                                          its "closed" state because the real
+                                          switch contacts are closed and the
+                                          real input channel is energized with
+                                          no one pushing the "Stop" button
+
+    As before, the IN switch Stop virtual contact is in the “closed” state when no one presses the
+“Stop” switch, enabling the motor to start any time the “Start” switch is pressed. Similarly, the
+IN switch Stop virtual contact will open any time someone presses the “Stop” switch, thus stopping
+virtual “power” from flowing to the OUT contactor coil.
+    Although this is a very common way to build PLC-controlled motor start/stop systems – with
+an NC pushbutton switch and an NO “Stop” virtual contact – students new to PLC programming
+often find this logical reversal confusing22 . Perhaps the most common reason for this confusion
+is a mis-understanding of the “normal” concept for switch contacts, be they real or virtual. The
+IN switch Stop virtual contact is programmed to be normally-open (NO), but yet it is typically
+found in the closed state. Recall that the “normal” status of any switch is its status while in a resting
+condition of no stimulation, not necessarily its status while the process is in a “normal” operating
+mode. The “normally-open” virtual contact IN switch Stop is typically found in the closed state
+because its corresponding input channel is typically found energized, owing to the normally-closed
+pushbutton switch contact, which passes real electrical power to the input channel while no one
+presses the switch. Just because a switch is configured as normally-open does not necessarily mean
+it will be typically found in the open state! The status of any switch contact, whether real or virtual,
+is a function of its configuration (NO versus NC) and the stimulus applied to it.
+
+    Another concern surrounding real-world wiring problems is what this system will do if the motor
+contactor coil circuit opens for any reason. An open circuit may develop as a result of a wire falling
+off a screw terminal, or it may occur because the thermal overload contact tripped open due to an
+over-temperature event. The problem with our motor start/stop system as designed is that it is
+not “aware” of the contactor’s real status. In other words, the PLC “thinks” the contactor will be
+  22 In an effort to alleviate this confusion, the Allen-Bradley corporation (Rockwell) uses the terms examine if closed
+
+(XIC) and examine if open (XIO) to describe “normally open” and “normally closed” virtual contacts, respectively,
+in their Ladder Diagram programming. The idea here is that a virtual contact drawn as a normally-open symbol
+will be “examined” (declared “true”) by the PLC’s processor if its corresponding input channel is energized (powered
+by a real-life contact in the closed state). Conversely, a virtual contact drawn as a normally-closed symbol (with
+a slash mark through the middle) will be “examined” by the PLC’s processor if its corresponding input channel is
+de-energized (if the real-life contact sending power to that terminal is in the open state). In my experience, I have
+found this nomenclature to be even more confusing to students than simply calling these virtual contacts “normally
+open” and “normally closed” like other PLC manufacturers do. The foundational concept for students to grasp here
+is that the virtual contact is not a direct representation of the real-life electrical switch contact – rather, it is a
+read instruction for the bit set by power coming from the real-life electrical switch contact.

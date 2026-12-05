@@ -1,0 +1,45 @@
+1558                        CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+21.4.9     Side-effects of reference junction compensation
+Reference junction compensation is a necessary part of any precision thermocouple circuit, due to
+the inescapable fact of the reference junction’s existence. When you form a complete circuit of
+dissimilar metals, you will form both a measurement junction and a reference junction, with those
+two junctions’ polarities opposed to one another. This is why reference junction compensation –
+whether it takes the form of a hardware circuit or an algorithm in software – must exist within every
+precision thermocouple instrument.
+    The presence of reference junction compensation in every precision thermocouple instrument
+results in an interesting phenomenon: if you directly short-circuit the thermocouple input terminals
+of such an instrument, it will always register ambient temperature, regardless of the thermocouple
+type the instrument is built or configured for. This behavior may be illustrated by example, first
+showing a normal operating temperature measurement system and then with that same system
+short-circuited. Here we see a temperature indicator receiving a 4-20 mA current signal from a
+temperature transmitter, which is receiving a millivoltage signal from a type “K” thermocouple
+sensing a process temperature of 780 degrees Fahrenheit:
+
+
+                                                                  4-20 mA cable
+                                                    Transmitter                     Indicator
+                                                           Z S
+
+
+                                   Extension wire
+         Head
+
+
+                  Yel    Red
+                                               Ambient temp. = 68 oF
+    Type K
+ thermocouple
+(Yellow + Red
+    wires)
+
+
+
+
+                   780 oF
+
+     The transmitter’s internal reference junction compensation feature compensates for the ambient
+temperature of 68 degrees Fahrenheit. If the ambient temperature rises or falls, the compensation
+will automatically adjust for the change in reference junction potential, such that the output will
+still register the process (measurement junction) temperature of 780 degrees F. This is what the
+reference junction compensation is designed to do.

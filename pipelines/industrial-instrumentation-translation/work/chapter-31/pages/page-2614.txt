@@ -1,0 +1,42 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                      2587
+
+    A better solution to the dilemma would be to have the pump merely slow down as the well water
+level approaches a low-level condition. This way at least the pump could be kept running (and some
+amount of pressure maintained), decreasing demand on the well while maintaining curtailed service
+to customers and still protecting the pump from dry-running. This would be termed a soft override
+system.
+    We may create just such a control strategy by replacing the well water level switch with a level
+transmitter, connecting the level transmitter to a level controller, and using a low-select relay or
+function block to select the lowest-valued output between the pressure and level controllers. The
+level controller’s setpoint will be set at some low level above the acceptable limit for continuous
+pump operation:
+
+
+                                                     Discharge                 Pressurized water
+                             Suction                                             to customer
+
+                                                                        PT
+                   LT
+
+
+                                       Motor
+
+                                               <
+  Well
+                                        PY                              PC
+
+
+
+
+                                        LC             SP
+                                                   (set to some value
+                                                   safe for the pump)
+
+
+    If ever the well’s water level goes below this setpoint, the level controller will command the pump
+to slow down, even if the pressure controller is calling for a higher speed. The level controller will
+have overridden the pressure controller, prioritizing pump longevity over customer demand.
+    Bear in mind that the concept of a low-level switch completely shutting off the pump is not
+an entirely bad idea. In fact, it might be prudent to integrate such a “hard” shutdown control in
+the override control system, just in case something goes wrong with the level controller (e.g. an
+improperly adjusted setpoint or poor tuning) or the low-select function.

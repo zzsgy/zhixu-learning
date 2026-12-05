@@ -1,0 +1,2079 @@
+=== SOURCE_PDF_PAGE 2296 ===
+Chapter 29
+
+
+
+Closed-loop control
+
+
+
+Instrumentation is the science of automated measurement and control. Applications of this science
+
+abound in modern research, industry, and everyday living. From automobile engine control systems
+
+to home thermostats to aircraft autopilots to the manufacture of pharmaceutical drugs, automation
+
+surrounds us. This chapter explains some of the fundamental principles of automatic process control.
+
+
+
+
+
+
+
+
+
+                                               2269
+
+=== SOURCE_PDF_PAGE 2297 ===
+2270                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.1      Basic feedback control principles
+
+Before we begin our discussion on process control, we must define a few key terms. First, we have
+
+what is known as the process: the physical system we wish to monitor and control. For the sake of
+
+illustration, consider a heat exchanger that uses high-temperature steam to transfer heat to a lower-
+
+temperature liquid. Heat exchangers are used frequently in the chemical industries to maintain the
+
+necessary temperature of a chemical solution, so the desired blending, separation, or reactions can
+
+occur. A very common design of heat exchanger is the “shell-and-tube” style, where a metal shell
+
+serves as a conduit for the chemical solution to flow through, while a network of smaller tubes runs
+
+through the interior of the shell, carrying steam or some other heat-transfer fluid. The hotter steam
+
+flowing through the tubes transfers heat energy to the cooler process fluid surrounding the tubes,
+
+inside the shell of the heat exchanger:
+
+
+
+
+
+                                           Steam in
+
+
+
+
+
+            Shell-and-Tube
+
+            heat exchanger
+
+                                                                Shell
+
+
+
+
+
+
+
+
+
+       Cool process                                                         Warm process
+
+         fluid in                                                             fluid out
+
+
+
+                                        Tube
+
+
+
+
+
+
+
+
+
+                                           Steam out
+
+
+
+    In this case, the process is the entire heating system, consisting of the fluid we wish to heat,
+
+the heat exchanger, and the steam delivering the required heat energy. In order to maintain steady
+
+control of the process fluid’s exiting temperature, we must find a way to measure it and represent
+
+that measurement in signal form so it may be interpreted by other instruments taking some form of
+
+control action. In instrumentation terms, the measuring device is known as a transmitter, because
+
+it transmits the process measurement in the form of a signal.
+
+=== SOURCE_PDF_PAGE 2298 ===
+29.1. BASIC FEEDBACK CONTROL PRINCIPLES                                                                2271
+
+
+
+    Transmitters are represented in process diagrams by small circles with identifying letters inside,
+
+in this case, “TT,” which stands for Temperature Transmitter:
+
+
+
+                                     Steam in
+
+
+
+                                                                     "Process Variable" (PV)
+
+                                                                             signal
+
+
+
+
+
+
+
+
+
+                                                                              TT
+
+
+
+
+
+
+
+
+
+                                     Steam out
+
+    The signal output by the transmitter (represented by the “PV” dashed line), representing the
+
+heated fluid’s exiting temperature, is called the process variable. Like a variable in a mathematical
+
+equation that represents some story-problem quantity, this signal represents the measured quantity
+
+we wish to control in the process.
+
+    In order to exert control over the process variable, we must have some way of altering fluid flow
+
+through the heat exchanger, either of the process fluid, the steam, or both. Generally, it makes
+
+more sense to alter the flow of the heating medium (the steam), and let the process fluid flow rate
+
+be dictated by the demands of the larger process. If this heat exchanger were part of an oil refinery
+
+unit, for example, it would be far better to throttle steam flow to control oil temperature rather
+
+than to throttle the oil flow itself, since altering the oil’s flow will also affect other process variables
+
+upstream and downstream of the exchanger. Ideally, the heat exchanger temperature control system
+
+would provide consistent temperature of the exiting oil, for any given incoming oil temperature and
+
+flow-rate of oil through it.
+
+=== SOURCE_PDF_PAGE 2299 ===
+2272                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    One convenient way to throttle steam flow into the heat exchanger is to use a control valve
+
+(labeled “TV” because it is a Temperature Valve). In general terms, a control valve is known as a
+
+final control element. Other types of final control elements exist (servo motors, variable-flow pumps,
+
+and other mechanical devices used to vary some physical quantity at will), but valves are the most
+
+common, and probably the simplest to understand. With a final control element in place, the steam
+
+flow becomes known as the manipulated variable, because it is the quantity we will manipulate in
+
+order to gain control over the process variable:
+
+
+
+                                   Steam in
+
+
+
+
+
+
+
+                                                          Control signal
+
+
+
+
+
+
+
+                                            TV
+
+
+
+
+
+
+
+                                                                           TT
+
+
+
+
+
+
+
+
+
+                                   Steam out
+
+    Valves come in a wide variety of sizes and styles. Some valves are hand-operated: that is, they
+
+have a “wheel” or other form of manual control that may be moved to “pinch off” or “open up”
+
+the flow passage through the pipe. Other valves come equipped with signal receivers and positioner
+
+devices, which move the valve mechanism to various positions at the command of a signal (usually
+
+an electrical signal, like the type output by transmitter instruments). This feature allows for remote
+
+control, so a human operator or computer device may exert control over the manipulated variable
+
+from a distance. In the previous illustration, the steam control valve is equipped with such an
+
+electrical signal input, represented by the “control signal” dashed line.
+
+=== SOURCE_PDF_PAGE 2300 ===
+29.1. BASIC FEEDBACK CONTROL PRINCIPLES                                                            2273
+
+
+
+   This brings us to the final component of the heat exchanger temperature control system: the
+
+controller. This is a device designed to interpret the transmitter’s process variable signal and decide
+
+how far open the control valve needs to be in order to maintain that process variable at the desired
+
+value.
+
+
+
+                                   Steam in
+
+                                                                      Reverse-acting
+
+                                                                       (e = SP-PV)
+
+
+
+                                                                           TC
+
+                                                                                       SP
+
+
+
+
+
+
+
+                                                                          PV
+
+                                             TV
+
+
+
+
+
+
+
+                                                                           TT
+
+
+
+
+
+
+
+
+
+                                   Steam out
+
+
+
+    Here, the circle with the letters “TC” in the center represents the controller. Those letters
+
+stand for Temperature Controller, since the process variable being controlled is the process fluid’s
+
+temperature. Usually, the controller consists of a computer making automatic decisions to open and
+
+close the valve as necessary to stabilize the process variable at some predetermined setpoint.
+
+    Note that the controller’s circle has a solid line going through the center of it, while the
+
+transmitter and control valve circles are open. An open circle represents a field-mounted device
+
+according to the ISA standard for instrumentation symbols, and a single solid line through the
+
+middle of a circle tells us the device is located on the front of a control panel in a main control room
+
+location. So, even though the diagram might appear as though these three instruments are located
+
+close to one another, they in fact may be quite far apart. Both the transmitter and the valve must
+
+be located near the heat exchanger (out in the “field” area rather than inside a building), but the
+
+controller may be located a long distance away where human operators can adjust the setpoint from
+
+inside a safe and secure control room.
+
+    These elements comprise the essentials of a feedback control system: the process (the system
+
+=== SOURCE_PDF_PAGE 2301 ===
+2274                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+to be controlled), the process variable (the specific quantity to be measured and controlled), the
+
+transmitter (the device used to measure the process variable and output a corresponding signal),
+
+the controller (the device that decides what to do to bring the process variable as close to setpoint as
+
+possible), the final control element (the device that directly exerts control over the process), and the
+
+manipulated variable (the quantity to be directly altered to effect control over the process variable).
+
+
+
+    Feedback control may be viewed as a sort of information “loop,” from the transmitter (measuring
+
+the process variable), to the controller, to the final control element, and through the process itself,
+
+back to the transmitter. Ideally, a process control “loop” not only holds the process variable at a
+
+steady level (the setpoint), but also maintains control over the process variable given changes in
+
+setpoint, and even changes in other variables of the process:
+
+
+
+                                             Decides
+
+
+
+                                            Controller
+
+
+
+
+
+                Senses                                                    Influences
+
+
+
+                     Measuring                                    Final control
+
+                      device                                         device
+
+                                             Reacts
+
+
+
+
+
+
+
+
+
+                                          The Process
+
+
+
+
+
+
+
+
+
+    Specifically, the type of feedback we are employing here to control the process is negative or
+
+degenerative feedback. The term “negative” refers to the direction of action the control system
+
+takes in response to any measured change in the process variable. If something happens to drive
+
+the process variable up, the control system will automatically respond in such a way as to bring the
+
+process variable back down where it belongs. If the process variable happens to sag below setpoint,
+
+the control system will automatically act to drive the process variable back up to setpoint. Whatever
+
+the process variable does in relation to setpoint, the control system takes the opposite (inverse, or
+
+negative) action in an attempt to stabilize it at setpoint.
+
+    For example, if the unheated process fluid flow rate were to suddenly increase, the heat exchanger
+
+outlet temperature would fall due to the physics of heat transfer, but once this drop was detected by
+
+the transmitter and reported to the controller, the controller would automatically call for additional
+
+steam flow to compensate for the temperature drop, thus bringing the process variable back in
+
+agreement with the setpoint. Ideally, a well-designed and well-tuned control loop will sense and
+
+=== SOURCE_PDF_PAGE 2302 ===
+29.1. BASIC FEEDBACK CONTROL PRINCIPLES                                                          2275
+
+
+
+compensate for any change in the process or in the setpoint, the end result being a process variable
+
+value that always holds steady at the setpoint value.
+
+    The unheated fluid flow rate is an example of an uncontrolled, or wild, variable because our
+
+control system here has no ability to influence it. This flow is also referred to as a load because it
+
+“loads” or affects the process variable we are trying to stabilize. Loads are present in nearly every
+
+controlled system, and indeed are the primary factor necessitating a control system at all. Referring
+
+back to our heat exchanger process again, we could adequately control the operating temperature of
+
+it with just a manually-set steam control valve if only none of the other factors (steam temperature,
+
+fluid flow rate, incoming fluid temperature, etc.) ever changed!
+
+
+
+    Many types of processes lend themselves to feedback control. Consider an aircraft autopilot
+
+system, keeping an airplane on a steady course heading despite the effects of loads such as side-
+
+winds: reading the plane’s heading (process variable) from an electronic compass and using the
+
+rudder as a final control element to change the plane’s “yaw.” An automobile’s “cruise control” is
+
+another example of a feedback control system, with the process variable being the car’s velocity, and
+
+the final control element being the engine’s throttle. The purpose of a cruise control is to maintain
+
+constant driving speed despite the influence of loads such as hills, head-winds, tail-winds, and road
+
+roughness. Steam boilers with automatic pressure controls, electrical generators with automatic
+
+voltage and frequency controls, and water pumping systems with automatic flow controls are further
+
+examples of how feedback may be used to maintain control over certain process variables.
+
+    Modern technology makes it possible to control nearly anything that may be measured in an
+
+industrial process. This extends beyond the pale of simple pressure, level, temperature, and flow
+
+variables to include even certain chemical properties.
+
+=== SOURCE_PDF_PAGE 2303 ===
+2276                                                 CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    In municipal water and wastewater treatment systems, for example, numerous chemical
+
+quantities must be measured and controlled automatically to ensure maximum health and minimum
+
+environmental impact. Take for instance the chlorination of treated wastewater, before it leaves the
+
+wastewater treatment facility into a large body of water such as a river, bay, or ocean. Chlorine
+
+is added to the water to kill any residual bacteria so they do not consume oxygen in the body of
+
+water they are released to. Too little chlorine added, and not enough bacteria are killed, resulting
+
+in a high biological oxygen demand or BOD in the water which will asphyxiate the fish swimming
+
+in it. Too much chlorine added, and the chlorine itself poses a hazard to marine life. Thus, the
+
+chlorine content must be carefully controlled at a particular setpoint, and the control system must
+
+take aggressive action if the dissolved chlorine concentration strays too low or too high:
+
+
+
+
+
+                                                                                 Analytical
+
+                      Chlorine supply                                            indicating
+
+                                                                                 controller
+
+                                                         4-20 mA
+
+                                                         control
+
+                                                          signal
+
+                                Motor-operated                                     AIC            SP
+
+                                 control valve
+
+                                                                                          Reverse-acting
+
+                                                                      4-20 mA              (e = SP-PV)
+
+                                     M                              measurement
+
+                                                                       signal
+
+                                                                                          Cl2
+
+                                                                    Analytical
+
+                                                                   transmitter     AT
+
+
+
+                                                           Contact
+
+ Influent                                                  chamber                                 Effluent
+
+                           Mixer
+
+
+
+
+
+    Now that we have seen the basic elements of a feedback control system, we will concentrate on
+
+the algorithms used in the controller to maintain a process variable at setpoint. For the scope of
+
+this topic, an “algorithm” is a mathematical relationship between the process variable and setpoint
+
+inputs of a controller, and the output (manipulated variable). Control algorithms determine how the
+
+manipulated variable quantity is deduced from PV and SP inputs, and range from the elementary
+
+to the very complex. In the most common form of control algorithm, the so-called “PID” algorithm,
+
+calculus is used to determine the proper final control element action for any combination of input
+
+signals.
+
+=== SOURCE_PDF_PAGE 2304 ===
+29.2. DIAGNOSING FEEDBACK CONTROL PROBLEMS                                                         2277
+
+
+
+29.2      Diagnosing feedback control problems
+
+Negative feedback systems, in general, tend to cause much confusion for those first learning their
+
+fundamental principles and behaviors. The closed-cycle “loop” formed by the interaction of sensing
+
+element, controller, final control element, and process means essentially that everything affects
+
+everything else. This is especially problematic when the feedback control system in question contains
+
+a fault and must be diagnosed. For example, if an operator happens to notice that the process
+
+variable (as indicated by a manual measurement or by some trusted indicating instrument) is not
+
+holding to setpoint, it could be the result of a fault in any portion of the system (sensor, controller,
+
+FCE, or even the process itself).
+
+
+
+    Recall that every feedback control loop consists of four basic elements: an element that senses the
+
+process variable (e.g. primary sensing element, transmitter), an element that decides what how to
+
+regulate this process variable (e.g. a PID controller), an element that influences the process variable
+
+(e.g. a control valve, motor drive, or some other final control device), and finally the process itself
+
+which reacts to the final control device’s actions:
+
+
+
+                                             Decides
+
+
+
+                                            Controller
+
+
+
+
+
+                Senses                                                    Influences
+
+
+
+                     Measuring                                    Final control
+
+                      device                                         device
+
+                                             Reacts
+
+
+
+
+
+
+
+
+
+                                          The Process
+
+
+
+
+
+
+
+
+
+    One of the basic diagnostic strategies for any instrumentation system is to assess whether the
+
+input value(s) and output value(s) correspond for each instrument. We may apply this same strategy
+
+to each of the four elements of a feedback control “loop” to identify where the problem might exist.
+
+If you encounter one of these four system portions whose output does not correspond with its input,
+
+you know that portion of the system is faulted.
+
+=== SOURCE_PDF_PAGE 2305 ===
+2278                                                  CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+You can check each element of your feedback control loop by comparing its input with its output
+
+to see if each element is doing what it should. I recommend beginning with the controller (the
+
+decision-making element) because typically those values are the most easily monitored:
+
+
+
+   • Decision-making: Carefully examine the controller faceplate, looking at the values of PV,
+
+     SP, and Output. Is the controller taking appropriate action to force PV equal to SP? In other
+
+     words, is the Output signal at a value you would expect if the controller were functioning
+
+     properly to regulate the process variable at setpoint? If so, then the controller’s action and
+
+     tuning are most likely not at fault. If not, then the problem definitely lies with the controller.
+
+
+
+   • Sensing: Compare the controller’s displayed value for PV with the actual process variable
+
+     value as indicated by local gauges, by feel, or by any other means of detection. If there is
+
+     good correspondence between the controller’s PV display and the real process variable, then
+
+     there probably isn’t anything wrong with the measurement portion of the control loop (e.g.
+
+     transmitter, impulse lines, PV signal wiring, analog input of controller, etc.). If the displayed
+
+     PV disagrees with the actual process variable value, then something is definitely wrong here.
+
+
+
+   • Influencing: Compare the controller’s displayed value for Output with the actual status of the
+
+     final control element. If there is good correspondence between the controller’s Output display
+
+     and the FCE’s status, then there probably isn’t anything wrong with the output portion of
+
+     the control loop (e.g. FCE, output signal wiring, analog output of controller, etc.). If the
+
+     controller Output value differs from the FCE’s state, then something is definitely wrong here.
+
+
+
+   • Reacting: Compare the process variable value with the final control element’s state. Is the
+
+     process doing what you would expect it to? If so, the problem is most likely not within the
+
+     process (e.g. manual valves, relief valves, pumps, compressors, motors, and other process
+
+     equipment). If, however, the process is not reacting the way you would expect it to given the
+
+     final control element’s state, then something is definitely awry with the process itself.
+
+=== SOURCE_PDF_PAGE 2306 ===
+29.3. ON/OFF CONTROL                                                                                              2279
+
+
+
+29.3        On/off control
+
+Once while working as an instrument technician in an aluminum foundry, a mechanic asked me
+
+what it was that I did. I began to explain my job, which was essentially to calibrate, maintain,
+
+troubleshoot, document, and modify (as needed) all automatic control systems in the facility. The
+
+mechanic seemed puzzled as I explained the task of “tuning” loop controllers, especially those
+
+controllers used to maintain the temperature of large, gas-fired industrial furnaces holding many
+
+tons of molten metal. “Why does a controller have to be ‘tuned’ ?” he asked. “All a controller does
+
+is turn the burner on when the metal’s too cold, and turn it off when it becomes too hot!”
+
+    In its most basic form, the mechanic’s assessment of the control system was correct: to turn
+
+the burner on when the process variable (molten metal temperature) drops below setpoint, and
+
+turn it off when it rises above setpoint. However, the actual algorithm is much more complex than
+
+that, finely adjusting the burner intensity according to the amount of error between PV and SP,
+
+the amount of time the error has accumulated, and the rate-of-change of the error over time. In
+
+his casual observation of the furnace controllers, though, he had noticed nothing more than the
+
+full-on/full-off action of the controller.
+
+    The technical term for a control algorithm that merely checks for the process variable exceeding
+
+or falling below setpoint is on/off control. In colloquial terms, it is known as bang-bang control,
+
+since the manipulated variable output of the controller rapidly switches between fully “on” and fully
+
+“off” with no intermediate state. Control systems this crude usually provide very imprecise control
+
+of the process variable. Consider our example of the shell-and-tube heat exchanger, if we were to
+
+implement simple on/off control1 :
+
+
+
+                 100
+
+                  95
+
+                  90
+
+                                      Output
+
+                  85
+
+                  80
+
+                  75
+
+                  70
+
+                  65
+
+                  60
+
+                  55                    USP
+
+             %    50           PV
+
+                  45
+
+                                         LSP
+
+                  40
+
+                  35
+
+                  30
+
+                  25
+
+                  20
+
+                  15
+
+                  10
+
+                   5
+
+                   0
+
+
+
+                                                        Time
+
+   As you can see, the degree of control is rather poor. The process variable “cycles” between the
+
+upper and lower setpoints (USP and LSP) without ever stabilizing at the setpoint, because that
+
+    1 To be precise, this form of on/off control is known as differential gap because there are two setpoints with a gap
+
+
+
+in between. While on/off control is possible with a single setpoint (FCE on when below setpoint and off when above),
+
+it is usually not practical due to the frequent cycling of the final control element.
+
+=== SOURCE_PDF_PAGE 2307 ===
+2280                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+would require the steam valve to be position somewhere between fully closed and fully open.
+
+    This simple control algorithm may be adequate for temperature control in a house, but not for a
+
+sensitive chemical process! Can you imagine what it would be like if an automobile’s cruise control
+
+system relied on this algorithm? Not only is the lack of precision a problem, but the frequent
+
+cycling of the final control element may contribute to premature failure due to mechanical wear.
+
+In the heat exchanger scenario, thermal cycling (hot-cold-hot-cold) will cause metal fatigue in the
+
+tubes, resulting in a shortened service life. Furthermore, every excursion of the process variable
+
+above setpoint is wasted energy, because the process fluid is being heated to a greater temperature
+
+than what is necessary.
+
+    Clearly, the only practical answer to this dilemma is a control algorithm able to proportion the
+
+final control element rather than just operate it at zero or full effect (the control valve fully closed
+
+or fully open). This, in its simplest form, is called proportional control.
+
+=== SOURCE_PDF_PAGE 2308 ===
+29.4. PROPORTIONAL-ONLY CONTROL                                                                    2281
+
+
+
+29.4      Proportional-only control
+
+Imagine a liquid-level control system for a vessel, where the position of a level-sensing float directly
+
+sets the stem position of a control valve. As the liquid level rises, the valve opens up proportionally:
+
+
+
+
+
+
+
+
+
+                                    Process
+
+                                     vessel
+
+                                                          Float
+
+
+
+
+
+
+
+
+
+                                                                    View inside
+
+                                                                  float chamber
+
+                                                                    Coupling
+
+                                                                   (setpoint adjustment)
+
+
+
+
+
+
+
+
+
+    Despite its crude mechanical nature, this proportional control system would in fact help regulate
+
+the level of liquid inside the process vessel. If an operator wished to change the “setpoint” value
+
+of this level control system, he or she would have to adjust the coupling between the float and
+
+valve stems for more or less distance between the two. Increasing this distance (lengthening the
+
+connection) would effectively raise the level setpoint, while decreasing this distance (shortening the
+
+connection) would lower the setpoint.
+
+=== SOURCE_PDF_PAGE 2309 ===
+2282                                                      CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   We may generalize the proportional action of this mechanism to describe any form of controller
+
+where the output is a direct function of process variable (PV) and setpoint (SP):
+
+
+
+                                              m = Kp e + b
+
+Where,
+
+  m = Controller output
+
+  e = Error (difference between PV and SP)
+
+  Kp = Proportional gain
+
+  b = Bias
+
+
+
+   A new term introduced with this formula is e, the “error” or difference between process variable
+
+and setpoint. Error may be calculated as SP−PV or as PV−SP, depending on whether or not the
+
+controller must produce an increasing output signal in response to an increase in the process variable
+
+(“direct” acting), or output a decreasing signal in response to an increase in the process variable
+
+(“reverse” acting):
+
+
+
+                m = Kp (PV − SP) + b              (Direct-acting proportional controller)
+
+
+
+
+
+               m = Kp (SP − PV) + b               (Reverse-acting proportional controller)
+
+
+
+
+
+
+
+              Direct-acting controller                              Reverse-acting controller
+
+
+
+       PV                                Output               PV                             Output
+
+                    Proportional                                           Proportional
+
+                     controller                                             controller
+
+
+
+        e = PV-SP                                              e = SP-PV
+
+
+
+
+
+                        SP                                                     SP
+
+
+
+
+
+    The optional “+” and “−” symbols clarify the effect each input has on the controller output: a
+
+“−” symbol representing an inverting effect and a “+” symbol representing a noninverting effect.
+
+When we say that a controller is “direct-acting” or “reverse-acting” we are referring to it reaction
+
+to the PV signal, therefore the output signal from a “direct-acting” controller goes in the same
+
+direction as the PV signal and the output from a “reverse-acting” controller goes in the opposite
+
+direction of its PV signal. It is important to note, however, that the response to a change in setpoint
+
+(SP) will yield the opposite response as does a change in process variable (PV): a rising SP will drive
+
+the output of a direct-acting controller down while a rising SP drives the output of a reverse-acting
+
+controller up. “+” and “−” symbols explicitly show the effect both inputs have on the controller
+
+output, helping to avoid confusion when analyzing the effects of PV changes versus the effects of SP
+
+changes.
+
+=== SOURCE_PDF_PAGE 2310 ===
+29.4. PROPORTIONAL-ONLY CONTROL                                                                      2283
+
+
+
+    The direction of action required of the controller is determined by the nature of the process,
+
+transmitter, and final control element. In the case of the crude mechanical level controller, the action
+
+needs to be direct so that a greater liquid level will result in a further-open control valve to drain the
+
+vessel faster. In the case of the automated heat exchanger shown earlier, we are assuming that an
+
+increasing output signal sent to the control valve results in increased steam flow, and consequently
+
+higher temperature, so our controller will need to be reverse-acting (i.e. an increase in measured
+
+temperature results in a decrease in output signal; error calculated as SP−PV):
+
+
+
+                                    Steam in
+
+                                                                       Reverse-acting
+
+                                                                        (e = SP-PV)
+
+
+
+                                                                            TC
+
+                                                                                        SP
+
+
+
+
+
+
+
+                                                                           PV
+
+                                              TV
+
+
+
+
+
+
+
+                                                                            TT
+
+
+
+
+
+
+
+
+
+                                    Steam out
+
+
+
+    After the error has been calculated, the controller then multiplies the error signal by a constant
+
+value called the gain, which is programmed into the controller. The resulting figure, plus a “bias”
+
+quantity, becomes the output signal sent to the valve to proportion it. The “gain” value is exactly
+
+what it seems to be for anyone familiar with electronic amplifier circuits: a ratio of output to input.
+
+In this case, the gain of a proportional controller is the ratio of output signal change to input signal
+
+change, or how aggressive the controller reacts to changes in input (PV or SP).
+
+    To give a numerical example, a loop controller set to have a gain of 4 will change its output
+
+signal by 40% if it sees an input change of 10%: the ratio of output change to input change will be
+
+4:1. Whether the input change comes in the form of a setpoint adjustment, a drift in the process
+
+variable, or some combination of the two does not matter to the magnitude of the output change.
+
+    The bias value of a proportional controller is simply the value of its output whenever process
+
+=== SOURCE_PDF_PAGE 2311 ===
+2284                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+variable happens to be equal to setpoint (i.e. a condition of zero error ). Without a bias term in the
+
+proportional control formula, the valve would always return to a fully shut (0%) condition if ever
+
+the process variable reached the setpoint value. The bias term allows the final control element to
+
+achieve a non-zero state at setpoint.
+
+
+
+   If the controller could be configured for infinite gain, its response would duplicate on/off control.
+
+That is, any amount of error will result in the output signal becoming “saturated” at either 0%
+
+or 100%, and the final control element will simply turn on fully when the process variable drops
+
+below setpoint and turn off fully when the process variable rises above setpoint. Conversely, if the
+
+controller is set for zero gain, it will become completely unresponsive to changes in either process
+
+variable or setpoint: the valve will hold its position at the bias point no matter what happens to
+
+the process.
+
+   Obviously, then, we must set the gain somewhere between infinity and zero in order for this
+
+algorithm to function any better than on/off control. Just how much gain a controller needs to have
+
+depends on the process and all the other instruments in the control loop.
+
+
+
+   If the gain is set too high, there will be oscillations as the PV converges on a new setpoint value:
+
+
+
+               100
+
+                95
+
+                90
+
+                85
+
+                80
+
+                                                    PV
+
+                75                     SP
+
+                70
+
+                65
+
+                60
+
+                55
+
+           %    50
+
+                45
+
+                40
+
+                35
+
+                30
+
+                25
+
+                20
+
+                15
+
+                10
+
+                5
+
+                0
+
+
+
+                                                Time
+
+=== SOURCE_PDF_PAGE 2312 ===
+29.4. PROPORTIONAL-ONLY CONTROL                                                                      2285
+
+
+
+    If the gain is set too low, the process response will be stable under steady-state conditions but
+
+relatively slow to respond to changes in setpoint, as shown in the following trend recording:
+
+
+
+               100
+
+                95
+
+                90
+
+                85
+
+                80
+
+                75                      SP
+
+                70
+
+                65
+
+                60                                    PV
+
+                55
+
+           %    50
+
+                45
+
+                40
+
+                35
+
+                30
+
+                25
+
+                20
+
+                15
+
+                10
+
+                 5
+
+                 0
+
+
+
+                                                 Time
+
+    A characteristic deficiency of proportional control action, exacerbated with low controller gain
+
+values, is a phenomenon known as proportional-only offset where the PV never fully reaches SP. A
+
+full explanation of proportional-only offset is too lengthy for this discussion and will be presented
+
+in a subsequent section of the book, but may be summarized here simply by drawing attention to
+
+the proportional controller equation which tells us the output always returns to the bias value when
+
+PV reaches SP (i.e. m = b when PV = SP). If anything changes in the process to require a different
+
+output value than the bias (b) to stabilize the PV, an error between PV and SP must develop to
+
+drive the controller output to that necessary output value. This means it is only by chance that the
+
+PV will settle precisely at the SP value – most of the time, the PV will deviate from SP in order to
+
+generate an output value sufficient to stabilize the PV and prevent it from drifting. This persistent
+
+error, or offset, worsens as the controller gain is reduced. Increasing controller gain causes this offset
+
+to decrease, but at the expense of oscillations.
+
+=== SOURCE_PDF_PAGE 2313 ===
+2286                                                           CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+    With proportional-only control, the choice of gain values is really a compromise between excessive
+
+oscillations and excessive offset. A well-tuned proportional controller response is shown here:
+
+
+
+                 100
+
+                  95
+
+                  90
+
+                  85
+
+                  80                                            PV
+
+                  75                         SP
+
+                  70
+
+                  65
+
+                  60
+
+                  55
+
+             %    50
+
+                  45
+
+                  40
+
+                  35
+
+                  30
+
+                  25
+
+                  20
+
+                  15
+
+                  10
+
+                   5
+
+                   0
+
+
+
+                                                        Time
+
+    An unnecessarily confusing aspect of proportional control is the existence of two completely
+
+different ways to express controller proportionality. In the proportional-only equation shown earlier,
+
+the degree of proportional action was specified by the constant Kp , called gain. However, there is
+
+another way to express the sensitivity of proportional action, and that is to state the percentage of
+
+error change necessary to make the output (m) change by 100%. Mathematically, this is the inverse
+
+of gain, and it is called proportional band (PB):
+
+                                                    1                  1
+
+                                           Kp =                PB =
+
+                                                   PB                  Kp
+
+    Gain is always specified as a unitless value2 , whereas proportional band is always specified as
+
+a percentage. For example, a gain value of 2.5 is equivalent to a proportional band value of 40%,
+
+because the error input to this controller must change by 40% in order to make the output change
+
+a full 100%.
+
+
+
+
+
+
+
+
+
+  2 In electronics, the unit of decibels is commonly used to express gains. Thankfully, the world of process control
+
+
+
+was spared the introduction of decibels as a unit of measurement for controller gain. The last thing we need is a third
+
+way to express the degree of proportional action in a controller!
+
+=== SOURCE_PDF_PAGE 2314 ===
+29.4. PROPORTIONAL-ONLY CONTROL                                                                  2287
+
+
+
+    Due to the existence of these two completely opposite conventions for specifying proportional
+
+action, you may see the proportional term of the control equation written differently depending on
+
+whether the author assumes the use of gain or the use of proportional band:
+
+
+
+                                  Kp = gain            PB = proportional band
+
+                                                                   1
+
+                                       Kp e             PB e
+
+   Many modern digital electronic controllers allow the user to conveniently select the unit they
+
+wish to use for proportional action. However, even with this ability, anyone tasked with adjusting
+
+a controller’s “tuning” values may be required to translate between gain and proportional band,
+
+especially if certain values are documented in a way that does not match the unit configured for the
+
+controller.
+
+   When you communicate the proportional action setting of a process controller, you should always
+
+be careful to specify either “gain” or “proportional band” to avoid ambiguity. Never simply say
+
+something like, “The proportional setting is twenty,” for this could mean either:
+
+
+
+   • Proportional band = 20%; Gain = 5                    . . . or . . .
+
+   • Gain = 20; Proportional band = 5%
+
+
+
+   As you can see here, the real-life difference in controller response to an input disturbance (wave)
+
+depending on whether it has a proportional band of 20% or a gain of 20 is quite dramatic:
+
+                            100
+
+                            95
+
+                            90
+
+                            85                    PB = 20% (Gain = 5)
+
+                            80
+
+                            75
+
+                            70
+
+                                  PV     SP
+
+                            65
+
+                            60
+
+                            55
+
+                        %   50
+
+                             45
+
+                             40
+
+                            35
+
+                            30                Output
+
+                            25
+
+                            20
+
+                            15
+
+                            10
+
+                             5
+
+                             0
+
+
+
+                                                          Time
+
+                            100
+
+                            95
+
+                            90
+
+                            85                    Gain = 20 (PB = 5%)
+
+                            80
+
+                            75
+
+                            70
+
+                                  PV     SP
+
+                            65
+
+                            60
+
+                            55
+
+                        %   50
+
+                             45
+
+                             40                  Output
+
+                            35
+
+                            30
+
+                            25
+
+                            20
+
+                            15
+
+                            10
+
+                             5
+
+                             0
+
+
+
+                                                          Time
+
+=== SOURCE_PDF_PAGE 2315 ===
+2288                                                          CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.5       Proportional-only offset
+
+A fundamental limitation of proportional control has to do with its response to changes in setpoint
+
+and changes in process load. A “load” in a controlled process is any variable not controlled by the
+
+loop controller which nevertheless affects the process variable the controller is trying to regulate. In
+
+other words, a “load” is any factor the loop controller must compensate for while maintaining the
+
+process variable at setpoint.
+
+   In our hypothetical heat exchanger system, the temperature of the incoming process fluid is an
+
+example of a load:
+
+
+
+                                              Steam in
+
+
+
+
+
+                                                                                          TC
+
+
+
+
+
+                                                         TV
+
+
+
+
+
+       Changes in incoming
+
+       feed temperature                                                                   TT
+
+       constitute a "load"
+
+       on the process
+
+
+
+
+
+
+
+
+
+                                              Steam out
+
+    If the incoming fluid temperature were to suddenly decrease, the immediate effect this would
+
+have on the process would be to decrease the outlet temperature (which is the temperature we
+
+are trying to maintain at a steady value). It should make intuitive sense that a colder incoming
+
+fluid will require more heat input to raise it to the same outlet temperature as before. If the heat
+
+input remains the same (at least in the immediate future), this colder incoming flow must make the
+
+outlet flow colder than it was before. Thus, incoming feed temperature has an impact on the outlet
+
+temperature whether we like it or not, and the control system must compensate for these unforeseen
+
+and uncontrolled changes. This is precisely the definition of a “load”: a burden3 on the control
+
+  3 One could argue that the presence of loads actually justifies a control system, for if there were no loads, there
+
+=== SOURCE_PDF_PAGE 2316 ===
+29.5. PROPORTIONAL-ONLY OFFSET                                                                                  2289
+
+
+
+system.
+
+    Of course, it is the job of the controller to counteract any tendency for the outlet temperature
+
+to stray from setpoint, but as we shall soon see this cannot be perfectly achieved with proportional
+
+control alone.
+
+
+
+    Let us perform a “thought experiment” to demonstrate this phenomenon of proportional-only
+
+offset. Imagine the controller has been controlling outlet temperature exactly at setpoint (PV =
+
+SP), and then suddenly the inlet feed temperature drops and remains colder than before. Recall
+
+that the equation for a reverse-acting proportional controller is as follows:
+
+
+
+                                             m = Kp (SP − PV) + b
+
+Where,
+
+  m = Controller output
+
+  Kp = Proportional gain
+
+  SP = Setpoint
+
+  PV = Process variable
+
+  b = Bias
+
+
+
+    The introduction of colder feed fluid to the heat exchanger makes the outlet temperature (PV)
+
+begin to fall. As the PV falls, the controller calculates a positive error (SP − PV). This positive
+
+error, when multiplied by the controller’s gain value, drives the output to a greater value. This
+
+opens up the steam valve, adding more heat to the exchanger.
+
+    As more heat is added, the rate of temperature drop slows down. The further the PV drops, the
+
+more the steam valve opens, until enough additional heat is being added to the heat exchanger to
+
+maintain a constant outlet temperature. However, this new stable PV value will be less than it was
+
+prior to the introduction of colder feed (i.e. less than the SP). In fact, the controller’s automatic
+
+action can never return the PV to its original (SP) value so long as the feed remains colder than
+
+before. The reason for this is that a greater flow of steam is necessary to balance a colder feed coming
+
+in, and the only way a proportional controller is ever going to automatically drive the steam valve
+
+to this greater-flow position is if an error develops between PV and SP. Thus, an offset inevitably
+
+develops between PV and SP due to the load (colder feed).
+
+    We may prove the inevitability of this offset another way: imagine somehow that the PV did
+
+actually return to the SP value despite the colder feed fluid (remaining colder). If this happened,
+
+the steam valve would also return to its former throttling position where it was before the feed
+
+temperature dropped. However, we know that this former position will not allow enough steam
+
+through to the exchanger to overcome the colder feed – if it did, the PV never would have decreased
+
+to begin with! A further-open valve is precisely what we need to stabilize the PV given this colder
+
+feed, yet the only way the proportional-only controller can achieve this is if the PV actually falls
+
+below SP.
+
+    To summarize: the only way a proportional-only controller can automatically generate a new
+
+output value (m) is if the PV deviates from SP. Therefore, load changes (requiring new output
+
+values to compensate) force the PV to deviate from SP.
+
+
+
+
+
+would be nothing to compensate for, and therefore no need for an automatic control system at all! In the total absence
+
+of loads, a manually-set final control element would be enough to hold most process variables at setpoint.
+
+=== SOURCE_PDF_PAGE 2317 ===
+2290                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+   Another “thought experiment” may be helpful to illustrate the phenomenon of proportional-
+
+only offset. Imagine building your own cruise control system for your automobile based on the
+
+proportional-only equation: the engine’s throttle position is a function of the difference between PV
+
+(road speed) and SP (the desired “target” speed). Let us further suppose that you carefully adjust
+
+the bias value of your cruise control system to achieve PV = SP on level ground at a speed of 70
+
+miles per hour (70% on a 0 to 100 MPH speedometer scale), with the throttle at a position of 40%,
+
+and a gain (Kp ) of 2:
+
+
+
+                                        m = Kp (SP − PV) + b
+
+
+
+
+
+                                       40% = 2(70 − 70) + 40%
+
+    Imagine now that after cruising precisely at setpoint (70% = 70 MPH), the road begins to
+
+incline uphill for several miles. This, obviously, is a load on the cruise control system. With the
+
+cruise control disengaged, the automobile would slow down because the same throttle position (40%)
+
+sufficient to maintain setpoint (70 MPH) on level ground is not enough power to maintain that same
+
+setpoint on an incline.
+
+    With the cruise control engaged, the engine throttle will automatically open further as speed
+
+drops. At a speed of 69 MPH, the throttle opens up to 42%. At a speed of 68 MPH, the throttle
+
+opens up to 44%. Every drop in speed of 1 MPH results in a 2% further-open throttle to send more
+
+power to the wheels.
+
+    Suppose the demands of this particular inclined road require a 50% throttle position for this
+
+automobile to maintain a constant speed. In order for your proportional-only cruise control system
+
+to deliver this necessary 50% throttle position, the speed will have to “droop” by 5 MPH below
+
+setpoint:
+
+
+
+                                        m = Kp (SP − PV) + b
+
+
+
+
+
+                                       50% = 2(70 − 65) + 40%
+
+    There is simply no other way for your proportional-only controller to automatically achieve the
+
+requisite 50% throttle position aside from letting the speed sag below setpoint by 5% (5 MPH). Given
+
+this fact, the only way the proportional-only cruise control will ever return the speed to setpoint (70
+
+MPH) is if and when the load conditions change to allow for a lesser throttle position of 40%. So
+
+long as the load demands a different throttle position than the bias value, the speed must deviate
+
+from the setpoint value of 70 MPH.
+
+
+
+    This necessary error developing between PV and SP is called proportional-only offset, sometimes
+
+called droop. The amount of droop depends on how severe the load change is, and how aggressive
+
+the controller responds (i.e. how much gain it has). The term “droop” is very misleading, as it
+
+is possible for the error to develop the other way (i.e. the PV might rise above SP due to a load
+
+change!). Imagine the opposite load-change scenario in our steam heat exchanger process, where the
+
+incoming feed temperature suddenly rises instead of falls. If the controller was controlling exactly
+
+at setpoint before this upset, the final result will be an outlet temperature that settles at some point
+
+above setpoint, enough so the controller is able to pinch the steam valve far enough closed to stop
+
+any further rise in temperature.
+
+=== SOURCE_PDF_PAGE 2318 ===
+29.5. PROPORTIONAL-ONLY OFFSET                                                                            2291
+
+
+
+    Proportional-only offset also occurs as a result of setpoint changes. We could easily imagine
+
+the same sort of effect following an operator’s increase of setpoint for the temperature controller on
+
+the heat exchanger. After increasing the setpoint, the controller immediately increases the output
+
+signal, sending more steam to the heat exchanger. As temperature rises, though, the proportional
+
+algorithm causes the output signal to decrease. When the rate of heat energy input by the steam
+
+equals the rate of heat energy carried away from the heat exchanger by the heated fluid (a condition
+
+of energy balance), the temperature stops rising. This new equilibrium temperature will not be at
+
+setpoint, assuming the temperature was holding at setpoint prior to the human operator’s setpoint
+
+increase. The new equilibrium temperature indeed cannot ever achieve any setpoint value higher
+
+than the one it did in the past, for if the error ever returned to zero (PV = SP), the steam valve
+
+would return to its old position, which we know would be insufficient to raise the temperature of
+
+the heated fluid to a new value.
+
+
+
+    An example of proportional-only control in the context of electronic power supply circuits is the
+
+following opamp voltage regulator, used to stabilize voltage to a load with power supplied by an
+
+unregulated voltage source:
+
+
+
+
+
+
+
+
+
+                                      PV
+
+                                                 −
+
+                                                                  m          Power
+
+               Unregulated                                                 transistor
+
+                                       SP
+
+              voltage source                     +
+
+                                                 Reverse-acting
+
+                                   Zener diode    (e = SP-PV)                              Regulated
+
+                           Vref      voltage                                            voltage to load
+
+                                   reference
+
+                                                                                Load         Vload
+
+
+
+
+
+
+
+    In this circuit, a zener diode establishes a “reference” voltage (which may be thought of as a
+
+“setpoint” for the controlling opamp to follow). The operational amplifier acts as the proportional-
+
+only controller, sensing voltage at the load (PV), and sending a driving output voltage to the base of
+
+the power transistor to keep load voltage constant despite changes in the supply voltage or changes
+
+in load current (both “loads” in the process-control sense of the word, since they tend to influence
+
+voltage at the load circuit without being under the control of the opamp).
+
+    If everything functions properly in this voltage regulator circuit, the load’s voltage will be
+
+stable over a wide range of supply voltages and load currents. However, the load voltage cannot
+
+ever precisely equal the reference voltage established by the zener diode, even if the operational
+
+amplifier (the “controller”) is without defect. The reason for this incapacity to perfectly maintain
+
+“setpoint” is the simple fact that in order for the opamp to generate any output signal at all, there
+
+absolutely must be a differential voltage between the two input terminals for the amplifier to amplify.
+
+Operational amplifiers (ideally) generate an output voltage equal to the enormously high gain value
+
+(AV ) multiplied by the difference in input voltages (in this case, Vref − Vload ). If Vload (the “process
+
+=== SOURCE_PDF_PAGE 2319 ===
+2292                                                    CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+variable”) were to ever achieve equality with Vref (the “setpoint”), the operational amplifier would
+
+experience absolutely no differential input voltage to amplify, and its output signal driving the power
+
+transistor would fall to zero. Therefore, there must always exist some offset between Vload and Vref
+
+(between process variable and setpoint) in order to give the amplifier some input voltage to amplify.
+
+   The amount of offset is ridiculously small in such a circuit, owing to the enormous gain of the
+
+operational amplifier. If we take the opamp’s transfer function to be Vout = AV (V(+) − V(−) ), then
+
+we may set up an equation predicting the load voltage as a function of reference voltage (assuming
+
+a constant 0.7 volt drop between the base and emitter terminals of the transistor):
+
+
+
+                                       Vout = AV (V(+) − V(−) )
+
+
+
+
+
+                                       Vout = AV (Vref − Vload )
+
+
+
+
+
+                                   Vload + 0.7 = AV (Vref − Vload )
+
+
+
+
+
+                                   Vload + 0.7 = AV Vref − AV Vload
+
+
+
+
+
+                                   Vload + AV Vload = AV Vref − 0.7
+
+
+
+
+
+                                    (AV + 1)Vload = AV Vref − 0.7
+
+
+
+                                                  AV Vref − 0.7
+
+                                        Vload =
+
+                                                    AV + 1
+
+     If, for example, our zener diode produced a reference voltage of 5.00000 volts and the operational
+
+amplifier had an open-loop voltage gain of 250000, the load voltage would settle at a theoretical
+
+value of 4.9999772 volts: just barely below the reference voltage value. If the opamp’s open-loop
+
+voltage gain were much less – say only 100 – the load voltage would only be 4.94356 volts. This
+
+still is quite close to the reference voltage, but definitely not as close as it would be with a greater
+
+opamp gain!
+
+
+
+    Clearly, then, we can minimize proportional-only offset by increasing the gain of the process
+
+controller gain (i.e. decreasing its proportional band). This makes the controller more “aggressive”
+
+so it will move the control valve further for any given change in PV or SP. Thus, not as much
+
+error needs to develop between PV and SP to move the valve to any new position it needs to go.
+
+However, too much controller gain makes the control system unstable: at best it will exhibit residual
+
+oscillations after setpoint and load changes, and at worst it will oscillate out of control altogether.
+
+Extremely high gains work well to minimize offset in operational amplifier circuits, only because
+
+time delays are negligible between output and input. In applications where large physical processes
+
+are being controlled (e.g. furnace temperatures, tank levels, gas pressures, etc.) rather than voltages
+
+across small electronic loads, such high controller gains would be met with debilitating oscillations.
+
+    If we are limited in how much gain we can program in to the controller, how do we minimize this
+
+offset? One way is for a human operator to periodically place the controller in manual mode and move
+
+the control valve just a little bit more so the PV once again reaches SP, then place the controller back
+
+=== SOURCE_PDF_PAGE 2320 ===
+29.5. PROPORTIONAL-ONLY OFFSET                                                                   2293
+
+
+
+into automatic mode. In essence this technique adjusts the “Bias” term of the controller equation.
+
+The disadvantage of this technique is rather obvious: it requires human intervention. What is the
+
+point of having an automation system requiring periodic human intervention to maintain setpoint?
+
+    A more sophisticated method for eliminating proportional-only offset is to add a different control
+
+action to the controller: one that takes action based on the amount of error between PV and SP
+
+and the amount of time that error has existed. We call this control mode integral, or reset.
+
+=== SOURCE_PDF_PAGE 2321 ===
+2294                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+
+
+29.6      Integral (reset) control
+
+Imagine a liquid-level control system for a vessel, where the position of a level-sensing float sets
+
+the position of a potentiometer, which then sets the speed of a motor-actuated control valve. If the
+
+liquid level is above setpoint, the valve continually opens up; if below setpoint, the valve continually
+
+closes off:
+
+
+
+
+
+
+
+
+
+                                 Process
+
+                                  vessel
+
+                                                       Float
+
+
+
+
+
+
+
+
+
+                                                                 View inside
+
+                                                               float chamber
+
+
+
+                                                                       Printed
+
+                                                                       circuit     To power supply
+
+                                                                       board
+
+                                                               Motor
+
+
+
+
+
+
+
+
+
+    Unlike the proportional control system where valve position was a direct function of float position,
+
+this control system sets the speed of the motor-driven valve according to the float position. The
+
+further away from setpoint the liquid level is, the faster the valve moves open or closed. In fact,
+
+the only time the valve will ever halt its motion is when the liquid level is precisely at setpoint;
+
+otherwise, the control valve will be in constant motion.
+
+    This control system does its job in a very different manner than the all-mechanical float-based
+
+proportional control system illustrated previously. Both systems are capable of regulating liquid level
+
+inside the vessel, but they take very different approaches to doing so. One of the most significant
+
+differences in control behavior is how the proportional system would inevitably suffer from offset
+
+(a persistent error between PV and SP), whereas this control system actively works at all times
+
+to eliminate offset. The motor-driven control valve literally does not rest until all error has been
+
+eliminated!

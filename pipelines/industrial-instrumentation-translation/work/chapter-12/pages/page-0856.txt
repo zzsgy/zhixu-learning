@@ -1,0 +1,45 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                            829
+
+12.4.3    Timers
+A timer is a PLC instruction measuring the amount of time elapsed following an event. Timer
+instructions come in two basic types: on-delay timers and off-delay timers. Both “on-delay” and
+“off-delay” timer instructions have single inputs triggering the timed function.
+    An “on-delay” timer activates an output only when the input has been active for a minimum
+amount of time. Take for instance this PLC program, designed to sound an audio alarm siren prior
+to starting a conveyor belt. To start the conveyor belt motor, the operator must press and hold
+the “Start” pushbutton for 10 seconds, during which time the siren sounds, warning people to clear
+away from the conveyor belt that is about to start. Only after this 10-second start delay does the
+motor actually start (and latch “on”):
+
+
+         Real-world I/O wiring
+                             Discrete input                       Discrete output
+             "Start" pushbutton  card                                  card Contactor coil
+                                       IN_switch_Start   OUT_contactor
+
+             "Stop" pushbutton                                                     Alarm siren
+
+                                       IN_switch_Stop         OUT_siren
+
+
+
+
+         PLC program
+
+                IN_switch_Start                                               Time_elapsed
+
+                                                         IN               Q
+                                                              TON
+                                                   10    PT           ET      0
+
+                                                                                  OUT_siren
+
+
+
+
+                  Time_elapsed    IN_switch_Stop                              OUT_contactor
+
+
+
+
+                OUT_contactor

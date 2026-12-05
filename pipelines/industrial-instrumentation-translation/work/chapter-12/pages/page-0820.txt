@@ -1,0 +1,49 @@
+12.3. LOGIC PROGRAMMING                                                                                793
+
+    To further illuminate these fundamental concepts, we will examine the operation of a simple
+PLC system designed to energize a warning lamp in the event that a process vessel experiences a
+high fluid pressure. The PLC’s task is to energize a warning lamp if the process vessel pressure ever
+exceeds 270 PSI, and keep that warning lamp energized even if the pressure falls below the trip point
+of 270 PSI. This way, operators will be alerted to both past and present process vessel overpressure
+events.
+    120 volt AC “line” power (L1 and L2) provides electrical energy for the PLC to operate, as well
+as signal potential for the input switches and power for the warning lamp. Two switches connect to
+the input of this PLC: one normally-open pushbutton switch acting as the alarm reset (pressing this
+switch “unlatches” the alarm lamp) and one normally-open pressure switch acting as the sensing
+element for high process vessel pressure:
+
+
+                                            120 VAC "line" power
+                                                L1                    L2
+
+
+        Alarm reset pushbutton                                                       High pressure
+                                           X1                              Y1         alarm lamp
+                                                 L1                  L2
+         (NO contacts)                     X2                              Y2
+                   Trip point = 270 PSI    X3                              Y3
+                     Com    NC    NO
+                                           X4          PLC                 Y4
+                  Pressure switch
+                                           X5                              Y5
+                                           X6                              Y6
+                                                      Programming
+  Impulse tube connects                   Common                     Source
+    to process vessel                                    port
+
+
+   < 270 PSI
+
+
+                                            X4                  X1         Y5
+                                                                                 Personal
+                                                                                 computer
+                                            Y5                                   display
+                                                                                (Ladder Diagram program)
+
+
+
+
+   The reset pushbutton connects to discrete input X1 of the PLC, while the pressure switch connects
+to discrete input X4. The warning lamp connects to discrete output Y5. Red indicator LEDs next
+to each I/O terminal visually indicate the electrical status of the I/O points, while red-shaded

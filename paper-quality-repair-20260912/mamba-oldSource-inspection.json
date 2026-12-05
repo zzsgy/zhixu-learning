@@ -1,0 +1,333 @@
+{
+  "file": "candidate_22b41b7a-d847-409d-be2a-544598fc63a2/source.html",
+  "figures": [
+    {
+      "caption": "Figure 1: (Overview.) Structured SSMs independently map each channel (e.g. \\(D=5\\)) of an input \\(x\\) to output \\(y\\) through a higher dimensional latent state \\(h\\) (e.g. \\(N=4\\)). Prior SSMs avoid materializing this large effective state (\\(DN\\), times batch size \\(B\\) and sequence length \\(L\\)) through clever alternate computation paths requiring time-invariance: the \\((\\Delta,\\bm{A},\\bm{B},\\bm{C})\\) parameters are constant across time. Our selection mechanism adds back input-dependent dynami",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 698
+    },
+    {
+      "caption": "Figure 2: (Left) The standard version of the Copying task involves constant spacing between input and output elements and is easily solved by time-invariant models such as linear recurrences and global convolutions. (Right Top) The Selective Copying task has random spacing in between inputs and requires time-varying models that can selectively remember or ignore inputs depending on their content. (Right Bottom) The Induction Heads task is an example of associative recall that requires retrieving",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 598
+    },
+    {
+      "caption": "Algorithm 1 SSM (S4)",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 1199
+    },
+    {
+      "caption": "Algorithm 2 SSM + Selection (S6)",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 1382
+    },
+    {
+      "caption": "Figure 3: (Architecture.) Our simplified block design combines the H3 block, which is the basis of most SSM architectures, with the ubiquitous MLP block of modern neural networks. Instead of interleaving these two blocks, we simply repeat the Mamba block homogenously. Compared to the H3 block, Mamba replaces the first multiplicative gate with an activation function. Compared to the MLP block, Mamba adds an SSM to the main branch. For \\(\\sigma\\) we use the SiLU / Swish activation (Hendrycks & Gim",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 817
+    },
+    {
+      "caption": "Figure 4: (Selective Copying.) Accuracy for combinations of architectures and inner sequence layers. ",
+      "images": [],
+      "tables": 1,
+      "htmlLength": 761
+    },
+    {
+      "caption": "Figure 5: (Induction Heads.) Models are trained on sequence length \\(2^{8}=256\\), and tested on increasing sequence lengths of \\(2^{6}=64\\) up to \\(2^{20}=1048576\\). Full numbers in Table 3. ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 348
+    },
+    {
+      "caption": "Figure 6: (Scaling Laws.) Models of size \\(\\approx 125M\\) to \\(\\approx 1.3B\\) parameters, trained on the Pile. Mamba scales better than all other attention-free models and is the first to match the performance of a very strong “Transformer++” recipe that has now become standard, particularly as the sequence length grows. ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 369
+    },
+    {
+      "caption": "Table 1: (Zero-shot Evaluations.) Best results for each size in bold. We compare against open source LMs with various tokenizers, trained for up to 300B tokens. Pile refers to the validation split, comparing only against models trained on the same dataset and tokenizer (GPT-NeoX-20B). For each model size, Mamba is best-in-class on every single evaluation result, and generally matches baselines at twice the model size. ",
+      "images": [],
+      "tables": 1,
+      "htmlLength": 5041
+    },
+    {
+      "caption": "Figure 7: (DNA Scaling Laws.) Pretraining on the HG38 (human genome) dataset. (Left) Fixing short context length \\(2^{10}=1024\\) and increasing size from \\(\\approx 200K\\) to \\(\\approx 40M\\) parameters, Mamba scales better than baselines. (Right) Fixing model size and increasing sequence lengths while keeping tokens/batch and total training tokens fixed. Unlike baselines, the selection mechanism of Mamba facilitates better performance with increasing context length. ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 516
+    },
+    {
+      "caption": "Figure 8: (Great Apes DNA Classification.) Accuracy after fine-tuning on sequences of length \\(2^{10}=1024\\) up to \\(2^{20}=1048576\\) using pretrained models of the same context length. Numerical results in Table 5. ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 373
+    },
+    {
+      "caption": "Figure 9: (Audio Pretraining.) Mamba improves performance over prior state-of-the-art (Sashimi) in autoregressive audio modeling, while improving up to minute-long context or million-length sequences (controlling for computation). ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 276
+    },
+    {
+      "caption": "Figure 10: (SC09) Automated metrics for unconditional generation on a challenging dataset of fixed-length speech clips. (Top to Bottom) Autoregressive baselines, non-autoregressive baselines, Mamba, and dataset metrics. ",
+      "images": [],
+      "tables": 1,
+      "htmlLength": 1618
+    },
+    {
+      "caption": "Figure 11: (SC09 Model Ablations) Models with 6M parameters. In SaShiMi’s U-Net backbone, there are 8 center blocks operating on sequence length \\(1000\\), sandwiched on each side by 8 outer blocks on sequence length \\(4000\\), sandwiched by 8 outer blocks on sequence length \\(16000\\) (40 blocks total). The architecture of the 8 center blocks are ablated independently of the rest. Note that Transformers (MHA+MLP) were not tested in the more important outer blocks because of efficiency constraints.",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 547
+    },
+    {
+      "caption": "Figure 12: (Efficiency Benchmarks.) (Left) Training: our efficient scan is \\(40\\times\\) faster than a standard implementation. (Right) Inference: as a recurrent model, Mamba can achieve \\(5\\times\\) higher throughput than Transformers. ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 299
+    },
+    {
+      "caption": "Table 2: (Ablations: Architecture and SSM layer.) The Mamba block performs similarly to H3 while being simpler. In the inner layer, there is little difference among different parameterizations of LTI models, while selective SSMs (S6) provide a large improvement. More specifically, the S4 (real) variant is S4D-Real and the S4 (complex) variant is S4D-Lin. ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 403
+    },
+    {
+      "caption": "Figure 13: (Ablations: Selective parameters.) \\(\\Delta\\) is the most important parameter (Theorem 1), but using multiple selective parameters together synergizes. ",
+      "images": [],
+      "tables": 1,
+      "htmlLength": 767
+    },
+    {
+      "caption": "Figure 14: (Ablations: Parameterization of \\(\\bm{A}\\).) The more standard initializations based on S4D-Lin (Gu et al., 2022a) perform worse than S4D-Real or a random initialization, when the SSM is selective. ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 372
+    },
+    {
+      "caption": "Figure 15: (Ablations: Expressivity of \\(\\Delta\\).) The selection mechanism of \\(\\Delta\\) constructs it with a projection of the input. Projecting it even to dim. \\(1\\) provides a large increase in performance; increasing it further provides further improvements at the cost of a modest increase in parameters. State size fixed to \\(N=16\\). ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 387
+    },
+    {
+      "caption": "Figure 16: (Ablations: SSM state dimension.) (Top) Constant \\(\\bm{B}\\) and \\(\\bm{C}\\) (Bottom) Selective \\(\\bm{B}\\) and \\(\\bm{C}\\). Increasing the SSM state dimension \\(N\\), which can be viewed as an expansion factor on the dimension of the recurrent state, can significantly improve performance for a negligible cost in parameters/FLOPs, but only when \\(\\bm{B}\\) and \\(\\bm{C}\\) are also selective. Size of \\(\\Delta\\) projection fixed to \\(64\\). ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 510
+    },
+    {
+      "caption": "Table 3: (Induction heads.) Models are trained on sequence length \\(2^{8}=256\\), and tested on various sequence lengths of \\(2^{6}=64\\) up to \\(2^{20}=1048576\\). ✓ denotes perfect generalization accuracy, while ✗ denotes out of memory. ",
+      "images": [],
+      "tables": 1,
+      "htmlLength": 2228
+    },
+    {
+      "caption": "Table 4: (Scaling Law Model Sizes.) Our model sizes and hyperparameters for scaling experiments. (Model dimension and number of heads applies only to Transformer models.) ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 217
+    },
+    {
+      "caption": "Figure 17: (Scaling laws: extra ablations.) (Left) Instead of (Right) Instead of ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 145
+    },
+    {
+      "caption": "Table 5: (Great Apes DNA Classification.) Accuracy after fine-tuning on sequences of length \\(2^{10}=1024\\) up to \\(2^{20}=1048576\\) using pretrained models of the same context length. Random guessing is 20%. ",
+      "images": [],
+      "tables": 1,
+      "htmlLength": 920
+    },
+    {
+      "caption": "Table 6: YouTubeMix length scaling sequence lengths and batch sizes.",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 113
+    },
+    {
+      "caption": "Figure 18: (Audio Pretraining (YouTubeMix) Ablations.) As a uniformly-sampled “continuous” signal modality, audio waveforms actually benefit from LTI models which have matching inductive bias. (Left) Homogenous models (all blocks have the same parameterization) (Right) Only the center U-Net blocks are ablated; the outer blocks are Mamba-S4. Purple line is same as figure on left. ",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 446
+    },
+    {
+      "caption": "Table 7: (Memory benchmark.) Mamba’s memory footprint is comparable to the most optimized Transformer. Results for 125M models.",
+      "images": [],
+      "tables": 0,
+      "htmlLength": 172
+    }
+  ],
+  "captions": [
+    {
+      "tag": "FIGCAPTION",
+      "text": "Algorithm 1 SSM (S4)",
+      "next": "<p>1:\n                \n                \n              \\(x:\\mathtt{(B,L,D)}\\)\n\n</p>"
+    },
+    {
+      "tag": "FIGCAPTION",
+      "text": "Algorithm 2 SSM + Selection (S6)",
+      "next": "<p>1:\n                \n                \n              \\(x:\\mathtt{(B,L,D)}\\)\n\n</p>"
+    }
+  ],
+  "headings": [
+    "1 Introduction",
+    "2 State Space Models",
+    "3 Selective State Space Models",
+    "3.1 Motivation: Selection as a Means of Compression",
+    "3.2 Improving SSMs with Selection",
+    "3.3 Efficient Implementation of Selective SSMs",
+    "3.3.1 Motivation of Prior Models",
+    "3.3.2 Overview of Selective Scan: Hardware-Aware State Expansion",
+    "3.4 A Simplified SSM Architecture",
+    "3.5 Properties of Selection Mechanisms",
+    "3.5.1 Connection to Gating Mechanisms",
+    "3.5.2 Interpretation of Selection Mechanisms",
+    "3.6 Additional Model Details",
+    "4 Empirical Evaluation",
+    "4.1 Synthetic Tasks",
+    "4.1.1 Selective Copying",
+    "4.1.2 Induction Heads",
+    "4.2 Language Modeling",
+    "4.2.1 Scaling Laws",
+    "4.2.2 Downstream Evaluations",
+    "4.3 DNA Modeling",
+    "4.3.1 Scaling: Model Size",
+    "4.3.2 Scaling: Context Length",
+    "4.3.3 Synthetic Species Classification",
+    "4.4 Audio Modeling and Generation",
+    "4.4.1 Long-Context Autoregressive Pretraining",
+    "4.4.2 Autoregressive Speech Generation",
+    "4.5 Speed and Memory Benchmarks",
+    "4.6 Model Ablations",
+    "4.6.1 Architecture",
+    "4.6.2 Selective SSM",
+    "5 Discussion",
+    "6 Conclusion",
+    "Acknowledgments",
+    "References",
+    "Appendix A Discussion: Selection Mechanism",
+    "Appendix B Related Work",
+    "B.1 S4 Variants and Derivatives",
+    "B.2 SSM Architectures",
+    "B.3 Relationship to RNNs",
+    "B.4 Linear Attention",
+    "B.5 Long Context Models",
+    "Appendix C Mechanics of Selective SSMs",
+    "Appendix D Hardware-aware Algorithm For Selective SSMs",
+    "Appendix E Experimental Details and Additional Results",
+    "E.1 Synthetic Tasks",
+    "E.2 Language Modeling",
+    "E.2.1 Scaling Law Details",
+    "E.2.2 Additional Scaling Law Ablations",
+    "E.2.3 Downstream Evaluation Details",
+    "E.3 DNA Modeling",
+    "E.3.1 Pretraining Details",
+    "E.3.2 Scaling: Model Size Details",
+    "E.3.3 Scaling: Context Length Details",
+    "E.3.4 Species (Great Apes) Classification",
+    "E.4 Audio Details",
+    "E.4.1 YouTubeMix Audio Pretraining",
+    "E.4.2 SC09 Speech Generation",
+    "E.5 Efficiency Benchmark"
+  ],
+  "tables": [
+    {
+      "rows": 3,
+      "cols": 1,
+      "text": " \\(\\displaystyle h^{\\prime}(t)\\) \\(\\displaystyle=\\bm{A}h(t)+\\bm{B}x(t)\\) (1a) \\(\\displaystyle y(t)\\) \\(\\displaystyle=\\bm{C}h(t)\\) (1b) ",
+      "parent": "SECTION"
+    },
+    {
+      "rows": 3,
+      "cols": 1,
+      "text": " \\(\\displaystyle h_{t}\\) \\(\\displaystyle=\\overline{\\bm{A}}h_{t-1}+\\overline{\\bm{B}}x_{t}\\) (2a) \\(\\displaystyle y_{t}\\) \\(\\displaystyle=\\bm{C}h_{t}\\) (2b) ",
+      "parent": "SECTION"
+    },
+    {
+      "rows": 3,
+      "cols": 1,
+      "text": " \\(\\displaystyle\\bm{\\overline{K}}\\) \\(\\displaystyle=(\\bm{C}\\bm{\\overline{B}},\\bm{C}\\bm{\\overline{A}}\\bm{\\overline{B}},\\dots,\\bm{C}\\bm{\\overline{A}}^{k}\\bm{\\overline{B}},\\dots)\\) (3a) \\(\\displaystyle y",
+      "parent": "SECTION"
+    },
+    {
+      "rows": 1,
+      "cols": 4,
+      "text": " \\[\\overline{\\bm{A}}=\\exp(\\Delta\\bm{A})\\qquad\\overline{\\bm{B}}=(\\Delta\\bm{A})^{-1}(\\exp(\\Delta\\bm{A})-\\bm{I})\\cdot\\Delta\\bm{B}\\] (4) ",
+      "parent": "SECTION"
+    },
+    {
+      "rows": 2,
+      "cols": 5,
+      "text": " \\(\\displaystyle g_{t}\\) \\(\\displaystyle=\\sigma(\\mathsf{Linear}(x_{t}))\\) (5) \\(\\displaystyle h_{t}\\) \\(\\displaystyle=(1-g_{t})h_{t-1}+g_{t}x_{t}.\\) ",
+      "parent": "SECTION"
+    },
+    {
+      "rows": 9,
+      "cols": 4,
+      "text": " Model Arch. Layer Acc. S4 No gate S4 18.3 - No gate S6 97.0 H3 H3 S4 57.0 Hyena H3 Hyena 30.1 - H3 S6 99.7 - Mamba S4 56.4 - Mamba Hyena 28.4 Mamba Mamba S6 99.8 ",
+      "parent": "FIGURE"
+    },
+    {
+      "rows": 26,
+      "cols": 11,
+      "text": " Model Token. Pile LAMBADA LAMBADA HellaSwag PIQA Arc-E Arc-C WinoGrande Average ppl \\(\\downarrow\\) ppl \\(\\downarrow\\) acc \\(\\uparrow\\) acc \\(\\uparrow\\) acc \\(\\uparrow\\) acc \\(\\uparrow\\) acc \\(\\uparro",
+      "parent": "FIGURE"
+    },
+    {
+      "rows": 11,
+      "cols": 7,
+      "text": " Model Params NLL \\(\\downarrow\\) FID \\(\\downarrow\\) IS \\(\\uparrow\\) mIS \\(\\uparrow\\) AM \\(\\downarrow\\) SampleRNN 35.0M 2.042 8.96 1.71 3.02 1.76 WaveNet 4.2M 1.925 5.08 2.27 5.80 1.47 SaShiMi 5.8M 1.8",
+      "parent": "FIGURE"
+    },
+    {
+      "rows": 6,
+      "cols": 4,
+      "text": " Selective \\(\\Delta\\) Selective \\(\\bm{B}\\) Selective \\(\\bm{C}\\) Perplexity ✗ ✗ ✗ 10.93 ✗ ✓ ✗ 10.15 ✗ ✗ ✓ 9.98 ✓ ✗ ✗ 9.81 ✓ ✓ ✓ 8.71 ",
+      "parent": "FIGURE"
+    },
+    {
+      "rows": 1,
+      "cols": 3,
+      "text": " \\(\\displaystyle h(t)=-h(t)+x(t)\\) ",
+      "parent": "SECTION"
+    },
+    {
+      "rows": 3,
+      "cols": 4,
+      "text": " \\(\\displaystyle\\Delta_{t}\\) \\(\\displaystyle=\\tau_{\\Delta}(\\mathsf{Parameter}+s_{\\Delta}(x_{t}))\\) \\(\\displaystyle=\\mathsf{softplus}(\\mathsf{Parameter}+\\mathsf{Linear}(x_{t}))\\) \\(\\displaystyle=\\maths",
+      "parent": "SECTION"
+    },
+    {
+      "rows": 4,
+      "cols": 4,
+      "text": " \\(\\displaystyle\\overline{\\bm{A}}_{t}\\) \\(\\displaystyle=\\exp(\\Delta\\bm{A})=\\frac{1}{1+\\exp(\\mathsf{Linear}(x_{t}))}=\\sigma(-\\mathsf{Linear}(x_{t}))\\) \\(\\displaystyle=1-\\sigma(\\mathsf{Linear}(x_{t}))\\)",
+      "parent": "SECTION"
+    },
+    {
+      "rows": 2,
+      "cols": 4,
+      "text": " \\(\\displaystyle g_{t}\\) \\(\\displaystyle=\\sigma(\\mathsf{Linear}(x_{t}))\\) \\(\\displaystyle h_{t}\\) \\(\\displaystyle=(1-g_{t})h_{t-1}+g_{t}x_{t}\\) ",
+      "parent": "SECTION"
+    },
+    {
+      "rows": 9,
+      "cols": 3,
+      "text": " Model Params Test Accuracy (%) at Sequence Length \\(2^{6}\\) \\(2^{7}\\) \\(\\bm{2^{8}}\\) \\(2^{9}\\) \\(2^{10}\\) \\(2^{11}\\) \\(2^{12}\\) \\(2^{13}\\) \\(2^{14}\\) \\(2^{15}\\) \\(2^{16}\\) \\(2^{17}\\) \\(2^{18}\\) \\(2^{",
+      "parent": "FIGURE"
+    },
+    {
+      "rows": 5,
+      "cols": 3,
+      "text": " Model Params Accuracy (%) at Sequence Length \\(2^{10}\\) \\(2^{12}\\) \\(2^{14}\\) \\(2^{16}\\) \\(2^{18}\\) \\(2^{20}\\) HyenaDNA 1.4M 28.04 28.43 41.17 42.22 31.10 54.87 Mamba 1.4M 31.47 27.50 27.66 40.72 42.",
+      "parent": "FIGURE"
+    }
+  ],
+  "mathCount": 493
+}

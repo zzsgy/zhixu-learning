@@ -1,0 +1,2021 @@
+=== SOURCE_PDF_PAGE 2484 ===
+30.2. BEFORE YOU TUNE . . .                                                                        2457
+
+
+
+   Minimum valve velocity is a priority in processes where the manipulated variable has an effect on
+
+some other process in the system. For example, liquid level control in a multi-stage (multi-“effect”)
+
+evaporator system where the discharge flow from one evaporator becomes the incoming flow for
+
+another evaporator, is a system where sharp changes in the manipulated variable of one control loop
+
+can upset downstream processes:
+
+
+
+                                A multi-effect evaporator system
+
+
+
+
+
+                     Effect 1   LT           Effect 2   LT           Effect 3   LT
+
+
+
+                                LC                      LC                      LC
+
+
+
+
+
+
+
+
+
+    In other words, an aggressively-tuned level controller on an upstream evaporator (e.g. Effect 1)
+
+may achieve its goal of holding liquid level very steady in that evaporator by varying its out-going
+
+flow, but it will do so at the expense of causing level variations in all downstream evaporators. Cases
+
+such as this call for controller tuning (at least in the upstream effects) responding slowly to errors.
+
+Proportional action will very likely be limited to low gain values (high proportional band values),
+
+and derivative action (if any is used at all) should be set to respond only to the process variable, not
+
+to error (PV − SP). This leaves the main work of stabilizing the loop to integral action, even though
+
+we know that integral action tends to overshoot following setpoint changes in an integrating process
+
+such as liquid level control. Understand that tuning a PID loop with the goal of minimizing valve
+
+motion will result in longer deviations from setpoint than if the controller were tuned to respond
+
+faster to process or setpoint changes.
+
+=== SOURCE_PDF_PAGE 2485 ===
+2458                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.2.2     Identifying process and system hazards
+
+When students practice PID control in an Instrumentation program, they usually do so using
+
+computer simulation software and/or “toy” processes constructed in a lab environment. A potential
+
+disadvantage to this learning environment is a failure to recognize real problems that may develop
+
+when tuning an actual production process. Rarely will you find a completely isolated feedback loop
+
+in industry: generally there are interactive effects between control loops in a process, which means
+
+one cannot proceed to tune a loop with impunity.
+
+    A very important question to ask the operations personnel before tuning a loop is, “How far and
+
+how fast am I allowed to let the process variable increase and decrease?” Processes and process
+
+equipment may become dangerously unstable, for example, if certain temperatures become to high
+
+(or too low, as is the case in process liquids that solidify when cold). It is not uncommon for certain
+
+control loops in a process to be equipped with alarms, either hard or soft, that automatically shut
+
+down equipment if exceeded. Clearly, these “shutdown” limits must be avoided during the tuning
+
+of the process loop.
+
+    One should also examine the control strategy before proceeding to tune. Is this a cascaded
+
+loop? If so, the slave controller needs to be tuned before the master. Does this loop incorporate
+
+feedforward action to act on load changes? If so, the effectiveness of that feedforward loop (gain,
+
+dynamic compensation) should be checked and adjusted before the feedback loop is tuned. Are
+
+there limits in this loop? Is this a selector or override control strategy? If so, you need to be able
+
+to clearly tell which loop components are selected, and which signals are being limited, at any given
+
+time.
+
+    Another consideration is whether or not the process is in a “normal” condition before you attempt
+
+to improve its performance. Ask the operations personnel if this is a typical day, or if there is
+
+some abnormal condition in effect (equipment shutdown, re-routing of flows, significantly different
+
+production rates, etc.) that might skew the response of the process loop to be tuned. Once again
+
+we see a need for input from the operations personnel, because they know the day-to-day behavior
+
+of the system better than anyone else.
+
+=== SOURCE_PDF_PAGE 2486 ===
+30.2. BEFORE YOU TUNE . . .                                                                       2459
+
+
+
+30.2.3     Identifying the problem(s)
+
+One of the questions I advise instrument technicians to ask of operators when diagnosing any
+
+process problem is simply, “How long has this problem existed?” The age of a problem can be
+
+a very important indicator of possible causes. If you were told that a problem suddenly developed
+
+after the last night shift, you would be inclined to suspect an equipment failure, or something
+
+else that could happen suddenly (e.g. a hand valve someone opened or shut when they shouldn’t
+
+have). Alternatively, if you were told a problem has been in existence since the day the process
+
+was constructed, you would be more inclined to suspect an issue with system design or improper
+
+installation. This same diagnostic technique – obtaining a “history” of the “patient” – applies to loop
+
+tuning as well. A control loop that suddenly stopped working as it should might be suffering from
+
+an instrument failure (or an unauthorized change of controller parameters), whereas a chronically
+
+misbehaving loop would more likely be suffering from poor design, bad instrument installation, or a
+
+controller that was never tuned properly.
+
+    In either case, poor control is just as likely to be caused by field instrument problems as it
+
+is by incorrect PID tuning parameters. No PID settings can fully compensate for faulty field
+
+instrumentation, but it is possible for some instrument problems to be “masked” by controller
+
+tuning. Your first step in actually manipulating the control loop should be a check of instrument
+
+health. Thankfully, this is relatively easy to do by performing a series of “step-change” tests with
+
+the controller in manual mode. By placing the controller in manual and making small changes in
+
+output signal (remember to check with operations to see how far you are allowed to move the output,
+
+and how far you can let the PV drift!), you can determine much about the process and the loop
+
+instrumentation, including:
+
+
+
+   • Whether the PV signal is “noisy” (first turn off all damping in the controller and transmitter)
+
+
+
+   • How much “stiction” is in the control valve
+
+
+
+   • Whether the process is integrating, runaway, or self-regulating
+
+
+
+   • Process gain (and whether this gain is stable or if it changes as PV changes)
+
+
+
+   • Process lag time and lag degree (first-order versus multiple-order)
+
+
+
+   • Process dead time
+
+
+
+    Such an open-loop test might reveal potential problems without pinpointing the exact nature or
+
+location of those problems. For example, a large lag time may be intrinsic to the process, or it may
+
+be the result of a poorly-installed sensor (e.g. a thermocouple not pushed to touch the bottom of its
+
+thermowell) or even a control valve in need of a volume booster or positioner. Dead time measured
+
+in an open-loop test may also be intrinsic to the process (transport delay), intrinsic to the sensor
+
+(e.g. a gas chromatograph where each analysis cycle takes several minutes of time), or it could be
+
+the result of stiction in the valve. The only way to definitively identify the problem is to test the
+
+instruments themselves, ideally in the field location.
+
+
+
+   An indispensable tool for identifying loop problems is a trend recorder, showing all the relevant
+
+variables in a control loop graphed over time. In order to obtain the best “view” of the process, you
+
+need to make sure the graphing trend display has sufficient resolution and responsiveness. If the
+
+=== SOURCE_PDF_PAGE 2487 ===
+2460                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+trend fails to show fine details such as noise in the process, it is possible that the graphing device
+
+will be insufficient for your needs.
+
+    If this is the case, you may still perform response tests of the loop, but you will have to use
+
+some other instrument(s) to graph the controller and process actions. A modern tool useful for this
+
+purpose is a portable computer with a data acquisition device connected, giving the computer the
+
+ability to read instrument signal voltages. Many data graphing programs exist for taking acquired
+
+data and plotting it over the time domain. Data acquisition modules with sample rates in the
+
+thousands of samples per second are available for very modest prices.
+
+
+
+30.2.4     Final precautions
+
+Be prepared to document your work! This means capturing and recording “screen shot” images of
+
+process trend graphs, both for the initial open-loop tests and the closed-loop PID trials. It also
+
+means documenting the original PID settings of the controller, and all PID setting values attempted
+
+during the tuning process (linked to their respective trend graphs, so it will be easy to tell which
+
+sets of PID constants produced which process responses). If there are any instrument configuration
+
+settings (e.g. damping time values in process transmitters) changed during the tuning exercise, both
+
+the original values and all your changes need to be documented as well.
+
+
+
+    As a final word, I would like to cast a critical vote against auto-tuning controllers. With all due
+
+respect for the engineers who work hard to make controllers “intelligent” enough to adjust their
+
+own PID settings, there is no controller in the world able to account for all the factors described in
+
+this “Before you tune . . .” section. Feel free to use the automatic tuning feature of a controller,
+
+but only after you have ensured all instrument and process problems are corrected, and after you
+
+have confirmed the tuning goal of the controller matches the behavioral goal of the control loop as
+
+defined by the operators (e.g. fast response versus minimum overshoot, etc.). Some people in the
+
+automation business are over-confident with regard to the capabilities of auto-tuning controllers.
+
+We would all do well to recognize this feature as a tool, and just like any other tool it is only as
+
+useful as the person handling it is knowledgeable regarding how and why it works. Wielding any
+
+tool in ignorance is a recipe for disaster.
+
+=== SOURCE_PDF_PAGE 2488 ===
+30.3. QUANTITATIVE PID TUNING PROCEDURES                                                         2461
+
+
+
+30.3      Quantitative PID tuning procedures
+
+A quantitative PID tuning procedure is a step-by-step approach leading directly to a set of numerical
+
+values to be used in a PID controller. These procedures may be split into two categories: open loop
+
+and closed loop. An “open loop” tuning procedure is implemented with the controller in manual
+
+mode: introducing a step-change to the controller output and then mathematically analyzing the
+
+results of the process variable response to calculate appropriate PID settings for the controller to
+
+use when placed into automatic mode. A “closed loop” tuning procedure is implemented with the
+
+controller in automatic mode: adjusting tuning parameters to achieve an easily-defined result, then
+
+using those PID parameter values and information from a graph of the process variable over time
+
+to calculate new PID parameters.
+
+
+
+    Quantitative PID tuning got its start with a paper published in the November 1942 Transactions
+
+of the American Society of Mechanical Engineers written by two engineers named Ziegler and
+
+Nichols. “Optimum Settings For Automatic Controllers” is a seminal paper, and deserves to be read
+
+by every serious student of process control theory. That Ziegler’s and Nichols’ recommendations for
+
+PID controller settings may still be found in modern references more than 60 years after publication
+
+is a testament to its impact in the field of industrial control. Although dated in its terminology
+
+and references to pneumatic controller technology (some controllers mentioned as not even having
+
+adjustable proportional response, and others as having only discrete degrees of reset adjustment
+
+rather than continuously variable settings!), the PID algorithm described by its authors and the
+
+effects of P, I, and D adjustments on process control behavior are as valid today as they were then.
+
+    This section is devoted to a discussion of quantitative PID tuning procedures in general, and
+
+the “Ziegler-Nichols” methods in specific. It is the opinion of this author that the Ziegler-Nichols
+
+tuning methods are useful primarily as historical references, and indeed suffer from serious practical
+
+impediments. The most serious reservation I have with the Ziegler-Nichols methods (and in fact
+
+any algorithmic procedure for PID tuning) is that these methods tend to absolve the practitioner
+
+of responsibility for understanding the process they intend to tune. Any time you provide people
+
+with step-by-step instructions to perform complex tasks, there will be a great many readers of those
+
+instructions tempted to mindlessly follow the instructions, even to their doom. PID tuning is one of
+
+these “complex tasks,” and there is significant likelihood for a person to do more harm than good if
+
+all they do is implement a step-by-step approach rather than understand what they are doing, why
+
+they are doing it, and what it means if the results do not meet with satisfaction. Please bear this
+
+in mind as you study any PID tuning procedure, Ziegler-Nichols or otherwise.
+
+=== SOURCE_PDF_PAGE 2489 ===
+2462                 CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.3.1     Ziegler-Nichols closed-loop (“Ultimate Gain”)
+
+Closed-loop refers to the operation of a control system with the controlling device in “automatic”
+
+mode, where the flow of the information from sensing element to transmitter to controller to control
+
+element to process and back to sensor represents a continuous (“closed”) feedback loop. If the
+
+total amount of signal amplification provided by the instruments is too much, the feedback loop
+
+will self-oscillate at the system’s natural (resonant) frequency. While oscillation is almost always
+
+considered undesirable in a control system, it may be used as an exploratory test of process dynamics
+
+if the controller acts purely on proportional action (no integral or derivative action): providing data
+
+useful for calculating effective PID controller settings. Thus, a “closed-loop” PID tuning procedure
+
+entails disabling any integral or derivative actions in the controller, then raising the gain value of the
+
+controller just far enough that self-sustaining oscillations ensue. The minimum amount of controller
+
+gain necessary to sustain sinusoidal oscillations is called the ultimate sensitivity (Su ) or ultimate
+
+gain (Ku ) of the process, while the time (period) between successive oscillation peaks is called the
+
+ultimate period (Pu ) of the process. We may then use the measured values of Ku and Pu to calculate
+
+reasonable controller tuning parameter values (Kp , τi , and/or τd ).
+
+    When performing such a test on a process loop, it is important to ensure the oscillation peaks
+
+do not reach the limits of the instrumentation, either measurement or final control element. In
+
+other words, in order for the oscillation to accurately reveal the process characteristics of ultimate
+
+sensitivity and ultimate period, the oscillations must be naturally limited and not artificially limited
+
+by either the transmitter or the control valve saturating. Oscillations characterized by either the
+
+transmitter or the final control element reaching their range limits should be avoided in order to
+
+obtain the best closed-loop oscillatory test results. An illustration is shown here as a model of what
+
+to avoid:
+
+
+
+                                 Output saturates, or "limits," at positive peaks
+
+               100
+
+                95
+
+                90            Output                      A "limit cycle" oscillation
+
+                85
+
+                80
+
+                75
+
+                70
+
+                65                 PV
+
+                60
+
+                55     SP
+
+           %    50
+
+                45
+
+                40
+
+                35
+
+                30
+
+                25
+
+                20
+
+                15
+
+                10
+
+                 5
+
+                 0
+
+
+
+                                                 Time
+
+
+
+   Here the controller gain is set too high, the result being saturation at the positive peaks of
+
+the output waveform. The controller gain should be decreased until symmetrical, sinusoidal waves
+
+=== SOURCE_PDF_PAGE 2490 ===
+30.3. QUANTITATIVE PID TUNING PROCEDURES                                                                         2463
+
+
+
+result.
+
+   If the controller in question is proportional-only (i.e. capable of providing no integral or derivative
+
+control actions), Ziegler and Nichols’ recommendation is to set the controller gain26 to one-half the
+
+value of the ultimate sensitivity determined in the closed-loop test, which I will call ultimate gain
+
+(Ku ) from now on:
+
+
+
+                                                    Kp = 0.5Ku
+
+Where,
+
+   Kp = Controller gain value that you should enter into the controller for good performance
+
+   Ku = “Ultimate” gain determined by increasing controller gain until self-sustaining oscillations
+
+are achieved
+
+
+
+    Generally, a controller gain of one-half the experimentally determined “ultimate” gain results
+
+in reasonably quick response to setpoint and process load changes. Oscillations of the process
+
+variable following such setpoint and load changes typically damp with each successive wave peak
+
+being approximately one-quarter the amplitude of the one preceding. This is known as quarter-wave
+
+damping. While certainly not ideal, it is a compromise between fast response and stability.
+
+    The following process trend shows what “quarter-wave damping” looks like with the controller
+
+in automatic mode, with the process variable (PV) exhibiting decaying oscillations following a step-
+
+change in setpoint (SP):
+
+
+
+                 100
+
+                  95
+
+                  90
+
+                  85                                                 x
+
+                  80                                                                1
+
+                  75                                                                4
+
+                                                                                      x
+
+                  70
+
+                  65
+
+                  60
+
+                  55
+
+             %    50           PV
+
+                  45
+
+                  40           SP
+
+                  35
+
+                  30
+
+                  25
+
+                  20
+
+                  15
+
+                  10
+
+                   5
+
+                   0
+
+
+
+                                                       Time
+
+
+
+
+
+
+
+
+
+  26 Note that this is truly the gain of the controller, not the proportional band. If you were to enter a proportional
+
+
+
+band value one-half the proportional band value necessary to sustain oscillations, the controller would (obviously)
+
+oscillate completely out of control!
+
+=== SOURCE_PDF_PAGE 2491 ===
+2464                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   Ziegler and Nichols were careful to qualify quarter-wave damping as less than optimal for some
+
+applications. In their own words (page 761):
+
+
+
+       “The statement that a sensitivity setting of one half the ultimate with attendant 25
+
+       per cent amplitude ratio gives optimum control must be modified in some cases. For
+
+       example, the actual level maintained by a liquid-level controller might not be nearly as
+
+       important as the effect of sudden valve movements on further portions of the process. In
+
+       this case the sensitivity should be lowered to reduce the amplitude ratio even though the
+
+       offset is increased by so doing. On the other hand, a pressure-control application giving
+
+       oscillations with very short period could be set to give an 80 or 90 per cent amplitude
+
+       ratio. Due to the short period, a disturbance would die out in reasonable time, even
+
+       though there were quite a few oscillations. The offset would be reduced somewhat though
+
+       it should be kept in mind that it can never be reduced to less than one half of the amount
+
+       given at our previously defined optimum sensitivity of one half the ultimate.”
+
+
+
+    Some would argue (myself included) that quarter-wave damping exercises the control valve
+
+needlessly, causing undue stem packing wear and consuming large quantities of compressed air over
+
+time. Given the fact that all modern process controllers have integral (reset) capability, unlike the
+
+simple pneumatic controllers of Ziegler and Nichols’ day, there is really no need to tolerate prolonged
+
+offset (failure of the process variable to exactly equalize with setpoint over time) as a necessary cost
+
+of avoiding valve oscillation.
+
+    If the controller in question has integral (reset) action in addition to proportional, Ziegler and
+
+Nichols’ recommendation is to set the controller gain to slightly less than one-half the value of the
+
+ultimate sensitivity, and to set the integral time constant27 to a value slightly less than the ultimate
+
+period:
+
+
+
+                                                   Kp = 0.45Ku
+
+
+
+                                                             Pu
+
+                                                      τi =
+
+                                                             1.2
+
+Where,
+
+    Kp = Controller gain value that you should enter into the controller for good performance
+
+    Ku = “Ultimate” gain determined by increasing controller gain until self-sustaining oscillations
+
+are achieved
+
+    τi = Controller integral setting that you should enter into the controller for good performance
+
+(minutes per repeat)
+
+    Pu = “Ultimate” period of self-sustaining oscillations determined when the controller gain was
+
+set to Ku (minutes)
+
+
+
+
+
+
+
+
+
+  27 Either minutes per repeat or seconds per repeat. If the controller’s integral rate is expressed in units of repeats
+
+
+
+per minute (or second), the formula would be Ki = 1.2
+
+                                                    P
+
+                                                       .
+
+                                                       u
+
+=== SOURCE_PDF_PAGE 2492 ===
+30.3. QUANTITATIVE PID TUNING PROCEDURES                                                                        2465
+
+
+
+   If the controller in question has all three control actions present (full PID), Ziegler and Nichols’
+
+recommendation is to set the controller tuning constants as follows:
+
+
+
+                                                   Kp = 0.6Ku
+
+
+
+                                                             Pu
+
+                                                      τi =
+
+                                                              2
+
+                                                             Pu
+
+                                                      τd =
+
+                                                              8
+
+Where,
+
+    Kp = Controller gain value that you should enter into the controller for good performance
+
+    Ku = “Ultimate” gain determined by increasing controller gain until self-sustaining oscillations
+
+are achieved
+
+    τi = Controller integral setting that you should enter into the controller for good performance
+
+(minutes per repeat)
+
+    τd = Controller derivative setting that you should enter into the controller for good performance
+
+(minutes)
+
+    Pu = “Ultimate” period of self-sustaining oscillations determined when the controller gain was
+
+set to Ku (minutes)
+
+
+
+    An important caveat with any tuning procedure based on ultimate gain is the potential to cause
+
+trouble in a process while experimentally determining the ultimate gain. Recall that “ultimate”
+
+gain is the amount of controller gain (proportional action) resulting in self-sustaining oscillations
+
+of constant amplitude. In order to precisely determine this gain setting, one must spend some
+
+time provoking the process with sudden setpoint changes (to induce oscillation) and experimenting
+
+with greater and greater gain settings until constant oscillation amplitude is achieved. Any more
+
+gain than the “ultimate” value, of course, leads to ever-growing oscillations which may be brought
+
+under control only by decreasing controller gain or switching to manual mode (thereby stopping all
+
+feedback in the system). The problem with this is, one never knows for certain when ultimate gain
+
+is achieved until this critical value has been exceeded, as evidenced by ever-growing oscillations.
+
+In other words, the system must be brought to the brink of total instability in order to determine
+
+its ultimate gain value. Not only is this time-consuming to achieve – especially in systems where
+
+the natural period of oscillation is long, as is the case with many temperature and composition
+
+control applications – but potentially hazardous to equipment and certainly detrimental to process
+
+quality28 . In fact, one might argue that any process tolerant of such abuse probably doesn’t need
+
+to be well-tuned at all!
+
+    Despite its practical limitations, the rules given by Ziegler and Nichols do shed light on the
+
+relationship between realistic P, I, and D tuning parameters and the operational characteristics
+
+of the process. Controller gain should be some fraction of the gain necessary for the process to
+
+self-oscillate. Integral time constant should be proportional to the process time constant; i.e. the
+
+  28 Imagine informing the lead operations manager or a unit supervisor in a chemical processing facility you wish
+
+
+
+to over-tune the temperature controller in the main reaction furnace or the pressure controller in one of the larger
+
+distillation columns until it nearly oscillates out of control, and that doing so may necessitate hours of unstable
+
+operation before you find the perfect gain setting. Consider yourself fortunate if your declaration of intent does not
+
+result in security personnel escorting you out of the control room.
+
+=== SOURCE_PDF_PAGE 2493 ===
+2466                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+“slower” the process is to respond, the “slower” (less aggressive) the controller’s integral response
+
+should be. Derivative time constant should likewise be proportional to the process time constant,
+
+although this has the opposite meaning from the perspective of aggressiveness: a “slow” process
+
+deserves a long derivative time constant; i.e. more aggressive derivative action.
+
+=== SOURCE_PDF_PAGE 2494 ===
+30.3. QUANTITATIVE PID TUNING PROCEDURES                                                                            2467
+
+
+
+30.3.2       Ziegler-Nichols open-loop
+
+In contrast to the first tuning technique presented by Ziegler and Nichols in their landmark 1942
+
+paper where the process was made to oscillate using proportional-only automatic control and the
+
+parameters of that oscillation served to define PID tuning parameters, their second tuning technique
+
+did not even rely on the presence of a controller. Instead, this second technique consisted of making
+
+a manual “step-change” of the control element (valve) and analyzing the resulting effect on the
+
+process variable, much the same way as described in the Process Characterization section of this
+
+chapter (section 30.1 beginning on page 2412).
+
+    After making the step-change in output signal with the controller in manual mode, the process
+
+variable trend is closely analyzed for two salient features: the dead time and the reaction rate. Dead
+
+time (L)29 is the amount of time delay between the output step-change and the first indication of
+
+process variable change. Reaction rate is the maximum rate at which the process variable changes
+
+following the output step-change (the maximum time-derivative of the process variable):
+
+
+
+
+
+ %
+
+ 100
+
+  95
+
+  90
+
+ 85
+
+ 80
+
+  75
+
+  70                                                     Reaction rate tangent line
+
+                                    ∆m
+
+ 65               Output
+
+ 60
+
+  55                            (dead time)
+
+  50                                L                                                                  ∆PV
+
+                                                         ∆PV                R = Reaction rate =
+
+  45                   PV                                                                               ∆t
+
+  40
+
+ 35
+
+ 30
+
+  25
+
+                                                ∆t
+
+  20
+
+ 15
+
+ 10
+
+  5
+
+  0
+
+  0:00          0:30         1:00             1:30     2:00          2:30             3:00      3:30         4:00
+
+
+
+                                    Time (Minutes:Seconds)
+
+    Dead time and reaction rate are responses common to self-regulating and integrating processes
+
+alike. Whether or not the process variable ends up stabilizing at some new value, its rate of rise will
+
+  29 Unfortunately, Ziegler and Nichols chose to refer to dead time by the word lag in their paper. In modern technical
+
+
+
+parlance, “lag” refers to a first-order inverse-exponential function, which is fundamentally different from dead time.
+
+=== SOURCE_PDF_PAGE 2495 ===
+2468                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+reach some maximum value following the output step-change, and this will be the reaction rate of
+
+the process30 . The unit of measurement for reaction rate is percent per minute:
+
+
+
+                                                 ∆PV   [Percent rise]
+
+                                           R=        =
+
+                                                  ∆t   [Minutes run]
+
+   While dead time in a process tends to be constant regardless of the output step-change magnitude,
+
+reaction rate tends to vary directly with the magnitude of the output step-change. For example, an
+
+output step-change of 10% will generally cause the PV to rise at a rate twice as steep compared to
+
+the effects of a 5% output step-change. In order to ensure our predictive calculations capture only
+
+what is inherent to the process and not our own arbitrary open-loop tuning actions, we must include
+
+the output step-change magnitude (∆m) in those calculations as well31 .
+
+
+
+   If the controller in question is proportional-only (i.e. capable of providing no integral or derivative
+
+control actions), Ziegler and Nichols’ recommendation is to set the controller gain as follows:
+
+                                                             ∆m
+
+                                                      Kp =
+
+                                                             RL
+
+Where,
+
+  Kp = Controller gain value that you should enter into the controller for good performance
+
+  ∆m = Output step-change magnitude made while testing in open-loop (manual) mode (percent)
+
+                                PV (percent per minute)
+
+  R = Process reaction rate = ∆∆t
+
+  L = Process dead time (minutes)
+
+
+
+    If the controller in question has integral (reset) action in addition to proportional, Ziegler and
+
+Nichols’ recommendation is to set the controller gain to 90% of the proportional-only value, and to
+
+set the integral time constant to a value just over three times the measured dead time value:
+
+                                                               ∆m
+
+                                                    Kp = 0.9
+
+                                                               RL
+
+
+
+                                                      τi = 3.33L
+
+Where,
+
+   Kp = Controller gain value that you should enter into the controller for good performance
+
+   ∆m = Output step-change magnitude made while testing in open-loop (manual) mode (percent)
+
+   R = Process reaction rate = ∆∆t PV (percent per minute)
+
+   L = Process dead time (minutes)
+
+   τi = Controller integral setting that you should enter into the controller for good performance
+
+(minutes per repeat)
+
+
+
+
+
+
+
+  30 Right away, we see a weakness in the Ziegler-Nichols open-loop method: it makes absolutely no distinction between
+
+
+
+self-regulating and integrating process types. We know this is problematic from the analysis of each process type in
+
+sections 30.1.1 and 30.1.2.
+
+  31 Ziegler and Nichols’ approach was to define a normalized reaction rate called the unit reaction rate, equal in
+
+           R
+
+value to ∆m   . I opt to explicitly include ∆m in all the tuning parameter equations in order to avoid the possibility of
+
+confusing reaction rate with unit reaction rate.
+
+=== SOURCE_PDF_PAGE 2496 ===
+30.3. QUANTITATIVE PID TUNING PROCEDURES                                                         2469
+
+
+
+   If the controller has full PID capability, Ziegler and Nichols’ recommendation is to set the
+
+controller gain to 120% of the proportional-only value, to set the integral time constant to twice the
+
+measured dead time value, and to set the derivative time constant to one-half the measured dead
+
+time value:
+
+                                                       ∆m
+
+                                            Kp = 1.2
+
+                                                       RL
+
+
+
+                                               τi = 2L
+
+
+
+
+
+                                              τd = 0.5L
+
+Where,
+
+   Kp = Controller gain value that you should enter into the controller for good performance
+
+   ∆m = Output step-change magnitude made while testing in open-loop (manual) mode (percent)
+
+   R = Process reaction rate = ∆∆t PV (percent per minute)
+
+   L = Process dead time (minutes)
+
+   τi = Controller integral setting that you should enter into the controller for good performance
+
+(minutes per repeat)
+
+   τd = Controller derivative setting that you should enter into the controller for good performance
+
+(minutes)
+
+
+
+    As you can see, the Ziegler-Nichols open-loop tuning method relies heavily on dead time (L) as
+
+a descriptive parameter for the process. This may be problematic in processes having insubstantial
+
+dead time, as the small L values obtained during the open-loop test will predict large controller
+
+gain (Kp ) and aggressive integral (τi ) time constant values, often too large to be practical. The
+
+open-loop method, however, is less disruptive to an operating process than the closed-loop method
+
+(which necessitated over-tuning the controller to the brink of total instability).
+
+    Another limitation, common to both the closed-loop and open-loop tuning methods, is that other
+
+factors in the process such as noise and hysteresis are completely overlooked. Noise is troublesome
+
+for large controller gain values (because the controller’s proportional action reproduces that noise
+
+on the output) and is especially troublesome for derivative action which amplifies any noise it sees.
+
+Hysteresis causes integral action to continually “hunt” up and down, leading to cycling of the process
+
+variable. The lesson here is that no algorithmic PID tuning method can replace informed judgment
+
+on the part of the person tuning the loop. The methods proposed by Ziegler and Nichols (and
+
+others!) are merely starting points, and should never be taken as a definitive answer for controller
+
+tuning.
+
+=== SOURCE_PDF_PAGE 2497 ===
+2470                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.4      Heuristic PID tuning procedures
+
+In contrast to quantitative tuning procedures where definite numerical values for P, I, and D
+
+controller settings are obtained through data collection and analysis, a heuristic tuning procedure
+
+is one where general rules are followed to obtain approximate or qualitative results. The majority
+
+of PID loops in the world have been tuned with such methods, for better or for worse. My goal in
+
+this section is to optimize the effectiveness of such tuning methods.
+
+    When I was first educated on the subject of PID tuning, I learned this rather questionable tuning
+
+procedure:
+
+
+
+  1. Configure the controller for proportional action only (integral and derivative control actions
+
+     set to minimum effect), setting the gain near or at 1.
+
+
+
+  2. Increase controller gain until self-sustaining oscillations are achieved, “bumping” the setpoint
+
+     value up or down as necessary to provoke oscillations.
+
+
+
+  3. When the ultimate gain is determined, reduce the aggressiveness of proportional action by a
+
+     factor of two.
+
+
+
+  4. Repeat steps 2 and 3, this time adjusting integral action instead of proportional.
+
+
+
+  5. Repeat steps 2 and 3, this time adjusting derivative action instead of proportional.
+
+
+
+    The first three steps of this procedure are identical to the steps recommended by Ziegler and
+
+Nichols for closed-loop tuning. The last two steps are someone else’s contribution. The results of
+
+this method are generally poor, and I strongly recommend against using it!
+
+
+
+    While this particular procedure is crude and ineffective, it does illustrate a useful principle in
+
+trial-and-error PID tuning: we can tune a PID-controlled process by incrementally adjusting the
+
+aggressiveness of a controller’s P, I, and/or D actions until we see oscillations (suggesting the action
+
+has become too aggressive), then reducing the aggressiveness of the action until stable control is
+
+achieved. The “trick” to doing this effectively and efficiently is knowing which action(s) to focus on,
+
+which action(s) to avoid, and how to tell which of the actions is too aggressive when things do begin
+
+to oscillate. The following portions of this subsection describe the utility of each control action, the
+
+limitations of each, and how to recognize an overly-aggressive condition.
+
+    Much improvement may be made to any “trial-and-terror” PID tuning procedure if one is aware
+
+of the process characteristics and recognizes the applicability of P, I, and D actions to those process
+
+characteristics. Random experimentation with P, I, and D parameter values is tedious at best and
+
+dangerous at worst! As always, the key is to understand the role of each action, their applicability to
+
+different process types, and their limitations. The competent loop-tuner should be able to visually
+
+analyze trends of PV, SP, and Output, and be able to discern the degrees of P, I, and D action in
+
+effect at any given time in that trend.
+
+=== SOURCE_PDF_PAGE 2498 ===
+30.4. HEURISTIC PID TUNING PROCEDURES                                                                             2471
+
+
+
+    Here is an improved PID tuning technique employing heuristics (general rules) regarding P, I,
+
+and D actions. It is assumed that you have taken all necessary safety precautions (e.g. you know
+
+the hazards of the process and the limits you are allowed to change it) and other steps recommended
+
+in the “Before You Tune . . .” section (30.2) beginning on page 2455:
+
+
+
+   1. Perform open-loop (manual-mode) tests of the process to determine its natural characteristics
+
+      (e.g. self-regulating versus integrating versus runaway, steady-state gain, noisy versus calm,
+
+      dead time, time constant, lag order) and to ensure no field instrument or process problems
+
+      exist (e.g. control valve with excessive friction, inconsistent process gain, large dead time).
+
+      Correct all problems before proceeding 32 .
+
+
+
+   2. Identify any controller actions that may be problematic (e.g. derivative action on a noisy
+
+      process), noting to use them sparingly or not at all.
+
+
+
+   3. Identify whether the process will depend mostly on proportional action or integral action for
+
+      stability. This will be the controller’s “dominant” action when tuned. You may find the chart
+
+      on page 2473 useful for this.
+
+
+
+   4. Start with all terms of the controller set for minimal response (minimal P, minimal I, no D).
+
+
+
+   5. Set the dominant action to some safe value33 (e.g. gain less than 1, integral time much longer
+
+      than time constant of process) and check the loop’s response to setpoint and/or load changes
+
+      in automatic mode.
+
+
+
+   6. Increase aggressiveness of this action until a point is reached where any more causes excessive
+
+      overshoot or oscillation.
+
+
+
+   7. Increase aggressiveness of the other action(s) as needed to achieve the best compromise between
+
+      stability and quick response.
+
+
+
+   8. If the loop ever shows signs of being too aggressive (e.g. oscillations), use the technique
+
+      of phase-shift comparison between PV and Output trends (see page 2474) to identify which
+
+      controller action to attenuate.
+
+
+
+   9. Repeat the last three steps as often as needed.
+
+
+
+    Note: the loop should never “porpoise” (see page 2478) when responding to a setpoint or load
+
+change! Some oscillation around setpoint may be tolerable (especially when optimizing the tuning
+
+for fast response to setpoint and load changes), but “porpoising” is always something to avoid.
+
+   32 This is very important: no degree of controller “tuning” will fix a poor control valve, noisy transmitter, or ill-
+
+
+
+designed process. If your open-loop tests reveal significant process problems, you must remedy them before attempting
+
+to tune the controller.
+
+   33 It is important to know which PID equation your controller implements in order to adjust just one action (P,
+
+
+
+I, or D) of the controller without affecting the others. Most PID controllers, for example, implement either the
+
+“Ideal” or “Series” equations, where the gain value (Kp ) multiplies every action in the controller including integral
+
+and derivative. If you happen to be tuning such a controller for integral-dominant control, you cannot set the gain
+
+to zero (in order to minimize proportional action) because this will nullify integral action too! Instead, you must set
+
+Kp to some value small enough that the proportional action is minimal while allowing integral action to function.
+
+=== SOURCE_PDF_PAGE 2499 ===
+2472                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.4.1     Features of P, I, and D actions
+
+Purpose of each action
+
+   • Proportional action is the “universal” control action, capable of providing at least marginal
+
+     control quality for any process.
+
+   • Integral action is useful for eliminating offset caused by load variations and process self-
+
+     regulation.
+
+   • Derivative action is useful for canceling lags, but useless by itself.
+
+
+
+Limitations of each action
+
+   • Proportional action will cause oscillations if sufficiently aggressive, in the presence of lags
+
+     and/or dead time. The more lags (higher-order), the worse the problem. It also directly
+
+     reproduces process noise onto the output signal.
+
+   • Integral action will cause oscillation if sufficiently aggressive, in the presence of lags and/or
+
+     dead time. Any amount of integral action will guarantee overshoot following setpoint changes
+
+     in purely integrating processes.
+
+   • Derivative action dramatically amplifies process noise, and will cause oscillations in fast-
+
+     acting processes.
+
+
+
+Special applicability of each action
+
+   • Proportional action works exceptionally well when aggressively applied to processes lacking
+
+     the phase shift necessary to oscillate: self-regulating processes dominated by first-order lag,
+
+     and purely integrating processes.
+
+   • Integral action works exceptionally well when aggressively applied to fast-acting, self-
+
+     regulating processes. Has the unique ability to ignore process noise.
+
+   • Derivative action works exceptionally well to speed up the response of processes dominated
+
+     by large lag times, and to help stabilize runaway processes. Small amounts of derivative action
+
+     will sometimes allow more aggressive P and/or I actions to be used than otherwise would be
+
+     possible without unacceptable overshoot.
+
+
+
+Gain and phase shift of each action
+
+   • Proportional action acts on the present, adding no phase shift to a sinusoidal signal. Its
+
+     gain is constant for any signal frequency.
+
+   • Integral action acts on the past, adding a −90o phase shift to a sinusoidal signal. Its gain
+
+     decreases with increasing frequency.
+
+   • Derivative action acts on the future, adding a +90o phase shift to a sinusoidal signal. Its
+
+     gain increases with increasing frequency.
+
+=== SOURCE_PDF_PAGE 2500 ===
+30.4. HEURISTIC PID TUNING PROCEDURES                                                                         2473
+
+
+
+30.4.2      Tuning recommendations based on process dynamics
+
+Knowing which control actions to focus on first is a matter of characterizing the process (identifying
+
+whether it is self-regulating, integrating, runaway, noisy, has lag or dead time, or any combination
+
+of these traits based on an open-loop response test34 ) and then selecting the best actions to fit those
+
+characteristics. The following table shows some general recommendations for fitting PID tuning to
+
+different process characteristics
+
+
+
+
+
+
+
+                             Pure self-        May be controlled with aggressive integral action,
+
+                             regulating        and perhaps with a bit of proportional action.
+
+                                               Use absolutely no derivative action!
+
+
+
+                            Self-reg w/        Responds well to aggressive proportional action,
+
+                            pure 1st order     with integral action needed only for recovery from
+
+                            lag                load changes.
+
+                                                Proportional action needed for quick response to setpoint
+
+                            Self-reg w/         changes, integral action needed for recovery from load changes,
+
+                            multiple lags       and derivative needed to prevent overshoot. Proportional and
+
+                                                integral actions are limited by tendency to oscillate.
+
+
+
+
+
+                             Integrating        Proportional action should be aggressive as possible without
+
+                                                generating oscillations. Integral action needed only for recovery
+
+                             w/ lag(s)          from load changes.
+
+
+
+
+
+                             Pure              Responds well to aggressive proportional action,
+
+                             integrating       with integral action needed only for recovery from
+
+                                               load changes.
+
+
+
+
+
+General rules:
+
+
+
+   • Use no derivative action if the process signal is “noisy”
+
+
+
+   • Use proportional action sparingly if the process signal is “noisy”
+
+
+
+   • The slower the time lag(s), the less integral action to use (a good approximation is to set the
+
+     integration time τi equal to the measured lag time of the process)
+
+
+
+   • The higher-order the time lag(s), the less proportional action (gain) to use
+
+
+
+   • Self-regulating processes need integral action
+
+
+
+   • Integrating processes need proportional action
+
+  34 Recall that an open-loop response test consists of placing the loop controller in manual mode, introducing a
+
+
+
+step-change to the controller output (manipulated variable), and analyzing the time-domain response of the process
+
+variable as it reacts to that perturbation.
+
+=== SOURCE_PDF_PAGE 2501 ===
+2474                      CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+     • Dead time requires a reduction of all PID constants below what would normally work
+
+
+
+    Once you have determined the basic character of the process, and understand from that
+
+characterization what the needs of the process will be regarding P, I, and/or D control actions,
+
+you may “experiment” with different tuning values of P, I, and D until you find a combination
+
+yielding robust control.
+
+
+
+30.4.3          Recognizing an over-tuned controller by phase shift
+
+When performing heuristic tuning of a PID controller, it is important to be able to identify a
+
+condition where one or more of the “actions” (P, I, or D) is configured too aggressively for the
+
+process. The characteristic indication of over-tuning is the presence of sinusoidal oscillations. At
+
+best, this means damped oscillations following a sudden setpoint or load change. At worst, this
+
+means oscillations that never decay:
+
+
+
+
+
+                        Damped oscillations                           Undamped oscillations
+
+     100                                                 100
+
+     95                                                  95
+
+     90                                                  90
+
+     85                                                  85
+
+     80                                                  80
+
+     75
+
+                   PV                                    75
+
+                                                                     PV
+
+     70                                                  70
+
+     65    SP                                            65    SP
+
+     60                                                  60
+
+     55                                                  55
+
+ %   50                                              %   50
+
+     45                                                  45
+
+     40                                                  40
+
+     35                                                  35
+
+     30                                                  30
+
+     25                                                  25
+
+     20                                                  20
+
+     15                                                  15
+
+     10                                                  10
+
+      5                                                   5
+
+      0                                                   0
+
+
+
+                              Time                                          Time
+
+
+
+
+
+    At this point, the question is: which action of the controller is causing this oscillation? We know
+
+all three actions (P, I, and D) are fully capable of causing process oscillation if set too aggressive,
+
+so in the lack of clarifying information it could be any of them (or some combination!).
+
+    One clue is the trend of the controller’s output compared with the trend of the process variable
+
+(PV). Modern digital control systems all have the ability to trend manipulated variables as well as
+
+process variables, allowing personnel to monitor exactly how a loop controller is managing a process.
+
+If we compare the two trends, we may examine the phase shift between PV and output of a loop
+
+controller to discern what it’s dominant action is.
+
+=== SOURCE_PDF_PAGE 2502 ===
+30.4. HEURISTIC PID TUNING PROCEDURES                                                                                            2475
+
+
+
+   For example, the following trend graphs show the PV and output signals for a loop controller
+
+with proportional-dominant response. Both direct- and reverse-acting versions are shown:
+
+
+
+
+
+                    Proportional-dominant, direct action                                 Porportional-dominant, reverse action
+
+     100                                                                  100
+
+     95                                                                   95
+
+     90                                                                   90
+
+     85                                                                   85
+
+     80                                                                   80
+
+     75
+
+            PV                                                            75
+
+                                                                                 PV
+
+     70                                                                   70
+
+     65                                                                   65
+
+     60                                                                   60
+
+     55     SP                                                            55     SP
+
+ %   50                                                               %   50
+
+     45                                                                   45
+
+     40                                                                   40
+
+     35    Output                                                         35
+
+                                                                                Output
+
+     30                                                                   30
+
+     25                                                                   25
+
+     20                                                                   20
+
+     15                                                                   15
+
+     10                                                                   10
+
+      5                                                                    5
+
+      0                                                                    0
+
+
+
+                                  Time                                                                 Time
+
+
+
+
+
+    Since we know proportional action is immediate, there should be no phase shift35 between the
+
+PV and output waveforms. This makes sense from a mathematical perspective: if we substitute a
+
+sine function for the error variable in a proportional-only controller equation, we see that different
+
+gain values (Kp ) simply result in an output signal of the same phase, just amplified or attenuated:
+
+
+
+                                                             m = Kp e + b
+
+
+
+
+
+                                                           m = Kp (sin t) + b
+
+    If ever you see a process oscillating like this (sinusoidal waveforms, with the PV and output signals
+
+in-phase), you know that the controller’s response to the process is dominated by proportional action,
+
+and that the gain needs to be reduced (i.e. increase proportional band) to achieve stability.
+
+
+
+
+
+
+
+
+
+  35 For reverse-acting controllers, I am ignoring the obvious 180o phase shift necessary for negative feedback control
+
+
+
+when I say “no phase shift” between PV and output waveforms. I am also ignoring dead time resulting from the
+
+scanning of the PID algorithm in the digital controller. For some controllers, this scan time may be significant enough
+
+to see on a trend!
+
+=== SOURCE_PDF_PAGE 2503 ===
+2476                             CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   Integral and derivative actions, however, introduce phase shift between the PV waveform and
+
+the output waveform. The direction of phase shift will reveal which time-based action (either I or
+
+D) dominates the controller’s response and is therefore most likely the cause of oscillation.
+
+   For example, the following trend graph shows the PV and output signals for a loop controller
+
+with integral-dominant response. Both direct- and reverse-acting versions are shown:
+
+
+
+
+
+                    Integral-dominant, direct action                                          Integral-dominant, reverse action
+
+     100                                                                        100
+
+     95                                                                         95
+
+     90                                                                         90
+
+     85                                                                         85
+
+     80                                                                         80
+
+     75
+
+           PV                                                                   75
+
+                                                                                      PV
+
+     70                                                                         70
+
+     65                                                                         65
+
+     60                                                                         60
+
+     55    SP                                                                   55    SP
+
+ %                                            90o                           %                                         90o
+
+     50                                     lagging                             50                                  lagging
+
+     45                                                                         45
+
+     40                                                                         40
+
+     35         Output                                                          35
+
+                                                                                           Output
+
+     30                                                                         30
+
+     25                                                                         25             Positive peaks of PV would be perfectly in-phase with
+
+                   Positive peaks would be perfectly in-phase for a
+
+     20                                                                         20             negative peaks of Output for a reverse-acting,
+
+                   direct-acting, proportional-only controller; therefore
+
+     15                                                                         15             proportional-only controller; therefore we concentrate
+
+                   we concentrate on the phase shift between the
+
+     10                                                                         10             on the phase shift between opposite peaks of PV and
+
+                   same peaks of PV and Output to determine shift
+
+      5                                                                          5             Output to determine shift.
+
+      0                                                                          0
+
+
+
+                                      Time                                                                    Time
+
+
+
+
+
+    Here, the output waveform is phase-shifted 90o behind (lagging) the PV waveform compared
+
+to what it would be by proportional action alone. This −90o phase shift is most difficult to see
+
+for reverse-acting controllers, since the natural 180o phase shift caused by reverse action makes the
+
+additional −90o shift look like a +90o shift (i.e. a −270o shift). One method I use for discerning the
+
+direction of phase shift for reverse acting controllers is to imagine what the output waveform would
+
+look like for a proportional-only controller, and compare to that. Another method is to perform a
+
+“thought experiment” looking at the PV waveform, noting the velocity of the controller’s output
+
+at points of maximum error (when integral action would be expected to move the output signal
+
+fastest). In the previous example of an integral-dominant reverse-acting controller, we see that the
+
+output signal is indeed descending at its most rapid pace when the PV is highest above setpoint
+
+(greatest positive error), which is exactly what we would expect reverse-acting integration to do.
+
+    Mathematically, this makes sense as well. Integration of a sine function results in a negative
+
+cosine waveform:
+
+                                                     Z
+
+                                           − cos t = sin t dt
+
+
+
+     Another way of stating this is to say integration always adds a −90o phase shift:
+
+                                                       Z
+
+                                                  o
+
+                                        sin(t − 90 ) = sin t dt
+
+=== SOURCE_PDF_PAGE 2504 ===
+30.4. HEURISTIC PID TUNING PROCEDURES                                                                                                                               2477
+
+
+
+    If derivative action is set too aggressive for the needs of the process, the resulting output waveform
+
+will be phase-shifted +90o from that of a purely proportional response:
+
+
+
+
+
+                    Derivative-dominant, direct action                                                   Derivative-dominant, reverse action
+
+     100                                                                                    100
+
+     95                                                                                     95
+
+     90                                                                                     90
+
+     85                                                                                     85
+
+     80                                                                                     80
+
+     75
+
+           PV                                                                               75
+
+                                                                                                  PV
+
+     70                                                                                     70
+
+     65                                                                                     65
+
+     60                                                                                     60
+
+     55    SP                                                                               55    SP
+
+ %                                    90o                                               %                                  90o
+
+     50                             leading                                                 50                           leading
+
+     45                                                                                     45
+
+     40                                                                                     40
+
+     35
+
+                Output                                                                      35         Output
+
+     30                                                                                     30
+
+     25                                                                                     25             Positive peaks of PV would be perfectly in-phase with
+
+                   Positive peaks would be perfectly in-phase for a
+
+     20                                                                                     20             negative peaks of Output for a reverse-acting,
+
+                   direct-acting, proportional-only controller; therefore
+
+     15                                                                                     15             proportional-only controller; therefore we concentrate
+
+                   we concentrate on the phase shift between the
+
+     10                                                                                     10             on the phase shift between opposite peaks of PV and
+
+                   same peaks of PV and Output to determine shift.
+
+      5                                                                                      5             Output to determine shift.
+
+      0                                                                                      0
+
+
+
+                                      Time                                                                                 Time
+
+
+
+
+
+   Once again, the direction of phase shift is easiest to discern in the direct-acting case, since we
+
+expect the PV and output sine waves to be perfectly in-phase for proportional-dominant response.
+
+A +90o phase shift is very clear to see in the direct-acting example because the peaks of the output
+
+waveform clearly precede the corresponding peaks of the PV waveform. The reverse-acting control
+
+example is more difficult due to the added 180o of phase shift intrinsic to reverse action.
+
+   The derivative of a sine function is always a cosine function (or alternatively stated, a sine
+
+function with a +90o phase shift):
+
+                                                                                      d
+
+                                                                            cos t =      sin t
+
+                                                                                      dt
+
+                                                        d
+
+                                                          sin t         sin(t + 90o ) =
+
+                                                       dt
+
+    You may encounter cases where multiple PID terms are set too aggressively for the needs of the
+
+process, in which case the phase shift will be split somewhere between 0o and ± 90o owing to the
+
+combined actions. In such cases one must “round up” or “round down” the phase shift to the nearest
+
+value of −900 , 0o , or +90o in order to determine which of the three actions (I, P, or D, respectively)
+
+is most responsible for the oscillations.
+
+=== SOURCE_PDF_PAGE 2505 ===
+2478                   CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.4.4       Recognizing a “porpoising” controller
+
+An interesting case of over-tuning is when the process variable “porpoises36 ” on its way to setpoint
+
+following a step-change in setpoint. The following trend shows such a response:
+
+
+
+                         "Porpoising" PV waveform following SP step-change
+
+                 100
+
+                  95
+
+                  90
+
+                  85
+
+                  80
+
+                  75                      SP
+
+                  70
+
+                  65
+
+                  60
+
+                  55
+
+             %    50                                PV
+
+                  45
+
+                  40
+
+                  35
+
+                  30
+
+                  25
+
+                  20
+
+                  15
+
+                  10
+
+                   5
+
+                   0
+
+
+
+                                                       Time
+
+
+
+   “Porpoising” is universally poor behavior for a loop, because it combines the negative
+
+consequences of over-tuning (instability and excessive valve travel) with the negative consequence of
+
+under-tuning (delay achieving setpoint). There is no practical purpose served by a loop “porpoising,”
+
+and so this behavior should be avoided if at all possible.
+
+
+
+    Thankfully, identifying the cause of “porpoising” is rather easy to do. Only two control actions
+
+are capable of causing this response: proportional and derivative. Integral action simply cannot
+
+cause porpoising. In order for the process variable to “porpoise,” the controller’s output signal must
+
+reverse direction before the process variable ever reaches setpoint. Integral action, however, will
+
+always drive the output in a consistent direction when the process variable is on one side of setpoint.
+
+Only proportional and derivative actions are capable of producing a directional change in the output
+
+signal prior to reaching setpoint.
+
+    Solely examining the process variable waveform will not reveal whether it is proportional action,
+
+derivative action, or both responsible for the “porpoising” behavior. A trial reduction in the
+
+derivative37 tuning parameter is one way to identify the culprit, as is phase-shift analysis between
+
+the PV and output waveforms during the “porpoising” period.
+
+  36 The term “porpoise” comes from the movements of a porpoise swimming rapidly toward the water’s surface as it
+
+
+
+chases along the bow of a moving ship. In order to generate speed, the animal undulates its body up and down to
+
+powerfully drive forward with its horizontal tail, tracing a sinusoidal path on its way up to breaching the surface of
+
+the water.
+
+  37 You could try reducing the controller’s gain as a first step, but if the controller implements the Ideal or Series
+
+
+
+algorithm, reduction in gain will also reduce derivative action, which may mask an over-tuned derivative problem.

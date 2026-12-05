@@ -1,0 +1,3143 @@
+=== SOURCE_PDF_PAGE 890 ===
+Chapter 13
+
+
+
+Analog electronic instrumentation
+
+
+
+An “analog” electronic signal is a voltage or current proportionate to the value of some physical
+
+measurement or control quantity. An instrument is often classified as being “analog” simply by virtue
+
+of using an analog signal standard to communicate information, even if the internal construction and
+
+design of the instrument may be mostly digital in nature. This is to distinguish such instruments
+
+from those making use of no analog electronic signals at all (e.g. wireless or Fieldbus instruments).
+
+
+
+
+
+13.1      4 to 20 mA analog current signals
+
+The most popular form of signal transmission used in modern industrial instrumentation systems
+
+(as of this writing) is the 4 to 20 milliamp DC standard. This is an analog signal standard, meaning
+
+that the electric current is used to proportionately represent measurements or command signals.
+
+Typically, a 4 milliamp current value represents 0% of scale, a 20 milliamp current value represents
+
+100% of scale, and any current value in between 4 and 20 milliamps represents a commensurate
+
+percentage in between 0% and 100%. The following table shows the corresponding current and
+
+percentage values for each 25% increment between 0% and 100%. Every instrument technician
+
+tasked with maintaining 4-20 mA instruments commits these values to memory, because they are
+
+referenced so often:
+
+
+
+                                  Current value        % of scale
+
+                                      4 mA                0%
+
+                                      8 mA               25%
+
+                                     12 mA               50%
+
+                                     16 mA               75%
+
+                                     20 mA               100%
+
+
+
+
+
+
+
+
+
+                                                863
+
+=== SOURCE_PDF_PAGE 891 ===
+864                                 CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+    For example, if we were to calibrate a 4-20 mA temperature transmitter for a measurement range
+
+of 50 to 250 degrees C, we could relate the current and measured temperature values on a graph like
+
+this:
+
+
+
+
+
+                       250
+
+                       240
+
+                       230
+
+                       220
+
+                       210
+
+                       200
+
+                       190
+
+                       180
+
+                       170
+
+
+
+       Measured 160
+
+      temperature 150
+
+         (oC)
+
+                  140
+
+                       130
+
+                       120
+
+                       110
+
+                       100
+
+                         90
+
+                         80
+
+                        70
+
+                         60
+
+                         50
+
+                              4    5    6    7    8   9 10 11 12 13 14 15 16 17 18 19 20
+
+                                                   DC current signal (mA)
+
+
+
+    This is not unlike 3-15 pounds per square inch (PSI) pneumatic signal standard, where a varying
+
+air pressure signal proportionately represents some process variable. Both 3-15 PSI and 4-20 mA
+
+signal standards are referred to as live zero because their ranges begin with a non-zero value. This
+
+“live” zero provides a simple means of discriminating between a legitimate 0% signal value and a
+
+failed signal (e.g. leaking tube or severed cable)1 .
+
+  1 Not all industrial measurement and control signals are “live zero” like the 3-15 PSI and 4-20 mA standards. 0 to
+
+=== SOURCE_PDF_PAGE 892 ===
+13.1. 4 TO 20 MA ANALOG CURRENT SIGNALS                                                                                              865
+
+
+
+    An important concept to grasp with all analog instrumentation is that instruments sending
+
+and receiving analog signals must be compatibly ranged in order to properly represent the
+
+desired variable. To illustrate, let us consider a temperature measurement system consisting of
+
+a thermocouple2 , a temperature transmitter, a 250 ohm resistor (to convert the 4-20 mA analog
+
+signal into a 1-5 volt analog signal), and a special voltmeter functioning as a temperature indicator:
+
+
+
+
+
+                                     Temperature
+
+       Thermocouple                transmitter (TT)
+
+                                                    Input range = 2.585 to 13.555 mV
+
+                                                    Output range = 4 to 20 mA
+
+                      Iron
+
+
+
+                      Constantan
+
+                                                                                                                         + 24 VDC
+
+     Input range = 50 to 250 oC                                                                                          −
+
+     Output range = 2.585 to 13.555 mV
+
+                                                                                Input range = 4 to 20 mA
+
+                                                                                                                 250 Ω
+
+                                                                                Output range = 1 to 5 V
+
+
+
+
+
+
+
+
+
+                                                                                                           100     150   200
+
+                                                                                                    50                         250
+
+
+
+
+
+                                                                                                                 Deg C
+
+
+
+                                                                                                  Input range = 1 to 5 V
+
+                Device                 Input range              Output range                      Output range = 50 to 250 oC
+
+
+
+          Thermocouple                50 to 250 oC            2.585 to 13.555 mV               Temperature indicator (TI)
+
+           Transmitter             2.585 to 13.555 mV             4 to 20 mA
+
+             Resistor                 4 to 20 mA                     1 to 5 V
+
+             Indicator                   1 to 5 V                 50 to 250 oC
+
+
+
+
+
+    Note how the output range of each sending device matches the input range of its corresponding
+
+receiving device. If we view this system as a path for information to flow from the thermocouple’s
+
+tip to the transmitter to the resistor and finally to the voltmeter/indicator, we see that the analog
+
+output range of each device must correspond to the analog input range of the next device, or else
+
+the real-world meaning of the analog signal will be lost.
+
+    This correspondence does not happen automatically, but must be established by the instrument
+
+technician building the system. In this case, it would be the technician’s responsibility to properly
+
+adjust the range of the temperature transmitter, and also to ensure the indicator’s display scale
+
+was properly labeled. Both the thermocouple and the resistor are non-adjustable devices, their
+
+input/output characteristics being fixed by physical laws.
+
+
+
+
+
+10 volts DC is a common “dead zero” signal standard, although far more common in environmental (building heating
+
+and cooling) control systems than industrial control systems. I once encountered an old analog control system using
+
+−10 volts to +10 volts as its analog signal range, which meant 0 volts represented a 50% signal! A failed signal path
+
+in such a system could have been very misleading indeed, as a 50% signal value is not suspicious in the least.
+
+    2 This is a temperature sensing element consisting of two different metal wires joined together, which generate a
+
+
+
+small voltage proportional to temperature. The correspondence between junction temperature and DC millivoltage
+
+is very well established by scientific testing, and so we may use this principle to sense process temperature.
+
+=== SOURCE_PDF_PAGE 893 ===
+866                              CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+    DC current signals are also used in control systems to command the positioning of a final control
+
+element, such as a control valve or a variable-speed motor drive (VSD). In these cases, the milliamp
+
+value does not directly represent a process measurement, but rather how the degree to which the
+
+final control element influences the process. Typically (but not always!), 4 milliamps commands a
+
+closed (shut) control valve or a stopped motor, while 20 milliamps commands a wide-open valve or
+
+a motor running at full speed. Final control elements often are equipped with adjustable ranges so
+
+that an accurate correspondence between the analog signal and the desired control action may be
+
+ensured.
+
+
+
+   Thus, most industrial control systems use at least two different 4-20 mA signals: one to represent
+
+the process variable (PV) and one to represent the command signal to the final control element (the
+
+“manipulated variable” or MV):
+
+
+
+                                                 Decides
+
+                     4-20 mA                                             4-20 mA
+
+                     PV signal          PV
+
+                                                Controller    MV         MV signal
+
+                                       input                 output
+
+
+
+
+
+
+
+
+
+                Senses                                                       Influences
+
+
+
+                      Measuring                                       Final control
+
+                       device                                            device
+
+                                                 Reacts
+
+
+
+
+
+
+
+
+
+                                               The Process
+
+
+
+
+
+
+
+
+
+    The relationship between these two signals depends entirely on the response of the controller.
+
+There is no reason to ever expect the PV and MV current signals to be equal to each other except
+
+by chance, for they represent entirely different variables. In fact, if the controller is reverse-acting,
+
+it is entirely normal for the two current signals to be inversely related: as the PV signal increases
+
+going to a reverse-acting controller, the output signal will decrease. If the controller is placed into
+
+“manual” mode by a human operator, the output signal will have no automatic relation to the PV
+
+signal at all, instead being entirely determined by the operator’s whim.
+
+=== SOURCE_PDF_PAGE 894 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                        867
+
+
+
+13.2      Relating 4 to 20 mA signals to instrument variables
+
+A 4 to 20 mA current signal represents some signal along a 0 to 100 percent scale. Usually, this
+
+scale is linear as shown by this graph:
+
+
+
+                            24
+
+
+
+
+
+
+
+                            20
+
+
+
+
+
+
+
+                            16
+
+
+
+
+
+                 Current    12
+
+                  (mA)
+
+
+
+                             8
+
+
+
+
+
+
+
+                             4
+
+
+
+
+
+
+
+                             0
+
+                             -25       0       25      50       75       100    125
+
+                                                    Signal (%)
+
+
+
+   Being a linear function, we may use the standard slope-intercept linear equation to relate signal
+
+percentage to current values:
+
+
+
+                                            y = mx + b
+
+Where,
+
+  y = Output from instrument
+
+  x = Input to instrument
+
+  m = Slope
+
+  b = y-intercept point (i.e. the live zero of the instrument’s range)
+
+
+
+    Once we determine suitable values for m and b, we may then use this linear equation to predict
+
+any value for y given x, and vice-versa. This is very useful for predicting the 4-20 mA signal output
+
+of a process transmitter, or the expected stem position of a 4-20 mA controlled valve, or any other
+
+correspondence between a 4-20 mA signal and some physical variable.
+
+    Before we may use this equation for any practical purpose, we must determine the slope (m) and
+
+intercept (b) values appropriate for the instrument we wish to apply the equation to. Next, we will
+
+see some examples of how to do this.
+
+=== SOURCE_PDF_PAGE 895 ===
+868                                    CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+   For the linear function shown, we may determine the slope value (m) by dividing the line’s rise
+
+by its run. Two sets of convenient points we may use in calculating rise over run are 4 and 20
+
+milliamps (for the rise), and 0 and 100 percent (for the run):
+
+
+
+                                                                 run
+
+                                  24
+
+
+
+
+
+
+
+                                  20
+
+
+
+
+
+
+
+                                  16
+
+
+
+
+
+                     Current      12                                                             rise
+
+                      (mA)
+
+
+
+                                   8
+
+
+
+
+
+
+
+             y intercept           4
+
+
+
+
+
+
+
+                                   0
+
+                                   -25         0        25        50        75       100       125
+
+                                                              Signal (%)
+
+
+
+                                               Rise     (20 − 4)   16
+
+                                         m=         =            =
+
+                                               Run     (100 − 0)   100
+
+                                                         
+
+                                                       16
+
+                                                y=          x+b
+
+                                                      100
+
+    To calculate the y-intercept (b), all we need to do is solve for b at some known coordinate pair
+
+of x and y. Again, we find convenient points3 for this task at 0 percent and 4 milliamps:
+
+                                                    
+
+                                                  16
+
+                                           4=          0+b
+
+                                                 100
+
+
+
+                                                     4=0+b
+
+
+
+
+
+                                                       b=4
+
+
+
+
+
+   3 We could have just as easily chosen 100 percent for x and 20 milliamps for y, for it would have yielded the same
+
+
+
+result of b = 4.
+
+=== SOURCE_PDF_PAGE 896 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                    869
+
+
+
+   Now we have a complete formula for converting a percentage value into a milliamp value:
+
+                                               
+
+                                             16
+
+                                      y=          x+4
+
+                                            100
+
+    We may now use this formula to calculate how many milliamps represent any given percentage
+
+of signal. For example, suppose we needed to convert a percentage of 34.7% into a corresponding
+
+4-20 mA current. We would do so like this:
+
+                                                
+
+                                             16
+
+                                      y=           34.7 + 4
+
+                                             100
+
+
+
+                                         y = 5.552 + 4
+
+
+
+
+
+                                           y = 9.552
+
+   Thus, 34.7% is equivalent to 9.552 milliamps in a 4-20 mA signal range.
+
+
+
+    The slope-intercept formula for linear functions may be applied to any linear instrument, as
+
+illustrated in the following examples.
+
+=== SOURCE_PDF_PAGE 897 ===
+870                               CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+13.2.1       Example calculation: controller output to valve
+
+                                  Control valve
+
+
+
+                                                                                  Controller
+
+
+
+                                                       8.55 mA                     SP   PV
+
+
+
+
+
+
+
+
+
+             Valve position = ???
+
+                                                                        8.55 mA
+
+
+
+
+
+
+
+
+
+An electronic loop controller outputs a signal of 8.55 mA to a direct-responding control valve (where
+
+4 mA is shut and 20 mA is wide open). How far open should the control valve be at this MV signal
+
+level?
+
+
+
+    To solve for percentage of stem travel (x) at 8.55 milliamps of signal current (y), we may use the
+
+linear equation developed previously to predict current in milliamps (y) from signal value in percent
+
+(x):
+
+                                                     
+
+                                                  16
+
+                                           y=           x+4
+
+                                                 100
+
+                                                      
+
+                                                    16
+
+                                         8.55 =          x+4
+
+                                                   100
+
+                                                        
+
+                                                      16
+
+                                           4.55 =          x
+
+                                                     100
+
+                                                
+
+                                             100
+
+                                                    4.55 = x
+
+                                              16
+
+
+
+                                                x = 28.4
+
+      Therefore, we should expect the valve to be 28.4% open at an applied MV signal of 8.55 milliamps.
+
+=== SOURCE_PDF_PAGE 898 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                        871
+
+
+
+13.2.2     Example calculation: flow transmitter
+
+                                    Flowmeter
+
+                                 (0 to 350 GPM range)
+
+
+
+                                                                 current = ???
+
+                      204 GPM
+
+
+
+
+
+
+
+
+
+A flow transmitter is ranged 0 to 350 gallons per minute, 4-20 mA output, direct-responding.
+
+Calculate the current signal value at a flow rate of 204 GPM.
+
+
+
+    One way we could solve for the amount of signal current is to convert the flow value of 204
+
+GPM into a ratio of the flowmeter’s full-flow value, then apply the same formula we used in the
+
+previous example relating percentage to milliamps. Converting the flow rate into a “per unit” ratio
+
+is a matter of simple division, since the flow measurement range is zero-based:
+
+                                     204 GPM
+
+                                                = 0.583 per unit
+
+                                     350 GPM
+
+    Converting a “per unit” ratio into percent merely requires multiplication by 100, since “percent”
+
+literally means “per 100”:
+
+
+
+                                  0.583 per unit × 100% = 58.3%
+
+   Next, we plug this percentage value into the formula:
+
+                                                
+
+                                              16
+
+                                       y=          58.3 + 4
+
+                                             100
+
+
+
+                                            y = 9.33 + 4
+
+
+
+
+
+                                             y = 13.33
+
+   Therefore, the transmitter should output a PV signal of 13.3 mA at a flow rate of 204 GPM.
+
+=== SOURCE_PDF_PAGE 899 ===
+872                                CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+   An alternative approach is to set up a linear equation specifically for this flowmeter given its
+
+measurement range (0 to 350 GPM) and output signal range (4 to 20 mA). We will begin this process
+
+by sketching a simple graph relating flow rate to current:
+
+
+
+                              24
+
+
+
+
+
+
+
+                              20
+
+                                             y = mx + b
+
+                              16
+
+
+
+
+
+                   Current    12
+
+                    (mA)
+
+
+
+                               8
+
+
+
+
+
+
+
+                               4
+
+
+
+
+
+
+
+                               0
+
+                              -87.5      0               175              350     437.5
+
+                                                    Flow (GPM)
+
+   The slope (m) for this equation is rise over run, in this case 16 milliamps of rise for 350 GPM of
+
+run:
+
+                                                            
+
+                                      20 − 4                16
+
+                              y=                x+b=             x+b
+
+                                     350 − 0               350
+
+      The y-intercept for this equation is 4, since the current output will be 4 milliamps at zero flow:
+
+                                                       
+
+                                                     16
+
+                                             y=           x+4
+
+                                                    350
+
+   Now that the linear equation is set up for this particular flowmeter, we may plug in the 204 GPM
+
+value for x and solve for current:
+
+                                                   
+
+                                                16
+
+                                        y=            204 + 4
+
+                                               350
+
+
+
+                                               y = 9.33 + 4
+
+
+
+                                                y = 13.33
+
+      Just as before, we arrive at a current of 13.33 milliamps representing a flow rate of 204 GPM.
+
+=== SOURCE_PDF_PAGE 900 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                         873
+
+
+
+13.2.3     Example calculation: temperature transmitter
+
+                             Temperatureo transmitter
+
+                                   (50 to 140 F range)
+
+
+
+                                                                 current = ???
+
+                   Sensing bulb
+
+
+
+An electronic temperature transmitter is ranged 50 to 140 degrees Fahrenheit and has a 4-20 mA
+
+output signal. Calculate the current output by this transmitter if the measured temperature is 79
+
+degrees Fahrenheit.
+
+
+
+   First, we will set up a linear equation describing this temperature transmitter’s function:
+
+
+
+                            24
+
+
+
+
+
+
+
+                            20
+
+                                            y = mx + b
+
+                            16
+
+
+
+
+
+                 Current    12
+
+                  (mA)
+
+
+
+                             8
+
+
+
+
+
+
+
+                             4
+
+
+
+
+
+
+
+                             0
+
+
+
+
+
+
+
+                            -4
+
+
+
+                             -40        0          50                140         200
+
+                                                                 o
+
+                                                  Temperature ( F)
+
+
+
+   Calculating and substituting the slope (m) value for this equation, using the full rise-over-run of
+
+the linear function:
+
+                                                       
+
+                                      20 − 4              16
+
+                              y=                x+b=           x+b
+
+                                     140 − 50             90
+
+=== SOURCE_PDF_PAGE 901 ===
+874                                  CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+   The y-intercept value will be different4 for this example than it was for previous examples, since
+
+the measurement range is not zero-based. However, the procedure for finding this value is the same
+
+– plug any corresponding x and y values into the equation and solve for b. In this case, I will use
+
+the values of 4 mA for y and 50 o F for x:
+
+                                                
+
+                                                 16
+
+                                          4=          50 + b
+
+                                                 90
+
+
+
+                                                   4 = 8.89 + b
+
+
+
+
+
+                                                    b = −4.89
+
+
+
+      Therefore, our customized linear equation for this temperature transmitter is as follows:
+
+                                               
+
+                                                16
+
+                                          y=         x − 4.89
+
+                                                90
+
+      At a sensed temperature of 79 o F, the transmitter’s output current will be 9.16 mA:
+
+                                                
+
+                                                16
+
+                                          y=         79 − 4.89
+
+                                                90
+
+
+
+                                                y = 14.04 − 4.89
+
+
+
+
+
+                                                     y = 9.16
+
+
+
+
+
+
+
+
+
+    4 A common misconception for people learning to apply the slope-intercept formula to linear instrument ranges is
+
+
+
+that they tend to assume b will always be equal to the lower-range value (LRV) of the instrument’s output range.
+
+For example, given a transmitter with a 4-20 mA output range, the false assumption is that b = 4. This does happen
+
+to be true only if the instrument possesses a “dead-zero” input range, but it will not be true for instruments with a
+
+live-zero input range such in this case here where the temperature input range is 50 to 140 degrees.
+
+=== SOURCE_PDF_PAGE 902 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                        875
+
+
+
+    We may apply the same alternative method of solution to this problem as we did for the flowmeter
+
+example: first converting the process variable into a simple “per unit” ratio or percentage of
+
+measurement range, then using that percentage to calculate current in milliamps. The “tricky”
+
+aspect of this example is the fact the temperature measurement range does not begin at zero.
+
+    Converting 79 o F into a percentage of a 50-to-140 o F range requires that we first subtract the
+
+live-zero value, then divide by the span:
+
+                                                   79 − 50
+
+                                Per unit ratio =            = 0.3222
+
+                                                   140 − 50
+
+
+
+                          Percentage = 0.3222 per unit × 100% = 32.22%
+
+   Next, plugging this percentage value into our standard linear equation for 4-20 mA signals:
+
+                                                
+
+                                              16
+
+                                      y=           32.22 + 4
+
+                                             100
+
+
+
+                                           y = 5.16 + 4
+
+
+
+
+
+                                             y = 9.16
+
+  Again, we arrive at the exact same figure for transmitter output current: 9.16 milliamps at a
+
+measured temperature of 79 o F.
+
+
+
+    The choice to calculate transmitter current by first setting up a “customized” linear equation
+
+for the transmitter in question or by converting the measured value into a percentage and using
+
+a “standard” linear equation for current is arbitrary. Either method will produce accurate results,
+
+although it could be argued that the “customized equation” approach may save time if many different
+
+current values must be calculated.
+
+    Certainly, if you are programming a computer to convert a received milliamp signal value into a
+
+measurement range (such as degrees Fahrenheit), it makes more sense to have the computer evaluate
+
+a single equation rather than perform multiple steps of calculations as we do when using percentage
+
+values as an intermediate step between the input and output value calculations. Evaluating one
+
+equation rather than two saves processing time.
+
+=== SOURCE_PDF_PAGE 903 ===
+876                                   CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+13.2.4       Example calculation: pH transmitter
+
+                                                 pH transmitter
+
+                                                  (4 to 10 pH range)
+
+                           Sensing electrode                             11.3 mA
+
+
+
+
+
+
+
+
+
+                                                      Liquid solution
+
+                                                      pH = ???
+
+
+
+A pH transmitter has a calibrated range of 4 pH to 10 pH, with a 4-20 mA output signal. Calculate
+
+the pH sensed by the transmitter if its output signal is 11.3 mA.
+
+
+
+      First, we will set up a linear equation describing this temperature transmitter’s function:
+
+
+
+
+
+
+
+
+
+                             10
+
+                                               y = mx + b
+
+
+
+                              7
+
+
+
+                     pH
+
+
+
+
+
+                              4
+
+
+
+
+
+
+
+                              2
+
+
+
+
+
+
+
+                              0
+
+                                  0       4      8         12           16     20   24
+
+                                                     Current (mA)
+
+
+
+   Note how we are free to set up 4-20 mA as the independent variable (x axis) and the pH as the
+
+dependent variable (y axis). We could arrange current on the y axis and the process measurement
+
+on the x axis as before, but this would force us to manipulate the linear equation to solve for x.
+
+   Calculating and substituting the slope (m) value for this equation, using the full rise-over-run of
+
+the linear function:
+
+                                                      
+
+                                       10 − 4             6
+
+                                 y=             x+b=          x+b
+
+                                       20 − 4            16
+
+=== SOURCE_PDF_PAGE 904 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                         877
+
+
+
+    Solving for the y-intercept value using the coordinate values of 4 pH and 4 mA, we see again
+
+that this is an application where b 6= 4 mA. This is due to the fact that the instrument’s input range
+
+(i.e. the domain of the y = mx + b function) does not begin at zero:
+
+                                                
+
+                                                  6
+
+                                           4=         4+b
+
+                                                 16
+
+
+
+                                             4 = 1.5 + b
+
+
+
+
+
+                                               b = 2.5
+
+   Therefore, our customized linear equation for this pH transmitter is as follows:
+
+                                             
+
+                                               6
+
+                                       y=          x + 2.5
+
+                                              16
+
+   Calculating the corresponding pH value for an output current signal of 11.3 mA now becomes a
+
+very simple matter:
+
+                                           
+
+                                             6
+
+                                     y=         11.3 + 2.5
+
+                                            16
+
+
+
+                                           y = 4.24 + 2.5
+
+
+
+                                              y = 6.74
+
+   Therefore, the transmitter’s 11.3 mA output signal reflects a measured pH value of 6.74 pH.
+
+=== SOURCE_PDF_PAGE 905 ===
+878                               CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+13.2.5    Example calculation: reverse-acting I/P transducer signal
+
+                                                                        Controller
+
+
+
+                                  I/P transducer                         SP   PV
+
+
+
+
+
+                            (15 to 3 PSI reverse action)
+
+
+
+                                                        Current = ???
+
+                 12.7 PSI
+
+
+
+
+
+
+
+
+
+                                      Air supply
+
+
+
+A current-to-pressure transducer is used to convert a 4-20 mA electronic signal into a 3-15 PSI
+
+pneumatic signal. This particular transducer is configured for reverse action instead of direct,
+
+meaning that its pressure output at 4 mA should be 15 PSI and its pressure output at 20 mA should
+
+be 3 PSI. Calculate the necessary current signal value to produce an output pressure of 12.7 PSI.
+
+
+
+   Reverse-acting instruments are still linear, and therefore still follow the slope-intercept line
+
+formula y = mx + b, albeit with a negative slope:
+
+
+
+                             24
+
+
+
+
+
+
+
+                             20
+
+                                                           y = mx + b
+
+                             16
+
+
+
+
+
+                 Current     12
+
+                  (mA)
+
+
+
+                              8
+
+
+
+
+
+
+
+                              4
+
+
+
+
+
+
+
+                              0
+
+                                  0        3        6        9     12    15        18
+
+                                                     Pressure (PSI)
+
+=== SOURCE_PDF_PAGE 906 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                          879
+
+
+
+    Calculating and substituting the slope (m) value for this equation, using the full rise-over-run of
+
+the linear function. Note how the “rise” is actually a “fall” from 20 milliamps down to 4 milliamps,
+
+yielding a negative value for m:
+
+                                                                  
+
+                              4 − 20             −16                16
+
+                        y=             x+b=             x+b= −           x+b
+
+                              15 − 3              12                12
+
+   Solving for the y-intercept value using the coordinate values of 3 PSI and 20 mA:
+
+                                                    
+
+                                                  16
+
+                                         20 = −        3+b
+
+                                                  12
+
+
+
+                                             20 = −4 + b
+
+
+
+
+
+                                                b = 24
+
+   Therefore, our customized linear equation for this I/P transducer is as follows:
+
+                                                 
+
+                                               16
+
+                                       y= −         x + 24
+
+                                               12
+
+   Calculating the corresponding current signal for an output pressure of 12.7 PSI:
+
+                                                
+
+                                             16
+
+                                     y= −          12.7 + 24
+
+                                             12
+
+
+
+                                           y = −16.93 + 24
+
+
+
+                                               y = 7.07
+
+   Therefore, a current signal of 7.07 mA is necessary to drive the output of this reverse-acting I/P
+
+transducer to a pressure of 12.7 PSI.
+
+=== SOURCE_PDF_PAGE 907 ===
+880                           CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+13.2.6    Example calculation: PLC analog input scaling
+
+                                          Allen-Bradley SLC 500 controller
+
+                                                  Processor     Input      Input      Input
+
+                                   Power
+
+                                   supply
+
+                                                                Analog     Analog     Analog
+
+
+
+                                                                IN 0+      IN 0+      IN 0+
+
+                                                                IN 0-      IN 0-      IN 0-
+
+                                                              ANL COM    ANL COM    ANL COM
+
+                                                                IN 1+      IN 1+      IN 1+
+
+                                                                IN 1-      IN 1-      IN 1-
+
+                                                              ANL COM    ANL COM    ANL COM
+
+                                                                IN 2+      IN 2+      IN 2+
+
+                                                                IN 2-      IN 2-      IN 2-
+
+                                    L1                        ANL COM    ANL COM    ANL COM
+
+                                                                IN 3+      IN 3+      IN 3+
+
+                                    L2/N                        IN 3-      IN 3-      IN 3-
+
+                                                              ANL COM    ANL COM    ANL COM
+
+                                    Gnd
+
+
+
+
+
+                              Flowmeter
+
+                           (0 to 700 GPM range)
+
+                                                  4-20 mA
+
+
+
+
+
+
+
+
+
+An Allen-Bradley SLC500 programmable logic controller (PLC) uses a 16-bit analog-to-digital
+
+converter in its model 1746-NI4 analog input card to convert 4-20 mA signals into digital number
+
+values ranging from 3277 (at 4 mA) to 16384 (at 20 mA). However, these raw numbers from the
+
+PLC’s analog card must be mathematically scaled inside the PLC to represent real-world units of
+
+measurement, in this case 0 to 700 GPM of flow. Formulate a scaling equation to program into the
+
+PLC so that 4 mA of current registers as 0 GPM, and 20 mA of current registers as 700 GPM.
+
+=== SOURCE_PDF_PAGE 908 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                         881
+
+
+
+    We are already given the raw number values from the analog card’s analog-to-digital converter
+
+(ADC) circuit for 4 mA and 20 mA: 3277 and 16384, respectively. These values define the domain
+
+of our linear graph:
+
+
+
+
+
+
+
+
+
+                          700
+
+                                            y = mx + b
+
+                          525
+
+
+
+
+
+                 Flow     350
+
+                (GPM)
+
+
+
+                           175
+
+
+
+
+
+
+
+                            0
+
+
+
+
+
+
+
+                          -175
+
+                                 0   3277     8000    12000    16384           24000
+
+                                             ADC value ("counts")
+
+
+
+   Calculating and substituting the slope (m) value for this equation, using the full rise-over-run of
+
+the linear function:
+
+                                                              
+
+                                    700 − 0                 700
+
+                          y=                    x+b=               x+b
+
+                                 16384 − 3277              13107
+
+   Solving for the y-intercept value using the coordinate values of 0 GPM and 3277 ADC counts:
+
+                                                  
+
+                                              700
+
+                                       0=            3277 + b
+
+                                             13107
+
+
+
+                                             0 = 175 + b
+
+
+
+
+
+                                              b = −175
+
+   Therefore, our PLC scaling equation for this particular flowmeter is as follows:
+
+                                                 
+
+                                             700
+
+                                     y=             x − 175
+
+                                            13107
+
+=== SOURCE_PDF_PAGE 909 ===
+882                                  CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+    This type of scaling calculation is so common in PLC applications that Allen-Bradley has
+
+provided a special SCL (“scale”) instruction just for this purpose. Instead of “slope” (m) and
+
+“intercept” (b), the instruction prompts the human programmer to enter “rate” and “offset” values,
+
+respectively. Furthermore, the rate in Allen-Bradley’s SCL instruction is expressed as the numerator
+
+of a fraction where the denominator is fixed at 10000, allowing fractional (less than one) slope values
+
+to be specified using integer numbers. Aside from these details, the concept is exactly the same.
+
+                              700
+
+    Expressing our slope of 13107  as a fraction with 10000 as the denominator is a simple matter of
+
+solving for the numerator using cross-multiplication and division:
+
+                                                  700      r
+
+                                                       =
+
+                                                 13107   10000
+
+
+
+                                                     r = 534
+
+      Thus, the SCL instruction would be configured as follows5
+
+
+
+
+
+
+
+
+
+   5 The “Source” and “Dest” parameters shown in this instruction box refer to special addresses in the PLC’s memory
+
+
+
+where the input (ADC count) and output (scaled flowrate) values will be found. You need not concern yourself with
+
+the meanings of I:4.2 and N7:15, because these addresses are unimportant to the task of deriving a scaling formula.
+
+=== SOURCE_PDF_PAGE 910 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                      883
+
+
+
+13.2.7    Graphical interpretation of signal ranges
+
+An illustration some students find helpful in understanding analog signal ranges is to consider the
+
+signal range as a length expressed on a number line. For example, the common 4-20 mA analog
+
+current signal range would appear as such:
+
+
+
+                     4 mA        8 mA       12 mA         16 mA      20 mA
+
+
+
+                       0%         25%          50%         75%         100%
+
+   If one were to ask the percentage corresponding to a 14.4 mA signal on a 4-20 mA range, it
+
+would be as simple as determining the length of a line segment stretching from the 4 mA mark to
+
+the 14.4 mA mark:
+
+
+
+                                                   14.4 mA
+
+
+
+                     4 mA        8 mA       12 mA         16 mA      20 mA
+
+
+
+                       0%         25%          50%         75%         100%
+
+
+
+
+
+                               10.4 mA length
+
+
+
+
+
+                                         16 mA span
+
+
+
+    As a percentage, this thick line is 10.4 mA long (the distance between 14.4 mA and 4 mA) over
+
+a total (possible) length of 16 mA (the total span between 20 mA and 4 mA). Thus:
+
+                                                               
+
+                                                14.4 mA − 4 mA
+
+                               Percentage =                       100%
+
+                                                 20 mA − 4 mA
+
+                                                           
+
+                                                    10.4 mA
+
+                                   Percentage =               100%
+
+                                                     16 mA
+
+
+
+                                        Percentage = 65%
+
+=== SOURCE_PDF_PAGE 911 ===
+884                             CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+    This same “number line” approach may be used to visualize any conversion from one analog scale
+
+to another. Consider the case of an electronic pressure transmitter calibrated to a pressure range of
+
+−5 to +25 PSI, having an (obsolete) current signal output range of 10 to 50 mA. The appropriate
+
+current signal value for an applied pressure of +12 PSI would be represented on the number line as
+
+such:
+
+
+
+
+
+                                   +12 PSI
+
+
+
+        -5 PSI      +2.5 PSI +10 PSI         +17.5 PSI +25 PSI
+
+
+
+        10 mA        20 mA       30 mA        40 mA        50 mA
+
+                                                                           Proportion:
+
+                   17 PSI length                                       17 PSI   ? mA
+
+                                                                              =
+
+                   ? mA length                                         30 PSI 40 mA
+
+
+
+                              30 PSI span
+
+                              40 mA span
+
+
+
+    Finding the “length” of this line segment in units of milliamps is as simple as setting up a
+
+proportion between the length of the line in units of PSI over the total (span) in PSI, to the length
+
+of the line in units of mA over the total (span) in mA:
+
+                                            17 PSI     ? mA
+
+                                                    =
+
+                                            30 PSI     40 mA
+
+    Solving for the unknown (?) current by cross-multiplication and division yields a value of 22.67
+
+mA. Of course, this value of 22.67 mA only tells us the length of the line segment on the number
+
+line; it does not directly tell us the current signal value. To find that, we must add the “live zero”
+
+offset of 10 mA, for a final result of 32.67 mA.
+
+
+
+                                                +12 PSI
+
+
+
+                     -5 PSI     +2.5 PSI +10 PSI          +17.5 PSI +25 PSI
+
+
+
+                    10 mA        20 mA        30 mA        40 mA        50 mA
+
+
+
+                                                32.67 mA
+
+    Thus, an applied pressure of +12 PSI to this transmitter should result in a 32.67 mA output
+
+signal.
+
+=== SOURCE_PDF_PAGE 912 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                                                       885
+
+
+
+13.2.8          Thinking in terms of per unit quantities
+
+Although it is possible to generate a “custom” linear equation in the form of y = mx + b for any
+
+linear-responding instrument relating input directly to output, a more general approach may be used
+
+to relate input to output values by translating all values into (and out of) per unit quantities. A
+
+“per unit” quantity is simply a ratio between a given quantity and its maximum value. A half-full
+
+glass of water could thus be described as having a fullness of 0.5 per unit. The concept of percent
+
+(“per one hundred”) is very similar, the only difference between per unit and percent being the base
+
+value of comparison: half-full glass of water has a fullness of 0.5 per unit (i.e. 21 of the glass’s full
+
+capacity), which is the same thing as 50 percent (i.e. 50 on a scale of 100, with 100 representing
+
+complete fullness).
+
+    Let’s now apply this concept to a realistic 4-20 mA signal application. Suppose you were given
+
+a liquid level transmitter with an input measurement range of 15 to 85 inches and an output range
+
+of 4 to 20 milliamps, respectively, and you desired to know how many milliamps this transmitter
+
+should output at a measured liquid level of 32 inches. Both the measured level and the milliamp
+
+signal may be expressed in terms of per unit ratios, as shown by the following graphs:
+
+
+
+                Input range = 15 to 85 inches liquid level                         Output range = 4 to 20 milliamps
+
+                                                                          24
+
+
+
+
+
+
+
+   URVin 85                                                       URVout 20
+
+                              y = mx + b                                                     y = mx + b
+
+                                                                          16
+
+
+
+
+
+     Level                                                        Current 12
+
+    (inches)                                                       (mA)
+
+
+
+                                                                           8
+
+
+
+
+
+
+
+   LRVin   15                                                      LRVout 4
+
+
+
+
+
+                                                                           0
+
+                       0%       25%      50%      75%     100%                         0%      25%      50%     75%     100%
+
+                 x=   (0.0)    (0.25)   (0.5)    (0.75)   (1.0)                  x = (0.0)    (0.25)   (0.5)   (0.75)   (1.0)
+
+
+
+                 Signal (x) expressed as a per unit ratio                        Signal (x) expressed as a per unit ratio
+
+                              y = (85 - 15) x + 15                                            y = (20 - 4) x + 4
+
+                                  y = 70x + 15                                                   y = 16x + 4
+
+                Input = (URVin-LRVin)(per unit) + LRVin                        Output = (URVout-LRVout)(per unit) + LRVout
+
+
+
+
+
+    So long as we choose to express process variable and analog signal values as a per unit ratios
+
+ranging from 0 to 1, we see how m (the slope of the line) is simply equal to the span of the process
+
+variable or analog signal range, and b is simply equal to the lower-range value (LRV) of the process
+
+variable or analog signal range. The advantage of thinking in terms of “per unit” is the ability to
+
+quickly and easily write linear equations for any given range. In fact, this is so easy that we don’t
+
+even have to use a calculator to compute m in most cases, and we never have to calculate b because
+
+the LRV is explicitly given to us. The instrument’s input equation is y = 70x + 15 because the span
+
+of the 15-to-85 inch range is 70, and the LRV is 15. The instrument’s output equation is y = 16x + 4
+
+because the span of the 4-to-20 milliamp range is 16, and the LRV is 4.
+
+=== SOURCE_PDF_PAGE 913 ===
+886                             CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+   If we manipulate each of the y = mx + b equations to solve for x (per unit of span), we may
+
+express the relationship between the input and output of any linear instrument as a pair of fractions
+
+with the per unit value serving as the proportional link between input and output:
+
+
+
+                          URVin                                      URVout
+
+                          LRVin            Instrument                LRVout
+
+             Input                   Input              Output                   Output
+
+
+
+
+
+
+
+                  Input - LRVin             Per unit of span
+
+                                                                    Output - LRVout
+
+                                      = (from 0 to 1 inclusive)
+
+                                                                =
+
+                  URVin - LRVin                                     URVout - LRVout
+
+
+
+
+
+    The question remains, how do we apply these equations to our example problem: calculating
+
+the milliamp value corresponding to a liquid level of 32 inches for this instrument? The answer to
+
+this question is that we must perform a two-step calculation: first, convert 32 inches into a per unit
+
+ratio, then convert that per unit ratio into a milliamp value.
+
+
+
+   First, the conversion of inches into a per unit ratio, knowing that 32 is the value of y and we
+
+need to solve for x:
+
+
+
+                                             32 = 70x + 15
+
+
+
+                                             32 − 15 = 70x
+
+
+
+                                              32 − 15
+
+                                                      =x
+
+                                                 70
+
+
+
+                                  x = 0.2429 per unit    (i.e. 24.29%)
+
+
+
+   Next, converting this per unit ratio into a corresponding milliamp value, knowing that y will
+
+now be the current signal value using m and b constants appropriate for the 4-20 milliamp range:
+
+
+
+                                              y = 16x + 4
+
+
+
+                                          y = 16(0.2429) + 4
+
+
+
+                                             y = 3.886 + 4
+
+
+
+                                             y = 7.886 mA
+
+=== SOURCE_PDF_PAGE 914 ===
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                         887
+
+
+
+    Instead of deriving a single custom y = mx + b equation directly relating input (inches) to output
+
+(milliamps) for every instrument we encounter, we may use two simple and generic linear equations
+
+to do the calculation in two steps with “per unit” being the intermediate result. Expressed in general
+
+form, our linear equation is:
+
+
+
+                                             y = mx + b
+
+
+
+
+
+                                  Value = (Span)(Per unit) + LRV
+
+
+
+
+
+                              Value = (URV − LRV)(Per unit) + LRV
+
+    Thus, to find the per unit ratio we simply take the value given to us, subtract the LRV of its
+
+range, and divide by the span of its range. To find the corresponding value we take this per unit
+
+ratio, multiply by the span of the other range, and then add the LRV of the other range.
+
+
+
+
+
+    Example: Given a pressure transmitter with a measurement range of 150 to 400 PSI and a
+
+signal range of 4 to 20 milliamps, calculate the applied pressure corresponding to a signal of 10.6
+
+milliamps.
+
+    Solution: Take 10.6 milliamps and subtract the LRV (4 milliamps), then divide by the span (16
+
+milliamps) to arrive at 41.25% (0.4125 per unit). Take this number and multiply by the span of the
+
+pressure range (400 PSI − 150 PSI, or 250 PSI) and lastly add the LRV of the pressure range (150
+
+PSI) to arrive at a final answer of 253.125 PSI.
+
+
+
+
+
+    Example: Given a temperature transmitter with a measurement range of −88 degrees to +145
+
+degrees and a signal range of 4 to 20 milliamps, calculate the proper signal output at an applied
+
+temperature of +41 degrees.
+
+    Solution: Take 41 degrees and subtract the LRV (−88 degrees) which is the same as adding 88 to
+
+41, then divide by the span (145 degrees − (−88) degrees, or 233 degrees) to arrive at 55.36% (0.5536
+
+per unit). Take this number and multiply by the span of the current signal range (16 milliamps)
+
+and lastly add the LRV of the current signal range (4 milliamps) to arrive at a final answer of 12.86
+
+milliamps.
+
+
+
+
+
+    Example: Given a pH transmitter with a measurement range of 3 pH to 11 pH and a signal
+
+range of 4 to 20 milliamps, calculate the proper signal output at 9.32 pH.
+
+    Solution: Take 9.32 pH and subtract the LRV (3 pH), then divide by the span (11 pH − 3
+
+pH, or 8 pH) to arrive at 79% (0.79 per unit). Take this number and multiply by the span of the
+
+current signal range (16 milliamps) and lastly add the LRV of the current signal range (4 milliamps)
+
+to arrive at a final answer of 16.64 milliamps.
+
+=== SOURCE_PDF_PAGE 915 ===
+888                                  CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+13.3      Controller output current loops
+
+The simplest form of 4-20 mA current loop is the type used to represent the output of a process
+
+controller, sending a command signal to a final control element. Here, the controller supplies both
+
+the electrical power and signal information to the final control element, which acts as an electrical
+
+load. To illustrate, consider the example of a controller sending a 4-20 mA signal to an I/P (current-
+
+to-pressure) signal converter, which then pneumatically drives a control valve:
+
+
+
+
+
+               Controller
+
+
+
+                            PV
+
+                                                                                         Control valve
+
+                            SP
+
+                                                         20 PSI
+
+                            Out                        instrument
+
+                                                        air supply
+
+           A                                                                     air tubing
+
+            /M                                       air tubing
+
+                                                                   I
+
+                                                                       /P
+
+           Dependent
+
+            current         Output    2-wire cable
+
+            source
+
+
+
+                                                       Acts as an electrical load
+
+       Acts as an electrical source
+
+                                                       Transducer
+
+                                               (Current-to-Pressure converter)
+
+
+
+
+
+    This particular controller has two digital displays, one for process variable (PV) and one for
+
+setpoint (SP), with a bargraph for displaying the output value (Out). One pushbutton provides
+
+the operator with a way to switch between Automatic and Manual modes (A/M), while two other
+
+pushbuttons provide means to decrement and increment either the setpoint value (in Automatic
+
+mode) or the Output value (in Manual mode).
+
+    Inside the controller, a dependent current source provides the 4-20 mA DC current signal to the
+
+I/P transducer. Like all current sources, its purpose is to maintain current in the “loop” circuit
+
+regardless of circuit resistance or any external voltage sources. Unlike a constant current source, a
+
+“dependent” current source (represented by a diamond shape instead of a circle shape) varies its
+
+current value according to some external stimulus. In this case, either the mathematical function
+
+of the controller (Automatic mode) or the arbitrary action of the human operator (Manual mode)
+
+tells the current source how much DC current it should maintain in the circuit.
+
+    For example, if the operator happened to switch the controller into Manual mode and set the
+
+output value at 50%, the proper amount of DC current for this signal percentage would be 12 mA
+
+(exactly half-way between 4 mA and 20 mA). If everything is working properly, the current in the
+
+“loop” circuit to the I/P transducer should remain exactly at 12 mA regardless of slight changes
+
+in wire resistance, I/P coil resistance, or anything else: the current source inside the controller will
+
+“fight” as hard as it has to in order to maintain this set amount of current. This current, as it flows
+
+=== SOURCE_PDF_PAGE 916 ===
+13.3. CONTROLLER OUTPUT CURRENT LOOPS                                                                889
+
+
+
+through the wire coil of the I/P transducer mechanism, creates a magnetic field inside the I/P to
+
+actuate the pneumatic mechanism and produce a 9 PSI pressure signal output to the control valve
+
+(9 PSI being exactly half-way between 3 PSI and 15 PSI in the 3-15 PSI signal standard range).
+
+This should move the control valve to the half-way position.
+
+    The details of the controller’s internal current source are not terribly important. Usually, it takes
+
+the form of an operational amplifier circuit driven by the voltage output of a DAC (Digital-to-Analog
+
+Converter). The DAC converts a binary number (either from the controller’s automatic calculations,
+
+or from the human operator’s manual setting) into a small DC voltage, which then commands the
+
+opamp circuit to regulate output current at a proportional value.
+
+
+
+    The scenario is much the same if we replace the I/P and control valve with a variable-speed
+
+motor drive. From the controller’s perspective, the only difference it sees is a resistive load instead
+
+of an inductive load. The input resistance of the motor drive circuit converts the 4-20 mA signal
+
+into an analog voltage signal (typically 1-5 V, but not always). This voltage signal then commands
+
+the motor drive circuitry, telling it to modulate the power going to the electric motor in order to
+
+drive it at the desired speed:
+
+
+
+
+
+        Controller
+
+
+
+                     PV
+
+
+
+                                                  To source of
+
+                     SP                        3-phase AC power
+
+                     Out
+
+
+
+    A
+
+      /M
+
+                                                                                      DC motor
+
+                                                  Input     Output
+
+    Dependent
+
+     current         Output     2-wire cable              Motor
+
+     source                                               drive
+
+
+
+ Acts as an electrical source                  Acts as an electrical load
+
+
+
+
+
+
+
+    Here, the variable-speed motor drive is a high-power electronic circuit that takes 3-phase AC
+
+power in and converts it to DC power at a variable voltage (that voltage level controlled by the
+
+4-20 mA signal from the controller output). Another style of motor “drive” is one that takes in AC
+
+power and outputs 3-phase AC power at variable voltage and frequency to power an AC induction
+
+motor. This latter style is usually called a variable frequency drive or VFD, but it looks the same
+
+to the controller output: a fixed resistive load accepting the 4-20 mA output signal.
+
+=== SOURCE_PDF_PAGE 917 ===
+890                                           CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+     In some process applications the final control element is “reverse-acting” in that a controller
+
+output current value of 4 mA tells the FCE to go to its “full” (100%) capacity and a controller
+
+output current value of 20 mA commands the FCE to go to its minimum (0%) capacity. Such is
+
+the case with an I/P transducer driving an “air-to-close” pneumatic control valve, where the valve’s
+
+spring works to push the throttling mechanism open and air pressure on the valve diaphragm works
+
+to push the throttling mechanism shut. A practical reason for designing a control system like this
+
+is if the dictates of process safety require the valve go wide-open if ever the instrument air supply
+
+fails or the 4-20 mA output signal circuit fails.
+
+     In such applications, we need to configure the controller in such a way that the output display
+
+(digital read-out and/or bargraph) is reverse-indicating so as to avoid confusing any human operator
+
+using the controller. Since 4 mA represents a wide-open control valve and 20 mA represents a fully
+
+shut control valve, a reverse-indicating controller will display 0% output when the current signal
+
+is 20 mA and 100% output when the current signal is 4 mA (i.e. the controller display is a direct
+
+representation of control valve stem position, not of the current signal itself):
+
+
+
+
+
+                                    Air-to-Close valve with controller configured
+
+                                    for ‘‘reverse indication’’ on its output display
+
+            Controller
+
+                                                                                             6.6 PSI
+
+                             PV                                                 air tubing
+
+
+
+                                       Display reads 70%
+
+                             SP
+
+                                                              20 PSI
+
+                             Out                            instrument
+
+      Reverse-indicating bargraph
+
+                                                             air supply                           Air-to-Close
+
+        A                                                                                         control valve
+
+         /M                               8.8 mA
+
+                                                          air tubing                              3 PSI = wide open
+
+                                                                       I                          15 PSI = fully shut
+
+                                                                           /P
+
+       Dependent                                                                                       Stem position
+
+        current              Output        2-wire cable                                                   is 70%
+
+        source
+
+
+
+                                                           I/P transducer
+
+
+
+
+
+   It should be noted that direct or reverse indication on the controller’s faceplate is unrelated
+
+to direct or reverse control action of the controller’s algorithm. The former is merely the way
+
+in which the output signal is graphically represented to the human operator while the latter is
+
+the relationship between the process variable (PV) signal and the controller’s output (MV) signal
+
+necessary for negative-feedback control. For the sake of argument, this controller’s automatic action
+
+could still be direct (i.e. greater PV signal = greater output signal) even though its output bargraph
+
+indication is reverse in order to faithfully show valve stem position to the human operator.
+
+=== SOURCE_PDF_PAGE 918 ===
+13.4. 4-WIRE (“SELF-POWERED”) TRANSMITTER CURRENT LOOPS                                                          891
+
+
+
+13.4      4-wire (“self-powered”) transmitter current loops
+
+DC electric current signals may also be used to communicate process measurement information
+
+from transmitters to controllers, indicators, recorders, alarms, and other input devices. Recall that
+
+the purpose of a transmitter is to sense some physical variable (e.g. pressure, temperature, flow)
+
+and then report that quantity in the form of a signal, in this case a 4 to 20 milliamp DC current
+
+proportional to that measured quantity. The simplest form of 4-20 mA measurement loop is one
+
+where the transmitter has two terminals for the 4-20 mA signal wires to connect, and two more
+
+terminals where a power source connects. These transmitters are called “4-wire” or “self-powered”
+
+units. The current signal from the transmitter connects to the process variable input terminals of
+
+the controller to complete the loop:
+
+
+
+
+
+                                                                                      Controller
+
+
+
+                                                                                                           PV
+
+
+
+                                                                                                           SP
+
+                                                                                                           Out
+
+
+
+                    4-wire transmitter                                            A
+
+                                                                                  /M
+
+        Power
+
+        source
+
+                                                                                       Voltage-sensing
+
+                                                   2-wire cable             PV input   analog-to-digital
+
+                                                                                           converter
+
+
+
+
+
+
+
+                                                     Acts as an electrical load
+
+                    Acts as an electrical source
+
+
+
+
+
+    Some process controllers are not equipped to directly accept milliamp input signals, but rather
+
+can only interpret DC voltage signals. In such cases we must connect a precision resistor across the
+
+controller’s input terminals to convert the 4-20 mA transmitter signal into a standardized analog
+
+voltage signal the controller can understand. A voltage signal range of 1 to 5 volts is standard,
+
+although some models of controller use different voltage ranges and therefore require different
+
+precision resistor values. If the voltage range is 1-5 volts and the current range is 4-20 mA, the
+
+precision resistor value must be 250 ohms according to Ohm’s Law.
+
+    Since this is a digital controller, the input voltage at the controller terminals is interpreted by
+
+an analog-to-digital converter (ADC) circuit, which converts the measured voltage into a digital
+
+number the controller’s microprocessor can interpret.
+
+=== SOURCE_PDF_PAGE 919 ===
+892                               CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+   In some installations, transmitter power is supplied through additional wires in the cable from a
+
+power source located near the controller:
+
+
+
+                                                                           Controller
+
+
+
+                                                                                                   PV
+
+
+
+                                                                                                   SP
+
+                                                           Power
+
+                                                           source                                  Out
+
+              4-wire transmitter                                       A
+
+                                                                         /M
+
+
+
+
+
+                                                                               Voltage-sensing
+
+                                        4-wire cable                PV input   analog-to-digital
+
+                                                                                   converter
+
+
+
+
+
+
+
+
+
+    The obvious disadvantage of this scheme is the requirement of two more conductors in the cable.
+
+More conductors means the cable will be larger-diameter and more expensive for a given length.
+
+Cables with more conductors will require larger electrical conduit to fit in to, and all field wiring
+
+panels will have to contain more terminal blocks to marshal the additional conductors. If no suitable
+
+electrical power source exists at the transmitter location, though, a 4-wire cable is necessary to service
+
+a 4-wire transmitter.
+
+=== SOURCE_PDF_PAGE 920 ===
+13.5. 2-WIRE (“LOOP-POWERED”) TRANSMITTER CURRENT LOOPS                                                                    893
+
+
+
+13.5        2-wire (“loop-powered”) transmitter current loops
+
+It is possible to convey electrical power and communicate analog information over the same two
+
+wires using 4 to 20 milliamps DC, if we design the transmitter to be loop-powered. A loop-
+
+powered transmitter connects to a process controller with only two wires, which is why loop-powered
+
+transmitters are synonymously known as 2-wire transmitters:
+
+
+
+
+
+                                                                                             Controller
+
+
+
+                                                                                                                     PV
+
+                                                                           Power
+
+                                                                           source
+
+                                            Acts as an electrical source                                             SP
+
+                         2-wire transmitter
+
+                                                                                                                     Out
+
+
+
+                                                                                         A
+
+                                                                                           /M
+
+                                                      2-wire cable
+
+                                                                                                 Voltage-sensing
+
+                                                                                      PV input   analog-to-digital
+
+       Acts as an electrical load                                                                    converter
+
+
+
+
+
+                                                      Acts as an electrical load
+
+
+
+
+
+
+
+
+
+    Here, the transmitter is not really a current source in the sense that a 4-wire transmitter is.
+
+Instead, a 2-wire transmitter’s circuitry is designed to act as a current regulator, limiting current in
+
+the series loop to a value representing the process measurement, while relying on a remote source of
+
+power to motivate the electric current. Please note the direction of the arrow in the transmitter’s
+
+dependent current source symbol, and how it relates to the voltage polarity marks. Refer back to
+
+the illustration of a 4-wire transmitter circuit for comparison. The current “source” in this loop-
+
+powered transmitter actually behaves as an electrical load 6 , while the current source in the 4-wire
+
+transmitter functioned as a true electrical source.
+
+    A loop-powered transmitter gets its operating power from the minimum terminal voltage and
+
+current available at its two terminals. With the typical source voltage being 24 volts DC, and the
+
+maximum voltage dropped across the controller’s 250 ohm resistor being 5 volts DC, the transmitter
+
+should always have at least 19 volts available at its terminals. Given the lower end of the 4-20 mA
+
+signal range, the transmitter should always have at least 4 mA of current to function on. Thus, the
+
+transmitter will always have a certain minimum amount of electrical power available on which to
+
+operate, while regulating current to signal the process measurement to the receiving instrument.
+
+
+
+
+
+
+
+   6 Some of my students have referred to such a circuit as a smart load, since it functions as a load but nevertheless
+
+
+
+exerts control over the circuit current.
+
+=== SOURCE_PDF_PAGE 921 ===
+894                              CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+    Internally, the electronic hardware of a 2-wire transmitter circuitry resembles the following
+
+(simplified) diagram. Note that everything shown within the shaded rectangle is represented by
+
+the “2-wire transmitter” circle in the previous diagram:
+
+
+
+
+
+                                        2-wire transmitter
+
+                                                  < 4 mA
+
+                                                             Out    Voltage In
+
+                                                                   regulator
+
+                        +V
+
+                                                                       Gnd     Rlimit
+
+   Sensor                               Rbias
+
+                  Sensing
+
+                 and scaling   Out                    +                      Qshunt
+
+                                                           +V
+
+                  circuitry                                                              Additional
+
+                                                      Op-amp                               current
+
+                        Gnd
+
+                                     Rfeedback        −                                  (as needed)
+
+                                                           Gnd
+
+                                                                        (ground)
+
+
+
+
+
+
+
+                                                                              Rsense
+
+
+
+
+
+
+
+
+
+    All sensing, scaling, and output conditioning circuitry inside the transmitter must be designed to
+
+operate on less than 4 mA of DC current, and at a modest terminal voltage. In order to create loop
+
+currents exceeding 4 mA – as the transmitter must do in order to span the entire 4 to 20 milliamp
+
+signal range – the transmitter circuitry uses a transistor to shunt (bypass) extra current from one
+
+terminal to the other as needed to make the total current indicative of the process measurement.
+
+For example, if the transmitter’s internal operating current is only 3.8 mA, and it must regulate
+
+loop current at a value of 16 mA to represent a condition of 75% process measurement, the shunt
+
+transistor will be driven by the opamp to bypass exactly 12.2 mA of current (because 3.8 mA +
+
+12.2 mA = 16.0 mA).
+
+    The very low amount of electrical power available at a 2-wire transmitter’s terminals limits its
+
+functionality. If the transmitter requires more electrical power than can be delivered with 4 milliamps
+
+and 19 volts (minimum each), the only solution is to go with a 4-wire transmitter where the power
+
+conductors are separate from the signal conductors. An example of a process transmitter that must
+
+be 4-wire is a chemical analyzer such as a chromatograph, requiring enough power to operate an
+
+electrical heater, solenoid valves, and an on-board computer to process the sensor data. There is
+
+simply no way to operate a machine as complex and power-hungry as a 2010-era chromatograph on
+
+4 milliamps and 19 volts!
+
+    Early current-based industrial transmitters were not capable of operating on such low levels
+
+of electrical power, and so used a different current signal standard: 10 to 50 milliamps DC.
+
+Loop power supplies for these transmitters ranged upwards of 90 volts to provide enough power
+
+for the transmitter. Safety concerns made the 10-50 mA standard unsuitable for some industrial
+
+=== SOURCE_PDF_PAGE 922 ===
+13.6. 4-WIRE “PASSIVE” VERSUS “ACTIVE” OUTPUT TRANSMITTERS                                                          895
+
+
+
+installations, and modern microelectronic circuitry with its reduced power consumption made the
+
+4-20 mA standard practical for nearly all types of process transmitters.
+
+
+
+
+
+13.6       4-wire “passive” versus “active” output transmitters
+
+Some self-powered (4-wire) analog electronic transmitters are designed to behave as electrical loads
+
+rather than as electrical sources. Such transmitters are commonly referred to as having passive
+
+or sinking 4-20 mA outputs, as opposed to the active or sourcing 4-wire transmitters previously
+
+described:
+
+
+
+
+
+                                                                                      Controller
+
+
+
+                                                                                                              PV
+
+                                                                      Power
+
+                                                                      source
+
+                                       Acts as an electrical source                                           SP
+
+                 4-wire "passive" transmitter
+
+      Power                                                                                                   Out
+
+      source                                                                      A
+
+                                                                                    /M
+
+                                                2-wire cable
+
+                                                                                          Voltage-sensing
+
+                                                                               PV input   analog-to-digital
+
+                                                                                              converter
+
+        Acts as an electrical load
+
+                                                 Acts as an electrical load
+
+
+
+
+
+
+
+
+
+    At first this seems needlessly confusing. Why build a self-powered transmitter requiring a second
+
+power supply in the circuit to drive the 4-20 mA signal? The reason for this type of transmitter’s
+
+existence is the sheer popularity of loop-powered 2-wire 4-20 mA transmitters. Loop-powered field
+
+instruments have become so popular in industry that many control systems, PLCs, indicators, and
+
+other receiving devices have their own loop power supply built in so that these systems can only
+
+connect to loads and are therefore incompatible with current-sourcing 4-wire transmitters. Thus,
+
+“passive” or “sinking” 4-wire transmitters were developed to accommodate control systems designed
+
+to work (only) with loop-powered instruments.
+
+    Some 4-wire transmitters are configurable for either passive or active (i.e. sinking versus sourcing)
+
+operation, requiring the installing technician to pay close attention in order for the circuit to properly
+
+function.
+
+=== SOURCE_PDF_PAGE 923 ===
+896                             CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+13.7      Troubleshooting current loops
+
+
+
+A fundamental principle in instrumentation system troubleshooting is that every instrument has at
+
+least one input and at least one output, and that the output(s) should accurately correspond to
+
+the input(s). If an instrument’s output is not properly corresponding to its input according to the
+
+instrument’s design function, there must be something wrong with that instrument.
+
+    Consider the inputs and outputs of several common instruments: transmitters, controllers,
+
+indicators, and control valves. Each of these instruments takes in (input) data in some form, and
+
+generates (output) data in some form. In any instrument “loop,” the output of one instrument
+
+feeds into the input of the next, such that information passes from one instrument to another. By
+
+intercepting the data communicated between components of an instrument system, we are able to
+
+locate and isolate faults. In order to properly understand the intercepted data, we must understand
+
+the inputs and outputs of the respective instruments and the basic functions of those instruments.
+
+   The following illustrations highlight inputs and outputs for instruments commonly found in
+
+control systems:
+
+
+
+
+
+
+
+
+
+                             Differential pressure transmitter
+
+                                            Output = 3 to 15 PSI (pneumatic signal)
+
+                                            Output = 4 to 20 mA (analog electronic signal)
+
+                                            Output = digital data (Fieldbus signal)
+
+
+
+                    H    L
+
+
+
+
+
+
+
+
+
+                                             Inputs = "high" and "low" side pressures
+
+
+
+
+
+
+
+
+
+          Temperature                     Temperature transmitter
+
+         sensing element
+
+                                                     Output = 3 to 15 PSI (pneumatic signal)
+
+                                                     Output = 4 to 20 mA (analog electronic signal)
+
+                                                     Output = digital data (Fieldbus signal)
+
+
+
+                                                      Input = variable resistance (RTD)
+
+                                                      Input = millivoltage (thermocouple)
+
+
+
+                                                      Output = variable resistance (RTD)
+
+                                                      Output = millivoltage (thermocouple)
+
+
+
+                                                      Input = process temperature
+
+=== SOURCE_PDF_PAGE 924 ===
+13.7. TROUBLESHOOTING CURRENT LOOPS                                                                              897
+
+
+
+
+
+
+
+                                                         Controller
+
+                                              (PV)
+
+   Input = 3 to 15 PSI (pneumatic signal)                             PV
+
+   Input = 4 to 20 mA (analog electronic signal)
+
+   Input = digital data (Fieldbus signal)
+
+                                              (SP)
+
+                                                                      SP
+
+   Input = human operator setting
+
+   Input = 3 to 15 PSI (pneumatic signal)                             Out
+
+   Input = 4 to 20 mA (analog electronic signal)
+
+   Input = digital data (Fieldbus signal)            A
+
+                                                     /M
+
+
+
+
+
+
+
+
+
+                                                                Output = 3 to 15 PSI (pneumatic signal)
+
+                                                                Output = 4 to 20 mA (analog electronic signal)
+
+                                                                Output = digital data (Fieldbus signal)
+
+
+
+
+
+    In order to check for proper correspondence between instrument inputs and outputs, we must
+
+be able to use appropriate test equipment to intercept the signals going into and out of those
+
+instruments. For 4-20 mA analog signal-based instruments, this means we must be able to use
+
+electrical meters capable of accurately measuring current and voltage.
+
+=== SOURCE_PDF_PAGE 925 ===
+898                               CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+
+
+13.7.1     Using a standard milliammeter to measure loop current
+
+Since the signal of interest is represented by an electric current in an instrumentation current “loop”
+
+circuit, the obvious tool to use for troubleshooting is a multimeter capable of accurately measuring
+
+DC milliamperes. Unfortunately, though, there is a major disadvantage to the use of a milliammeter:
+
+the circuit must be “broken” at some point to connect the meter in series with the current, and
+
+this means the current will fall to 0 mA until the meter is connected (then fall to 0 mA when
+
+the meter is removed from the circuit). Interrupting the current means interrupting the flow of
+
+information conveyed by that current, be it a process measurement or a command signal to a final
+
+control element. This will have adverse effects on a control system unless certain preparatory steps
+
+are taken.
+
+    Before “breaking the loop” to connect your meter, one must first warn all appropriate personnel
+
+that the signal will be interrupted at least twice, falling to a value of −25% each time. If the signal to
+
+be interrupted is coming from a process transmitter to a controller, the controller should be placed
+
+in Manual mode so it will not cause an upset in the process (by moving the final control element in
+
+response to the sudden loss of PV signal). Also, process alarms should be temporarily disabled so
+
+they do not cause panic. If this current signal also drives process shutdown alarms, these should be
+
+temporarily disabled so that nothing shuts down upon interruption of the signal.
+
+    If the current signal to be interrupted is a command signal from a controller to a final control
+
+element, the final control element either needs to be manually overridden so as to hold a fixed setting
+
+while the signal varies, or it needs to be bypasses completely by some other device(s). If the final
+
+control element is a control valve, this typically takes the form of opening a bypass valve and closing
+
+at least one block valve:
+
+
+
+
+
+                                            Control valve
+
+
+
+                                                                     I/P converter
+
+                                                                                          two-wire cable
+
+                                                              air tube
+
+
+
+                                                                               air tube
+
+                              Block valve                    Block valve                      Air supply
+
+
+
+
+
+
+
+
+
+                                             Bypass valve

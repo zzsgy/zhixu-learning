@@ -1,0 +1,21 @@
+2492                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+   These PID tuning values are quite similar to those predicted by the open loop (“Reaction Rate”)
+method, and so we would expect to see very similar results:
+
+
+
+
+   As expected, we still see excessive oscillation following a 10% setpoint change, as well as excessive
+“noise” in the output trend.
+
+
+Heuristic tuning procedure
+From the initial open-loop (manual output step-change) test, we could see this process was self-
+regulating with a slow lag and substantial dead time. The self-regulating nature of the process
+demands at least some integral control action to eliminate offset, but too much will cause oscillation
+given the long lag and dead times. The existence of over 1 minute of process dead time also prohibits
+the use of aggressive proportional action. Derivative action, which is generally useful in overcoming
+lag times, will cause problems here by amplifying process noise. In summary, then, we would expect
+to use mild proportional, integral, and derivative tuning values in order to achieve good control with
+this process. Anything too aggressive will cause problems for this process.

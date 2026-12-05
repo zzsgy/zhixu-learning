@@ -1,0 +1,2160 @@
+=== SOURCE_PDF_PAGE 2186 ===
+27.10. VALVE POSITIONERS                                                                          2159
+
+
+
+   Not only do electronic valve positioners achieve superior position control when compared to
+
+mechanical valve positioners, but their array of sensors and digital communication ability provides
+
+a new level of diagnostic data both to maintenance personnel and the supervising control system (if
+
+programmed to monitor and act on this data). Examples of diagnostic data provided by electronic
+
+positioners include:
+
+
+
+   • Supply air pressure
+
+
+
+   • Actuator air pressure
+
+
+
+   • Ambient temperature
+
+
+
+   • Position and pressure errors
+
+
+
+   • Total valve stem travel (like an odometer in an automobile)
+
+
+
+    Additionally, the microprocessor embedded within an electronic valve positioner is capable of
+
+performing self-tests, self-calibrations, and other routine procedures traditionally performed by
+
+instrument technicians on mechanical valve positioners. Having access to such measurements as
+
+total valve stem travel even allows an electronic positioner to predictively calculate packing wear-out
+
+time, automatically flagging a maintenance alarm notifying operators and/or instrument technicians
+
+when the valve’s stem packing will need to be replaced!
+
+    A useful capability of some “smart” valve positioners – since they monitor actuator air pressure
+
+in addition to stem position – is the ability to maintain a respectable degree of valve control in the
+
+event of a stem position sensor failure. If the microprocessor detects a failed (off-scale) position
+
+feedback signal, it may be programmed to continue operating the valve based on pressure alone:
+
+adjusting the applied air pressure to the valve actuator according to the pressure/position function
+
+it has recorded in the past. While not strictly functioning as a positioner any more since it cannot
+
+sense valve stem position, it may still fulfill its role as a volume booster (compared to the flow
+
+capacity of a typical I/P) and give reasonable control over the valve where any other (non-smart)
+
+valve positioner would actually make matters worse in the event of losing its stem position feedback.
+
+With any purely mechanical positioner, the control valve will typically “saturate” either fully open or
+
+fully closed if the stem position feedback linkage falls off. Not so with the best “smart” positioners!
+
+=== SOURCE_PDF_PAGE 2187 ===
+2160                                                            CHAPTER 27. CONTROL VALVES
+
+
+
+    Perhaps the most significant diagnostic data provided by an electronic positioner is the
+
+comparison of actuator pressure versus stem position, usually expressed in the form of a graph.
+
+Actuator pressure is a direct reflection of force applied by the actuator to the valve stem, since the
+
+relationship between force and pressure for either a piston or a diaphragm is simply F = P A, where
+
+area (A) is constant. Thus, a comparison of actuator air pressure versus stem position is really an
+
+expression of force-versus-position for the valve. This so-called valve signature is incredibly useful in
+
+identifying and correcting such problems as excessive packing friction, valve trim interference, and
+
+plug/seat fit problems.
+
+    A screenshot showing a “valve signature” (taken from an Emerson software product called
+
+ValveLink, as part of their AMS suite) appears here, showing the behavior of an air-to-open Fisher
+
+E-body globe valve:
+
+
+
+
+
+
+
+
+
+    Two plots of actuator pressure versus stem position are shown in this graph, one red and one
+
+blue. The red graph shows the valve’s response in the opening direction where additional pressure
+
+is required to overcome packing friction as the valve moves open (up). The blue graph shows the
+
+=== SOURCE_PDF_PAGE 2188 ===
+27.10. VALVE POSITIONERS                                                                                       2161
+
+
+
+valve as it closes, less pressure applied to the diaphragm now to allow the spring’s compression to
+
+overcome19 packing friction as the valve moves closed (down) to its resting state. The sharp turns at
+
+each end of this graph show where the valve stem reaches its end positions and cannot move farther
+
+despite further changes in actuator pressure.
+
+    Each plot is roughly linear in accordance with Hooke’s Law describing the behavior of the valve
+
+spring, where the force applied to a spring is directly proportional to the displacement (compression)
+
+of that spring: F = kx. Any departure from a single linear plot indicates some other force(s)
+
+besides spring compression and pneumatic force acting on the valve stem. This is why we see two
+
+plots vertically offset from each other: packing friction is another force acting on the valve stem in
+
+addition to spring compression and the force exerted by air pressure on the actuator diaphragm.
+
+The relatively small magnitude of this offset as well as its consistency indicates that packing friction
+
+in this valve is “healthy.” The more packing friction this valve experiences, the more vertically-offset
+
+the two plots will be.
+
+    The sharp down-turn at the left-hand end of the graph where the valve plug contacts the seat
+
+is called the seating profile. Located at the end of the plot where the valve closes off, the seating
+
+profile holds much useful information about the physical condition of the plug and seat. As these
+
+trim parts wear in a control valve, the shape of the seating profile changes accordingly. Irregular
+
+seating profiles may diagnose seat erosion, galling, or a number of other maladies.
+
+
+
+
+
+
+
+
+
+  19 Recall from basic physics that friction force always opposes the direction of motion. Thus, when the valve is
+
+
+
+opening, friction works against the actuator’s air pressure (assuming an air-to-open valve), requiring additional air
+
+pressure to maintain motion. When the valve is closing, though, packing friction works in the same direction as the
+
+actuator’s air pressure “helping” the valve stay more open than it should. This is why the positioner must maintain
+
+less actuator air pressure for any given position while moving closed than while the valve moves open. The difference
+
+in air pressure moving open versus moving closed at any given stem position is proportional to twice the dynamic
+
+packing friction. Stated mathematically, Fpacking = 21 (Popening − Pclosing )A.
+
+=== SOURCE_PDF_PAGE 2189 ===
+2162                                                             CHAPTER 27. CONTROL VALVES
+
+
+
+   By zooming in on the lower-left end of the valve signature graph, the seating profile may be
+
+examined in fine detail. A seating profile taken of a Fisher E-body globe valve in pristine condition
+
+appears here:
+
+
+
+
+
+
+
+
+
+    If the maintenance staff of a particular facility are diligent enough to record the valve signatures
+
+of its control valves after assembly or rebuild, the “original” signature of any particular control valve
+
+may be compared against the signature of the same control valve taken at any later date, allowing
+
+qualitative determinations of wear without having to disassemble the valves for inspection.
+
+
+
+    Interestingly, this relationship of actuator pressure (force) to stem position is also available in the
+
+electronic positioners used with some modern electrically-actuated valves. In the case of an electric
+
+actuator, force applied to the valve stem directly relates to motor current, which is easily measured
+
+and interpreted by the electronic positioner. Thus, even with a different actuator technology, the
+
+same kind of diagnostic data may be presented in graphical form for the purpose of more easily
+
+diagnosing valve problems. These diagnostics apply even to open/close motor-operated valves not
+
+=== SOURCE_PDF_PAGE 2190 ===
+27.11. SPLIT-RANGING                                                                                              2163
+
+
+
+used for throttling service20 , and are especially useful on gate, plug, and ball-type shut-off valves
+
+where seat engagement is substantial for tight shut-off.
+
+
+
+
+
+27.11         Split-ranging
+
+There are many process control applications in industry where it is desirable to have multiple
+
+control valves respond to the output of a common controller. Control valves configured to follow the
+
+command of the same controller are said to be split-ranged, or sequenced.
+
+   Split-ranged control valves may take different forms of sequencing. A few different modes
+
+of control valve sequencing are commonly seen in industry: complementary, exclusive, and
+
+progressive 21 .
+
+
+
+
+
+
+
+
+
+  20 Prior to the advent of motor-actuated valves, practically all shutoff valves in industrial facilities were manually
+
+
+
+operated. While this is an inconvenience for operations personnel, it did carry one advantage: the human operators
+
+tasked with closing these valves by hand could feel how each valve seated. The amount of effort and the onset of
+
+closing torque sensed while turning the valve handle shut gave operators tactile feedback on the condition of each
+
+valve seat. Motor-powered valve actuators eliminated the need for this routine manual labor, but also eliminated the
+
+routine collection of this valuable diagnostic information. Modern electric valve actuators now provide the best of
+
+both worlds: convenient and fast valve operation with accurate self-diagnostic assessment of valve seating.
+
+  21 I have searched in vain for standardized names to categorize different forms of control valve sequencing. The names
+
+
+
+“complementary,” “exclusive,” and “progressive” are my own invention. If I have missed someone else’s categorization
+
+of split-ranging in my research, I sincerely apologize.
+
+=== SOURCE_PDF_PAGE 2191 ===
+2164                                                        CHAPTER 27. CONTROL VALVES
+
+
+
+27.11.1     Complementary valve sequencing
+
+The first type of control valve sequencing is a mode where two valves serve to proportion a mixture
+
+of two fluid streams, such as this example where base and pigment liquids are mixed together to
+
+form colored paint:
+
+
+
+
+
+                        Pump
+
+       Pigment
+
+
+
+
+
+                                                ATO
+
+                          I/P transducer
+
+           Controller                 I
+
+                                          /P
+
+                 AIC
+
+                                AY                              Mixer               Paint
+
+                                                                            color
+
+
+
+
+
+
+
+                                                ATC                     AT
+
+
+
+                                                                            Analytical (color)
+
+                        Pump                                                  transmitter
+
+        Base
+
+
+
+
+
+
+
+   Both base and pigment valves operate from the same 3 to 15 PSI pneumatic signal output by
+
+the I/P transducer (AY), but one of the valves is Air-To-Open while the other is Air-To-Close.
+
+The following table shows the relationship between valve opening for each control valve and the
+
+controller’s output:
+
+
+
+                 Controller    I/P output       Pigment valve          Base valve
+
+                 output (%)       (PSI)         (stem position)      (stem position)
+
+                     0%           3 PSI            fully shut           fully open
+
+                    25 %          6 PSI            25% open             75% open
+
+                    50 %          9 PSI            half-open            half-open
+
+                    75 %         12 PSI            75% open             25% open
+
+                   100 %         15 PSI            fully open           fully shut
+
+=== SOURCE_PDF_PAGE 2192 ===
+27.11. SPLIT-RANGING                                                                                    2165
+
+
+
+    An alternative expression for this split-range valve behavior is a graph showing each valve opening
+
+as a colored stripe of varying width (wider representing further open). For this particular mode of
+
+split-ranging, the graph would look like this:
+
+
+
+
+
+                  0%                                     50%                                         100%
+
+  Controller
+
+   output
+
+                   Open
+
+                                                                                                 Shut
+
+       Base
+
+                                                                                                 Open
+
+                   Shut
+
+    Pigment
+
+
+
+   With this form of split-ranging, there is never a condition in the controller’s output range where
+
+both valves are fully open or fully shut. Rather, each valve complements the other’s position22 .
+
+   An alternative to complementary valve sequencing in a process where two fluid streams mix (or
+
+diverge) is to use one three-way valve23 rather than a pair of two-way valves:
+
+
+
+
+
+         Complementary split-ranged valves                                  Three-way valve
+
+
+
+
+
+   Flow A                                                    Flow A
+
+
+
+                          ATO
+
+
+
+
+
+
+
+
+
+            I/P                          Mixed flow                   I/P                        Mixed flow
+
+
+
+
+
+                          ATC
+
+
+
+
+
+
+
+   Flow B                                                    Flow B
+
+
+
+
+
+
+
+
+
+ 22 In mathematics, a “complement” is a value whose sum with another quantity always results in a fixed total.
+
+
+
+Complementary angles, for instance, always add to 90o (a right angle).
+
+ 23 Also known as a mixing valve or a diverting valve, depending on how it is applied to process service.
+
+=== SOURCE_PDF_PAGE 2193 ===
+2166                                                     CHAPTER 27. CONTROL VALVES
+
+
+
+   A photograph of a three-way globe valve mixing hot and cold water to control temperature is
+
+shown here:
+
+=== SOURCE_PDF_PAGE 2194 ===
+27.11. SPLIT-RANGING                                                                                2167
+
+
+
+27.11.2           Exclusive valve sequencing
+
+Other applications for split-ranged control valves call for a form of valve sequencing where both
+
+valves are fully closed at a 50% controller output signal, with one valve opening fully as the controller
+
+output drives toward 100% and the other valve opening fully as the controller output goes to 0%.
+
+The nature of this valve sequencing is to have an “either-or” throttled path for process fluid. That
+
+is, either process fluid flows through one valve or through the other, but never through both at the
+
+same time.
+
+    A practical example of this form of split-ranging is reagent feed for a pH neutralization process,
+
+where the pH value of process liquid is brought closer to neutral by the addition of either acid or
+
+caustic reagent liquids:
+
+
+
+
+
+
+
+                                           ATO
+
+
+
+
+
+
+
+                      Acid
+
+
+
+
+
+                                           ATC                                       Incoming water
+
+                                                                                      to be treated
+
+         I
+
+             /P
+
+                   Caustic                                  Motor
+
+   AY
+
+                                                                                    Treated water
+
+        I/P transducer                                                                   out
+
+
+
+
+
+                        pH controller
+
+                         (indicating)
+
+
+
+                             AIC          AT
+
+                                                          Mixer
+
+                                    pH analyzer
+
+
+
+    Here, a pH analyzer monitors the pH value of the liquid solution and a single pH controller
+
+commands two reagent valves to open when needed. If the process pH begins to increase, the
+
+controller output signal increases as well (direct action) to open up the acid valve. The addition of
+
+acid to the mixture will have the effect of lowering the mixture’s pH value. Conversely, if the process
+
+pH begins to decrease, the controller output signal will decrease as well, closing the acid valve and
+
+then opening the caustic valve. The addition of caustic to the mixture will have the effect of raising
+
+the mixture’s pH value.
+
+=== SOURCE_PDF_PAGE 2195 ===
+2168                                                          CHAPTER 27. CONTROL VALVES
+
+
+
+   Both reagent control valves operate from the same 3 to 15 PSI pneumatic signal output by the
+
+I/P transducer (AY), but the two valves’ calibrated ranges are not the same. The Air-To-Open acid
+
+valve has an operating range of 9 to 15 PSI, while the Air-To-Close caustic valve has an operating
+
+range of 9 to 3 PSI. The following table shows the relationship between valve opening for each control
+
+valve and the controller’s output:
+
+
+
+                 Controller     I/P output          Acid valve        Caustic valve
+
+                 output (%)        (PSI)          (stem position)     (stem position)
+
+                     0%            3 PSI             fully shut          fully open
+
+                    25 %           6 PSI             fully shut          half-open
+
+                    50 %           9 PSI             fully shut          fully shut
+
+                    75 %          12 PSI             half-open           fully shut
+
+                   100 %          15 PSI             fully open          fully shut
+
+
+
+    Again, we may express the two valves’ exclusive relationship in the form of a graph, with colored
+
+stripes representing valve opening:
+
+
+
+
+
+                 0%                                  50%                                     100%
+
+  Controller
+
+   output
+
+                  Open
+
+                                                     Shut
+
+       Caustic
+
+                                                                                          Open
+
+                                                     Shut
+
+         Acid
+
+
+
+    Exclusive-sequenced control valves are used in applications where it would be undesirable to
+
+have both valves open simultaneously. In the example given of a pH neutralization process, the goal
+
+here is for the controller to add either acid reagent or caustic reagent to “push” the pH value either
+
+direction as needed. However, simultaneously adding both acid and caustic to the process would
+
+be wasteful, as one reagent would simply neutralize the other with no benefit to the process liquid
+
+itself.
+
+=== SOURCE_PDF_PAGE 2196 ===
+27.11. SPLIT-RANGING                                                                               2169
+
+
+
+27.11.3      Progressive valve sequencing
+
+A third form of control valve sequencing is used to expand the operating range of flow control for
+
+some fluid beyond that which a single control valve could muster. Once again pH control provides
+
+a suitable example to illustrate an application of this form of sequencing.
+
+    pH is an especially challenging application of process control because the dynamic range of the
+
+process is enormous. Each unit of pH value change represents a ten-fold change in hydrogen ion
+
+concentration within the process liquid. This means the difference in ion concentration between a
+
+process liquid having a value of 10 pH and a process liquid having a value of 7 pH (a pH difference
+
+of 3) is a factor of one thousand (103 )! Consequently, the flow rate of reagent necessary to neutralize
+
+a process liquid stream may vary widely. It is quite possible that a control valve sized to throttle
+
+minimum flow will simply be too small to meet the demands of high flow when needed. Yet, a
+
+control valve sized large enough to meet the maximum flow rate may be too large to precisely “turn
+
+down” when just a trickle of reagent is needed.
+
+    This same general control problem was encountered by automotive engineers in the days when
+
+carburetors were used to mix gasoline with air prior to combustion in an engine. A carburetor is
+
+a mechanical air flow control device using a “butterfly” valve element to throttle air flow into the
+
+engine, and a venturi element producing vacuum to aspirate fuel droplets into the air stream to create
+
+an air-fuel mixture. A carburetor with a butterfly valve and flow tube sized to idle well and respond
+
+to the needs of in-town driving would not flow enough air to provide good high-speed performance.
+
+Conversely, a large carburetor suitable for driving at racing speeds would offer poor control at low-
+
+speed and idling operation. Their solution to this problem was the progressive carburetor, having two
+
+butterfly valves to throttle the flow of air into the engine. One butterfly valve passed low amounts
+
+of air flow only, while a larger butterfly valve opened up only when the accelerator pedal was nearly
+
+at its maximum position. The combination of two differently-sized butterfly valves – progressively
+
+opened – gave drivers the best of both worlds. Now, an automobile engine could perform well both
+
+at low power levels and at high power levels.
+
+    On a fundamental level, the problem faced in pH control as well as by early automotive engineers
+
+is the same thing: insufficient rangeability. Some processes demand a greater range of control than
+
+any single valve can deliver, and it is within these processes that a pair of progressively-sequenced
+
+control valves is a valid solution.
+
+=== SOURCE_PDF_PAGE 2197 ===
+2170                                                       CHAPTER 27. CONTROL VALVES
+
+
+
+   Applying this solution to a pH control process where the incoming liquid always has a high pH
+
+value, and must be neutralized with acid:
+
+
+
+
+
+
+
+                                        ATO
+
+
+
+                                        (small)
+
+
+
+                  Acid
+
+
+
+                                        ATO
+
+                                                                             Incoming water
+
+                                                                              to be treated
+
+         I
+
+             /P
+
+                                        (large)                                 (high pH)
+
+                                                       Motor
+
+   AY
+
+                                                                             Treated water
+
+        I/P transducer                                                            out
+
+
+
+
+
+                    pH controller
+
+                     (indicating)
+
+
+
+                         AIC           AT
+
+                                                      Mixer
+
+                                 pH analyzer
+
+=== SOURCE_PDF_PAGE 2198 ===
+27.11. SPLIT-RANGING                                                                             2171
+
+
+
+   Proper sequencing of the small and large acid control valves is shown in the table and the graph:
+
+
+
+           Controller        I/P output        Small acid valve       Large acid valve
+
+           output (%)           (PSI)           (stem position)        (stem position)
+
+               0%               3 PSI              fully shut             fully shut
+
+              25 %              6 PSI              half-open              fully shut
+
+              50 %              9 PSI              fully open             fully shut
+
+              75 %             12 PSI              fully open             half-open
+
+             100 %             15 PSI              fully open             fully open
+
+
+
+
+
+
+
+               0%                                    50%                                     100%
+
+  Controller
+
+   output
+
+                                                     Open
+
+                Shut
+
+      Small
+
+                                                                                          Open
+
+                                                     Shut
+
+      Large
+
+
+
+  With the two acid control valves sequenced progressively, the control system will have significantly
+
+more rangeability necessary to regulate pH under widely varying process conditions.
+
+=== SOURCE_PDF_PAGE 2199 ===
+2172                                                           CHAPTER 27. CONTROL VALVES
+
+
+
+    A photograph showing a pair of progressively sequenced control valves used to control boiler
+
+feedwater to the high-pressure (“HP”) drum on a large power boiler is shown here:
+
+
+
+
+
+
+
+
+
+    One small control valve (horizontal, with a green actuator) is the first to open from 4 to 12 mA.
+
+A larger control valve (vertical, with a red actuator) is the next to open from 12 mA to 20 mA.
+
+Under normal (full-power) operating conditions, the green valve is wide-open while the larger red
+
+valve throttles feedwater to the steam drum. When the boiler is operating in standby (low-power)
+
+mode, the red valve is shut while the smaller green valve throttles feedwater to the steam drum. The
+
+combination of these two control valves provides better steam drum level control over the boiler’s
+
+full range of operation than any single control valve could do alone.
+
+
+
+27.11.4      Valve sequencing implementations
+
+In all previous control valve sequencing examples shown, both control valves received the same
+
+pneumatic signal from a common I/P (current-to-pressure) converter. This means each valve received
+
+the exact same pressure signal from the transducer for any given controller output value. Sequencing
+
+of the two valves (i.e. making each one respond differently to the same air pressure signal), therefore,
+
+was a matter of setting each valve to a different bench-set pressure range.
+
+    It should be understood, however, that setting up two control valves with different bench-set
+
+ranges is not the only way to split-range a pair of valves. Other ways exist as well, each with its
+
+own advantages and disadvantages.
+
+=== SOURCE_PDF_PAGE 2200 ===
+27.11. SPLIT-RANGING                                                                                   2173
+
+
+
+   The following illustrations depict several alternative methods for control valve sequencing (split-
+
+ranging):
+
+
+
+           Common pneumatic signal                           Common electrical signal
+
+                              PIC                                               PIC
+
+                              101                                               101
+
+
+
+
+
+                                    I                                  I                      I
+
+                                        /P                                 /P                     /P
+
+                              PY                               PY                       PY
+
+                              101                             101a                     101b
+
+
+
+
+
+
+
+
+
+           PV-101a                  PV-101b                  PV-101a                  PV-101b
+
+
+
+
+
+
+
+
+
+             Dual controller outputs                             Dual controllers
+
+
+
+                              PIC                             PIC                      PIC
+
+                              101                             101a                     101b
+
+
+
+
+
+                     I                              I                  I                      I
+
+                         /P                             /P                 /P                     /P
+
+               PY                             PY               PY                       PY
+
+              101a                           101b             101a                     101b
+
+
+
+
+
+
+
+
+
+           PV-101a                  PV-101b                  PV-101a                  PV-101b
+
+=== SOURCE_PDF_PAGE 2201 ===
+2174                                                                  CHAPTER 27. CONTROL VALVES
+
+
+
+    The common pneumatic signal approach (one controller, one I/P transducer) is simple but
+
+suffers from the disadvantage of slow response, since one I/P transducer must drive two pneumatic
+
+actuators. Response time may be improved by adding a pneumatic volume booster between the I/P
+
+and the valve actuators, or by adding a positioner to at least one of the valves. Either of these
+
+solutions works by the same principle: reducing the air volume demand on the one common I/P
+
+transducer.
+
+
+
+    Wiring two I/P transducers in series so they share a common signal current is another way to
+
+split-range two control valves. This approach does not suffer from slow response, since each valve
+
+has its own dedicated I/P transducer to supply it with actuating air. We now have a choice where
+
+we implement the split ranges: we can do it in the I/P transducers (i.e. each I/P transducer having
+
+a different calibration) or in the control valves (i.e. selecting control valve actuators having different
+
+factory bench-set pressure ranges). The convenience of re-ranging I/P transducers compared to
+
+purchasing new valve actuators with custom bench-set ranges, and the superior response time of
+
+dedicated transducers over a common I/P, makes the dual-transducer approach more popular.
+
+    A disadvantage of the series-wired I/P strategy is the extra burden placed on the controller’s
+
+output signal circuitry: one must be careful to ensure the two series-connected I/P converters do
+
+not drop too much voltage at full current, or else the controller may have difficulty driving both
+
+devices in series. Another (potential) disadvantage of series-connected valve devices in one current
+
+loop is the inability to install “smart” instruments communicating with the HART protocol, since
+
+multiple devices on the same loop will experience address conflicts24 . HART devices can only work
+
+in hybrid analog/digital mode when there is one device per 4-20 mA circuit.
+
+
+
+    A popular way to implement split-ranging is to use multiple 4-20 mA outputs on the same
+
+controller. This is very easy to do if the controller is part of a large system (e.g. a DCS or a PLC)
+
+with multiple analog output channels. If multiple outputs are configured on one controller, each
+
+valve will have its own dedicated wire pair for control. This tends to result in simpler wiring than
+
+series-wired I/P transducers or positioners, since each valve loop is a standard 4-20 mA circuit just
+
+like any other (non-split-ranged) control valve loop circuit. It may also be the most practical way to
+
+implement split-ranging when “smart” valve positioners are used, since the dedicated loop circuits
+
+allow for normal operation of the HART protocol with no address conflicts.
+
+    An advantage of dual controller outputs is the ability to perform the split-range sequencing within
+
+the controller itself, which is often easier than re-ranging an I/P or calibrating a valve positioner.
+
+This way, the 4-20 mA signals going to each valve will be unique for any given controller output
+
+value. If sequenced as such, the I/P transducer calibration and valve bench-set values may be
+
+standard rather than customized. Of course, just because the controller is capable of performing
+
+the necessary sequencing doesn’t mean the sequencing must be done within the controller. It is
+
+possible to program the controller’s dual analog outputs to send the exact same current signal to
+
+each valve, configuring each valve (or each positioner, or each I/P transducer) to respond differently
+
+to the identical current signals.
+
+
+
+  24 Although the HART standard does support “multidrop” mode where multiple devices exist on the same current
+
+
+
+loop, this mode is digital-only with no analog signal support. Not only do many host systems not support HART
+
+multidrop mode, but the relatively slow data communication rate of HART makes this choice unwise for most process
+
+control applications. If analog control of multiple HART valve positioner devices from the same 4-20 mA signal is
+
+desired, the address conflict problem may be resolved through the use of one or more isolator devices, allowing all
+
+devices to share the same analog current signal but isolating each other from HART signals.
+
+=== SOURCE_PDF_PAGE 2202 ===
+27.11. SPLIT-RANGING                                                                                            2175
+
+
+
+   A digital adaptation of the dual-output controller sequencing method is seen in FOUNDATION
+
+Fieldbus systems25 , where a special software function block called “SPLT” exists to provide split-
+
+ranged sequencing to two valves. The “SPLT” function block takes in a single control signal and
+
+outputs two signals, one output signal for each valve in a split-ranged pair. The function block
+
+diagram for such a system appears here:
+
+
+
+
+
+
+
+
+
+  BKCAL_IN                  BKCAL_OUT       CAS_IN                  BKCAL_OUT             Valve A
+
+     CAS_IN                            BKCAL_IN_1                   OUT_1     CAS_IN                  BKCAL_OUT
+
+                                                        SPLT
+
+     FF_VAL                  OUT       BKCAL_IN_2                   OUT_2
+
+                                                                                            AO        OUT
+
+          IN      PID
+
+  TRK_IN_D
+
+
+
+   TRK_VAL
+
+                                                                                          Valve B
+
+                                                                              CAS_IN                  BKCAL_OUT
+
+
+
+                                                                                            AO        OUT
+
+
+
+
+
+
+
+
+
+    In this Fieldbus system, a single PID control block outputs a signal to the SPLT block, which is
+
+programmed to drive two unique positioning signals to the two valves’ AO (analog output) blocks. It
+
+should be noted that while each AO block is unique to its own control valve, the SPLT and even PID
+
+blocks may be located in any capable device within the Fieldbus network. With FOUNDATION
+
+Fieldbus, control system functions are not necessarily relegated to separate devices. It is possible,
+
+for example, to have a control valve equipped with a Fieldbus positioner actually perform its own
+
+PID control calculations and split-ranged sequencing by locating those function blocks in that one
+
+physical device!
+
+
+
+   Dual controllers are an option only for specialized applications requiring different degrees of
+
+responsiveness for each valve, usually for exclusive or progressive split-ranging applications only.
+
+Care must be taken to ensure the controllers’ output signals do not wander outside of their intended
+
+ranges, or that the controllers do not begin to “fight” each other in trying to control the same process
+
+variable26 .
+
+  25 To review, Fieldbus is an all-digital industrial control protocol, where instruments connect to a control system
+
+
+
+and to each other by means of a single network cable. Signals are routed not by specific wire connections, but rather
+
+by software entities called function blocks whereby the engineer or technician programs the instruments and control
+
+system what to do with those signals. The function blocks shown in this example would typically be accessed through
+
+the graphic display of a DCS in a real Fieldbus system, lines drawn between the blocks instructing the system where
+
+each of the instrument signals need to go.
+
+  26 Both controllers should be equipped with provisions for reset windup control (or have no integral action at all),
+
+
+
+such that the output signal values are predictable enough that they behave as a synchronized pair rather than as two
+
+separate controllers.
+
+=== SOURCE_PDF_PAGE 2203 ===
+2176                                                             CHAPTER 27. CONTROL VALVES
+
+
+
+    An important consideration – and one that is easily overlooked – in split-range valve systems is
+
+fail-safe mode. As discussed in a previous section of this chapter (on section 27.7.3), the basis of
+
+fail-safe control system design is that the control valve(s) must be chosen to fail in the mode that is
+
+safest for the process in the event of actuating power loss or control signal loss. The actions of all
+
+other instruments in the loop should then be selected to complement the valves’ natural operating
+
+mode.
+
+    In control systems where valves are split-ranged in either complementary or exclusive fashion,
+
+one control valve will be fully closed and the other will be fully open at each extreme end of the signal
+
+range (e.g. at 4 mA and at 20 mA). If the sequencing for a set of complementary or exclusive split-
+
+ranged control valves happens after the controller (e.g. different actuator actions) the valves must
+
+fail in opposite modes upon loss of controller signal. However, if it is deemed safer for the process to
+
+have the two valves fail in the same state – for example, to both fail closed in the event of air pressure
+
+or signal loss – we may use dual sequenced controller outputs, achieving either complementary or
+
+exclusive control action by driving the two valves with two different output signals. In other words,
+
+split-ranging two control valves so they normally behave in opposite fashion does not necessarily
+
+mean the two valves must fail in opposite states. The secret to achieving proper failure mode and
+
+proper split-range sequencing is to carefully locate where the sequencing takes place in the control
+
+system.
+
+=== SOURCE_PDF_PAGE 2204 ===
+27.11. SPLIT-RANGING                                                                               2177
+
+
+
+    As an example of a split-ranged system with opposite valve failure modes, consider the following
+
+temperature control system supplying either hot water or chilled water to a “jacket” surrounding a
+
+chemical reactor vessel. The purpose of this system is to either add or remove heat from the reactor
+
+as needed to control the temperature of its contents. Chemical piping in and out of the reactor vessel
+
+has been omitted from this P&ID for simplicity, so we can focus just on the reactor’s temperature
+
+control system:
+
+
+
+                             Output "b"
+
+                             0% = 4 mA
+
+                             100% = 20 mA
+
+
+
+                                         TIC                 TT
+
+                                         37                  37
+
+                             Output "a"
+
+                             0% = 4 mA
+
+                             100% = 20 mA
+
+
+
+
+
+
+
+
+
+                           TV-37a                                      TV-37b
+
+                                                     Reactor
+
+                                    P                                           P
+
+
+
+
+
+                                  FC                                          FO
+
+                            4 mA = fully closed                       4 mA = fully open
+
+                           12 mA = fullly closed                      12 mA = fullly closed
+
+                           20 mA = fully open                         20 mA = fully closed
+
+
+
+
+
+
+
+                          4 mA          20 mA                        4 mA           20 mA
+
+
+
+
+
+
+
+
+
+                  From hot                           Return to                   From cold
+
+                 water supply                      heating/cooling              water supply
+
+                                                     systems
+
+
+
+    Here, the controller has been configured for dual-output operation, where the output value drives
+
+two identical 4-20 mA signals to the control valve positioners, which directly input the current signals
+
+from the controller without the need for I/P transducers in between. The hot water valve (TV-37a)
+
+is fail-closed (FC) while the cold water valve (TV-37b) is fail-open (FO). Half-range positioner
+
+calibrations provide the exclusive sequencing necessary to ensure the two valves are never open
+
+simultaneously – TV-37b operates on the lower half of the 4-20 mA signal range (4-12 mA), while
+
+TV-37a operates on the upper half (12-20 mA).
+
+    Consider the effects from the controller (TIC-37) losing power. Both 4-20 mA signals will go
+
+dead, driving both valves to their fail-safe modes: hot water valve TV-37a will fully close, while
+
+cold water valve TV-37b will fully open. Now consider the effects of air pressure loss to both valves.
+
+With no air pressure to operate, the actuators will likewise spring-return to their fail-safe modes:
+
+once again hot water valve TV-37a will fully close, while cold water valve TV-37b will fully open.
+
+In both failure events, the two control valves assume consistent states, ensuring maximum cooling
+
+to the reactor in the event of an output signal or instrument air failure.
+
+=== SOURCE_PDF_PAGE 2205 ===
+2178                                                                CHAPTER 27. CONTROL VALVES
+
+
+
+   However, suppose we desired both of these valves fail in the closed position in the event of
+
+an output signal or instrument air failure, rather than have the cooling valve fail open while the
+
+heating valve fails closed. Clearly this would require both TV-37a and TV-37b to be fail-closed
+
+(FC), which would mean we must find some other way to sequence their operation to achieve split
+
+ranging. Examine this reconfiguration of the reactor temperature control system, using identical
+
+control valves (signal-to-open, fail-closed) for both hot and cold water supply, and a controller with
+
+exclusively-sequenced 4-20 mA output signals:
+
+
+
+                                Output "b"
+
+                                0% = 20 mA
+
+                               50% = 4 mA
+
+               0%        100% 100% = 4 mA
+
+
+
+                                             TIC               TT
+
+                                             37                37
+
+                                Output "a"
+
+                                0% = 4 mA
+
+               0%        100%  50% = 4 mA
+
+                              100% = 20 mA
+
+
+
+
+
+
+
+                              TV-37a                                   TV-37b
+
+                                                       Reactor
+
+                                       P                                         P
+
+
+
+                                     FC                                       FC
+
+                               4 mA = fully closed                      4 mA = fully closed
+
+                              20 mA = fully open                       20 mA = fully open
+
+
+
+
+
+
+
+
+
+                     From hot                          Return to                  From cold
+
+                    water supply                     heating/cooling             water supply
+
+                                                       systems
+
+    Consider the effects from the controller (TIC-37) losing power. Both 4-20 mA signals will go
+
+dead, driving both valves to their fail-safe modes: fully closed. Now consider the effects of air
+
+pressure loss to both valves. With no air pressure to operate, the actuators will spring-return to
+
+their fail-safe modes: once again both control valves fully close. In both failure events, the two
+
+control valves consistently close. The failure modes of both valves are still consistent regardless of
+
+the nature of the fault, but note how this scheme allows both valves to fail in the same mode if that
+
+is what we deem safest for the process.
+
+    As with all fail-safe system designs, we begin by choosing the proper fail-safe mode for each
+
+control valve as determined by the safety requirements of the process, not by what we would consider
+
+the simplest or easiest-to-understand instrument configurations. Only after we have chosen each
+
+valve’s failure mode do we choose the other instruments’ configurations. This includes split-range
+
+sequencing: where and how we sequence the valves is a decision to be made only after the valves’
+
+fail-safe states are chosen based on process safety.
+
+=== SOURCE_PDF_PAGE 2206 ===
+27.12. CONTROL VALVE SIZING                                                                                 2179
+
+
+
+27.12        Control valve sizing
+
+When control valves operate between fully open and fully shut, they serve much the same purpose
+
+in process systems as resistors do in electric circuits: to dissipate energy. Like resistors, the form
+
+that this dissipated energy takes is mostly heat, although some of the dissipated energy manifests
+
+in the form of vibration and noise27 .
+
+    In most control valves, the dominant mechanism of energy dissipation comes as a result of
+
+turbulence introduced to the fluid as it travels through constrictive portions of the valve trim. The
+
+following illustration shows these constrictive points within two different control valve types (shown
+
+by arrows):
+
+
+
+
+
+
+
+
+
+                                                              Globe valve
+
+                     Butterfly valve
+
+
+
+
+
+
+
+
+
+                         Note: red arrows show points of maximum fluid energy loss
+
+
+
+
+
+    The act of choosing an appropriate control valve for the expected energy dissipation is called
+
+valve sizing.
+
+
+
+
+
+
+
+
+
+ 27 Valve noise may be severe in some cases, especially in certain gas flow applications. An important performance
+
+
+
+metric for control valves is noise production expressed in decibels (dB).
+
+=== SOURCE_PDF_PAGE 2207 ===
+2180                                                            CHAPTER 27. CONTROL VALVES
+
+
+
+27.12.1      Physics of energy dissipation in a turbulent fluid stream
+
+Control valves are rated in their ability to throttle fluid flow much in the same way resistors are rated
+
+in their ability to throttle the flow of electrons in a circuit. For resistors, the unit of measurement
+
+for electron flow restriction is the ohm: 1 ohm of resistance results in a voltage drop of 1 volt across
+
+that resistance given a current through the resistance equal to 1 ampere:
+
+
+
+                                                   V
+
+
+
+                              I                                          I
+
+                                                   R
+
+
+
+                                      Arrows point in direction
+
+                                       of conventional flow
+
+   The mathematical relationship between current, voltage, and resistance for any resistor is Ohm’s
+
+Law :
+
+                                                       V
+
+                                                R=
+
+                                                       I
+
+Where,
+
+  R = Electrical resistance in ohms
+
+  V = Electrical voltage drop in volts
+
+  I = Electrical current in amperes
+
+
+
+   Ohm’s Law is a simple, linear relationship, expressing the “friction” encountered by electric
+
+charge carriers as they slowly drift through a solid object.
+
+
+
+    When a fluid moves turbulently through any restriction, energy is inevitably dissipated in that
+
+turbulence. The amount of energy dissipated is proportional to the kinetic energy of the turbulent
+
+motion, which is proportional to the square of velocity according to the classic kinetic energy equation
+
+for moving objects:
+
+                                                  1
+
+                                              Ek =  mv 2
+
+                                                  2
+
+   If we were to re-write this equation to express the amount of kinetic energy represented by a
+
+volume of moving fluid with velocity v, it would look like this:
+
+                                                             1 2
+
+                               Kinetic energy per unit volume =ρv
+
+                                                             2
+
+   We know that the amount of energy dissipated by turbulence in such a fluid stream will be some
+
+proportion (k) of the total kinetic energy, so:
+
+                                                                     1
+
+                             Energy dissipated per unit volume =       kρv 2
+
+                                                                     2
+
+=== SOURCE_PDF_PAGE 2208 ===
+27.12. CONTROL VALVE SIZING                                                                                  2181
+
+
+
+    Any energy lost in turbulence eventually manifests as a loss in fluid pressure downstream of that
+
+turbulence. Thus, a control valve throttling a fluid flowstream will have a greater upstream pressure
+
+than downstream pressure (assuming all other factors such as pipe size and height above ground
+
+level being the same downstream as upstream):
+
+
+
+                                                 ∆P = P1 - P2
+
+
+
+                                              P1                    P2
+
+                                Q                                               Q
+
+                                                        R
+
+    This pressure drop (P1 − P2 , or ∆P ) is equivalent to the voltage drop seen across any current-
+
+carrying resistor, and may be substituted for dissipated energy per unit volume in the previous
+
+equation28 . We may also substitute Q A for velocity v because we know volumetric flow rate (Q) is
+
+the product of fluid velocity and pipe cross-section area (Q = Av) for incompressible fluids such as
+
+liquids:
+
+                                                                       2
+
+                                                         1          Q
+
+                                            P1 − P2 =      kρ
+
+                                                         2          A
+
+   Next, we will solve for a quotient with pressure drop (P1 − P2 ) in the numerator and flow rate
+
+(Q) in the denominator so the equation bears a resemblance to Ohm’s Law (R = VI ):
+
+
+
+                                                            1 Q2
+
+                                              P1 − P2 =      kρ
+
+                                                            2 A2
+
+                                                P1 − P2    kρ
+
+                                                        =
+
+                                                  Q2      2A2
+
+                                              √           r
+
+                                               P1 − P2       kρ
+
+                                                        =
+
+                                                 Q          2A2
+
+
+
+
+
+
+
+
+
+  28 In case you were wondering, it is appropriate to express energy loss per unit volume in the same units of
+
+
+
+measurement as pressure. For a more detailed discussion of dimensional analysis, see section 2.11.13 beginning
+
+on page 208 where Bernoulli’s equation is examined and you will see how the units of 12 ρv 2 and P are actually the
+
+same.
+
+=== SOURCE_PDF_PAGE 2209 ===
+2182                                                                     CHAPTER 27. CONTROL VALVES
+
+
+
+    Either side of the last equation represents a sort of “Ohm’s Law” for turbulent liquid restrictions:
+
+the left-hand side expressing fluid “resistance” in the state variables of pressure drop and volumetric
+
+flow, and the right-hand term expressing fluid “resistance” as a function of fluid density and
+
+restriction geometry. We can see how pressure drop (P1 − P2 ) and volumetric flow rate (Q) are
+
+not linearly related as voltage and current are for resistors, but that nevertheless we still have a
+
+quantity that acts like a “resistance” term:
+
+                                √                                       r
+
+                                  P1 − P2                                   kρ
+
+                           R=                                      R=
+
+                                    Q                                      2A2
+
+Where,
+
+  R = Fluid “resistance”
+
+  P1 = Upstream fluid pressure
+
+  P2 = Downstream fluid pressure
+
+  Q = Volumetric fluid flow rate
+
+  k = Turbulent energy dissipation factor
+
+  ρ = Mass density of fluid
+
+  A = Cross-sectional area of restriction
+
+
+
+    The fluid “resistance” of a restriction depends on several variables: the proportion of kinetic
+
+energy lost due to turbulence (k), the density of the fluid (ρ), and the cross-sectional area of the
+
+restriction (A). In a control valve throttling a liquid flow stream, only the first and last variables
+
+are subject to change with stem position, fluid density remaining relatively constant.
+
+    In a wide-open control valve, especially valves offering a nearly unrestricted path for moving fluid
+
+(e.g. ball valves, eccentric disk valves), the value of A will be at a maximum value essentially equal
+
+to the pipe’s area, and k will be nearly zero29 . In a fully shut control valve, A is zero, creating a
+
+condition of infinite “resistance” to fluid flow.
+
+    It is customary in control valve engineering to express the “restrictiveness” of any valve in terms
+
+of how much flow it will pass given a certain pressure drop and fluid specific gravity (Gf ). This
+
+measure of valve performance is called flow capacity or flow coefficient, symbolized as Cv . A greater
+
+flow capacity value represents a less restrictive (less “resistive”) valve, able to pass greater rates of
+
+flow for the same pressure drop. This is analogous to expressing an electrical resistor’s rating in
+
+terms of conductance (G) rather than resistance (R): how many amperes of current it will pass with
+
+1 volt of potential drop (I = GV instead of I = VR ).
+
+    If we return to one of our earlier equations expressing pressure drop in terms of flow rate,
+
+restriction area, dissipation factor, and density, we will be able to manipulate it into a form expressing
+
+flow rate (Q) in terms of pressure drop and density, collecting k and A into a third term which will
+
+become flow capacity (Cv ):
+
+
+
+                                                              1 Q2
+
+                                                P1 − P2 =      kρ
+
+                                                              2 A2
+
+
+
+
+
+
+
+
+
+  29 In a case of minimal throttling, almost none of the fluid’s kinetic energy is lost to turbulence, but rather passes
+
+
+
+right through the valve unrestricted.
+
+=== SOURCE_PDF_PAGE 2210 ===
+27.12. CONTROL VALVE SIZING                                                                                          2183
+
+
+
+    First, we must substitute specific gravity (Gf ) for mass density (ρ) using the following definition
+
+of specific gravity:
+
+                                                                ρ
+
+                                                      Gf =
+
+                                                             ρwater
+
+
+
+                                                     ρwater Gf = ρ
+
+    Substituting and continuing with the algebraic manipulation:
+
+
+
+                                                           1           Q2
+
+                                              P1 − P2 =      kρwater Gf 2
+
+                                                           2           A
+
+
+
+                                        P1 − P2     1         Q2
+
+                                                 = kρwater 2
+
+                                          Gf        2         A
+
+
+
+                                        2A2
+
+                                                         
+
+                                                   P1 − P2
+
+                                                               = Q2
+
+                                       kρwater        Gf
+
+                                           s           s
+
+                                                2A2       P1 − P2
+
+                                      Q=
+
+                                              kρwater        Gf
+
+                                                       q
+
+                                                            2A2
+
+    The first square-rooted term in the equation,         kρwater , is the valve capacity or Cv factor.
+
+Substituting Cv for this term results in the simplest form of valve sizing equation (for incompressible
+
+fluids):
+
+                                                  s
+
+                                                      P1 − P2
+
+                                          Q = Cv
+
+                                                        Gf
+
+   In the United States of America, Cv is defined as the number of gallons per minute of water
+
+that will flow through a valve with 1 PSI of pressure drop30 . A similar valve capacity expression
+
+used with metric units rates valves in terms of how many cubic meters per hour of water will flow
+
+through a valve with a pressure drop of 1 bar. This latter flow capacity is symbolized as Kv .
+
+
+
+    For the best results predicting required Cv values for control valves in any service, it is
+
+recommended that you use valve sizing software provided by control valve manufacturers. The
+
+formulae shown here do not account for all factors31 influencing fluid flow rate and pressure drop,
+
+and therefore yield approximate values only. Modern valve sizing software is easy to use, especially
+
+when referenced to specific models of control valve sold by that manufacturer, and is able to account
+
+for a diverse multitude of factors affecting proper sizing.
+
+
+
+
+
+  30 The specification of certain British units of measurement for flow and pressure drop means that there is more to
+
+               q
+
+                     2A2
+
+Cv than just       kρwater
+
+                           . Cv also incorporates a factor necessary to account for the arbitrary choice of units.
+
+  31 Such factors include fluid compressibility, viscosity, specific heat, vapor pressure to name a few. Not only will
+
+
+
+modern valve sizing software more accurately predict valve sizes for particular applications than these simple formulae,
+
+but this software may also provide estimations of noise levels produced by the valve.
+
+=== SOURCE_PDF_PAGE 2211 ===
+2184                                                       CHAPTER 27. CONTROL VALVES
+
+
+
+    Control valve sizing is complex enough that some valve manufacturers used to give away “slide
+
+rule” calculator devices so customers could choose the Cv values they needed with relative ease.
+
+Photographs of a two-sided valve sizing slide rule are shown here for historical reference:
+
+=== SOURCE_PDF_PAGE 2212 ===
+27.12. CONTROL VALVE SIZING                                                                       2185
+
+
+
+27.12.2      Importance of proper valve sizing
+
+The flow coefficient of a control valve (Cv ) is a numerical value expressing the number of gallons per
+
+minute flow of water the valve will pass with a constant pressure drop of 1 PSI from inlet to outlet.
+
+This rating is usually given for the valve in its wide-open state. For example, a control valve with
+
+a Cv rating of 45 should flow 45 gallons per minute of water through it with a 1 PSI pressure drop
+
+when wide open. The flow coefficient value for this same control valve will be less than 45 when the
+
+valve position is anything less than fully open. When the control valve is in the fully shut position,
+
+its Cv value will be zero. Thus, it should be understood that Cv is truly a variable – not a constant
+
+– for any control valve, even though control valves are often specified simply by their maximum flow
+
+capacity.
+
+    As previously shown, the basic liquid-flow equation relating volumetric flow rate to pressure drop
+
+and specific gravity is:
+
+                                                    s
+
+                                                      P1 − P2
+
+                                           Q = Cv
+
+                                                        Gf
+
+Where,
+
+  Q = Volumetric flow rate of liquid (gallons per minute, GPM)
+
+  Cv = Flow coefficient of valve
+
+  P1 = Upstream pressure of liquid (PSI)
+
+  P2 = Downstream pressure of liquid (PSI)
+
+  Gf = Specific gravity of liquid (ratio of liquid density to standard water density)
+
+
+
+   A common misconception is that Cv represents an absolute maximum flow rating for a valve.
+
+This is not true, any more than the resistance value of an electrical resistor reflects some maximum
+
+current value for that component. It is possible – at least in theory – to shove any rate of flow
+
+through any open valve given enough pressure to motivate that flow. Cv , like electrical resistance
+
+measured in ohms, merely states the proportion between flow rate and pressure drop. Cv is simply
+
+the maximum flow rate of water through a control valve given a 1 PSI pressure difference from
+
+upstream to downstream.
+
+
+
+    It should be obvious that any control valve must be sized large enough (i.e. possess sufficient
+
+maximum Cv capacity) to flow the greatest expected flow rate in any given process installation. A
+
+valve that is too small for an application will not be able to pass enough process fluid through it
+
+given the fluid pressure available.
+
+=== SOURCE_PDF_PAGE 2213 ===
+2186                                                             CHAPTER 27. CONTROL VALVES
+
+
+
+    Given this fact, it may seem safe to choose a valve sized much larger than what is needed, just
+
+to avoid the possibility of not having enough flow capacity. For instance, consider this control valve
+
+sizing problem, where a characterized ball valve controls the flow rate of water out of a surge tank
+
+to maintain a constant water level 25 feet higher than the height of the valve:
+
+
+
+
+
+
+
+                                                  LIC
+
+                      LT
+
+                         radar
+
+
+
+
+
+
+
+
+
+                                 Tank                              I
+
+                                                                       /P
+
+
+
+                                                            LY
+
+                             Water
+
+
+
+                                          25 ft
+
+
+
+
+
+
+
+                                                                            (To atmospheric
+
+                                                                               pressure)
+
+                                                        Cv = ???
+
+
+
+   Suppose the process engineer designing this system specifies a flow of 470 GPM with the control
+
+valve wide-open. What should the full-open Cv rating be for this valve? To begin, we must know
+
+the expected pressure drop across the valve. The 25 foot water column height upstream provides
+
+us with the means to calculate P1 by using the formula for calculating hydrostatic pressure (the
+
+pressure generated by a vertical column of liquid under the influence of gravity):
+
+
+
+                                                   P = γh
+
+
+
+                                                        3
+
+                                        P1 = (62.4 lb/ft )(25 feet)
+
+
+
+
+
+                                        P1 = 1560 PSF = 10.8 PSI
+
+=== SOURCE_PDF_PAGE 2214 ===
+27.12. CONTROL VALVE SIZING                                                                                          2187
+
+
+
+   There is no need to calculate P2 , since the P&ID reveals the downstream side of the valve to be
+
+vented to atmosphere, and thus is guaranteed to be 0 PSI gauge pressure. This gives us a pressure
+
+drop of 10.8 PSI across the control valve, with an expected full-flow rate of 470 GPM. Manipulating
+
+our flow capacity equation to solve for Cv :
+
+                                                 s
+
+                                                    P1 − P2
+
+                                          Q = Cv
+
+                                                      Gf
+
+
+
+                                                               Q
+
+                                                    Cv = q
+
+                                                               P1 −P2
+
+                                                                Gf
+
+
+
+                                                        470 GPM
+
+                                                   Cv = q
+
+                                                          10.8 PSI
+
+                                                                 1
+
+
+
+
+
+                                                       Cv = 143
+
+    This tells us we need a control valve with a Cv value of at least 143 to meet the specified flow
+
+rate of 470 GPM. A valve with insufficient Cv would not be able to flow the required 470 gallons per
+
+minute of water with only 10.8 PSI of pressure drop. As mentioned previously, these calculations
+
+yield approximate results only. An analysis using computer-based valve sizing software may require
+
+an even larger control valve for this application.
+
+
+
+    Does this mean we should over-size the valve, just to ensure we don’t install one that is too
+
+small? For the sake of argument, would there be any problem with installing a control valve with a
+
+Cv value of 300? The general answer to these questions is that over-sized valves may create other
+
+problems. Not only is there the possibility of allowing too much flow under wide-open conditions
+
+(consider whatever process vessels and equipment lie downstream of the oversized valve), but also
+
+that the process will be difficult to control under low-flow conditions.
+
+    In order to understand how an over-sized control valve leads to unstable control, an exaggerated
+
+example is helpful to consider: imagine installing a fire hydrant valve on your kitchen sink faucet32 .
+
+Certainly, a wide-open hydrant valve would allow sufficient water flow into your kitchen sink.
+
+However, due to the gross mismatch between a fire hydrant valve’s flow capacity versus that of
+
+relatively skinny tubing providing water to the sink faucet, most of this valve’s usable range of
+
+throttling will be limited to the first percent of stem travel. After the valve is opened just a few
+
+percent from fully shut, restrictions in the piping of your house’s water system will have limited the
+
+flow rate to its maximum, thus rendering the rest of the valve’s stem travel capacity utterly useless.
+
+It would be challenging indeed to try filling a drinking cup with water from this hydrant valve: just
+
+a little bit too much stem motion and the cup would be subjected to a full-flow stream of water!
+
+    An over-sized valve is therefore an overly-sensitive valve from the perspective of the control
+
+system driving it. With the upper end of the valve’s travel being useless for control (having little
+
+or no effect), all the throttling action must take place within the first few percent of stem motion.
+
+   32 This is a good example of a general problem-solving strategy in action: making some dramatic change to the
+
+
+
+scenario and then reasoning the consequences of that change to better understand general principles. For those readers
+
+who may be unfamiliar with American terminology, a fire hydrant is a large hand valve installed at intervals along
+
+public roadways, allowing connection of fire hoses to an underground water supply pipe in the event of an emergency
+
+fire. These valves are quite large, and would be comically oversized if installed inside a person’s house, for any purpose.

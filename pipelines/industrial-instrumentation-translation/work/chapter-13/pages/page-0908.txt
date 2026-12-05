@@ -1,0 +1,50 @@
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                         881
+
+    We are already given the raw number values from the analog card’s analog-to-digital converter
+(ADC) circuit for 4 mA and 20 mA: 3277 and 16384, respectively. These values define the domain
+of our linear graph:
+
+
+
+
+                          700
+                                            y = mx + b
+                          525
+
+
+                 Flow     350
+                (GPM)
+
+                           175
+
+
+
+                            0
+
+
+
+                          -175
+                                 0   3277     8000    12000    16384           24000
+                                             ADC value ("counts")
+
+   Calculating and substituting the slope (m) value for this equation, using the full rise-over-run of
+the linear function:
+                                                              
+                                    700 − 0                 700
+                          y=                    x+b=               x+b
+                                 16384 − 3277              13107
+   Solving for the y-intercept value using the coordinate values of 0 GPM and 3277 ADC counts:
+                                                  
+                                              700
+                                       0=            3277 + b
+                                             13107
+
+                                             0 = 175 + b
+
+
+                                              b = −175
+   Therefore, our PLC scaling equation for this particular flowmeter is as follows:
+                                                 
+                                             700
+                                     y=             x − 175
+                                            13107

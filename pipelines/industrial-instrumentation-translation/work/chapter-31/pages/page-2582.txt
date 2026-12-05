@@ -1,0 +1,42 @@
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                     2555
+
+   Being mathematical inverses of each other, a lead function should perfectly cancel a lag function
+when the output of one is fed to the input of the other, and when the time constants of each are
+equal. If the time constants of lead and lag are not equal, their cascaded effect will be a partial
+cancellation. In our heat exchanger control application, this is what we need to do: partially cancel
+the steam valve’s slow time constant so it will be more equal with the oil flow’s time constant.
+Therefore, we need to insert a lead function into the feedforward signal path.
+   A lead function will take the form of either a physical signal relay or (more likely with modern
+technology) a function block executed inside a digital control system. The proper place for the lead
+function is between the oil flow transmitter and the summation function:
+
+
+                                                              lead
+                                   Gain+Bias
+
+
+                              FY                        FY
+                                      Hot steam in
+
+
+                                                                          Σ
+                                                                     FY          TIC       SP
+
+
+
+                              FT
+                                                        TT
+
+       Cold oil in                                                        Warm oil out
+
+
+
+
+                                     Condensate out
+
+    Now, when the oil flow rate to this heat exchanger suddenly increases, the lead function will
+add a “surge” to the feedforward signal before it goes to the summing function, quickly opening the
+steam valve further than usual and sending a surge of steam to the exchanger to help overcome the
+naturally sluggish response of the oil temperature to changes in steam flow. The feedforward action
+won’t be perfect with this lead function added, but it will be substantially better than if there was
+no dynamic compensation added to the feedforward signal.

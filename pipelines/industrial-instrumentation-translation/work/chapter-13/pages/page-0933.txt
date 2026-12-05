@@ -1,0 +1,52 @@
+906                              CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+relies on the voltage dropped across its terminals (combined with a current of less than 4 mA) to
+power its internal workings. This means the terminal voltage must not be allowed to dip below a
+certain minimum value, or else the transmitter will not have enough electrical power to continue its
+normal operation. This makes it possible to “starve” the transmitter of voltage if the loop power
+supply voltage is insufficient, and/or if the loop resistance is excessive.
+    To illustrate how this can be a problem, consider the following 4-20 mA measurement loop, where
+the controller supplies only 20 volts DC to power the loop, and an indicator is included in the circuit
+to provide operators with a field-mounted indication of the transmitter’s measurement:
+
+
+                                                                                    Controller
+
+                                                                                                            PV
+                               Indicator
+                                                                                                            SP
+
+                                              Acts as an electrical load                                    Out
+                                  250 Ω
+
+                                                                                A
+      2-wire transmitter                                                          /M
+                                                                             Acts as an electrical source
+                                                                                        20 VDC
+                                                                             +V
+                                               2-wire cable
+                                                                                        Voltage-sensing
+                                                                     250 Ω   PV input   analog-to-digital
+  Acts as an electrical load                                                                converter
+
+
+
+                                               Acts as an electrical load
+
+    The indicator contains its own 250 ohm resistor to provide a 1-5 volt signal for the meter
+mechanism to sense. This means the total loop resistance has now risen from 250 ohms to 500
+ohms (plus any wire resistance). At full current (20 mA), this total circuit resistance will drop
+(at least) 10 volts, leaving 10 volts or less at the transmitter terminals to power the transmitter’s
+internal workings. 10 volts may not be enough for the transmitter to successfully operate, though.
+The Rosemount model 3051 pressure transmitter, for example, requires a minimum of 10.5 volts at
+the terminals to operate.
+    However, the transmitter will operate just fine at lower loop current levels. When the loop current
+is only 4 mA, for example, the combined voltage drop across the two 250 ohm resistors will be only
+2 volts, leaving about 18 volts at the transmitter terminals: more than enough for practically any
+model of 4-20 mA loop-powered transmitter to successfully operate. Thus, the problem of insufficient
+supply voltage only manifests itself when the process measurement nears 100% of range. This could
+be a difficult problem to diagnose, since it appears only during certain process conditions and not
+others. A technician looking only for wiring faults (loose connections, corroded terminals, etc.)
+would never find the problem.
+    When a loop-powered transmitter is starved of voltage, its behavior becomes erratic. This is
+especially true of “smart” transmitters with built-in microprocessor circuitry. If the terminal voltage

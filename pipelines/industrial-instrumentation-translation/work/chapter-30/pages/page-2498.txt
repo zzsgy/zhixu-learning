@@ -1,0 +1,52 @@
+30.4. HEURISTIC PID TUNING PROCEDURES                                                                             2471
+
+    Here is an improved PID tuning technique employing heuristics (general rules) regarding P, I,
+and D actions. It is assumed that you have taken all necessary safety precautions (e.g. you know
+the hazards of the process and the limits you are allowed to change it) and other steps recommended
+in the “Before You Tune . . .” section (30.2) beginning on page 2455:
+
+   1. Perform open-loop (manual-mode) tests of the process to determine its natural characteristics
+      (e.g. self-regulating versus integrating versus runaway, steady-state gain, noisy versus calm,
+      dead time, time constant, lag order) and to ensure no field instrument or process problems
+      exist (e.g. control valve with excessive friction, inconsistent process gain, large dead time).
+      Correct all problems before proceeding 32 .
+
+   2. Identify any controller actions that may be problematic (e.g. derivative action on a noisy
+      process), noting to use them sparingly or not at all.
+
+   3. Identify whether the process will depend mostly on proportional action or integral action for
+      stability. This will be the controller’s “dominant” action when tuned. You may find the chart
+      on page 2473 useful for this.
+
+   4. Start with all terms of the controller set for minimal response (minimal P, minimal I, no D).
+
+   5. Set the dominant action to some safe value33 (e.g. gain less than 1, integral time much longer
+      than time constant of process) and check the loop’s response to setpoint and/or load changes
+      in automatic mode.
+
+   6. Increase aggressiveness of this action until a point is reached where any more causes excessive
+      overshoot or oscillation.
+
+   7. Increase aggressiveness of the other action(s) as needed to achieve the best compromise between
+      stability and quick response.
+
+   8. If the loop ever shows signs of being too aggressive (e.g. oscillations), use the technique
+      of phase-shift comparison between PV and Output trends (see page 2474) to identify which
+      controller action to attenuate.
+
+   9. Repeat the last three steps as often as needed.
+
+    Note: the loop should never “porpoise” (see page 2478) when responding to a setpoint or load
+change! Some oscillation around setpoint may be tolerable (especially when optimizing the tuning
+for fast response to setpoint and load changes), but “porpoising” is always something to avoid.
+   32 This is very important: no degree of controller “tuning” will fix a poor control valve, noisy transmitter, or ill-
+
+designed process. If your open-loop tests reveal significant process problems, you must remedy them before attempting
+to tune the controller.
+   33 It is important to know which PID equation your controller implements in order to adjust just one action (P,
+
+I, or D) of the controller without affecting the others. Most PID controllers, for example, implement either the
+“Ideal” or “Series” equations, where the gain value (Kp ) multiplies every action in the controller including integral
+and derivative. If you happen to be tuning such a controller for integral-dominant control, you cannot set the gain
+to zero (in order to minimize proportional action) because this will nullify integral action too! Instead, you must set
+Kp to some value small enough that the proportional action is minimal while allowing integral action to function.

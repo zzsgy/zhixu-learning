@@ -1,0 +1,35 @@
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                       2551
+
+    To illustrate, we will analyze a heat exchanger used to pre-heat fuel oil before being sent to a
+combustion furnace. Hot steam is the heating fluid used to pre-heat the oil in the heat exchanger.
+As steam gives up its thermal energy to the oil through the walls of the heat exchanger tubes,
+it undergoes a phase change to liquid form (water), where it exits the shell of the exchanger as
+“condensate” ready to be re-boiled back into steam.
+    A simple feedback control system regulates steam flow to the heat exchanger, maintaining the
+discharge temperature of the oil at a constant setpoint value:
+
+                                     Hot steam in
+
+
+
+
+                                                               TIC         SP
+
+
+
+                    Heat exchanger
+                                                       TT
+
+                 Cold oil in                                         Warm oil out
+
+
+                             Shell               Tubes
+
+
+                                     Condensate out
+    Once again, it should come as no surprise to us that the outlet temperature will suffer temporary
+deviations from setpoint if load conditions happen to change. The feedback control system may be
+able to eventually bring the exiting oil’s temperature back to setpoint, but it cannot begin corrective
+action until after a load has driven the oil temperature off setpoint. What we need for improved
+control is feedforward action in addition to feedback action. This way, the control system can take
+corrective action in response to load changes before the process variable gets affected.

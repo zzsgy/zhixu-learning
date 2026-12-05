@@ -1,0 +1,54 @@
+2384                                                       CHAPTER 29. CLOSED-LOOP CONTROL
+
+   To illustrate the general fieldbus concept, consider this flow control system:
+
+
+                               Fieldbus coupling device
+                                     ("brick")
+         ...      "Home run" cable
+                  To Fieldbus host
+
+
+
+
+                                                                 Positioner
+                 Flow transmitter
+
+
+
+
+                                                        Flow
+
+
+   Here, a fieldbus coupling device provides a convenient junction point for cables coming from the
+transmitter, valve positioner, and host system. FOUNDATION Fieldbus devices both receive DC
+power and communicate digitally over the same twisted-pair cables. In this case, the host system
+provides DC power for the transmitter and positioner to function, while communication of process
+data occurs primarily between the transmitter and positioner (with little necessary involvement of
+the host system40 ).
+   As with distributed control systems, FOUNDATION Fieldbus instruments are programmed using
+a function block language. In this case, we must have an analog input (for the transmitter’s
+measurement), a PID function block, and an analog output (for the valve positioner) to make a
+complete flow control system:
+
+
+
+                    OUT_D         BKCAL_IN           BKCAL_OUT              CAS_IN           BKCAL_OUT
+
+                                    CAS_IN
+            AI      OUT                                                              AO      OUT
+                                    FF_VAL           OUT
+
+                                         IN   PID
+                                   TRK_IN_D
+
+                                   TRK_VAL
+
+
+
+
+  40 Although it is customary for the host system to be configured as the Link Active Scheduler (LAS) device to
+
+schedule and coordinate all fieldbus device communications, this is not absolutely necessary. Any suitable field
+instrument may also serve as the LAS, which means a host system is not even necessary except to provide DC power
+to the instruments, and serve as a point of interface for human operators, engineers, and technicians.

@@ -1,0 +1,2277 @@
+=== SOURCE_PDF_PAGE 2458 ===
+30.1. PROCESS CHARACTERISTICS                                                                                        2431
+
+
+
+    From the controller’s perspective – which only “knows” percent8 of signal range – the process gain
+
+appears to have increased from 0.75 to 1, with nothing more than a re-ranging of the transmitter.
+
+Since the process is now “more responsive” to controller output signals than it was before, there
+
+may be a tendency for the loop to oscillate in automatic mode even if it did not oscillate previously
+
+with the old transmitter range. A simple fix for this problem is to decrease the controller’s gain by
+
+the same factor that the process gain increased: we need to make the controller’s gain 43 what it was
+
+before, since the process gain is now 43 what it was before.
+
+    The exact same effect occurs if the final control element is re-sized or re-ranged. A control valve
+
+that is replaced with one having a different Cv value, or a variable-frequency motor drive that is
+
+given a different speed range for the same 4-20 mA control signal, are two examples of final control
+
+element changes which will result in different overall gains. In either case, a given change in controller
+
+output signal percentage results in a different amount of influence on the process thanks to the final
+
+control element being more or less influential than it was before. Re-tuning of the controller may be
+
+necessary in these cases to preserve robust control.
+
+    If and when re-tuning is needed to compensate for a change in loop instrumentation, all control
+
+modes should be proportionately adjusted. This is automatically done if the controller uses the
+
+Ideal or ISA PID equation, or if the controller uses the Series or Interacting PID equation9 . All
+
+that needs to be done to an Ideal-equation controller in order to compensate for a change in process
+
+gain is to change that controller’s proportional (P) constant setting. Since this constant directly
+
+affects all terms of the equation, the other control modes (I and D) will be adjusted along with
+
+the proportional term. If the controller happens to be executing the Parallel PID equation, you
+
+will have to manually alter all three constants (P, I, and D) in order to compensate for a change in
+
+process gain.
+
+
+
+
+
+
+
+
+
+   8 While this is true of analog-signal transmitters, it is not necessarily true of digital-signal transmitters such as
+
+
+
+Fieldbus or wireless (digital radio). The reason for this distinction is that in a digital-signal transmitter, the reported
+
+process variable value is scaled in engineering units rather than percent. Applied to this case, if the flow transmitter
+
+gets re-ranged from 0-200 LPM to 0-150 LPM, the controller sees no change in process gain because a change of 10
+
+LPM is still reported as a change in 10 LPM regardless of the transmitter’s range.
+
+   9 For more information on different PID equations, refer to Section 29.10 beginning on page 2318.
+
+=== SOURCE_PDF_PAGE 2459 ===
+2432                 CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+    A very important aspect of process gain is how consistent it is over the entire measurement range.
+
+It is entirely possible (and in fact very likely) that a process may be more responsive (have higher
+
+gain) in some areas of control than in others. Take for instance this hypothetical trend showing
+
+process response to a series of manual-mode step-changes:
+
+
+
+               100
+
+               95
+
+               90
+
+               85
+
+               80
+
+               75
+
+               70
+
+               65
+
+               60
+
+
+
+           %
+
+               55          PV
+
+               50
+
+               45
+
+               40
+
+               35
+
+               30
+
+               25
+
+               20        Output
+
+               15
+
+               10
+
+                5
+
+                0
+
+
+
+                                               Time
+
+    Note how the PV changes about 5% for the first 5% step-change in output, corresponding to
+
+a process gain of 1. Then, the PV changes about 7.5% for the next 5% output step-change, for
+
+a process gain of 1.5. The final increasing 5% step-change yields a PV change of about 12.5%, a
+
+process gain of 2.5. Clearly, the process being controlled here is not equally responsive throughout
+
+the measurement range. This is a concern to us in tuning the PID controller because any set of
+
+tuning constants that work well to control the process around a certain setpoint may not work as
+
+well if the setpoint is changed to a different value, simply because the process may be more or less
+
+responsive at that different process variable value.
+
+    Inconsistent process gain is a problem inherent to many different process types, which means
+
+it is something you will need to be aware of when investigating a process prior to tuning the
+
+controller. The best way to reveal inconsistent process gain is to perform a series of step-changes to
+
+the controller output while in manual mode, “exploring” the process response throughout the safe
+
+range of operation.
+
+    Compensating for inconsistent process gain is much more difficult than merely detecting its
+
+presence. If the gain of the process continuously grows from one end of the range to the other (e.g.
+
+low gain at low output values and high gain at high output values, or vice-versa), a control valve
+
+with a different characteristic may be applied to counter-act the process gain.
+
+    If the process gain follows some pattern more closely related to PV value rather than controller
+
+output value, the best solution is a type of controller known as an adaptive gain controller. In an
+
+adaptive gain controller, the proportional setting is made to vary in a particular way as the process
+
+changes, rather than be a fixed constant set by a human technician or engineer.
+
+=== SOURCE_PDF_PAGE 2460 ===
+30.1. PROCESS CHARACTERISTICS                                                                                    2433
+
+
+
+30.1.5       Lag time
+
+If a square-wave signal is applied to an RC passive integrator circuit, the output signal will appear
+
+to have a “sawtooth” shape, the crisp rising and falling edges of the square wave replaced by damped
+
+curves:
+
+
+
+                                                      R
+
+                                       Vin                               Vout
+
+
+
+                                                           C
+
+
+
+
+
+
+
+   In a word, the output signal of this circuit lags behind the input signal, unable to keep pace with
+
+the steep rising and falling edges of the square wave.
+
+
+
+    Most mechanical and chemical processes exhibit a similar tendency: an “inertial” opposition to
+
+rapid changes. Even instruments themselves naturally10 damp sudden stimuli. We could have just
+
+as easily subjected a pressure transmitter to a series of pressure pulses resembling square waves, and
+
+witnessed the output signal exhibit the same damped response:
+
+
+
+                                                                     4-20 mA
+
+
+
+                                                                                Iout
+
+                                                Pin       H     L
+
+
+
+
+
+
+
+
+
+  10 It is also possible to configure many instruments to deliberately damp their response to input conditions. This is
+
+
+
+called damping, and it is covered in more detail in section 18.4 beginning on page 1269.
+
+=== SOURCE_PDF_PAGE 2461 ===
+2434                                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   The gravity-drained level-control process highlighted in an earlier subsection exhibits a very
+
+similar response to a sudden change in control valve position:
+
+
+
+
+
+
+
+            Flow
+
+
+
+
+
+                          I
+
+                              /P
+
+
+
+                                   LY
+
+
+
+                                                            LV
+
+
+
+
+
+                                                                        LT
+
+
+
+       PV       SP
+
+                                                                                                   Out-flow determined
+
+                      LIC                                                                          by liquid level in vessel
+
+
+
+                                                                    L        H
+
+
+
+
+
+
+
+
+
+                 100
+
+                     95
+
+                     90
+
+                     85
+
+                     80
+
+                     75
+
+                     70
+
+                     65                     PV        Process variable ramps, then settles at a new value
+
+                     60
+
+                     55
+
+            %        50
+
+                     45
+
+                     40
+
+                     35            Output    Step-change
+
+                     30
+
+                     25
+
+                     20
+
+                     15
+
+                     10
+
+                     5
+
+                     0
+
+
+
+                                                           Time
+
+
+
+    For any particular flow rate into the vessel, there will be a final (self-regulating) point where the
+
+liquid level “wants” to settle11 . However, the liquid level does not immediately achieve that new
+
+  11 Assuming a constant discharge valve position. If someone alters the hand valve’s position, the relationship between
+
+
+
+incoming flow rate and final liquid level changes.
+
+=== SOURCE_PDF_PAGE 2462 ===
+30.1. PROCESS CHARACTERISTICS                                                                        2435
+
+
+
+level if the control valve jumps to some new position, owing to the “capacity” of the vessel and the
+
+dynamics of gravity flow.
+
+    Any physical behavior exhibiting the same “settling” behavior over time may be said to illustrate
+
+a first-order lag. A classic “textbook” example of a first-order lag is the temperature of a cup of
+
+hot liquid, gradually equalizing with room temperature. The liquid’s temperature drops rapidly at
+
+first, but then slows its approach to ambient temperature as time progresses. This natural tendency
+
+is described by Newton’s Law of Cooling, mathematically represented in the form of a differential
+
+equation (an equation containing a variable along with one or more of its derivatives). In this case,
+
+the equation is a first-order differential equation, because it contains the variable for temperature
+
+(T ) and the first derivative of temperature ( dT
+
+                                               dt ) with respect to time:
+
+
+
+                                      dT
+
+                                         = −k(T − Tambient )
+
+                                      dt
+
+Where,
+
+  T = Temperature of liquid in cup
+
+  Tambient = Temperature of the surrounding environment
+
+  k = Constant representing the thermal conductivity of the cup
+
+  t = Time
+
+
+
+    All this equation tells us is that the rate of cooling ( dT
+
+                                                             dt ) is directly proportional (−k) to the
+
+difference in temperature between the liquid and the surrounding air (T − Tambient ). The hotter the
+
+temperature, the faster the object cools (the faster rate of temperature fall):
+
+
+
+                                     Newton’s Cooling Law
+
+
+
+             Cup of hot liquid                       fast rate of cooling
+
+                                                           dT
+
+                                                               = large
+
+                                                           dt
+
+
+
+                                                                            slow rate of cooling
+
+                                     Temp.                                              dT
+
+                                      (T)                                                  = small
+
+                                                                                        dt
+
+
+
+
+
+
+
+
+
+                                                   Time (t)
+
+
+
+   The proportionality constant in this equation (k) represents how readily thermal energy escapes
+
+the hot cup. A cup with more thermal insulation, for example, would exhibit a smaller k value (i.e.
+
+the rate of temperature loss dT
+
+                             dt will be less for any given temperature difference between the cup
+
+and ambient T − Tambient ).
+
+=== SOURCE_PDF_PAGE 2463 ===
+2436                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   A general solution to this equation is as follows:
+
+                                                         t
+
+                               T = (Tinitial − Tf inal ) e− τ + Tf inal
+
+
+
+Where,
+
+  T = Temperature of liquid in cup at time t
+
+  Tinitial = Starting temperature of liquid (t = 0)
+
+  Tf inal = Ultimate temperature of liquid (ambient)
+
+  e = Euler’s constant
+
+  τ = “Time constant” of the system
+
+
+
+    This mathematical analysis introduces a descriptive quantity of the system: something called
+
+a time constant. The “time constant” of a first-order system is the amount of time necessary for
+
+the system to come to within 36.8% (e−1 ) of its final value (i.e. the time required for the system
+
+to go 63.2% of the way from the starting point to its ultimate settling point: 1 − e−1 ). After two
+
+time-constants’ worth of time, the system will have come to within 13.5% (e−2 ) of its final value
+
+(i.e. gone 86.5% of the way: 1 − e−2 ); after three time-constants’ worth of time, to within 5% (e−3 )
+
+of the final value, (i.e. gone 95% of the way: 1 − e−3 ). After five time-constants’ worth of time,
+
+the system will be within 1% (e−5 , rounded to the nearest whole percent) of its final value, which is
+
+often close enough to consider it “settled” for most practical purposes.
+
+
+
+                   Time      Percent of final value     Percent change remaining
+
+                     0             0.000%                       100.000%
+
+                     τ             63.212%                       36.788%
+
+                    2τ             86.466%                       13.534%
+
+                    3τ             95.021%                        4.979%
+
+                    4τ             98.168%                        1.832%
+
+                    5τ             99.326%                        0.674%
+
+                    6τ             99.752%                        0.248%
+
+                    7τ             99.909%                        0.091%
+
+                    8τ             99.966%                        0.034%
+
+                    9τ             99.988%                        0.012%
+
+                    10τ            99.995%                        0.005%
+
+=== SOURCE_PDF_PAGE 2464 ===
+30.1. PROCESS CHARACTERISTICS                                                                     2437
+
+
+
+   The concept of a “time constant” may be shown in graphical form for both falling and rising
+
+variables:
+
+
+
+
+
+           Falling variable                                            Rising variable
+
+
+
+
+
+
+
+                              63.2%
+
+                                   100%                                                      100%
+
+                                                                                        63.2%
+
+
+
+
+
+    τ         Time (t)                                        τ         Time (t)
+
+
+
+                   One "time constant" (τ) is the amount of time required
+
+                   for the variable to change 63.2% of the way from its
+
+                   starting point to its ultimate (terminal) value
+
+
+
+    Students of electronics will immediately recognize this concept, since it is widely used in the
+
+analysis and application of capacitive and inductive circuits. However, you should recognize the
+
+fact that the concept of a “time constant” for capacitive and inductive electrical circuits is only one
+
+case of a more general phenomenon. Literally any physical system described by the same first-order
+
+differential equation may be said to have a “time constant.” Thus, it is perfectly valid for us to
+
+speak of a hot cup of coffee as having a time constant (τ ), and to say that the coffee’s temperature
+
+will be within 1% of room temperature after five of those time constants have elapsed.
+
+=== SOURCE_PDF_PAGE 2465 ===
+2438                      CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+    In the world of process control, it is more customary to refer to this as a lag time than as a time
+
+constant, but these are really interchangeable terms. The term “lag time” makes sense if we consider
+
+a first-order system driven to achieve a constant rate of change. For instance, if we subjected our
+
+RC circuit to a ramping input voltage rather than a “stepped” input voltage – such that the output
+
+ramped as well instead of passively settling at some final value – we would find that the amount of
+
+time separating equal input and output voltage values was equal to this time constant (in an RC
+
+circuit, τ = RC):
+
+
+
+
+
+            Time constant (lag time)
+
+                          τ = RC
+
+
+
+                           R                                     τ
+
+                                                         V
+
+          Vin                          Vout
+
+                                                                     Vin           Vout
+
+                               C
+
+
+
+       ramping steadily               ramping steadily
+
+         over time                      over time                          Time
+
+
+
+    Lag time is thus defined as the difference in time between when the process variable ramps to
+
+a certain value and when it would have ramped to that same value were it not for the existence of
+
+first-order lag in the system. The system’s output variable lags behind the ramping input variable
+
+by a fixed amount of time, regardless of the ramping rate. If the process in question is an RC circuit,
+
+the lag time will still be the product of (τ = RC), just as the “time product” defined for a stepped
+
+input voltage. Thus, we see that “time constant” and “lag time” are really the exact same concept,
+
+merely manifesting in different forms as the result of two different input conditions (stepped versus
+
+ramped ).
+
+
+
+    When an engineer or a technician describes a process being “fast” or “slow,” they generally refer
+
+to the magnitude of this lag time. This makes lag time very important to our selection of PID
+
+controller tuning values. Integral and derivative control actions in particular are sensitive to the
+
+amount of lag time in a process, since both those actions are time-based. “Slow” processes (i.e.
+
+process types having large lag times) cannot tolerate aggressive integral action, where the controller
+
+“impatiently” winds the output up or down at a rate that is too rapid for the process to respond
+
+to. Derivative action, however, is generally useful on processes having large lag times.
+
+=== SOURCE_PDF_PAGE 2466 ===
+30.1. PROCESS CHARACTERISTICS                                                                                  2439
+
+
+
+30.1.6      Multiple lags (orders)
+
+Simple, self-regulating processes tend to be first-order: that is, they have only one mechanism of
+
+lag. More complicated processes often consist of multiple sub-processes, each one with its own lag
+
+time. Take for example a convection oven, heating a potato. Being instrumentation specialists in
+
+addition to cooks, we decide to monitor both the oven temperature and the potato temperature
+
+using thermocouples and remote temperature indicators:
+
+
+
+                                        Convection oven
+
+
+
+
+
+
+
+
+
+                                           Aluminum foil
+
+                                                                                 Heating
+
+                                              Potato                             element
+
+
+
+
+
+
+
+
+
+                        Toven                          Tpotato
+
+                                                                 Temperature
+
+                                TI              TI                 indicators
+
+
+
+    The oven itself is a first-order process. If we graph its temperature over time as the heater power
+
+is suddenly stepped up to some fixed value12 , we will see a classic first-order response:
+
+
+
+
+
+
+
+
+
+                                            Toven
+
+
+
+
+
+
+
+
+
+                                                Pelement
+
+                                     Oven started
+
+                                                           Time
+
+   The potato forms another first-order process, absorbing heat from the air within the oven (heat
+
+transfer by convection), gradually warming up until its temperature (eventually) reaches that of
+
+  12 We will assume here the heating element reaches its final temperature immediately upon the application of power,
+
+
+
+with no lag time of its own.
+
+=== SOURCE_PDF_PAGE 2467 ===
+2440                   CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+the oven13 . From the perspective of the heating element to the oven air temperature, we have a
+
+first-order process. From the perspective of the heating element to the potato, however, we have a
+
+second -order process.
+
+    Intuition might lead you to believe that a second-order process is just like a first-order process
+
+– except slower – but that intuition would be wrong. Cascading two first-order lags creates a
+
+fundamentally different time dynamic. In other words, two first-order lags do not simply result in a
+
+longer first-order lag, but rather a second-order lag with its own unique characteristics.
+
+    If we superimpose a graph of the potato temperature with a graph of the oven temperature (once
+
+again assuming constant power output from the heating element, with no thermostatic control), we
+
+will see that the shape of this second-order lag is different. The curve now has an “S” shape, rather
+
+than a consistent downward concavity:
+
+
+
+
+
+
+
+
+
+                                            Toven
+
+
+
+                                                            Tpotato
+
+
+
+                                                        Tell-tale signature of
+
+                                                         multiple-order lags
+
+                                                         (S-shaped curve)
+
+                                                Pelement
+
+                                     Oven started
+
+                                                           Time
+
+   This, in fact, is one of the tell-tale signature of multiple lags in a process: an “S”-shaped curve
+
+rather than the characteristically abrupt initial rise of a first-order curve.
+
+
+
+
+
+
+
+
+
+  13 Given the presence of water in the potato which turns to steam at 212 o F, things are just a bit more complicated
+
+
+
+than this, but let’s ignore the effects of water in the potato for now!
+
+=== SOURCE_PDF_PAGE 2468 ===
+30.1. PROCESS CHARACTERISTICS                                                                                     2441
+
+
+
+    Another tell-tale signature of multiple lags is that the lagging variable does not immediately
+
+reverse its direction of change following a reversal in the final control element signal. We can see
+
+this effect by cutting power to the heating element before either the oven air or potato temperatures
+
+have reached their final values:
+
+
+
+
+
+
+
+                                                                  Tell-tale signature of
+
+                                                                    multiple-order lags
+
+                                        Toven                     (continues to rise a bit
+
+                                                                  after power turns off)
+
+                                                        Tpotato
+
+
+
+
+
+
+
+                                            Pelement
+
+                                 Oven started
+
+                                                       Time
+
+   Note how the air temperature trend immediately reverses direction following the cessation of
+
+power to the heating element, but how the potato temperature trend continues to rise for a short
+
+amount of time14 before reversing direction and cooling. Here, the contrast between first-order and
+
+second-order lag responses is rather dramatic – the second-order response is clearly not just a longer
+
+version of the first-order response, but rather something quite distinct unto itself.
+
+   This is why multiple-order lag processes have a greater tendency to overshoot their setpoints
+
+while under automatic control: the process variable exhibits a sort of “inertia” whereby it fails to
+
+switch directions simultaneously with the controller output.
+
+
+
+
+
+
+
+
+
+  14 The amount of time the potato’s temperature will continue to rise following the down-step in heating element
+
+
+
+power is equal to the time it takes for the oven’s air temperature to equal the potato’s temperature. The reason the
+
+potato’s temperature keeps rising after the heating element turns off is because the air inside the oven is (for a short
+
+time) still hotter than the potato, and therefore the potato continues to absorb thermal energy from the air for a time
+
+following power-off.
+
+=== SOURCE_PDF_PAGE 2469 ===
+2442                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+    If we were able to ramp the heater power at a constant rate and graph the heater element, air,
+
+and potato temperatures, we would clearly see the separate lag times of the oven and the potato as
+
+offsets in time at any given temperature:
+
+
+
+
+
+
+
+
+
+                                                 Telement
+
+                                                                 Toven
+
+                                                                         Tpotato
+
+                                                       τpotato
+
+                                               τoven
+
+
+
+
+
+
+
+
+
+                                                 Time
+
+   As another example, let us consider the control of level in three cascaded, gravity-drained vessels:
+
+
+
+
+
+
+
+
+
+                                 LIC
+
+
+
+
+
+
+
+
+
+                                          LT
+
+
+
+
+
+
+
+
+
+    From the perspective of the level transmitter on the last vessel, the control valve is driving a
+
+third-order process, with three distinct lags cascaded in series. This would be a challenging process
+
+to control, and not just because of the possibility of the intermediate vessels overflowing (since their
+
+levels are not being measured)!
+
+    When we consider the dynamic response of a process, we are usually concerned primarily with
+
+the physical process itself. However, the instruments attached to that process also influence lag
+
+=== SOURCE_PDF_PAGE 2470 ===
+30.1. PROCESS CHARACTERISTICS                                                                                      2443
+
+
+
+orders and lag times. As discussed in the previous subsection, almost every physical function
+
+exhibits some form of lag. Even the instruments we use to measure process variables have their
+
+own (usually very short) lag times. Control valves may have substantial lag times, measured in the
+
+tens of seconds for some large valves. Thus, a “slow” control valve exerting control over a first-order
+
+process effectively creates a second-order loop response. Thermowells used with temperature sensors
+
+such as thermocouples and RTDs can also introduce lag times into a loop (especially if the sensing
+
+element is not fully contacting the bottom of the well!).
+
+    This means it is nearly impossible to have a control loop with a purely first-order response.
+
+Many real loops come close to being first-order, but only because the lag time of the physical
+
+process swamps (dominates) the relatively tiny lag times of the instruments. For inherently fast
+
+processes such as liquid flow and liquid pressure control, however, the process response is so fast
+
+that even short time lags in valve positioners, transmitters, and other loop instruments significantly
+
+alter the loop’s dynamic character.
+
+
+
+    Multiple-order lags are relevant to the issue of PID loop tuning because they encourage oscillation.
+
+The more lags there are in a system, the more delayed and “detached” the process variable becomes
+
+from the controller’s output signal.
+
+    A system with lag time exhibits phase shift when driven by a sinusoidal stimulus: the outgoing
+
+waveform lags behind the input waveform by a certain number of degrees at one frequency. The
+
+exact amount of phase shift depends on frequency – the higher the frequency, the more phase shift
+
+(to a maximum of −90o for a first-order lag):
+
+
+
+
+
+
+
+                                                     Function
+
+                                  Input              with lag               Output
+
+
+
+
+
+
+
+                               Input                                 Phase shift
+
+
+
+                                          Output
+
+
+
+
+
+
+
+
+
+                                                Time
+
+    The phase shifts of multiple, cascaded lag functions (or processes, or physical effects) add up.
+
+This means each lag in a system contributes an additional negative phase shift to the loop. This
+
+can be detrimental to negative feedback, which by definition is a 180o phase shift. If sufficient lags
+
+exist in a system, the total loop phase shift may approach 360o , in which case the feedback becomes
+
+positive (regenerative): a necessary15 condition for oscillation.
+
+ 15 The so-called Barkhausen criterion for oscillation in a feedback system is that the total loop gain is at least unity
+
+=== SOURCE_PDF_PAGE 2471 ===
+2444                     CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+    It is worthy to note that multiple-order lags are constructively applied in electronics when the
+
+express goal is to create oscillations. If a series of RC “lag” networks are used to feed the output
+
+of an inverting amplifier circuit back to its input with sufficient signal strength intact16 , and those
+
+networks introduce another 180 degrees of phase shift, the total loop phase shift will be 360o (i.e.
+
+positive feedback) and the circuit will self-oscillate. This is called an RC phase-shift oscillator circuit:
+
+
+
+
+
+
+
+                                                                                 VCC
+
+                      RC phase-shift oscillator circuit
+
+
+
+
+
+                  Lag            Lag            Lag
+
+                                                                                                         Vout
+
+                 C              C              C                  Vin
+
+
+
+
+
+                     R              R              R
+
+
+
+
+
+
+
+
+
+                     Feedback                                                Feedback
+
+
+
+    The amplifier works just like a proportional-only process controller, with action set for negative
+
+feedback. The resistor-capacitor networks act like the lags inherent to the process being controlled.
+
+Given enough controller (amplifier) gain, the cascaded lags in the process (RC networks) create
+
+the perfect conditions for self-oscillation. The amplifier creates the first 180o of phase shift (being
+
+inverting in nature), while the RC networks collectively create the other 180o of phase shift to give
+
+a total phase shift of 360o (positive, or regenerative feedback).
+
+    In theory, the most phase shift a single RC network can create is −90o , but even that is not
+
+practical17 . This is why more than two RC phase-shifting networks are required for successful
+
+operation of an RC phase-shift oscillator circuit.
+
+(1) and the total loop phase shift is 360o .
+
+  16 The conditions necessary for self-sustaining oscillations to occur is a total phase shift of 360o and a total loop
+
+
+
+gain of 1. Merely having positive feedback or having a total gain of 1 or more will not guarantee self-sustaining
+
+oscillations; both conditions must simultaneously exist. As a measure of how close any feedback system is to this
+
+critical confluence of conditions, we may quantify a system’s phase margin (how many degrees of phase shift the
+
+system is away from 360o while at a loop gain of 1) and/or a system’s gain margin (how many decibels of gain the
+
+system is away from 0 dB while at a phase shift of 360o ). The less phase or gain margin a feedback system has, the
+
+closer it is to a condition of instability.
+
+  17 At maximum phase shift, the gain of any first-order RC network is zero. Both phase shift and attenuation in an
+
+
+
+RC lag network are frequency-dependent: as frequency increases, phase shift grows larger (from 0o to a maximum of
+
+−90o ) and the output signal grows weaker. At its theoretical maximum phase shift of exactly −90o , the output signal
+
+would be reduced to nothing!
+
+=== SOURCE_PDF_PAGE 2472 ===
+30.1. PROCESS CHARACTERISTICS                                                                                      2445
+
+
+
+   As an illustration of this point, the following circuit is incapable18 of self-oscillation. Its lone
+
+RC phase-shifting network cannot create the -180o phase shift necessary for the overall loop to have
+
+positive feedback and oscillate:
+
+
+
+                                                                 VCC
+
+
+
+                         This circuit cannot
+
+                              oscillate!
+
+
+
+                                                                                          Vout
+
+                              C
+
+
+
+
+
+                                  R
+
+
+
+
+
+
+
+
+
+    The RC phase-shift oscillator circuit design thus holds a very important lesson for us in PID
+
+loop tuning. It clearly illustrates how multiple orders of lag are a more significant obstacle to robust
+
+control than a single lag time of any magnitude. A purely first-order process will tolerate enormous
+
+amounts of controller gain without ever breaking into oscillations, because it lacks the phase shift
+
+necessary to self-oscillate. This means – barring any other condition limiting our use of high gain,
+
+such as process noise – we may use very aggressive proportional-only action (e.g. gain values of 20 or
+
+more) to achieve robust control on a first-order process19 . Multiple-order processes are less forgiving
+
+of high controller gains, because they are capable of generating enough phase shift to self-oscillate.
+
+
+
+
+
+
+
+
+
+   18 In its pure, theoretical form at least. In practice, even a single-lag circuit may oscillate given enough gain due
+
+
+
+to the unavoidable presence of parasitic capacitances and inductances in the wiring and components causing multiple
+
+orders of lag (and even some dead time). By the same token, even a “pure” first-order process will oscillate given
+
+enough controller gain due to unavoidable lags and dead times in the field instrumentation (especially the control
+
+valve). The point I am trying to make here is that there is more to the question of stability (or instability) than loop
+
+gain.
+
+   19 Truth be told, the same principle holds for purely integrating processes as well. A purely integrating process
+
+
+
+always exhibits a phase shift of −90o at any frequency, because that is the nature of integration in calculus. A purely
+
+first-order lag process will exhibit a phase shift anywhere from 0o to −90o depending on frequency, but never more
+
+lagging than −90o , which is not enough to turn negative feedback into positive feedback. In either case, so long as
+
+we don’t have process noise to deal with, we can increase the controller’s gain all the way to eleven. If that last
+
+sentence (a joke) does not make sense to you, be sure to watch the 1984 movie This is Spinal Tap as soon as possible.
+
+Seriously, I have used controller gains as high as 50 on low-noise, first-order processes such as furnace temperature
+
+control. With such high gain in the controller, response to setpoint and load changes is quite swift, and integral action
+
+is almost unnecessary because the offset is naturally so small.
+
+=== SOURCE_PDF_PAGE 2473 ===
+2446                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.1.7     Dead time
+
+Lag time refers to a damped response from a process, from a change in manipulated variable (e.g.
+
+control valve position) to a measured change in process variable: the initial effect of a change in
+
+controller output is immediately seen, but the final effect takes time to develop. Dead time, by
+
+contrast, refers to a period of time during which a change in manipulated variable produces no effect
+
+whatsoever in the process variable: the process appears “dead” for some amount of time before
+
+showing a response. The following graph contrasts first-order and multiple-order lag times against
+
+pure dead time, as revealed in response to a manual step-change in the controller’s output (an
+
+“open-loop” test of the process characteristics):
+
+
+
+
+
+
+
+                                      Controller output (step-change)
+
+
+
+
+
+
+
+
+
+                                            First-order lag-time response
+
+
+
+
+
+
+
+                                                Multiple-order lag-time response
+
+
+
+
+
+
+
+                                             Pure dead-time response
+
+
+
+
+
+
+
+
+
+                                                 Time
+
+    Although the first-order response does takes some time to settle at a stable value, there is no time
+
+delay between when the output steps up and the first-order response begins to rise. The same may be
+
+said for the multiple-order response, albeit with a slower rate of initial rise. The dead-time response,
+
+however, is actually delayed some time after the output makes its step-change. There is a period of
+
+time where the dead-time response does absolutely nothing following the output step-change.
+
+=== SOURCE_PDF_PAGE 2474 ===
+30.1. PROCESS CHARACTERISTICS                                                                                  2447
+
+
+
+    Dead time is also referred to as transport delay, because the mechanism of dead time is often
+
+a time delay caused by the transportation of material at finite speed across some distance. The
+
+following cookie-baking process has dead time by virtue of the time delay inherent to the cookies’
+
+journey from the oven to the temperature sensor:
+
+
+
+                    Fuel
+
+                   supply
+
+                                          TY                  TC
+
+
+
+                                                                                     Infrared
+
+                                                                           TT       pyrometer
+
+
+
+
+
+
+
+                           Baking oven
+
+                                                        Cookie motion
+
+
+
+
+
+                                          Conveyor belt
+
+
+
+                                                                            Baked cookies
+
+
+
+     Dead time is a far worse problem for feedback control systems than lag time. The reason
+
+why is best understood from the perspective of phase shift: the delay (measured in degrees of
+
+angular displacement) between input and output for a system driven by a sinusoidal stimulus.
+
+Excessive phase shift in a feedback system makes possible self-sustaining oscillations, turning what
+
+is supposed to be negative feedback into positive feedback. Systems with lag produce phase shift that
+
+is frequency-dependent (the greater the frequency, the more the output “lags” behind the input), but
+
+this phase shift has a natural limit. For a first-order lag function, the phase shift has an absolute
+
+maximum value of −90o ; second-order lag functions have a theoretical maximum phase shift of
+
+−180o ; and so on. Dead time functions also produce phase shift that increases with frequency, but
+
+there is no ultimate limit to the amount of phase shift. This means a single dead-time element in a
+
+feedback control loop is capable of producing any amount of phase shift given the right frequency20 .
+
+What is more, the gain of a dead time function usually does not diminish with frequency, unlike the
+
+gain of a lag function.
+
+     Recall that a feedback system will self-oscillate if two conditions are met: a total phase shift of
+
+360o (or −360o : the same thing) and a total loop gain of at least one. Any feedback system meeting
+
+these criteria21 will oscillate, be it an electronic amplifier circuit or a process control loop. In the
+
+interest of achieving robust process control, we need to prevent these conditions from ever occurring
+
+simultaneously.
+
+
+
+
+
+
+
+
+
+   20 A sophisticated way of saying this is that a dead-time function has no phase margin, only gain margin. All that
+
+
+
+is needed in a feedback system with dead time is sufficient gain to make the system oscillate.
+
+   21 Sometimes referred to as the Barkhausen criterion.
+
+=== SOURCE_PDF_PAGE 2475 ===
+2448               CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   A visual comparison between the phase shifts and gains exhibited by lag versus dead time
+
+functions may be seen here, the respective functions modeled by the electrical entities of a simple
+
+RC network (lag time) and an LC “delay line” network (dead time):
+
+
+
+
+
+         Lag time function                                   Dead time function
+
+
+
+
+
+Input                          Output                Input                           Output
+
+
+
+
+
+
+
+         Input                                                Input
+
+                             θ = 45  o
+
+                                                                        Output     θ = 45o
+
+                 Output
+
+                           Gain = 0.71                                            Gain = 1.0
+
+
+
+
+
+
+
+
+
+        Input                                                Input    Output
+
+                             θ = 67  o
+
+                                                                                   θ = 90o
+
+            Output         Gain = 0.39                                            Gain = 1.0
+
+
+
+
+
+
+
+
+
+        Input                                                Input Output
+
+                              θ = 89     o
+
+                                                                                     θ = 180o
+
+                           Gain = 0.02                                              Gain = 1.0
+
+                          Output
+
+
+
+
+
+
+
+
+
+   As frequency increases, the lag time function’s phase shift asymptotically approaches −90o
+
+while its attenuation asymptotically approaches zero. Ultimately, when the phase shift reaches its
+
+maximum of −90o , the output signal amplitude is reduced to nothing. By contrast, the dead time
+
+=== SOURCE_PDF_PAGE 2476 ===
+30.1. PROCESS CHARACTERISTICS                                                                     2449
+
+
+
+function’s phase shift grows linearly with frequency (to −180o and beyond!) while its attenuation
+
+remains unchanged. Clearly, dead time better fulfills the dual criteria of sufficient phase shift and
+
+sufficient loop gain needed for feedback oscillation than lag time, which is why dead time invites
+
+oscillation in a control loop more than lag time.
+
+    Pure dead-time processes are rare. Usually, an industrial process will exhibit at least some degree
+
+of lag time in addition to dead time. As strange as it may sound, this is a fortunate for the purpose
+
+of feedback control. The presence of lag(s) in a process guarantees a degradation of loop gain with
+
+frequency increase, which may help avoid oscillation. The greater the ratio between dead time and
+
+lag time in a loop, the more unstable it tends to be.
+
+
+
+    The appearance of dead time may be created in a process by the cascaded effect of multiple lags.
+
+As mentioned in an earlier subsection, multiple lags create a process response to step-changes that
+
+is “S”-shaped, responding gradually at first instead of immediately following the step-change. Given
+
+enough lags acting in series, the beginning of this “S” curve may be so flat that it appears “dead:”
+
+
+
+
+
+
+
+                                                    se                                  se
+
+                                                  on               se                 on
+
+                                               sp                on                sp
+
+                                             re                                  re
+
+                                          er                  sp
+
+                                        rd                  re                er
+
+                                    t-o                  er                 rd
+
+                                   rs                  rd               r-o
+
+                                 Fi                 -o                 he
+
+                                                  nd               ig
+
+                                               co                  H
+
+                                             Se
+
+
+
+
+
+
+
+
+
+                                    Step-change stimulus
+
+
+
+
+
+                                                                   Time
+
+
+
+    While dead time may be impossible to eliminate in some processes, it should be minimized
+
+wherever possible due to its detrimental impact on feedback control. Once an open-loop (manual-
+
+mode step-change) test on a process confirms the existence of dead time, the source of dead time
+
+should be identified and eliminated if at all possible.
+
+    One technique applied to the control of dead-time-dominant processes is a special variation of the
+
+PID algorithm called sample-and-hold. In this variation of PID, the controller effectively alternates
+
+between “automatic” and “manual” modes according to a pre-programmed cycle. For a short period
+
+of time, it switches to “automatic” mode in order to “sample” the error (PV − SP) and calculate a
+
+new output value, but then switches right back into “manual” mode (“hold”) so as to give time for the
+
+effects of those corrections to propagate through the process dead time before taking another sample
+
+and calculating another output value. This sample-and-hold cycle of course slows the controller’s
+
+response to changes such as setpoint adjustments and load variations, but it does allow for more
+
+aggressive PID tuning constants than would otherwise work in a continuously sampling controller
+
+=== SOURCE_PDF_PAGE 2477 ===
+2450                   CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+because it effectively blinds22 the controller from “seeing” the time delays inherent to the process.
+
+
+
+    All digital instruments exhibit dead time due to the nature of their operation: processing signals
+
+over discrete time periods. Usually, the amount of dead time seen in a modern digital instrument is
+
+too short to be of any consequence, but there are some special cases meriting attention. Perhaps the
+
+most serious case is the example of wireless transmitters, using radio waves to communicate process
+
+information back to a host system. In order to maximize battery life, a wireless transmitter must
+
+transmit its data sparingly. Update times (i.e. dead time) measured in minutes are not uncommon
+
+for battery-powered wireless process transmitters.
+
+
+
+
+
+
+
+
+
+  22 An interesting analogy is that of a narcoleptic human operator manually controlling a process with a lot of dead
+
+
+
+time. If we imagine this person helplessly falling asleep at periodic intervals, then waking up to re-check the process
+
+variable and make another valve adjustment before falling asleep again, we see that the dead time of the process
+
+disappears from the perspective of the operator. The operator never realizes the process even has dead time, because
+
+they don’t remain awake long enough to notice. So long as the poor operator’s narcolepsy occurs at just the right
+
+intervals (i.e. not too short so as to notice dead time, and not too long so as to miss important changes in setpoint
+
+or load), good control of the process is possible.
+
+=== SOURCE_PDF_PAGE 2478 ===
+30.1. PROCESS CHARACTERISTICS                                                                                 2451
+
+
+
+30.1.8      Hysteresis
+
+A detrimental effect to feedback control is a characteristic known as hysteresis: a lack of
+
+responsiveness to a change in direction. Although hysteresis typically resides with instruments rather
+
+than the physical process they connect to, it is most easily detected by a simple open-loop (“step-
+
+change”) test with the controller in manual mode just like all the important process characteristics
+
+(self-regulating versus integrating, steady-state gain, lag time, dead time, etc.).
+
+    The most common source of hysteresis is found in pneumatically-actuated control valves
+
+possessing excess stem friction. The “jerky” motion of such a valve to smooth increases or decreases
+
+in signal is sometimes referred to as stiction. Similarly, a pneumatically-actuated control valve with
+
+excess friction will be unresponsive to small reversals in signal direction. To illustrate, this means
+
+the control valve’s stem position will not be the same at a rising signal value of 50% (typically 12
+
+mA, or 9 PSI) as it will be at a falling signal value of 50%.
+
+    Control valve stiction may be quite severe in valves with poor maintenance histories, and/or
+
+lacking positioners to correct for deviations between controller signal value and actual stem position.
+
+I have personally encountered control valves with hysteresis values in excess of 10%23 , and have heard
+
+of even more severe cases.
+
+    Detecting hysteresis in a control loop is as simple as performing “up-and-down” tests of the
+
+controller output signal in manual mode. The following trend shows how hysteresis might appear
+
+in a self-regulating process such as liquid flow control:
+
+
+
+                 100
+
+                  95
+
+                  90
+
+                                                          PV should
+
+                  85
+
+                                                        have changed!
+
+                  80
+
+                  75                 PV
+
+                  70
+
+                  65
+
+                  60
+
+                  55
+
+             %    50
+
+                  45
+
+                  40
+
+                  35
+
+                  30
+
+                  25
+
+                  20                Output                         Control valve
+
+                 15                                                 hysteresis
+
+                 10
+
+                  5
+
+                  0
+
+
+
+                                                      Time
+
+   Note how the PV responds to large up-and-down output step-changes, but stops responding as
+
+soon as the magnitude of these open-loop step-changes falls below a threshold equal to the control
+
+valve’s hysteresis.
+
+
+
+
+
+
+
+ 23 A 10% hysteresis value means that the signal must be changed by 10% following a reversal of direction before any
+
+
+
+movement is seen from the valve stem.
+
+=== SOURCE_PDF_PAGE 2479 ===
+2452                  CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   Applied to an integrating process such as liquid level control, the same type of test reveals the
+
+control valve’s hysteresis by the largest step-change that does not alter the PV’s slope:
+
+
+
+                100
+
+                95
+
+                90
+
+                                                    PV slope should
+
+                85
+
+                                                    have changed!
+
+                80
+
+                75                PV
+
+                70
+
+                65
+
+                60
+
+                55
+
+            %   50
+
+                45
+
+                40
+
+                35
+
+                30
+
+                25
+
+                20               Output                       Control valve
+
+                15                                             hysteresis
+
+                10
+
+                 5
+
+                 0
+
+
+
+                                                  Time
+
+
+
+   It is not as simple to perform this test on a process with slow lag or dead times, of course, or on
+
+a process possessing a “runaway” (rather than self-regulating or integrating) characteristic, in which
+
+case a better test for valve hysteresis would be to monitor valve stem position rather than the PV
+
+when executing the step-changes.
+
+
+
+    Hysteresis is a problem in feedback control because it essentially acts like a variable dead time.
+
+Recall that “dead time” was defined as a period of time during which a change in manipulated
+
+variable produces no effect in the process variable: the process appears “dead” for some amount of
+
+time before showing a response. If a change in controller output (manipulated variable) is insufficient
+
+to overcome the hysteresis inherent to a control valve or other component in a loop, the process
+
+variable will not respond to that output signal change at all. Only when the manipulated variable
+
+signal continues to change sufficiently to overcome hysteresis will there be a response from the
+
+process variable, and the time required for that to take place depends on how soon the controller’s
+
+output happens to reach that critical value. If the controller’s output moves quickly, the “dead time”
+
+caused by hysteresis will be short. If the controller’s output changes slowly over time, the “dead
+
+time” caused by hysteresis will be longer.
+
+    Another problem caused by hysteresis in a feedback loop occurs in combination with integral
+
+action, whether it be programmed into the controller or is inherent to the process (i.e. an integrating
+
+process). It is highly unlikely that a “sticky” control valve will happen to “stick” at exactly the
+
+right stem position required to equalize PV and SP. Therefore, the probability at any time of an
+
+error developing between PV and SP, or of an offset developing between the valve position and the
+
+equilibrium position required by an integrating process, is very great. This leads to a condition of
+
+guaranteed instability. For a self-regulating process with integral action in the controller, the almost
+
+guaranteed existence of PV − SP error means the controller output will ceaselessly ramp up and
+
+down as the valve first slips and sticks to give a positive error, then slips and sticks to give a negative
+
+=== SOURCE_PDF_PAGE 2480 ===
+30.1. PROCESS CHARACTERISTICS                                                                     2453
+
+
+
+error. For an integrating process with proportional action in the controller, the process variable will
+
+ceaselessly ramp up and down as the valve first sticks too far open, then too far closed to equalize
+
+process in-flow and out-flow which is necessary to stabilize the process variable. In either case, this
+
+particular form of instability is called a slip-stick cycle.
+
+    The following process trend shows a slip-stick cycle in a self-regulating process, controlled by an
+
+integral-only controller:
+
+
+
+               100
+
+                95
+
+                90
+
+                85
+
+                80
+
+                75
+
+                70
+
+                65
+
+                             PV
+
+                60
+
+                     SP
+
+                55
+
+           %    50
+
+                45
+
+                40
+
+                35    Output
+
+                30
+
+                25
+
+                20
+
+               15
+
+               10
+
+                5
+
+                0
+
+
+
+                                                Time
+
+   Note how the output ceaselessly ramps in a futile attempt to drive the process variable to setpoint.
+
+Once sufficient pressure change accumulates in the valve actuator to overcome static stem friction,
+
+the valve “slips to and sticks at” a new stem position where the PV is unequal to setpoint, and the
+
+controller’s integral action begins to ramp the output in the other direction.
+
+=== SOURCE_PDF_PAGE 2481 ===
+2454                    CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+   The next trend shows a slip-stick cycle in an integrating process, controlled by a proportional-only
+
+controller:
+
+
+
+                  100
+
+                   95
+
+                   90
+
+                   85
+
+                   80
+
+                   75
+
+                   70
+
+                   65
+
+                               PV
+
+                   60
+
+                        SP
+
+                   55
+
+             %     50
+
+                   45
+
+                   40        Output
+
+                   35
+
+                   30
+
+                   25
+
+                   20
+
+                   15
+
+                   10
+
+                   5
+
+                   0
+
+
+
+                                                         Time
+
+
+
+    Note how the process variable’s slope changes every time the valve “slips to and sticks at” a new
+
+stem position unequal to the balance point for this integrating process. The process’s natural
+
+integrating action then causes the PV to ramp, causing the controller’s proportional action to
+
+similarly ramp the output signal until the valve has enough accumulated force on its stem to jump
+
+to a new position.
+
+
+
+    It is very important to note that the problems created by a “sticky” control valve cannot be
+
+completely overcome by controller tuning24 . For instance, if one were to de-tune the integral-only
+
+controller (i.e. longer time constant, or fewer repeats per minute) in the self-regulating process, it
+
+would still exhibit the same slip-stick behavior, only over a longer period (lower frequency) than
+
+before. If one were to de-tune the proportional-only controller (i.e. greater proportional band, or less
+
+gain) in the integrating process, the exact same thing would happen: a decrease in cycle frequency,
+
+but no elimination of the cycling. Furthermore, de-tuning the controller in either process would also
+
+result in less responsive (poorer) corrective action to setpoint and load changes. The only solution25
+
+to either one of these problems is to reduce or eliminate the friction inside the control valve.
+
+  24 Some integral controllers are equipped with a useful feature called integral deadband or reset deadband. This
+
+
+
+is a special PID function inhibiting integration whenever the process variable comes close enough to setpoint, the
+
+“deadband” value specifying how close the PV must come to SP before integration stops. If this deadband value is
+
+set equal to or wider than the error caused by the valve’s stiction, the controller will stop its integral-driven cycling.
+
+The trade-off, of course, is that the controller will no longer work to eliminate all error, but rather will be content
+
+with an error equal to or less than the specified deadband.
+
+  25 An alternate solution is to install a positioner on the control valve, which acts as a secondary (cascaded) controller
+
+
+
+seeking to equalize stem position with the loop controller’s output signal at all times. However, this just “shifts” the
+
+problem from one controller to another. I have seen examples of control valves with severe packing friction which will
+
+self-oscillate their own positioners (i.e. the positioner will “hunt” back and forth for the correct valve stem position
+
+given a constant signal from the loop controller)! If valve stem friction can be minimized, it should be minimized.
+
+=== SOURCE_PDF_PAGE 2482 ===
+30.2. BEFORE YOU TUNE . . .                                                                    2455
+
+
+
+30.2      Before you tune . . .
+
+Much has been written about the benefits of robust PID control. Increased productivity, decreased
+
+equipment strain, and increased process safety are some of the advantages touted of proper PID
+
+tuning. What is often overlooked, though, are the negative consequences of poor PID controller
+
+tuning. If robust PID control can increase productivity, then poor PID control can decrease
+
+productivity. If a well-tuned system helps equipment run longer and safer, then a poorly tuned
+
+system may increased failure frequency and safety incidents. The instrumentation professional should
+
+be mindful of this dichotomy when proceeding to tune a PID control system. One should never think
+
+there is “nothing to lose” by trying different PID settings. Tuning a PID controller is as serious a
+
+matter as reconfiguring any field instrument.
+
+    PID tuning parameters are easy to access, which makes them a tempting place to begin for
+
+technicians looking to improve the performance of a feedback loop. Another temptation driving
+
+technicians to focus on controller tuning as a first step is the prestige associated with being able
+
+to tame an unruly feedback loop with a few adjustments to the controller’s PID tuning constants.
+
+For those who do not understand PID control (and this constitutes the vast majority of the human
+
+population, even in the industrial world), there is something “magic” about being able to achieve
+
+robust control behavior simply by making small adjustments to numbers in a computer (or to knobs
+
+in an analog controller). The reality, though, is that many poorly-behaving control systems are
+
+that way not due (at least purely) to a deficit of proper PID tuning values, but rather to problems
+
+external to the controller which no amount of “tuning” will solve. Adjusting PID tuning constants
+
+as a first step is almost always a bad idea.
+
+    This section aims to describe and explain some of the recommended considerations prior to
+
+making adjustments to the tuning of a loop controller. These considerations include:
+
+
+
+   • Identifying operational needs (i.e. “How do the operators want the system to respond?”)
+
+
+
+   • Identifying process and system hazards before manipulating the loop
+
+
+
+   • Identifying whether it is a tuning problem, a field instrument problem, and/or a design problem
+
+=== SOURCE_PDF_PAGE 2483 ===
+2456                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+
+
+30.2.1     Identifying operational needs
+
+As defined elsewhere in this book, “robust” control is a stability of the process variable despite
+
+changes in load, fast response to changes in setpoint, minimal oscillation following either type of
+
+change, and minimal offset (error between setpoint and process variable) over time. However, these
+
+criteria are not equally valued in all processes, and neither are they equally attainable with simple
+
+PID control in all processes. It may be critical, for example, in a boiler water level control process
+
+to have fast response to changes in load, but minimal offset over time is not as important. It may
+
+be completely permissible to have a persistent 5% error between PV and SP in such a system, so
+
+long as the water level does not deviate much over 20% for any length of time due to load changes.
+
+In another process, such as liquid level control inside one stage (“effect”) of a multi-stage (“multi-
+
+effect”) evaporator system, a priority may be placed upon relatively steady flow control through the
+
+valve rather than steady level in the process. A level controller tuned for aggressive response to
+
+setpoint changes will cause large fluctuations in liquid flow rate to all successive stages (“effects”)
+
+of the evaporator process in the event of a sudden load or setpoint change, which would be more
+
+detrimental to product quality than some deviation from setpoint in that one effect.
+
+    Thus, we must first determine what the operational needs of a control system are before we aim to
+
+adjust the performance of that control system. The operations personnel (operators, unit managers,
+
+process engineers) are your best resources here. Ultimately, they are your “internal customers.”
+
+Your task is to give the customers the system performance they need to do their jobs best.
+
+    Keep in mind the following process control objectives, knowing that it will likely be impossible
+
+to achieve all of them with any particular PID tuning. Try to rank the relative importance of
+
+these objectives, then concentrate on achieving those most important, at the expense of those least
+
+important:
+
+
+
+   • Minimum change in PV (dynamic stability) with changes in load
+
+
+
+   • Fast response to setpoint changes (minimum dynamic error)
+
+   • Minimum overshoot/undershoot/oscillation following sudden load or setpoint changes
+
+
+
+   • Minimum error (PV − SP) over time
+
+
+
+   • Minimum valve velocity (i.e. minimal effect to upstream or downstream processes)
+
+
+
+    The control actions best suited for rapid response to load and/or setpoint changes are
+
+proportional and derivative. Integral action takes effect only after error has had time to develop,
+
+and as such cannot act as immediately as either proportional or derivative.
+
+    If the priority is to minimize overshoot, undershoot, and/or oscillations, the controller’s response
+
+will likely need to be more sluggish than is typical. New setpoint values will take longer to achieve,
+
+and load changes will not be responded to with quite the same vigor. Derivative action may be helpful
+
+in some applications to “tame” the oscillatory tendencies of proportional and integral actions.
+
+    Minimum error over time can really only be addressed by integral action. No other controller
+
+action pays specific “attention” to the magnitude and duration of error. This is not to say that
+
+the process will work well on integral-only control, but rather that integral action will be absolutely
+
+necessary (i.e. a P-only or PD controller will not suffice).

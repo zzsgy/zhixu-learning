@@ -1,0 +1,63 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                           811
+
+    Contacts and relays are not just useful for implementing simple logic functions, but they may also
+perform latching functions as well. A very common application of this in industrial PLC systems
+is a latching start/stop program for controlling electric motors by means of momentary-contact
+pushbutton switches. As before, this functionality will be illustrated by means of an hypothetical
+example circuit and program:
+
+
+
+
+                                                   Processor   Input       Output
+                                   Power                        0      4    0       4
+
+                                   supply                       1
+                                                                2
+                                                                3
+                                                                       5
+                                                                       6
+                                                                       7
+                                                                            1
+                                                                            2
+                                                                            3
+                                                                                    5
+                                                                                    6
+                                                                                    7
+
+
+
+                                                                IN0        VAC 1
+                                                                IN1        OUT0
+                                                                IN2        OUT1
+                                                                IN3        OUT2
+                                                                IN4        OUT3
+                                                                IN5        VAC 2
+                                    L1                          IN6        OUT4
+     To 120 VAC                     L2/N
+                                                                IN7        OUT5
+     power source                                               COM        OUT6
+                                    Gnd                         COM        OUT7
+
+
+
+                                               "Start"
+                                                                                    Three-phase
+                                                                                   motor contactor
+
+
+
+
+                                               "Stop"
+
+
+
+
+                                                                                                 Reset
+
+
+
+
+  In this system, two pushbutton switches are connected to discrete inputs on a PLC, and the
+PLC in turn energizes the coil of a motor contactor relay by means of one of its discrete outputs19 .
+ 19 The particular input and output channels chosen for this example are completely arbitrary. There is no particular

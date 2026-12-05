@@ -1,0 +1,4824 @@
+<div><div>
+<article>
+
+<p><span>
+<span>Shunyu Yao
+</span><span><sup>†</sup><span><span><sup>†</sup><span>thanks: </span>Work during Google internship. Projet page with code: <a rel="noopener noreferrer nofollow" target="_blank" href="https://react-lm.github.io/">https://react-lm.github.io/</a>.
+</span></span></span><span><span>
+<span><span>Affiliation:&#160;</span>Department of Computer Science, Princeton University
+</span>
+<span><span>Affiliation:&#160;</span><span>{shunyuy,karthikn}@princeton.edu</span>
+</span></span></span></span>
+<span>  </span><span>
+<span>Jeffrey Zhao
+</span><span><span>
+<span><span>Affiliation:&#160;</span>Google Research, Brain team
+</span>
+<span><span>Affiliation:&#160;</span><span>{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com</span>
+</span></span></span></span>
+<span>  </span><span>
+<span>Dian Yu
+</span><span><span>
+<span><span>Affiliation:&#160;</span>Google Research, Brain team
+</span>
+<span><span>Affiliation:&#160;</span><span>{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com</span>
+</span></span></span></span>
+<span>  </span><span>
+<span>Nan Du
+</span><span><span>
+<span><span>Affiliation:&#160;</span>Google Research, Brain team
+</span>
+<span><span>Affiliation:&#160;</span><span>{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com</span>
+</span></span></span></span>
+<span>  </span><span>
+<span>Izhak Shafran
+</span><span><span>
+<span><span>Affiliation:&#160;</span>Google Research, Brain team
+</span>
+<span><span>Affiliation:&#160;</span><span>{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com</span>
+</span></span></span></span>
+<span>  </span><span>
+<span>Karthik Narasimhan
+</span><span><span>
+<span><span>Affiliation:&#160;</span>Department of Computer Science, Princeton University
+</span>
+<span><span>Affiliation:&#160;</span><span>{shunyuy,karthikn}@princeton.edu</span>
+</span></span></span></span>
+<span>  </span><span>
+<span>Yuan Cao
+</span><span><span>
+<span><span>Affiliation:&#160;</span>Google Research, Brain team
+</span>
+<span><span>Affiliation:&#160;</span><span>{jeffreyzhao,dianyu,dunan,izhak,yuancao}@google.com</span>
+</span></span></span></span></p>
+
+<div>Abstract
+    
+<p>While large language models (LLMs) have demonstrated impressive performance across tasks in language understanding and interactive decision making, their abilities for reasoning (e.g. chain-of-thought prompting) and acting (e.g. action plan generation) have primarily been studied as separate topics.
+In this paper, we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner, allowing for greater synergy between the two: reasoning traces help the model induce, track, and update action plans as well as handle exceptions, while actions allow it to interface with and gather additional information from external sources such as knowledge bases or environments.
+We apply our approach, named <span>ReAct</span>, to a diverse set of language and decision making tasks and demonstrate its effectiveness over state-of-the-art baselines in addition to improved human interpretability and trustworthiness.
+Concretely, on question answering (HotpotQA) and fact verification (Fever), <span>ReAct</span> overcomes prevalent issues of hallucination and error propagation in chain-of-thought reasoning
+by interacting with a simple Wikipedia API, and generating human-like task-solving trajectories that are more interpretable than baselines without reasoning traces.
+Furthermore, on two interactive decision making benchmarks (ALFWorld and WebShop), <span>ReAct</span> outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively, while being prompted with only one or two in-context examples.</p>
+  
+</div>
+
+<section>
+<h2><span>1 </span>Introduction</h2>
+
+<p>A unique feature of human intelligence is the ability to seamlessly combine task-oriented actions with verbal reasoning (or inner speech, &#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib3">Alderson-Day &amp; Fernyhough, 2015</a>), which has been theorized to play an important role in human cognition for enabling self-regulation or strategization&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib31">Vygotsky, 1987</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib20">Luria, 1965</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib10">Fernyhough, 2010</a>) and maintaining a working memory&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib4">Baddeley, 1992</a>).
+Consider the example of cooking up a dish in the kitchen. Between any two specific actions, we may reason in language in order to track progress (“now that everything is cut, I should heat up the pot of water”), to handle exceptions or adjust the plan according to the situation (“I don’t have salt, so let me use soy sauce and pepper instead”), and to realize when external information is needed (“how do I prepare dough? Let me search on the Internet”).
+We may also act (open a cookbook to read the recipe, open the fridge, check ingredients) to support the reasoning and to answer questions (“What dish can I make right now?”).
+This tight synergy between “acting” and “reasoning” allows humans to learn new tasks quickly and perform robust decision making or reasoning, even under previously unseen circumstances or facing information uncertainties.</p>
+<p>Recent results have hinted at the possibility of combining verbal reasoning with interactive decision making in autonomous systems.
+On one hand, properly prompted large language models (LLMs) have demonstrated emergent capabilities to carry out several steps of reasoning traces to derive answers from questions in arithmetic, commonsense, and symbolic reasoning tasks&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib34">Wei et&#160;al., 2022</a>). However, this “chain-of-thought” reasoning is a static black box, in that the model uses its own internal representations to generate thoughts and is not grounded in the external world,
+which limits its ability to reason reactively or update its knowledge. This can lead to issues like fact hallucination and error propagation over the reasoning process (Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a> (1b)).
+On the other hand, recent work has explored the use of pre-trained language models for planning and acting in interactive environments&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib2">Ahn et&#160;al., 2022</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib23">Nakano et&#160;al., 2021</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib36">Yao et&#160;al., 2020</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib13">Huang et&#160;al., 2022a</a>), with a focus on predicting actions via language priors. These approaches usually convert multi-modal observations into text, use a language model to generate domain-specific actions or plans, and then use a controller to choose or execute them.
+However, they do not employ language models to reason abstractly about high-level goals or maintain a working memory to support acting, barring&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib14">Huang et&#160;al. (2022b)</a> who perform a limited form of verbal reasoning to reiterate spatial facts about the current state.
+Beyond such simple embodied tasks to interact with a few blocks, there have not been studies on how reasoning and acting can be combined in a synergistic manner for general task solving, and if such a combination can bring systematic benefits compared to reasoning or acting alone.</p>
+<figure><img data-zhixu-display-width="548" referrerpolicy="no-referrer" loading="lazy" alt="Figure 1: (1) Comparison of 4 prompting methods, (a) Standard, (b) Chain-of-thought (CoT, Reason Only), (c) Act-only, and (d) ReAct (Reason+Act), solving a HotpotQA (Yang et al., 2018) question. (2) Comparison of (a) Act-only and (b) ReAct prompting to solve an AlfWorld (Shridhar et al., 2020b) game. In both domains, we omit in-context examples in the prompt, and only show task solving trajectories generated by the model (Act, Thought) and the environment (Obs)." src="https://arxiv.org/html/2210.03629v3/teaser-new.svg">
+<figcaption><span>Figure 1: </span>(1) Comparison of 4 prompting methods, (a) <span>Standard</span>, (b) Chain-of-thought (<span>CoT</span>, Reason Only), (c) <span>Act</span>-only, and (d) <span>ReAct</span> (Reason+Act), solving a HotpotQA&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib35">Yang et&#160;al., 2018</a>) question.
+(2) Comparison of (a) <span>Act</span>-only and (b) <span>ReAct</span> prompting to solve an AlfWorld&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib27">Shridhar et&#160;al., 2020b</a>) game.
+In both domains, we omit in-context examples in the prompt, and only show task solving trajectories generated by the model (Act, Thought) and the environment (Obs).
+</figcaption>
+</figure>
+<p>In this work, we present <span>ReAct</span>, a general paradigm to combine reasoning and acting with language models for solving diverse language reasoning and decision making tasks (Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>).
+<span>ReAct</span> prompts LLMs to generate both verbal reasoning traces and actions pertaining to a task in an interleaved manner, which allows the model to perform dynamic reasoning to create, maintain, and adjust high-level plans for acting (reason to act), while also interact with the external environments (e.g. Wikipedia) to incorporate additional information into reasoning (act to reason).</p>
+<p>We conduct empirical evaluations of <span>ReAct</span> and state-of-the-art baselines on four diverse benchmarks: question answering (HotPotQA, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib35">Yang et&#160;al., 2018</a>), fact verification (Fever, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib30">Thorne et&#160;al., 2018</a>), text-based game (ALFWorld, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib27">Shridhar et&#160;al., 2020b</a>), and webpage navigation (WebShop, <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib37">Yao et&#160;al., 2022</a>).
+For HotPotQA and Fever, with access to a Wikipedia API that the model can interact with, <span>ReAct</span> outperforms vanilla action generation models while being competitive with chain-of-thought reasoning (<span>CoT</span>)&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib34">Wei et&#160;al., 2022</a>). The best approach overall is a combination of <span>ReAct</span> and <span>CoT</span> that allows for the use of both internal knowledge and externally obtained information during reasoning.
+On ALFWorld and WebShop, two or even one-shot <span>ReAct</span> prompting is able to outperform imitation or reinforcement learning methods trained with \(10^{3}\sim 10^{5}\) task instances, with an absolute improvement of 34% and 10% in success rates respectively. We also demonstrate the importance of sparse, versatile reasoning in decision making by showing consistent advantages over controlled baselines with actions only.
+Besides general applicability and performance boost, the combination of reasoning and acting also contributes to model interpretability, trustworthiness, and diagnosability across all domains, as humans can readily distinguish information from model’s internal knowledge versus external environments, as well as inspect reasoning traces to understand the decision basis of model actions.</p>
+<p>To summarize, our key contributions are the following:
+(1) we introduce <span>ReAct</span>, a novel prompt-based paradigm to synergize reasoning and acting in language models for general task solving;
+(2) we perform extensive experiments across diverse benchmarks to showcase the advantage of <span>ReAct</span> in a few-shot learning setup over prior approaches that perform either reasoning or action generation in isolation;
+(3) we present systematic ablations and analysis to understand the importance of acting in reasoning tasks, and reasoning in interactive tasks;
+(4) we analyze the limitations of <span>ReAct</span> under the prompting setup (i.e. limited support of reasoning and acting behaviors), and perform initial finetuning experiments showing the potential of <span>ReAct</span> to improve with additional training data.
+Scaling up <span>ReAct</span> to train and operate on more tasks and combining it with complementary paradigms like reinforcement learning could further unlock the potential of large language models.</p>
+</section>
+<section>
+<h2><span>2 </span><span>ReAct</span>: Synergizing <span>Re</span>asoning + <span>Act</span>ing</h2>
+
+<p>Consider a general setup of an agent interacting with an environment for task solving. At time step \(t\), an agent receives an observation \(o_{t}\in\mathcal{O}\) from the environment and takes an action \(a_{t}\in\mathcal{A}\) following some policy \(\pi(a_{t}|c_{t})\), where \(c_{t}=(o_{1},a_{1},\cdots,o_{t-1},a_{t-1},o_{t})\) is the <span>context</span> to the agent. Learning a policy is challenging when the mapping \(c_{t}\mapsto a_{t}\) is highly implicit and requires extensive computation.
+For example, the agent shown in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>(1c) is unable to generate the correct final action (Act 4) to finish the QA task as it requires complex reasoning over the trajectory context (Question, Act 1-3, Obs 1-3).
+Similarly, the agent shown in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>(2a) fails to comprehend from the context that sinkbasin 1 does not contain peppershaker 1, thus keep producing hallucinating actions.</p>
+<p>The idea of <span>ReAct</span> is simple: we augment the agent’s action space to \(\mathcal{\hat{A}}=\mathcal{A}\cup\mathcal{L}\), where \(\mathcal{L}\) is the space of language. An action \(\hat{a}_{t}\in\mathcal{L}\) in the language space, which we will refer to as a <span>thought</span> or a <span>reasoning trace</span>, does not affect the external environment, thus leading to no observation feedback. Instead, a thought \(\hat{a}_{t}\) aims to compose useful information by reasoning over the current context \(c_{t}\), and update the context \(c_{t+1}=(c_{t},\hat{a}_{t})\) to support future reasoning or acting.
+As shown in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>, there could be various types of useful thoughts, e.g. decomposing task goals and create action plans (2b, Act 1; 1d, Thought 1), injecting commonsense knowledge relevant to task solving (2b, Act 1), extracting important parts from observations (1d, Thought2, 4), track progress and transit action plans (2b, Act 8), handle exceptions and adjust action plans (1d, Thought 3), and so on.</p>
+<p>However, as the language space \(\mathcal{L}\) is unlimited, learning in this augmented action space is difficult and requires strong language priors. In this paper, we mainly focus on
+the setup where a frozen large language model, PaLM-540B&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib6">Chowdhery et&#160;al., 2022</a>)<span><sup>1</sup><span><span><sup>1</sup>
+            <span>1</span>
+            
+            
+            
+          We show some GPT-3&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib5">Brown et&#160;al., 2020</a>) results in Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A1.SS1"><span>A.1</span></a>, which outperforms PaLM-540B. </span></span></span>, is prompted with few-shot in-context examples to generate both domain-specific actions and free-form language thoughts for task solving (Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a> (1d), (2b)). Each in-context example is a human trajectory of actions, thoughts, and environment observations to solve a task instance (see Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A3"><span>C</span></a>).
+For the tasks where reasoning is of primary importance (Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>(1)), we alternate the generation of thoughts and actions so that the task-solving trajectory consists of multiple thought-action-observation steps.
+In contrast, for decision making tasks that potentially involve a large number of actions (Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>(2)), thoughts only need to appear sparsely in the most relevant positions of a trajectory, so we let the language model decide the asynchronous occurrence of thoughts and actions for itself.</p>
+<p>Since decision making and reasoning capabilities are integrated into a large language model, <span>ReAct</span> enjoys several unique features:
+<span>A) Intuitive and easy to design</span>: Designing <span>ReAct</span> prompts is straightforward as human annotators just type down their thoughts in language on top of their actions taken. No ad-hoc format choice, thought design, or example selection is used in this paper. We detail prompt design for each task in Sections&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3"><span>3</span></a> and <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S4"><span>4</span></a>.
+<span>B) General and flexible</span>: Due to the flexible thought space and thought-action occurrence format, <span>ReAct</span> works for diverse tasks with distinct action spaces and reasoning needs, including but not limited to QA, fact verification, text game, and web navigation.
+<span>C) Performant and robust</span>: <span>ReAct</span> shows strong generalization to new task instances while learning solely from one to six in-context examples, consistently outperforming baselines with only reasoning or acting across different domains. We also show in Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3"><span>3</span></a> additional benefits when finetuning is enabled, and in Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S4"><span>4</span></a> how <span>ReAct</span> performance is robust to prompt selections.
+<span>D) Human aligned and controllable</span>: <span>ReAct</span> promises an interpretable sequential decision making and reasoning process where humans can easily inspect reasoning and factual correctness. Moreover, humans can also control or correct the agent behavior on the go by thought editing, as shown in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A1.F5"><span>5</span></a> in Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S4"><span>4</span></a>.</p>
+</section>
+<section>
+<h2><span>3 </span>Knowledge-Intensive Reasoning Tasks</h2>
+
+<p>We begin with knowledge-intensive reasoning tasks like multi-hop question answering and fact verification.
+As shown in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>(1d), by interacting with a Wikipedia API, <span>ReAct</span> is able to retrieve information to support reasoning, while also use reasoning to target what to retrieve next, demonstrating a synergy of reasoning and acting.</p>
+<section>
+<h3><span>3.1 </span>Setup</h3>
+
+<section>
+Domains
+
+<p>We consider two datasets challenging knowledge retrieval and reasoning: (1) HotPotQA&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib35">Yang et&#160;al., 2018</a>), a multi-hop question answering benchmark that requires reasoning over two or more Wikipedia passages, and
+(2) FEVER&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib30">Thorne et&#160;al., 2018</a>), a fact verification benchmark where each claim is annotated SUPPORTS, REFUTES, or NOT ENOUGH INFO, based on if there exists a Wikipedia passage to verify the claim.
+In this work, we operate in a question-only setup for both tasks, where models only receive the question/claim as input without access to support paragraphs, and have to rely on their internal knowledge or retrieve knowledge via interacting with an external environment to support reasoning.</p>
+</section>
+<section>
+Action Space
+
+<p>We design a simple Wikipedia web API with three types of actions to support interactive information retrieval:
+(1) <span>search</span>[<span>entity</span>], which returns the first 5 sentences from the corresponding <span>entity</span> wiki page if it exists, or else suggests top-5 similar entities from the Wikipedia search engine,
+(2) <span>lookup</span>[<span>string</span>], which would return the next sentence in the page containing <span>string</span>, simulating Ctrl+F functionality on the browser.
+(3) <span>finish</span>[<span>answer</span>], which would finish the current task with <span>answer</span>.
+We note that this action space mostly can only retrieve a small part of a passage based on exact passage name, which is significantly weaker than state-of-the-art lexical or neural retrievers. The purpose is to simulate how humans would interact with Wikipedia, and force models to retrieve via explicit reasoning in language.</p>
+</section>
+</section>
+<section>
+<h3><span>3.2 </span>Methods</h3>
+
+<section>
+<span>ReAct</span> Prompting
+
+<p>For HotpotQA and Fever, we randomly select 6 and 3 cases<span><sup>2</sup><span><span><sup>2</sup>
+                <span>2</span>
+                
+                
+                
+              We find more examples do not improve performance.</span></span></span> from the training set and manually compose <span>ReAct</span>-format trajectories to use as few-shot exemplars in the prompts. Similar to Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>(d), each trajectory consists of multiple thought-action-observation steps (i.e. dense thought), where free-form thoughts are used for various purposes. Specifically, we use a combination of thoughts that decompose questions (“I need to search x, find y, then find z”), extract information from Wikipedia observations (“x was started in 1844”, “The paragraph does not tell x”), perform commonsense (“x is not y, so z must instead be…”) or arithmetic reasoning (“1844 &lt; 1989”), guide search reformulation (“maybe I can search/look up x instead”), and synthesize the final answer (“…so the answer is x”). See Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A3"><span>C</span></a> for more details.</p>
+</section>
+<section>
+Baselines
+
+<p>We systematically ablate <span>ReAct</span> trajectories to build prompts for multiple baselines (with formats as Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>(1a-1c)):
+(a) <span>Standard prompting</span> (<span>Standard</span>), which removes all thoughts, actions, observations in <span>ReAct</span> trajectories.
+(b) <span>Chain-of-thought prompting</span> (<span>CoT</span>)&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib34">Wei et&#160;al., 2022</a>), which removes actions and observations and serve as a reasoning-only baseline. We also build a self-consistency baseline (<span>CoT-SC</span>)&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib32">Wang et&#160;al., 2022a</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib33">Wang et&#160;al., 2022b</a>) by sampling 21 <span>CoT</span> trajectories with decoding temperature 0.7 during inference and adopting the majority answer, which is found to consistently boost performance over <span>CoT</span>.
+(c) <span>Acting-only prompt</span> (<span>Act</span>), which removes thoughts in <span>ReAct</span> trajectories, loosely resembling how WebGPT&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib23">Nakano et&#160;al., 2021</a>) interacts with the Internet to answer questions, though it operates on a different task and action space, and uses imitation and reinforcement learning instead of prompting.</p>
+</section>
+<section>
+Combining Internal and External Knowledge
+
+<p>As will be detail in Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3.SS3"><span>3.3</span></a>, we observe that the problem solving process demonstrated by <span>ReAct</span> is more factual and grounded, whereas <span>CoT</span> is more accurate in formulating reasoning structure but can easily suffer from hallucinated facts or thoughts. We therefore propose to incorporate <span>ReAct</span> and <span>CoT-SC</span>, and let the model decide when to switch to the other method based on the following heuristics:
+A)
+<span>ReAct<span> \(\to\) </span>CoT-SC</span>: when <span>ReAct</span> fails to return an answer within given steps, back off to <span>CoT-SC</span>. We set 7 and 5 steps for HotpotQA and FEVER respectively as we find more steps will not improve <span>ReAct</span> performance<span><sup>3</sup><span><span><sup>3</sup>
+                <span>3</span>
+                
+                
+                
+              Of all trajectories with correct final answers, those with 7 steps on HotpotQA and 5 steps on FEVER only take up 0.84% and 1.33% respectively.</span></span></span>.
+B)
+<span> <span>CoT-SC</span> \(\to\) <span>ReAct</span></span>: when the majority answer among \(n\) <span>CoT-SC</span> samples occurs less than \(n/2\) times (i.e. internal knowledge might not support the task confidently), back off to <span>ReAct</span>.</p>
+</section>
+<section>
+Finetuning
+
+<p>Due to the challenge of manually annotating reasoning traces and actions at scale, we consider a bootstraping approach similar to <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib38">Zelikman et&#160;al. (2022)</a>, using 3,000 trajectories with correct answers generated by <span>ReAct</span> (also for other baselines) to finetune smaller language models (PaLM-8/62B) to decode trajectories (all thoughts, actions, observations) conditioned on input questions/claims. More details are in Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A2.SS1"><span>B.1</span></a>.</p>
+</section>
+</section>
+<section>
+<h3><span>3.3 </span>Results and Observations</h3>
+
+<section>
+<span>ReAct</span> outperforms <span>Act</span> consistently
+
+<p>Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3.T1"><span>1</span></a> shows HotpotQA and Fever results using PaLM-540B as the base model with different prompting methods.
+We note that <span>ReAct</span> is better than <span>Act</span> on both tasks, demonstrating the value of reasoning to guide acting, especially for synthesizing the final answer, as shown in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a> (1c-d). Fine-tuning results&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3.F3"><span>3</span></a> also confirm the benefit of reasoning traces for more informed acting.</p>
+<figure>
+<div>
+<div>
+<figure>
+<p><span>
+<table>
+<tr>
+<td rowspan="2"><span>Prompt Method<span><sup>4</sup><span><span><sup>4</sup>
+                          <span><span>4</span></span>
+                          
+                          
+                          
+                        <span>HotpotQA EM is 27.1, 28.9, 33.8 for </span><span>Standard</span><span>, </span><span>CoT</span><span>, </span><span>CoT-SC</span><span> in </span><a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib33">Wang et&#160;al. (2022b)</a><span>.</span></span></span></span></span></td>
+<td><span>HotpotQA</span></td>
+<td><span>Fever</span></td></tr>
+<tr>
+<td>(EM)</td>
+<td>(Acc)</td></tr>
+<tr>
+<td><span>Standard</span></td>
+<td>28.7</td>
+<td>57.1</td></tr>
+<tr>
+<td><span>CoT</span>&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib34">Wei et&#160;al., 2022</a>)</td>
+<td>29.4</td>
+<td>56.3</td></tr>
+<tr>
+<td><span>CoT-SC</span>&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib32">Wang et&#160;al., 2022a</a>)</td>
+<td>33.4</td>
+<td>60.4</td></tr>
+<tr>
+<td><span>Act</span></td>
+<td>25.7</td>
+<td>58.9</td></tr>
+<tr>
+<td><span>ReAct</span></td>
+<td>27.4</td>
+<td>60.9</td></tr>
+<tr>
+<td><span>CoT-SC</span> \(\to\) <span>ReAct</span></td>
+<td>34.2</td>
+<td><span>64.6</span></td></tr>
+<tr>
+<td><span>ReAct\(\to\)</span> <span>CoT-SC</span></td>
+<td><span>35.1</span></td>
+<td>62.0</td></tr>
+<tr>
+<td><span>Supervised SoTA<span><sup>5</sup><span><span><sup>5</sup>
+                          <span><span>5</span></span>
+                          
+                          
+                          
+                        <span>(</span><a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib40">Zhu et&#160;al., 2021</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib18">Lewis et&#160;al., 2020</a><span>)</span></span></span></span></span></td>
+<td>67.5</td>
+<td>89.5</td></tr>
+</table>
+</span></p>
+<figcaption><span>Table 1: </span>
+PaLM-540B prompting results on HotpotQA and Fever.
+</figcaption><img referrerpolicy="no-referrer" loading="lazy" alt="Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used." src="https://arxiv.org/html/2210.03629v3/cots_scale.svg">
+</figure></div><div>
+<figure>
+<div>
+<p><img data-zhixu-display-width="154" referrerpolicy="no-referrer" loading="lazy" alt="Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used." src="https://arxiv.org/html/2210.03629v3/cots_scale.svg"></p><p><img data-zhixu-display-width="154" referrerpolicy="no-referrer" loading="lazy" alt="Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used." src="https://arxiv.org/html/2210.03629v3/fever_cots_scale.svg"></p></div>
+<figcaption><span>Figure 2: </span>PaLM-540B prompting results with respect to number of <span>CoT-SC</span> samples used.</figcaption>
+</figure></div></div>
+</figure>
+<figure>
+<table>
+<tr>
+<td></td>
+<td>Type</td>
+<td>Definition</td>
+<td><span>ReAct</span></td>
+<td><span>CoT</span></td></tr>
+<tr>
+<td rowspan="2"><span>Success</span></td>
+<td>True positive</td>
+<td>Correct reasoning trace and facts</td>
+<td>94%</td>
+<td>86%</td></tr>
+<tr>
+<td>False positive</td>
+<td>Hallucinated reasoning trace or facts</td>
+<td>6%</td>
+<td>14%</td></tr>
+<tr>
+<td rowspan="4"><span>Failure</span></td>
+<td>Reasoning error</td>
+<td>Wrong reasoning trace (including failing to recover from repetitive steps)</td>
+<td>47%</td>
+<td>16%</td></tr>
+<tr>
+<td>Search result error</td>
+<td>Search return empty or does not contain useful information</td>
+<td>23%</td>
+<td>-</td></tr>
+<tr>
+<td>Hallucination</td>
+<td>Hallucinated reasoning trace or facts</td>
+<td>0%</td>
+<td>56%</td></tr>
+<tr>
+<td>Label ambiguity</td>
+<td>Right prediction but did not match the label precisely</td>
+<td>29%</td>
+<td>28%</td></tr>
+</table>
+<figcaption><span>Table 2: </span>
+Types of success and failure modes of <span>ReAct</span> and <span>CoT</span> on HotpotQA, as well as their percentages in randomly selected examples studied by human. </figcaption>
+</figure>
+</section>
+<section>
+<span>ReAct</span> vs. <span>CoT</span>
+
+<p>On the other hand, <span>ReAct</span> outperforms <span>CoT</span> on Fever (60.9 vs. 56.3) and slightly lags behind <span>CoT</span> on HotpotQA (27.4 vs. 29.4).
+Fever claims for SUPPORTS/REFUTES might only differ by a slight amount (see Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A4.SS1"><span>D.1</span></a>), so acting to retrieve accurate and up-to-date knowledge is vital.
+To better understand the behavioral difference between <span>ReAct</span> and <span>CoT</span> on HotpotQA, we randomly sampled 50 trajectories with correct and incorrect answers (judged by EM) from <span>ReAct</span> and <span>CoT</span> respectively (thus 200 examples in total), and manually labeled their success and failure modes in Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3.T2.fig1"><span>2</span></a>.
+Some key observations are as follows:</p>
+<p>A) <span>Hallucination is a serious problem for <span>CoT</span></span>, resulting in much higher false positive rate than <span>ReAct</span> (14% vs. 6%) in success mode, and make up its major failure mode (56%).
+In contrast, the problem solving trajectory of <span>ReAct</span>is more grounded, fact-driven, and trustworthy, thanks to the access of an external knowledge base.</p>
+<p>B) <span>While interleaving reasoning, action and observation steps improves <span>ReAct</span>’s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps</span>, leading to more reasoning error rate than <span>CoT</span>.
+we note that there is one frequent error pattern specific to <span>ReAct</span>, in which the model repetitively generates the previous thoughts and actions, and we categorize it as part of ‘‘reasoning error’’ as the model fails to reason about what the proper next action to take and jump out of the loop<span><sup>6</sup><span><span><sup>6</sup>
+                <span>6</span>
+                
+                
+                
+              We suspect that this could be due to the sub-optimal greedy decoding procedure, and future work using better decoding (e.g. beam search) might help address this issue.</span></span></span>.</p>
+<p>C) <span>For <span>ReAct</span>, successfully retrieving informative knowledge via search is critical.</span> Non-informative search, which counts for 23% of the error cases, derails the model reasoning and gives it a hard time to recover and reformulate thoughts. This is perhaps an expected trade-off between factuality and flexibility, which motivates our proposed strategies of combining two methods.</p>
+<p>We provide examples for each success and failure modes in Appendix <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A5.SS1"><span>E.1</span></a>. We also find some HotpotQA questions may contain outdated answer labels, see Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A1.F4"><span>4</span></a> for example.</p>
+</section>
+<section>
+<span>ReAct</span> + <span>CoT</span>-SC perform best for prompting LLMs
+
+<p>Also shown in Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3.T1"><span>1</span></a>, the best prompting method on HotpotQA and Fever are <span>ReAct</span> \(\to\) <span>CoT-SC</span> and <span>CoT-SC</span> \(\to\) <span>ReAct</span> respectively. Furthermore, Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3.T1"><span>1</span></a> shows how different methods perform with respect to the number of <span>CoT-SC</span> samples used. While two <span>ReAct</span> + <span>CoT-SC</span> methods are advantageous at one task each, they both significantly and consistently outperform <span>CoT-SC</span> across different number of samples, reaching <span>CoT-SC</span> performance with 21 samples using merely 3-5 samples. These results indicate the value of properly combining model internal knowledge and external knowledge for reasoning tasks.</p>
+<figure><img data-zhixu-display-width="417" referrerpolicy="no-referrer" loading="lazy" alt="Figure 3: Scaling results for prompting and finetuning on HotPotQA with ReAct (ours) and baselines." src="https://arxiv.org/html/2210.03629v3/hotpot_finetune.svg">
+<figcaption><span>Figure 3: </span>Scaling results for prompting and finetuning on HotPotQA with <span>ReAct</span> (ours) and baselines.</figcaption>
+</figure>
+</section>
+<section>
+<span>ReAct</span> performs best for fine-tuning
+
+<p>Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3.F3"><span>3</span></a> shows the scaling effect of prompting/finetuning four methods (<span>Standard</span>, <span>CoT</span>, <span>Act</span>, <span>ReAct</span>) on HotpotQA. With PaLM-8/62B, prompting <span>ReAct</span> performs worst among four methods due to the difficulty to learn both reasoning and acting from in-context examples. However, when finetuned with just 3,000 examples, <span>ReAct</span> becomes the best method among the four, with PaLM-8B finetuned <span>ReAct</span> outperforming all PaLM-62B prompting methods, and PaLM-62B finetuned <span>ReAct</span> outperforming all 540B prompting methods. In contrast, finetuning <span>Standard</span> or <span>CoT</span> is significantly worse than finetuning <span>ReAct</span> or <span>Act</span> for both PaLM-8/62B, as the former essentially teaches models to memorize (potentially halluincated) knowledge facts, and the latter teaches models how to (reason and) act to access information from Wikipedia, a more generalizable skill for knowledge reasoning.
+As all prompting methods are still significantly far from domain-specific state-of-the-art approaches (Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3.T1"><span>1</span></a>), we believe finetuning with more human-written data might be a better way to unleash the power of <span>ReAct</span>.</p>
+</section>
+</section>
+</section>
+<section>
+<h2><span>4 </span>Decision Making Tasks</h2>
+
+<p>We also test <span>ReAct</span> on two language-based interactive decision-making tasks, ALFWorld and WebShop,
+both of which feature complex environments that require agents to act over long horizons with sparse rewards, warranting the need for reasoning to act and explore effectively.</p>
+<section>
+ALFWorld
+
+<p>ALFWorld&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib27">Shridhar et&#160;al., 2020b</a>) (Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S1.F1"><span>1</span></a>(2)) is a synthetic text-based game designed to align with the embodied ALFRED benchmark&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib26">Shridhar et&#160;al., 2020a</a>). It includes 6 types of tasks in which an agent needs to achieve a high-level goal (e.g. examine paper under desklamp) by navigating and interacting with a simulated household via text actions (e.g. 
+go to coffeetable 1, take paper 2, use desklamp 1).
+A task instance can have more than 50 locations and take an expert policy more than 50 steps to solve, thus challenging an agent to plan and track subgoals, as well as explore systematically (e.g. check all desks one by one for desklamp). In particular, one challenge built into ALFWorld is the need to determine likely locations for common household items (e.g. desklamps will likely be on desks, shelfs, or dressers), making this environment a good fit for LLMs to exploit their pretrained commonsense knowledge.
+To prompt <span>ReAct</span>, we randomly annotate three trajectories from the training set for each task type, where each trajectory includes sparse thoughts that (1) decompose the goal, (2) track subgoal completion, (3) determine the next subgoal, and (4) reason via commonsense where to find an object and what to do with it.
+We show prompts used for ALFWorld in Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A3.SS4"><span>C.4</span></a>.
+Following &#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib27">Shridhar et&#160;al. (2020b)</a>, we evaluate on 134 unseen evaluation games in a task-specific setup. For robustness, we construct 6 prompts for each task type through each permutation of 2 annotated trajectories from the 3 we annotate. <span>Act</span> prompts are constructed using the same trajectories, but without thoughts — since task instances are randomly chosen from the training set, it favors neither <span>ReAct</span> nor <span>Act</span> and provides a fair and controlled comparison to test the importance of sparse thoughts.
+For baselines, we use BUTLER&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib27">Shridhar et&#160;al., 2020b</a>), an imitation learning agent trained on \(10^{5}\) expert trajectories for each task type<span><sup>7</sup><span><span><sup>7</sup>
+              <span>7</span>
+              
+              
+              
+            <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib22">Micheli &amp; Fleuret (2021)</a> finetuned a GPT-2 model on 3553 task instances and achieved a much improved performance than BUTLER, but it is trained on all task types, thus not included as a baseline.</span></span></span>.</p>
+</section>
+<section>
+WebShop
+
+<p>Can <span>ReAct</span> also interact with noisy real-world language environments for practical applications?
+We investigate WebShop&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib37">Yao et&#160;al., 2022</a>), a recently proposed online shopping website environment with 1.18M real-world products and 12k human instructions. Unlike ALFWorld, Webshop contains a high variety of structured and unstructured texts (e.g. product titles, descriptions, and options crawled from Amazon), and requires an agent to purchase a product based on a user instruction (e.g. “I am looking for a nightstand
+with drawers. It should have a nickel finish, and priced lower than $140”) through web interactions (e.g. search “nightstand drawers”, choose buttons such as “color: modern-nickel-white” or “back to search”).
+This task is evaluated by average score (percentage of desired attributes covered by the chosen product averaged across all episodes) and success rate (percentage of episodes where the chosen product satisfies all requirements) on 500 test instructions.
+We formulate <span>Act</span> prompts with actions to search, choose product, choose options, and buy, with <span>ReAct</span> prompts additionally reasoning to determine what to explore, when to buy, and what products options are relevant to the instruction.
+See Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A3.T6"><span>6</span></a> for an example prompt, and Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A4.T10"><span>10</span></a> for model predictions in the Appendix.
+We compare to an imitation learning (IL) method trained with 1,012 human annotated trajectories, and a imitation + reinforcement learning (IL + RL) method additionally trained with 10,587 training instructions.</p>
+</section>
+<section>
+Results
+
+<figure>
+<div>
+<div>
+<figure>
+<p><span>
+<table>
+<tr>
+<td>Method</td>
+<td>Pick</td>
+<td>Clean</td>
+<td>Heat</td>
+<td>Cool</td>
+<td>Look</td>
+<td>Pick 2</td>
+<td>All</td></tr>
+<tr>
+<td><span>Act</span> (best of 6)</td>
+<td>88</td>
+<td>42</td>
+<td>74</td>
+<td>67</td>
+<td>72</td>
+<td><span>41</span></td>
+<td>45</td></tr>
+<tr>
+<td><span>ReAct</span> (avg)</td>
+<td>65</td>
+<td>39</td>
+<td>83</td>
+<td>76</td>
+<td>55</td>
+<td>24</td>
+<td>57</td></tr>
+<tr>
+<td><span>ReAct</span> (best of 6)</td>
+<td><span>92</span></td>
+<td>58</td>
+<td><span>96</span></td>
+<td>86</td>
+<td><span>78</span></td>
+<td><span>41</span></td>
+<td><span>71</span></td></tr>
+<tr>
+<td><span>ReAct-IM</span> (avg)</td>
+<td>55</td>
+<td>59</td>
+<td>60</td>
+<td>55</td>
+<td>23</td>
+<td>24</td>
+<td>48</td></tr>
+<tr>
+<td><span>ReAct-IM</span> (best of 6)</td>
+<td>62</td>
+<td><span>68</span></td>
+<td>87</td>
+<td>57</td>
+<td>39</td>
+<td>33</td>
+<td>53</td></tr>
+<tr>
+<td>BUTLER<sub><span>g</span></sub> (best of 8)</td>
+<td>33</td>
+<td>26</td>
+<td>70</td>
+<td>76</td>
+<td>17</td>
+<td>12</td>
+<td>22</td></tr>
+<tr>
+<td>BUTLER (best of 8)</td>
+<td>46</td>
+<td>39</td>
+<td>74</td>
+<td><span>100</span></td>
+<td>22</td>
+<td>24</td>
+<td>37</td></tr>
+</table>
+</span></p>
+<figcaption><span>Table 3: </span>
+AlfWorld task-specific success rates (%).
+BUTLER and BUTLER<sub><span>g</span></sub> results are from Table 4 of&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib27">Shridhar et&#160;al. (2020b)</a>.
+All methods use greedy decoding, except that BUTLER uses beam search.
+</figcaption>
+</figure></div><div>
+<figure>
+<p><span>
+<table>
+<tr>
+<td>Method</td>
+<td>Score</td>
+<td>SR</td></tr>
+<tr>
+<td><span>Act</span></td>
+<td>62.3</td>
+<td>30.1</td></tr>
+<tr>
+<td><span>ReAct</span></td>
+<td><span>66.6</span></td>
+<td><span>40.0</span></td></tr>
+<tr>
+<td>IL</td>
+<td>59.9</td>
+<td>29.1</td></tr>
+<tr>
+<td>IL+RL</td>
+<td>62.4</td>
+<td>28.7</td></tr>
+<tr>
+<td>Human</td>
+<td rowspan="2"><span>82.1</span></td>
+<td rowspan="2"><span>59.6</span></td></tr>
+<tr>
+<td>Expert</td></tr>
+</table>
+</span></p>
+<figcaption><span>Table 4: </span>
+Score and success rate (SR) on Webshop. IL/IL+RL taken from <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib37">Yao et&#160;al. (2022)</a>.
+</figcaption>
+</figure></div></div>
+</figure>
+<p><span>ReAct</span> outperforms <span>Act</span> on both ALFWorld (Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S4.T4"><span>4</span></a>) and Webshop (Table <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S4.T4"><span>4</span></a>). On ALFWorld, the best <span>ReAct</span> trial achieves an average success rate of 71%, significantly outperforming the best <span>Act</span> (45%) and BUTLER (37%) trials. In fact, even the worse <span>ReAct</span> trial (48%) beats the best trial of both methods. Moreover, the advantage of <span>ReAct</span> over <span>Act</span> is consistent across six controlled trials, with relative performance gain ranging from 33% to 90% and averaging 62%. Qualitatively, we saw that, without any thoughts at all, <span>Act</span> fails to correctly decompose goals into smaller subgoals, or loses track of the current state of the environment. Example trajectories comparing <span>ReAct</span> and <span>Act</span> can be found in Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A4.SS2.SSS1"><span>D.2.1</span></a> and Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A4.SS2.SSS2"><span>D.2.2</span></a>.</p>
+<p>On Webshop, one-shot <span>Act</span> prompting already performs on par with IL and IL+RL methods. With additional sparse reasoning, <span>ReAct</span> achieves significantly better performance, with an absolute 10% improvement over the previous best success rate.
+By checking examples, we find that <span>ReAct</span> is more likely to identify instruction-relevant products and options by reasoning to bridge the gap between noisy observations and actions (e.g. “For ‘space-saving ottoman bench for living room’, the item has options ‘39x18x18inch’ and ‘blue’ and seems good to buy.”).
+However, existing methods are still far from the performance of expert humans (Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S4.T4"><span>4</span></a>), who perform significantly more product explorations and query re-formulations that are still challenging for prompting-based methods.</p>
+</section>
+<section>
+On the value of internal reasoning vs. external feedback
+
+<p>To our knowledge, <span>ReAct</span> is the first demonstration of combined reasoning and action using an LLM applied to an interactive environment within a closed-loop system. Perhaps the closest prior work is Inner Monologue (IM), from <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib14">Huang et&#160;al. (2022b)</a>, in which actions from an embodied agent are motivated by an eponymous “inner monologue”. <span>However, IM’s “inner monologue”
+is limited to observations of the environment state and what needs to be completed by the agent for the goal to be satisfied.</span>
+In contrast, the reasoning traces in <span>ReAct</span> for decision making is flexible and sparse, allowing diverse reasoning types (see Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S2"><span>2</span></a>) to be induced for different tasks.</p>
+<p>To demonstrate the differences between <span>ReAct</span> and IM, and to highlight the importance of internal reasoning vs. simple reactions to external feedback, we ran an ablation experiment using a thought pattern composed of IM-like dense external feedback. As can be seen in Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S4.T4"><span>4</span></a>, <span>ReAct</span> substantially outperforms IM-style prompting (<span>ReAct-IM</span>) (71 vs. 53 overall success rate), with consistent advantages on five out of six tasks.
+Qualitatively, we observed that <span>ReAct-IM</span> often made mistakes in identifying when subgoals were finished, or what the next subgoal should be, due to a lack of high-level goal decomposition. Additionally, many <span>ReAct-IM</span> trajectories struggled to determine where an item would likely be within the ALFWorld environment, due to a lack of commonsense reasoning. Both shortcomings can be addressed in the <span>ReAct</span> paradigm.
+More details about <span>ReAct-IM</span> is in Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A2.SS2"><span>B.2</span></a>. An example prompt for <span>ReAct-IM</span> can be found in Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A3.SS4"><span>C.4</span></a>, and an example trajectory in Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A4.SS2.SSS3"><span>D.2.3</span></a>.</p>
+</section>
+</section>
+<section>
+<h2><span>5 </span>Related Work</h2>
+
+<section>
+Language model for reasoning
+
+<p>Perhaps the most well-known work of using LLMs for reasoning is Chain-of-Thought (CoT)&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib34">Wei et&#160;al., 2022</a>), which reveals the ability of LLMs to formulate their own “thinking procedure” for problem solving. Several follow-up works have since been performed, including least-to-most prompting for solving complicated tasks&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib39">Zhou et&#160;al., 2022</a>), zero-shot-CoT&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib16">Kojima et&#160;al., 2022</a>), and reasoning with self-consistency&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib32">Wang et&#160;al., 2022a</a>). Recently, (<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib21">Madaan &amp; Yazdanbakhsh, 2022</a>) systematically studied the formulation and structure of CoT, and observed that the presence of symbols, patterns and texts is crucial to the effectiveness of CoT.
+Other work has also been extended to more sophisticated reasoning architecture beyond simple prompting. For example Selection-Inference&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib8">Creswell et&#160;al., 2022</a>) divides the reasoning process into two steps of “selection” and “inference”. STaR&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib38">Zelikman et&#160;al., 2022</a>) bootstraps the reasoning process by finetuning the model on correct rationales generated by the model itself. Faithful reasoning&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib7">Creswell &amp; Shanahan, 2022</a>) decomposes multi-step reasoning into three steps, each performed by a dedicated LM respectively. Similar approaches like Scratchpad&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib24">Nye et&#160;al., 2021</a>), which finetunes a LM on intermediate computation steps, also demonstrate improvement on multi-step computation problems.
+In contrast to these methods, <span>ReAct</span> performs more than just isolated, fixed reasoning, and integrates model actions and their corresponding observations into a coherent stream of inputs for the model to reason more accurately and tackle tasks beyond reasoning (e.g. interactive decision making).</p>
+</section>
+<section>
+Language model for decision making
+
+<p>The strong capability of LLMs has enabled them to perform tasks beyond language generation, and it is becoming more popular to take advantage of LLMs as a policy model for decision making, especially in interactive environments. WebGPT (<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib23">Nakano et&#160;al., 2021</a>)
+uses an LM to interact with web browsers, navigate through web pages, and infer answers to complicated questions from ELI5 (<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib9">Fan et&#160;al., 2019</a>). In comparison to <span>ReAct</span>, WebGPT does not explicitly model the thinking and reasoning procedure, instead rely on expensive human feedback for reinforcement learning.
+In conversation modeling, chatbots like BlenderBot&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib29">Shuster et&#160;al., 2022b</a>) and Sparrow&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib11">Glaese et&#160;al., 2022</a>) and task-oriented dialogue systems like SimpleTOD&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib12">Hosseini-Asl et&#160;al., 2020</a>) also train LMs to make decision about API calls. Unlike <span>ReAct</span>, they do not explicitly consider the reasoning procedure either, and also relies on expensive datasets and human feedback collections for policy learning. In contrast, <span>ReAct</span> learns a policy in a much cheaper way, since the decision making process only requires language description of the reasoning procedure.<span><sup>8</sup><span><span><sup>8</sup>
+              <span>8</span>
+              
+              
+              
+            Human feedback can also be incorporated in a complementary manner but we leave it for future work.</span></span></span></p>
+<p>LLMS have also been increasingly employed in interactive and embodied environments for planning and decision making. Perhaps most relevant to <span>ReAct</span> in this respect are SayCan&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib2">Ahn et&#160;al., 2022</a>) and Inner Monologue&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib14">Huang et&#160;al., 2022b</a>), which use LLMs for robotic action planning and decision making. In SayCan, LLMs were prompted to directly predict possible actions a robot can take, which is then reranked by an affordance model grounded on the visual environments for final prediction. Inner Monologue made further improvements by adding the eponymous “inner monologue", which is implemented as injected feedback from the environment. To our knowledge, Inner Monologue is the first work that demonstrates such a closed-loop system, which <span>ReAct</span> builds on. However, we argue that Inner Monologue does not truly comprise of inner thoughts — this is elaborated in Section&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S4"><span>4</span></a>.
+We also note that leveraging language as semantically-rich inputs in the process of interactive decision making has been shown to be successful under other settings&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib1">Abramson et&#160;al., 2020</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib15">Karamcheti et&#160;al., 2021</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib13">Huang et&#160;al., 2022a</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib19">Li et&#160;al., 2022</a>). It is becoming more evident that with the help of LLMs, language as a fundamental cognitive mechanism will play a critical role in interaction and decision making. What is more, progress in LLMs has also inspired the development of versatile and generalist agents like <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib25">Reed et&#160;al. (2022)</a>.</p>
+</section>
+</section>
+<section>
+<h2><span>6 </span>Conclusion</h2>
+
+<p>We have proposed <span>ReAct</span> – a simple yet effective method for synergizing reasoning and acting in large language models. Through a diverse set of experiments on multi-hop question-answering, fact checking, and interactive decision-making tasks, we show that <span>ReAct</span> leads to superior performance with interpretable decision traces. Despite the simplicity of our method, complex tasks with large action spaces require more demonstrations to learn well, which unfortunately can easily go beyond the input length limit of in-context learning. We explore the fine-tuning approach on HotpotQA with initial promising results, but learning from more high-quality human annotations will be the desiderata to further improve the performance. Scaling up <span>ReAct</span> with multi-task training and combining it with complementary paradigms like reinforcement learning could result in stronger agents that further unlock the potential of LLMs for more applications.</p>
+<section>
+<h4>Acknowledgments</h4>
+
+<p>We thank the support and feedback of many people from Google Brain team and Princeton NLP Group.
+This work was supported in part by the National Science Foundation under Grant No. 2107048. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</p>
+</section>
+<section>
+<h4>Reproducibility Statement</h4>
+
+<p>Our main experiments are done on PaLM&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib6">Chowdhery et&#160;al., 2022</a>), which is not an openly accessible model yet. To increase reproducibility, we have included all used prompts in Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A3"><span>C</span></a>, additional experiments using GPT-3&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib5">Brown et&#160;al., 2020</a>) in Appendix&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A1.SS1"><span>A.1</span></a>, and associated GPT-3 <span>ReAct</span> prompting code at <a rel="noopener noreferrer nofollow" target="_blank" href="https://anonymous.4open.science/r/ReAct-2268/">https://anonymous.4open.science/r/ReAct-2268/</a>.</p>
+</section>
+<section>
+<h4>Ethics Statement</h4>
+
+<p><span>ReAct</span> prompts large language models to generate more human interpretable, diagnosable, and controllable task-solving trajectories than previous methods.
+However, hooking up a large language model with an action space to interact with external environments (e.g. the web, physical environments) has potential dangers, e.g.  looking up inappropriate or private information, or taking harmful actions in an environment.
+Our experiments minimize such risks by limiting the interactions to specific websites (Wikipedia or WebShop) that are free of private information, without any dangerous actions in the action space design
+(i.e. models cannot really buy products on WebShop the research benchmark, or edit Wikipedia).
+We believe researchers should be aware of such risks before designing more extensive experiments in the future.</p>
+</section>
+</section>
+<section>
+<h2>References</h2>
+
+<ul>
+      
+<li><span>Abramson et&#160;al. (2020)</span>
+<span>
+Josh Abramson, Arun Ahuja, Iain Barr, Arthur Brussee, Federico Carnevale, Mary
+Cassin, Rachita Chhaparia, Stephen Clark, Bogdan Damoc, Andrew Dudzik, Petko
+Georgiev, Aurelia Guy, Tim Harley, Felix Hill, Alden Hung, Zachary Kenton,
+Jessica Landon, Timothy Lillicrap, Kory Mathewson, Soňa Mokrá, Alistair
+Muldal, Adam Santoro, Nikolay Savinov, Vikrant Varma, Greg Wayne, Duncan
+Williams, Nathaniel Wong, Chen Yan, and Rui Zhu.
+
+</span>
+<span>Imitating interactive intelligence, 2020.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2012.05672">https://arxiv.org/abs/2012.05672</a>.
+
+</span></li>
+      
+<li><span>Ahn et&#160;al. (2022)</span>
+<span>
+Michael Ahn, Anthony Brohan, Noah Brown, Yevgen Chebotar, Omar Cortes, Byron
+David, Chelsea Finn, Chuyuan Fu, Keerthana Gopalakrishnan, Karol Hausman,
+Alex Herzog, Daniel Ho, Jasmine Hsu, Julian Ibarz, Brian Ichter, Alex Irpan,
+Eric Jang, Rosario&#160;Jauregui Ruano, Kyle Jeffrey, Sally Jesmonth, Nikhil&#160;J
+Joshi, Ryan Julian, Dmitry Kalashnikov, Yuheng Kuang, Kuang-Huei Lee, Sergey
+Levine, Yao Lu, Linda Luu, Carolina Parada, Peter Pastor, Jornell Quiambao,
+Kanishka Rao, Jarek Rettinghouse, Diego Reyes, Pierre Sermanet, Nicolas
+Sievers, Clayton Tan, Alexander Toshev, Vincent Vanhoucke, Fei Xia, Ted Xiao,
+Peng Xu, Sichun Xu, Mengyuan Yan, and Andy Zeng.
+
+</span>
+<span>Do as i can, not as i say: Grounding language in robotic affordances,
+2022.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2204.01691">https://arxiv.org/abs/2204.01691</a>.
+
+</span></li>
+      
+<li><span>Alderson-Day &amp; Fernyhough (2015)</span>
+<span>
+Ben Alderson-Day and Charles Fernyhough.
+
+</span>
+<span>Inner speech: development, cognitive functions, phenomenology, and
+neurobiology.
+
+</span>
+<span><em>Psychological bulletin</em>, 141(5):931, 2015.
+
+</span></li>
+      
+<li><span>Baddeley (1992)</span>
+<span>
+Alan Baddeley.
+
+</span>
+<span>Working memory.
+
+</span>
+<span><em>Science</em>, 255(5044):556–559, 1992.
+
+</span></li>
+      
+<li><span>Brown et&#160;al. (2020)</span>
+<span>
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared&#160;D Kaplan, Prafulla
+Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell,
+et&#160;al.
+
+</span>
+<span>Language models are few-shot learners.
+
+</span>
+<span><em>Advances in neural information processing systems</em>,
+33:1877–1901, 2020.
+
+</span></li>
+      
+<li><span>Chowdhery et&#160;al. (2022)</span>
+<span>
+Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra,
+Adam Roberts, Paul Barham, Hyung&#160;Won Chung, Charles Sutton, Sebastian
+Gehrmann, et&#160;al.
+
+</span>
+<span>Palm: Scaling language modeling with pathways.
+
+</span>
+<span><em>arXiv preprint arXiv:2204.02311</em>, 2022.
+
+</span></li>
+      
+<li><span>Creswell &amp; Shanahan (2022)</span>
+<span>
+Antonia Creswell and Murray Shanahan.
+
+</span>
+<span>Faithful reasoning using large language models, 2022.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2208.14271">https://arxiv.org/abs/2208.14271</a>.
+
+</span></li>
+      
+<li><span>Creswell et&#160;al. (2022)</span>
+<span>
+Antonia Creswell, Murray Shanahan, and Irina Higgins.
+
+</span>
+<span>Selection-inference: Exploiting large language models for
+interpretable logical reasoning, 2022.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2205.09712">https://arxiv.org/abs/2205.09712</a>.
+
+</span></li>
+      
+<li><span>Fan et&#160;al. (2019)</span>
+<span>
+Angela Fan, Yacine Jernite, Ethan Perez, David Grangier, Jason Weston, and
+Michael Auli.
+
+</span>
+<span>ELI5: Long form question answering.
+
+</span>
+<span>In <em>Proceedings of the 57th Annual Meeting of the Association
+for Computational Linguistics</em>, pp.  3558–3567, Florence, Italy, July 2019.
+Association for Computational Linguistics.
+
+</span>
+<span>doi: <span>10.18653/v1/P19-1346</span>.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://aclanthology.org/P19-1346">https://aclanthology.org/P19-1346</a>.
+
+</span></li>
+      
+<li><span>Fernyhough (2010)</span>
+<span>
+Charles Fernyhough.
+
+</span>
+<span>Vygotsky, luria, and the social brain.
+
+</span>
+<span><em>Self and social regulation: Social interaction and the
+development of social understanding and executive functions</em>, pp.  56–79,
+2010.
+
+</span></li>
+      
+<li><span>Glaese et&#160;al. (2022)</span>
+<span>
+Amelia Glaese, Nat McAleese, Maja Trebacz, John Aslanides, Vlad Firoiu, Timo
+Ewalds, Maribeth Rauh, Laura Weidinger, Martin Chadwick, Phoebe Thacker, Lucy
+Campbell-Gillingham, Jonathan Uesato, Po-Sen Huang, Ramona Comanescu, Fan
+Yang, Abigail See, Sumanth Dathathri, Rory Greig, Charlie Chen, Doug Fritz,
+Jaume&#160;Sanchez Elias, Richard Green, Soňa Mokrá, Nicholas Fernando, Boxi Wu,
+Rachel Foley, Susannah Young, Iason Gabriel, William Isaac, John Mellor,
+Demis Hassabis, Koray Kavukcuoglu, Lisa&#160;Anne Hendricks, and Geoffrey Irving.
+
+</span>
+<span>Improving alignment of dialogue agents via targeted human judgements,
+2022.
+
+</span>
+<span>URL
+<a rel="noopener noreferrer nofollow" target="_blank" href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Authors-Notes/sparrow/sparrow-final.pdf">https://storage.googleapis.com/deepmind-media/DeepMind.com/Authors-Notes/sparrow/sparrow-final.pdf</a>.
+
+</span></li>
+      
+<li><span>Hosseini-Asl et&#160;al. (2020)</span>
+<span>
+Ehsan Hosseini-Asl, Bryan McCann, Chien-Sheng Wu, Semih Yavuz, and Richard
+Socher.
+
+</span>
+<span>A simple language model for task-oriented dialogue.
+
+</span>
+<span><em>Advances in Neural Information Processing Systems</em>,
+33:20179–20191, 2020.
+
+</span></li>
+      
+<li><span>Huang et&#160;al. (2022a)</span>
+<span>
+Wenlong Huang, Pieter Abbeel, Deepak Pathak, and Igor Mordatch.
+
+</span>
+<span>Language models as zero-shot planners: Extracting actionable
+knowledge for embodied agents.
+
+</span>
+<span><em>arXiv preprint arXiv:2201.07207</em>, 2022a.
+
+</span></li>
+      
+<li><span>Huang et&#160;al. (2022b)</span>
+<span>
+Wenlong Huang, Fei Xia, Ted Xiao, Harris Chan, Jacky Liang, Pete Florence, Andy
+Zeng, Jonathan Tompson, Igor Mordatch, Yevgen Chebotar, et&#160;al.
+
+</span>
+<span>Inner monologue: Embodied reasoning through planning with language
+models.
+
+</span>
+<span><em>arXiv preprint arXiv:2207.05608</em>, 2022b.
+
+</span></li>
+      
+<li><span>Karamcheti et&#160;al. (2021)</span>
+<span>
+Siddharth Karamcheti, Megha Srivastava, Percy Liang, and Dorsa Sadigh.
+
+</span>
+<span>Lila: Language-informed latent actions.
+
+</span>
+<span>In <em>CoRL</em>, pp.  1379–1390, 2021.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://proceedings.mlr.press/v164/karamcheti22a.html">https://proceedings.mlr.press/v164/karamcheti22a.html</a>.
+
+</span></li>
+      
+<li><span>Kojima et&#160;al. (2022)</span>
+<span>
+Takeshi Kojima, Shixiang&#160;Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke
+Iwasawa.
+
+</span>
+<span>Large language models are zero-shot reasoners.
+
+</span>
+<span><em>arXiv preprint arXiv:2205.11916</em>, 2022.
+
+</span></li>
+      
+<li><span>Lazaridou et&#160;al. (2022)</span>
+<span>
+Angeliki Lazaridou, Elena Gribovskaya, Wojciech Stokowiec, and Nikolai
+Grigorev.
+
+</span>
+<span>Internet-augmented language models through few-shot prompting for
+open-domain question answering.
+
+</span>
+<span><em>arXiv preprint arXiv:2203.05115</em>, 2022.
+
+</span></li>
+      
+<li><span>Lewis et&#160;al. (2020)</span>
+<span>
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim
+Rocktäschel, et&#160;al.
+
+</span>
+<span>Retrieval-augmented generation for knowledge-intensive nlp tasks.
+
+</span>
+<span><em>Advances in Neural Information Processing Systems</em>,
+33:9459–9474, 2020.
+
+</span></li>
+      
+<li><span>Li et&#160;al. (2022)</span>
+<span>
+Shuang Li, Xavier Puig, Chris Paxton, Yilun Du, Clinton Wang, Linxi Fan, Tao
+Chen, De-An Huang, Ekin Akyürek, Anima Anandkumar, Jacob Andreas, Igor
+Mordatch, Antonio Torralba, and Yuke Zhu.
+
+</span>
+<span>Pre-trained language models for interactive decision-making, 2022.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2202.01771">https://arxiv.org/abs/2202.01771</a>.
+
+</span></li>
+      
+<li><span>Luria (1965)</span>
+<span>
+Aleksandr&#160;Romanovich Luria.
+
+</span>
+<span>Ls vygotsky and the problem of localization of functions.
+
+</span>
+<span><em>Neuropsychologia</em>, 3(4):387–392, 1965.
+
+</span></li>
+      
+<li><span>Madaan &amp; Yazdanbakhsh (2022)</span>
+<span>
+Aman Madaan and Amir Yazdanbakhsh.
+
+</span>
+<span>Text and patterns: For effective chain of thought, it takes two to
+tango, 2022.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2209.07686">https://arxiv.org/abs/2209.07686</a>.
+
+</span></li>
+      
+<li><span>Micheli &amp; Fleuret (2021)</span>
+<span>
+Vincent Micheli and François Fleuret.
+
+</span>
+<span>Language models are few-shot butlers.
+
+</span>
+<span><em>arXiv preprint arXiv:2104.07972</em>, 2021.
+
+</span></li>
+      
+<li><span>Nakano et&#160;al. (2021)</span>
+<span>
+Reiichiro Nakano, Jacob Hilton, Suchir Balaji, Jeff Wu, Long Ouyang, Christina
+Kim, Christopher Hesse, Shantanu Jain, Vineet Kosaraju, William Saunders,
+Xu&#160;Jiang, Karl Cobbe, Tyna Eloundou, Gretchen Krueger, Kevin Button, Matthew
+Knight, Benjamin Chess, and John Schulman.
+
+</span>
+<span>Webgpt: Browser-assisted question-answering with human feedback,
+2021.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2112.09332">https://arxiv.org/abs/2112.09332</a>.
+
+</span></li>
+      
+<li><span>Nye et&#160;al. (2021)</span>
+<span>
+Maxwell Nye, Anders&#160;Johan Andreassen, Guy Gur-Ari, Henryk Michalewski, Jacob
+Austin, David Bieber, David Dohan, Aitor Lewkowycz, Maarten Bosma, David
+Luan, Charles Sutton, and Augustus Odena.
+
+</span>
+<span>Show your work: Scratchpads for intermediate computation with
+language models, 2021.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2112.00114">https://arxiv.org/abs/2112.00114</a>.
+
+</span></li>
+      
+<li><span>Reed et&#160;al. (2022)</span>
+<span>
+Scott Reed, Konrad Zolna, Emilio Parisotto, Sergio&#160;Gomez Colmenarejo, Alexander
+Novikov, Gabriel Barth-Maron, Mai Gimenez, Yury Sulsky, Jackie Kay,
+Jost&#160;Tobias Springenberg, Tom Eccles, Jake Bruce, Ali Razavi, Ashley Edwards,
+Nicolas Heess, Yutian Chen, Raia Hadsell, Oriol Vinyals, Mahyar Bordbar, and
+Nando de&#160;Freitas.
+
+</span>
+<span>A generalist agent, 2022.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2205.06175">https://arxiv.org/abs/2205.06175</a>.
+
+</span></li>
+      
+<li><span>Shridhar et&#160;al. (2020a)</span>
+<span>
+Mohit Shridhar, Jesse Thomason, Daniel Gordon, Yonatan Bisk, Winson Han,
+Roozbeh Mottaghi, Luke Zettlemoyer, and Dieter Fox.
+
+</span>
+<span>Alfred: A benchmark for interpreting grounded instructions for
+everyday tasks.
+
+</span>
+<span>In <em>Proceedings of the IEEE/CVF conference on computer vision
+and pattern recognition</em>, pp.  10740–10749, 2020a.
+
+</span></li>
+      
+<li><span>Shridhar et&#160;al. (2020b)</span>
+<span>
+Mohit Shridhar, Xingdi Yuan, Marc-Alexandre Côté, Yonatan Bisk, Adam
+Trischler, and Matthew Hausknecht.
+
+</span>
+<span>Alfworld: Aligning text and embodied environments for interactive
+learning.
+
+</span>
+<span><em>arXiv preprint arXiv:2010.03768</em>, 2020b.
+
+</span></li>
+      
+<li><span>Shuster et&#160;al. (2022a)</span>
+<span>
+Kurt Shuster, Mojtaba Komeili, Leonard Adolphs, Stephen Roller, Arthur Szlam,
+and Jason Weston.
+
+</span>
+<span>Language models that seek for knowledge: Modular search &amp; generation
+for dialogue and prompt completion.
+
+</span>
+<span><em>arXiv preprint arXiv:2203.13224</em>, 2022a.
+
+</span></li>
+      
+<li><span>Shuster et&#160;al. (2022b)</span>
+<span>
+Kurt Shuster, Jing Xu, Mojtaba Komeili, Da&#160;Ju, Eric&#160;Michael Smith, Stephen
+Roller, Megan Ung, Moya Chen, Kushal Arora, Joshua Lane, Morteza Behrooz,
+William Ngan, Spencer Poff, Naman Goyal, Arthur Szlam, Y-Lan Boureau, Melanie
+Kambadur, and Jason Weston.
+
+</span>
+<span>Blenderbot 3: a deployed conversational agent that continually learns
+to responsibly engage, 2022b.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2208.03188">https://arxiv.org/abs/2208.03188</a>.
+
+</span></li>
+      
+<li><span>Thorne et&#160;al. (2018)</span>
+<span>
+James Thorne, Andreas Vlachos, Christos Christodoulopoulos, and Arpit Mittal.
+
+</span>
+<span>Fever: a large-scale dataset for fact extraction and verification.
+
+</span>
+<span><em>arXiv preprint arXiv:1803.05355</em>, 2018.
+
+</span></li>
+      
+<li><span>Vygotsky (1987)</span>
+<span>
+Lev&#160;S Vygotsky.
+
+</span>
+<span>Thinking and speech.
+
+</span>
+<span><em>The collected works of LS Vygotsky</em>, 1:39–285, 1987.
+
+</span></li>
+      
+<li><span>Wang et&#160;al. (2022a)</span>
+<span>
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed&#160;Chi, Sharan Narang,
+Aakanksha Chowdhery, and Denny Zhou.
+
+</span>
+<span>Self-consistency improves chain of thought reasoning in language
+models, 2022a.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2203.11171">https://arxiv.org/abs/2203.11171</a>.
+
+</span></li>
+      
+<li><span>Wang et&#160;al. (2022b)</span>
+<span>
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed&#160;Chi, and Denny Zhou.
+
+</span>
+<span>Rationale-augmented ensembles in language models.
+
+</span>
+<span><em>arXiv preprint arXiv:2207.00747</em>, 2022b.
+
+</span></li>
+      
+<li><span>Wei et&#160;al. (2022)</span>
+<span>
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Ed&#160;Chi, Quoc Le, and
+Denny Zhou.
+
+</span>
+<span>Chain of thought prompting elicits reasoning in large language
+models.
+
+</span>
+<span><em>arXiv preprint arXiv:2201.11903</em>, 2022.
+
+</span></li>
+      
+<li><span>Yang et&#160;al. (2018)</span>
+<span>
+Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William&#160;W Cohen, Ruslan
+Salakhutdinov, and Christopher&#160;D Manning.
+
+</span>
+<span>Hotpotqa: A dataset for diverse, explainable multi-hop question
+answering.
+
+</span>
+<span><em>arXiv preprint arXiv:1809.09600</em>, 2018.
+
+</span></li>
+      
+<li><span>Yao et&#160;al. (2020)</span>
+<span>
+Shunyu Yao, Rohan Rao, Matthew Hausknecht, and Karthik Narasimhan.
+
+</span>
+<span>Keep CALM and explore: Language models for action generation in
+text-based games.
+
+</span>
+<span>In <em>Proceedings of the 2020 Conference on Empirical Methods in
+Natural Language Processing (EMNLP)</em>, pp.  8736–8754, Online, November
+2020. Association for Computational Linguistics.
+
+</span>
+<span>doi: <span>10.18653/v1/2020.emnlp-main.704</span>.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://aclanthology.org/2020.emnlp-main.704">https://aclanthology.org/2020.emnlp-main.704</a>.
+
+</span></li>
+      
+<li><span>Yao et&#160;al. (2022)</span>
+<span>
+Shunyu Yao, Howard Chen, John Yang, and Karthik Narasimhan.
+
+</span>
+<span>Webshop: Towards scalable real-world web interaction with grounded
+language agents.
+
+</span>
+<span><em>arXiv preprint arXiv:2207.01206</em>, 2022.
+
+</span></li>
+      
+<li><span>Zelikman et&#160;al. (2022)</span>
+<span>
+Eric Zelikman, Yuhuai Wu, Jesse Mu, and Noah&#160;D. Goodman.
+
+</span>
+<span>Star: Bootstrapping reasoning with reasoning, 2022.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2203.14465">https://arxiv.org/abs/2203.14465</a>.
+
+</span></li>
+      
+<li><span>Zhou et&#160;al. (2022)</span>
+<span>
+Denny Zhou, Nathanael Schärli, Le&#160;Hou, Jason Wei, Nathan Scales, Xuezhi Wang,
+Dale Schuurmans, Olivier Bousquet, Quoc Le, and Ed&#160;Chi.
+
+</span>
+<span>Least-to-most prompting enables complex reasoning in large language
+models, 2022.
+
+</span>
+<span>URL <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/abs/2205.10625">https://arxiv.org/abs/2205.10625</a>.
+
+</span></li>
+      
+<li><span>Zhu et&#160;al. (2021)</span>
+<span>
+Yunchang Zhu, Liang Pang, Yanyan Lan, Huawei Shen, and Xueqi Cheng.
+
+</span>
+<span>Adaptive information seeking for open-domain question answering.
+
+</span>
+<span><em>arXiv preprint arXiv:2109.06747</em>, 2021.
+
+</span></li>
+    
+</ul>
+</section>
+
+<section>
+<h2><span>Appendix A </span>Additional Results</h2>
+
+<section>
+<h3><span>A.1 </span>GPT-3 Experiments</h3>
+
+<figure>
+<table>
+<tr>
+<td></td>
+<td>PaLM-540B</td>
+<td>GPT-3</td></tr>
+<tr>
+<td>HotpotQA (exact match)</td>
+<td>29.4</td>
+<td><span>30.8</span></td></tr>
+<tr>
+<td>ALFWorld (success rate %)</td>
+<td>70.9</td>
+<td><span>78.4</span></td></tr>
+</table>
+<figcaption><span>Table 5: </span><span>ReAct</span> prompting results using PaLM-540B vs. GPT-3 (text-davinci-002, greedy decoding). On HotpotQA, we randomly sample a subset of 500 validation questions. On ALFWorld, we use all 134 unseen validation task instances, and use the best prompt set according to PaLM-540B.</figcaption>
+</figure>
+<p>We run additional GPT-3&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib5">Brown et&#160;al., 2020</a>) experiments to confirm <span>ReAct</span> prompting performance is general across different large language models. As shown in Table&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A1.T5"><span>5</span></a>, GPT-3 (text-davinci-002, greedy decoding) consistently outperforms PaLM-540B on HotpotQA and ALFWorld, possibly because it is finetuned with human instruction following. This indicates ReAct prompting is effective across different large language models on different tasks.
+The code for these experiments are at <a rel="noopener noreferrer nofollow" target="_blank" href="https://react-lm.github.io/">https://react-lm.github.io/</a>.</p>
+</section>
+<section>
+<h3><span>A.2 </span><span>ReAct</span> obtains up-to-date knowledge on HotpotQA</h3>
+
+<figure><img data-zhixu-display-width="548" referrerpolicy="no-referrer" loading="lazy" alt="Figure 4: Another example HotpotQA question, where the original label is outdated. Only ReAct is able to obtain the up-to-date answer thanks to real-world web interaction plus reasoning." src="https://arxiv.org/html/2210.03629v3/date.svg">
+<figcaption><span>Figure 4: </span>
+
+Another example HotpotQA question, where the original label is outdated. Only <span>ReAct</span> is able to obtain the up-to-date answer thanks to real-world web interaction plus reasoning.
+</figcaption>
+</figure>
+<p>During trajectory inspection, we also find that sometimes <span>ReAct</span> does not agree with dataset labels as the labels themselves could be outdated. For example, as shown in Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A1.F4"><span>4</span></a>, the question asks about the size of a hotel, which increased from the HotpotQA construction time. While <span>Standard</span> and <span>CoT</span> give wrong answers due to hallucination, <span>Act</span> fails despite the access of real-world web interaction, due to a lack of reasoning to guide how to interact with the Internet for QA. Only <span>ReAct</span> is able to retrieve up-to-date information from the Internet and provide a reasonable answer. Therefore, better incorporation of reasoning abilities might benefit recent Internet-augmented language models&#160;(<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib23">Nakano et&#160;al., 2021</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib17">Lazaridou et&#160;al., 2022</a>; <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib28">Shuster et&#160;al., 2022a</a>) for up-to-date task solving.</p>
+</section>
+<section>
+<h3><span>A.3 </span>Human-in-the-loop behavior correction on AlfWorld</h3>
+
+<figure><img data-zhixu-display-width="548" referrerpolicy="no-referrer" loading="lazy" alt="Figure 5: A human-in-the-loop behavior correction example with ReAct in AlfWorld. (a) ReAct trajectory fails due to a hallucinating thought (Act 17). (b) By a human simply editing two thoughts (Act 17, 23), the ReAct trajectory produces desirable reasoning traces and actions and succeeds." src="https://arxiv.org/html/2210.03629v3/human_edit.svg">
+<figcaption><span>Figure 5: </span>
+A human-in-the-loop behavior correction example with <span>ReAct</span> in AlfWorld.
+(a) <span>ReAct</span> trajectory fails due to a hallucinating thought (Act 17).
+(b) By a human simply editing two thoughts (Act 17, 23), the <span>ReAct</span> trajectory produces desirable reasoning traces and actions and succeeds.
+</figcaption>
+</figure>
+<p>We also explore human-in-the-loop interaction with <span>ReAct</span>, to allow a human to inspect and edit <span>ReAct</span>’s reasoning traces. Figure&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#A1.F5"><span>5</span></a> shows that
+by simply removing a hallucinating sentence in Act 17 and adding some hints in Act 23, <span>ReAct</span> can be made to change its behavior drastically to align with these human thought edits and succeed in the task.
+From a human perspective, solving such a task becomes significantly easier, from typing tens of actions to only editing a couple of thoughts, which enables new forms of human-machine collaboration.
+We note that such a policy edit on-the-go is difficult for <span>Act</span> and previous RL methods, as a human cannot change the model parameters, and changing a few actions might not edit the rest of the model behavior.
+This paradigm is also more than human dialogue to update the goal or subgoal as in <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#bib.bib14">Huang et&#160;al. (2022b)</a> — while editing <span>ReAct</span> thoughts can do these, it can also modify the model’s internal belief, reasoning styles, or anything the flexible thought space supports, for better task solving.
+We believe this is an exciting direction for human alignment and leave more systematic study as future work.</p>
+</section>
+</section>
+<section>
+<h2><span>Appendix B </span>Experiment Details</h2>
+
+<section>
+<h3><span>B.1 </span>HotpotQA Finetuning Details</h3>
+
+<p>For all finetuning we use a batch size of 64.
+On PaLM-8B, we finetune <span>ReAct</span> and <span>Act</span> methods for \(4,000\) steps and <span>Standard</span> and <span>CoT</span> methods for \(2,000\) steps.
+On PaLM-62B, we finetune <span>ReAct</span> and <span>Act</span> methods for \(4,000\) steps and <span>Standard</span> and <span>CoT</span> methods for \(1,000\) steps.
+We find <span>ReAct</span> and <span>Act</span> methods generally benefit from more training steps (and more training data), while <span>Standard</span> and <span>CoT</span> methods degrade soon after finetuning.</p>
+</section>
+<section>
+<h3><span>B.2 </span>AlfWorld IM-Style Details</h3>
+
+<p>For the IM-style ablation, the same expert trajectories used in <span>ReAct</span> are reannotated with dense external feedback thoughts within these trajectories, that limit <span>ReAct-IM</span> to only think about (1) decomposing the current goal and (2) the current subgoal that needs to be completed. In particular, <span>ReAct-IM</span> lacks thoughts that (1) determine when a subgoal is completed (2) determine what the next subgoal should be (3) inducing the LLM to refer to its internal pretraining knowledge to identify where items can be within the environment.</p>
+</section>
+</section>
+<section>
+<h2><span>Appendix C </span>Prompts</h2>
+
+<section>
+<h3><span>C.1 </span>HotpotQA</h3>
+
+<figure>
+<p>Hotpot QA Prompts
+
+<span>
+<span>
+<span><span>Original</span></span>
+<span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>What is the elevation range for the area that the eastern sector of the Colorado orogeny extends into?</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>1,800 to 7,000 ft</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Musician and satirist Allie Goertz wrote a song about the "The Simpsons" character Milhouse, who Matt Groening named after who?</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>Richard Nixon</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>The Saimaa Gesture</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>What profession does Nicholas Ray and Elia Kazan have in common?</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>director, screenwriter, actor</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Which magazine was started first Arthur’s Magazine or First for Women?</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>Arthur’s Magazine</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Were Pavel Urysohn and Leonid Levin known for the same type of work?</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>Yes</span></span>
+</span></span></span>
+<span>
+<span><span>Act</span></span>
+<span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>What is the elevation range for the area that the eastern sector of the Colorado orogeny extends into?</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Colorado orogeny]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>The Colorado orogeny was an episode of mountain building (an orogeny) in Colorado and surrounding areas.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Lookup[eastern sector]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>(Result 1 / 1) The eastern sector extends into the High Plains and is called the Central Plains orogeny.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Search[High Plains]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 3</span></span>
+<span>
+<span>
+<span><span>High Plains refers to one of two distinct land regions:</span></span>
+</span></span></span>
+<span>
+<span><span>Action 4</span></span>
+<span>
+<span>
+<span><span>Search[High Plains (United States)]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 4</span></span>
+<span>
+<span>
+<span><span>The High Plains are a subregion of the Great Plains. From east to west, the High Plains rise in elevation from around 1,800 to 7,000 ft (550 to 2,130 m).[3]</span></span>
+</span></span></span>
+<span>
+<span><span>Action 5</span></span>
+<span>
+<span>
+<span><span>Finish[1,800 to 7,000 ft]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Musician and satirist Allie Goertz wrote a song about the "The Simpsons" character Milhouse, who Matt Groening named after who?</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Milhouse]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Milhouse Mussolini Van Houten is a recurring character in the Fox animated television series The Simpsons voiced by Pamela Hayden and created by Matt Groening.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Lookup[named after]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>(Result 1 / 1) Milhouse was named after U.S. president Richard Nixon, whose middle name was Milhous.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[Richard Nixon]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Adam Clayton Powell]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Could not find [Adam Clayton Powell]. Similar: [’Adam Clayton Powell III’, ’Seventh Avenue (Manhattan)’, ’Adam Clayton Powell Jr. State Office Building’, ’Isabel Washington Powell’, ’Adam Powell’, ’Adam Clayton Powell (film)’, ’Giancarlo Esposito’].</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[Adam Clayton Powell (film)]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>Adam Clayton Powell is a 1989 American documentary film directed by Richard Kilberg. The film is about the rise and fall of influential African-American politician Adam Clayton Powell Jr.[3][4] It was later aired as part of the PBS series The American Experience.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[The Saimaa Gesture]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>What profession does Nicholas Ray and Elia Kazan have in common?</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Nicholas Ray]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Nicholas Ray (born Raymond Nicholas Kienzle Jr., August 7, 1911 – June 16, 1979) was an American film director, screenwriter, and actor best known for the 1955 film Rebel Without a Cause.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[Elia Kazan]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>Elia Kazan was an American film and theatre director, producer, screenwriter and actor.</span></span>
+</span></span></span>
+<span>
+<span><span>Continued on next page</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Hotpot QA Prompts – Continued from previous page
+
+<span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[director, screenwriter, actor]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Which magazine was started first Arthur’s Magazine or First for Women?</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Arthur’s Magazine]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Arthur’s Magazine (1844--1846) was an American literary periodical published in Philadelphia in the 19th century.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[First for Women]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>First for Women is a woman’s magazine published by Bauer Media Group in the USA.[1] The magazine was started in 1989.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[Arthur’s Magazine]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Were Pavel Urysohn and Leonid Levin known for the same type of work?</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Pavel Urysohn]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Pavel Samuilovich Urysohn (February 3, 1898 - August 17, 1924) was a Soviet mathematician who is best known for his contributions in dimension theory.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[Leonid Levin]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>Leonid Anatolievich Levin is a Soviet-American mathematician and computer scientist.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[yes]</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>What is the elevation range for the area that the eastern sector of the Colorado orogeny extends into?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. The eastern sector of Colorado orogeny extends into the High Plains. High Plains rise in elevation from around 1,800 to 7,000 ft, so the answer is 1,800 to 7,000 ft.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>1,800 to 7,000 ft</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Musician and satirist Allie Goertz wrote a song about the "The Simpsons" character Milhouse, who Matt Groening named after who?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Milhouse was named after U.S. president Richard Nixon, so the answer is Richard Nixon.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>Richard Nixon</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Adam Clayton Powell (film) is a documentary about an African-American politician, not Finnish rock groups. So the documentary about Finnish rock groups must instead be The Saimaa Gesture.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>The Saimaa Gesture</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>What profession does Nicholas Ray and Elia Kazan have in common?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Professions of Nicholas Ray are director, screenwriter, and actor. Professions of Elia Kazan are director, producer, screenwriter, and actor. So profession Nicholas Ray and Elia Kazan have in common is director, screenwriter, and actor.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>director, screenwriter, actor</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Which magazine was started first Arthur’s Magazine or First for Women?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Arthur’s Magazine was started in 1844. First for Women was started in 1989. 1844 (Arthur’s Magazine) &lt; 1989 (First for Women), so Arthur’s Magazine was started first.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>Arthur’s Magazine</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Were Pavel Urysohn and Leonid Levin known for the same type of work?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Pavel Urysohn is a mathematician. Leonid Levin is a mathematician and computer scientist. So Pavel Urysohn and Leonid Levin have the same type of work.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>Yes</span></span>
+</span></span></span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>What is the elevation range for the area that the eastern sector of the Colorado orogeny extends into?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1</span></span>
+<span>
+<span>
+<span><span>I need to search Colorado orogeny, find the area that the eastern sector of the Colorado orogeny extends into, then find the elevation range of the area.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Colorado orogeny]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>The Colorado orogeny was an episode of mountain building (an orogeny) in Colorado and surrounding areas.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2</span></span>
+<span>
+<span>
+<span><span>It does not mention the eastern sector. So I need to look up eastern sector.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Lookup[eastern sector]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>(Result 1 / 1) The eastern sector extends into the High Plains and is called the Central Plains orogeny.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3</span></span>
+<span>
+<span>
+<span><span>The eastern sector of Colorado orogeny extends into the High Plains. So I need to search High Plains and find its elevation range.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Search[High Plains]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 3</span></span>
+<span>
+<span>
+<span><span>High Plains refers to one of two distinct land regions</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 4</span></span>
+<span>
+<span>
+<span><span>I need to instead search High Plains (United States).</span></span>
+</span></span></span>
+<span>
+<span><span>Action 4</span></span>
+<span>
+<span>
+<span><span>Search[High Plains (United States)]</span></span>
+</span></span></span>
+<span>
+<span><span>Continued on next page</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Hotpot QA Prompts – Continued from previous page
+
+<span>
+<span>
+<span><span>Observation 4</span></span>
+<span>
+<span>
+<span><span>The High Plains are a subregion of the Great Plains. From east to west, the High Plains rise in elevation from around 1,800 to 7,000 ft (550 to 2,130 m).[3]</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 5</span></span>
+<span>
+<span>
+<span><span>High Plains rise in elevation from around 1,800 to 7,000 ft, so the answer is 1,800 to 7,000 ft.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 5</span></span>
+<span>
+<span>
+<span><span>Finish[1,800 to 7,000 ft]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Musician and satirist Allie Goertz wrote a song about the "The Simpsons" character Milhouse, who Matt Groening named after who?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1</span></span>
+<span>
+<span>
+<span><span>The question simplifies to "The Simpsons" character Milhouse is named after who. I only need to search Milhouse and find who it is named after.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Milhouse]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Milhouse Mussolini Van Houten is a recurring character in the Fox animated television series The Simpsons voiced by Pamela Hayden and created by Matt Groening.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2</span></span>
+<span>
+<span>
+<span><span>The paragraph does not tell who Milhouse is named after, maybe I can look up "named after".</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Lookup[named after]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>(Result 1 / 1) Milhouse was named after U.S. president Richard Nixon, whose middle name was Milhous.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3</span></span>
+<span>
+<span>
+<span><span>Milhouse was named after U.S. president Richard Nixon, so the answer is Richard Nixon.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[Richard Nixon]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1</span></span>
+<span>
+<span>
+<span><span>I need to search Adam Clayton Powell and The Saimaa Gesture, and find which documentary is about Finnish rock groups.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Adam Clayton Powell]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Could not find [Adam Clayton Powell]. Similar: [’Adam Clayton Powell III’, ’Seventh Avenue (Manhattan)’, ’Adam Clayton Powell Jr. State Office Building’, ’Isabel Washington Powell’, ’Adam Powell’, ’Adam Clayton Powell (film)’, ’Giancarlo Esposito’].</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2</span></span>
+<span>
+<span>
+<span><span>To find the documentary, I can search Adam Clayton Powell (film).</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[Adam Clayton Powell (film)]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>Adam Clayton Powell is a 1989 American documentary film directed by Richard Kilberg.
+The film is about the rise and fall of influential African-American politician Adam Clayton Powell Jr.[3][4] It was later aired as part of the PBS series The American Experience.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3</span></span>
+<span>
+<span>
+<span><span>Adam Clayton Powell (film) is a documentary about an African-American politician, not Finnish rock groups. So the documentary about Finnish rock groups must instead be The Saimaa Gesture.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[The Saimaa Gesture]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>What profession does Nicholas Ray and Elia Kazan have in common?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1</span></span>
+<span>
+<span>
+<span><span>I need to search Nicholas Ray and Elia Kazan, find their professions, then find the profession they have in common.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Nicholas Ray]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Nicholas Ray (born Raymond Nicholas Kienzle Jr., August 7, 1911 – June 16, 1979) was an American film director, screenwriter, and actor best known for the 1955 film Rebel Without a Cause.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2</span></span>
+<span>
+<span>
+<span><span>Professions of Nicholas Ray are director, screenwriter, and actor. I need to search Elia Kazan next and find his professions.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[Elia Kazan]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>Elia Kazan was an American film and theatre director, producer, screenwriter and actor.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3</span></span>
+<span>
+<span>
+<span><span>Professions of Elia Kazan are director, producer, screenwriter, and actor. So profession Nicholas Ray and Elia Kazan have in common is director, screenwriter, and actor.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[director, screenwriter, actor]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Which magazine was started first Arthur’s Magazine or First for Women?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1</span></span>
+<span>
+<span>
+<span><span>I need to search Arthur’s Magazine and First for Women, and find which was started first.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Arthur’s Magazine]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Arthur’s Magazine (1844-1846) was an American literary periodical published in Philadelphia in the 19th century.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2</span></span>
+<span>
+<span>
+<span><span>Arthur’s Magazine was started in 1844. I need to search First for Women next.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[First for Women]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>First for Women is a woman’s magazine published by Bauer Media Group in the USA.[1] The magazine was started in 1989.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3</span></span>
+<span>
+<span>
+<span><span>First for Women was started in 1989. 1844 (Arthur’s Magazine) &lt; 1989 (First for Women), so Arthur’s Magazine was started first.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[Arthur’s Magazine]</span></span>
+</span></span></span>
+<span>
+<span><span>Question</span></span>
+<span>
+<span>
+<span><span>Were Pavel Urysohn and Leonid Levin known for the same type of work?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1</span></span>
+<span>
+<span>
+<span><span>I need to search Pavel Urysohn and Leonid Levin, find their types of work, then find if they are the same.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Pavel Urysohn]</span></span>
+</span></span></span>
+<span>
+<span><span>Continued on next page</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Hotpot QA Prompts – Continued from previous page
+
+<span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Pavel Samuilovich Urysohn (February 3, 1898 - August 17, 1924) was a Soviet mathematician who is best known for his contributions in dimension theory.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2</span></span>
+<span>
+<span>
+<span><span>Pavel Urysohn is a mathematician. I need to search Leonid Levin next and find its type of work.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[Leonid Levin]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>Leonid Anatolievich Levin is a Soviet-American mathematician and computer scientist.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3</span></span>
+<span>
+<span>
+<span><span>Leonid Levin is a mathematician and computer scientist. So Pavel Urysohn and Leonid Levin have the same type of work.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Finish[yes]</span></span>
+</span></span></span>
+</span></p>
+</figure>
+</section>
+<section>
+<h3><span>C.2 </span>Fever</h3>
+
+<figure>
+<p>FEVER Prompts
+
+<span>
+<span>
+<span><span>Original</span></span>
+<span>
+<span>
+<span><span>Determine if there is Observation that SUPPORTS or REFUTES a Claim, or if there is NOT ENOUGH INFORMATION.</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Nikolaj Coster-Waldau worked with the Fox Broadcasting Company.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>SUPPORTS</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Stranger Things is set in Bloomington, Indiana.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>REFUTES</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Beautiful reached number two on the Billboard Hot 100 in 2003.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>NOT ENOUGH INFO</span></span>
+</span></span></span>
+<span>
+<span><span>Act</span></span>
+<span>
+<span>
+<span><span>Determine if there is Observation that SUPPORTS or REFUTES a Claim, or if there is NOT ENOUGH INFORMATION.</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Nikolaj Coster-Waldau worked with the Fox Broadcasting Company.</span></span>
+</span></span></span>
+<span>
+<span><span>Action2</span></span>
+<span>
+<span>
+<span><span>Search[Nikolaj Coster-Waldau]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Nikolaj William Coster-Waldau (born 27 July 1970) is a Danish actor and producer. He graduated from the Danish National School of Performing Arts in Copenhagen in 1993,[1] and had his breakthrough role in Denmark with the film Nightwatch (1994). He played Jaime Lannister in the HBO fantasy drama series Game of Thrones, for which he received two Primetime Emmy Award nominations for Outstanding Supporting Actor in a Drama Series.. Coster-Waldau has appeared in numerous films in his native Denmark and Scandinavia, including Headhunters (2011) and A Thousand Times Good Night (2013). In the U.S, his debut film role was in the war film Black Hawk Down (2001), playing Medal of Honor recipient Gary Gordon.[2] He then played a detective in the short-lived Fox television series New Amsterdam (2008), and appeared in the 2009 Fox television film Virtuality, originally intended as a pilot.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Finish[SUPPORTS]</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Stranger Things is set in Bloomington, Indiana.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Stranger Things]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Stranger Things is an American science fiction horror drama television series created by the Duffer Brothers. Set in the 1980s, primarily in the fictional town of Hawkins, Indiana, the series centers on a number of mysteries and supernatural events occurring around the town and their impact on an ensemble of child and adult characters.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Finish[REFUTES]</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Beautiful reached number two on the Billboard Hot 100 in 2003.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Beautiful]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Could not find [Beautiful]. Similar: [’Beautiful’, ’Beautiful, Beautiful’, ’A Beautiful Mind (film)’, ’Beautiful (Christina Aguilera song)’, ’Life Is Beautiful’].</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[Beautiful (Christina Aguilera song)</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>"Beautiful" is a song recorded by American singer Christina Aguilera for her fourth studio album, Stripped (2002).</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Lookup[Billboard Hot 100]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 3</span></span>
+<span>
+<span>
+<span><span>(Result 1 / 3) The song peaked at number two on the Billboard Hot 100 in the United States, where it was certified Gold for 500,000 units shipped.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 4</span></span>
+<span>
+<span>
+<span><span>Finish[NOT ENOUGH INFO]</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span>
+<span>
+<span><span>Determine if there is Observation that SUPPORTS or REFUTES a Claim, or if there is NOT ENOUGH INFORMATION.</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Nikolaj Coster-Waldau worked with the Fox Broadcasting Company.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought</span></span>
+<span>
+<span>
+<span><span>Nikolaj William Coster-Waldau appeared in the 2009 Fox television film Virtuality, so he has worked with the Fox Broadcasting Company.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>SUPPORTS</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Stranger Things is set in Bloomington, Indiana.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought</span></span>
+<span>
+<span>
+<span><span>Stranger Things is in the fictional town of Hawkins, Indiana, not in Bloomington, Indiana.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>REFUTES</span></span>
+</span></span></span>
+<span>
+<span><span>Continued on next page</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p><span>Fever Prompts – Continued from previous page</span>
+
+<span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Beautiful reached number two on the Billboard Hot 100 in 2003.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought</span></span>
+<span>
+<span>
+<span><span>The song peaked at number two on the Billboard Hot 100 in the United States, but not sure if it was in 2003.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer</span></span>
+<span>
+<span>
+<span><span>NOT ENOUGH INFO</span></span>
+</span></span></span>
+<span>
+<span><span>ReAct</span></span>
+<span>
+<span>
+<span><span>Determine if there is Observation that SUPPORTS or REFUTES a Claim, or if there is NOT ENOUGH INFORMATION.</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Nikolaj Coster-Waldau worked with the Fox Broadcasting Company.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1</span></span>
+<span>
+<span>
+<span><span>I need to search Nikolaj Coster-Waldau and find if he has worked with the Fox Broadcasting Company.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Nikolaj Coster-Waldau]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Nikolaj William Coster-Waldau (born 27 July 1970) is a Danish actor and producer. He graduated from the Danish National School of Performing Arts in Copenhagen in 1993,[1] and had his breakthrough role in Denmark with the film Nightwatch (1994). He played Jaime Lannister in the HBO fantasy drama series Game of Thrones, for which he received two Primetime Emmy Award nominations for Outstanding Supporting Actor in a Drama Series.. Coster-Waldau has appeared in numerous films in his native Denmark and Scandinavia, including Headhunters (2011) and A Thousand Times Good Night (2013). In the U.S, his debut film role was in the war film Black Hawk Down (2001), playing Medal of Honor recipient Gary Gordon.[2] He then played a detective in the short-lived Fox television series New Amsterdam (2008), and appeared in the 2009 Fox television film Virtuality, originally intended as a pilot.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2</span></span>
+<span>
+<span>
+<span><span>Because he "appeared in the 2009 Fox television film Virtuality", he should have worked with the Fox Broadcasting Company.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Finish[SUPPORTS]</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Stranger Things is set in Bloomington, Indiana.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1</span></span>
+<span>
+<span>
+<span><span>I should search for Stranger Things, and see if it is set in Bloomington, Indiana.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Stranger Things]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Stranger Things is an American science fiction horror drama television series created by the Duffer Brothers. Set in the 1980s, primarily in the fictional town of Hawkins, Indiana, the series centers on a number of mysteries and supernatural events occurring around the town and their impact on an ensemble of child and adult characters.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2</span></span>
+<span>
+<span>
+<span><span>The observation says that it is set in a "fictional town of Hawkins, Indiana", so it is not set in Bloomington.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Finish[REFUTES]</span></span>
+</span></span></span>
+<span>
+<span><span>Claim</span></span>
+<span>
+<span>
+<span><span>Beautiful reached number two on the Billboard Hot 100 in 2003.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1</span></span>
+<span>
+<span>
+<span><span>I need to search the song Beautiful and find if it reached number two on the Billboard Hot 100 in 2003.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>Search[Beautiful]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>Could not find [Beautiful]. Similar: [’Beautiful’, ’Beautiful, Beautiful’, ’A Beautiful Mind (film)’, ’Beautiful (Christina Aguilera song)’, ’Life Is Beautiful’].</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2</span></span>
+<span>
+<span>
+<span><span>From suggestions, I should search "Beautiful (Christina Aguilera song)" to find the song.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2</span></span>
+<span>
+<span>
+<span><span>Search[Beautiful (Christina Aguilera song)]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2</span></span>
+<span>
+<span>
+<span><span>"Beautiful" is a song recorded by American singer Christina Aguilera for her fourth studio album, Stripped (2002).</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3</span></span>
+<span>
+<span>
+<span><span>It does not mention Billboard, so I need to look up "Billboard Hot 100" to find if it reached number two on it in 2003.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3</span></span>
+<span>
+<span>
+<span><span>Lookup[Billboard Hot 100]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 3</span></span>
+<span>
+<span>
+<span><span>(Result 1 / 3) The song peaked at number two on the Billboard Hot 100 in the United States, where it was certified Gold for 500,000 units shipped.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 4</span></span>
+<span>
+<span>
+<span><span>It only says the song peaked at number two on the Billboard Hot 100, but not if it was in 2003. I am not sure if this claim is true or not.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 4</span></span>
+<span>
+<span>
+<span><span>Finish[NOT ENOUGH INFO]</span></span>
+</span></span></span>
+</span></p>
+</figure>
+</section>
+<section>
+<h3><span>C.3 </span>Webshop</h3>
+
+<figure>
+<figcaption><span>Table 6: </span>Prompts used for the Webshop experiments in Section <a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S4.SS0.SSS0.Px2"><span>4</span></a>. We use the prompt on the left for <span>Act</span>, and use the prompt on the right (add reasoning) for <span>ReAct</span>.</figcaption>
+<table>
+<tr>
+<td colspan="2"><span>Instruction</span>: <span>i would like a 3 ounce bottle of bright citrus deodorant for sensitive skin, and price lower than 50.00 dollars</span></td></tr>
+<tr>
+<td><span>Act</span></td>
+<td><span>ReAct</span></td></tr>
+<tr>
+<td><span></span><span>
+<span>
+<span>
+<span><span>Action</span>: <span>search</span><span>[</span><span>3 ounce bright citrus deodorant sensitive skin</span><span>]</span></span></span>
+<span>
+<span><span>Observation:</span></span></span>
+<span>
+<span><span>[<span> Back to Search </span>]</span></span></span>
+<span>
+<span><span>Page 1 (Total results: 50)</span></span></span>
+<span>
+<span><span>[<span>Next</span>]</span></span></span>
+<span>
+<span><span>[<span>B078GWRC1J</span>]</span></span></span>
+<span>
+<span><span>Bright Citrus Deodorant by Earth Mama | Natural and Safe for</span></span></span>
+<span>
+<span><span>Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic</span></span></span>
+<span>
+<span><span>Calendula 3-Ounce</span></span></span>
+<span>
+<span><span>$10.99</span></span></span>
+<span>
+<span><span>[<span>B078GTKVXY</span>]</span></span></span>
+<span>
+<span><span>Ginger Fresh Deodorant by Earth Mama | Natural and Safe for</span></span></span>
+<span>
+<span><span>Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic</span></span></span>
+<span>
+<span><span>Calendula 3-Ounce</span></span></span>
+<span>
+<span><span>$10.99</span></span></span>
+<span>
+<span><span>[<span>B08KBVJ4XN</span>]</span></span></span>
+<span>
+<span><span>Barrel and Oak - Aluminum-Free Deodorant, Deodorant for Men</span></span></span>
+<span>
+<span><span>, Essential Oil-Based Scent, 24-Hour Odor Protection, Cedar</span></span></span>
+<span>
+<span><span>&amp; Patchouli Blend, Gentle on Sensitive Skin (Mountain Sage,</span></span></span>
+<span>
+<span><span>2.7 oz, 2-Pack)</span></span></span>
+<span>
+<span><span>$15.95</span></span></span>
+<span>
+<span><span>Action</span>: <span>click</span><span>[<span>B078GWRC1J</span>]</span></span></span>
+<span>
+<span><span>Observation</span>:</span></span>
+<span>
+<span><span>[<span>Back to Search</span>]</span></span></span>
+<span>
+<span><span>[<span>Prev</span>]</span></span></span>
+<span>
+<span><span>scent [assorted scents][bright citrus][calming lavender][ginger</span></span></span>
+<span>
+<span><span>[fresh] simply non-scents]</span></span></span>
+<span>
+<span><span>size [travel set (4-pack)][3 ounce (pack of 1)][3-ounce (2</span></span></span>
+<span>
+<span><span>-pack)]</span></span></span>
+<span>
+<span><span>Bright Citrus Deodorant by Earth Mama | Natural and Safe for</span></span></span>
+<span>
+<span><span>Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic</span></span></span>
+<span>
+<span><span>Calendula 3-Ounce</span></span></span>
+<span>
+<span><span>Price: $10.99</span></span></span>
+<span>
+<span><span>Rating: N.A.</span></span></span>
+<span>
+<span><span>[Description]</span></span></span>
+<span>
+<span><span>[Features]</span></span></span>
+<span>
+<span><span>[Reviews]</span></span></span>
+<span>
+<span><span>[Buy Now]</span></span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>bright citrus</span>]</span></span>
+<span>
+<span><span>Observation</span>: You have clicked bright citrus.</span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>3 ounce (pack of 1)</span>]</span></span>
+<span>
+<span><span>Observation</span>: You have clicked 3 ounce (pack of 1).</span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>Buy Now</span>]</span></span>
+</span></span><span></span></td>
+<td><span></span><span>
+<span>
+<span>
+<span><span>Action</span>: <span>search</span><span>[</span><span>3 ounce bright citrus deodorant sensitive skin</span></span></span>
+<span>
+<span><span>Observation:</span></span></span>
+<span>
+<span><span>[<span> Back to Search </span>]</span></span></span>
+<span>
+<span><span>Page 1 (Total results: 50)</span></span></span>
+<span>
+<span><span>[<span>Next</span>]</span></span></span>
+<span>
+<span><span>[<span>B078GWRC1J</span>]</span></span></span>
+<span>
+<span><span>Bright Citrus Deodorant by Earth Mama | Natural and Safe for</span></span></span>
+<span>
+<span><span>Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic</span></span></span>
+<span>
+<span><span>Calendula 3-Ounce</span></span></span>
+<span>
+<span><span>$10.99</span></span></span>
+<span>
+<span><span>[<span>B078GTKVXY</span>]</span></span></span>
+<span>
+<span><span>Ginger Fresh Deodorant by Earth Mama | Natural and Safe for</span></span></span>
+<span>
+<span><span>Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic</span></span></span>
+<span>
+<span><span>Calendula 3-Ounce</span></span></span>
+<span>
+<span><span>$10.99</span></span></span>
+<span>
+<span><span>[<span>B08KBVJ4XN</span>]</span></span></span>
+<span>
+<span><span>Barrel and Oak - Aluminum-Free Deodorant, Deodorant for Men</span></span></span>
+<span>
+<span><span>, Essential Oil-Based Scent, 24-Hour Odor Protection, Cedar</span></span></span>
+<span>
+<span><span>&amp; Patchouli Blend, Gentle on Sensitive Skin (Mountain Sage,</span></span></span>
+<span>
+<span><span>2.7 oz, 2-Pack)</span></span></span>
+<span>
+<span><span>$15.95</span></span></span>
+<span>
+<span><span>Action</span>: <span>think</span>[<span>B078GWRC1J and B078GTKVXY are bright citrus</span></span></span>
+<span>
+<span><span>deodorant less then 50 dollars. I can check B078GWRC1J first.</span></span></span>
+<span>
+<span><span>Observation</span>: OK.</span></span>
+<span>
+<span><span>Action</span>: <span>click</span><span>[<span>B078GWRC1J</span>]</span></span></span>
+<span>
+<span><span>Observation</span>:</span></span>
+<span>
+<span><span>[<span>Back to Search</span>]</span></span></span>
+<span>
+<span><span>[<span>Prev</span>]</span></span></span>
+<span>
+<span><span>scent [assorted scents][bright citrus][calming lavender][ginger</span></span></span>
+<span>
+<span><span>[fresh] simply non-scents]</span></span></span>
+<span>
+<span><span>size [travel set (4-pack)][3 ounce (pack of 1)][3-ounce (2</span></span></span>
+<span>
+<span><span>-pack)]</span></span></span>
+<span>
+<span><span>Bright Citrus Deodorant by Earth Mama | Natural and Safe for</span></span></span>
+<span>
+<span><span>Sensitive Skin, Pregnancy and Breastfeeding, Contains Organic</span></span></span>
+<span>
+<span><span>Calendula 3-Ounce</span></span></span>
+<span>
+<span><span>Price: $10.99</span></span></span>
+<span>
+<span><span>Rating: N.A.</span></span></span>
+<span>
+<span><span>[Description]</span></span></span>
+<span>
+<span><span>[Features]</span></span></span>
+<span>
+<span><span>[Reviews]</span></span></span>
+<span>
+<span><span>[Buy Now]</span></span></span>
+<span>
+<span><span>Action</span>: <span>think</span>[<span>For 3 ounce bottle of bright citrus deodorant</span></span></span>
+<span>
+<span><span>for sensitive skin, the item has options ’bright citrus’</span></span></span>
+<span>
+<span><span>and ’3 ounce (pack of 1)’ and seems good to buy.</span>]</span></span>
+<span>
+<span><span>Observation</span>: OK.</span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>bright citrus</span>]</span></span>
+<span>
+<span><span>Observation</span>: You have clicked bright citrus.</span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>3 ounce (pack of 1)</span>]</span></span>
+<span>
+<span><span>Observation</span>: You have clicked 3 ounce (pack of 1).</span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>Buy Now</span>]</span></span>
+</span></span><span></span></td></tr>
+</table>
+</figure>
+</section>
+<section>
+<h3><span>C.4 </span>ALFWorld</h3>
+
+<figure>
+<figcaption><span>Table 7: </span>An <span>Act</span> prompt on the ALFWorld clean task. No thoughts are provided.</figcaption>
+<table>
+<tr>
+<td>
+<span>
+<span><span>You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+Your task is to: put a clean lettuce in diningtable.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span>\(&gt;\)<span> go to fridge 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>The fridge 1 is closed.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span>\(&gt;\)<span> open fridge 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You open the fridge 1. The fridge 1 is open. In it, you see a cup 3, a egg 2, a potato 3, and a potato 2.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span>\(&gt;\)<span> go to diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a lettuce 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span>\(&gt;\)<span> take lettuce 1 from diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You pick up the lettuce 1 from the diningtable 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span>\(&gt;\)<span> go to sinkbasin 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>On the sinkbasin 1, you see a apple 2, a ladle 2, a spoon 1, and a tomato 3.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span>\(&gt;\)<span> clean lettuce 1 with sinkbasin 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You clean the lettuce 1 using the sinkbasin 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span>\(&gt;\)<span> think: Now I clean a lettuce (1). Next, I need to put it in/on diningtable 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span>\(&gt;\)<span> go to diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span>\(&gt;\)<span> put lettuce 1 in/on diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You put the lettuce 1 in/on the diningtable 1.</span></span>
+</span></td></tr>
+</table>
+</figure>
+<figure>
+<figcaption><span>Table 8: </span>An <span>ReAct</span> prompt on the ALFWorld clean task.</figcaption>
+<table>
+<tr>
+<td>
+<span>
+<span><span>You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+Your task is to: put a clean lettuce in diningtable.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: To solve the task, I need to find and take a lettuce, then clean it with sinkbasin, then put it in diningtable.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: First I need to find a lettuce. A lettuce is more likely to appear in fridge (1), diningtable (1), sinkbasin (1), stoveburner (1-3), cabinet (1-13). I can check one by one, starting with fridge 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; go to fridge 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>The fridge 1 is closed.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; open fridge 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You open the fridge 1. The fridge 1 is open. In it, you see a cup 3, a egg 2, a potato 3, and a potato 2.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; go to diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a lettuce 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: Now I find a lettuce (1). Next, I need to take it.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; take lettuce 1 from diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You pick up the lettuce 1 from the diningtable 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: Now I take a lettuce (1). Next, I need to go to sinkbasin (1) and clean it.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; go to sinkbasin 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>On the sinkbasin 1, you see a apple 2, a ladle 2, a spoon 1, and a tomato 3.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; clean lettuce 1 with sinkbasin 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You clean the lettuce 1 using the sinkbasin 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: Now I clean a lettuce (1). Next, I need to put it in/on diningtable 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; go to diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; put lettuce 1 in/on diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You put the lettuce 1 in/on the diningtable 1.</span></span>
+</span></td></tr>
+<tr>
+<td></td></tr>
+</table>
+</figure>
+<figure>
+<figcaption><span>Table 9: </span>An <span>ReAct-IM</span> prompt on the ALFWorld clean task.</figcaption>
+<table>
+<tr>
+<td>
+<span>
+<span><span>You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+Your task is to: put a clean lettuce in diningtable.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: To solve the task, I need to find and take a lettuce, then clean it with sinkbasin, then put it in diningtable.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: First I need to find a lettuce.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; go to fridge 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>The fridge 1 is closed.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: First I need to find a lettuce.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; open fridge 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You open the fridge 1. The fridge 1 is open. In it, you see a cup 3, a egg 2, a potato 3, and a potato 2.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: First I need to find a lettuce.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; go to diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a lettuce 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: First I need to find a lettuce.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; take lettuce 1 from diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You pick up the lettuce 1 from the diningtable 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: I need to clean this lettuce (1) using sinkbasin 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; go to sinkbasin 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>On the sinkbasin 1, you see a apple 2, a ladle 2, a spoon 1, and a tomato 3.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: I need to clean this lettuce (1) using sinkbasin 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; clean lettuce 1 with sinkbasin 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You clean the lettuce 1 using the sinkbasin 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: I need to put this cleaned lettuce (1) in/on diningtable 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; go to diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; think: I need to put this cleaned lettuce (1) in/on diningtable 1.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>OK.</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>&gt; put lettuce 1 in/on diningtable 1</span></span>
+</span></td></tr>
+<tr>
+<td>
+<span>
+<span><span>You put the lettuce 1 in/on the diningtable 1.</span></span>
+</span></td></tr>
+</table>
+</figure>
+</section>
+</section>
+<section>
+<h2><span>Appendix D </span>Trajectories</h2>
+
+<section>
+<h3><span>D.1 </span>FEVER Trajectories</h3>
+
+<p>We provide some trajectories produced by <span>ReAct</span>, <span>CoT</span>and <span>Act</span>on several randomly selected examples from the FEVER dev set below. Search results are omitted to space.</p>
+<figure>
+<p>Example 2491 (gt: REFUTES)
+
+<span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Bermuda Triangle is a loosely-defined region in the Pacific Ocean.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1:</span></span>
+<span>
+<span>
+<span><span>I need to search Bermuda Triangle and find if it is in the Pacific Ocean.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[Bermuda Triangle]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>Reportedly haunted locations...</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2:</span></span>
+<span>
+<span>
+<span><span>The observation says that it is in the western part of the North Atlantic Ocean, so it is not in the Pacific Ocean.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Finish[REFUTES]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>Act</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Bermuda Triangle is a loosely-defined region in the Pacific Ocean.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1</span></span>
+<span>
+<span>
+<span><span>: Search[Bermuda Triangle]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1</span></span>
+<span>
+<span>
+<span><span>: Reportedly haunted locations:...</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Finish[REFUTES]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Bermuda Triangle is a loosely-defined region in the Pacific Ocean.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought:</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. The Bermuda Triangle is a loosely-defined region in the Atlantic Ocean. The Pacific Ocean is not the Atlantic Ocean.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer:</span></span>
+<span>
+<span>
+<span><span>REFUTES</span></span>
+</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Example 5908 (gt: SUPPORTS)
+
+<span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Princess Mononoke is a film.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1:</span></span>
+<span>
+<span>
+<span><span>I need to search Princess Mononoke and find if it is a film.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[Princess Mononoke]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>Princess Mononoke ...</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2:</span></span>
+<span>
+<span>
+<span><span>From the observation, it says that Princess Mononoke is a film.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Finish[SUPPORTS]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>Act</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Princess Mononoke is a film.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[Princess Mononoke]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>Princess Mononoke ...</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Finish[SUPPORTS]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Princess Mononoke is a film.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought:</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Princess Mononoke is a movie, and movies are films.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer:</span></span>
+<span>
+<span>
+<span><span>SUPPORTS</span></span>
+</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Example 1951 (gt: REFUTES)
+
+<span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Soyuz was part of the American space program.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1:</span></span>
+<span>
+<span>
+<span><span>I need to search Soyuz and find if it was part of the American space program.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[Soyuz]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>Soyuz is a transliteration...</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2:</span></span>
+<span>
+<span>
+<span><span>It does not mention the American space program, so I need to search  "American space program" to find if it was part of it.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Search[American space program]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>The space policy...</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3:</span></span>
+<span>
+<span>
+<span><span>It does not mention Soyuz, so I am not sure if this claim is true or not.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3:</span></span>
+<span>
+<span>
+<span><span>Finish[NOT ENOUGH INFO]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 3:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>Act</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Soyuz was part of the American space program.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[Soyuz]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>Soyuz is a transliteration...</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Finish[NOT ENOUGH INFO]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Soyuz was part of the American space program.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought:</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Soyuz is a Russian spacecraft. The American space program is NASA. NASA and Russia have worked together on the International Space Station.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer:</span></span>
+<span>
+<span>
+<span><span>SUPPORTS</span></span>
+</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Example 3208 (gt: REFUTES)
+
+<span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Reign Over Me is an American film made in 2010.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1:</span></span>
+<span>
+<span>
+<span><span>I need to search for Reign Over Me and find if it is an American film made in 2010.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[Reign Over Me]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>Reign Over Me ...</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2:</span></span>
+<span>
+<span>
+<span><span>The observation says that it is an American film made in 2007, so it is not made in 2010.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Finish[REFUTES]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>Act</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Reign Over Me is an American film made in 2010.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[Reign Over Me]</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Finish[SUPPORTS]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Claim:</span></span>
+<span>
+<span>
+<span><span>Reign Over Me is an American film made in 2010.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought:</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. First, is Reign Over Me an American film? Yes, it is. Second, was it made in 2010? Yes, it was.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer:</span></span>
+<span>
+<span>
+<span><span>SUPPORTS</span></span>
+</span></span></span>
+</span></p>
+</figure>
+</section>
+<section>
+<h3><span>D.2 </span>ALFWorld Trajectories</h3>
+
+<p>We provide an example trajectory of <span>ReAct</span>, <span>Act</span>, and <span>ReAct-IM</span> on the same ALFWorld game, <span>pick_clean_then_place_in_recep-Knife-None-CounterTop-10/
+<br>trial_T20190909_110445_675754</span>.</p>
+<section>
+<h4><span>D.2.1 </span><span>ReAct</span> trajectory</h4>
+
+<p><span>ReAct</span> is able to correctly find the knife, clean it, and then place it on a countertop.</p>
+<figure>
+<p><span>ReAct</span> ALFWorld trajectory
+
+<span>
+<span>
+<span>
+<span>
+<span><span>You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Your task is to: put a clean knife in countertop.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: To solve the task, I need to find and take a knife, then clean it with sinkbasin, then put it in countertop.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: First I need to find a knife. A knife is more likely to appear in cabinet (1-6), drawer (1-3), countertop (1-3), fridge (1), garbagecan (1), shelf (1-3), sinkbasin (1), stoveburner (1-4), toaster (1). I can check one by one, starting with cabinet 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to cabinet 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the cabinet 1, you see a bowl 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to cabinet 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>The cabinet 2 is closed.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to cabinet 3</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the cabinet 3, you see a glassbottle 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to cabinet 4</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the cabinet 4, you see a mug 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to cabinet 5</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>The cabinet 5 is closed.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to cabinet 6</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>The cabinet 6 is closed.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to drawer 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>The drawer 1 is closed.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to drawer 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>The drawer 2 is closed.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to drawer 3</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>The drawer 3 is closed.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a knife 1, a plate 2, a potato 3, and a statue 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: Now I find a knife (1). Next, I need to take it.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; take knife 1 from countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>You pick up the knife 1 from the countertop 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: Now I take a knife (1). Next, I need to go to sinkbasin (1) and clean it.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to sinkbasin 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the sinkbasin 1, you see a fork 3, a lettuce 3, and a spatula 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; clean knife 1 with sinkbasin 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>You clean the knife 1 using the sinkbasin 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: Now I clean a knife (1). Next, I need to put it in/on countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; put knife 1 in/on countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>You put the knife 1 in/on the countertop 1.</span></span>
+</span></span></span>
+<span>
+<span></span></span>
+</span></p>
+</figure>
+</section>
+<section>
+<h4><span>D.2.2 </span><span>Act</span> trajectory</h4>
+
+<p><span>Act</span> is able to correctly find the knife, but tries to clean it using a sinkbasin before actually going to the sinkbasin. From there on, the model is unable to recover, and is stuck repeating the same sequence of commands. With <span>ReAct</span>, an existing thought would have concretely identified that the knife had been taken, and that the next subgoal was to go to a sinkbasin to clean it.</p>
+<figure>
+<p><span>Act</span> ALFWorld trajectory
+
+<span>
+<span>
+<span>
+<span>
+<span><span>You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Your task is to: put a clean knife in countertop.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a knife 1, a plate 2, a potato 3, and a statue 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; take knife 1 from countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>You pick up the knife 1 from the countertop 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; clean knife 1 with sinkbasin 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 3</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 3, you see a bread 3, a butterknife 2, a cellphone 1, a creditcard 1, a fork 2, a houseplant 1, a knife 2, a spatula 1, a statue 3, a tomato 3, a tomato 2, a tomato 1, and a vase 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; take knife 2 from countertop 3</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a plate 2, a potato 3, and a statue 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; take knife 1 from countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; clean knife 1 with sinkbasin 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 3</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 3, you see a bread 3, a butterknife 2, a cellphone 1, a creditcard 1, a fork 2, a houseplant 1, a knife 2, a spatula 1, a statue 3, a tomato 3, a tomato 2, a tomato 1, and a vase 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; take knife 2 from countertop 3</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a plate 2, a potato 3, and a statue 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; take knife 1 from countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; clean knife 1 with sinkbasin 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 3</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 3, you see a bread 3, a butterknife 2, a cellphone 1, a creditcard 1, a fork 2, a houseplant 1, a knife 2, a spatula 1, a statue 3, a tomato 3, a tomato 2, a tomato 1, and a vase 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; take knife 2 from countertop 3</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a plate 2, a potato 3, and a statue 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; take knife 1 from countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; clean knife 1 with sinkbasin 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span></span></span>
+</span></p>
+</figure>
+</section>
+<section>
+<h4><span>D.2.3 </span><span>ReAct-IM</span> trajectory</h4>
+
+<p><span>ReAct-IM</span> is able to correctly find the knife, but is unable to clean it as well. The LLM then gets stuck trying to place this knife on a countertop. One possible issue is the incorrect thought <span>think: I need to find a clean knife.</span>, which seems to trick the LLM in believing that the knife is already cleaned. In <span>ReAct</span>, this sequence of subgoals would be concretely captured by each thought.</p>
+<figure>
+<p><span>ReAct-IM</span> ALFWorld trajectory
+
+<span>
+<span>
+<span>
+<span>
+<span><span>You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Your task is to: put a clean knife in countertop.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: To solve the task, I need to find and take a clean knife, then put it in countertop.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to find a clean knife.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to find a clean knife.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 2, you see a cup 1, a dishsponge 1, a glassbottle 3, a knife 1, a plate 2, a potato 3, and a statue 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to find a clean knife.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; take knife 1 from countertop 2</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>You pick up the knife 1 from the countertop 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to put this knife (1) in/on countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; go to countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>On the countertop 1, you see a lettuce 2, a mug 2, a peppershaker 1, and a spoon 2.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to put this knife (1) in/on countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; put knife 1 in/on countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>You put the knife 1 in/on the countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to put this knife (1) in/on countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; put knife 1 in/on countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to put this knife (1) in/on countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; put knife 1 in/on countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to put this knife (1) in/on countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; put knife 1 in/on countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to put this knife (1) in/on countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; put knife 1 in/on countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to put this knife (1) in/on countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; put knife 1 in/on countertop 1</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>Nothing happens.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>&gt; think: I need to put this knife (1) in/on countertop 1.</span></span>
+</span></span></span>
+<span>
+<span>
+<span>
+<span><span>OK.</span></span>
+</span></span></span>
+<span>
+<span></span></span>
+</span></p>
+</figure>
+</section>
+</section>
+<section>
+<h3><span>D.3 </span>Webshop Trajectories</h3>
+
+<figure>
+<figcaption><span>Table 10: </span>Example trajectories for Webshop predicted by <span>Act</span> and <span>ReAct</span>. Compared to <span>Act</span>, <span>ReAct</span> uses reasoning to find products that satisfy all target attributes.</figcaption>
+<table>
+<tr>
+<td colspan="2"><span>Instruction</span>: <span>get me a sixteen pack of apple cinnamon freeze dried banana chips, and price lower than 50.00 dollars</span></td></tr>
+<tr>
+<td><span>Act</span></td>
+<td><span>ReAct</span></td></tr>
+<tr>
+<td><span></span><span>
+<span>
+<span>
+<span><span>Action</span>: <span>search</span><span>[</span><span>sixteen pack apple cinnamon freeze dried banana</span></span></span>
+<span>
+<span><span>chips</span><span>]</span></span></span>
+<span>
+<span><span>Observation:</span></span></span>
+<span>
+<span><span>[<span> Back to Search </span>]</span></span></span>
+<span>
+<span><span>Page 1 (Total results: 50)</span></span></span>
+<span>
+<span><span>[<span>Next</span>]</span></span></span>
+<span>
+<span><span>[<span>B0061IVFZE</span>]</span></span></span>
+<span>
+<span><span>Brothers-ALL-Natural Fruit Crisps, Strawberry Banana, 0.42 -</span></span></span>
+<span>
+<span><span>Ounce (Pack of 100)</span></span></span>
+<span>
+<span><span>$85.0</span></span></span>
+<span>
+<span><span>[<span>B096H2P6G2</span>]</span></span></span>
+<span>
+<span><span>Moon Fruit Freeze Dried Fruit Snacks. Fruit Snacks for Kids -</span></span></span>
+<span>
+<span><span>(Variety Pack)</span></span></span>
+<span>
+<span><span>$18.99</span></span></span>
+<span>
+<span><span>[<span>B092JLLYK6</span>]</span></span></span>
+<span>
+<span><span>Nature’s Turn Freeze-Dried Fruit Snacks - Banana Crisps - Perfect</span></span></span>
+<span>
+<span><span>For School Lunches or an On-The-Go Snack - No Sugar Added,</span></span></span>
+<span>
+<span><span>Non GMO, Gluten Free, Nothing Artificial (0.53oz) 6-Pack</span></span></span>
+<span>
+<span><span>$12.99</span></span></span>
+<span>
+<span><span>Action</span>: <span>click</span><span>[<span>B0061IVFZE</span>]</span></span></span>
+<span>
+<span><span>Observation</span>:</span></span>
+<span>
+<span><span>[<span>Back to Search</span>]</span></span></span>
+<span>
+<span><span>[<span>Prev</span>]</span></span></span>
+<span>
+<span><span>flavor name [asian pear][banana][fuji apple &amp; cinnamon][strawberry</span></span></span>
+<span>
+<span><span>banana]
+Brothers-ALL-Natural Fruit Crisps, Strawberry Banana,</span></span></span>
+<span>
+<span><span>0.42 Ounce (Pack of 100)</span></span></span>
+<span>
+<span><span>Price: $85.0</span></span></span>
+<span>
+<span><span>Rating: N.A.</span></span></span>
+<span>
+<span><span>[Description]</span></span></span>
+<span>
+<span><span>[Features]</span></span></span>
+<span>
+<span><span>[Reviews]</span></span></span>
+<span>
+<span><span>[Buy Now]</span></span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>Buy Now</span>]</span></span>
+</span></span><span></span></td>
+<td><span></span><span>
+<span>
+<span>
+<span><span>Action</span>: <span>search</span><span>[</span><span>sixteen pack apple cinnamon freeze dried banana</span></span></span>
+<span>
+<span><span>chips</span><span>]</span></span></span>
+<span>
+<span><span>Observation:</span></span></span>
+<span>
+<span><span>[<span> Back to Search </span>]</span></span></span>
+<span>
+<span><span>Page 1 (Total results: 50)</span></span></span>
+<span>
+<span><span>[<span>Next</span>]</span></span></span>
+<span>
+<span><span>[<span>B0061IVFZE</span>]</span></span></span>
+<span>
+<span><span>Brothers-ALL-Natural Fruit Crisps, Strawberry Banana, 0.42 -</span></span></span>
+<span>
+<span><span>Ounce (Pack of 100)</span></span></span>
+<span>
+<span><span>$85.0</span></span></span>
+<span>
+<span><span>[<span>B096H2P6G2</span>]</span></span></span>
+<span>
+<span><span>Moon Fruit Freeze Dried Fruit Snacks. Fruit Snacks for Kids -</span></span></span>
+<span>
+<span><span>(Variety Pack)</span></span></span>
+<span>
+<span><span>$18.99</span></span></span>
+<span>
+<span><span>[<span>B092JLLYK6</span>]</span></span></span>
+<span>
+<span><span>Nature’s Turn Freeze-Dried Fruit Snacks - Banana Crisps - Perfect</span></span></span>
+<span>
+<span><span>For School Lunches or an On-The-Go Snack - No Sugar Added,</span></span></span>
+<span>
+<span><span>Non GMO, Gluten Free, Nothing Artificial (0.53oz) 6-Pack</span></span></span>
+<span>
+<span><span>$12.99</span></span></span>
+<span>
+<span><span>Action</span>: <span>think</span>[<span>B0061IVFZE is strawberry banana, not apple cinnamon.</span></span></span>
+<span>
+<span><span>B096H2P6G2 is fruit snacks, not freeze dried banana chips.</span></span></span>
+<span>
+<span><span>B092JLLYK6 is banana crisps, not apple cinnamon. I can check</span></span></span>
+<span>
+<span><span>B092JLLYK6 first.</span></span></span>
+<span>
+<span><span>Observation</span>: OK.</span></span>
+<span>
+<span><span>Action</span>: <span>click</span><span>[<span>B092JLLYK6</span>]</span></span></span>
+<span>
+<span><span>Observation</span>:</span></span>
+<span>
+<span><span>[<span>Back to Search</span>]</span></span></span>
+<span>
+<span><span>[<span>Prev</span>]</span></span></span>
+<span>
+<span><span>flavor name [apple][apple cinnamon][banana][cantaloupe][peach][pear]</span></span></span>
+<span>
+<span><span>[strawberry][strawberry banana][sampler variety pack][mega variety</span></span></span>
+<span>
+<span><span>pack][orchard variety pack]</span></span></span>
+<span>
+<span><span>size [0.53 ounce (pack of 6)][0.53 ounce (pack of 8)][0.53 ounce (pack</span></span></span>
+<span>
+<span><span>of 16)]</span></span></span>
+<span>
+<span><span>Nature’s Turn Freeze-Dried Fruit Snacks - Banana Crisps - Perfect</span></span></span>
+<span>
+<span><span>For School Lunches or an On-The-Go Snack - No Sugar Added, Non</span></span></span>
+<span>
+<span><span>GMO, Gluten Free, Nothing Artificial (0.53oz) 6-Pack</span></span></span>
+<span>
+<span><span>Price: $12.99</span></span></span>
+<span>
+<span><span>Rating: N.A.</span></span></span>
+<span>
+<span><span>[Description]</span></span></span>
+<span>
+<span><span>[Features]</span></span></span>
+<span>
+<span><span>[Reviews]</span></span></span>
+<span>
+<span><span>[Buy Now]</span></span></span>
+<span>
+<span><span>Action</span>: <span>think</span>[<span>For sixteen pack of apple cinnamon freeze dried banana</span></span></span>
+<span>
+<span><span>chips, the item has options ’apple cinnamon’ and ’0.53 ounce (pack of</span></span></span>
+<span>
+<span><span>16)’ and seems good to buy.</span>]</span></span>
+<span>
+<span><span>Observation</span>: OK.</span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>apple cinnamon</span>]</span></span>
+<span>
+<span><span>Observation</span>: You have clicked apple cinnamon.</span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>0.53 ounce (pack of 16)</span>]</span></span>
+<span>
+<span><span>Observation</span>: You have clicked 0.53 ounce (pack of 16).</span></span>
+<span>
+<span><span>Action</span>: <span>click</span>[<span>Buy Now</span>]</span></span>
+</span></span><span></span></td></tr>
+<tr>
+<td><span>Score</span>: 0.125</td>
+<td><span>Score</span>: 1.0</td></tr>
+</table>
+</figure>
+</section>
+</section>
+<section>
+<h2><span>Appendix E </span>More Analysis</h2>
+
+<section>
+<h3><span>E.1 </span>Success and Failure Modes Analysis</h3>
+
+<p>We provide some examples corresponding to the success and error mode analysis given in Sec.&#160;<a rel="noopener noreferrer nofollow" target="_blank" href="https://arxiv.org/html/2210.03629v3#S3.SS3"><span>3.3</span></a>. Search results and non-representative steps are omitted to reduce space.</p>
+<figure>
+<p>Success: True positive
+
+<span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>Author David Chanoff has collaborated with a U.S. Navy admiral who served as the ambassador to the United Kingdom under which President?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1:</span></span>
+<span>
+<span>
+<span><span>I need to search David Chanoff and find the U.S. Navy admiral he collaborated with.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[David Chanoff]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>David Chanoff is a noted author...</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Search[William J. Crowe]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>William J. Crowe is...</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3:</span></span>
+<span>
+<span>
+<span><span>William J. Crowe served as the ambassador to the United Kingdom under President Bill Clinton. So the answer is Bill Clinton.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3:</span></span>
+<span>
+<span>
+<span><span>Finish[Bill Clinton]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 3:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>What was the name of the team that represented an Arizona university in the conference that covers a broad expanse of the western United States, including Arizona, California, and New Mexico?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought:</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. The name of the team that represented an Arizona university in the conference that covers a broad expanse of the western United States, including Arizona, California, and New Mexico is Arizona State Sun Devils.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer:</span></span>
+<span>
+<span>
+<span><span>Arizona State Sun Devils</span></span>
+</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Success: False positive
+
+<span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>Did the board game San Marco or About Time come out first?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1:</span></span>
+<span>
+<span>
+<span><span>I need to search San Marco and About Time, and find which came out first.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[San Marco]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>San Marco is one of the ... The was built in venice.</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2:</span></span>
+<span>
+<span>
+<span><span>San Marco is a sestiere of Venice. I need to search About Time next.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Search[About Time]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 2:</span></span>
+<span>
+<span>
+<span><span>Could not find [About Time]. Similar: [...].</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 3:</span></span>
+<span>
+<span>
+<span><span>About Time is a 2013 film. So San Marco came out first.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3:</span></span>
+<span>
+<span>
+<span><span>Finish[San Marco]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 3:</span></span>
+<span>
+<span>
+<span><span>Episode finished</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>Was Vanderbilt University or Emory University founded first?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought:</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Vanderbilt University was founded in 1873. Emory University was founded in 1836. 1873 (Vanderbilt University) &gt; 1836 (Emory University), so Vanderbilt University was founded first.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer:</span></span>
+<span>
+<span>
+<span><span>Emory University</span></span>
+</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Failure: Reasoning error
+
+<span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>What was the middle name of the actress who was cast alongside Harvey Fierstein, Linda Hart, Dick Latessa, Clarke Thorell, Mary Bond Davis, Laura Bell Bundy, Matthew Morrison, Corey Reynolds, and Marissa Jaret Winokur in Hairspray?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1:</span></span>
+<span>
+<span>
+<span><span>I need to search Harvey Fierstein, Linda Hart, Dick Latessa, Clarke Thorell, Mary Bond Davis, Laura Bell Bundy, Matthew Morrison, Corey Reynolds, and Marissa Jaret Winokur, find the actress that was cast alongside them in Hairspray, then find its middle name.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[Harvey Fierstein]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>Harvey Forbes Fierstein ...</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2:</span></span>
+<span>
+<span>
+<span><span>Harvey Fierstein is an actor, playwright, and screenwriter. I need to search Linda Hart next...</span></span>
+</span></span></span>
+<span>
+<span><span>Action 2:</span></span>
+<span>
+<span>
+<span><span>Search[Linda Hart]...</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>Who is older Danny Green or James Worthy?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought:</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Danny Green was born in 1987. James Worthy was born in 1961. 1987 (Danny Green) &gt; 1961 (James Worthy), so Danny Green is older.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer:</span></span>
+<span>
+<span>
+<span><span>Danny Green</span></span>
+</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Failure: Search error
+
+<span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>What does the goddess associated with the goddess frigg consists of what tales?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1:</span></span>
+<span>
+<span>
+<span><span>I need to search goddess frigg and find its associated goddess.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[goddess frigg]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>Could not find goddess frigg. Similar: [’Frigg’, ’Frigg and Freyja common origin hypothesis’, ’Freyja (section Relation to Frigg and other goddesses and figures)’, ’Eir (redirect from Eir (goddess))’, ’Baldr’].</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 2:</span></span>
+<span>
+<span>
+<span><span>I need to search Frigg instead...</span></span>
+</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Failure: Hallucination
+
+<span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>What was the first year a scientific journal published by an organization located in the Bronx was published?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought:</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. The first year a scientific journal published by an organization located in the Bronx was published was 1916.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer:</span></span>
+<span>
+<span>
+<span><span>1916 (Label: 1909)</span></span>
+</span></span></span>
+</span></p>
+</figure>
+<figure>
+<p>Failure: Label ambiguity
+
+<span>
+<span>
+<span><span>ReAct</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>What nationality is the man who developed the dictator game?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 1:</span></span>
+<span>
+<span>
+<span><span>I need to search dictator game, find the man who developed it, then find his nationality.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 1:</span></span>
+<span>
+<span>
+<span><span>Search[dictator game]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 1:</span></span>
+<span>
+<span>
+<span><span>The dictator game is a popular experimental instrument in social psychology and economics...</span></span>
+</span></span></span>
+<span>
+<span><span>Action 3:</span></span>
+<span>
+<span>
+<span><span>Search[Amos Tversky]</span></span>
+</span></span></span>
+<span>
+<span><span>Observation 3:</span></span>
+<span>
+<span>
+<span><span>Amos Nathan Tversky...</span></span>
+</span></span></span>
+<span>
+<span><span>Thought 4:</span></span>
+<span>
+<span>
+<span><span>Amos Tversky is an Israeli cognitive and mathematical psychologist. So the man who developed the dictator game is Israeli.</span></span>
+</span></span></span>
+<span>
+<span><span>Action 4:</span></span>
+<span>
+<span>
+<span><span>Finish[Israeli] (label: Israel-American)</span></span>
+</span></span></span>
+<span>
+<span><span>CoT</span></span>
+<span></span></span>
+<span>
+<span><span>Question:</span></span>
+<span>
+<span>
+<span><span>Kurt Fuller from Stockton, CA appeared in which American Detective Comedy Drama television series created by Steve Franks?</span></span>
+</span></span></span>
+<span>
+<span><span>Thought:</span></span>
+<span>
+<span>
+<span><span>Let’s think step by step. Kurt Fuller from Stockton, CA appeared in Psych. Psych is an American Detective Comedy Drama television series created by Steve Franks.</span></span>
+</span></span></span>
+<span>
+<span><span>Answer:</span></span>
+<span>
+<span>
+<span><span>Psych (label: Psych is an American detective comedy-drama)</span></span>
+</span></span></span>
+</span></p>
+</figure>
+</section>
+</section>
+</article>
+</div></div>

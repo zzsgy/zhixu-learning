@@ -1,0 +1,32 @@
+34.3. GENERAL PROBLEM-SOLVING TECHNIQUES                                                       2769
+
+   For example, let’s begin with the binary string 100011101:
+
+                        1     0     0     0      1     1     1      0     1
+     We may begin the process of encoding this into Manchester format by sketching the rising- and
+falling-edges we know we will need for each bit:
+
+
+
+
+                        1     0     0     0      1     1     1      0     1
+    Next, we can try connecting the tops and bottoms of these pulse edges to form a complete
+waveform. Soon, however, we will find that this is only possible where opposite bit states are
+adjacent to each other. Where identical bits follow in sequence, we are faced with sequential rising
+edges or sequential falling edges, which we cannot simply bridge at the tops or bottoms to make a
+full pulse:
+
+
+
+
+                        1     0     0     0      1     1     1      0     1
+    This observation leads to the realization of why we need reversals in a Manchester waveform.
+The only way to connect repeating bits’ edges together is if the waveform goes through another
+rising or falling edge in order to be properly set up for the next edge we need to represent a bit:
+
+                Reversals needed to "set up" for next real bit transitions
+
+
+
+
+                         1     0     0     0      1     1       1   0      1

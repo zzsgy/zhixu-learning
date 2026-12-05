@@ -1,0 +1,52 @@
+1568                             CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+   A popular design of non-contact pyrometer manufactured for years by Honeywell was the
+Radiamatic 23 , using ten thermocouple junction pairs arrayed in a circle. All the “hot” junctions
+were placed at the center of this circle where the focal point of the concentrated light fell, while all
+the “cold” junctions were situated around the circumference of the circle away from the heat of the
+focal point. A table of values showing the approximate relationship between target temperature and
+millivolt output for one model of Radiamatic sensing unit reveals the fourth-power function:
+
+                            Target temperature (K)                Millivolt output
+                                    4144 K                            34.8 mV
+                                    3866 K                            26.6 mV
+                                    3589 K                            19.7 mV
+                                    3311 K                            14.0 mV
+                                    3033 K                             9.9 mV
+                                    2755 K                             6.6 mV
+                                    2478 K                             4.2 mV
+                                    2200 K                             2.5 mV
+                                    1922 K                             1.4 mV
+                                    1644 K                             0.7 mV
+
+    We may test the basic24 validity of the Stefan-Boltzmann law by finding the ratio of temperatures
+for any two temperature values in this table, raising that ratio to the fourth power, and seeing if
+the millivolt output signals for those same two temperatures match the new ratio. The operating
+theory here is that increases in target temperature will produce fourth-power increases in sensor
+temperature rise, since the sensor’s temperature rise should be a direct function of radiation power
+impinging on it.
+    For example, if we were to take 4144 K and 3033 K as our two test temperatures, we find that
+the ratio of these two temperature values is 1.3663. Raising this ratio to the fourth power gives us
+3.485 for a predicted ratio of millivolt values. Multiplying the 3033 K millivoltage value of 9.9 mV
+by 3.485 gives us 34.5 mV, which is quite close to the value of 34.8 mV advertised by Honeywell:
+                                               4144 K
+                                                      = 1.3663
+                                               3033 K
+                                                4
+                                          4144 K
+                                                    = 1.36634 = 3.485
+                                          3033 K
+
+                                          (3.485)(9.9 mV) ≈ 34.8 mV
+   If accuracy is not terribly important, and if the range of measured temperatures for the process
+is modest, we may take the millivoltage output of such a sensor and interpret it linearly. When
+  23 Later versions of the Radiamatic (dubbed the Radiamatic II ) were more than just a bare thermopile and optical
+
+concentrator, containing electronic circuitry to output a linearized 4-20 mA signal representing target temperature.
+  24 Comparing temperature ratios versus thermopile millivoltage ratios assumes linear thermocouple behavior, which
+
+we know is not exactly true. Even if the thermopile focal point temperatures precisely followed the ratios predicted
+by the Stefan-Boltzmann law, we would still expect some inconsistencies due to the non-linearities of thermocouple
+voltages. There will also be variations from predicted values due to shifts in radiated light frequencies, changes in
+emissivity factor, thermal losses within the sensing head, and other factors that refuse to remain constant over wide
+ranges of received radiation intensity. The lesson here is to not expect perfect agreement with theory!

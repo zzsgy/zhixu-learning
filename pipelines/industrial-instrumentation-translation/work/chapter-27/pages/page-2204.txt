@@ -1,0 +1,57 @@
+27.11. SPLIT-RANGING                                                                               2177
+
+    As an example of a split-ranged system with opposite valve failure modes, consider the following
+temperature control system supplying either hot water or chilled water to a “jacket” surrounding a
+chemical reactor vessel. The purpose of this system is to either add or remove heat from the reactor
+as needed to control the temperature of its contents. Chemical piping in and out of the reactor vessel
+has been omitted from this P&ID for simplicity, so we can focus just on the reactor’s temperature
+control system:
+
+                             Output "b"
+                             0% = 4 mA
+                             100% = 20 mA
+
+                                         TIC                 TT
+                                         37                  37
+                             Output "a"
+                             0% = 4 mA
+                             100% = 20 mA
+
+
+
+
+                           TV-37a                                      TV-37b
+                                                     Reactor
+                                    P                                           P
+
+
+                                  FC                                          FO
+                            4 mA = fully closed                       4 mA = fully open
+                           12 mA = fullly closed                      12 mA = fullly closed
+                           20 mA = fully open                         20 mA = fully closed
+
+
+
+                          4 mA          20 mA                        4 mA           20 mA
+
+
+
+
+                  From hot                           Return to                   From cold
+                 water supply                      heating/cooling              water supply
+                                                     systems
+
+    Here, the controller has been configured for dual-output operation, where the output value drives
+two identical 4-20 mA signals to the control valve positioners, which directly input the current signals
+from the controller without the need for I/P transducers in between. The hot water valve (TV-37a)
+is fail-closed (FC) while the cold water valve (TV-37b) is fail-open (FO). Half-range positioner
+calibrations provide the exclusive sequencing necessary to ensure the two valves are never open
+simultaneously – TV-37b operates on the lower half of the 4-20 mA signal range (4-12 mA), while
+TV-37a operates on the upper half (12-20 mA).
+    Consider the effects from the controller (TIC-37) losing power. Both 4-20 mA signals will go
+dead, driving both valves to their fail-safe modes: hot water valve TV-37a will fully close, while
+cold water valve TV-37b will fully open. Now consider the effects of air pressure loss to both valves.
+With no air pressure to operate, the actuators will likewise spring-return to their fail-safe modes:
+once again hot water valve TV-37a will fully close, while cold water valve TV-37b will fully open.
+In both failure events, the two control valves assume consistent states, ensuring maximum cooling
+to the reactor in the event of an output signal or instrument air failure.

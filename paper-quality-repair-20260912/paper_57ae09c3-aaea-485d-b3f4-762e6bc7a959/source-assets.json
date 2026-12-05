@@ -1,0 +1,701 @@
+{
+  "formulas": [
+    {
+      "value": "\\(D\\)",
+      "context": "specifically, we assume the extractive QA setting, in which the answer is restricted to a span appearing in one or more passages in the corpus.\nAssume that our collection contains \\(D\\) documents, \\(d_{1},d_{2},\\cdots,d_{D}\\).\nWe first split each of the documents into text passages of equal lengths as the basic retrieval units<sup>3</sup><sup>3</sup>\n            "
+    },
+    {
+      "value": "\\(d_{1},d_{2},\\cdots,d_{D}\\)",
+      "context": "assume the extractive QA setting, in which the answer is restricted to a span appearing in one or more passages in the corpus.\nAssume that our collection contains \\(D\\) documents, \\(d_{1},d_{2},\\cdots,d_{D}\\).\nWe first split each of the documents into text passages of equal lengths as the basic retrieval units<sup>3</sup><sup>3</sup>\n            3\n            \n            \n            "
+    },
+    {
+      "value": "\\(M\\)",
+      "context": "inal QA accuracy, as observed by&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib42\">Wang et&#160;al. (2019)</a>.\nand get \\(M\\) total passages in our corpus \\(\\mathcal{C}=\\{p_{1},p_{2},\\ldots,p_{M}\\}\\), where\neach passage \\(p_{i}\\) can be viewed as a sequence of tokens \\(w^{(i)}_{1},w^{(i)}_{2},\\cdots,w^{("
+    },
+    {
+      "value": "\\(\\mathcal{C}=\\{p_{1},p_{2},\\ldots,p_{M}\\}\\)",
+      "context": "60;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib42\">Wang et&#160;al. (2019)</a>.\nand get \\(M\\) total passages in our corpus \\(\\mathcal{C}=\\{p_{1},p_{2},\\ldots,p_{M}\\}\\), where\neach passage \\(p_{i}\\) can be viewed as a sequence of tokens \\(w^{(i)}_{1},w^{(i)}_{2},\\cdots,w^{(i)}_{|p_{i}|}\\).\nGiven a question \\(q\\), the task is to find a span \\(w^{("
+    },
+    {
+      "value": "\\(p_{i}\\)",
+      "context": "tps://arxiv.org/html/2004.04906#bib.bib42\">Wang et&#160;al. (2019)</a>.\nand get \\(M\\) total passages in our corpus \\(\\mathcal{C}=\\{p_{1},p_{2},\\ldots,p_{M}\\}\\), where\neach passage \\(p_{i}\\) can be viewed as a sequence of tokens \\(w^{(i)}_{1},w^{(i)}_{2},\\cdots,w^{(i)}_{|p_{i}|}\\).\nGiven a question \\(q\\), the task is to find a span \\(w^{(i)}_{s},w^{(i)}_{s+1},\\cdots,w"
+    },
+    {
+      "value": "\\(w^{(i)}_{1},w^{(i)}_{2},\\cdots,w^{(i)}_{|p_{i}|}\\)",
+      "context": "et&#160;al. (2019)</a>.\nand get \\(M\\) total passages in our corpus \\(\\mathcal{C}=\\{p_{1},p_{2},\\ldots,p_{M}\\}\\), where\neach passage \\(p_{i}\\) can be viewed as a sequence of tokens \\(w^{(i)}_{1},w^{(i)}_{2},\\cdots,w^{(i)}_{|p_{i}|}\\).\nGiven a question \\(q\\), the task is to find a span \\(w^{(i)}_{s},w^{(i)}_{s+1},\\cdots,w^{(i)}_{e}\\)\nfrom one of the passages \\(p_{i}\\) that can answer the question.\nNotice that t"
+    },
+    {
+      "value": "\\(q\\)",
+      "context": "athcal{C}=\\{p_{1},p_{2},\\ldots,p_{M}\\}\\), where\neach passage \\(p_{i}\\) can be viewed as a sequence of tokens \\(w^{(i)}_{1},w^{(i)}_{2},\\cdots,w^{(i)}_{|p_{i}|}\\).\nGiven a question \\(q\\), the task is to find a span \\(w^{(i)}_{s},w^{(i)}_{s+1},\\cdots,w^{(i)}_{e}\\)\nfrom one of the passages \\(p_{i}\\) that can answer the question.\nNotice that to cover a wide variety o"
+    },
+    {
+      "value": "\\(w^{(i)}_{s},w^{(i)}_{s+1},\\cdots,w^{(i)}_{e}\\)",
+      "context": "M}\\}\\), where\neach passage \\(p_{i}\\) can be viewed as a sequence of tokens \\(w^{(i)}_{1},w^{(i)}_{2},\\cdots,w^{(i)}_{|p_{i}|}\\).\nGiven a question \\(q\\), the task is to find a span \\(w^{(i)}_{s},w^{(i)}_{s+1},\\cdots,w^{(i)}_{e}\\)\nfrom one of the passages \\(p_{i}\\) that can answer the question.\nNotice that to cover a wide variety of domains, the corpus size can easily range from millions of documents (e.g.,"
+    },
+    {
+      "value": "\\(p_{i}\\)",
+      "context": " \\(w^{(i)}_{1},w^{(i)}_{2},\\cdots,w^{(i)}_{|p_{i}|}\\).\nGiven a question \\(q\\), the task is to find a span \\(w^{(i)}_{s},w^{(i)}_{s+1},\\cdots,w^{(i)}_{e}\\)\nfrom one of the passages \\(p_{i}\\) that can answer the question.\nNotice that to cover a wide variety of domains, the corpus size can easily range from millions of documents (e.g., Wikipedia) to billions (e.g., the "
+    },
+    {
+      "value": "\\(R:(q,\\mathcal{C})\\rightarrow\\mathcal{C_{F}}\\)",
+      "context": "ps://arxiv.org/html/2004.04906#bib.bib36\">Roberts et&#160;al. (2020)</a>, which <em>retrieves</em> and <em>generates</em> the answers, respectively.\nFormally speaking, a retriever \\(R:(q,\\mathcal{C})\\rightarrow\\mathcal{C_{F}}\\) is a function that takes as input a question \\(q\\) and a corpus \\(\\mathcal{C}\\) and returns\na much smaller <em>filter set</em> of texts \\(\\mathcal{C_{F}}\\subset\\mathcal{C}\\), wher"
+    },
+    {
+      "value": "\\(q\\)",
+      "context": "</em> and <em>generates</em> the answers, respectively.\nFormally speaking, a retriever \\(R:(q,\\mathcal{C})\\rightarrow\\mathcal{C_{F}}\\) is a function that takes as input a question \\(q\\) and a corpus \\(\\mathcal{C}\\) and returns\na much smaller <em>filter set</em> of texts \\(\\mathcal{C_{F}}\\subset\\mathcal{C}\\), where \\(|\\mathcal{C_{F}}|=k\\ll|\\mathcal{C}|\\). For a fi"
+    },
+    {
+      "value": "\\(\\mathcal{C}\\)",
+      "context": "ates</em> the answers, respectively.\nFormally speaking, a retriever \\(R:(q,\\mathcal{C})\\rightarrow\\mathcal{C_{F}}\\) is a function that takes as input a question \\(q\\) and a corpus \\(\\mathcal{C}\\) and returns\na much smaller <em>filter set</em> of texts \\(\\mathcal{C_{F}}\\subset\\mathcal{C}\\), where \\(|\\mathcal{C_{F}}|=k\\ll|\\mathcal{C}|\\). For a fixed \\(k\\), a <em>retriever</e"
+    },
+    {
+      "value": "\\(\\mathcal{C_{F}}\\subset\\mathcal{C}\\)",
+      "context": "(q,\\mathcal{C})\\rightarrow\\mathcal{C_{F}}\\) is a function that takes as input a question \\(q\\) and a corpus \\(\\mathcal{C}\\) and returns\na much smaller <em>filter set</em> of texts \\(\\mathcal{C_{F}}\\subset\\mathcal{C}\\), where \\(|\\mathcal{C_{F}}|=k\\ll|\\mathcal{C}|\\). For a fixed \\(k\\), a <em>retriever</em> can be evaluated in isolation on <em>top-k retrieval accuracy</em>, which is the fraction o"
+    },
+    {
+      "value": "\\(|\\mathcal{C_{F}}|=k\\ll|\\mathcal{C}|\\)",
+      "context": "s a function that takes as input a question \\(q\\) and a corpus \\(\\mathcal{C}\\) and returns\na much smaller <em>filter set</em> of texts \\(\\mathcal{C_{F}}\\subset\\mathcal{C}\\), where \\(|\\mathcal{C_{F}}|=k\\ll|\\mathcal{C}|\\). For a fixed \\(k\\), a <em>retriever</em> can be evaluated in isolation on <em>top-k retrieval accuracy</em>, which is the fraction of questions for which \\(\\mathcal{C_{F}}\\) conta"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": " a corpus \\(\\mathcal{C}\\) and returns\na much smaller <em>filter set</em> of texts \\(\\mathcal{C_{F}}\\subset\\mathcal{C}\\), where \\(|\\mathcal{C_{F}}|=k\\ll|\\mathcal{C}|\\). For a fixed \\(k\\), a <em>retriever</em> can be evaluated in isolation on <em>top-k retrieval accuracy</em>, which is the fraction of questions for which \\(\\mathcal{C_{F}}\\) contains a span that ans"
+    },
+    {
+      "value": "\\(\\mathcal{C_{F}}\\)",
+      "context": "{F}}|=k\\ll|\\mathcal{C}|\\). For a fixed \\(k\\), a <em>retriever</em> can be evaluated in isolation on <em>top-k retrieval accuracy</em>, which is the fraction of questions for which \\(\\mathcal{C_{F}}\\) contains a span that answers the question.</p>\n</section>\n<section>\n<h2>3 Dense Passage Retriever (DPR)</h2>\n\n<p>We focus our research in this work on improving the <em>retrieval<"
+    },
+    {
+      "value": "\\(M\\)",
+      "context": "n>\n<section>\n<h2>3 Dense Passage Retriever (DPR)</h2>\n\n<p>We focus our research in this work on improving the <em>retrieval</em> component in open-domain QA.\nGiven a collection of \\(M\\) text passages, the goal of our dense passage retriever (DPR) is to index all the passages in a low-dimensional and continuous space,\nsuch that it can retrieve efficiently the top "
+    },
+    {
+      "value": "\\(k\\)",
+      "context": " text passages, the goal of our dense passage retriever (DPR) is to index all the passages in a low-dimensional and continuous space,\nsuch that it can retrieve efficiently the top \\(k\\) passages relevant to the input question for the reader at run-time.\nNote that \\(M\\) can be very large\n(e.g., 21 million passages in our experiments, described in Section&#160;<a r"
+    },
+    {
+      "value": "\\(M\\)",
+      "context": "ssages in a low-dimensional and continuous space,\nsuch that it can retrieve efficiently the top \\(k\\) passages relevant to the input question for the reader at run-time.\nNote that \\(M\\) can be very large\n(e.g., 21 million passages in our experiments, described in Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004."
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "1 million passages in our experiments, described in Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S4.SS1\">4.1</a>)\nand \\(k\\) is usually small, such as \\(20\\)–\\(100\\).</p>\n<section>\n<h3>3.1 Overview</h3>\n\n\n<p>Our dense passage retriever (DPR) uses a dense encoder \\(E_{P}(\\cdot)\\) which maps any text pass"
+    },
+    {
+      "value": "\\(20\\)",
+      "context": "ments, described in Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S4.SS1\">4.1</a>)\nand \\(k\\) is usually small, such as \\(20\\)–\\(100\\).</p>\n<section>\n<h3>3.1 Overview</h3>\n\n\n<p>Our dense passage retriever (DPR) uses a dense encoder \\(E_{P}(\\cdot)\\) which maps any text passage to a \\(d\\)-dimensional real-v"
+    },
+    {
+      "value": "\\(100\\)",
+      "context": "described in Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S4.SS1\">4.1</a>)\nand \\(k\\) is usually small, such as \\(20\\)–\\(100\\).</p>\n<section>\n<h3>3.1 Overview</h3>\n\n\n<p>Our dense passage retriever (DPR) uses a dense encoder \\(E_{P}(\\cdot)\\) which maps any text passage to a \\(d\\)-dimensional real-valued ve"
+    },
+    {
+      "value": "\\(E_{P}(\\cdot)\\)",
+      "context": "tml/2004.04906#S4.SS1\">4.1</a>)\nand \\(k\\) is usually small, such as \\(20\\)–\\(100\\).</p>\n<section>\n<h3>3.1 Overview</h3>\n\n\n<p>Our dense passage retriever (DPR) uses a dense encoder \\(E_{P}(\\cdot)\\) which maps any text passage to a \\(d\\)-dimensional real-valued vectors and builds an index for all the \\(M\\) passages that we will use for retrieval.\nAt run-time, DPR applies a di"
+    },
+    {
+      "value": "\\(d\\)",
+      "context": "ly small, such as \\(20\\)–\\(100\\).</p>\n<section>\n<h3>3.1 Overview</h3>\n\n\n<p>Our dense passage retriever (DPR) uses a dense encoder \\(E_{P}(\\cdot)\\) which maps any text passage to a \\(d\\)-dimensional real-valued vectors and builds an index for all the \\(M\\) passages that we will use for retrieval.\nAt run-time, DPR applies a different encoder \\(E_{Q}(\\cdot)\\) that m"
+    },
+    {
+      "value": "\\(M\\)",
+      "context": "\n\n<p>Our dense passage retriever (DPR) uses a dense encoder \\(E_{P}(\\cdot)\\) which maps any text passage to a \\(d\\)-dimensional real-valued vectors and builds an index for all the \\(M\\) passages that we will use for retrieval.\nAt run-time, DPR applies a different encoder \\(E_{Q}(\\cdot)\\) that maps the input question to a \\(d\\)-dimensional vector, and retrieves \\("
+    },
+    {
+      "value": "\\(E_{Q}(\\cdot)\\)",
+      "context": "text passage to a \\(d\\)-dimensional real-valued vectors and builds an index for all the \\(M\\) passages that we will use for retrieval.\nAt run-time, DPR applies a different encoder \\(E_{Q}(\\cdot)\\) that maps the input question to a \\(d\\)-dimensional vector, and retrieves \\(k\\) passages\nof which vectors are the closest to the question vector. We define the similarity between "
+    },
+    {
+      "value": "\\(d\\)",
+      "context": "tors and builds an index for all the \\(M\\) passages that we will use for retrieval.\nAt run-time, DPR applies a different encoder \\(E_{Q}(\\cdot)\\) that maps the input question to a \\(d\\)-dimensional vector, and retrieves \\(k\\) passages\nof which vectors are the closest to the question vector. We define the similarity between the question and the passage using the d"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "\\) passages that we will use for retrieval.\nAt run-time, DPR applies a different encoder \\(E_{Q}(\\cdot)\\) that maps the input question to a \\(d\\)-dimensional vector, and retrieves \\(k\\) passages\nof which vectors are the closest to the question vector. We define the similarity between the question and the passage using the dot product of their vectors:</p>\n<table>"
+    },
+    {
+      "value": "\\(\\displaystyle\\mathrm{sim}(q,p)=E_{Q}(q)^{\\intercal}E_{P}(p).\\)",
+      "context": "re the closest to the question vector. We define the similarity between the question and the passage using the dot product of their vectors:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\mathrm{sim}(q,p)=E_{Q}(q)^{\\intercal}E_{P}(p).\\)</td>\n<td></td>\n<td rowspan=\"1\">(1)</td></tr></tbody>\n</table>\n<p>Although more expressive model forms for measuring the similarity between a question and a passage do exist, such "
+    },
+    {
+      "value": "\\(d=768\\)",
+      "context": "=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib9\">Devlin et&#160;al. (2019)</a> networks (base, uncased) and take the representation at the [CLS] token as the output, so \\(d=768\\).</p>\n</section>\n<section>\n<h4>Inference</h4>\n\n<p>During inference time, we apply the passage encoder \\(E_{P}\\) to all the passages and index them using FAISS <a rel=\"noopener nore"
+    },
+    {
+      "value": "\\(E_{P}\\)",
+      "context": "ed) and take the representation at the [CLS] token as the output, so \\(d=768\\).</p>\n</section>\n<section>\n<h4>Inference</h4>\n\n<p>During inference time, we apply the passage encoder \\(E_{P}\\) to all the passages and index them using FAISS <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib18\">Johnson et&#160;al. (2017)<"
+    },
+    {
+      "value": "\\(q\\)",
+      "context": "e.\nFAISS is an extremely efficient, open-source library for similarity search and clustering of dense vectors, which can easily be applied to billions of vectors.\nGiven a question \\(q\\) at run-time, we derive its embedding \\(v_{q}=E_{Q}(q)\\) and retrieve the top \\(k\\) passages with embeddings closest to \\(v_{q}\\).</p>\n</section>\n</section>\n<section>\n<h3>3.2 Train"
+    },
+    {
+      "value": "\\(v_{q}=E_{Q}(q)\\)",
+      "context": "urce library for similarity search and clustering of dense vectors, which can easily be applied to billions of vectors.\nGiven a question \\(q\\) at run-time, we derive its embedding \\(v_{q}=E_{Q}(q)\\) and retrieve the top \\(k\\) passages with embeddings closest to \\(v_{q}\\).</p>\n</section>\n</section>\n<section>\n<h3>3.2 Training</h3>\n\n<p>Training the encoders so that the dot-produ"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "lustering of dense vectors, which can easily be applied to billions of vectors.\nGiven a question \\(q\\) at run-time, we derive its embedding \\(v_{q}=E_{Q}(q)\\) and retrieve the top \\(k\\) passages with embeddings closest to \\(v_{q}\\).</p>\n</section>\n</section>\n<section>\n<h3>3.2 Training</h3>\n\n<p>Training the encoders so that the dot-product similarity (Eq.&#160;(<a"
+    },
+    {
+      "value": "\\(v_{q}\\)",
+      "context": "ly be applied to billions of vectors.\nGiven a question \\(q\\) at run-time, we derive its embedding \\(v_{q}=E_{Q}(q)\\) and retrieve the top \\(k\\) passages with embeddings closest to \\(v_{q}\\).</p>\n</section>\n</section>\n<section>\n<h3>3.2 Training</h3>\n\n<p>Training the encoders so that the dot-product similarity (Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_b"
+    },
+    {
+      "value": "\\(\\mathcal{D}=\\{\\langle q_{i},p^{+}_{i},p^{-}_{i,1},\\cdots,p^{-}_{i,n}\\rangle\\}_{i=1}^{m}\\)",
+      "context": "h that relevant pairs of questions and passages will have smaller distance (i.e., higher similarity) than the irrelevant ones, by learning a better embedding function.</p>\n\n<p>Let \\(\\mathcal{D}=\\{\\langle q_{i},p^{+}_{i},p^{-}_{i,1},\\cdots,p^{-}_{i,n}\\rangle\\}_{i=1}^{m}\\) be the training data that consists of \\(m\\) instances.\nEach instance contains one question \\(q_{i}\\) and one relevant (positive) passage \\(p^{+}_{i}\\), along with \\(n\\) irrelevant"
+    },
+    {
+      "value": "\\(m\\)",
+      "context": "learning a better embedding function.</p>\n\n<p>Let \\(\\mathcal{D}=\\{\\langle q_{i},p^{+}_{i},p^{-}_{i,1},\\cdots,p^{-}_{i,n}\\rangle\\}_{i=1}^{m}\\) be the training data that consists of \\(m\\) instances.\nEach instance contains one question \\(q_{i}\\) and one relevant (positive) passage \\(p^{+}_{i}\\), along with \\(n\\) irrelevant (negative) passages \\(p^{-}_{i,j}\\).\nWe opt"
+    },
+    {
+      "value": "\\(q_{i}\\)",
+      "context": "mathcal{D}=\\{\\langle q_{i},p^{+}_{i},p^{-}_{i,1},\\cdots,p^{-}_{i,n}\\rangle\\}_{i=1}^{m}\\) be the training data that consists of \\(m\\) instances.\nEach instance contains one question \\(q_{i}\\) and one relevant (positive) passage \\(p^{+}_{i}\\), along with \\(n\\) irrelevant (negative) passages \\(p^{-}_{i,j}\\).\nWe optimize the loss function as the negative log likelihood of"
+    },
+    {
+      "value": "\\(p^{+}_{i}\\)",
+      "context": "1},\\cdots,p^{-}_{i,n}\\rangle\\}_{i=1}^{m}\\) be the training data that consists of \\(m\\) instances.\nEach instance contains one question \\(q_{i}\\) and one relevant (positive) passage \\(p^{+}_{i}\\), along with \\(n\\) irrelevant (negative) passages \\(p^{-}_{i,j}\\).\nWe optimize the loss function as the negative log likelihood of the positive passage:</p>\n<table>\n\n<tbody><tr>\n<t"
+    },
+    {
+      "value": "\\(n\\)",
+      "context": "le\\}_{i=1}^{m}\\) be the training data that consists of \\(m\\) instances.\nEach instance contains one question \\(q_{i}\\) and one relevant (positive) passage \\(p^{+}_{i}\\), along with \\(n\\) irrelevant (negative) passages \\(p^{-}_{i,j}\\).\nWe optimize the loss function as the negative log likelihood of the positive passage:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td></td>\n"
+    },
+    {
+      "value": "\\(p^{-}_{i,j}\\)",
+      "context": " that consists of \\(m\\) instances.\nEach instance contains one question \\(q_{i}\\) and one relevant (positive) passage \\(p^{+}_{i}\\), along with \\(n\\) irrelevant (negative) passages \\(p^{-}_{i,j}\\).\nWe optimize the loss function as the negative log likelihood of the positive passage:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td></td>\n<td></td>\n<td>\\(\\displaystyle L(q_{i},p^{+}_{i}"
+    },
+    {
+      "value": "\\(\\displaystyle L(q_{i},p^{+}_{i},p^{-}_{i,1},\\cdots,p^{-}_{i,n})\\)",
+      "context": "egative) passages \\(p^{-}_{i,j}\\).\nWe optimize the loss function as the negative log likelihood of the positive passage:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td></td>\n<td></td>\n<td>\\(\\displaystyle L(q_{i},p^{+}_{i},p^{-}_{i,1},\\cdots,p^{-}_{i,n})\\)</td>\n<td></td>\n<td rowspan=\"2\">(2)</td></tr>\n<tr>\n<td></td>\n<td></td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle-\\log\\frac{e^{\\mathrm{sim}(q_{i},p_{i}^{+})}}{e^{\\mathrm{sim}("
+    },
+    {
+      "value": "\\(\\displaystyle=\\)",
+      "context": "tr>\n<td></td>\n<td></td>\n<td></td>\n<td>\\(\\displaystyle L(q_{i},p^{+}_{i},p^{-}_{i,1},\\cdots,p^{-}_{i,n})\\)</td>\n<td></td>\n<td rowspan=\"2\">(2)</td></tr>\n<tr>\n<td></td>\n<td></td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle-\\log\\frac{e^{\\mathrm{sim}(q_{i},p_{i}^{+})}}{e^{\\mathrm{sim}(q_{i},p_{i}^{+})}+\\sum_{j=1}^{n}{e^{\\mathrm{sim}(q_{i},p^{-}_{i,j})}}}.\\)</td>\n<td></td></tr>"
+    },
+    {
+      "value": "\\(\\displaystyle-\\log\\frac{e^{\\mathrm{sim}(q_{i},p_{i}^{+})}}{e^{\\mathrm{sim}(q_{i},p_{i}^{+})}+\\sum_{j=1}^{n}{e^{\\mathrm{sim}(q_{i},p^{-}_{i,j})}}}.\\)",
+      "context": "</td>\n<td>\\(\\displaystyle L(q_{i},p^{+}_{i},p^{-}_{i,1},\\cdots,p^{-}_{i,n})\\)</td>\n<td></td>\n<td rowspan=\"2\">(2)</td></tr>\n<tr>\n<td></td>\n<td></td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle-\\log\\frac{e^{\\mathrm{sim}(q_{i},p_{i}^{+})}}{e^{\\mathrm{sim}(q_{i},p_{i}^{+})}+\\sum_{j=1}^{n}{e^{\\mathrm{sim}(q_{i},p^{-}_{i,j})}}}.\\)</td>\n<td></td></tr></tbody>\n</table>\n\n<section>\n<h4>Positive and negative passages</h4>\n\n<p>For retrieval problems, it is often the case that positive examples are available expli"
+    },
+    {
+      "value": "\\(B\\)",
+      "context": " can make the computation efficient while achieving great performance.\nWe discuss this approach below.</p>\n</section>\n<section>\n<h4>In-batch negatives</h4>\n\n<p>Assume that we have \\(B\\) questions in a mini-batch and each one is associated with a relevant passage. Let \\(\\mathbf{Q}\\) and \\(\\mathbf{P}\\) be the \\((B\\times d)\\) matrix of question and passage embedding"
+    },
+    {
+      "value": "\\(\\mathbf{Q}\\)",
+      "context": "pproach below.</p>\n</section>\n<section>\n<h4>In-batch negatives</h4>\n\n<p>Assume that we have \\(B\\) questions in a mini-batch and each one is associated with a relevant passage. Let \\(\\mathbf{Q}\\) and \\(\\mathbf{P}\\) be the \\((B\\times d)\\) matrix of question and passage embeddings in a batch of size \\(B\\).\n\\(\\mathbf{S}=\\mathbf{Q}\\mathbf{P}^{T}\\) is a \\((B\\times B)\\) matrix o"
+    },
+    {
+      "value": "\\(\\mathbf{P}\\)",
+      "context": "</section>\n<section>\n<h4>In-batch negatives</h4>\n\n<p>Assume that we have \\(B\\) questions in a mini-batch and each one is associated with a relevant passage. Let \\(\\mathbf{Q}\\) and \\(\\mathbf{P}\\) be the \\((B\\times d)\\) matrix of question and passage embeddings in a batch of size \\(B\\).\n\\(\\mathbf{S}=\\mathbf{Q}\\mathbf{P}^{T}\\) is a \\((B\\times B)\\) matrix of similarity scores"
+    },
+    {
+      "value": "\\((B\\times d)\\)",
+      "context": "h4>In-batch negatives</h4>\n\n<p>Assume that we have \\(B\\) questions in a mini-batch and each one is associated with a relevant passage. Let \\(\\mathbf{Q}\\) and \\(\\mathbf{P}\\) be the \\((B\\times d)\\) matrix of question and passage embeddings in a batch of size \\(B\\).\n\\(\\mathbf{S}=\\mathbf{Q}\\mathbf{P}^{T}\\) is a \\((B\\times B)\\) matrix of similarity scores, where each row of whi"
+    },
+    {
+      "value": "\\(B\\)",
+      "context": "batch and each one is associated with a relevant passage. Let \\(\\mathbf{Q}\\) and \\(\\mathbf{P}\\) be the \\((B\\times d)\\) matrix of question and passage embeddings in a batch of size \\(B\\).\n\\(\\mathbf{S}=\\mathbf{Q}\\mathbf{P}^{T}\\) is a \\((B\\times B)\\) matrix of similarity scores, where each row of which corresponds to a question, paired with \\(B\\) passages.\nIn this w"
+    },
+    {
+      "value": "\\(\\mathbf{S}=\\mathbf{Q}\\mathbf{P}^{T}\\)",
+      "context": "nd each one is associated with a relevant passage. Let \\(\\mathbf{Q}\\) and \\(\\mathbf{P}\\) be the \\((B\\times d)\\) matrix of question and passage embeddings in a batch of size \\(B\\).\n\\(\\mathbf{S}=\\mathbf{Q}\\mathbf{P}^{T}\\) is a \\((B\\times B)\\) matrix of similarity scores, where each row of which corresponds to a question, paired with \\(B\\) passages.\nIn this way, we reuse computation and effectively "
+    },
+    {
+      "value": "\\((B\\times B)\\)",
+      "context": "sage. Let \\(\\mathbf{Q}\\) and \\(\\mathbf{P}\\) be the \\((B\\times d)\\) matrix of question and passage embeddings in a batch of size \\(B\\).\n\\(\\mathbf{S}=\\mathbf{Q}\\mathbf{P}^{T}\\) is a \\((B\\times B)\\) matrix of similarity scores, where each row of which corresponds to a question, paired with \\(B\\) passages.\nIn this way, we reuse computation and effectively train on \\(B^{2}\\) (\\"
+    },
+    {
+      "value": "\\(B\\)",
+      "context": " in a batch of size \\(B\\).\n\\(\\mathbf{S}=\\mathbf{Q}\\mathbf{P}^{T}\\) is a \\((B\\times B)\\) matrix of similarity scores, where each row of which corresponds to a question, paired with \\(B\\) passages.\nIn this way, we reuse computation and effectively train on \\(B^{2}\\) (\\(q_{i}\\), \\(p_{j}\\)) question/passage pairs in each batch.\nAny (\\(q_{i}\\), \\(p_{j}\\)) pair is a po"
+    },
+    {
+      "value": "\\(B^{2}\\)",
+      "context": "B\\times B)\\) matrix of similarity scores, where each row of which corresponds to a question, paired with \\(B\\) passages.\nIn this way, we reuse computation and effectively train on \\(B^{2}\\) (\\(q_{i}\\), \\(p_{j}\\)) question/passage pairs in each batch.\nAny (\\(q_{i}\\), \\(p_{j}\\)) pair is a positive example when \\(i=j\\), and negative otherwise.\nThis creates \\(B\\) trainin"
+    },
+    {
+      "value": "\\(q_{i}\\)",
+      "context": ") matrix of similarity scores, where each row of which corresponds to a question, paired with \\(B\\) passages.\nIn this way, we reuse computation and effectively train on \\(B^{2}\\) (\\(q_{i}\\), \\(p_{j}\\)) question/passage pairs in each batch.\nAny (\\(q_{i}\\), \\(p_{j}\\)) pair is a positive example when \\(i=j\\), and negative otherwise.\nThis creates \\(B\\) training instances"
+    },
+    {
+      "value": "\\(p_{j}\\)",
+      "context": " similarity scores, where each row of which corresponds to a question, paired with \\(B\\) passages.\nIn this way, we reuse computation and effectively train on \\(B^{2}\\) (\\(q_{i}\\), \\(p_{j}\\)) question/passage pairs in each batch.\nAny (\\(q_{i}\\), \\(p_{j}\\)) pair is a positive example when \\(i=j\\), and negative otherwise.\nThis creates \\(B\\) training instances in each ba"
+    },
+    {
+      "value": "\\(q_{i}\\)",
+      "context": "s to a question, paired with \\(B\\) passages.\nIn this way, we reuse computation and effectively train on \\(B^{2}\\) (\\(q_{i}\\), \\(p_{j}\\)) question/passage pairs in each batch.\nAny (\\(q_{i}\\), \\(p_{j}\\)) pair is a positive example when \\(i=j\\), and negative otherwise.\nThis creates \\(B\\) training instances in each batch, where there are \\(B-1\\) negative passages for eac"
+    },
+    {
+      "value": "\\(p_{j}\\)",
+      "context": "tion, paired with \\(B\\) passages.\nIn this way, we reuse computation and effectively train on \\(B^{2}\\) (\\(q_{i}\\), \\(p_{j}\\)) question/passage pairs in each batch.\nAny (\\(q_{i}\\), \\(p_{j}\\)) pair is a positive example when \\(i=j\\), and negative otherwise.\nThis creates \\(B\\) training instances in each batch, where there are \\(B-1\\) negative passages for each question."
+    },
+    {
+      "value": "\\(i=j\\)",
+      "context": "ay, we reuse computation and effectively train on \\(B^{2}\\) (\\(q_{i}\\), \\(p_{j}\\)) question/passage pairs in each batch.\nAny (\\(q_{i}\\), \\(p_{j}\\)) pair is a positive example when \\(i=j\\), and negative otherwise.\nThis creates \\(B\\) training instances in each batch, where there are \\(B-1\\) negative passages for each question.</p>\n<p>The trick of in-batch negatives h"
+    },
+    {
+      "value": "\\(B\\)",
+      "context": " on \\(B^{2}\\) (\\(q_{i}\\), \\(p_{j}\\)) question/passage pairs in each batch.\nAny (\\(q_{i}\\), \\(p_{j}\\)) pair is a positive example when \\(i=j\\), and negative otherwise.\nThis creates \\(B\\) training instances in each batch, where there are \\(B-1\\) negative passages for each question.</p>\n<p>The trick of in-batch negatives has been used in the full batch setting&#160;"
+    },
+    {
+      "value": "\\(B-1\\)",
+      "context": "irs in each batch.\nAny (\\(q_{i}\\), \\(p_{j}\\)) pair is a positive example when \\(i=j\\), and negative otherwise.\nThis creates \\(B\\) training instances in each batch, where there are \\(B-1\\) negative passages for each question.</p>\n<p>The trick of in-batch negatives has been used in the full batch setting&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href"
+    },
+    {
+      "value": "\\(128\\)",
+      "context": "ing the in-batch negative setting (Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S3.SS2\">3.2</a>) with a batch size of \\(128\\) and one additional BM25 negative passage per question.\nWe trained the question and passage encoders for up to \\(40\\) epochs for large datasets (NQ, TriviaQA, SQuAD) and \\(100\\) ep"
+    },
+    {
+      "value": "\\(40\\)",
+      "context": "xiv.org/html/2004.04906#S3.SS2\">3.2</a>) with a batch size of \\(128\\) and one additional BM25 negative passage per question.\nWe trained the question and passage encoders for up to \\(40\\) epochs for large datasets (NQ, TriviaQA, SQuAD) and \\(100\\) epochs for small datasets (TREC, WQ), with a learning rate of \\(10^{-5}\\) using Adam, linear scheduling with warm-up an"
+    },
+    {
+      "value": "\\(100\\)",
+      "context": "of \\(128\\) and one additional BM25 negative passage per question.\nWe trained the question and passage encoders for up to \\(40\\) epochs for large datasets (NQ, TriviaQA, SQuAD) and \\(100\\) epochs for small datasets (TREC, WQ), with a learning rate of \\(10^{-5}\\) using Adam, linear scheduling with warm-up and dropout rate&#160;\\(0.1\\).</p>\n<p>While it is good to have"
+    },
+    {
+      "value": "\\(10^{-5}\\)",
+      "context": "rained the question and passage encoders for up to \\(40\\) epochs for large datasets (NQ, TriviaQA, SQuAD) and \\(100\\) epochs for small datasets (TREC, WQ), with a learning rate of \\(10^{-5}\\) using Adam, linear scheduling with warm-up and dropout rate&#160;\\(0.1\\).</p>\n<p>While it is good to have the flexibility to adapt the retriever to each dataset, it would also be "
+    },
+    {
+      "value": "\\(0.1\\)",
+      "context": "tasets (NQ, TriviaQA, SQuAD) and \\(100\\) epochs for small datasets (TREC, WQ), with a learning rate of \\(10^{-5}\\) using Adam, linear scheduling with warm-up and dropout rate&#160;\\(0.1\\).</p>\n<p>While it is good to have the flexibility to adapt the retriever to each dataset, it would also be desirable to obtain a single retriever that works well across the board. "
+    },
+    {
+      "value": "\\(b=0.4\\)",
+      "context": "            \n            \n            \n          <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://lucene.apache.org/\">Lucene</a> implementation. BM25 parameters \\(b=0.4\\) (document length normalization) and \\(k_{1}=0.9\\) (term frequency scaling) are tuned using development sets. and BM25+DPR, using a linear combination of their scores as the new ra"
+    },
+    {
+      "value": "\\(k_{1}=0.9\\)",
+      "context": "   <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://lucene.apache.org/\">Lucene</a> implementation. BM25 parameters \\(b=0.4\\) (document length normalization) and \\(k_{1}=0.9\\) (term frequency scaling) are tuned using development sets. and BM25+DPR, using a linear combination of their scores as the new ranking function.\nSpecifically, we obtain two initia"
+    },
+    {
+      "value": "\\(q\\)",
+      "context": "heir scores as the new ranking function.\nSpecifically, we obtain two initial sets of top-2000 passages based on BM25 and DPR, respectively, and rerank the union of them using BM25(\\(q\\),\\(p\\)) + \\(\\lambda\\cdot\\mathrm{sim}(q,p)\\) as the ranking function. We used \\(\\lambda=1.1\\) based on the retrieval accuracy in the development set.</p>\n<section>\n<h3>5.1 Main Resu"
+    },
+    {
+      "value": "\\(p\\)",
+      "context": "cores as the new ranking function.\nSpecifically, we obtain two initial sets of top-2000 passages based on BM25 and DPR, respectively, and rerank the union of them using BM25(\\(q\\),\\(p\\)) + \\(\\lambda\\cdot\\mathrm{sim}(q,p)\\) as the ranking function. We used \\(\\lambda=1.1\\) based on the retrieval accuracy in the development set.</p>\n<section>\n<h3>5.1 Main Results</h"
+    },
+    {
+      "value": "\\(\\lambda\\cdot\\mathrm{sim}(q,p)\\)",
+      "context": "the new ranking function.\nSpecifically, we obtain two initial sets of top-2000 passages based on BM25 and DPR, respectively, and rerank the union of them using BM25(\\(q\\),\\(p\\)) + \\(\\lambda\\cdot\\mathrm{sim}(q,p)\\) as the ranking function. We used \\(\\lambda=1.1\\) based on the retrieval accuracy in the development set.</p>\n<section>\n<h3>5.1 Main Results</h3>\n\n<p>Table&#160;<a rel=\"noopener no"
+    },
+    {
+      "value": "\\(\\lambda=1.1\\)",
+      "context": "of top-2000 passages based on BM25 and DPR, respectively, and rerank the union of them using BM25(\\(q\\),\\(p\\)) + \\(\\lambda\\cdot\\mathrm{sim}(q,p)\\) as the ranking function. We used \\(\\lambda=1.1\\) based on the retrieval accuracy in the development set.</p>\n<section>\n<h3>5.1 Main Results</h3>\n\n<p>Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S4.T2\">2</a> compares different passage retrieval systems on five QA datasets, using the top-\\(k\\) accuracy (\\(k\\in\\{20,100\\}\\)).\nWith the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when \\(k\\) is small (e.g., 78.4"
+    },
+    {
+      "value": "\\(k\\in\\{20,100\\}\\)",
+      "context": "rrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S4.T2\">2</a> compares different passage retrieval systems on five QA datasets, using the top-\\(k\\) accuracy (\\(k\\in\\{20,100\\}\\)).\nWith the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when \\(k\\) is small (e.g., 78.4% vs. 59.1% for top-20 accura"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "asets, using the top-\\(k\\) accuracy (\\(k\\in\\{20,100\\}\\)).\nWith the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when \\(k\\) is small (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions).\nWhen training with multiple datasets, TREC, the smallest dataset of the five, benefits greatly from more"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": " rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib23\">Lee et&#160;al. (2019)</a>.</p>\n<figure>\n<figcaption>Figure 1: Retriever top-\\(k\\) accuracy with different numbers of training examples used in our dense passage retriever vs BM25. The results are measured on the development set of Natural Questions. Our DPR tra"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "ieve good passage retrieval performance. Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S5.F1\">1</a> illustrates the top-\\(k\\) retrieval accuracy with respect to different numbers of training examples,\nmeasured on the development set of Natural Questions.\nAs is shown, a dense passage retriever trained usi"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": " summarize the results in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S5.T3\">3</a>.\nThe top block is the standard 1-of-\\(N\\) training setting, where each question in the batch is paired with a positive passage and its own set of \\(n\\) negative passages&#160;(Eq.&#160;(<a rel=\"noopener noreferrer nofollo"
+    },
+    {
+      "value": "\\(n\\)",
+      "context": ".org/html/2004.04906#S5.T3\">3</a>.\nThe top block is the standard 1-of-\\(N\\) training setting, where each question in the batch is paired with a positive passage and its own set of \\(n\\) negative passages&#160;(Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S3.Ex1\">2</a>)).\nWe find that the choice of negativ"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "/arxiv.org/html/2004.04906#S3.Ex1\">2</a>)).\nWe find that the choice of negatives — random, BM25 or gold passages (positive passages from other questions) — does not impact the top-\\(k\\) accuracy much in this setting when \\(k\\geq 20\\).</p>\n<p>The middle bock is the in-batch negative training (Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href="
+    },
+    {
+      "value": "\\(k\\geq 20\\)",
+      "context": ").\nWe find that the choice of negatives — random, BM25 or gold passages (positive passages from other questions) — does not impact the top-\\(k\\) accuracy much in this setting when \\(k\\geq 20\\).</p>\n<p>The middle bock is the in-batch negative training (Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S3.SS2\">3.2</"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "p>(1)</sup></td>\n<td>127+128</td>\n<td>✓</td>\n<td>65.8</td>\n<td>78.0</td>\n<td>84.9</td></tr>\n</table>\n<figcaption>Table 3: Comparison of different training schemes, measured as top-\\(k\\) retrieval accuracy on Natural Questions (development set). #N: number of negative examples, IB: in-batch training. G.+BM25<sup>(1)</sup> and G.+BM25<sup>(2)</sup> denote in-batch "
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "Natural Questions show that switching to distantly-supervised passages (using the highest-ranked BM25 passage that contains the answer), has only a small impact: 1 point lower top-\\(k\\) accuracy for retrieval. Appendix&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#A1\">A</a> contains more details.</p>\n</section>"
+    },
+    {
+      "value": "\\({}_{\\textrm{Wiki}}\\)",
+      "context": " href=\"https://arxiv.org/html/2004.04906#bib.bib1\">Asai et&#160;al. (2020)</a></td>\n<td>32.6</td>\n<td>-</td>\n<td>-</td>\n<td>-</td>\n<td>56.5</td></tr>\n<tr>\n<td>Single</td>\n<td>REALM\\({}_{\\textrm{Wiki}}\\)&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib13\">Guu et&#160;al. (2020)</a></td>\n<td>39.2</td>\n<td>-</td>\n<td>40.2</td"
+    },
+    {
+      "value": "\\({}_{\\textrm{News}}\\)",
+      "context": "ef=\"https://arxiv.org/html/2004.04906#bib.bib13\">Guu et&#160;al. (2020)</a></td>\n<td>39.2</td>\n<td>-</td>\n<td>40.2</td>\n<td>46.8</td>\n<td>-</td></tr>\n<tr>\n<td>Single</td>\n<td>REALM\\({}_{\\textrm{News}}\\)&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib13\">Guu et&#160;al. (2020)</a></td>\n<td>40.4</td>\n<td>-</td>\n<td>40.7</td"
+    },
+    {
+      "value": "\\({}_{\\textrm{Wiki}}\\)",
+      "context": ">41.1</td>\n<td>50.6</td>\n<td>35.8</td></tr>\n</table>\n<figcaption>Table 4: End-to-end QA (Exact Match) Accuracy. The first block of results are copied from their cited papers. REALM\\({}_{\\textrm{Wiki}}\\) and REALM\\({}_{\\textrm{News}}\\) are the same model but pretrained on Wikipedia and CC-News, respectively.\nSingle and Multi denote that our Dense Passage Retriever (DPR) is trained"
+    },
+    {
+      "value": "\\({}_{\\textrm{News}}\\)",
+      "context": "8</td></tr>\n</table>\n<figcaption>Table 4: End-to-end QA (Exact Match) Accuracy. The first block of results are copied from their cited papers. REALM\\({}_{\\textrm{Wiki}}\\) and REALM\\({}_{\\textrm{News}}\\) are the same model but pretrained on Wikipedia and CC-News, respectively.\nSingle and Multi denote that our Dense Passage Retriever (DPR) is trained using individual or combined tr"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": " in which we can plug different retriever systems directly.\nBesides the retriever, our QA system consists of a neural reader that outputs the answer to the question.\nGiven the top \\(k\\) retrieved passages (up to \\(100\\) in our experiments), the reader assigns a passage selection score to each passage.\nIn addition, it extracts an answer span from each passage and "
+    },
+    {
+      "value": "\\(100\\)",
+      "context": "retriever systems directly.\nBesides the retriever, our QA system consists of a neural reader that outputs the answer to the question.\nGiven the top \\(k\\) retrieved passages (up to \\(100\\) in our experiments), the reader assigns a passage selection score to each passage.\nIn addition, it extracts an answer span from each passage and assigns a span score.\nThe best spa"
+    },
+    {
+      "value": "\\(\\mathrm{sim}(q,p)\\)",
+      "context": "e.\nAlthough cross-attention is not feasible for retrieving relevant passages in a large corpus due to its non-decomposable nature, it has more capacity than the dual-encoder model \\(\\mathrm{sim}(q,p)\\) as in Eq.&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S3.E1\">1</a>). Applying it to selecting the passage from a small numb"
+    },
+    {
+      "value": "\\(\\mathbf{P}_{i}\\in\\mathbb{R}^{L\\times h}\\)",
+      "context": "#160;al. (2018)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib26\">Lin et&#160;al. (2018)</a>.</p>\n\n<p>Specifically, let \\(\\mathbf{P}_{i}\\in\\mathbb{R}^{L\\times h}\\) (\\(1\\leq i\\leq k\\)) be a BERT (base, uncased in our experiments) representation for the \\(i\\)-th passage, where \\(L\\) is the maximum length of the passage and \\(h\\) the hidden dim"
+    },
+    {
+      "value": "\\(1\\leq i\\leq k\\)",
+      "context": "rer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib26\">Lin et&#160;al. (2018)</a>.</p>\n\n<p>Specifically, let \\(\\mathbf{P}_{i}\\in\\mathbb{R}^{L\\times h}\\) (\\(1\\leq i\\leq k\\)) be a BERT (base, uncased in our experiments) representation for the \\(i\\)-th passage, where \\(L\\) is the maximum length of the passage and \\(h\\) the hidden dimension.\nThe probabi"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "&#160;al. (2018)</a>.</p>\n\n<p>Specifically, let \\(\\mathbf{P}_{i}\\in\\mathbb{R}^{L\\times h}\\) (\\(1\\leq i\\leq k\\)) be a BERT (base, uncased in our experiments) representation for the \\(i\\)-th passage, where \\(L\\) is the maximum length of the passage and \\(h\\) the hidden dimension.\nThe probabilities of a token being the starting/ending positions of an answer span and"
+    },
+    {
+      "value": "\\(L\\)",
+      "context": ">\n\n<p>Specifically, let \\(\\mathbf{P}_{i}\\in\\mathbb{R}^{L\\times h}\\) (\\(1\\leq i\\leq k\\)) be a BERT (base, uncased in our experiments) representation for the \\(i\\)-th passage, where \\(L\\) is the maximum length of the passage and \\(h\\) the hidden dimension.\nThe probabilities of a token being the starting/ending positions of an answer span and a passage being selecte"
+    },
+    {
+      "value": "\\(h\\)",
+      "context": "hbb{R}^{L\\times h}\\) (\\(1\\leq i\\leq k\\)) be a BERT (base, uncased in our experiments) representation for the \\(i\\)-th passage, where \\(L\\) is the maximum length of the passage and \\(h\\) the hidden dimension.\nThe probabilities of a token being the starting/ending positions of an answer span and a passage being selected are defined as:</p>\n<table>\n\n<tbody><tr>\n<td>"
+    },
+    {
+      "value": "\\(\\displaystyle P_{\\textrm{start},i}(s)\\)",
+      "context": "n dimension.\nThe probabilities of a token being the starting/ending positions of an answer span and a passage being selected are defined as:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{start},i}(s)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{start}}\\big)_{s},\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>"
+    },
+    {
+      "value": "\\(\\displaystyle=\\)",
+      "context": " starting/ending positions of an answer span and a passage being selected are defined as:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{start},i}(s)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{start}}\\big)_{s},\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\"
+    },
+    {
+      "value": "\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{start}}\\big)_{s},\\)",
+      "context": "f an answer span and a passage being selected are defined as:</p>\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{start},i}(s)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{start}}\\big)_{s},\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{end},i}(t)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{"
+    },
+    {
+      "value": "\\(\\displaystyle P_{\\textrm{end},i}(t)\\)",
+      "context": ")</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{start}}\\big)_{s},\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{end},i}(t)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{end}}\\big)_{t},\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n<"
+    },
+    {
+      "value": "\\(\\displaystyle=\\)",
+      "context": "athbf{P}_{i}\\mathbf{w}_{\\textrm{start}}\\big)_{s},\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{end},i}(t)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{end}}\\big)_{t},\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\"
+    },
+    {
+      "value": "\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{end}}\\big)_{t},\\)",
+      "context": "trm{start}}\\big)_{s},\\)</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{end},i}(t)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{end}}\\big)_{t},\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{selected}}(i)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\math"
+    },
+    {
+      "value": "\\(\\displaystyle P_{\\textrm{selected}}(i)\\)",
+      "context": "=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{P}_{i}\\mathbf{w}_{\\textrm{end}}\\big)_{t},\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{selected}}(i)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{\\hat{P}}^{\\intercal}\\mathbf{w}_{\\mathrm{selected}}\\big)_{i},\\)</td>\n<td></td>\n<td rowspan=\"1\">(5)<"
+    },
+    {
+      "value": "\\(\\displaystyle=\\)",
+      "context": "thbf{P}_{i}\\mathbf{w}_{\\textrm{end}}\\big)_{t},\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{selected}}(i)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{\\hat{P}}^{\\intercal}\\mathbf{w}_{\\mathrm{selected}}\\big)_{i},\\)</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<"
+    },
+    {
+      "value": "\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{\\hat{P}}^{\\intercal}\\mathbf{w}_{\\mathrm{selected}}\\big)_{i},\\)",
+      "context": "rm{end}}\\big)_{t},\\)</td>\n<td></td>\n<td rowspan=\"1\">(4)</td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle P_{\\textrm{selected}}(i)\\)</td>\n<td>\\(\\displaystyle=\\)</td>\n<td>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{\\hat{P}}^{\\intercal}\\mathbf{w}_{\\mathrm{selected}}\\big)_{i},\\)</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>where \\(\\mathbf{\\hat{P}}=[\\mathbf{P}_{1}^{\\mathrm{[CLS]}},\\ldots,\\mathbf{P}_{k}^{\\mathrm{[CLS]}}]\\in\\mathbb{R}^{h\\"
+    },
+    {
+      "value": "\\(\\mathbf{\\hat{P}}=[\\mathbf{P}_{1}^{\\mathrm{[CLS]}},\\ldots,\\mathbf{P}_{k}^{\\mathrm{[CLS]}}]\\in\\mathbb{R}^{h\\times k}\\)",
+      "context": "d>\\(\\displaystyle\\mathrm{softmax}\\big(\\mathbf{\\hat{P}}^{\\intercal}\\mathbf{w}_{\\mathrm{selected}}\\big)_{i},\\)</td>\n<td></td>\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>where \\(\\mathbf{\\hat{P}}=[\\mathbf{P}_{1}^{\\mathrm{[CLS]}},\\ldots,\\mathbf{P}_{k}^{\\mathrm{[CLS]}}]\\in\\mathbb{R}^{h\\times k}\\) and \\(\\mathbf{w}_{\\textrm{start}},\\mathbf{w}_{\\textrm{end}},\\mathbf{w}_{\\mathrm{selected}}\\in\\mathbb{R}^{h}\\) are learnable vectors.\nWe compute a span score of the \\(s\\)-th to \\(t"
+    },
+    {
+      "value": "\\(\\mathbf{w}_{\\textrm{start}},\\mathbf{w}_{\\textrm{end}},\\mathbf{w}_{\\mathrm{selected}}\\in\\mathbb{R}^{h}\\)",
+      "context": "\n<td rowspan=\"1\">(5)</td></tr></tbody>\n</table>\n<p>where \\(\\mathbf{\\hat{P}}=[\\mathbf{P}_{1}^{\\mathrm{[CLS]}},\\ldots,\\mathbf{P}_{k}^{\\mathrm{[CLS]}}]\\in\\mathbb{R}^{h\\times k}\\) and \\(\\mathbf{w}_{\\textrm{start}},\\mathbf{w}_{\\textrm{end}},\\mathbf{w}_{\\mathrm{selected}}\\in\\mathbb{R}^{h}\\) are learnable vectors.\nWe compute a span score of the \\(s\\)-th to \\(t\\)-th words from the \\(i\\)-th passage as \\(P_{\\textrm{start},i}(s)\\times P_{\\textrm{end},i}(t)\\), and a passag"
+    },
+    {
+      "value": "\\(s\\)",
+      "context": "}^{h\\times k}\\) and \\(\\mathbf{w}_{\\textrm{start}},\\mathbf{w}_{\\textrm{end}},\\mathbf{w}_{\\mathrm{selected}}\\in\\mathbb{R}^{h}\\) are learnable vectors.\nWe compute a span score of the \\(s\\)-th to \\(t\\)-th words from the \\(i\\)-th passage as \\(P_{\\textrm{start},i}(s)\\times P_{\\textrm{end},i}(t)\\), and a passage selection score of the \\(i\\)-th passage as \\(P_{\\textrm{se"
+    },
+    {
+      "value": "\\(t\\)",
+      "context": "}\\) and \\(\\mathbf{w}_{\\textrm{start}},\\mathbf{w}_{\\textrm{end}},\\mathbf{w}_{\\mathrm{selected}}\\in\\mathbb{R}^{h}\\) are learnable vectors.\nWe compute a span score of the \\(s\\)-th to \\(t\\)-th words from the \\(i\\)-th passage as \\(P_{\\textrm{start},i}(s)\\times P_{\\textrm{end},i}(t)\\), and a passage selection score of the \\(i\\)-th passage as \\(P_{\\textrm{selected}}(i)\\"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "extrm{start}},\\mathbf{w}_{\\textrm{end}},\\mathbf{w}_{\\mathrm{selected}}\\in\\mathbb{R}^{h}\\) are learnable vectors.\nWe compute a span score of the \\(s\\)-th to \\(t\\)-th words from the \\(i\\)-th passage as \\(P_{\\textrm{start},i}(s)\\times P_{\\textrm{end},i}(t)\\), and a passage selection score of the \\(i\\)-th passage as \\(P_{\\textrm{selected}}(i)\\).</p>\n\n<p>During traini"
+    },
+    {
+      "value": "\\(P_{\\textrm{start},i}(s)\\times P_{\\textrm{end},i}(t)\\)",
+      "context": "f{w}_{\\textrm{end}},\\mathbf{w}_{\\mathrm{selected}}\\in\\mathbb{R}^{h}\\) are learnable vectors.\nWe compute a span score of the \\(s\\)-th to \\(t\\)-th words from the \\(i\\)-th passage as \\(P_{\\textrm{start},i}(s)\\times P_{\\textrm{end},i}(t)\\), and a passage selection score of the \\(i\\)-th passage as \\(P_{\\textrm{selected}}(i)\\).</p>\n\n<p>During training, we sample one positive and \\(\\tilde{m}-1\\) negative passages from "
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "e compute a span score of the \\(s\\)-th to \\(t\\)-th words from the \\(i\\)-th passage as \\(P_{\\textrm{start},i}(s)\\times P_{\\textrm{end},i}(t)\\), and a passage selection score of the \\(i\\)-th passage as \\(P_{\\textrm{selected}}(i)\\).</p>\n\n<p>During training, we sample one positive and \\(\\tilde{m}-1\\) negative passages from the top 100 passages returned by the retriev"
+    },
+    {
+      "value": "\\(P_{\\textrm{selected}}(i)\\)",
+      "context": "re of the \\(s\\)-th to \\(t\\)-th words from the \\(i\\)-th passage as \\(P_{\\textrm{start},i}(s)\\times P_{\\textrm{end},i}(t)\\), and a passage selection score of the \\(i\\)-th passage as \\(P_{\\textrm{selected}}(i)\\).</p>\n\n<p>During training, we sample one positive and \\(\\tilde{m}-1\\) negative passages from the top 100 passages returned by the retrieval system (BM25 or DPR) for each question. "
+    },
+    {
+      "value": "\\(\\tilde{m}-1\\)",
+      "context": "rt},i}(s)\\times P_{\\textrm{end},i}(t)\\), and a passage selection score of the \\(i\\)-th passage as \\(P_{\\textrm{selected}}(i)\\).</p>\n\n<p>During training, we sample one positive and \\(\\tilde{m}-1\\) negative passages from the top 100 passages returned by the retrieval system (BM25 or DPR) for each question. \\(\\tilde{m}\\) is a hyper-parameter and we use \\(\\tilde{m}=24\\) in all"
+    },
+    {
+      "value": "\\(\\tilde{m}\\)",
+      "context": ".</p>\n\n<p>During training, we sample one positive and \\(\\tilde{m}-1\\) negative passages from the top 100 passages returned by the retrieval system (BM25 or DPR) for each question. \\(\\tilde{m}\\) is a hyper-parameter and we use \\(\\tilde{m}=24\\) in all the experiments. The training objective is to maximize the marginal log-likelihood of all the correct answer spans in the p"
+    },
+    {
+      "value": "\\(\\tilde{m}=24\\)",
+      "context": "ive and \\(\\tilde{m}-1\\) negative passages from the top 100 passages returned by the retrieval system (BM25 or DPR) for each question. \\(\\tilde{m}\\) is a hyper-parameter and we use \\(\\tilde{m}=24\\) in all the experiments. The training objective is to maximize the marginal log-likelihood of all the correct answer spans in the positive passage (the answer string may appear mul"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": " combined with the log-likelihood of the positive passage being selected. We use the batch size of 16 for large (NQ, TriviaQA, SQuAD) and 4 for small (TREC, WQ) datasets, and tune \\(k\\) on the development set. For experiments on small datasets under the Multi setting, in which using other datasets is allowed, we fine-tune the reader trained on Natural Questions t"
+    },
+    {
+      "value": "\\(k=50\\)",
+      "context": "es 2-3x longer passages compared to DPR (288 word pieces compared to our 100 tokens) and the computational complexity is super-linear in passage length. We also note that we found \\(k=50\\) to be optimal for NQ, and \\(k=10\\) leads to only marginal loss in exact match accuracy (40.8 vs. 41.5 EM on NQ), which should be roughly comparable to ORQA’s 5-passage setup.</p>\n"
+    },
+    {
+      "value": "\\(k=10\\)",
+      "context": " DPR (288 word pieces compared to our 100 tokens) and the computational complexity is super-linear in passage length. We also note that we found \\(k=50\\) to be optimal for NQ, and \\(k=10\\) leads to only marginal loss in exact match accuracy (40.8 vs. 41.5 EM on NQ), which should be roughly comparable to ORQA’s 5-passage setup.</p>\n</section>\n</section>\n<section>\n<h2"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "</td>\n<td>64.7</td>\n<td>76.1</td>\n<td>83.1</td></tr>\n<tr>\n<td>Triplet</td>\n<td>42.2</td>\n<td>66.0</td>\n<td>78.1</td>\n<td>84.9</td></tr>\n</table>\n<figcaption>Table 6: Retrieval Top-\\(k\\) accuracy on the development set of Natural Questions using different similarity and loss functions.</figcaption>\n</figure>\n<figure>\n<table>\n<tr>\n<td>\n\nQuestion\n</td>\n<td>\n\nPassage"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \n \n\n\nBarlas Oğuz<sup>†</sup><sup>†</sup>footnotemark: \n                  \n                  \n                \n \n\n  \n \n\n\nSewon Min<sup>†</sup>\n \n\n  \n \n\n\nPatrick Lewis\n \n\n  \n \n\n\nLedell Wu\n \n\n  \n \n\n\nSergey Edunov\n \n\n  \n \n\n\nDanqi Chen<sup>‡</sup>\n \n\n  \n \n\n\nWen-tau Yih\n \n\nAffiliation:&#160;Facebook AI\n\n  \n<sup>†</sup>University of Washington\n\n  \n<sup>‡</sup>Princeton University\n\nAffiliation:&#160;{vladk, barlaso, plewis, ledell, edunov, scottyih}@fb.com\n\nEmail:&#160;<a>sewon@cs.washington.edu</a>\n\nEmail:&#160;<a>danqic@cs.princeton.edu</a>\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \n \n\n\nBarlas Oğuz<sup>†</sup><sup>†</sup>footnotemark: \n                  \n                  \n                \n \n\n  \n \n\n\nSewon Min<sup>†</sup>\n \n\n  \n \n\n\nPatrick Lewis\n \n\n  \n \n\n\nLedell Wu\n \n\n  \n \n\n\nSergey Edunov\n \n\n  \n \n\n\nDanqi Chen<sup>‡</sup>\n \n\n  \n \n\n\nWen-tau Yih\n \n\nAffiliation:&#160;Facebook AI\n\n  \n<sup>†</sup>University of Washington\n\n  \n<sup>‡</sup>Princeton University\n\nAffiliation:&#160;{vladk, barlaso, plewis, ledell, edunov, scottyih}@fb.com\n\nEmail:&#160;<a>sewon@cs.washington.edu</a>\n\nEmail:&#160;<a>danqic@cs.princeton.edu</a>\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \n \n\n\nBarlas Oğuz<sup>†</sup><sup>†</sup>footnotemark: \n                  \n                  \n                \n \n\n  \n \n\n\nSewon Min<sup>†</sup>\n \n\n  \n \n\n\nPatrick Lewis\n \n\n  \n \n\n\nLedell Wu\n \n\n  \n \n\n\nSergey Edunov\n \n\n  \n \n\n\nDanqi Chen<sup>‡</sup>\n \n\n  \n \n\n\nWen-tau Yih\n \n\nAffiliation:&#160;Facebook AI\n\n  \n<sup>†</sup>University of Washington\n\n  \n<sup>‡</sup>Princeton University\n\nAffiliation:&#160;{vladk, barlaso, plewis, ledell, edunov, scottyih}@fb.com\n\nEmail:&#160;<a>sewon@cs.washington.edu</a>\n\nEmail:&#160;<a>danqic@cs.princeton.edu</a>\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "‡",
+      "html": "<sup>‡</sup>",
+      "context": "<p>\n  \n \n\n\nBarlas Oğuz<sup>†</sup><sup>†</sup>footnotemark: \n                  \n                  \n                \n \n\n  \n \n\n\nSewon Min<sup>†</sup>\n \n\n  \n \n\n\nPatrick Lewis\n \n\n  \n \n\n\nLedell Wu\n \n\n  \n \n\n\nSergey Edunov\n \n\n  \n \n\n\nDanqi Chen<sup>‡</sup>\n \n\n  \n \n\n\nWen-tau Yih\n \n\nAffiliation:&#160;Facebook AI\n\n  \n<sup>†</sup>University of Washington\n\n  \n<sup>‡</sup>Princeton University\n\nAffiliation:&#160;{vladk, barlaso, plewis, ledell, edunov, scottyih}@fb.com\n\nEmail:&#160;<a>sewon@cs.washington.edu</a>\n\nEmail:&#160;<a>danqic@cs.princeton.edu</a>\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\n  \n \n\n\nBarlas Oğuz<sup>†</sup><sup>†</sup>footnotemark: \n                  \n                  \n                \n \n\n  \n \n\n\nSewon Min<sup>†</sup>\n \n\n  \n \n\n\nPatrick Lewis\n \n\n  \n \n\n\nLedell Wu\n \n\n  \n \n\n\nSergey Edunov\n \n\n  \n \n\n\nDanqi Chen<sup>‡</sup>\n \n\n  \n \n\n\nWen-tau Yih\n \n\nAffiliation:&#160;Facebook AI\n\n  \n<sup>†</sup>University of Washington\n\n  \n<sup>‡</sup>Princeton University\n\nAffiliation:&#160;{vladk, barlaso, plewis, ledell, edunov, scottyih}@fb.com\n\nEmail:&#160;<a>sewon@cs.washington.edu</a>\n\nEmail:&#160;<a>danqic@cs.princeton.edu</a>\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "‡",
+      "html": "<sup>‡</sup>",
+      "context": "<p>\n  \n \n\n\nBarlas Oğuz<sup>†</sup><sup>†</sup>footnotemark: \n                  \n                  \n                \n \n\n  \n \n\n\nSewon Min<sup>†</sup>\n \n\n  \n \n\n\nPatrick Lewis\n \n\n  \n \n\n\nLedell Wu\n \n\n  \n \n\n\nSergey Edunov\n \n\n  \n \n\n\nDanqi Chen<sup>‡</sup>\n \n\n  \n \n\n\nWen-tau Yih\n \n\nAffiliation:&#160;Facebook AI\n\n  \n<sup>†</sup>University of Washington\n\n  \n<sup>‡</sup>Princeton University\n\nAffiliation:&#160;{vladk, barlaso, plewis, ledell, edunov, scottyih}@fb.com\n\nEmail:&#160;<a>sewon@cs.washington.edu</a>\n\nEmail:&#160;<a>danqic@cs.princeton.edu</a>\n</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method.\nIn this work, we show that retrieval can be practically implemented using <em>dense</em> representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework.\nWhen evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy,\nand helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup><sup>1</sup>\n          1\n          \n          \n          \n        The code and trained models have been released at <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://github.com/facebookresearch/DPR\">https://github.com/facebookresearch/DPR</a>.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method.\nIn this work, we show that retrieval can be practically implemented using <em>dense</em> representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework.\nWhen evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy,\nand helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.<sup>1</sup><sup>1</sup>\n          1\n          \n          \n          \n        The code and trained models have been released at <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://github.com/facebookresearch/DPR\">https://github.com/facebookresearch/DPR</a>.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>Open-domain question answering (QA)&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib40\">Voorhees (1999)</a> is a task that answers factoid questions using a large collection of documents.\nWhile early QA systems are often complicated and consist of multiple components&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib10\">Ferrucci (2012)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib29\">Moldovan et&#160;al. (2003)</a>, inter alia),\nthe advances of reading comprehension models suggest a much simplified two-stage framework: (1) a context <em>retriever</em> first selects a small subset of passages where some of them contain the answer to the question, and then (2) a machine <em>reader</em> can thoroughly examine the retrieved contexts and identify the correct answer&#160;<a rel=\"noopener noreferrer nofollow\" target="
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>Open-domain question answering (QA)&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib40\">Voorhees (1999)</a> is a task that answers factoid questions using a large collection of documents.\nWhile early QA systems are often complicated and consist of multiple components&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib10\">Ferrucci (2012)</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib29\">Moldovan et&#160;al. (2003)</a>, inter alia),\nthe advances of reading comprehension models suggest a much simplified two-stage framework: (1) a context <em>retriever</em> first selects a small subset of passages where some of them contain the answer to the question, and then (2) a machine <em>reader</em> can thoroughly examine the retrieved contexts and identify the correct answer&#160;<a rel=\"noopener noreferrer nofollow\" target="
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>The problem of open-domain QA studied in this paper can be described as follows. Given a factoid question, such as\n“<em>Who first voiced Meg on Family Guy?</em>” or “<em>Where was the 8th Dalai Lama born?</em>”, a system is required\nto answer it using a large corpus of diversified topics.\nMore specifically, we assume the extractive QA setting, in which the answer is restricted to a span appearing in one or more passages in the corpus.\nAssume that our collection contains \\(D\\) documents, \\(d_{1},d_{2},\\cdots,d_{D}\\).\nWe first split each of the documents into text passages of equal lengths as the basic retrieval units<sup>3</sup><sup>3</sup>\n            3\n            \n            \n            \n          The ideal size and boundary of a text passage are functions of both the retriever and reader. We also experimented with natural paragraphs in our preliminary trials and found that using fixed-length passages performs better in both retrieval and final QA accuracy, as observed by&#160;<"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<p>The problem of open-domain QA studied in this paper can be described as follows. Given a factoid question, such as\n“<em>Who first voiced Meg on Family Guy?</em>” or “<em>Where was the 8th Dalai Lama born?</em>”, a system is required\nto answer it using a large corpus of diversified topics.\nMore specifically, we assume the extractive QA setting, in which the answer is restricted to a span appearing in one or more passages in the corpus.\nAssume that our collection contains \\(D\\) documents, \\(d_{1},d_{2},\\cdots,d_{D}\\).\nWe first split each of the documents into text passages of equal lengths as the basic retrieval units<sup>3</sup><sup>3</sup>\n            3\n            \n            \n            \n          The ideal size and boundary of a text passage are functions of both the retriever and reader. We also experimented with natural paragraphs in our preliminary trials and found that using fixed-length passages performs better in both retrieval and final QA accuracy, as observed by&#160;<"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>The problem of open-domain QA studied in this paper can be described as follows. Given a factoid question, such as\n“<em>Who first voiced Meg on Family Guy?</em>” or “<em>Where was the 8th Dalai Lama born?</em>”, a system is required\nto answer it using a large corpus of diversified topics.\nMore specifically, we assume the extractive QA setting, in which the answer is restricted to a span appearing in one or more passages in the corpus.\nAssume that our collection contains \\(D\\) documents, \\(d_{1},d_{2},\\cdots,d_{D}\\).\nWe first split each of the documents into text passages of equal lengths as the basic retrieval units<sup>3</sup><sup>3</sup>\n            3\n            \n            \n            \n          The ideal size and boundary of a text passage are functions of both the retriever and reader. We also experimented with natural paragraphs in our preliminary trials and found that using fixed-length passages performs better in both retrieval and final QA accuracy, as observed by&#160;<"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<p>The problem of open-domain QA studied in this paper can be described as follows. Given a factoid question, such as\n“<em>Who first voiced Meg on Family Guy?</em>” or “<em>Where was the 8th Dalai Lama born?</em>”, a system is required\nto answer it using a large corpus of diversified topics.\nMore specifically, we assume the extractive QA setting, in which the answer is restricted to a span appearing in one or more passages in the corpus.\nAssume that our collection contains \\(D\\) documents, \\(d_{1},d_{2},\\cdots,d_{D}\\).\nWe first split each of the documents into text passages of equal lengths as the basic retrieval units<sup>3</sup><sup>3</sup>\n            3\n            \n            \n            \n          The ideal size and boundary of a text passage are functions of both the retriever and reader. We also experimented with natural paragraphs in our preliminary trials and found that using fixed-length passages performs better in both retrieval and final QA accuracy, as observed by&#160;<"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<p>Following&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib23\">Lee et&#160;al. (2019)</a>, we use the English Wikipedia dump from Dec.&#160;20, 2018 as the source documents for answering questions.\nWe first apply the pre-processing code released in DrQA&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib6\">Chen et&#160;al. (2017)</a> to extract the clean, text-portion of articles from the Wikipedia dump.\nThis step removes semi-structured data, such as tables, info-boxes, lists, as well as the disambiguation pages.\nWe then split each article into multiple, disjoint text blocks of 100 words as <em>passages</em>, serving as our basic retrieval units, following&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib42\">Wang et&#160;al. (2019)</a>, which results in 21,015,324 passages in the end.<sup>5</sup><sup>5</sup>\n       "
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<p>Following&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib23\">Lee et&#160;al. (2019)</a>, we use the English Wikipedia dump from Dec.&#160;20, 2018 as the source documents for answering questions.\nWe first apply the pre-processing code released in DrQA&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib6\">Chen et&#160;al. (2017)</a> to extract the clean, text-portion of articles from the Wikipedia dump.\nThis step removes semi-structured data, such as tables, info-boxes, lists, as well as the disambiguation pages.\nWe then split each article into multiple, disjoint text blocks of 100 words as <em>passages</em>, serving as our basic retrieval units, following&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#bib.bib42\">Wang et&#160;al. (2019)</a>, which results in 21,015,324 passages in the end.<sup>5</sup><sup>5</sup>\n       "
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<p>Because only pairs of questions and answers are provided in TREC, WebQuestions and TriviaQA<sup>6</sup><sup>6</sup>\n                6\n                \n                \n                \n              We use the unfiltered TriviaQA version and discard the noisy evidence documents mined from Bing., we use the highest-ranked passage from BM25 that contains the answer as the positive passage. If none of the top 100 retrieved passages has the answer, the question will be discarded.\nFor SQuAD and Natural Questions, since the original passages have been split and processed differently than our pool of candidate passages, we match and replace each gold passage with the corresponding passage in the candidate pool.<sup>7</sup><sup>7</sup>\n                7\n                \n                \n                \n              The improvement of using gold contexts over passages that contain answers is small. See Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.o"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<p>Because only pairs of questions and answers are provided in TREC, WebQuestions and TriviaQA<sup>6</sup><sup>6</sup>\n                6\n                \n                \n                \n              We use the unfiltered TriviaQA version and discard the noisy evidence documents mined from Bing., we use the highest-ranked passage from BM25 that contains the answer as the positive passage. If none of the top 100 retrieved passages has the answer, the question will be discarded.\nFor SQuAD and Natural Questions, since the original passages have been split and processed differently than our pool of candidate passages, we match and replace each gold passage with the corresponding passage in the candidate pool.<sup>7</sup><sup>7</sup>\n                7\n                \n                \n                \n              The improvement of using gold contexts over passages that contain answers is small. See Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.o"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<p>Because only pairs of questions and answers are provided in TREC, WebQuestions and TriviaQA<sup>6</sup><sup>6</sup>\n                6\n                \n                \n                \n              We use the unfiltered TriviaQA version and discard the noisy evidence documents mined from Bing., we use the highest-ranked passage from BM25 that contains the answer as the positive passage. If none of the top 100 retrieved passages has the answer, the question will be discarded.\nFor SQuAD and Natural Questions, since the original passages have been split and processed differently than our pool of candidate passages, we match and replace each gold passage with the corresponding passage in the candidate pool.<sup>7</sup><sup>7</sup>\n                7\n                \n                \n                \n              The improvement of using gold contexts over passages that contain answers is small. See Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.o"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<p>Because only pairs of questions and answers are provided in TREC, WebQuestions and TriviaQA<sup>6</sup><sup>6</sup>\n                6\n                \n                \n                \n              We use the unfiltered TriviaQA version and discard the noisy evidence documents mined from Bing., we use the highest-ranked passage from BM25 that contains the answer as the positive passage. If none of the top 100 retrieved passages has the answer, the question will be discarded.\nFor SQuAD and Natural Questions, since the original passages have been split and processed differently than our pool of candidate passages, we match and replace each gold passage with the corresponding passage in the candidate pool.<sup>7</sup><sup>7</sup>\n                7\n                \n                \n                \n              The improvement of using gold contexts over passages that contain answers is small. See Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.o"
+    },
+    {
+      "tag": "SUP",
+      "value": "8",
+      "html": "<sup>8</sup>",
+      "context": "<p>While it is good to have the flexibility to adapt the retriever to each dataset, it would also be desirable to obtain a single retriever that works well across the board. To this end, we train a <em>multi</em>-dataset encoder by combining training data from all datasets excluding SQuAD.<sup>8</sup><sup>8</sup>\n            8\n            \n            \n            \n          SQuAD is limited to a small set of Wikipedia documents and thus introduces unwanted bias. We will discuss this issue more in Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S5.SS1\">5.1</a>. In addition to DPR, we also present the results of BM25, the traditional retrieval method<sup>9</sup><sup>9</sup>\n            9\n            \n            \n            \n          <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://lucene.apache.org/\">Lucene</a> implementation. BM25 parameters \\(b=0.4\\) (document length normalization) and \\(k_{1}=0.9\\) (term"
+    },
+    {
+      "tag": "SUP",
+      "value": "8",
+      "html": "<sup>8</sup>",
+      "context": "<p>While it is good to have the flexibility to adapt the retriever to each dataset, it would also be desirable to obtain a single retriever that works well across the board. To this end, we train a <em>multi</em>-dataset encoder by combining training data from all datasets excluding SQuAD.<sup>8</sup><sup>8</sup>\n            8\n            \n            \n            \n          SQuAD is limited to a small set of Wikipedia documents and thus introduces unwanted bias. We will discuss this issue more in Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S5.SS1\">5.1</a>. In addition to DPR, we also present the results of BM25, the traditional retrieval method<sup>9</sup><sup>9</sup>\n            9\n            \n            \n            \n          <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://lucene.apache.org/\">Lucene</a> implementation. BM25 parameters \\(b=0.4\\) (document length normalization) and \\(k_{1}=0.9\\) (term"
+    },
+    {
+      "tag": "SUP",
+      "value": "9",
+      "html": "<sup>9</sup>",
+      "context": "<p>While it is good to have the flexibility to adapt the retriever to each dataset, it would also be desirable to obtain a single retriever that works well across the board. To this end, we train a <em>multi</em>-dataset encoder by combining training data from all datasets excluding SQuAD.<sup>8</sup><sup>8</sup>\n            8\n            \n            \n            \n          SQuAD is limited to a small set of Wikipedia documents and thus introduces unwanted bias. We will discuss this issue more in Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S5.SS1\">5.1</a>. In addition to DPR, we also present the results of BM25, the traditional retrieval method<sup>9</sup><sup>9</sup>\n            9\n            \n            \n            \n          <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://lucene.apache.org/\">Lucene</a> implementation. BM25 parameters \\(b=0.4\\) (document length normalization) and \\(k_{1}=0.9\\) (term"
+    },
+    {
+      "tag": "SUP",
+      "value": "9",
+      "html": "<sup>9</sup>",
+      "context": "<p>While it is good to have the flexibility to adapt the retriever to each dataset, it would also be desirable to obtain a single retriever that works well across the board. To this end, we train a <em>multi</em>-dataset encoder by combining training data from all datasets excluding SQuAD.<sup>8</sup><sup>8</sup>\n            8\n            \n            \n            \n          SQuAD is limited to a small set of Wikipedia documents and thus introduces unwanted bias. We will discuss this issue more in Section&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2004.04906#S5.SS1\">5.1</a>. In addition to DPR, we also present the results of BM25, the traditional retrieval method<sup>9</sup><sup>9</sup>\n            9\n            \n            \n            \n          <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://lucene.apache.org/\">Lucene</a> implementation. BM25 parameters \\(b=0.4\\) (document length normalization) and \\(k_{1}=0.9\\) (term"
+    },
+    {
+      "tag": "SUP",
+      "value": "(1)",
+      "html": "<sup>(1)</sup>",
+      "context": "<td>G.+BM25<sup>(1)</sup></td>"
+    },
+    {
+      "tag": "SUP",
+      "value": "(2)",
+      "html": "<sup>(2)</sup>",
+      "context": "<td>G.+BM25<sup>(2)</sup></td>"
+    },
+    {
+      "tag": "SUP",
+      "value": "(1)",
+      "html": "<sup>(1)</sup>",
+      "context": "<td>G.+BM25<sup>(1)</sup></td>"
+    },
+    {
+      "tag": "SUP",
+      "value": "(1)",
+      "html": "<sup>(1)</sup>",
+      "context": "<figcaption>Table 3: Comparison of different training schemes, measured as top-\\(k\\) retrieval accuracy on Natural Questions (development set). #N: number of negative examples, IB: in-batch training. G.+BM25<sup>(1)</sup> and G.+BM25<sup>(2)</sup> denote in-batch training with 1 or 2 additional BM25 negatives, which serve as negative passages for all questions in the batch.</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "(2)",
+      "html": "<sup>(2)</sup>",
+      "context": "<figcaption>Table 3: Comparison of different training schemes, measured as top-\\(k\\) retrieval accuracy on Natural Questions (development set). #N: number of negative examples, IB: in-batch training. G.+BM25<sup>(1)</sup> and G.+BM25<sup>(2)</sup> denote in-batch training with 1 or 2 additional BM25 negatives, which serve as negative passages for all questions in the batch.</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "10",
+      "html": "<sup>10</sup>",
+      "context": "<p>The main reason that we require a retrieval component for open-domain QA is to reduce the number of candidate passages that the reader needs to consider, which is crucial for answering user’s questions in real-time.\nWe profiled the passage retrieval speed on a server with Intel Xeon CPU E5-2698 v4 @ 2.20GHz and 512GB memory.\nWith the help of FAISS in-memory index for real-valued vectors<sup>10</sup><sup>10</sup>\n              10\n              \n              \n              \n            FAISS configuration: we used HNSW index type on CPU, neighbors to store per node = 512, construction time search depth = 200, search depth = 128., DPR can be made incredibly efficient, processing 995.0 questions per second, returning top 100 passages per question.\nIn contrast, BM25/Lucene (implemented in Java, using file index) processes 23.7 questions per second per CPU thread.</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "10",
+      "html": "<sup>10</sup>",
+      "context": "<p>The main reason that we require a retrieval component for open-domain QA is to reduce the number of candidate passages that the reader needs to consider, which is crucial for answering user’s questions in real-time.\nWe profiled the passage retrieval speed on a server with Intel Xeon CPU E5-2698 v4 @ 2.20GHz and 512GB memory.\nWith the help of FAISS in-memory index for real-valued vectors<sup>10</sup><sup>10</sup>\n              10\n              \n              \n              \n            FAISS configuration: we used HNSW index type on CPU, neighbors to store per node = 512, construction time search depth = 200, search depth = 128., DPR can be made incredibly efficient, processing 995.0 questions per second, returning top 100 passages per question.\nIn contrast, BM25/Lucene (implemented in Java, using file index) processes 23.7 questions per second per CPU thread.</p>"
+    }
+  ],
+  "headings": [
+    "1 Introduction",
+    "2 Background",
+    "3 Dense Passage Retriever (DPR)",
+    "3.1 Overview",
+    "Encoders",
+    "Inference",
+    "3.2 Training",
+    "Positive and negative passages",
+    "In-batch negatives",
+    "4 Experimental Setup",
+    "4.1 Wikipedia Data Pre-processing",
+    "4.2 Question Answering Datasets",
+    "Selection of positive passages",
+    "5 Experiments: Passage Retrieval",
+    "5.1 Main Results",
+    "5.2 Ablation Study on Model Training",
+    "Sample efficiency",
+    "In-batch negative training",
+    "Impact of gold passages",
+    "Similarity and loss",
+    "Cross-dataset generalization",
+    "5.3 Qualitative Analysis",
+    "5.4 Run-time Efficiency",
+    "6 Experiments: Question Answering",
+    "6.1 End-to-end QA System",
+    "6.2 Results",
+    "7 Related Work",
+    "8 Conclusion",
+    "Acknowledgments",
+    "References",
+    "Appendix A Distant Supervision",
+    "Appendix B Alternative Similarity Functions & Triplet Loss",
+    "Appendix C Qualitative Analysis",
+    "Appendix D Joint Training of Retriever and Reader"
+  ],
+  "images": []
+}

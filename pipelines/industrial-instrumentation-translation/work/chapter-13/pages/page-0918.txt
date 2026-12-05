@@ -1,0 +1,45 @@
+13.4. 4-WIRE (“SELF-POWERED”) TRANSMITTER CURRENT LOOPS                                                          891
+
+13.4      4-wire (“self-powered”) transmitter current loops
+DC electric current signals may also be used to communicate process measurement information
+from transmitters to controllers, indicators, recorders, alarms, and other input devices. Recall that
+the purpose of a transmitter is to sense some physical variable (e.g. pressure, temperature, flow)
+and then report that quantity in the form of a signal, in this case a 4 to 20 milliamp DC current
+proportional to that measured quantity. The simplest form of 4-20 mA measurement loop is one
+where the transmitter has two terminals for the 4-20 mA signal wires to connect, and two more
+terminals where a power source connects. These transmitters are called “4-wire” or “self-powered”
+units. The current signal from the transmitter connects to the process variable input terminals of
+the controller to complete the loop:
+
+
+                                                                                      Controller
+
+                                                                                                           PV
+
+                                                                                                           SP
+                                                                                                           Out
+
+                    4-wire transmitter                                            A
+                                                                                  /M
+        Power
+        source
+                                                                                       Voltage-sensing
+                                                   2-wire cable             PV input   analog-to-digital
+                                                                                           converter
+
+
+
+                                                     Acts as an electrical load
+                    Acts as an electrical source
+
+
+    Some process controllers are not equipped to directly accept milliamp input signals, but rather
+can only interpret DC voltage signals. In such cases we must connect a precision resistor across the
+controller’s input terminals to convert the 4-20 mA transmitter signal into a standardized analog
+voltage signal the controller can understand. A voltage signal range of 1 to 5 volts is standard,
+although some models of controller use different voltage ranges and therefore require different
+precision resistor values. If the voltage range is 1-5 volts and the current range is 4-20 mA, the
+precision resistor value must be 250 ohms according to Ohm’s Law.
+    Since this is a digital controller, the input voltage at the controller terminals is interpreted by
+an analog-to-digital converter (ADC) circuit, which converts the measured voltage into a digital
+number the controller’s microprocessor can interpret.

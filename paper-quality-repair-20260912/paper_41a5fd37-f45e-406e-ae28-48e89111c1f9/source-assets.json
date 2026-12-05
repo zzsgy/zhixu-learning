@@ -1,0 +1,336 @@
+{
+  "formulas": [
+    {
+      "value": "\\(10^{3}\\sim 10^{5}\\)",
+      "context": "rmation during reasoning.\nOn ALFWorld and WebShop, two or even one-shot <span>ReAct</span> prompting is able to outperform imitation or reinforcement learning methods trained with \\(10^{3}\\sim 10^{5}\\) task instances, with an absolute improvement of 34% and 10% in success rates respectively. We also demonstrate the importance of sparse, versatile reasoning in decision making by "
+    },
+    {
+      "value": "\\(t\\)",
+      "context": "ReAct</span>: Synergizing <span>Re</span>asoning + <span>Act</span>ing</h2>\n\n<p>Consider a general setup of an agent interacting with an environment for task solving. At time step \\(t\\), an agent receives an observation \\(o_{t}\\in\\mathcal{O}\\) from the environment and takes an action \\(a_{t}\\in\\mathcal{A}\\) following some policy \\(\\pi(a_{t}|c_{t})\\), where \\(c_{t"
+    },
+    {
+      "value": "\\(o_{t}\\in\\mathcal{O}\\)",
+      "context": ">asoning + <span>Act</span>ing</h2>\n\n<p>Consider a general setup of an agent interacting with an environment for task solving. At time step \\(t\\), an agent receives an observation \\(o_{t}\\in\\mathcal{O}\\) from the environment and takes an action \\(a_{t}\\in\\mathcal{A}\\) following some policy \\(\\pi(a_{t}|c_{t})\\), where \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) is the <spa"
+    },
+    {
+      "value": "\\(a_{t}\\in\\mathcal{A}\\)",
+      "context": "of an agent interacting with an environment for task solving. At time step \\(t\\), an agent receives an observation \\(o_{t}\\in\\mathcal{O}\\) from the environment and takes an action \\(a_{t}\\in\\mathcal{A}\\) following some policy \\(\\pi(a_{t}|c_{t})\\), where \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) is the <span>context</span> to the agent. Learning a policy is challenging w"
+    },
+    {
+      "value": "\\(\\pi(a_{t}|c_{t})\\)",
+      "context": "r task solving. At time step \\(t\\), an agent receives an observation \\(o_{t}\\in\\mathcal{O}\\) from the environment and takes an action \\(a_{t}\\in\\mathcal{A}\\) following some policy \\(\\pi(a_{t}|c_{t})\\), where \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) is the <span>context</span> to the agent. Learning a policy is challenging when the mapping \\(c_{t}\\mapsto a_{t}\\) is h"
+    },
+    {
+      "value": "\\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\)",
+      "context": " \\(t\\), an agent receives an observation \\(o_{t}\\in\\mathcal{O}\\) from the environment and takes an action \\(a_{t}\\in\\mathcal{A}\\) following some policy \\(\\pi(a_{t}|c_{t})\\), where \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) is the <span>context</span> to the agent. Learning a policy is challenging when the mapping \\(c_{t}\\mapsto a_{t}\\) is highly implicit and requires extensive computation.\nFor examp"
+    },
+    {
+      "value": "\\(c_{t}\\mapsto a_{t}\\)",
+      "context": "policy \\(\\pi(a_{t}|c_{t})\\), where \\(c_{t}=(o_{1},a_{1},\\cdots,o_{t-1},a_{t-1},o_{t})\\) is the <span>context</span> to the agent. Learning a policy is challenging when the mapping \\(c_{t}\\mapsto a_{t}\\) is highly implicit and requires extensive computation.\nFor example, the agent shown in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/ht"
+    },
+    {
+      "value": "\\(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\)",
+      "context": "hat sinkbasin 1 does not contain peppershaker 1, thus keep producing hallucinating actions.</p>\n<p>The idea of <span>ReAct</span> is simple: we augment the agent’s action space to \\(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\), where \\(\\mathcal{L}\\) is the space of language. An action \\(\\hat{a}_{t}\\in\\mathcal{L}\\) in the language space, which we will refer to as a <span>thought</span> or a <span>reasoni"
+    },
+    {
+      "value": "\\(\\mathcal{L}\\)",
+      "context": "ep producing hallucinating actions.</p>\n<p>The idea of <span>ReAct</span> is simple: we augment the agent’s action space to \\(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\), where \\(\\mathcal{L}\\) is the space of language. An action \\(\\hat{a}_{t}\\in\\mathcal{L}\\) in the language space, which we will refer to as a <span>thought</span> or a <span>reasoning trace</span>, does n"
+    },
+    {
+      "value": "\\(\\hat{a}_{t}\\in\\mathcal{L}\\)",
+      "context": "of <span>ReAct</span> is simple: we augment the agent’s action space to \\(\\mathcal{\\hat{A}}=\\mathcal{A}\\cup\\mathcal{L}\\), where \\(\\mathcal{L}\\) is the space of language. An action \\(\\hat{a}_{t}\\in\\mathcal{L}\\) in the language space, which we will refer to as a <span>thought</span> or a <span>reasoning trace</span>, does not affect the external environment, thus leading to no observation"
+    },
+    {
+      "value": "\\(\\hat{a}_{t}\\)",
+      "context": "we will refer to as a <span>thought</span> or a <span>reasoning trace</span>, does not affect the external environment, thus leading to no observation feedback. Instead, a thought \\(\\hat{a}_{t}\\) aims to compose useful information by reasoning over the current context \\(c_{t}\\), and update the context \\(c_{t+1}=(c_{t},\\hat{a}_{t})\\) to support future reasoning or acting.\nA"
+    },
+    {
+      "value": "\\(c_{t}\\)",
+      "context": "fect the external environment, thus leading to no observation feedback. Instead, a thought \\(\\hat{a}_{t}\\) aims to compose useful information by reasoning over the current context \\(c_{t}\\), and update the context \\(c_{t+1}=(c_{t},\\hat{a}_{t})\\) to support future reasoning or acting.\nAs shown in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\""
+    },
+    {
+      "value": "\\(c_{t+1}=(c_{t},\\hat{a}_{t})\\)",
+      "context": "s leading to no observation feedback. Instead, a thought \\(\\hat{a}_{t}\\) aims to compose useful information by reasoning over the current context \\(c_{t}\\), and update the context \\(c_{t+1}=(c_{t},\\hat{a}_{t})\\) to support future reasoning or acting.\nAs shown in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#S1.F1\"><span>1</span><"
+    },
+    {
+      "value": "\\(\\mathcal{L}\\)",
+      "context": "(1d, Thought2, 4), track progress and transit action plans (2b, Act 8), handle exceptions and adjust action plans (1d, Thought 3), and so on.</p>\n<p>However, as the language space \\(\\mathcal{L}\\) is unlimited, learning in this augmented action space is difficult and requires strong language priors. In this paper, we mainly focus on\nthe setup where a frozen large language m"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "pose to incorporate <span>ReAct</span> and <span>CoT-SC</span>, and let the model decide when to switch to the other method based on the following heuristics:\nA)\n<span>ReAct<span> \\(\\to\\) </span>CoT-SC</span>: when <span>ReAct</span> fails to return an answer within given steps, back off to <span>CoT-SC</span>. We set 7 and 5 steps for HotpotQA and FEVER respective"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "ries with correct final answers, those with 7 steps on HotpotQA and 5 steps on FEVER only take up 0.84% and 1.33% respectively.</span></span></span>.\nB)\n<span> <span>CoT-SC</span> \\(\\to\\) <span>ReAct</span></span>: when the majority answer among \\(n\\) <span>CoT-SC</span> samples occurs less than \\(n/2\\) times (i.e. internal knowledge might not support the task conf"
+    },
+    {
+      "value": "\\(n\\)",
+      "context": "d 5 steps on FEVER only take up 0.84% and 1.33% respectively.</span></span></span>.\nB)\n<span> <span>CoT-SC</span> \\(\\to\\) <span>ReAct</span></span>: when the majority answer among \\(n\\) <span>CoT-SC</span> samples occurs less than \\(n/2\\) times (i.e. internal knowledge might not support the task confidently), back off to <span>ReAct</span>.</p>\n</section>\n<sectio"
+    },
+    {
+      "value": "\\(n/2\\)",
+      "context": "pectively.</span></span></span>.\nB)\n<span> <span>CoT-SC</span> \\(\\to\\) <span>ReAct</span></span>: when the majority answer among \\(n\\) <span>CoT-SC</span> samples occurs less than \\(n/2\\) times (i.e. internal knowledge might not support the task confidently), back off to <span>ReAct</span>.</p>\n</section>\n<section>\nFinetuning\n\n<p>Due to the challenge of manually an"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": ">\n<td>60.4</td></tr>\n<tr>\n<td><span>Act</span></td>\n<td>25.7</td>\n<td>58.9</td></tr>\n<tr>\n<td><span>ReAct</span></td>\n<td>27.4</td>\n<td>60.9</td></tr>\n<tr>\n<td><span>CoT-SC</span> \\(\\to\\) <span>ReAct</span></td>\n<td>34.2</td>\n<td><span>64.6</span></td></tr>\n<tr>\n<td><span>ReAct\\(\\to\\)</span> <span>CoT-SC</span></td>\n<td><span>35.1</span></td>\n<td>62.0</td></tr>\n<tr"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "n>ReAct</span></td>\n<td>27.4</td>\n<td>60.9</td></tr>\n<tr>\n<td><span>CoT-SC</span> \\(\\to\\) <span>ReAct</span></td>\n<td>34.2</td>\n<td><span>64.6</span></td></tr>\n<tr>\n<td><span>ReAct\\(\\to\\)</span> <span>CoT-SC</span></td>\n<td><span>35.1</span></td>\n<td>62.0</td></tr>\n<tr>\n<td><span>Supervised SoTA<span><sup>5</sup><span><span><sup>5</sup>\n                          <s"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "ener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#S3.T1\"><span>1</span></a>, the best prompting method on HotpotQA and Fever are <span>ReAct</span> \\(\\to\\) <span>CoT-SC</span> and <span>CoT-SC</span> \\(\\to\\) <span>ReAct</span> respectively. Furthermore, Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://a"
+    },
+    {
+      "value": "\\(\\to\\)",
+      "context": "s://arxiv.org/html/2210.03629#S3.T1\"><span>1</span></a>, the best prompting method on HotpotQA and Fever are <span>ReAct</span> \\(\\to\\) <span>CoT-SC</span> and <span>CoT-SC</span> \\(\\to\\) <span>ReAct</span> respectively. Furthermore, Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#S3.T1\"><span>1</span></a> s"
+    },
+    {
+      "value": "\\(10^{5}\\)",
+      "context": ";(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib27\">Shridhar et&#160;al., 2020b</a>), an imitation learning agent trained on \\(10^{5}\\) expert trajectories for each task type<span><sup>7</sup><span><span><sup>7</sup>\n              <span>7</span>\n              \n              \n              \n            <a rel=\"noop"
+    },
+    {
+      "value": "\\(4,000\\)",
+      "context": "<h3><span>B.1 </span>HotpotQA Finetuning Details</h3>\n\n<p>For all finetuning we use a batch size of 64.\nOn PaLM-8B, we finetune <span>ReAct</span> and <span>Act</span> methods for \\(4,000\\) steps and <span>Standard</span> and <span>CoT</span> methods for \\(2,000\\) steps.\nOn PaLM-62B, we finetune <span>ReAct</span> and <span>Act</span> methods for \\(4,000\\) steps and "
+    },
+    {
+      "value": "\\(2,000\\)",
+      "context": "g we use a batch size of 64.\nOn PaLM-8B, we finetune <span>ReAct</span> and <span>Act</span> methods for \\(4,000\\) steps and <span>Standard</span> and <span>CoT</span> methods for \\(2,000\\) steps.\nOn PaLM-62B, we finetune <span>ReAct</span> and <span>Act</span> methods for \\(4,000\\) steps and <span>Standard</span> and <span>CoT</span> methods for \\(1,000\\) steps.\nWe "
+    },
+    {
+      "value": "\\(4,000\\)",
+      "context": "ethods for \\(4,000\\) steps and <span>Standard</span> and <span>CoT</span> methods for \\(2,000\\) steps.\nOn PaLM-62B, we finetune <span>ReAct</span> and <span>Act</span> methods for \\(4,000\\) steps and <span>Standard</span> and <span>CoT</span> methods for \\(1,000\\) steps.\nWe find <span>ReAct</span> and <span>Act</span> methods generally benefit from more training step"
+    },
+    {
+      "value": "\\(1,000\\)",
+      "context": "ethods for \\(2,000\\) steps.\nOn PaLM-62B, we finetune <span>ReAct</span> and <span>Act</span> methods for \\(4,000\\) steps and <span>Standard</span> and <span>CoT</span> methods for \\(1,000\\) steps.\nWe find <span>ReAct</span> and <span>Act</span> methods generally benefit from more training steps (and more training data), while <span>Standard</span> and <span>CoT</span"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": " 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean lettuce in diningtable.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> go to fridge 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>The fridge 1 is closed.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> ope"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "an>\n<span>\\(&gt;\\)<span> go to fridge 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>The fridge 1 is closed.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> open fridge 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>You open the fridge 1. The fridge 1 is open. In it, you see a cup 3, a egg 2, a potato 3, and a po"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "<span>\n<span><span>You open the fridge 1. The fridge 1 is open. In it, you see a cup 3, a egg 2, a potato 3, and a potato 2.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> go to diningtable 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a kn"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": " 2, a knife 1, a ladle 1, a lettuce 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> take lettuce 1 from diningtable 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>You pick up the lettuce 1 from the diningtable 1.</span></span>\n</span></td></"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "diningtable 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>You pick up the lettuce 1 from the diningtable 1.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> go to sinkbasin 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>On the sinkbasin 1, you see a apple 2, a ladle 2, a spoon 1, and a tomato 3.</span></span>\n</s"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>On the sinkbasin 1, you see a apple 2, a ladle 2, a spoon 1, and a tomato 3.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> clean lettuce 1 with sinkbasin 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>You clean the lettuce 1 using the sinkbasin 1.</span></span>\n</span></td></tr>\n"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "with sinkbasin 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>You clean the lettuce 1 using the sinkbasin 1.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> think: Now I clean a lettuce (1). Next, I need to put it in/on diningtable 1.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>OK.</span></span>\n</span></td></tr"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": " a lettuce (1). Next, I need to put it in/on diningtable 1.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>OK.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> go to diningtable 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a kn"
+    },
+    {
+      "value": "\\(&gt;\\)",
+      "context": "rk 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1.</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span>\\(&gt;\\)<span> put lettuce 1 in/on diningtable 1</span></span>\n</span></td></tr>\n<tr>\n<td>\n<span>\n<span><span>You put the lettuce 1 in/on the diningtable 1.</span></span>\n</span></td></tr>"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<span><sup>†</sup><span><span><sup>†</sup><span>thanks: </span>Work during Google internship. Projet page with code: <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://react-lm.github.io/\">https://react-lm.github.io/</a>.\n</span></span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<span><sup>†</sup><span>thanks: </span>Work during Google internship. Projet page with code: <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://react-lm.github.io/\">https://react-lm.github.io/</a>.\n</span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<span><sup>1</sup><span><span><sup>1</sup>\n            <span>1</span>\n            \n            \n            \n          We show some GPT-3&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib5\">Brown et&#160;al., 2020</a>) results in Appendix&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#A1.SS1\"><span>A.1</span></a>, which outperforms PaLM-540B. </span></span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<span><sup>1</sup>\n            <span>1</span>\n            \n            \n            \n          We show some GPT-3&#160;(<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib5\">Brown et&#160;al., 2020</a>) results in Appendix&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#A1.SS1\"><span>A.1</span></a>, which outperforms PaLM-540B. </span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<span><sup>2</sup><span><span><sup>2</sup>\n                <span>2</span>\n                \n                \n                \n              We find more examples do not improve performance.</span></span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<span><sup>2</sup>\n                <span>2</span>\n                \n                \n                \n              We find more examples do not improve performance.</span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<span><sup>3</sup><span><span><sup>3</sup>\n                <span>3</span>\n                \n                \n                \n              Of all trajectories with correct final answers, those with 7 steps on HotpotQA and 5 steps on FEVER only take up 0.84% and 1.33% respectively.</span></span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "3",
+      "html": "<sup>3</sup>",
+      "context": "<span><sup>3</sup>\n                <span>3</span>\n                \n                \n                \n              Of all trajectories with correct final answers, those with 7 steps on HotpotQA and 5 steps on FEVER only take up 0.84% and 1.33% respectively.</span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<span><sup>4</sup><span><span><sup>4</sup>\n                          <span><span>4</span></span>\n                          \n                          \n                          \n                        <span>HotpotQA EM is 27.1, 28.9, 33.8 for </span><span>Standard</span><span>, </span><span>CoT</span><span>, </span><span>CoT-SC</span><span> in </span><a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib33\">Wang et&#160;al. (2022b)</a><span>.</span></span></span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "4",
+      "html": "<sup>4</sup>",
+      "context": "<span><sup>4</sup>\n                          <span><span>4</span></span>\n                          \n                          \n                          \n                        <span>HotpotQA EM is 27.1, 28.9, 33.8 for </span><span>Standard</span><span>, </span><span>CoT</span><span>, </span><span>CoT-SC</span><span> in </span><a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib33\">Wang et&#160;al. (2022b)</a><span>.</span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<span><sup>5</sup><span><span><sup>5</sup>\n                          <span><span>5</span></span>\n                          \n                          \n                          \n                        <span>(</span><a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib40\">Zhu et&#160;al., 2021</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib18\">Lewis et&#160;al., 2020</a><span>)</span></span></span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "5",
+      "html": "<sup>5</sup>",
+      "context": "<span><sup>5</sup>\n                          <span><span>5</span></span>\n                          \n                          \n                          \n                        <span>(</span><a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib40\">Zhu et&#160;al., 2021</a>; <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib18\">Lewis et&#160;al., 2020</a><span>)</span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<span><sup>6</sup><span><span><sup>6</sup>\n                <span>6</span>\n                \n                \n                \n              We suspect that this could be due to the sub-optimal greedy decoding procedure, and future work using better decoding (e.g. beam search) might help address this issue.</span></span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "6",
+      "html": "<sup>6</sup>",
+      "context": "<span><sup>6</sup>\n                <span>6</span>\n                \n                \n                \n              We suspect that this could be due to the sub-optimal greedy decoding procedure, and future work using better decoding (e.g. beam search) might help address this issue.</span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<span><sup>7</sup><span><span><sup>7</sup>\n              <span>7</span>\n              \n              \n              \n            <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib22\">Micheli &amp; Fleuret (2021)</a> finetuned a GPT-2 model on 3553 task instances and achieved a much improved performance than BUTLER, but it is trained on all task types, thus not included as a baseline.</span></span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "7",
+      "html": "<sup>7</sup>",
+      "context": "<span><sup>7</sup>\n              <span>7</span>\n              \n              \n              \n            <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib22\">Micheli &amp; Fleuret (2021)</a> finetuned a GPT-2 model on 3553 task instances and achieved a much improved performance than BUTLER, but it is trained on all task types, thus not included as a baseline.</span>"
+    },
+    {
+      "tag": "SUB",
+      "value": "g",
+      "html": "<sub><span>g</span></sub>",
+      "context": "<td>BUTLER<sub><span>g</span></sub> (best of 8)</td>"
+    },
+    {
+      "tag": "SUB",
+      "value": "g",
+      "html": "<sub><span>g</span></sub>",
+      "context": "<figcaption><span>Table 3: </span>\nAlfWorld task-specific success rates (%).\nBUTLER and BUTLER<sub><span>g</span></sub> results are from Table 4 of&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/2210.03629#bib.bib27\">Shridhar et&#160;al. (2020b)</a>.\nAll methods use greedy decoding, except that BUTLER uses beam search.\n</figcaption>"
+    },
+    {
+      "tag": "SUP",
+      "value": "8",
+      "html": "<sup>8</sup>",
+      "context": "<span><sup>8</sup><span><span><sup>8</sup>\n              <span>8</span>\n              \n              \n              \n            Human feedback can also be incorporated in a complementary manner but we leave it for future work.</span></span></span>"
+    },
+    {
+      "tag": "SUP",
+      "value": "8",
+      "html": "<sup>8</sup>",
+      "context": "<span><sup>8</sup>\n              <span>8</span>\n              \n              \n              \n            Human feedback can also be incorporated in a complementary manner but we leave it for future work.</span>"
+    }
+  ],
+  "headings": [
+    "1 Introduction",
+    "2 ReAct: Synergizing Reasoning + Acting",
+    "3 Knowledge-Intensive Reasoning Tasks",
+    "3.1 Setup",
+    "3.2 Methods",
+    "3.3 Results and Observations",
+    "4 Decision Making Tasks",
+    "5 Related Work",
+    "6 Conclusion",
+    "Acknowledgments",
+    "Reproducibility Statement",
+    "Ethics Statement",
+    "References",
+    "Appendix A Additional Results",
+    "A.1 GPT-3 Experiments",
+    "A.2 ReAct obtains up-to-date knowledge on HotpotQA",
+    "A.3 Human-in-the-loop behavior correction on AlfWorld",
+    "Appendix B Experiment Details",
+    "B.1 HotpotQA Finetuning Details",
+    "B.2 AlfWorld IM-Style Details",
+    "Appendix C Prompts",
+    "C.1 HotpotQA",
+    "C.2 Fever",
+    "C.3 Webshop",
+    "C.4 ALFWorld",
+    "Appendix D Trajectories",
+    "D.1 FEVER Trajectories",
+    "D.2 ALFWorld Trajectories",
+    "D.2.1 ReAct trajectory",
+    "D.2.2 Act trajectory",
+    "D.2.3 ReAct-IM trajectory",
+    "D.3 Webshop Trajectories",
+    "Appendix E More Analysis",
+    "E.1 Success and Failure Modes Analysis"
+  ],
+  "images": [
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/teaser-new.svg",
+      "alt": "Figure 1: (1) Comparison of 4 prompting methods, (a) Standard, (b) Chain-of-thought (CoT, Reason Only), (c) Act-only, and (d) ReAct (Reason+Act), solving a HotpotQA (Yang et al., 2018) question. (2) Comparison of (a) Act-only and (b) ReAct prompting to solve an AlfWorld (Shridhar et al., 2020b) game. In both domains, we omit in-context examples in the prompt, and only show task solving trajectories generated by the model (Act, Thought) and the environment (Obs)."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/cots_scale.svg",
+      "alt": "Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/cots_scale.svg",
+      "alt": "Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/fever_cots_scale.svg",
+      "alt": "Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/hotpot_finetune.svg",
+      "alt": "Figure 3: Scaling results for prompting and finetuning on HotPotQA with ReAct (ours) and baselines."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/date.svg",
+      "alt": "Figure 4: Another example HotpotQA question, where the original label is outdated. Only ReAct is able to obtain the up-to-date answer thanks to real-world web interaction plus reasoning."
+    },
+    {
+      "src": "https://arxiv.org/html/2210.03629v3/human_edit.svg",
+      "alt": "Figure 5: A human-in-the-loop behavior correction example with ReAct in AlfWorld. (a) ReAct trajectory fails due to a hallucinating thought (Act 17). (b) By a human simply editing two thoughts (Act 17, 23), the ReAct trajectory produces desirable reasoning traces and actions and succeeds."
+    }
+  ]
+}

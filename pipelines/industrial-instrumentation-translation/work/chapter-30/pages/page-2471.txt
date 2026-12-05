@@ -1,0 +1,49 @@
+2444                     CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+    It is worthy to note that multiple-order lags are constructively applied in electronics when the
+express goal is to create oscillations. If a series of RC “lag” networks are used to feed the output
+of an inverting amplifier circuit back to its input with sufficient signal strength intact16 , and those
+networks introduce another 180 degrees of phase shift, the total loop phase shift will be 360o (i.e.
+positive feedback) and the circuit will self-oscillate. This is called an RC phase-shift oscillator circuit:
+
+
+
+                                                                                 VCC
+                      RC phase-shift oscillator circuit
+
+
+                  Lag            Lag            Lag
+                                                                                                         Vout
+                 C              C              C                  Vin
+
+
+                     R              R              R
+
+
+
+
+                     Feedback                                                Feedback
+
+    The amplifier works just like a proportional-only process controller, with action set for negative
+feedback. The resistor-capacitor networks act like the lags inherent to the process being controlled.
+Given enough controller (amplifier) gain, the cascaded lags in the process (RC networks) create
+the perfect conditions for self-oscillation. The amplifier creates the first 180o of phase shift (being
+inverting in nature), while the RC networks collectively create the other 180o of phase shift to give
+a total phase shift of 360o (positive, or regenerative feedback).
+    In theory, the most phase shift a single RC network can create is −90o , but even that is not
+practical17 . This is why more than two RC phase-shifting networks are required for successful
+operation of an RC phase-shift oscillator circuit.
+(1) and the total loop phase shift is 360o .
+  16 The conditions necessary for self-sustaining oscillations to occur is a total phase shift of 360o and a total loop
+
+gain of 1. Merely having positive feedback or having a total gain of 1 or more will not guarantee self-sustaining
+oscillations; both conditions must simultaneously exist. As a measure of how close any feedback system is to this
+critical confluence of conditions, we may quantify a system’s phase margin (how many degrees of phase shift the
+system is away from 360o while at a loop gain of 1) and/or a system’s gain margin (how many decibels of gain the
+system is away from 0 dB while at a phase shift of 360o ). The less phase or gain margin a feedback system has, the
+closer it is to a condition of instability.
+  17 At maximum phase shift, the gain of any first-order RC network is zero. Both phase shift and attenuation in an
+
+RC lag network are frequency-dependent: as frequency increases, phase shift grows larger (from 0o to a maximum of
+−90o ) and the output signal grows weaker. At its theoretical maximum phase shift of exactly −90o , the output signal
+would be reduced to nothing!

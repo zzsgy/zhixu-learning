@@ -1,0 +1,26 @@
+29.12. ANALOG ELECTRONIC PID CONTROLLERS                                                                     2351
+
+range of minutes rather than seconds) in the integrator and differentiator functions using non-
+polarized capacitors28 .
+    This controller implements the so-called ideal PID algorithm, with the proportional (gain) value
+distributing to the integral and derivative terms:
+                                                 
+                                1              de
+                                   Z
+                 m = Kp e +          e dt + τd                Ideal PID equation
+                                τi             dt
+   We may determine this from the schematic diagram by noting that the I and D functions each
+receive their input signals from the output of the proportional amplifier (the one with the Rprop
+potentiometer). Adjusting Rprop affects not only the controller’s proportional gain, but also the
+sensitivity of τi and τd .
+
+   An actual implementation of this PID controller in printed circuit board form appears here:
+
+
+
+
+  28 This particular design has integral and derivative time value limits of 10 seconds, maximum. These relatively
+
+“quick” tuning values are the result of having to use non-polarized capacitors in the integrator and differentiator
+stages. The practical limits of cost and size restrict the maximum value of on-board capacitance to around 10 µF
+each.

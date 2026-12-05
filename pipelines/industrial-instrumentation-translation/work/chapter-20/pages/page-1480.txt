@@ -1,0 +1,48 @@
+20.4. DISPLACEMENT                                                                                               1453
+
+   Using these two pressure values and some interpolation, we may generate a 5-point calibration
+table (assuming a 4-20 mA transmitter output signal range) for this interface level measurement
+system:
+
+             Interface level          Percent          Differential pressure             Transmitter
+                                      of range            at transmitter                   output
+                    4.5 ft               0%                 −16.2 ”W.C.                      4 mA
+                   5.25 ft              25 %               −13.32 ”W.C.                      8 mA
+                     6 ft               50 %               −10.44 ”W.C.                     12 mA
+                   6.75 ft              75 %                −7.56 ”W.C.                     16 mA
+                    7.5 ft             100 %                −4.68 ”W.C.                     20 mA
+
+    When the time comes to bench-calibrate this instrument in the shop, the easiest way to do so
+will be to set the two remote diaphragms on the workbench (at the same level), then apply 16.2 to
+4.68 inches of water column pressure to the low remote seal diaphragm with the other diaphragm
+at atmospheric pressure to simulate the desired range of negative differential pressures13 .
+
+    The more mathematically inclined reader will notice that the span of this instrument (Span =
+URV − LRV) is equal to the span of the interface level (3 feet, or 36 inches) multiplied by the
+difference in specific gravities (1.1 − 0.78):
+
+                                   Span in ”W.C. = (36 inches)(1.1 − 0.78)
+
+
+                                               Span = 11.52 ”W.C.
+    Looking at our two “thought experiment” illustrations, we see that the only difference between
+the two scenarios is the type of liquid filling that 3-foot region between the LRV and URV marks.
+Therefore, the only difference between the transmitter’s pressures in those two conditions will be
+the difference in height multiplied by the difference in density. Not only is this an easy way for us
+to quickly calculate the necessary transmitter span, but it also is a way for us to check our previous
+work: we see that the difference between the LRV and URV pressures is indeed a difference of 11.52
+inches water column just as this method predicts.
+
+
+20.4        Displacement
+Displacer level instruments exploit Archimedes’ Principle to detect liquid level by continuously
+measuring the weight of an object (called the displacer ) immersed in the process liquid. As liquid
+level increases, the displacer experiences a greater buoyant force, making it appear lighter to the
+sensing instrument, which interprets the loss of weight as an increase in level and transmits a
+proportional output signal.
+   13 Remember that a differential pressure instrument cannot “tell the difference” between a positive pressure applied
+
+to the low side, an equal vacuum applied to the high side, or an equivalent difference of two positive pressures with
+the low side’s pressure exceeding the high side’s pressure. Simulating the exact process pressures experienced in the
+field to a transmitter on a workbench would be exceedingly complicated, so we “cheat” by simplifying the calibration
+setup and applying the equivalent difference of pressure only to the “low” side.

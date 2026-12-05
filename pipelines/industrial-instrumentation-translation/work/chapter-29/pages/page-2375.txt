@@ -1,0 +1,52 @@
+2348                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+    If we simply swap25 the locations of the resistor and capacitor in the feedback network of this
+operational amplifier circuit, we create an integrator circuit where the output voltage rate-of-change
+is proportional to the input voltage:
+
+                                       R                   C
+                                                                                 1
+                          A                                                  -      ∫Α dt
+                                                                                 RC
+                                                       −
+
+                                                       +
+
+
+
+    This integrator circuit provides the exact inverse function of the differentiator. Rather than a
+changing input signal generating an output signal proportional to the input’s rate of change, an
+input signal in this circuit controls the rate at which the output signal changes.
+    The way it works is by acting as a current source, pumping current into the capacitor at a value
+determined by the input voltage and the resistor value. Just as in the previous (differentiator) circuit
+where the inverting terminal of the amplifier was a “virtual ground” point, the input voltage in this
+circuit is impressed across the resistor R. This creates a current which must go through capacitor
+C on its way either to or from the amplifier’s output terminal. As we have seen in the capacitor’s
+equation (I = C dVdt ), a current forced through a capacitor causes the capacitor’s voltage to change
+over time. This changing voltage becomes the output signal of the integrator circuit. As in the case
+of the differentiator circuit, the mathematical term RC is the time constant of this circuit as well.
+Being an integrator, we customarily represent this “integral” time constant as τi .
+    Any amount of change in output voltage (∆Vout ) occurring between some initial time (t0 ) and a
+finishing time (tf ) may be calculated by the following integral:
+                                                       Z tf
+                                                    1
+                                       ∆Vout = −            Vin dt
+                                                   RC t0
+    If we wish to know the absolute output voltage at the end of that time interval, all we need to
+do is add the circuit’s initial output voltage (V0 , i.e. the voltage stored in the capacitor at the initial
+time t0 ) to the calculated change:
+                                                      Z tf
+                                                 1
+                                      Vout = −             Vin dt + V0
+                                                RC t0
+  25 This inversion of function caused by the swapping of input and feedback components in an operational amplifier
+
+circuit points to a fundamental principle of negative feedback networks: namely, that placing a mathematical element
+within the feedback loop causes the amplifier to exhibit the inverse of that element’s intrinsic function. This is
+why voltage dividers placed within the feedback loop cause an opamp to have a multiplicative gain (division →
+multiplication). A circuit element exhibiting a logarithmic response, when placed within a negative feedback loop,
+will cause the amplifier to exhibit an exponential response (logarithm → exponent). Here, an element having a time-
+differentiating response, when placed inside the feedback loop, causes the amplifier to time-integrate (differentiation →
+integration). Since the opamp’s output voltage must assume any value possible to maintain (nearly) zero differential
+voltage at the input terminals, placing a mathematical function in the feedback loop forces the output to assume the
+inverse of that function in order to “cancel out” its effects and achieve balance at the input terminals.

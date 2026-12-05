@@ -1,0 +1,29 @@
+2458                CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+30.2.2     Identifying process and system hazards
+When students practice PID control in an Instrumentation program, they usually do so using
+computer simulation software and/or “toy” processes constructed in a lab environment. A potential
+disadvantage to this learning environment is a failure to recognize real problems that may develop
+when tuning an actual production process. Rarely will you find a completely isolated feedback loop
+in industry: generally there are interactive effects between control loops in a process, which means
+one cannot proceed to tune a loop with impunity.
+    A very important question to ask the operations personnel before tuning a loop is, “How far and
+how fast am I allowed to let the process variable increase and decrease?” Processes and process
+equipment may become dangerously unstable, for example, if certain temperatures become to high
+(or too low, as is the case in process liquids that solidify when cold). It is not uncommon for certain
+control loops in a process to be equipped with alarms, either hard or soft, that automatically shut
+down equipment if exceeded. Clearly, these “shutdown” limits must be avoided during the tuning
+of the process loop.
+    One should also examine the control strategy before proceeding to tune. Is this a cascaded
+loop? If so, the slave controller needs to be tuned before the master. Does this loop incorporate
+feedforward action to act on load changes? If so, the effectiveness of that feedforward loop (gain,
+dynamic compensation) should be checked and adjusted before the feedback loop is tuned. Are
+there limits in this loop? Is this a selector or override control strategy? If so, you need to be able
+to clearly tell which loop components are selected, and which signals are being limited, at any given
+time.
+    Another consideration is whether or not the process is in a “normal” condition before you attempt
+to improve its performance. Ask the operations personnel if this is a typical day, or if there is
+some abnormal condition in effect (equipment shutdown, re-routing of flows, significantly different
+production rates, etc.) that might skew the response of the process loop to be tuned. Once again
+we see a need for input from the operations personnel, because they know the day-to-day behavior
+of the system better than anyone else.

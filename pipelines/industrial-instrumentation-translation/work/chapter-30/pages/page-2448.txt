@@ -1,0 +1,46 @@
+30.1. PROCESS CHARACTERISTICS                                                                       2421
+
+manual valve at the vessel outlet causes the outgoing flow rate to increase. This causes the mass
+imbalance rate to be less than it was before, resulting in a decreased integration rate (rate of level
+rise). Thus, the liquid level still rises, but at a slower and slower rate as time goes on. Eventually,
+the liquid level will become high enough that the pressure across the manual valve forces a flow rate
+out of the vessel equal to the flow rate into the vessel. At this point, with matched flow rates, the
+liquid level stabilizes with no corrective action from the controller (remember, the step-change in
+output was made in manual mode!). Note the final result of letting the outgoing flow be a function
+of liquid level: what used to be an integrating process has now become a self-regulating process, albeit
+one with a substantial lag time.
+    Many processes ideally categorized as integrating actually behave in this manner. Although the
+manipulated variable may control the flow rate into or out of a process, the other flow rates often
+change with the process variable. Returning to our list of integrating process examples, we see how
+a PV-variable load in each case can make the process self-regulate:
+
+   • Liquid level control – mass balance – if the in-flow naturally decreases as liquid level rises
+     and/or the out-flow naturally increases as liquid level rises, the vessel’s liquid level will tend
+     to self-regulate instead of integrate
+
+   • Gas pressure control – mass balance – if in-flow naturally decreases as pressure rises and/or
+     the out-flow naturally increases as pressure rises, the vessel’s pressure will tend to self-regulate
+     instead of integrate
+
+   • Storage bin level control – mass balance – if the draw from the bin increases with bin level
+     (greater weight pushing material out at a faster rate), the bin’s level will tend to self-regulate
+     instead of integrate
+
+   • Temperature control – energy balance – if the process naturally loses heat at a faster rate as
+     temperature increases and/or the process naturally takes in less heat as temperature rises, the
+     temperature will tend to self-regulate instead of integrate
+
+   • Speed control – energy balance – if drag forces on the object increase with speed (as they
+     usually do for any fast-moving object), the speed will tend to self-regulate instead of integrate
+
+    We may generalize all these examples of integrating processes turned self-regulating by noting
+the one aspect common to all of them: some natural form of negative feedback exists internally to
+bring the system back into equilibrium. In the mass-balance examples, the physics of the process
+ensure a new balance point will eventually be reached because the in-flow(s) and/or out-flow(s)
+naturally change in ways that oppose any change in the process variable. In the energy-balance
+examples, the laws of physics again conspire to ensure a new equilibrium because the energy gains
+and/or losses naturally change in ways that oppose any change in the process variable. The presence
+of a control system is, of course, the ultimate example of negative feedback working to stabilize the
+process variable. However, the control system may not be the only form of negative feedback at
+work in a process. All self-regulating processes are that way because they intrinsically possess some
+degree of negative feedback acting as a sort of natural, proportional-only control system.

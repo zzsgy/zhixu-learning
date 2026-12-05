@@ -1,0 +1,52 @@
+2538                                                   CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+   The situation is not as simple in systems where the feedforward control is not precisely balancing
+mass-flow or energy rates. By contrast, let us examine the following pH neutralization system
+equipped with feedforward control action. Here, the incoming liquid is alkaline (pH greater than 7),
+and the control system’s job is to mix just enough acid reagent to “neutralize” the solution (bring
+the pH value down to 7):
+
+
+                                                       Σ
+                                                               feedback control
+                              AY
+
+
+
+
+                                 feedforward control
+    Acid
+                                                       pH                            AIC
+
+                              AT
+
+
+
+
+                                                                                      feedback control
+                                                                               r
+                                                                              Moto
+ Influent
+
+
+
+
+                                                                                                         pH
+
+                                                                                     AT
+
+                                                            Mixing agitator
+                                                                                                              Effluent
+
+     Controlling the pH (acidity/alkalinity) of a liquid solution is challenging for many reasons, not
+the least of which being the need to have adequate mixing time for the reagent to react with the
+influent. This mixing time translates to dead time in the feedback control system. If the influent’s
+pH suddenly changes for any reason, the feedback control system will be slow to alter the reagent flow
+rate due to this dead time, causing long-lasting deviations from setpoint. The goal of the feedforward
+signal (from the influent pH transmitter to the summer) is to preemptively adjust reagent flow rate
+according to how alkaline the incoming flow is, countering any sudden changes in influent pH so the
+feedback control system doesn’t have to take (delayed) action.
+     Once again, it is appropriate to ask the question, “how do we know the amount of feedforward
+action that will be adequate for this process, and how do we adjust it if it is too much or too
+little?” It would be blind luck if the system happened to work perfectly as shown, with the influent
+pH transmitter’s signal going straight to the summing function to be added to the pH controller’s

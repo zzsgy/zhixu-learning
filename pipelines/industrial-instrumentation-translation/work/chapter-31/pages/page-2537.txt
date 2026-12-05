@@ -1,0 +1,62 @@
+2510                                               CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+   A common implementation of cascade control is where a flow controller receives a setpoint from
+some other process controller (pressure, temperature, level, analytical, etc.), fluid flow being one of
+the fastest-responding process types in existence. A feedwater control system for a steam boiler –
+shown here in pneumatic form – is a good example:
+
+
+                                                                                    Exhaust stack
+
+                                                                               A.S.
+
+                                                                                                         Steam
+                                  A.S.
+                                                           Level transmitter
+                        Level                                                              Steam drum
+                      Indicating          LIC                                  LT
+                                                    3-15 PSI level
+                      Controller                     measurement                            water
+               A.S.                                     signal
+                                   SP        PV
+
+
+
+
+                                                                                        Riser
+                                                                                        tubes
+                                   3-15 PSI cascaded
+                 FIC      Flow setpoint signal                                              Downcomer
+                        Indicating                                                               tubes
+          SP      PV
+                        Controller
+                        3-15 PSI flow
+                        measurement                     Air-operated
+                           signal                       control valve
+                                                                                           Mud drum
+                                        3-15 PSI
+                                         control
+                                          signal                          er
+                                                                        rn
+                                                                     Bu
+                      FT                 A.S.
+                               Flow
+                            transmitter
+
+                            Feedwater
+
+
+
+    The “secondary” or “slave” flow controller works to maintain feedwater flow to the boiler at
+whatever flow rate is desired by the level controller. If feedwater pressure happens to increase or
+decrease, any resulting changes in flow will be quickly countered by the flow controller without the
+level controller having to react to a consequent upset in steam drum water level. Thus, cascade
+control works to guard against steam drum level instability resulting from changes in the feedwater
+flow caused by factors outside the boiler. As stated previously, the slave (flow) controller effectively
+shields the master (level) controller from loads in the feedwater supply system, so that master
+controller doesn’t have to deal with those loads.
+    This level/flow cascade control system also embodies the principle of the secondary (slave) loop
+being faster-responding than the primary (master) loop. Water flow is an inherently fast process,
+the flow rate responding immediately to changes in valve position. By contrast, water level is a much
+slower-responding type of process. If you perform a “thought experiment” where the feedwater valve
+is suddenly opened fully, it is easy to see that the feedwater flow rate will immediately reach its full

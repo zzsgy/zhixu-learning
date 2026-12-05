@@ -1,0 +1,24 @@
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                        2565
+
+    Although lead-lag functions for process control systems may be constructed from analog electronic
+components, modern systems implement the function arithmetically using digital microprocessors.
+A typical time-domain equation describing a digital lead/lag function block’s output response (y)
+to an input step-change from zero (0) to magnitude x over time (t) is as follows:
+                                                                !
+                                                   τlead − τlag
+                                      y =x 1+                t
+                                                    τlag e τlag
+    As you can see, if the two time constants are set equal to each other (τlead = τlag ), the second
+term inside the parentheses will have a value of zero at all times, reducing the equation to y = x.
+If the lead time constant exceeds the lag time constant (τlead > τlag ), then the fraction will begin
+with a positive value and decay to zero over time, giving us the “spike” response we expect from a
+lead function. Conversely, if the lag time constant exceeds the lead (τlag > τlead ), the fraction will
+begin with a negative value at time = 0 (the beginning of the step-change) and decay to zero over
+time, giving us the “sawtooth” response we expect from a lag function.
+    It should also be evident from an examination of this equation that the “decay” time of the
+lead/lag function is set by the lag time constant (τlag ). Even if we just need the function to produce
+a “lead” response, we must still properly set τlag in order for the lead response to decay at the
+correct rate for our control system. The intensity of the lead function (i.e. how far it “spikes” when
+presented with a step-change in input signal) varies with the ratio ττlead lag
+                                                                               , but the duration of the
+“settling” following that step-change is entirely set by τlag .

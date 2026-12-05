@@ -1,0 +1,1966 @@
+=== SOURCE_PDF_PAGE 1860 ===
+23.7. GAS FILTER CORRELATION (GFC) SPECTROSCOPY                                                         1833
+
+
+
+    The detector used in the X-STREAM NDIR analyzer is a modern variant of the Luft detector,
+
+with a micro-flow sensing element detecting pulses of gas flow between two chambers. In this
+
+particular analyzer the detector chambers are filled with carbon monoxide (CO) gas, to sensitize it
+
+to that species:
+
+
+
+
+
+
+
+
+
+   This instrument’s maximum detection range happens to be 0 to 1000 ppm of carbon monoxide,
+
+with the ability to turn down to a range of 0 to 400 ppm.
+
+
+
+
+
+23.7       Gas Filter Correlation (GFC) spectroscopy
+
+Using filter cells to eliminate wavelengths associated with interfering gases is called positive filtering
+
+in the field of spectroscopy. You may think of this as filtering out all the wavelengths the instrument
+
+should not “care about.” In order for positive filtering to be completely effective, the analyzer
+
+must filter out all wavelengths associated with all interfering species. In some applications, this may
+
+require multiple filters stacked in “series,” each one filtering out wavelengths for a different interfering
+
+gas. Not only is this technique cumbersome when multiple interfering “species” are present in the
+
+sample, but it is completely useless when the interfering species are unknown.
+
+    A different filtering technique called negative filtering does just the opposite: placing a filter cell in
+
+the path of the light to absorb all the wavelengths associated with the gas of interest, leaving all other
+
+wavelengths unattenuated. One application of this technique is called Gas Filter Correlation, or GFC
+
+spectroscopy. This same technique is alternatively referred to as Interference Filter Correlation, or
+
+IFC spectroscopy.
+
+=== SOURCE_PDF_PAGE 1861 ===
+1834                                   CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    Gas filter correlation analyzers use a single gas cell rather than dual cells (sample and reference),
+
+through which a light beam of alternating spectrum is passed. A rotating filter wheel creates this
+
+alternating spectrum:
+
+
+
+                                Gas Filter Correlation (GFC) spectrometer
+
+
+
+                                                            Gas sample in    Gas sample out
+
+
+
+
+
+
+
+
+
+           Light source                                              (Sample gas)               Detector
+
+
+
+
+
+                   Shaft
+
+
+
+
+
+
+
+
+
+                     Filled with gas                  Non-specific
+
+                      of interest                       filter
+
+                                          Rotating
+
+                                       filter wheel
+
+
+
+
+
+    The filter wheel consists of two transparent halves: one containing a high concentration of the
+
+gas of interest, and the other designed to consistently attenuate every light wavelength (i.e. the
+
+entire spectrum) emitted by the source. The attenuation factor of the “neutral” half of this filter
+
+wheel is precisely adjusted so that the same gross intensity of infrared light enters the sample gas cell
+
+at all times, regardless of the filter wheel’s position. The light detector positioned after the sample
+
+cell must be designed for non-specific response to light (i.e. not selective to certain wavelengths of
+
+light). Unlike a Luft detector, we want this detector to respond to a broad spectrum of light.
+
+    If the sample gas chamber contains nothing but non-absorbing gases, the detector will generate
+
+a steady (unchanging) signal48 because it receives the same total light intensity during each half of
+
+the filter wheel’s rotation, albeit at different wavelengths during each half of the wheel’s rotation.
+
+    If some of our gas of interest enters the sample cell, it will begin to absorb some of the light during
+
+the time when the “neutral” filter aligns in front of the cell. During the other half of the filter’s
+
+rotation (when the light must pass through the high gas concentration chamber), our gas of interest
+
+inside the sample cell has no effect, because all those wavelengths of light have been eliminated by
+
+the filter. The result is a changing signal at the detector49 , the amplitude of oscillation proportional
+
+  48 Real GFC analyzers also have a chopper wheel preceding the filter wheel to create a pulsating light beam. This
+
+
+
+causes the detector signal to pulsate as well, allowing the analyzer to electronically filter out sensor “drift” just as
+
+in the dual-beam NDIR analyzer design. The chopper wheel has been eliminated from this diagram (and from the
+
+discussion) for simplicity. If it were not for the chopper wheel, the GFC analyzer would be prone to measurement
+
+errors caused by detector drift.
+
+  49 As previously mentioned, real GFC analyzers have a chopper wheel preceding the filter wheel to make the light
+
+
+
+beam pulse in addition to changing its spectral composition. This chopper wheel generates multiple light pulses per
+
+rotation of the filter wheel. Thus, the signal output by the detector is actually an amplitude-modulated waveform,
+
+with the “carrier” frequency being the chopper wheel’s pulsing and the slower “modulating” frequency being the filter
+
+wheel’s rotation cycle. Hopefully by now you see why I decided to omit the chopper wheel “for simplicity.”
+
+=== SOURCE_PDF_PAGE 1862 ===
+23.7. GAS FILTER CORRELATION (GFC) SPECTROSCOPY                                                      1835
+
+
+
+to the concentration of “correlating” gas (matching the absorption spectrum of the rotating filter’s
+
+gas) inside the sample cell.
+
+    The effect of “interfering” gases in the sample cell depends on the nature of those gases. An
+
+“interfering” gas with an absorption spectrum encompassed by the absorption spectrum of the gas
+
+of interest would be indistinguishable from the gas of interest by this instrument – we would say
+
+this gas has a positive interference. Such a gas would absorb wavelengths of light from the beam
+
+during the time light passes through the “neutral” filter, and it would absorb no wavelengths during
+
+the time light passes through the gas filter, just like the gas of interest. A different “interfering” gas
+
+absorbing completely different wavelengths of light than our gas of interest would absorb light at
+
+all times regardless of the filter wheel’s position. However, given an equal percentage of absorption
+
+in a region of the spectrum untouched by the gas filter side of the wheel, but uniformly attenuated
+
+by the “neutral” side of the wheel, means that the effect of this gas would be to absorb more light
+
+during the gas-filtered part of the wheel’s rotation and less light through the “neutral-filtered” part
+
+of the wheel’s rotation – just the opposite of positive interference. Thus, a gas with an absorption
+
+spectrum wholly different from our gas of interest will have a negative interference effect.
+
+    In order to avoid interference of any kind from gases other than the one we are interested in
+
+measuring, the effects of positive and negative correlation interference must cancel. Fortunately for
+
+this technique, most interfering gases partially overlap spectra with most gases of interest. If the
+
+degree of overlap is approximately even, the positive and negative interferences will indeed cancel
+
+each other, resulting in little or no interference from the “interfering” gas.
+
+    To re-phrase this principle: if the absorption spectrum of a gas perfectly correlates with the
+
+spectrum for our gas of interest, the effect will be “positive,” making the analyzer think there is a
+
+greater concentration of the gas of interest than there actually is. If the absorption spectrum of a
+
+gas is perfectly anti-correlated with the spectrum of our gas of interest, the effect will be “negative,”
+
+making the analyzer think there is a weaker concentration of our gas of interest than there actually
+
+is. However, if the absorption spectrum of any gas is completely uncorrelated (i.e. random overlap
+
+of spectra) with the spectrum for our gas of interest, there interference will be neutral (little or no
+
+effect).
+
+    This makes the Gas Filter Correlation (GFC) analyzer ideally suited to distinguish gases whose
+
+spectra overlap over the same general ranges but differ in fine detail (i.e. where the individual
+
+“peaks” and “dips” in the different spectra randomly intersect). One such practical application for
+
+GFC analyzers is combustion exhaust gas analysis for carbon monoxide (CO) in the presence of
+
+carbon dioxide (CO2 ) and water vapor. Unlike the dual-beam “Luft detector” style of analyzer, the
+
+GFC analyzer does not require individual filter cells for each interfering species of gas. This is a
+
+major advantage where multiple interfering gases coexist with the gas of interest.
+
+=== SOURCE_PDF_PAGE 1863 ===
+1836                           CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   Being a single-beam style of analyzer, GFC instruments are much easier to implement as open-air
+
+gas analyzers than dual-beam designs. Dual-beam analyzers require sample and reference cells of
+
+equal length and identical construction, in order to draw a comparison between the light passing
+
+through sample versus the same light passing through a completely non-absorbing gas. Single-beam
+
+analyzers have no need for a reference light path, and so the sample beam may be passed through
+
+open air (or through the diameter of an exhaust stack, for example) to sense gases anywhere in
+
+that region, rather than be limited to the physical length of any gas-filled cell. Recall from the
+
+Beer-Lambert law that absorbance increases in direct proportion to the path length of the light:
+
+                                                       
+
+                                                        I0
+
+                                        A = abc = log
+
+                                                        I
+
+Where,
+
+  A = Absorbance
+
+  a = Extinction coefficient for photon-absorbing substance(s)
+
+  b = Path length of light traveling through the sample
+
+  c = Concentration of photon-absorbing substance in the sample
+
+  I0 = Intensity of source (incident) light
+
+  I = Intensity of received light after passing through the sample
+
+
+
+   The longer the path length, the more light will be absorbed by the gas, all other factors being
+
+equal. This increases the analyzer’s sensitivity to low concentrations, which is especially important
+
+when measuring gas concentrations in the low parts-per-million (ppm) or even parts-per-billion (ppb)
+
+range.
+
+=== SOURCE_PDF_PAGE 1864 ===
+23.7. GAS FILTER CORRELATION (GFC) SPECTROSCOPY                                                     1837
+
+
+
+   An example diagram for a GFC analyzer used to measure gas concentrations in open air is shown
+
+here:
+
+
+
+
+
+                                GFC spectrometer used in open-air measurement
+
+
+
+
+
+
+
+                                     Detector
+
+
+
+
+
+                           Beam splitter
+
+
+
+ Light source                                                   (Sample path)                       Mirror
+
+
+
+
+
+
+
+
+
+ Shaft
+
+                                             (lost light)
+
+
+
+
+
+
+
+
+
+   Filled with gas                  Non-specific
+
+    of interest                       filter
+
+                        Rotating
+
+                     filter wheel
+
+
+
+
+
+    Light passing through the rotating filter wheel strikes a beam splitter (a partially-silvered glass
+
+plate angled at 45o ) where approximately half the light passes through to the sample space and the
+
+other half is lost to reflection. At the far end of the sample space, a full-silvered mirror reflects all
+
+the light back to the analyzer, where it strikes the beam splitter again, with approximately half of
+
+that light reflecting off at 90o to reach the detector. With this arrangement, the path length (b in
+
+the Beer-Lambert Law) is equal to twice the distance between the analyzer and the mirror, since
+
+light must travel one way to reach the mirror, then return the same distance back to the analyzer.
+
+As you might imagine, extremely long path lengths are easy to achieve with this style of open-air
+
+analyzer.
+
+=== SOURCE_PDF_PAGE 1865 ===
+1838                                 CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.8        Laser spectroscopy
+
+A laser 50 is a light source emitting waves of light that not only share the exact same frequency
+
+(color), but are also in-phase with each other. A beam of light consisting of just one frequency
+
+(color) is called monochromatic. A beam of light consisting of waves in perfect synchronization with
+
+each other is called coherent. Laser light is both monochromatic and coherent51 . Modern solid-state
+
+lasers are constructed similarly to light-emitting diodes (LEDs), emitting light when energized with
+
+direct current electricity.
+
+    Certain types of solid-state lasers are capable of emitting light over a limited range of frequencies.
+
+That is to say, the light emitted by one of these laser types will always be of a consistent color at
+
+any given moment in time, but that color may be made to change over time. This modern class of
+
+solid-state lasers is therefore useful as light sources for absorption spectroscopy because the color
+
+of the emitted light may be adjusted to align with the absorption frequencies of certain chemical
+
+compounds.
+
+
+
+    As mentioned in the “Introduction to optical analyses” section, some molecules exhibit optical
+
+absorption over a band of frequencies (colors), and these absorptive bands are actually comprised
+
+of many fine lines clustered together on a spectrum diagram. Each line within an absorption band
+
+represents a particular resonant mode which a molecule dissipates incident light energy in the form
+
+of heat, and these resonant modes may be highly specific to the molecular species.
+
+    The following absorption spectrum illustrates this concept. Magnifying one of the bands found
+
+in this absorption spectrum reveals a closely-spaced series of individual absorption lines:
+
+
+
+
+
+
+
+                                                     Each absorption band is comprised
+
+                                                     of sharply-defined lines
+
+
+
+
+
+
+
+
+
+                 4000               3000              2000               1000
+
+                                      Wavenumber (cm-1)
+
+
+
+
+
+  50 The term “laser” is actually an acronym, standing for Light Amplification by Stimulated Emission of Radiation.
+
+ 51 It is this coherence of laser light that enables the beam to remain highly focused, unlike light from other sources
+
+
+
+which tends to spread.
+
+=== SOURCE_PDF_PAGE 1866 ===
+23.8. LASER SPECTROSCOPY                                                                                             1839
+
+
+
+    One of the challenges of absorptive spectroscopy is the problem of distinguishing one molecular
+
+species from another when their respective absorption bands happen to overlap. Laser spectroscopy
+
+avoids this problem by focusing on just one absorption line at a time, rather than attempting
+
+to measure light absorption over a broad spectrum. Even if multiple compounds have overlapping
+
+bands, a great many of the individual lines comprising those bands will be unique to each compound.
+
+A diode laser “tuned” to a single absorption line is therefore able to distinguish one compound from
+
+another even if other lines within the absorption band are shared by interfering species.
+
+    The frequency range of a laser diode is quite narrow, and so any spectroscopic analyzer employing
+
+this technology requires a laser light source custom-tuned for the species of interest. If multiple
+
+species having widely differing absorption spectra are to be measured, multiple laser sources will be
+
+required (each laser tuned to the very narrow range associated with each species’ absorption lines).
+
+One design of multi-laser gas analyzer is shown here:
+
+
+
+                            Multi-source laser spectroscopy gas analyzer
+
+                                                                         Gas sample in   Gas sample out
+
+
+
+
+
+
+
+                            (lost light)   (lost light)   (lost light)
+
+
+
+            Beam splitter
+
+
+
+                                                                              (Sample gas)                Detector
+
+
+
+
+
+
+
+
+
+                            Laser          Laser          Laser
+
+                            source         source         source
+
+
+
+    In order for the one detector to discriminate between light received from each laser source,
+
+the sources must be sequentially energized. A computer controlling the laser sources analyzes the
+
+detector’s signal and correlates that against the known frequency emitted by each laser source at
+
+any given time in order to determine gas concentration. Like all gas analyzers, this design must be
+
+calibrated against known concentrations of gas (i.e. “zero” and “span” calibration gases) in order
+
+to establish “baseline” light intensities needed for accurate calculations of gas quantities.
+
+=== SOURCE_PDF_PAGE 1867 ===
+1840                                 CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    A photograph of a Rosemount model CT5400 stack gas analyzer shows one possible arrangement
+
+of multiple laser diode sources, sample chamber, and optical detector. All optical components are
+
+mounted to a thick plate-aluminum “bench” maintaining them in precise physical alignment with
+
+each other. The laser diode modules are colored black, while the sample chamber is red and the
+
+detector is silver. Light is emitted out of the right-hand side of each laser diode module, turning
+
+180 degrees around the right-hand end of the bench by means of mirrors, enters the red sample
+
+chamber on its right-hand side and exits on the left-hand-side, turns another 180 degrees around the
+
+other end of the bench by means of additional mirrors, and enters the silver detector assembly on
+
+its left-hand side. The sample chamber itself contains internal mirrors forcing the light to “zig-zag”
+
+through the sample space, thereby simulating a longer sample chamber to maximize light absorption
+
+by the gases of interest:
+
+
+
+
+
+
+
+
+
+    Three laser sources are shown in this photograph (with room for three more!), but one of them
+
+is a “demo” model cut open to reveal its beam-splitting mirror52 . The two active laser sources are
+
+marked CO2 and NO, but their frequency ranges are such that four different gas/vapor species may
+
+be measured in total – H2 O, CO2 , N2 O, and NO:
+
+
+
+
+
+
+
+
+
+ 52 Such mirrors are partially silvered to let some light through while reflecting the rest of the light.
+
+=== SOURCE_PDF_PAGE 1868 ===
+23.8. LASER SPECTROSCOPY                                                                                   1841
+
+
+
+    Two similar yet distinct diode laser technologies have been applied as light sources for absorption
+
+spectroscopy: tunable diode lasers (TDL) and quantum cascade lasers (QCL). The output frequency
+
+of a tunable diode laser is adjustable by varying the amount of electric current through the laser or
+
+by varying the temperature of the laser’s diode junction. Typically the temperature is maintained
+
+at some constant value and the light frequency is modulated electrically, because this allows for
+
+much more rapid adjustments of light frequency. Quantum cascade lasers operate a bit differently:
+
+when powered, the internal heating of the laser structure causes its light frequency to naturally
+
+“sweep53 ” over a certain range without any external modulation. With either technology, the
+
+basic measurement principle is the same: shine the light from one of these lasers through a sample
+
+chamber containing a gas mixture, and measure the intensity of the laser light received at the far
+
+end of the chamber. That light intensity will attenuate every time the laser’s frequency aligns
+
+with an absorption mode of gas molecules within the light path, and will return to full value when
+
+the frequency drifts away from resonance. That time-domain signal is received by a light sensor,
+
+then electrically sent to a microprocessor for analysis. The results of that analysis indicate the
+
+concentrations of light-absorbing gas molecules within the sample chamber.
+
+
+
+
+
+
+
+
+
+  53 A term often applied to this phenomenon of a QCL’s frequency is chirp. A “chirp” refers to a burst of signal
+
+
+
+frequencies either increasing or decreasing along some range.
+
+=== SOURCE_PDF_PAGE 1869 ===
+1842                               CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.9       Fluorescence
+
+When a high-energy photon strikes an atom, it may eject one of the lower-level electrons from its
+
+shell, leaving a vacancy to be filled by one of the electrons already residing in a shell higher than the
+
+vacancy but lower than that of the ejected electron. When that medium-level electron falls down to
+
+fill the vacancy, it emits a photon of less energy than the one responsible for ejecting the original
+
+electron. Thus, a high-energy photon strikes the atom, and in turn the atom releases a low-energy
+
+photon. This phenomenon is known as fluorescence.
+
+     The relationship between a photon’s energy and its frequency (and correspondingly, its
+
+wavelength) is a well-defined proportionality of Planck’s constant h:
+
+                                                                            hc
+
+                                 E = hf               or               E=
+
+                                                                            λ
+
+Where,
+
+  E = Energy carried by a single “photon” of light (joules)
+
+  h = Planck’s constant (6.626 × 10−34 joule-seconds)
+
+  f = Frequency of light wave (Hz, or 1/seconds)
+
+  c = Speed of light in a vacuum (≈ 3 × 108 meters per second)
+
+  λ = Wavelength of light (meters)
+
+
+
+    Therefore, the high-energy photon necessary for ejecting a low-level electron from an atom must
+
+be a photon of high frequency (short wavelength), and the low-energy photon emitted by the atom
+
+must be one of low frequency (long wavelength).
+
+    Photons carrying sufficient energy to eject low-level electrons from atoms typically exist in the
+
+ultraviolet range and above. The lower-energy photons emitted by the excited atoms often fall
+
+within the visible light spectrum. Thus, what we see here is a mechanism for ultraviolet (invisible)
+
+light to cause a substance to glow with visible colors.
+
+    Fluorescence is commonly used for entertainment purposes in the form of a black light: an
+
+electrical bulb designed to emit ultraviolet light. Many different organic compounds readily fluoresce
+
+under such a light source, producing an eerie glow. Chemical substances present in white paper,
+
+certain inks, and certain types of clothing detergents exhibit strong fluorescent properties, as do
+
+many bodily fluids54 . In fact, the presence of fluorescent compounds in paper, inks, and detergents
+
+is often intentional, to enhance appearance when viewed in natural sunlight containing ultraviolet
+
+light.
+
+
+
+
+
+
+
+
+
+   54 Blood, urine, semen, and various bodily proteins are known to fluoresce in the visible spectrum, making
+
+
+
+fluorescence a useful tool for crime-scene investigations. It’s also useful when purchasing a new house, to check
+
+for pet droppings in the carpet. Such analysis is not for the faint of heart.
+
+=== SOURCE_PDF_PAGE 1870 ===
+23.9. FLUORESCENCE                                                                                1843
+
+
+
+   A variety of common food substances fluoresce. Quinine, an ingredient contained in “tonic
+
+water,” glows yellow-green when exposed to ultraviolet light:
+
+
+
+
+
+
+
+
+
+   Olive oil is another example of a food substance fluorescing easily under ultraviolet light. In this
+
+case, the color of the emitted light is amber in tone:
+
+=== SOURCE_PDF_PAGE 1871 ===
+1844                          CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   Molasses fluoresces a deep green color when exposed to ultraviolet light:
+
+
+
+
+
+
+
+
+
+   Chlorophyll is an example of a substance (occurring naturally in the tissues of green plants)
+
+capable of fluorescence when exposed to ultraviolet light. The color of its fluorescence is red, as
+
+shown in this photograph of a house-plant leaf illuminated by a black light:
+
+=== SOURCE_PDF_PAGE 1872 ===
+23.9. FLUORESCENCE                                                                               1845
+
+
+
+    Fluorescent dyes are often used as “invisible ink,” marking items in such a way as to be invisible
+
+under normal light, but plainly visible when exposed to concentrated ultraviolet light. Such ink is
+
+used to mark modern United States currency, such as this $20 bill. The fluorescent stripe shown in
+
+this close-up photograph contains text reading “USA TWENTY”:
+
+
+
+
+
+
+
+
+
+   Not all substances fluoresce as easily as others. If a substance present within an industrial
+
+sample happens to fluoresce, and all other substances in the sample stream do not (or at least do
+
+not to any significant degree), we may apply fluorescence as an analytical technique for the selective
+
+measurement of that substance.
+
+=== SOURCE_PDF_PAGE 1873 ===
+1846                                CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    Sulfur dioxide (SO2 ) is an atmospheric pollutant formed by the combustion of fuels containing
+
+sulfur. This gas also happens to exhibit fluorescence under ultraviolet light. A photograph of the
+
+fluorescence chamber taken from a Thermo Electron model 43 sulfur dioxide analyzer appears here:
+
+
+
+
+
+
+
+
+
+    A steady flow of sample gas enters and exits the chamber through the black plastic tubes.
+
+Ultraviolet light enters the chamber from a special lamp, and a highly sensitive light detector called
+
+a photomultiplier tube measures the amount of light emitted when SO2 molecules inside the chamber
+
+fluoresce. The greater the concentration of SO2 molecules in the gas mixture, the more light will be
+
+sensed by the photomultiplier tube for any given amount of ultraviolet light.
+
+    The incident ultraviolet light from the lamp cannot directly reach the photomultiplier tube,
+
+because there is no straight-line path from the lamp to the tube, and the interior walls of the
+
+chamber are non-reflective. The only55 way for the tube to receive light is if molecules inside the
+
+chamber fluoresce when excited by the lamp’s ultraviolet light. This ensures the instrument will
+
+truly measure fluorescence, and produce a “zero” output when no fluorescent molecules are present.
+
+
+
+
+
+
+
+
+
+  55 There is another way that light from the UV lamp could conceivably “take a corner” and reach the detector, and
+
+
+
+that is if the gas sample happens to contain dust or condensation droplets that would scatter the light. However,
+
+since gas samples are always dried and filtered prior to entering the sample chamber, this possibility is eliminated.
+
+=== SOURCE_PDF_PAGE 1874 ===
+23.9. FLUORESCENCE                                                                               1847
+
+
+
+   A close-up view of the ultraviolet emitter shows it to be a gas-discharge lamp. When an oscillating
+
+source of high-voltage electricity energizes the electrodes inside this lamp, an arc forms and emits
+
+pulsating rays of ultraviolet light:
+
+
+
+
+
+
+
+
+
+    The photomultiplier tube is a special vacuum tube operating on the principle of the photoelectric
+
+effect, whereby an incident photon (light particle) of sufficient energy ejects an electron upon
+
+striking a metal surface. Light entering a transparent glass window on the photomultiplier tube
+
+causes electrons to be emitted from an electrically-charged metal plate called the photocathode.
+
+Following the photocathode plate are a series of additional metal plates called dynodes, each one
+
+at a successively greater positive potential to provide kinetic energy to electrons attracted toward
+
+them. Each time electrons strike a dynode plate at high energy, even more electrons are emitted in a
+
+process called secondary emission. The result of secondary emission is that a multitude of electrons
+
+reach the final plate (called the anode) for each single photon striking the photocathode: the tube’s
+
+action effectively multiplies the effect of each photon for maximum sensitivity. A relatively strong
+
+pulse of electric current measured at the anode signals the tube’s reception of each photon:
+
+
+
+                                        Photomultiplier tube
+
+            Incident photon
+
+
+
+                                                                               Vacuum (no air)
+
+
+
+
+
+         Glass window
+
+
+
+
+
+
+
+                                 Photocathode     Dynodes           Anode
+
+=== SOURCE_PDF_PAGE 1875 ===
+1848                                CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    A simplified photomultiplier tube and power supply circuit are shown here:
+
+
+
+              Incident photon
+
+                                                                                           Vacuum (no air)
+
+
+
+
+
+           Glass window
+
+
+
+
+
+
+
+
+
+                                            High-voltage                        µA Microammeter
+
+                                            DC source
+
+
+
+
+
+
+
+
+
+    In a real instrument, the micro-ammeter would be replaced by an amplifier circuit, producing
+
+a strong electrical signal in direct response to received light intensity. In the case of a fluorescence
+
+analyzer, the amplifier’s output signal becomes a representation of SO2 molecule concentration inside
+
+the chamber.
+
+
+
+     Like any other type of analyzer technology, we must be aware of potential interfering substances
+
+as we use fluorescence to detect the concentration of the species of interest. Not only does sulfur
+
+dioxide fluoresce when exposed to ultraviolet light, but so does nitric oxide (NO) and many
+
+hydrocarbon components, especially those large hydrocarbon compounds classified as polynuclear
+
+aromatic hydrocarbons or PAH. Unfortunately, both nitric oxide and PAH compounds are produced
+
+in some industries where sulfur dioxide is an environmental concern. In order for a fluorescence-
+
+based SO2 analyzer to only measure the concentration of sulfur dioxide in a gas stream possibly
+
+containing NO and/or PAH compounds, special care must be taken to eliminate the interference.
+
+     Fortunately for us, nitric oxide happens to fluoresce at a different wavelength than sulfur dioxide
+
+gas. This gives us the ability to de-sensitize the instrument to nitric oxide by placing an appropriate
+
+optical filter in front of the photomultiplier tube. This filter blocks light wavelengths emitted by the
+
+fluorescence of nitric oxide, so that the photomultiplier tube cannot “see” the fluorescence of NO
+
+gas molecules.
+
+     The light from hydrocarbon compound fluorescence happens to overlap the spectrum of
+
+fluorescent light from SO2 and therefore the problem of hydrocarbon interference cannot be solved
+
+by optical filtering56 . Instead, this SO2 analyzer handles the PAH interference problem by physically
+
+filtering out hydrocarbon gas molecules prior to the sample entering the fluorescence chamber using
+
+a device called a kicker. The “kicker” is a form of molecular sieve, separating the hydrocarbon
+
+molecules from the other molecules in the sample stream so that no hydrocarbon molecules ever
+
+enter the instrument’s fluorescence chamber.
+
+  56 If one were to install an optical filter in front of the photomultiplier tube designed to block fluorescent light
+
+
+
+emitted by hydrocarbon molecules, this filter would also block the light emitted by fluorescing SO2 molecules thereby
+
+defeating the very purpose of the analyzer: measuring SO2 concentration by optical fluorescence!
+
+=== SOURCE_PDF_PAGE 1876 ===
+23.9. FLUORESCENCE                                                                                  1849
+
+
+
+    After processing by the electronic circuits of the analyzer, the photomultiplier tube’s output
+
+signal becomes a representation of SO2 concentration, displayed on an analog meter movement:
+
+
+
+
+
+
+
+
+
+    As indicated by the selector switch below the meter face, this instrument has three different
+
+display ranges: 0 to 0.5 ppm (parts per million), 0 to 1.0 ppm, and 0 to 5.0 ppm. A different
+
+selector switch on the left-hand side of the control panel operates solenoid valves allowing either
+
+the process sample gas or one of two different calibration gases to enter the analyzer. The “zero”
+
+calibration gas contains no sulfur dioxide at all, thus providing a base-line reference for adjusting the
+
+0% point of the analyzer. The “span” calibration gas contains a precise mixture of sulfur dioxide and
+
+some non-fluorescing carrier gas, to serve as a chemical reference for some point near the analyzer’s
+
+upper range limit. These calibration gases are commercially available from chemical laboratories,
+
+with instrument technicians commonly referring to them as zero gas and span gas. Of course, the
+
+composition of any “zero” or “span” gas depends entirely on the type of analytical instrument.
+
+What may suffice as a span gas for this sulfur dioxide analyzer would certainly not suffice as a span
+
+gas for a multi-component chromatograph or for an NDIR analyzer configured to measure carbon
+
+monoxide.
+
+=== SOURCE_PDF_PAGE 1877 ===
+1850                           CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   Pressure regulators ensure proper gas flow conditioning in and out of the analyzer. A vacuum
+
+pump (not shown in any of the photographs) draws sample gas through the analyzer and provides
+
+the necessary differential pressure for the hydrocarbon “kicker” to work:
+
+
+
+
+
+
+
+
+
+    The amount of sample gas pressure is a critically important parameter for this and other optical
+
+gas analyzers, because pressure has a direct effect on the density of the gas sample, and therefore
+
+on the number of gas molecules per unit volume. If a gas sample of constant species concentration
+
+(i.e. a constant parts-per-million proportion of the gas of interest compared to the balance of the
+
+gas) happens to increase in pressure, there will now be more molecules of light-absorbing (or light-
+
+emitting) gas in that sample, which will register as a higher concentration even though the actual
+
+concentration (in percent or ppm or ppb) has not changed. This is why pressure regulation is so
+
+important for gas analyzers: an unstable sample gas pressure will result in measurement errors.
+
+=== SOURCE_PDF_PAGE 1878 ===
+23.10. CHEMILUMINESCENCE                                                                                      1851
+
+
+
+23.10         Chemiluminescence
+
+Recall that an exothermic chemical reaction is one that releases a net sum of energy, as opposed to
+
+an endothermic reaction which requires a greater input of energy than it releases. Combustion is a
+
+common class of exothermic reactions, with the released energy being very obviously in the forms
+
+of heat and light, with heat being the predominant form.
+
+    Some exothermic reactions release energy primarily in the form of light rather than heat. The
+
+general term for this effect is chemiluminescence. A natural example is the “cold” light emitted by
+
+North American species of firefly. In this small insect, a chemical reaction intermittently takes place
+
+emitting significant amounts of light but insignificant amounts of heat. An artificial example is the
+
+light emitted by a “glow stick” when activated. The following photographs show such a light source
+
+before activation when the reactants are separated (left) and after activation when the internal
+
+barrier is broken and the reactants are allowed to mix (right):
+
+
+
+
+
+
+
+
+
+    Certain industrial compounds engage in chemiluminescent reactions, and this phenomenon may
+
+be used to measure the concentration of those compounds. One such compound is nitric oxide (NO),
+
+an atmospheric pollutant formed by high-temperature combustion with air as the oxidizer57 .
+
+    A spontaneous chemical reaction between nitric oxide and ozone (an unstable molecule formed
+
+of three oxygen atoms: O3 ) is known to produce chemiluminescence:
+
+
+
+                                       NO + O3 → NO2 + O2 + light
+
+    Although this process of generating light is quite inefficient (only a small fraction of the NO2
+
+molecules formed by this reaction will emit light), it is predictable enough to be used as a quantitative
+
+measurement method for nitric oxide gas. Ozone gas is very easy to produce on demand, by exposing
+
+air or oxygen to a high-voltage electric discharge.
+
+
+
+
+
+
+
+
+
+  57 Combustion is primarily a reaction between carbon and/or hydrogen atoms in fuel, and oxygen atoms in air.
+
+
+
+However, about 78% of the air (by volume) is nitrogen, and only about 20.9% is oxygen, which means a lot of nitrogen
+
+gets pulled in with the oxygen during combustion. Some of these nitrogen atoms combine with oxygen atoms under
+
+the high temperature of combustion to form various oxides of nitrogen.
+
+=== SOURCE_PDF_PAGE 1879 ===
+1852                                CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+    A simplified diagram for a chemiluminescent nitric oxide gas analyzer appears here:
+
+
+
+
+
+                            High voltage         Chemiluminescent
+
+                                                   NO analyzer
+
+
+
+            Air or             Ozone
+
+           oxygen             generator
+
+
+
+
+
+                                                                        Optical filter
+
+
+
+
+
+
+
+
+
+                                                                            Photomultiplier        Signal to
+
+                               Exhaust
+
+                                                                             tube detector        electronics
+
+
+
+
+
+
+
+
+
+                                                               Reaction chamber
+
+       Gas sample            Sample
+
+          inlet             conditioning
+
+
+
+
+
+
+
+    As with many optical analyzers, a photomultiplier tube serves as the light-detecting sensor,
+
+generating an electrical signal in proportion to the amount of light observed inside the reaction
+
+chamber. The higher the concentration of NO molecules in the sample gas stream, the more light
+
+will be emitted inside the reaction chamber, resulting in a stronger electrical signal produced by the
+
+photomultiplier tube.
+
+
+
+    Although this instrument readily measures the concentration of nitric oxide (NO), it is insensitive
+
+to other oxides of nitrogen (NO2 , NO3 , etc., collectively referred to as NOx , pronounced “nocks”).
+
+Normally, we would consider this selectivity to be a good thing, because it would eliminate
+
+interference problems from these other gases. However, as it so happens, these other oxides of
+
+nitrogen are every bit as polluting as nitric oxide, and therefore when we measure nitric oxide for
+
+pollution monitoring purposes, we usually also wish to measure these other oxides58 in combination.
+
+
+
+
+
+
+
+
+
+  58 The measures used to mitigate nitric oxide emissions are the same measures used to mitigate the other oxides of
+
+
+
+nitrogen: reduce combustion temperature, and/or reduce the NOx compounds to elemental nitrogen by mixing the
+
+combustion exhaust gases with ammonia (NH3 ) in the presence of a catalyst. So here we have a case where we really
+
+don’t care to distinguish NO from NOx : we want to measure it all.
+
+=== SOURCE_PDF_PAGE 1880 ===
+23.10. CHEMILUMINESCENCE                                                                                         1853
+
+
+
+    In order to use chemiluminescence to measure all oxides of nitrogen, we must chemically convert
+
+the other oxides into nitric oxide (NO) before the sample enters the reaction chamber. This is done
+
+in a special module of the analyzer called a converter :
+
+
+
+
+
+                            High voltage             Chemiluminescent
+
+                                                       NOx analyzer
+
+
+
+            Air or             Ozone
+
+           oxygen             generator
+
+
+
+
+
+                                                                             Optical filter
+
+
+
+
+
+
+
+
+
+                                                                                 Photomultiplier    Signal to
+
+                               Exhaust
+
+                                                                                  tube detector    electronics
+
+
+
+
+
+
+
+
+
+                                                 S                    Reaction chamber
+
+       Gas sample             Sample
+
+          inlet              conditioning   C        NO
+
+                                                NC
+
+
+
+
+
+
+
+                                                          NOx→ NO
+
+                                                          converter
+
+
+
+
+
+
+
+    A three-way solenoid valve is shown in this diagram, providing a means to bypass the converter
+
+so the analyzer only measures nitric oxide content in the sample gas. With the solenoid valve passing
+
+all the sample through the converter, the analyzer responds to all oxides of nitrogen (NOx ) and not
+
+just nitric oxide (NO).
+
+    One simple way to achieve the NOx → NO chemical conversion is to simply heat the sample
+
+gas to a high temperature, around 1300 o F. At this temperature, the molecular structure of NO is
+
+favored over more complex oxides such as NO2 , the result being a release of oxygen from the NO2
+
+and NO3 molecules to become NO molecules. A disadvantage of this technique is that those same
+
+high temperatures also have a tendency to convert other compounds of nitrogen such as ammonia
+
+(NH3 ) into nitric oxide, thereby creating an unintended interference species59 .
+
+
+
+
+
+
+
+
+
+  59 This particular interference compound is especially problematic if we are using the analyzer to control the NO
+
+                                                                                                                    x
+
+concentration in the exhaust of a combustion process, and the manipulated variable for the NOx control loop is pure
+
+ammonia injected into the exhaust. Un-reacted ammonia (commonly called ammonia slip in the industry) sampled
+
+by the analyzer will be falsely interpreted as NOx , rendering the measurement meaningless, and therefore making
+
+control virtually impossible.
+
+=== SOURCE_PDF_PAGE 1881 ===
+1854                          CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+   An alternative NOx → NO conversion technique is to use a metallic reactant in the converter to
+
+remove the extra oxygen atoms from the NO2 molecules. One such metal that works well for this
+
+purpose is molybdenum (Mo) heated to the comparatively low temperature of 750 o F, which is too
+
+low to convert ammonia into nitric oxide. The reaction of NO2 converting to NO is as follows:
+
+
+
+                                   3NO2 + Mo → MoO3 + 3NO
+
+   Other oxides (such as NO3 ) convert in similar fashion, leaving their excess oxygen atoms bound
+
+to molybdenum atoms and becoming nitric oxide (NO). The only difference between these reactions
+
+and the one shown for NO2 is the proportional (stoichiometric) ratios between molecules.
+
+   As you can see from the reaction, the molybdenum metal is converted into the compound
+
+molybdenum trioxide over time, requiring periodic replacement. The rate at which the molybdenum
+
+metal depletes inside the converter depends on the sample flow rate and the concentration of NO2 .
+
+
+
+    As with other optical gas analyzers, pressure control of the gas sample is critically important
+
+for good measurement accuracy. If the pressure of the sampled gas inside the chemiluminescence
+
+reaction chamber happens to vary, it will affect the amount of light emitted even if the relative
+
+concentration of NOx gas remains stable. This is because higher pressures will pack gas molecules
+
+closer together, resulting in more reactive molecules inside the chamber for any given percentage
+
+or ppm concentration. For this reason you will see analyzers such as this equipped with pressure
+
+regulation to ensure the gas pressure inside the measurement chamber remains constant.
+
+=== SOURCE_PDF_PAGE 1882 ===
+23.11. ANALYZER SAMPLE SYSTEMS                                                                                  1855
+
+
+
+23.11         Analyzer sample systems
+
+Some analyzers measure the composition of a process stream by directly immersing the sensing
+
+element in that stream. This is called in situ measurement, which is a Latin phrase meaning “in
+
+the place.” A pH probe inserted into a process pipe, an oxygen probe inserted into the stack of
+
+a combustion furnace, and a GFC analyzer measuring the concentration of a gaseous pollutant by
+
+shooting a light beam across a process room are all examples of in situ analyzers: the analytical
+
+sensing takes place directly within the process environment.
+
+    Alternatively, analytical sensing elements may be located some distance away from the process,
+
+in which case a representative sample of that process stream must be conveyed to the analyzer
+
+for measurement. A great many industrial analyzers function like this, with a system of tubes,
+
+heaters, filters, pumps, regulators, and other components working together to provide the remotely
+
+located analyzer with a steady stream of process fluid to sample. It should be noted that quite often
+
+problems experienced with process analyzers stem from improperly constructed and/or maintained
+
+sample systems.
+
+
+
+   A very simple sample system for a pH analyzer is shown here, the purpose for it being to allow
+
+the pH electrode to operate at atmospheric pressure instead of the high pressure inside the process
+
+pipe60 :
+
+
+
+
+
+
+
+                                                             Process pipe
+
+
+
+         Isolation valve
+
+                                             pH analyzer
+
+                                                 8.3 pH
+
+
+
+              Flow valve
+
+
+
+
+
+                                          Overflow
+
+
+
+           Sample chamber
+
+
+
+                               Process sewer
+
+
+
+    Liquid from the process pipe flows through the isolation and flow-control valves, the rate of flow
+
+restricted to a mere trickle, where it continuously fills a sample chamber and overflows into a process
+
+sewer designed to transport a constant stream of process liquid. If for some reason a process sewer
+
+drain is unsafe, environmentally destructive, or impractical, one may replace the overflow tube with
+
+  60 In-situ pH probes are manufactured for high-pressure applications, but they suffer short lifespans (due to the
+
+
+
+accelerated erosion of the measurement glass) and decreased sensitivity (due to the extra thickness of the measurement
+
+glass) and are substantially more expensive than pH probes designed for atmospheric pressure conditions.
+
+=== SOURCE_PDF_PAGE 1883 ===
+1856                                 CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+a level control system and pump to re-inject the sample back into the process line. This, of course,
+
+adds complexity and expense to the sample system.
+
+    Despite the apparent simplicity and necessity of such a sample system, its very existence adds
+
+one more layer of fault potential to the measurement system. Imagine, for example, the sample
+
+line between the isolation and flow control hand valves becoming plugged with debris from within
+
+the process pipe. This would prevent fresh sample from reaching the sample chamber. The pH
+
+probe would then measure nothing but old, stale sample liquid rather than a representation of the
+
+liquid flowing through the process pipe. The pH analyzer has no way of “knowing” that what it is
+
+measuring does not reflect the state of the process, and will report meaningless pH data.
+
+    Liquid sample systems may require much more complexity than what is shown here for this
+
+simple pH analyzer. To meet the sample needs of some analyzers, we may need to control the flow
+
+rate of the sample, the temperature of the sample, and/or filter it for particulates.
+
+
+
+    Sample systems for gas analyzers tend to be even more complex than sample systems for liquids.
+
+Not only is sample pressure control61 , temperature control62 , and filtering63 standard for most gas
+
+analyzers, the trapping and removal of condensation from gas sample lines is also important, as is
+
+the prevention of gas permeation through sample lines64 . If liquid and/or particulate matter happen
+
+to enter a gas analyzer, the results may range from measurement delay to gross measurement error
+
+to damage of critical components within the analyzer, depending on the analyzer type and the
+
+concentration of inappropriate matter in the sample. Analytical gas samples, as a general rule, must
+
+be impeccably clean and dry.
+
+
+
+
+
+
+
+
+
+  61 Pressure control is important in gas analysis because changes in sample gas pressure will result in different gas
+
+
+
+densities, thereby directly affecting how many molecules of the gas of interest will be present and therefore detectable
+
+inside the analyzer.
+
+  62 Temperature control is important for similar reasons: the gas species of interest may become more reactive as
+
+
+
+temperature changes, thereby resulting in a stronger indication even when concentration remains constant.
+
+  63 It is important to thoroughly filter the gas input to an analyzer so that contaminants do not foul the sensing
+
+
+
+element(s). This is rather obvious in the case of optical analyzers, where the light to be analyzed must pass through a
+
+transparent window of some kind, and that window must be kept clean of dust, condensation, and any other substances
+
+that could interfere with the transmission of light.
+
+  64 Some types of plastic sample tubes are permeable to gases, and so represent potential contamination points when
+
+
+
+the concentrations of interest are in the range of parts per million (ppm) or parts per billion (ppb). In such critical
+
+applications, only metal sample tubes (stainless steel, typically) are appropriate.
+
+=== SOURCE_PDF_PAGE 1884 ===
+23.11. ANALYZER SAMPLE SYSTEMS                                                                                                               1857
+
+
+
+   An example of a typical sample system for a set of gas analyzers used to continuously monitor
+
+the emissions from the stack of a combustion furnace (CEMS : Continuous Emissions Monitoring
+
+System) is shown here:
+
+
+
+
+
+                     Sample probe                        CEMS with sample conditioning
+
+                                                              Calibration
+
+
+
+                                Heat-traced
+
+                                sample line                                                                 Vent
+
+
+
+                                                                                                  Backpressure
+
+                                                                                                    regulator
+
+
+
+                                                    TC                                                              Rotameter
+
+                     Chilled water                               PSL                                               (bypass flow)
+
+                         bath
+
+
+
+                                                    Gas filter
+
+
+
+                                                                              Sample pump
+
+       Stack gases
+
+                                        Condensate                                                         Stack cal
+
+                      Sewer               pump                                                             solenoid
+
+
+
+                                                                                                           Nitrogen reference
+
+
+
+  Furnace                                     S                                  Rotameter
+
+                                                                                                                                                  Vent
+
+                                                                               (span gas flow)
+
+
+
+                                                                                                                   PG
+
+                          N2                                                                                                       O2 analyzer
+
+              Zero gas
+
+               cylinder                       S                  O2 span gas (21%)
+
+                                                                                                                                         O2 signal
+
+                                                                                                                   PG
+
+                          CO                                      S
+
+                                                                                                                                   CO analyzer
+
+                                              S
+
+             Span gas
+
+             cylinders
+
+                                                                                                                   PG                    CO signal
+
+                          NOx
+
+                          NH3                                                                                                      NOx analyzer
+
+
+
+                                        PG                       Air filter                  PG
+
+                                                                                                                                         NOx signal
+
+    Instrument                                                                                                   Ozonator air
+
+     air supply                                   Air dryer
+
+                                Air filter
+
+
+
+                                                   Sewer
+
+
+
+                                                     S
+
+
+
+                     Backflush air
+
+
+
+
+
+
+
+
+
+   There is much to comment on in this diagram, just focusing on the sample probe and line. Note
+
+how the sample probe is beveled so as to avoid picking up any particulate (solid matter) traveling
+
+with the furnace exhaust gas. Note also how the sample tube is heat-traced to prevent condensation
+
+from gathering in the tube, and how the entire length of the sample line is sloped downhill to prevent
+
+any condensed liquid from forming a “trap” that gases would have to bubble through to reach the
+
+analyzer system. Once arriving at the analyzer shelter, the sample line immediately plunges into a
+
+=== SOURCE_PDF_PAGE 1885 ===
+1858                           CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+chilled water bath to force any condensible vapors to condense and be drained away, leaving only a
+
+dry gas sample to enter the rest of the analyzer tubing system.
+
+    Another feature of this CEMS is an air dryer (shown as a green rectangle), used to remove
+
+moisture from compressed air before that air is used within the system. In this particular CEMS,
+
+dry air is used both as a span gas for the oxygen analyzer (ambient oxygen concentration being
+
+approximately 20.9% by volumetric or molar concentration) as well as feed for the NOx analyzer’s
+
+internal ozonator. A photograph of such an air dryer is shown here, part of the CEMS at a gas-fired
+
+power plant:
+
+
+
+
+
+
+
+
+
+   Accurate and reliable operation of any analyzer depends not just on the analyzer itself, but also
+
+on all other equipment supporting its role. With analyzer systems such as CEMS, the amount
+
+and complexity of supporting equipment is substantial, which means analyzer systems tend to
+
+require much more maintenance than other forms of instrumentation. Fault diagnosis is also more
+
+complicated for analyzer systems for the same reason.
+
+
+
+     Turning our attention now to the rest of the sample system, we see it provides the means for
+
+automatic calibration of each analyzer, where a computer (most likely a PLC, or a specialized
+
+computer sequencing the operation of all three analyzers) periodically shuts off the sample flow to
+
+the analyzers and replaces that flow with standard “span gas” to self-check the response of the
+
+analyzers. Note how the mixed calibration gas has the option of being injected at the sample probe
+
+so as to force the gas mixture to travel down the sample line and through the whole system (with
+
+the “stack cal” valve in its default position). While this may seem needless and wasteful, it indeed
+
+serves a practical purpose: to test the integrity of the entire system, sample conditioning and all.
+
+If, for example, there were some source of contamination entering the sample stream by way of the
+
+condensate trap, this would be detected during the self-calibration cycle because the calibration gas
+
+mixture would have to pass through the same contaminated area as the normal stack gas sample.
+
+Another example is a leak in one of the sample lines, allowing ambient gases to leak in and dilute or
+
+otherwise contaminate the sample. A self-calibration system bypassing the whole sample line and
+
+conditioning system would not detect the presence of any contamination, and therefore would not
+
+be testing the integrity of the whole system.
+
+=== SOURCE_PDF_PAGE 1886 ===
+23.11. ANALYZER SAMPLE SYSTEMS                                                                   1859
+
+
+
+   A photograph of three span gas cylinders used in a CEMS self-calibration system appears here:
+
+
+
+
+
+
+
+
+
+    The three span gas mixtures include one with 30 ppm concentration carbon monoxide gas (CO)
+
+and 15% concentration oxygen gas (O2 ), another with nitric oxide gas (NO) at a concentration of 25
+
+ppm, and a third with nitrogen dioxide gas (NO2 ) at a concentration of 25.6 ppm. The “balance65 ”
+
+gas for each of these calibrated mixtures is nitrogen. Each of these span gas mixtures is manufactured
+
+at a facility where the concentration quantities are traceable to NIST standards, just like any other
+
+calibration-grade measurement standard in instrumentation.
+
+    Analytical instruments typically require far more frequent calibration checks than standard
+
+instrument types (pressure, level, temperature, flow), and much maintenance labor may be saved by
+
+automatic calibration systems. Such routine checks of analyzer calibrations are commonly referred
+
+to as drift tests, because their purpose is to verify how far the analyzer’s calibration has “drifted”
+
+from its specification. Unfortunately, the very same systems intended to reduce routine maintenance
+
+effort also introduce more points for failure, and therefore contribute to the non-routine maintenance
+
+needs of the system.
+
+
+
+
+
+
+
+
+
+ 65 The “other” gas in the mixture besides the gas or gases of interest.
+
+=== SOURCE_PDF_PAGE 1887 ===
+1860                                CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+
+
+23.12         Safety gas analyzers
+
+Process analyzers measure the concentration of specific substances for the purpose of measuring
+
+and/or controlling those concentrations in a process stream. Safety analyzers detect the presence of
+
+dangerous concentrations of specific substances to warn personnel of threats to life or health. While
+
+there is virtually no end to the different types of process analyzers in existence, with new analyzer
+
+types invented to meet the needs of process industries, safety analyzers are rather restricted to those
+
+substances known to pose health hazards to human beings.
+
+   Safety analyzers are designed for fast response, rugged construction, and ease of portability. As
+
+such, they are usually not as accurate or as sensitive to slight changes in concentration as process
+
+analyzers. The sensing technologies used in safety analyzers are often very different from those
+
+used in process analyzers. You will never, for example, see an NDIR instrument with a Luft-style
+
+“microphone” detector used for portable safety applications66 . The high accuracy of a Luft-style
+
+NDIR instrument is not necessary for safety, and the bulk (and fragility) of such an instrument
+
+makes it completely impractical as a portable device.
+
+
+
+    An important industrial application of safety gas analyzer technology is testing the safety of the
+
+atmosphere inside a confined space, such as an industrial vessel that has been emptied in preparation
+
+for workers to enter and perform maintenance work. Virtually all pressure vessels are classified as
+
+confined spaces from the perspective of internal maintenance work, and many are explicitly labeled
+
+as such to remind workers of the danger:
+
+
+
+
+
+
+
+
+
+  66 Interestingly, there is a documented case of an NDIR “Luft” analyzer being used as a safety monitor for carbon
+
+
+
+monoxide, ranged 0 to 0.1% (0-1000 ppm), at one of I.G. Farbenindustrie’s chemical plants in Germany during the
+
+1940’s. This was definitely not a portable analyzer, but rather stationary-mounted in a process unit where high
+
+concentrations of carbon monoxide gas existed in the pipes and reaction vessels. The relatively fast response and high
+
+selectivity of the NDIR technology made it an ideal match for the application, considering the other (more primitive)
+
+methods of carbon monoxide gas detection which could be “fooled” by hydrogen, methane, and other gases.
+
+=== SOURCE_PDF_PAGE 1888 ===
+23.12. SAFETY GAS ANALYZERS                                                                        1861
+
+
+
+   This photograph shows a hand-held safety gas monitor, used to detect four different gases with
+
+known hazard levels (oxygen, carbon monoxide, combustibles, and hydrogen sulfide). A technician
+
+working in hazardous environments would wear one of these at all times, listening for the audible
+
+warning tone generated by the device if any of its pre-set limits is exceeded:
+
+
+
+
+
+
+
+
+
+   Most portable gas analyzers such as this employ electrochemical sensing “cells” generating a
+
+small electric current when exposed to the gas of interest. Such technologies may not always be the
+
+most accurate or the most sensitive, but their characteristics are well suited for portable applications
+
+where they will be exposed to vibration and must operate on battery power.

@@ -1,0 +1,45 @@
+34.4. MATHEMATICAL PROBLEM-SOLVING TECHNIQUES                                                 2781
+
+Example: sensing valve position
+For our first example we will consider a scenario where we wish to have a computer sense the stem
+position of a control valve. A linear potentiometer coupled to the valve stem will provide us with
+a suitable sensor to convert the valve stem’s position into an electrical signal the computer can
+measure with appropriate analog I/O hardware:
+
+
+
+
+                                                     10 kΩ potentiometer
+                                                      with wiper coupled
+                                                      to the valve stem
+
+
+
+
+   This potentiometer may be used as one-half of a voltage divider network, with a constant-voltage
+power supply for the source, and a fixed resistor across which the computer’s analog I/O can read
+a voltage drop. As valve stem position changes, the potentiometer’s resistance in this circuit will
+change, thereby changing the voltage seen by the analog input module connected to the computer:
+
+
+
+
+                                                      10 kΩ potentiometer
+                                                       with wiper coupled
+                                                       to the valve stem
+
+
+
+
+                                                                             + V
+                                                                             −
+                     Valve position =
+                      ??? % open
+
+
+
+
+                                                            2.2 kΩ
+               Computer
+                             Analog input
+                               module

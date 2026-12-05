@@ -1,0 +1,49 @@
+792                                   CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    In my teaching experience, the main problem students have comprehending PLC Ladder Diagram
+programs is that they over-simplify and try to directly associate real-world switches connected to the
+PLC with their respective contact instructions inside the PLC program. Students mistakenly think
+the real-world switch connecting to the PLC and the respective virtual switch contact inside the
+PLC program are one and the same, when this is not the case at all. Rather, the real-world switch
+sends power to the PLC input, which in turn controls the state of the virtual contact(s) programmed
+into the PLC. Specifically, I see students routinely fall into the following mis-conceptions:
+
+      • Students mistakenly think the contact instruction type (NO vs. NC) needs to match that of
+        its associated real-world switch
+
+      • Students mistakenly think color highlighting of a contact instruction is equivalent to the
+        electrical status of its associated real-world PLC input
+
+      • Students mistakenly think a closed real-world switch must result in a closed contact instruction
+        in the live PLC program
+
+    To clarify, here are the fundamental rules one should keep in mind when interpreting contact
+instructions in Ladder Diagram PLC programs:
+
+      • Each input bit in the PLC’s memory will be a “1” when its input channel is
+        powered, and will be a “0” when its input channel is unpowered
+
+      • Each virtual contact shown in the program actuates whenever it reads a “1” state
+        in its respective bit, and will be at rest whenever it reads a “0” state in its
+        respective bit
+
+      • A colored contact is closed (passes virtual power in the PLC program), while an
+        un-colored contact is open (blocks virtual power in the PLC program)
+
+    In trying to understand PLC Ladder Diagram programs, the importance of these rules cannot
+be overemphasized. The truth of the matter is a causal chain – rather than a direct equivalence
+– between the real-world switch and the contact instruction status. The real-world switch controls
+whether or not electrical power reaches the PLC input channel, which in turn controls whether the
+input register bit will be a “1” or a “0”, which in turn controls whether the contact instruction
+will actuated or at rest. Virtual contacts inside the PLC program are thus controlled by their
+corresponding real-world switches, rather than simply being identical to their real-world counterparts
+as novices tend to assume. Following these rules, we see that normally-open (NO) contact
+instructions will mimic what their real-world switches are doing, while normally-closed (NC) contact
+instructions will act opposite of their real-world counterparts.
+
+    The color highlighting of coil instructions in a Ladder Diagram PLC program follows similar
+rules. A coil will be “on” (colored) when all contact instructions prior to it are closed (colored). A
+colored coil writes a “1” to its respective bit in memory, while an un-colored coil instruction writes
+a “0” to its respective bit in memory. If these bits are associated with real-world discrete output
+channels on the PLC, their states will control the real-world energization of devices electrically
+connected to those channels.

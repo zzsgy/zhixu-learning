@@ -1,0 +1,40 @@
+29.4. PROPORTIONAL-ONLY CONTROL                                                                      2285
+
+    If the gain is set too low, the process response will be stable under steady-state conditions but
+relatively slow to respond to changes in setpoint, as shown in the following trend recording:
+
+               100
+                95
+                90
+                85
+                80
+                75                      SP
+                70
+                65
+                60                                    PV
+                55
+           %    50
+                45
+                40
+                35
+                30
+                25
+                20
+                15
+                10
+                 5
+                 0
+
+                                                 Time
+    A characteristic deficiency of proportional control action, exacerbated with low controller gain
+values, is a phenomenon known as proportional-only offset where the PV never fully reaches SP. A
+full explanation of proportional-only offset is too lengthy for this discussion and will be presented
+in a subsequent section of the book, but may be summarized here simply by drawing attention to
+the proportional controller equation which tells us the output always returns to the bias value when
+PV reaches SP (i.e. m = b when PV = SP). If anything changes in the process to require a different
+output value than the bias (b) to stabilize the PV, an error between PV and SP must develop to
+drive the controller output to that necessary output value. This means it is only by chance that the
+PV will settle precisely at the SP value – most of the time, the PV will deviate from SP in order to
+generate an output value sufficient to stabilize the PV and prevent it from drifting. This persistent
+error, or offset, worsens as the controller gain is reduced. Increasing controller gain causes this offset
+to decrease, but at the expense of oscillations.

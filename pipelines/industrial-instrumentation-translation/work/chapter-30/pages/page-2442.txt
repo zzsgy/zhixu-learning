@@ -1,0 +1,50 @@
+30.1. PROCESS CHARACTERISTICS                                                                                          2415
+
+limit is oscillation. If a controller is configured with too much gain, the process variable will begin
+to oscillate over time, never stabilizing at any value at all, which of course is highly undesirable for
+any automatic control system. Even if the gain is not great enough to cause sustained oscillations,
+excessive values of gain will still cause problems by causing the process variable to oscillate with
+decreasing amplitude for a period of time following a sudden change in either setpoint or load.
+Determining the optimum gain value for a proportional-only controller in a self-regulating process
+is, therefore, a matter of compromise between excessive offset and excessive oscillation.
+
+    Recall that the purpose of integral (or “reset”) control action was the elimination of offset.
+Integral action works by ramping the output of the controller at a rate determined by the magnitude
+of the offset: the greater the difference between PV and SP for an integral controller, the faster that
+controller’s output will ramp over time. In fact, the output will stabilize at some value only if the
+error is diminished to zero (PV = SP). In this way, integral action works tirelessly to eliminate offset.
+    It stands to reason then that a self-regulating process absolutely requires some amount of integral
+action in the controller in order to achieve zero offset for all possible setpoint values. The more
+aggressive (faster) a controller’s integral action, the sooner offset will be eliminated. Just how much
+integral action a self-regulating process can tolerate depends on the magnitudes of any time lags
+in the system. The faster a process’s natural response is to a manual step-change in controller
+output, the better it will respond to aggressive integral controller action once the controller is placed
+in automatic mode. Aggressive integral control action in a slow process, however, will result in
+oscillation due to integral wind-up2 .
+    It is not uncommon to find self-regulating processes being controlled by integral-only controllers.
+An “integral-only” process controller is an instrument lacking proportional or derivative control
+modes. Liquid flow control is a nearly ideal candidate process for integral-only control action, due
+to its self-regulating and fast-responding nature.
+
+Summary:
+
+    • Self-regulating processes are characterized by their natural ability to stabilize at a new process
+      variable value following changes in the control element value or load(s).
+
+    • Self-regulating processes absolutely require integral controller action to eliminate offset between
+      process variable and setpoint, because only integral action is able to create a different controller
+      output value once the error returns to zero.
+
+    • Faster integral controller action results in quicker elimination of offset.
+
+    • The amount of integral controller action tolerable in a self-regulating process depends on the
+      degree of time lag in the system. Too much integral action will result in oscillation, just like
+      too much proportional control action.
+
+
+   2 Recall that wind-up is what happens when integral action “demands” more from a process than the process can
+
+deliver. If integral action is too aggressive for a process (i.e. fast integral controller action in a process with slow time
+lags), the output will ramp too quickly, causing the process variable to overshoot setpoint which then causes integral
+action to wind the other direction. As with proportional action, too much integral action will cause a self-regulating
+process to oscillate.

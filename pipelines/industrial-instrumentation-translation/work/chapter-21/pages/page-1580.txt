@@ -1,0 +1,51 @@
+21.4. THERMOCOUPLES                                                                               1553
+
+   A block diagram of a thermocouple temperature transmitter with software compensation appears
+here:
+
+
+                              Digital ("smart") thermocouple
+                                temperature transmitter
+      ...          Copper                                                             Display
+                                  mV
+                                          Σ
+                                                                                 o
+(to thermocouple                                 mV     mV-to-temp               F
+       wires)      Vinput   ADC          (sum)          lookup table
+      ...
+                   Copper           mV
+                                                          E,J,K,T,S,N,B, etc.
+
+                                         temp-to-mV
+              RTD or                     lookup table
+            thermistor                                                    T/C
+                                                          o
+                                                           F              type
+                                  Ω       Ω-to-temp                                         4-20 mA
+                            ADC          lookup table
+                                                                                     DAC     output
+              Ambient
+            temperature
+
+
+    Perhaps the greatest advantage of software compensation is the flexibility to easily switch between
+different thermocouple types with no hardware modification. So long as the microprocessor memory
+is programmed with look-up tables relating voltage values to temperature values, it may accurately
+measure (and compensate for the reference junction of) any thermocouple type. Hardware-based
+compensation schemes (e.g. an analog “ice point” circuit) require re-wiring or replacement to
+accommodate different thermocouple types, since each ice-point circuit is built to generate a
+compensating voltage for a specific type of thermocouple.
+
+21.4.8        Extension wire
+In every thermocouple circuit there must be both a measurement junction and a reference junction:
+this is an inevitable consequence of forming a complete circuit (loop) using dissimilar-metal wires.
+As we already know, the voltage received by the measuring instrument from a thermocouple will be
+the difference between the voltages produced by the measurement and reference junctions. Since
+the purpose of most temperature instruments is to accurately measure temperature at a specific
+location, the effects of the reference junction’s voltage must be “compensated” for by some means,
+either a special circuit designed to add an additional canceling voltage or by a software algorithm
+to digitally cancel the reference junction’s effect.
+    In order for reference junction compensation to be effective, the compensation mechanism must
+“know” the temperature of the reference junction. This fact is so obvious, it hardly requires
+mentioning. However, what is not so obvious is how easily this compensation may be unintentionally
+defeated simply by installing a different type of wire in a thermocouple circuit.

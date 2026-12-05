@@ -1,0 +1,36 @@
+22.1. PRESSURE-BASED FLOWMETERS                                                                     1647
+
+    An alternative to multiple instruments (differential pressure, absolute pressure, and temperature)
+installed on each meter run is to use a single multi-variable transmitter capable of measuring gas
+temperature as well as both static and differential pressures. This approach enjoys the advantage of
+simpler installation over the multi-instrument approach:
+
+                                                                  Digital bus
+
+
+
+                 Multivariable transmitter
+               (measures static pressure,              UT
+                differential pressure, and
+                temperature in one unit)           H        L
+
+
+
+
+                                                                           RTD
+
+                            Gas flow
+
+                                                       Orifice plate
+
+    The Rosemount model 3095MV and Yokogawa model EJX910 are examples of multi-variable
+transmitters designed to perform compensated gas flow measurement, equipped with multiple
+pressure sensors, a connection port for an RTD temperature sensor, and sufficient digital computing
+power to continuously calculate flow rate based on the AGA equation. Such multi-variable
+transmitters may provide an analog output for computed flow rate, or a digital output where all
+three primary variables and the computed flow rate may be transmitted to a host system (as shown
+in the previous illustration). The Yokogawa EJX910A provides an interesting signal output option:
+a digital pulse signal, where each pulse represents a specific quantity (either volume or mass) of fluid.
+The frequency of this pulse train represents flow rate, while the total number of pulses counted over
+a period of time represents the total amount of fluid that has passed through the orifice plate over
+that amount of time.

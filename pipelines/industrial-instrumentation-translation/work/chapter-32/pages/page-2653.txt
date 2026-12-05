@@ -1,0 +1,49 @@
+2626                             CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+   Inserting our example probabilities of 16 for both P (A) and P (B), we obtain the following
+probability for the OR function:
+                                                        
+                                              1 1      1     1
+                                 P (A or B) = + −
+                                              6 6      6     6
+                                                       
+                                                  2     1
+                                     P (A or B) = −
+                                                  6    36
+                                                       12   1
+                                        P (A or B) =      −
+                                                       36 36
+                                                          11
+                                           P (A or B) =
+                                                          36
+    This confirms our previous conclusion of there being an 11 36 probability of rolling a “four” on the
+first or second rolls of a die.
+    We may return to our example of a double-block valve assembly for a practical application of OR
+probability. When illustrating the AND probability function, we focused on the probability of both
+block valves failing to shut off when needed, since both valve 1 and valve 2 would have to fail open in
+order for the double-block assembly to fail in shutting off flow. Now, we will focus on the probability
+of either block valve failing to open when needed. While the AND scenario was an exploration of
+the system’s un-dependability (i.e. the probability it might fail to stop a dangerous condition), this
+scenario is an exploration of the system’s un-security (i.e. the probability it might fail to resume
+normal operation).
+
+                         Block valve #1                     Block valve #2
+
+                                 S                                 S
+
+
+
+                      P(fail shut) = 0.0003              P(fail shut) = 0.0001
+
+   Each block valve is designed to be able to shut off flow independently, so that the flow of
+(potentially) dangerous process fluid will be halted if either or both valves shut off. The probability
+that process fluid flow may be impeded by the failure of either valve to open is thus a simple
+(non-exclusive) OR function:
+
+
+P (assembly fail) = P (valve 1 fail shut)+P (valve 2 fail shut)−P (valve 1 fail shut)×P (valve 2 fail shut)
+
+
+                       P (assembly fail) = 0.0003 + 0.0001 − (0.0003 × 0.0001)
+
+                           P (assembly fail) = 0.0003997 = 3.9997 × 10−4

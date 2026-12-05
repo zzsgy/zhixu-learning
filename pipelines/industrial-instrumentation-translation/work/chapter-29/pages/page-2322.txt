@@ -1,0 +1,51 @@
+29.6. INTEGRAL (RESET) CONTROL                                                                                  2295
+
+     Instead of characterizing this control system as proportional, we call it integral 4 in honor of the
+calculus principle (“integration”) whereby small quantities are accumulated over some span to form
+a total. Don’t let the word “calculus” scare you! You are probably already familiar with the concept
+of numerical integration even though you may have never heard of the term before.
+     Calculus is a form of mathematics dealing with changing variables, and how rates of change
+relate between different variables. When we “integrate” a variable with respect to time, what we
+are doing is accumulating that variable’s value as time progresses. Perhaps the simplest example
+of this is a vehicle odometer, accumulating the total distance traveled by the vehicle over a certain
+time period. This stands in contrast to a speedometer, indicating the rate of distance traveled per
+unit of time.
+     Imagine a car moving along at exactly 30 miles per hour. How far will this vehicle travel after 1
+hour of driving this speed? Obviously, it will travel 30 miles. Now, how far will this vehicle travel
+if it continues for another 2 hours at the exact same speed? Obviously, it will travel 60 more miles,
+for a total distance of 90 miles since it began moving. If the car’s speed is a constant, calculating
+total distance traveled is a simple matter of multiplying that speed by the travel time.
+     The odometer mechanism that keeps track of the mileage traveled by the car may be thought of
+as integrating the speed of the car with respect to time. In essence, it is multiplying speed times
+time continuously to keep a running total of how far the car has gone. When the car is traveling
+at a high speed, the odometer “integrates” at a faster rate. When the car is traveling slowly, the
+odometer “integrates” slowly.
+     If the car travels in reverse, the odometer will decrement (count down) rather than increment
+(count up) because it sees a negative quantity for speed5 . The rate at which the odometer decrements
+depends on how fast the car travels in reverse. When the car is stopped (zero speed), the odometer
+holds its reading and neither increments nor decrements.
+
+    Now let us return to the context of an automated process to see how this calculus principle works
+inside a process controller. Integration is provided either by a pneumatic mechanism, an electronic
+opamp circuit, or by a microprocessor executing a digital integration algorithm. The variable being
+integrated is error (the difference between PV and SP) over time. Thus the integral mode of the
+controller ramps the output either up or down over time in response to the amount of error existing
+between PV and SP, and the sign of that error. We saw this “ramping” action in the behavior of
+the liquid level control system using a motor-driven control valve commanded by a float-positioned
+potentiometer: the valve stem continuously moves so long as the liquid level deviates from setpoint.
+The reason for this ramping action is to increase or decrease the output as far as it is necessary in
+order to completely eliminate any error and force the process variable to precisely equal setpoint.
+Unlike proportional action, which simply moves the output an amount proportional to any change
+in PV or SP, integral control action never stops moving the output until all error is eliminated.
+
+
+
+
+    4 An older term for this mode of control is floating, which I happen to think is particularly descriptive. With a
+
+“floating” controller, the final control element continually “floats” to whatever value it must in order to completely
+eliminate offset.
+    5 At least the old-fashioned mechanical odometers would. Modern cars use a pulse detector on the driveshaft which
+
+cannot tell the difference between forward and reverse, and therefore their odometers always increment. Shades of
+the movie Ferris Bueller’s Day Off.

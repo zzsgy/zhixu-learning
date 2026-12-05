@@ -1,0 +1,61 @@
+13.1. 4 TO 20 MA ANALOG CURRENT SIGNALS                                                                                              865
+
+    An important concept to grasp with all analog instrumentation is that instruments sending
+and receiving analog signals must be compatibly ranged in order to properly represent the
+desired variable. To illustrate, let us consider a temperature measurement system consisting of
+a thermocouple2 , a temperature transmitter, a 250 ohm resistor (to convert the 4-20 mA analog
+signal into a 1-5 volt analog signal), and a special voltmeter functioning as a temperature indicator:
+
+
+                                     Temperature
+       Thermocouple                transmitter (TT)
+                                                    Input range = 2.585 to 13.555 mV
+                                                    Output range = 4 to 20 mA
+                      Iron
+
+                      Constantan
+                                                                                                                         + 24 VDC
+     Input range = 50 to 250 oC                                                                                          −
+     Output range = 2.585 to 13.555 mV
+                                                                                Input range = 4 to 20 mA
+                                                                                                                 250 Ω
+                                                                                Output range = 1 to 5 V
+
+
+
+
+                                                                                                           100     150   200
+                                                                                                    50                         250
+
+
+                                                                                                                 Deg C
+
+                                                                                                  Input range = 1 to 5 V
+                Device                 Input range              Output range                      Output range = 50 to 250 oC
+
+          Thermocouple                50 to 250 oC            2.585 to 13.555 mV               Temperature indicator (TI)
+           Transmitter             2.585 to 13.555 mV             4 to 20 mA
+             Resistor                 4 to 20 mA                     1 to 5 V
+             Indicator                   1 to 5 V                 50 to 250 oC
+
+
+    Note how the output range of each sending device matches the input range of its corresponding
+receiving device. If we view this system as a path for information to flow from the thermocouple’s
+tip to the transmitter to the resistor and finally to the voltmeter/indicator, we see that the analog
+output range of each device must correspond to the analog input range of the next device, or else
+the real-world meaning of the analog signal will be lost.
+    This correspondence does not happen automatically, but must be established by the instrument
+technician building the system. In this case, it would be the technician’s responsibility to properly
+adjust the range of the temperature transmitter, and also to ensure the indicator’s display scale
+was properly labeled. Both the thermocouple and the resistor are non-adjustable devices, their
+input/output characteristics being fixed by physical laws.
+
+
+10 volts DC is a common “dead zero” signal standard, although far more common in environmental (building heating
+and cooling) control systems than industrial control systems. I once encountered an old analog control system using
+−10 volts to +10 volts as its analog signal range, which meant 0 volts represented a 50% signal! A failed signal path
+in such a system could have been very misleading indeed, as a 50% signal value is not suspicious in the least.
+    2 This is a temperature sensing element consisting of two different metal wires joined together, which generate a
+
+small voltage proportional to temperature. The correspondence between junction temperature and DC millivoltage
+is very well established by scientific testing, and so we may use this principle to sense process temperature.

@@ -1,0 +1,45 @@
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                       2543
+
+output tracking still works properly between the PID and A/M function blocks when the human
+operator switches between automatic and manual modes. The amount of feedforward action is
+specified by the “gain” parameter for input B of both math function blocks, which means any
+adjustment to feedforward action must be manually entered in two different places!
+
+
+31.6      Feedforward with dynamic compensation
+As we have seen, feedforward control is a way to improve the stability of a feedback control system
+in the face of changing loads. Rather than rely on feedback to make corrective changes to a process
+only after some load change has driven the process variable away from setpoint, feedforward systems
+monitor the relevant load(s) and use that information to preemptively make stabilizing changes to the
+final control element such that the process variable will not be affected. In this way, the feedback
+loop’s role is to merely “trim” the process for factors lying outside the realm of the feedforward
+system.
+    At least, this is how feedforward control is supposed to work. One way feedforward controls
+commonly fail to live up to their promise is if the effects of load changes and of manipulated variable
+changes possess different time lags in their respective effects on the process variable. This is a
+problem in feedforward control systems because it means the corrective action called for in response
+to a change in load will not affect the process variable at the same time, or in the same way over
+time, as the load will. In order to correct this problem, we must intelligently insert time lags (or
+advancing time-based functions called leads) into the control system to equalize the time lags of load
+and feedforward correction. This is called dynamic compensation.
+    The following subsections will explore illustrative examples to make both the problem and the
+solution(s) clear.
+
+    A common area of confusion among students first approaching this topic is deciding where to
+place the dynamic compensation function in a feedforward control system. The answer to this
+question is surprisingly simple, although it may seem elusive at first glance. The key is found in the
+following principle: the only time-dynamic we have the ability to alter with our control system is the
+dynamic of the final control element. We cannot alter the time-dynamic of the load’s effect on the
+process variable, as that is strictly a function of process physics. Therefore, when we test a process
+employing feedforward control with an eye toward incorporating dynamic compensation, we must
+measure the time lag of the load’s effect on PV and also the time lag of our final control element’s
+effect on PV, then compare those two time lags. If the final control element’s time lag is shorter
+(quicker) than the load’s, then we must add a delay or lag to the feedforward signal so that the
+final control element’s preemptive action does not occur too soon. If the final control element’s time
+lag is longer (slower) than the load’s, then we must either find a way to alter the process itself to
+decrease the load’s time lag, or add a “lead” function to the feedforward signal in order to advance
+the final control element’s response and thereby ensure the preemptive action does not occur too
+late. Remember, all we can do with dynamic compensation is alter how the final control element
+responds (i.e. how slowly or quickly the preemptive action of feedforward occurs). The load’s effect
+on the process variable is fixed by the physics of the process and therefore lies beyond our direct
+control.

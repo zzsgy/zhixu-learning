@@ -1,0 +1,62 @@
+12.2. INPUT/OUTPUT (I/O) CAPABILITIES                                                          783
+
+   Some discrete sensing devices are polarity-sensitive, such as electronic proximity sensors
+containing transistor outputs. A “sourcing” proximity switch can only interface with a “sinking”
+PLC input channel, and vice-versa:
+
+                                                    Current-sourcing (PNP) proximity switch
+                                 Switch actuates
+            PLC discrete          when object
+             input card          approaches this
+              (sinking)               end
+
+                           Ch 0                                   +V
+                                                   Sourcing
+                                                    current
+                                                                 Out
+
+                           Ch 1    Sinking
+                                   current                        Gnd
+
+
+
+                           Ch 2                                           AC power
+                                                                              L1
+                                                                              L2
+                                                                              Gnd
+                           Ch 3
+
+                           Com
+
+
+
+
+                                                    Current-sinking (NPN) proximity switch
+                                 Switch actuates
+            PLC discrete          when object
+             input card          approaches this
+             (sourcing)               end
+
+                           Ch 0                                   +V
+                                                   Sinking
+                                                   current
+                                                                 Out
+
+                           Ch 1    Sourcing
+                                    current                       Gnd
+
+
+
+                           Ch 2                                           AC power
+                                                                              L1
+                                                                              L2
+                                                                              Gnd
+                           Ch 3
+
+                           VDC
+
+
+
+
+   In all cases, the “sourcing” device sends current out of its signal terminal while the “sinking”
+device takes current into its signal terminal.

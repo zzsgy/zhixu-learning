@@ -1,0 +1,54 @@
+31.5. FEEDFORWARD CONTROL                                                                                       2531
+
+in the flow rate of ingredients A, B, and/or C is quickly matched by an equal adjustment to the
+discharge flow rate. So long as total volumetric flow out of the vessel is held equal to total volumetric
+flow into the vessel, the liquid level inside the vessel cannot change14 .
+    If this feedforward strategy reminds you of ratio control, you are thinking correctly: the ingredient
+flow sum signal is the wild variable, and the discharge flow signal is the captive variable. The flow
+controller simply maintains the discharge flow rate at a 1:1 ratio with the (total) ingredient flow
+rate. In fact, pure feedforward control is a variation of 1:1 ratio control, except that the real process
+variable (tank level) is neither the wild (total incoming flow) nor the captive variable (discharge
+flow) in the process.
+
+    An interesting property of feedforward and ratio control systems alike is that they cannot generate
+oscillations as is the case with an over-tuned (excessive gain) feedback system. Since a feedforward
+system does not monitor the effects of its actions, it cannot react to something it did to the process,
+which is the root cause of feedback oscillation. While it is entirely possible for a feedforward control
+system to be configured with too much gain, the effect of this will be overcompensation for a load
+change rather than oscillation. In the case of the mixing tank feedforward level control process,
+improper instrument scaling and/or offsets will merely cause the discharge and inlet flows to mis-
+match, resulting in a liquid level that either continues to increase or decrease over time (“integrate”).
+However, no amount of mis-adjustment can cause this feedforward system to produce oscillations
+in the liquid level.
+    In reality, this pure feedforward control system is impractical even if all instrument calibrations
+and control calculations are perfect. There are still loads unaccounted for: evaporation of liquid
+from the vessel, for example, or the occasional pipe fitting leak. Furthermore, since the control
+system has no “knowledge” of the actual liquid level, it cannot make adjustments to that level. If an
+operator, for instance, desired to decrease the liquid level in order to reduce the residence time (also
+known as “retention time”)15 , he or she would have to manually drain liquid out of the vessel, or
+temporarily place the discharge flow controller in “manual” mode and increase the flow there (then
+place back into “cascade” mode where it follows the remote setpoint signal again). The advantage
+of proactive control and minimum deviation from setpoint over time comes at a fairly high price of
+impracticality and inconvenience.
+
+
+
+
+  14 Incidentally, this is a good example of an integrating mass-balance process, where the rate of process variable
+
+change over time is proportional to the imbalance of flow rates in and out of the process. Stated another way,
+total accumulated (or lost) mass in a mass-balance system such as this is the time-integral of the difference between
+                                                RT
+incoming and outgoing mass flow rates: ∆m =          (Win − Wout ) dt.
+                                                  0
+   15 Residence time or Retention time is the average amount of time each liquid molecule spends inside the vessel. It
+
+is an important variable in chemical reaction processes, where adequate time must be given to the reactant molecules
+in order to ensure a complete reaction. It is also important for non-reactive mixing processes such as paint and food
+manufacturing, to ensure the ingredients are thoroughly mixed together and not stratified. For any given flow rate
+through a vessel, the residence time is directly proportional to the volume of liquid contained in that vessel: double
+the captive volume, and you double the residence time. For any given captive volume, the residence time is inversely
+proportional to the flow rate through the vessel: double the flow rate through the vessel, and you halve the residence
+time. In some mixing systems where residence time is critical to the thorough mixing of liquids, vessel level control
+may be coupled to measured flow rate, such that an increase in flow rate results in an increased level setpoint, thus
+maintaining a constant residence time despite changes in production rate.

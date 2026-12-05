@@ -1,0 +1,53 @@
+27.11. SPLIT-RANGING                                                                                            2175
+
+   A digital adaptation of the dual-output controller sequencing method is seen in FOUNDATION
+Fieldbus systems25 , where a special software function block called “SPLT” exists to provide split-
+ranged sequencing to two valves. The “SPLT” function block takes in a single control signal and
+outputs two signals, one output signal for each valve in a split-ranged pair. The function block
+diagram for such a system appears here:
+
+
+
+
+  BKCAL_IN                  BKCAL_OUT       CAS_IN                  BKCAL_OUT             Valve A
+     CAS_IN                            BKCAL_IN_1                   OUT_1     CAS_IN                  BKCAL_OUT
+                                                        SPLT
+     FF_VAL                  OUT       BKCAL_IN_2                   OUT_2
+                                                                                            AO        OUT
+          IN      PID
+  TRK_IN_D
+
+   TRK_VAL
+                                                                                          Valve B
+                                                                              CAS_IN                  BKCAL_OUT
+
+                                                                                            AO        OUT
+
+
+
+
+    In this Fieldbus system, a single PID control block outputs a signal to the SPLT block, which is
+programmed to drive two unique positioning signals to the two valves’ AO (analog output) blocks. It
+should be noted that while each AO block is unique to its own control valve, the SPLT and even PID
+blocks may be located in any capable device within the Fieldbus network. With FOUNDATION
+Fieldbus, control system functions are not necessarily relegated to separate devices. It is possible,
+for example, to have a control valve equipped with a Fieldbus positioner actually perform its own
+PID control calculations and split-ranged sequencing by locating those function blocks in that one
+physical device!
+
+   Dual controllers are an option only for specialized applications requiring different degrees of
+responsiveness for each valve, usually for exclusive or progressive split-ranging applications only.
+Care must be taken to ensure the controllers’ output signals do not wander outside of their intended
+ranges, or that the controllers do not begin to “fight” each other in trying to control the same process
+variable26 .
+  25 To review, Fieldbus is an all-digital industrial control protocol, where instruments connect to a control system
+
+and to each other by means of a single network cable. Signals are routed not by specific wire connections, but rather
+by software entities called function blocks whereby the engineer or technician programs the instruments and control
+system what to do with those signals. The function blocks shown in this example would typically be accessed through
+the graphic display of a DCS in a real Fieldbus system, lines drawn between the blocks instructing the system where
+each of the instrument signals need to go.
+  26 Both controllers should be equipped with provisions for reset windup control (or have no integral action at all),
+
+such that the output signal values are predictable enough that they behave as a synchronized pair rather than as two
+separate controllers.

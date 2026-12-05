@@ -1,0 +1,35 @@
+32.3. PRACTICAL MEASURES OF RELIABILITY                                                          2643
+
+   A practical example of this equation in use would be the reliability calculation for a Rosemount
+model 1151 analog differential pressure transmitter (with a demonstrated MTBF value of 226 years
+as published by Rosemount) over a service life of 5 years following burn-in:
+                                                     −5
+                                              R = e 226
+
+
+                                        R = 0.9781 = 97.81%
+     Another way to interpret this reliability value is in terms of a large batch of transmitters. If
+three hundred Rosemount model 1151 transmitters were continuously used for five years following
+burn-in (assuming no replacement of failed units), we would expect approximately 293 of them to
+still be working (i.e. 6.564 random-cause failures) during that five-year period:
+                                                           −t
+                                       Nsurviving = No e M T BF
+                                                             −5 
+                    Number of surviving transmitters = (300) e 226 = 293.436
+                                                          −t
+                                                                
+                                     Nf ailed = No 1 − e M T BF
+                                                               −5
+                                                                   
+                      Number of failed transmitters = 300 1 − e 226 = 6.564
+
+   It should be noted that the calculation will be linear rather than inverse-exponential if we assume
+immediate replacement of failed transmitters (maintaining the total number of functioning units at
+                                                                               1
+300). If this is the case, the number of random-cause failures is simply 226     per year, or 0.02212
+per transmitter over a 5-year period. For a collection of 300 (maintained) Rosemount model 1151
+transmitters, this would equate to 6.637 failed units over the 5-year testing span:
+                                                                     
+                                                                   5
+                       Number of failed transmitters = (300)            = 6.637
+                                                                  226

@@ -1,0 +1,71 @@
+7.3. LOOP DIAGRAMS                                                                                                                                       537
+
+7.3       Loop diagrams
+Finally, we arrive at the loop diagram (sometimes called a loop sheet) for the compressor surge
+control system (loop number 42):
+
+
+ Loop Diagram: Compressor surge control                                                                                                Date:      April 1, 2003
+
+                Field process area                                     Field                     Panel rear                             Panel front
+                                                                       panel
+                                                                        JB                  JB                                        Red
+         0-200 PSID
+                                                                        30   CBL24           1                                               1    FIC
+                       Red                                                           Red                   CBL25
+         PDT      +                                                     8                   1                                                2    42
+                                                                                                                                      Blk
+    H     42
+                       4-20 mA                      CBL21                            PR1                                  Red
+                  -    Blk
+                                                                        9            Blk
+                                                                                            2                                                3
+                                                                                                              CBL26
+                                                                                                                                                  0-1500 SCFM
+            L                                                           10                  3                             Blk
+                                                                                                                                             4
+                                                                                                                                       Red
+                                                                                                                                             5
+                                                                                                                  60 Hz
+                                                             4-20 mA                 Red                       ES 120VAC                     6
+                                      I                                                                                                Blk
+                                          P    FY     +                 11                  4
+            Compressor                        42b
+                                                                                     PR2                                                     L1
+                                                      -                 12                  5
+                                                                                     Blk
+                                               O            CBL22                                                                            L2
+                                                      S                 13                  6                 G
+                                                                                                                                             G
+                                                                                                              L2
+                         FV 42
+                                              AS 20 PSI                                                       L1
+                                     Red                                             Red
+    FE                FT       +                                        14                  7          +      FY      +                        ES 120VAC
+                                     4-20 mA        CBL23                            PR3
+    42                42       -                                        15                  8          -      42a     -                          60 Hz
+                                     Blk                                             Blk                                           CBL27
+                      0-1500 SCFM                                       16                  9
+
+
+  Tag number                       Description                           Input cal.        Output cal.                             Notes
+    FE 42                          Venturi tube                        0-1500 SCFM         0-100 "WC
+    FT 42               Suction flow transmitter                        0-100 "WC          4-20 mA
+   FY 42a                Square root extractor                           4-20 mA           4-20 mA
+   FY 42b             Current-to-pressure converter                      4-20 mA           3-15 PSI
+    FV 42               Anti-surge control valve                         3-15 PSI          100%-0%                              Air-to-close
+   PDT 42             Differential pressure transmitter                 0-200 PSI          20-4 mA                          Reverse action
+   FIC 42                    Anti-surge controller                      4-20 mA            4-20 mA
+
+
+    Here we see that the P&ID didn’t show us all the instruments in this control “loop.” Not only do
+we have two transmitters, a controller, and a valve; we also have two signal transducers. Transducer
+42a modifies the flow transmitter’s signal before it goes into the controller, and transducer 42b
+converts the electronic 4 to 20 mA signal into a pneumatic 3 to 15 PSI air pressure signal. Each
+instrument “bubble” in a loop diagram represents an individual device, with its own terminals for
+connecting wires.
+    Note that dashed lines now represent individual copper wires instead of whole cables. Electrical
+terminals where these wires connect to are represented by squares with numbers in them. Fluid
+ports on instruments are also represented by labeled squares. Cable numbers, wire colors, junction
+block numbers, panel identification, and even grounding points are all shown in loop diagrams. The
+only type of diagram for this system more detailed than a loop diagram would be an electronic

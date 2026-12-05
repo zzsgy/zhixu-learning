@@ -1,0 +1,48 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                     2581
+
+   We may implement precisely this strategy by adding some signal selector functions to our ratio
+control system. The ratio is now cross-limited, where both measured flow rates serve as limiting
+variables to each other to ensure the air:fuel ratio can never be too rich:
+
+
+                                                                              >
+                                                                         FY
+
+                                                      Firing command
+                                                            signal
+                                                                              <
+                                                                         FY
+
+                                           Cross-limited air/fuel
+                                            ratio control system
+                                           SP                           SP
+
+
+
+                                      FC                                 FC
+                                PV                                            PV
+
+                                     Out                                Out
+
+
+
+                   FT                                                              FT
+
+
+ From air                                                                                 From fuel
+  blower                                                                                    pump
+
+                                                Air              Fuel
+
+                                                      Burner
+
+
+
+   Now, the air flow controller receives its setpoint either directly from the firing command signal
+or from the fuel flow transmitter, whichever signal is greater in value. The fuel flow controller
+receives its setpoint either directly from the firing command signal or from the air flow transmitter,
+whichever signal is least in value. Thus, the air flow controller “takes the lead” and makes fuel flow
+the “captive” variable when the firing command signal rises. Conversely, the fuel flow controller
+“takes the lead” and makes air flow the “captive” variable when the firing command signal falls.
+Instead of having the roles of “wild” and “captive” flows permanently assigned, these roles switch
+depending on which way the firing command signal changes.

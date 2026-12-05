@@ -1,0 +1,36 @@
+1284                                               CHAPTER 18. INSTRUMENT CALIBRATION
+
+18.7.3     Discrete instruments
+The word “discrete” means individual or distinct. In engineering, a “discrete” variable or
+measurement refers to a true-or-false condition. Thus, a discrete sensor is one that is only able
+to indicate whether the measured variable is above or below a specified setpoint.
+    Examples of discrete instruments are process switches designed to turn on and off at certain
+values. A pressure switch, for example, used to turn an air compressor on if the air pressure ever
+falls below 85 PSI, is an example of a discrete instrument.
+    Discrete instruments require periodic calibration just like continuous instruments. Most discrete
+instruments have just one calibration adjustment: the set-point or trip-point. Some process switches
+have two adjustments: the set-point as well as a deadband adjustment. The purpose of a deadband
+adjustment is to provide an adjustable buffer range that must be traversed before the switch changes
+state. To use our 85 PSI low air pressure switch as an example, the set-point would be 85 PSI, but
+if the deadband were 5 PSI it would mean the switch would not change state until the pressure rose
+above 90 PSI (85 PSI + 5 PSI).
+    When calibrating a discrete instrument, you must be sure to check the accuracy of the set-point
+in the proper direction of stimulus change. For our air pressure switch example, this would mean
+checking to see that the switch changes states at 85 PSI falling, not 85 PSI rising. If it were not for
+the existence of deadband, it would not matter which way the applied pressure changed during the
+calibration test. However, deadband will always be present in a discrete instrument, whether that
+deadband is adjustable or not.
+    For example, a pressure switch with a deadband of 5 PSI set to trip at 85 PSI falling would
+re-set at 90 PSI rising. Conversely, a pressure switch (with the same deadband of 5 PSI) set to trip
+at 85 PSI rising would re-set at 80 PSI falling. In both cases, the switch “trips” at 85 PSI, but
+the direction of pressure change specified for that trip point defines which side of 85 PSI the re-set
+pressure will be found.
+    A procedure to efficiently calibrate a discrete instrument without too many trial-and-error
+attempts is to set the stimulus at the desired value (e.g. 85 PSI for our hypothetical low-pressure
+switch) and then move the set-point adjustment in the opposite direction as the intended direction
+of the stimulus (in this case, increasing the set-point value until the switch changes states). The
+basis for this technique is the realization that most comparison mechanisms cannot tell the difference
+between a rising process variable and a falling setpoint (or vice-versa). Thus, a falling pressure may
+be simulated by a rising set-point adjustment. You should still perform an actual changing-stimulus
+test to ensure the instrument responds properly under realistic circumstances, but this “trick” will
+help you achieve good calibration in less time.

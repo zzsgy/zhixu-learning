@@ -1,0 +1,50 @@
+2552                                        CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+    Suppose we know that the dominant load in this system is oil flow rate23 , caused by changes in
+demand at the combustion furnace where this oil is being used as fuel. Adapting this control system
+to include feedforward is as simple as installing an oil flow transmitter, a gain/bias function, and a
+summing function block:
+
+
+                                           Gain+Bias
+
+
+                                     FY
+                                              Hot steam in
+
+
+                                                                                      Σ
+                                                                               FY               TIC            SP
+
+
+
+                                     FT
+                                                                     TT
+
+         Cold oil in                                                                  Warm oil out
+
+
+
+
+                                             Condensate out
+
+    With feedforward control action in place, the steam flow rate will immediately change with oil
+flow rate, preemptively compensating for the increased or decreased heat demand of the oil. In other
+words, the feedforward system attempts to maintain energy balance in the process, with the goal of
+stabilizing the outlet temperature:
+    There is a problem of time delay in this system, however: a change in oil flow rate has a faster
+effect on outlet temperature than a proportional change in steam flow rate. This is due to the
+relative masses impacting the temperature of each fluid. The oil’s temperature is primarily coupled
+to the temperature of the tubes, whereas the steam’s temperature is coupled to both the tubes and
+the shell of the heat exchanger. So, the steam has a greater mass to heat than the oil has to cool,
+giving the steam a larger thermal time constant than the oil.
+    For the sake of illustration, we will assume transport delays are short enough to ignore24 , so we
+   23 Knowing this allows us to avoid measuring the incoming cold oil temperature and just measure incoming cold oil
+
+flow rate as the feedforward variable. If the incoming oil’s temperature were known to vary substantially over time,
+we would be forced to measure it as well as flow rate, combining the two variables together to calculate the energy
+demand and use this inferred variable as the feedforward variable.
+   24 Transport delay (dead time) in heat exchanger systems can be a thorny problem to overcome, as they they tend
+
+to change with flow rate! For reasons of simplicity in our illustration, we will treat this process as if it only possessed
+lag times, not dead times.

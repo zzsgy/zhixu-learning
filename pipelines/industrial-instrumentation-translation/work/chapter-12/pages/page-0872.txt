@@ -1,0 +1,46 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                          845
+
+Allen-Bradley sequencer instructions
+Rockwell (Allen-Bradley) PLCs use a more sophisticated set of instructions to implement sequences.
+The closest equivalent to Koyo’s drum instruction is the Allen-Bradley SQO (Sequencer Output)
+instruction, shown here:
+
+    Rockwell SLC 500 PLC program
+
+          I:1/0                                                       SQO
+                                                                  Sequencer Output                 EN
+
+                                                                  File             #B3:0
+                                                                                                   DN
+                                                                  Mask             FFFFh
+                                                                  Dest             O:0.0
+                                                                  Control          R6:0
+                                                                  Length                3
+                                                                  Position              1
+
+
+
+    You will notice there are no colored squares inside the SQO instruction box to specify when
+certain bits are set or reset throughout the sequence, in contrast to the simplicity of the Koyo PLC’s
+drum instruction. Instead, the Allen-Bradley SQO instruction is told to read a set of 16-bit words
+beginning at a location in the PLC’s memory arbitrarily specified by the programmer, one word at a
+time. It steps to the next word in that set of words with each new position (step) value. This means
+Allen-Bradley sequencer instructions rely on the programmer already having pre-loaded an area of
+the PLC’s memory with the necessary 1’s and 0’s defining the sequence. This makes the Allen-
+Bradley sequencer instruction more challenging for a human programmer to interpret because the
+bit states are not explicitly shown inside the SQO instruction box, but it also makes the sequencer
+far more flexible in that these bits are not fixed parameters of the SQO instruction and therefore
+may be dynamically altered as the PLC runs. With the Koyo drum instruction, the assigned output
+states are part of the instruction itself, and are therefore fixed once the program is downloaded to
+the PLC (i.e. they cannot be altered without editing and re-loading the PLC’s program). With
+the Allen-Bradley, the on-or-off bit states for the sequence may be freely altered29 during run-time.
+This is a very useful feature in recipe-control applications, where the recipe is subject to change at
+the whim of production personnel, and they would rather not have to rely on a technician or an
+engineer to re-program the PLC for each new recipe.
+    The “Length” parameter tells the SQO instruction how many words will be read (i.e. how
+many steps are in the entire sequence). The sequencer advances to each new position when its
+  29 Perhaps the most practical way to give production personnel access to these bits without having them learn and
+
+use PLC programming software is to program an HMI panel to write to those memory areas of the PLC. This way,
+the operators may edit the sequence at any time simply by pressing “buttons” on the screen of the HMI panel, and
+the PLC need not have its program altered in any “hard” way by a technician or engineer.

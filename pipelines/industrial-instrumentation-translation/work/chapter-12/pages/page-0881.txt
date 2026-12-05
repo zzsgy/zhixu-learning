@@ -1,0 +1,34 @@
+854                                  CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+HMI cannot possibly generate a conflict.
+   The potential for data conflict also exists for some of the other points in the database, however.
+A good example of this is the MOTOR RUN bit, which is the bit within the PLC program telling
+the real-world motor to run. Presumably, this bit gets its data from a coil in the PLC’s Ladder
+Diagram program. However, since it also appears in the HMI database with read/write permission,
+the potential exists for the HMI to over-write (i.e. conflict) that same bit in the PLC’s memory.
+Suppose someone programmed a toggling “pushbutton” screen object in the HMI linked to this tag:
+pushing this virtual “button” on the HMI screen would attempt to set the bit (1), and pushing it
+again would attempt to reset the bit (0). If this same bit is being written to by a coil in the PLC’s
+program, however, there exists the distinct possibility that the HMI’s “pushbutton” object and the
+PLC’s coil will conflict, one trying to tell the bit to be a “0” while the other tries to tell that bit to
+be a “1”. This situation is quite similar to the problem experienced when multiple coils in a Ladder
+Diagram program are addressed to the same bit.
+   The general rule to follow here is never allow more than one element to write to any data point.
+In my experience teaching PLC and HMI programming, this is one of the more common errors
+students make when first learning to program HMIs: they will try to have both the HMI and the
+PLC writing to the same memory locations, with weird results.
+
+    One of the lessons you will learn when programming large, complex systems is that it is very
+beneficial to define all the necessary tag names before beginning to lay out graphics in an HMI.
+The same goes for PLC programming: it makes the whole project go faster with less confusion if
+you take the time to define all the necessary I/O points (and tag names, if the PLC programming
+software supports tag names in the programming environment) before you begin to create any code
+specifying how those inputs and outputs will relate to each other.
+    Maintaining a consistent convention for tag names is important, too. For example, you may
+wish to begin the tag name of every hard-wired I/O point as either INPUT or OUTPUT (e.g.
+INPUT PRESSURE SWITCH HIGH, OUTPUT SHAKER MOTOR RUN, etc.). The reason for maintaining a
+strict naming convention is not obvious at first, since the whole point of tag names is to give
+the programmer the freedom to assign arbitrary names to data points in the system. However,
+you will find that most tag name editors list the tags in alphabetical order, which means a naming
+convention organized in this way will present all the input tags contiguously (adjacent) in the list,
+all the output tags contiguously in the list, and so on.

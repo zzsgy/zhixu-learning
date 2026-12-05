@@ -1,0 +1,55 @@
+30.1. PROCESS CHARACTERISTICS                                                                                        2429
+
+   For instance, examine this process trend graph showing a manual “step-change” and process
+variable response:
+
+                  100
+                   95
+                   90
+                   85
+                   80
+                   75
+                   70
+                   65
+                   60
+                   55
+             %     50            PV
+                   45
+                   40
+                   35
+                   30
+                   25        Output
+                   20
+                   15
+                   10
+                   5
+                   0
+
+                                                         Time
+    Here, the output step-change is 10% of scale, while the resulting process variable step-change is
+about 7.5%. Thus, the “gain” of the process7 (together with transmitter and final control element)
+is approximately 0.75, or 75% (Gain = 7.5%10% ). Incidentally, it is irrelevant that the PV steps down
+in response to the controller output stepping up. All this means is the process is reverse-responding,
+which necessitates direct action on the part of the controller in order to achieve negative feedback.
+When we calculate gains, we usually ignore directions (mathematical signs) and speak in terms of
+absolute values.
+    We commonly refer to this gain as the steady-state gain of the process, because the determination
+of gain is made after the PV settles to its self-regulating value.
+
+    Since from the controller’s perspective the individual gains of transmitter, final control element,
+and physical process meld into one over-all gain value, the process may be made to appear more or
+less responsive (more or less steady-state gain) just by altering the gain of the transmitter and/or
+the gain of the final control element.
+    Consider, for example, if we were to reduce the span of the transmitter in this process. Suppose
+this was a flow control process, with the flow transmitter having a calibrated range of 0 to 200 liters
+per minute (LPM). If a technician were to re-range the transmitter to a new range of 0 to 150 LPM,
+what effect would this have on the apparent process gain?
+
+
+   7 The general definition of gain is the ratio of output change over input change ( ∆Out ). Here, you may have noticed
+                                                                                       ∆In
+we calculate process gain by dividing the process variable change (7.5%) by the controller output change (10%). If
+this seems “inverted” to you because we placed the output change value in the denominator of the fraction instead of
+the numerator, you need to keep in mind the perspective of our gain measurement. We are not calculating the gain
+of the controller, but rather the gain of the process. Since the output of the controller is the “input” to the process, it
+is entirely appropriate to refer to the 10% manual step-change as the change of input when calculating process gain.

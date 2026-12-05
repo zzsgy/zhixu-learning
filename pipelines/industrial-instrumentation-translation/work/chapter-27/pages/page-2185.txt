@@ -1,0 +1,58 @@
+2158                                                                           CHAPTER 27. CONTROL VALVES
+
+27.10.3     Electronic positioners
+Recall that the purpose of a valve positioner is to ensure the mechanical valve’s position matches the
+command signal at all times. Thus, a valve positioner is actually a closed-loop control system in its
+own right: applying as much or as little pressure to the actuator in order to achieve the commanded
+valve stem position at all times. Mechanical valve positioners use levers, cams, and other physical
+components to achieve this closed-loop control.
+    Electronic valve positioners, such as the Fisher model DVC6000, use an electronic sensor to
+detect valve stem position, a microprocessor to compare that sensed stem position against the
+control signal by mathematical subtraction (error = position − signal), then a pneumatic signal
+converter and relay(s) to send air pressure to the valve actuator. A simplified diagram of a generic
+electronic valve positioner is shown here:
+
+
+                                      Air supply                   Pressure
+                                                                    sensor
+
+               Control valve                                                  Electronic positioner
+                                                                                         Pressure controller
+
+                                                                                drive signal                   pressure
+                                          Relay
+                                                                    I/P                        PID              error
+                                                                                               control
+
+
+
+                                                                              actuator pressure
+                                                                                                               Σ
+                                                        Pressure
+                                                         sensor
+                             Travel
+                             sensor
+
+                                                                                         Travel controller
+
+                                        stem position                   position error
+                                                               Σ                                  PI
+                                                                                               control
+
+
+
+
+                                                    Command signal
+
+   As you can see from this diagram, there is a lot going on inside an electronic positioner. We have
+not just one, but two control algorithms working together to maintain proper valve position: one
+monitoring and controlling pressure applied to the actuator (compensating for changes in air supply
+pressure that might otherwise affect the valve’s position) and the other monitoring and controlling
+stem position itself, sending a cascaded control signal to the pressure control components.
+   The command signal (sent from the process loop controller, PLC, or other control system) tells
+the positioner where the valve stem should be positioned. The first controller inside the positioner
+(PI) calculates how much air pressure at the actuator should be needed to achieve the requested
+stem position. The next controller (PID) drives the I/P (current-to-pressure) converter as much as
+necessary to achieve that pressure. If anything causes the valve stem to not be at the commanded
+position, the two controllers inside the positioner work together to force the valve to its proper
+position.

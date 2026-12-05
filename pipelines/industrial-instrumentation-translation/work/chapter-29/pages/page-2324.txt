@@ -1,0 +1,50 @@
+29.6. INTEGRAL (RESET) CONTROL                                                                                        2297
+
+integral action finally rest, holding the valve at a steady position. Integral action tirelessly works
+to eliminate any offset between PV and SP, thus neatly eliminating the offset problem experienced
+with proportional-only control action.
+
+    As with proportional action, there are (unfortunately) two completely opposite ways to specify
+the degree of integral action offered by a controller. One way is to specify integral action in terms
+of minutes or minutes per repeat. A large value of “minutes” for a controller’s integral action means
+a less aggressive integral action over time, just as a large value for proportional band means a less
+aggressive proportional action. The other way to specify integral action is the inverse: how many
+repeats per minute, equivalent to specifying proportional action in terms of gain (large value means
+aggressive action). For this reason, you will sometimes see the integral term of a PID equation
+written differently:
+
+                            τi = minutes per repeat             Ki = repeats per minute
+                                    1
+                                       R                                  R
+                                    τi   e dt                          Ki e dt
+    Many modern digital electronic controllers allow the user to select the unit they wish to use
+for integral action, just as they allow a choice between specifying proportional action as gain or as
+proportional band.
+
+    Integral is a highly effective mode of process control. In fact, some processes respond so well
+to integral controller action that it is possible to operate the control loop on integral action alone,
+without proportional. Typically, though, process controllers implement some form of proportional
+plus integral (“PI”) control.
+    Just as too much proportional gain will cause a process control system to oscillate, too much
+integral action (i.e. an integral time constant that is too short) will also cause oscillation. If the
+integration happens at too fast a rate, the controller’s output will “saturate” either high or low
+before the process variable can make it back to setpoint. Once this happens, the only condition that
+will “unwind” the accumulated integral quantity is for an error to develop of the opposite sign, and
+remain that way long enough for a canceling quantity to accumulate. Thus, the PV must cross over
+the SP, guaranteeing at least another half-cycle of oscillation.
+
+    A similar problem called reset windup (or integral windup) happens when external conditions
+make it impossible for the controller to achieve setpoint. Imagine what would happen in the heat
+exchanger system if the steam boiler suddenly stopped producing steam. As outlet temperature
+dropped, the controller’s proportional action would open up the control valve in a futile effort to
+raise temperature. If and when steam service is restored, proportional action would just move the
+valve back to its original position as the process variable returned to its original value (before the
+boiler died). This is how a proportional-only controller would respond to a steam “outage”: nice
+and predictably. If the controller had integral action, however, a much worse condition would result.
+All the time spent with the outlet temperature below setpoint causes the controller’s integral term
+to “wind up” in a futile attempt to admit more steam to the heat exchanger. This accumulated
+quantity can only be un-done by the process variable rising above setpoint for an equal error-time
+product7 , which means when the steam supply resumes, the temperature will rise well above setpoint
+   7 Since integration is fundamentally a process of multiplication followed by addition, the units of measurement are
+
+always the product (multiplication) of the function’s variables. In the case of reset (integral) control, we are multiplying

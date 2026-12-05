@@ -1,0 +1,49 @@
+890                                           CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+     In some process applications the final control element is “reverse-acting” in that a controller
+output current value of 4 mA tells the FCE to go to its “full” (100%) capacity and a controller
+output current value of 20 mA commands the FCE to go to its minimum (0%) capacity. Such is
+the case with an I/P transducer driving an “air-to-close” pneumatic control valve, where the valve’s
+spring works to push the throttling mechanism open and air pressure on the valve diaphragm works
+to push the throttling mechanism shut. A practical reason for designing a control system like this
+is if the dictates of process safety require the valve go wide-open if ever the instrument air supply
+fails or the 4-20 mA output signal circuit fails.
+     In such applications, we need to configure the controller in such a way that the output display
+(digital read-out and/or bargraph) is reverse-indicating so as to avoid confusing any human operator
+using the controller. Since 4 mA represents a wide-open control valve and 20 mA represents a fully
+shut control valve, a reverse-indicating controller will display 0% output when the current signal
+is 20 mA and 100% output when the current signal is 4 mA (i.e. the controller display is a direct
+representation of control valve stem position, not of the current signal itself):
+
+
+                                    Air-to-Close valve with controller configured
+                                    for ‘‘reverse indication’’ on its output display
+            Controller
+                                                                                             6.6 PSI
+                             PV                                                 air tubing
+
+                                       Display reads 70%
+                             SP
+                                                              20 PSI
+                             Out                            instrument
+      Reverse-indicating bargraph
+                                                             air supply                           Air-to-Close
+        A                                                                                         control valve
+         /M                               8.8 mA
+                                                          air tubing                              3 PSI = wide open
+                                                                       I                          15 PSI = fully shut
+                                                                           /P
+       Dependent                                                                                       Stem position
+        current              Output        2-wire cable                                                   is 70%
+        source
+
+                                                           I/P transducer
+
+
+   It should be noted that direct or reverse indication on the controller’s faceplate is unrelated
+to direct or reverse control action of the controller’s algorithm. The former is merely the way
+in which the output signal is graphically represented to the human operator while the latter is
+the relationship between the process variable (PV) signal and the controller’s output (MV) signal
+necessary for negative-feedback control. For the sake of argument, this controller’s automatic action
+could still be direct (i.e. greater PV signal = greater output signal) even though its output bargraph
+indication is reverse in order to faithfully show valve stem position to the human operator.

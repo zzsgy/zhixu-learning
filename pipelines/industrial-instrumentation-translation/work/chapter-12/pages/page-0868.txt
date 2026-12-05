@@ -1,0 +1,52 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                                                                                                                                                                                                                                                                                                                                                                                                                          841
+
+   A typical application for a sequencer is to control a Clean In Place (CIP ) system for a food
+processing vessel, where a process vessel must undergo a cleaning cycle to purge it of any biological
+matter between food processing cycles. The steps required to clean the vessel are well-defined and
+must always occur in the same sequence in order to ensure hygienic conditions. An example timing
+chart is shown here:
+
+
+
+
+                                                                                                                                      Caustic wash and circulate (4 min)
+                             Pre-rinse pump-down (3 min)                                                  Caustic pump-down (2 min)                                        Wash at temp. (60 min @ 165 oF)   Wash return to tank (2 min)    Pre-rinse pump-down (2 min)                                                  Acid pump-down (2 min)
+                                                                                                                                                                                                                                                                                                                                                  Acid wash and circulate (4 min)   Wash at temp. (30 min @ 165 oF)   Wash return to tank (2 min)   Rinse pump-down (2 min)
+                                                           Pre-rinse (10 min)   Pre-rinse drain (2 min)                                                                                                                                                                   Pre-rinse (10 min)   Pre-rinse drain (2 min)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Rinse (10 min)   Drain (3 min)
+
+
+             Supply pump
+
+
+             Return pump
+
+
+    Pre-rinse supply valve
+
+
+       Rinse supply valve
+
+
+      Caustic supply valve
+
+
+      Caustic return valve
+
+
+         Acid supply valve
+
+
+         Acid return valve
+
+
+               Drain valve
+
+
+                                                                                                                                                                                                                                           Time
+
+   In this example, there are nine discrete outputs – one for each of the nine final control elements
+(pumps and valves) – and seventeen steps to the sequence, each one of them timed. In this particular
+sequence, the only input is the discrete signal to commence the CIP cycle. From the initiation of the
+CIP to its conclusion two and a half hours (150 minutes) later, the sequencer simply steps through
+the programmed routine.

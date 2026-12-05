@@ -1,0 +1,47 @@
+1782                           CHAPTER 23. CONTINUOUS ANALYTICAL MEASUREMENT
+
+    This time constant value may be significant if the cable is long and/or the probe resistance is
+abnormally large. Assuming a combined (measurement and reference) electrode resistance of 700
+MΩ and a 30 foot length of RG-58U coaxial cable (at 28.5 pF capacitance per foot), the time constant
+will be:
+
+                                              τ = RC
+
+
+                           τ = (700 × 106 Ω) (28.5 × 10−12 F/ft)(30 ft)
+                                                                       
+
+
+                                  τ = (700 × 106 Ω)(8.55 × 10−10 F)
+
+
+                                         τ = 0.599 seconds
+    Considering the simple approximation of 5 time constants being the time necessary for a first-
+order system such as this to achieve within 1% of its final value after a step-change, this means
+a sudden change in voltage at the pH probe caused by a sudden change in pH will not be fully
+registered by the pH instrument until almost 3 seconds after the event has passed!
+    It may seem impossible for a cable with capacitance measured in picofarads to generate a time
+constant easily within the range of human perception, but it is indeed reasonable when you consider
+the exceptionally large resistance value of a glass pH measurement electrode. For this reason, and
+also for the purpose of limiting the reception of external electrical “noise,” it is best to keep the
+cable length between pH probe and instrument as short as possible.
+    When short cable lengths are simply not practical, a preamplifier module may be connected
+between the pH probe assembly and the pH instrument. Such a device is essentially a unity-gain
+(gain = 1) amplifier designed to “repeat” the weak voltage output of the pH probe assembly in a
+much stronger (i.e. lower output impedance) form so the effects of cable capacitance will not be
+as severe. A unity-gain operational amplifier “voltage buffer” circuit illustrates the concept of a
+preamplifier, with a typical output impedance in the hundreds (rather than millions) of ohms:
+
+
+                               +V
+                                              RC time constant is much less
+ pH probe assembly                           with preamp’s Zout of only 100 Ω
+
+               Rglass         −                          Cable                  pH instrument
+
+             250 MΩ           +    Preamp                                                        +
+   VpH   +                         (Zout = 102 Ω)                              Rinput        V
+         −
+               Rref                                      Cparasitic           1012 Ω             -
+
+              1 kΩ

@@ -1,0 +1,41 @@
+796                                        CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+    If now the process pressure falls below 270 PSI, the pressure switch will return to its normal
+state (open), thus de-energizing discrete input X4 on the PLC. Because of the latching contact Y5 in
+the PLC’s program, however, output Y5 remains on to keep the warning lamp in its energized state:
+
+
+                                               120 VAC "line" power
+                                                   L1                    L2
+
+
+         Alarm reset pushbutton                                                         High pressure
+                                              X1                              Y1         alarm lamp
+                                                    L1                  L2
+          (NO contacts)                       X2                              Y2
+                    Trip point = 270 PSI      X3                              Y3
+                      Com    NC    NO
+                                              X4          PLC                 Y4
+                   Pressure switch
+                                              X5                              Y5
+                                              X6                              Y6
+                                                         Programming
+  Impulse tube connects                     Common                      Source
+    to process vessel                                       port
+
+      < 270 PSI
+
+
+                                               X4                  X1         Y5
+                                                                                    Personal
+                                                                                    computer
+                                               Y5                                   display
+                                                                                   (Ladder Diagram program)
+
+
+
+
+   Thus, the Y5 contact performs a seal-in function to keep the Y5 bit set (1) even after the high-
+pressure condition clears. This is precisely the same concept as the “seal-in” auxiliary contact on a
+hard-wired motor starter circuit, where the electromechanical contactor keeps itself energized after
+the “Start” pushbutton switch has been released.

@@ -1,0 +1,769 @@
+=== SOURCE_PDF_PAGE 2726 ===
+32.6. SAFETY INSTRUMENTED FUNCTIONS AND SYSTEMS                                                 2699
+
+
+
+32.6.6     SIS example: water treatment oxygen purge system
+
+One of the processes of municipal wastewater treatment is the aerobic digestion of organic matter by
+
+bacteria. This process emulates one of many waste-decomposition processes in nature, performed on
+
+an accelerated time frame for the needs of large wastewater volumes in cities. The process consists
+
+of supplying naturally occurring bacteria within the wastewater with enough oxygen to metabolize
+
+the organic waste matter, which to the bacteria is food. In some treatment facilities, this aeration
+
+is performed with ambient air. In other facilities, it is performed with nearly pure oxygen.
+
+    Aerobic decomposition is usually part of a larger process called activated sludge, whereby the
+
+effluent from the decomposition process is separated into solids (sludge) and liquid (supernatant),
+
+with a large fraction of the sludge recycled back to the aerobic chamber to sustain a healthy culture
+
+of bacteria and also ensure adequate retention time for decomposition to occur. Separating liquids
+
+from solids and recycling the solids ensures a short retention time for the liquid (allowing high
+
+processing rates) and a long retention time for the solids (ensuring thorough digestion of organic
+
+matter by the bacteria).
+
+=== SOURCE_PDF_PAGE 2727 ===
+2700                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+   A simplified P&ID of an activated sludge water treatment system is shown here, showing how
+
+both the oxygen flow into the aeration chamber and the sludge recycle flow back to the aeration
+
+chamber are controlled as a function of influent wastewater flow:
+
+
+
+
+
+                                                   Oxygen supply
+
+
+
+
+
+
+
+                                         FY
+
+
+
+
+
+
+
+
+
+Wastewater       Primary clarifier       FT                            Secondary clarifier
+
+ influent
+
+                                                     Aeration                                   Treated
+
+                                                     chamber                                     water
+
+
+
+                                                                                         Activated
+
+                                                          Activated sludge recycle        sludge
+
+                                                                                          disposal
+
+                         Grit and sludge
+
+                         (unactivated)
+
+                                                           FT
+
+                                                                           M
+
+                                     k        FY
+
+
+
+                                                           FIC
+
+
+
+
+
+    Aerobic decomposition performed with ambient air as the oxidizer is a very simple and safe
+
+process. Pure oxygen may be chosen instead of ambient air because it accelerates the metabolism
+
+of the bacteria, allowing more processing flow capacity in less physical space. For the same reason
+
+that pure oxygen accelerates bacterial metabolism, it also accelerates combustion of any flammable
+
+substances. This means if ever a flammable vapor or liquid were to enter the aeration chamber,
+
+there would be a risk of explosion.
+
+    Although flammable liquids are not a normal component of municipal wastewater, it is possible
+
+for flammable liquids to find their way to the wastewater treatment plant. One possibility is the
+
+event of a fuel carrier vehicle spilling its cargo, with gasoline or some other volatile fuel draining
+
+into a sewer system tunnel through holes in a grate. Such an occurrence is not normal, but certainly
+
+possible. Furthermore, it may occur without warning for the operations personnel to take preemptive
+
+action at the wastewater treatment plant.
+
+=== SOURCE_PDF_PAGE 2728 ===
+32.6. SAFETY INSTRUMENTED FUNCTIONS AND SYSTEMS                                                 2701
+
+
+
+    To decrease this safety hazard, Low Explosive Limit (LEL) sensors installed on the aeration
+
+chamber detect and signal the presence of flammable gases or vapors inside the chamber. If any
+
+of the sensors register the presence of flammable substances, a safety shutdown system purges the
+
+chamber of pure oxygen by taking the following steps:
+
+
+
+   • Stop the flow of pure oxygen into the aeration chamber
+
+
+
+   • Open large vent valves to atmosphere
+
+
+
+   • Start air blowers to purge the chamber of residual pure oxygen
+
+
+
+
+
+
+
+                            Oxygen supply
+
+                        Control
+
+                         valve              Air
+
+
+
+                                                                                   Vent
+
+                                                               LEL          M      valve
+
+                           M                  Blower     AAH
+
+               Shutoff                                                                Vent
+
+                valve
+
+
+
+                                           Aeration
+
+             Influent                      chamber                        Effluent
+
+
+
+
+
+
+
+
+
+                                                        Activated sludge recycle
+
+
+
+
+
+
+
+
+
+    As with the P&ID, this diagram is a simplified representation of the real safety shutdown system.
+
+In a real system, multiple analytical high-alarm (LEL) sensors work to detect the presence of
+
+flammable gases or vapors, and the oxygen block valve arrangement would most likely be a double
+
+block and bleed rather than a single block valve.
+
+=== SOURCE_PDF_PAGE 2729 ===
+2702                           CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+   The following photograph shows an LEL sensor mounted inside an insulated enclosure for
+
+protection from cold weather conditions at a wastewater treatment facility:
+
+
+
+
+
+
+
+
+
+   In this photograph, we see a purge air blower used to sweep the aeration chamber of pure oxygen
+
+(replacing it with ambient air) during an emergency shutdown condition:
+
+
+
+
+
+
+
+
+
+    Since this is a centrifugal blower, providing no seal against air flow through it when stopped,
+
+an automatic purge valve located downstream (not to be confused with the manually-actuated vent
+
+valve seen in this photograph) is installed to block off the blower from the oxygen-filled chamber.
+
+This purge valve remains shut during normal operation, and opens only after the blower has started
+
+to initiate a purge.
+
+=== SOURCE_PDF_PAGE 2730 ===
+32.6. SAFETY INSTRUMENTED FUNCTIONS AND SYSTEMS                                                             2703
+
+
+
+32.6.7      SIS example: nuclear reactor scram controls
+
+Nuclear fission is a process by which the nuclei of specific types of atoms (most notably uranium-235
+
+and plutonium-239) undergo spontaneous disintegration upon the absorption of an extra neutron,
+
+with the release of significant thermal energy and additional neutrons. A quantity of fissile material
+
+subjected to a source of neutron particle radiation will begin to fission, releasing massive quantities
+
+of heat which may then be used to boil water into steam and drive steam turbine engines to generate
+
+electricity. The “chain reaction” of neutrons splitting fissile atoms, which then eject more neutrons
+
+to split more fissile atoms, is inherently exponential in nature, but may be regulated by natural and
+
+artificial feedback loops.
+
+    A simplified diagram of a pressurized50 water reactor (PWR) appears here:
+
+
+
+
+
+                        Control rod
+
+
+
+
+
+
+
+
+
+                   Reactor
+
+                   pressure                                                    Coolant out
+
+                    vessel                                                       (hot)
+
+
+
+
+
+
+
+                      Core
+
+                    (contains
+
+                   fuel pellets)
+
+
+
+
+
+                                                                               Coolant in
+
+                                                                                (cold)
+
+
+
+
+
+
+
+
+
+  50 Boiling-water reactors (BWR), the other major design type in the United States, output saturated steam at the
+
+
+
+top rather than heated water. Control rods enter a BWR from the bottom of the pressure vessel, rather than from
+
+the top as is standard for PWRs.
+
+=== SOURCE_PDF_PAGE 2731 ===
+2704                                CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+    In the United States of America, nuclear reactors are designed to exhibit what is called a negative
+
+temperature coefficient, which means the chain reaction naturally slows as the temperature of the
+
+coolant increases. This physical tendency, engineered by the configuration of the reactor core and
+
+the design of the coolant system, adds a measure of self-stabilization to what would otherwise be an
+
+inherently unstable (“runaway”) process. This is an example of a “natural” negative-feedback loop
+
+in action: a process by which the very laws of physics conspire to regulate the activity of the fission
+
+reaction.
+
+    Additional regulation ability comes from the insertion of special control rods into the reactor
+
+core, designed to absorb neutrons and prevent them from “splitting” more atoms. With enough
+
+control rods inserted into a reactor core, a chain reaction cannot self-sustain. With enough control
+
+rods withdrawn from a freshly-fueled reactor core, the chain reaction will grow to an intensity strong
+
+enough to damage the reactor. Control rod position thus constitutes the primary method of power
+
+control for a fission reactor, and also the first51 means of emergency shutdown. These control
+
+rods are inserted and withdrawn in order to exert demand-control over the fission reaction. If the
+
+reaction rate is too low to meet demand, either a human operator or an automatic control system
+
+may withdraw the rods until the desired reactivity is reached. If the reaction rate becomes excessive,
+
+the rods may be inserted until the rate falls down to the desired level. Control rods are therefore the
+
+final control element (FCE) of an “artificial” negative-feedback loop designed to regulate reaction
+
+rate at a level matching power demand.
+
+    Due to the intense radiation flux near an operating power reactor, these control rods must be
+
+manipulated remotely rather than by direct human actuation. Nuclear reactor control rod actuators
+
+are typically special electric motors developed for this critical application.
+
+
+
+
+
+
+
+
+
+  51 Other means of reactor shutdown exist, such as the purposeful injection of “neutron poisons” into the coolant
+
+
+
+system which act as neutron-absorbing control rods on a molecular level. The insertion of “scram” rods into the
+
+reactor, though, is by far the fastest method for quenching the chain-reaction.
+
+=== SOURCE_PDF_PAGE 2732 ===
+32.6. SAFETY INSTRUMENTED FUNCTIONS AND SYSTEMS                                                                2705
+
+
+
+    A photograph52 showing the control rod array at the top of the ill-fated reactor at Three-Mile
+
+Island nuclear power plant appears here, with a mass of control cables connecting the rod actuators
+
+to the reactor control system:
+
+
+
+
+
+
+
+
+
+    Rapid insertion of control rods into a reactor core for emergency shutdown purposes is called a
+
+scram. Accounts vary as to the origin of this term, whether it has meaning as a technical acronym
+
+or as a colloquial expression to evacuate an area. Regardless of its etymology, a “scram” is an event
+
+to be avoided if possible. Like all industrial processes, a nuclear reactor fulfills its intended purpose
+
+only when operating. Shutdowns represent not only loss of revenue for the operating company, but
+
+also loss of power to local utilities and possible disruption of critical public services (heating, cooling,
+
+water pumping, fire protection, traffic control, etc.). An emergency shutdown system at a nuclear
+
+power plant must fulfill the opposing roles of dependability and security, with an extremely high
+
+degree of instrument reliability.
+
+    The electric motor actuators intended for normal operation of control rods are generally too slow
+
+to use for scram purposes. Hydraulic actuators capable of overriding the electric motor actuation
+
+may be used for scram insertion. Some early pressurized-water reactor scram system designs used a
+
+simple mechanical latch, disengaging the control rods from their motor actuators and letting gravity
+
+draw the rods fully into the reactor core.
+
+
+
+
+
+
+
+
+
+  52 This appears courtesy of the Nuclear Regulatory Commission’s special inquiry group report following the accident
+
+
+
+at Three Mile Island, on page 159.
+
+=== SOURCE_PDF_PAGE 2733 ===
+2706                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+   A partial list of criteria sufficient to initiate a reactor scram is shown here:
+
+   • Detected earthquake
+
+   • Reactor pressure high
+
+   • Reactor pressure low
+
+   • Reactor water level low (BWR only)
+
+   • Reactor differential temperature high
+
+   • Main steam isolation valve shut
+
+   • Detected high radioactivity in coolant loop
+
+   • Detected high radioactivity in containment building
+
+   • Manual shutdown switch(es)
+
+   • Control system power loss
+
+   • Core neutron flux high
+
+   • Core neutron flux rate-of-change (period) high
+
+    The last two criteria bear further explanation. Since each fission event (the “splitting” of one
+
+fuel atom’s nucleus by an absorbed neutron) results in a definite amount of thermal energy release
+
+and also a definite number of additional neutrons released, the number of neutrons detected in the
+
+reactor core at any given moment is an approximate indication of the core’s thermal power as well
+
+as its reactivity. Neutron radiation flux measurement is therefore a fundamental process variable
+
+for fission reactor control, and also for safety shutdown. If sensors detect an excessive neutron flux,
+
+the reactor should be “scrammed” to avoid damage due to overheating. Likewise, if sensors detect
+
+a neutron flux level that is rising at an excessive rate, it indicates the possibility of a runaway
+
+chain-reaction which should also initiate a reactor “scram.”
+
+    In keeping with the high level of reliability and emphasis on safety for nuclear reactor shutdown
+
+controls, a common redundant strategy for sensors and logic is two-out-of-four, or 2oo4. A contact
+
+logic diagram showing a 2oo4 configuration appears here:
+
+
+
+                      2oo4 redundant logic for reactor scram systems
+
+
+
+                                A                          B                  C
+
+
+
+
+
+
+
+                       B        C        D             C        D             D
+
+
+
+
+
+
+
+                          Any two contacts (A, B, C, or D) opening
+
+                     will interrupt power flow and "scram" the reactor
+
+=== SOURCE_PDF_PAGE 2734 ===
+32.7. REVIEW OF FUNDAMENTAL PRINCIPLES                                                           2707
+
+
+
+32.7      Review of fundamental principles
+
+Shown here is a partial listing of principles applied in the subject matter of this chapter, given for
+
+the purpose of expanding the reader’s view of this chapter’s concepts and of their general inter-
+
+relationships with concepts elsewhere in the book. Your abilities as a problem-solver and as a
+
+life-long learner will be greatly enhanced by mastering the applications of these principles to a wide
+
+variety of topics, the more varied the better.
+
+
+
+   • Activation energy: the amount of energy necessary to initiate a chemical reaction. Relevant
+
+     to minimum ignition energy (MIE) for explosive mixtures of fuel and oxidizer, and also to
+
+     intrinsic safety (preventing enough energy from reaching the process energy to possibly ignited
+
+     a hazardous atmosphere).
+
+
+
+   • Common-cause failures: when multiple functions in a system depend on a single element,
+
+     failure of that element will cause all dependent functions to fail. Relevant to design of safety
+
+     shutdown systems and reliability calculations.
+
+   • Defense-in-Depth: a design philosophy relying on multiple layers of protection, the goal
+
+     being to maintain some degree of protection in the event of one or more other layers failing.
+
+=== SOURCE_PDF_PAGE 2735 ===
+2708                           CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+
+
+References
+
+Adamski, Robert S., Design Critical Control or Emergency Shut Down Systems for Safety AND
+
+Reliability, Revision 2, Premier Consulting Services, Irvine, CA.
+
+
+
+Andrew, William G., Applied Instrumentation in the Process Industries, Volume I, Second Edition,
+
+Gulf Publishing Company, Houston, TX, 1979.
+
+
+
+ANSI/ISA-84.00.01-2004 Part 1 (IEC 61151-1 Mod), “Functional Safety: Safety Instrumented
+
+Systems for the Process Industry Sector – Part 1: Framework, Definitions, System, Hardware and
+
+Software Requirements”, ISA, Research Triangle Park, NC, 2004.
+
+
+
+ANSI/ISA-84.00.01-2004 Part 2 (IEC 61151-2 Mod), “Functional Safety: Safety Instrumented
+
+Systems for the Process Industry Sector – Part 2: Guidelines for the Application of ANSI/ISA-
+
+84.00.01-2004 Part 1 (IEC 61151-1 Mod)”, ISA, Research Triangle Park, NC, 2004.
+
+
+
+Bazovsky, Igor, Reliability Theory and Practice, Prentice-Hall, Inc., Englewood Cliffs, NJ, 1961.
+
+
+
+da Silva Cardoso, Gabriel; de Lima, Marcelo Lopes; dos Santos da Rocha, Maria Celia; Ferreira
+
+Lemos, Solange Soares, “Safety Instrumented Systems standardization for Fluid Catalytic Cracking
+
+Units at PETROBRAS”, ISA, presented at ISA EXPO 2005, Chicago, IL, 2005.
+
+
+
+“Engineer’s Guide”, Pepperl+Fuchs.
+
+
+
+“Failure Mode / Mechanism Distributions” (FMD-97), Reliability Analysis Center, Rome, NY, 1997.
+
+
+
+Grebe, John and Goble, William, Failure Modes, Effects and Diagnostic Analysis; Project: 3051C
+
+Pressure Transmitter, Report number Ros 03/10-11 R100, exida.com L.L.C., 2003.
+
+
+
+“GuardLogix Safety Application Instruction Set”, Publication 1756-RM095D-EN-P, Rockwell
+
+Automation, Inc., Milwaukee, WI, 2009.
+
+
+
+Hattwig, Martin, and Steen, Henrikus, Handbook of Explosion Prevention and Protection, Wiley-
+
+VCH Verlag GmbH & Co. KGaA, Weinheim, Germany, 2004.
+
+
+
+Hellemans, Marc The Safety Relief Valve Handbook, Design and Use of Process Safety Valves to
+
+ASME and International Codes and Standards, Elsevier Ltd, Oxford, UK, 2009.
+
+
+
+Hicks, Tyler G., Standard Handbook of Engineering Calculations, McGraw-Hill Book Company, New
+
+York, NY, 1972.
+
+
+
+“Identification and Description of Instrumentation, Control, Safety, and Information Systems and
+
+Components Implemented in Nuclear Power Plants”, EPRI, Palo Alto, CA: 2001. 1001503.
+
+
+
+“IEC              61508            Frequently           Asked             Questions”,
+
+Rosemount website http://mw4rosemount.usinternet.com/solution/faq61508.html, updated
+
+December 1, 2003.
+
+=== SOURCE_PDF_PAGE 2736 ===
+32.7. REVIEW OF FUNDAMENTAL PRINCIPLES                                                         2709
+
+
+
+IEEE PSRC, WG I 19, “Redundancy Considerations for Protective Relaying Schemes”, version 1.0,
+
+IEEE, 2007.
+
+Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Measurement and Analysis Volume
+
+I, Fourth Edition, CRC Press, New York, NY, 2003.
+
+
+
+Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Control Volume II, Third Edition,
+
+CRC Press, Boca Raton, FL, 1999.
+
+
+
+Lipták, Béla G. et al., Instrument Engineers’ Handbook – Process Software and Digital Networks,
+
+Third Edition, CRC Press, New York, NY, 2002.
+
+
+
+“Modern Instrumentation and Control for Nuclear Power Plants: A Guidebook”, Technical Reports
+
+Series No. 387, International Atomic Energy Agency (IAEA), Vienna, 2009.
+
+
+
+Newnham, Roger and Chau, Paul, Safety Controls and Burner Management Systems (BMS) on
+
+Direct-Fired Multiple Burner Heaters, Born Heaters Canada Ltd.
+
+
+
+“NFPA 70”, National Electrical Code, 2008 Edition, National Fire Protection Association.
+
+
+
+“NIOSH Pocket Guide to Chemical Hazards”, DHHS (NIOSH) publication # 2005-149, Department
+
+of Health and Human Services (DHHS), Centers for Disease Control and Prevention (CDC), National
+
+Institute for Occupational Safety and Health (NIOSH), Cincinnati, OH, September 2005.
+
+
+
+Perrow, Charles, Normal Accidents: living with high-risk technologies, Princeton University Press,
+
+Princeton, NJ, 1999.
+
+
+
+Rogovin, Mitchell and Frampton, George T. Jr., Three Mile Island Volume I, A Report to
+
+the Commissioners and to the Public, Nuclear Regulatory Commission Special Inquiry Group,
+
+Washington DC, 1980.
+
+
+
+Schultz, M. A., Control of Nuclear Reactors and Power Plants, McGraw-Hill Book Company, New
+
+York, NY, 1955.
+
+
+
+Showers, Glenn M., “Preventive Maintenance for Burner-Management Systems”, HPAC –
+
+Heating/Piping/Air Conditioning Engineering, February 2000.
+
+
+
+Svacina, Bob, and Larson, Brad, Understanding Hazardous Area Sensing, TURCK, Inc.,
+
+Minneapolis, MN, 2001.
+
+
+
+“The SPEC 200 Concept”, Technical Information document TI 200-100, The Foxboro Company,
+
+Foxboro, MA, 1972.
+
+
+
+Ward, S.; Dahlin, T.; Higinbotham, W.; “Improving Reliability for Power System Protection”, paper
+
+presented before the 58th annual Protective Relay Conference in Atlanta, GA, April 28-30, 2004.
+
+
+
+Wehrs, Dave, “Detection of Plugged Impulse Lines Using Statistical Process Monitoring
+
+Technology”, Emerson Process Management, Rosemount Inc., Chanhassen, MN, December 2006.
+
+=== SOURCE_PDF_PAGE 2737 ===
+2710   CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION

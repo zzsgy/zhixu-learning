@@ -1,0 +1,43 @@
+2508                                CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+their assignments, the supervisor will inevitably call for “course changes” that are too quick for the
+subordinates to execute. This will lead to the subordinates “lagging” behind the supervisor’s orders,
+to the detriment of everyone’s satisfaction.
+
+    An example of cascade control applied to a real industrial process is shown here, for a dryer
+system where heated air is used to evaporate water from a granular solid. The primary process
+variable is the outlet air exiting the dryer, which should be maintained at a high enough temperature
+to ensure water will not remain in the upper layers of the solid material. This outlet temperature is
+fairly slow to react, as the solid material mass creates a large lag time:
+
+
+
+                                                                 TT
+                                                                  1
+
+                            Wet feed in               Dryer
+
+                                                                         Dry product
+                                                                             out
+
+
+
+               Filter        Air                                                        PV
+
+                           blower                                                         TC
+                                                                                  SP
+                                                                                           1
+                                                                                         Out
+
+
+
+
+                        Steam
+
+    There are several parameters influencing the temperature of the outlet air other than the moisture
+content of the drying material. These include air flow, ambient air temperature, and variations in
+steam temperature. Each one of these variables is a load on the process variable we are trying to
+control (outlet air temperature). If any of these parameters were to suddenly change, the effect
+would be slow to register at the outlet temperature even though there would be immediate impact
+at the bottom of the dryer where the heated air enters. Correspondingly, the control system would
+be slow to correct for any of these changing loads.

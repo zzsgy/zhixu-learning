@@ -1,0 +1,68 @@
+2810                          CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+34.6.4     Strategy: tracing data paths
+A method often useful for tracing the location of faults in complex systems is to identify where data
+is coming from (source), where it is going (destination), and all paths taken by the data in between.
+If we then plot those paths on a one-line diagram of the system, the intersection of paths often tells
+us where the problem lies.
+    For example, consider this system of networked devices in a data acquisition system:
+
+
+                                               Computer
+                                                display
+                                                stations
+                                                                                          802.11g
+                                                                                    Wireless Access Point
+                                                        ISDN router                  (WAP)
+           . . . to the world               ISDN network
+               wide web . . .
+                                                                                           IP address 196.244.10.4
+                                                                                           MAC address F1-36-68-20-CD-01
+                                                                                                                                            802.11g
+                                                                                                                                             wireless
+                                                                                                                                             weather
+                                                                                                                                             station
+            Personal computer                     Personal computer                        Personal computer
+                IP address 196.244.10.1               IP address 196.244.10.2                  IP address 196.244.10.3
+            MAC address 5F-41-0E-7C-22-B3         MAC address 5F-41-0E-11-59-C4            MAC address 5E-39-82-7C-92-00
+
+
+
+
+                                    Ethernet                              Ethernet                                 Ethernet
+                               (802.3 10base-T)                        (802.3 10base-T)                         (802.3 10base-T)
+                       TIA/EIA-232                           TIA/EIA-232                               DeviceNet
+                         Modbus                                                                                                   CT
+                                                                                                                                            Circuit breaker
+
+                                                                                                                                                  52
+                           232/485 converter                     HART modem                                     Protective             PT
+                                                                                                                  relay
+                       TIA/EIA-485
+                         Modbus                                           HART transmitter
+                                                                                                            DeviceNet address 1             Circuit breaker
+                                                                                                                                  CT
+                                                                          HART address 1                                                          52
+                 Programmable                     HART
+                                                                                                                Protective             PT
+                Logic Controller                 multidrop                                                        relay
+                                                                          HART transmitter
+                                                 network                  HART address 2
+                                                                                                            DeviceNet address 2             Circuit breaker
+                                                                                                                                  CT
+                                                                          HART transmitter                                                        52
+                                                                          HART address 3                        Protective             PT
+             Proximity switches,
+                                                                                                                  relay
+              pushbuttons, and
+             other on/off sensors                                HART transmitter
+                                                                 HART address 4                             DeviceNet address 3
+
+
+
+
+    Suppose operations personnel noticed they could no longer access any protective relay data from
+the left-most display station connected to the world-wide web (Internet), but they could still access
+live weather station data from that same display station. Applying the technique of tracing data
+paths may be helpful to us in locating the fault in this complex system, and also devising a good
+test to pinpoint the location.

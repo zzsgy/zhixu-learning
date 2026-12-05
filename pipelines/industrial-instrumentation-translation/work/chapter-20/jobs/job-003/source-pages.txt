@@ -1,0 +1,1933 @@
+=== SOURCE_PDF_PAGE 1506 ===
+20.5. ECHO                                                                                                    1479
+
+
+
+    Non-contact radar instruments rely on antennas to direct microwave energy into the vessel, and
+
+to receive the echo (return) energy. These antennas must be kept clean and dry, which may be a
+
+problem if the liquid being measured emits condensible vapors. For this reason, non-contact radar
+
+instruments are often separated from the vessel interior by means of a dielectric window (made of
+
+some substance such as plastic that is relatively “transparent” to electromagnetic waves yet acts as
+
+an effective vapor barrier):
+
+
+
+                                    Non-contact radar
+
+                                liquid level measurement
+
+
+
+                                                            Dielectric window
+
+
+
+
+
+
+
+                                                    Radio
+
+                                                    waves
+
+
+
+
+
+
+
+
+
+    Electromagnetic waves travel at the speed of light24 , 2.9979 × 108 meters per second in a
+
+perfect vacuum. The velocity of an electromagnetic wave through space depends on the dielectric
+
+permittivity (symbolized by the Greek letter “epsilon,” ǫ) of that space. A formula relating wave
+
+velocity (v) to relative permittivity (the ratio of a substance’s permittivity to that of a perfect
+
+vacuum, symbolized as ǫr and sometimes called the dielectric constant of the substance) and the
+
+speed of light in a perfect vacuum (c) is shown here25 :
+
+                                                       c
+
+                                                    v=√
+
+                                                        ǫr
+
+
+
+
+
+
+
+  24 In actuality, both radio waves and light waves are electromagnetic in nature. The only difference between the
+
+
+
+two is frequency: while the radio waves used in radar systems are classified as “microwaves” with frequencies in the
+
+gigahertz (GHz) region, visible light waves range in the hundred of terahertz (THz)!
+
+  25 This formula assumes lossless conditions: that none of the wave’s energy is converted to heat while traveling
+
+
+
+through the dielectric. For many situations, this is true enough to assume.
+
+=== SOURCE_PDF_PAGE 1507 ===
+1480                                            CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    As mentioned previously, the calibration of any echo-based level transmitter depends on knowing
+
+the speed of wave propagation through the medium separating the instrument from the process fluid
+
+interface. For radar transmitters sensing a single liquid below a gas or vapor, this speed is the speed
+
+of light through that gas or vapor space, which we know to be a function of electrical permittivity.
+
+    The relative permittivity of air at standard pressure and temperature is very nearly unity (1).
+
+This means the speed of light in air under atmospheric pressure and ambient temperature will very
+
+nearly be the same as it is for a perfect vacuum (2.9979 × 108 meters per second). If, however,
+
+the vapor space above the liquid is not ambient air, and is subject to large changes in temperature
+
+and/or pressure26 which cause the vapor’s density to change, the permittivity of that vapor may
+
+substantially change and consequently skew the speed of light, and therefore the calibration of the
+
+level instrument. This calibration shift is sometimes referred to as the gas phase effect.
+
+    A formula useful for calculating the permittivity of any gas or vapor based on both pressure and
+
+temperature is shown here27 :
+
+                                                                    P Tref
+
+                                              ǫr = 1 + (ǫref − 1)
+
+                                                                    Pref T
+
+Where,
+
+  ǫr = Relative permittivity of a gas at a given pressure (P ) and temperature (T )
+
+  ǫref = Relative permittivity of the same gas at standard pressure (Pref ) and temperature (Tref )
+
+  P = Absolute pressure of gas (bars)
+
+  Pref = Absolute pressure of gas under standard conditions (≈ 1 bar)
+
+  T = Absolute temperature of gas (Kelvin)
+
+  Tref = Absolute temperature of gas under standard conditions (≈ 273 K)
+
+
+
+    This formula is based on the principle that bulk permittivity is a function of density. We may
+
+see why this is by running a “thought experiment” in which a sample of gas becomes denser. As gas
+
+density increases, more gas molecules will become packed into the same volume of space. If each gas
+
+molecule’s permittivity is greater than the permittivity of empty space, then having more of those
+
+gas molecules present will mean the permittivity of that volume increases. Greater permittivity, of
+
+course, decreases the velocity of light through the gas, and thereby affects the calibration of the
+
+radar instrument.
+
+    Relating this concept to pressure and temperature variations in the gas, we can see that the
+
+permittivity of a gas increases with increasing pressure (by increasing gas density), and decreases
+
+with increasing temperature (by decreasing gas density). This means the speed of light through
+
+a gas decreases with increasing pressure, and increases with increasing temperature. For radar
+
+level instruments operating in gas environments subject to significant pressure and temperature (i.e.
+
+density) variations, the consequent variations in the speed of light through that gas will compromise
+
+the instrument’s accuracy.
+
+
+
+
+
+
+
+
+
+ 26 Or if the chemical composition of the gas or vapor changes dramatically.
+
+  27 The pressure and temperature factors in this formula come from the Ideal Gas Law (P V = nRT ), manipulating
+
+                                                                                               P
+
+that equation to express molecular gas density in terms of pressure and temperature (ρ = Vn = RT ). The fraction
+
+P Tref
+
+Pref T
+
+         expresses a ratio of molecular densities: ρ ρ .
+
+                                                   ref
+
+=== SOURCE_PDF_PAGE 1508 ===
+20.5. ECHO                                                                                                         1481
+
+
+
+    For any echo-based level instruments, the necessary condition for an echo to occur is that the
+
+wave encounters a sudden change in propagation velocity. With ultrasonic level instruments, the
+
+velocity of propagation for the sound wave depends on both the densities and the bulk moduli
+
+(incompressibilities) of the substances, so that a sudden change in either parameter from one
+
+substance to another will cause the sound wave to reflect. With radar level instruments, the
+
+necessary condition for wave reflection is a sudden change in dielectric permittivity28 (ǫ). When
+
+an electromagnetic wave encounters a sudden change in dielectric permittivity, some of that wave’s
+
+energy will be reflected in the form of another wave traveling the opposite direction, while the
+
+balance of the wave’s energy continues forward to propagate into the new material. The strength of
+
+the reflected signal depends on how greatly the two materials’ permittivities differ:
+
+
+
+                                               Radar transceiver
+
+
+
+
+
+
+
+                                  (Air)
+
+                                 εr1 ≈ 1         Pincident     Preflected
+
+
+
+
+
+
+
+
+
+                                                 Pforward
+
+
+
+                                   (Water)
+
+                                   εr2 ≈ 80
+
+
+
+
+
+
+
+
+
+    This same principle explains reflected signals in copper transmission lines as well. Any
+
+discontinuities (sudden changes in characteristic impedance) along the length of a transmission
+
+line will reflect a portion of the electrical signal’s power back to the source. In a transmission line,
+
+continuities may be formed by pinches, breaks, or short-circuits. In a radar level measurement
+
+system, any sudden change in electrical permittivity is a discontinuity that reflects some of the
+
+incident wave energy back to the source. Thus, radar level instruments function best when there
+
+is a large difference in permittivity between the two substances at the interface. As shown in the
+
+previous illustration, air and water meet this criterion, having an 80:1 permittivity ratio.
+
+
+
+
+
+
+
+
+
+  28 Dielectric permittivity is one of the factors determining the speed of any electromagnetic wave through a substance,
+
+
+
+but not the only one. The material’s magnetic permeability is another factor, but it is far more common to encounter
+
+interfaces of gas-liquid or liquid-liquid where differences in permittivity rather than differences in permeability
+
+constitute the major reason for differences in radio wave velocity.
+
+=== SOURCE_PDF_PAGE 1509 ===
+1482                                         CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    The ratio of reflected power to incident (transmitted) power at any interface of materials is called
+
+the power reflection factor (R). This may be expressed as a unitless ratio, or more often as a decibel
+
+figure. The relationship between dielectric permittivity and reflection factor is as follows:
+
+                                                     √  √ 2
+
+                                                         ǫr2 −
+
+                                                         ǫr1
+
+                                              R= √      √ 2
+
+                                                   ǫr2 + ǫr1
+
+Where,
+
+  R = Power reflection factor at interface, as a unitless ratio
+
+  ǫr1 = Relative permittivity (dielectric constant) of the first medium
+
+  ǫr2 = Relative permittivity (dielectric constant) of the second medium
+
+                                                                                     P
+
+   The fraction of incident power transmitted through the interface ( Pfincident
+
+                                                                             orward
+
+                                                                                    ) is, of course, the
+
+mathematical complement of the power reflection factor: 1 − R.
+
+   For situations where the first medium is air or some other low-permittivity gas, the formula
+
+simplifies to the following form (with ǫr being the relative permittivity of the reflecting substance):
+
+                                                    √      2
+
+                                                     ǫr − 1
+
+                                                 R= √      2
+
+                                                     ǫr + 1
+
+
+
+    In the previous illustration, the two media were air (ǫr ≈ 1) and water (ǫr ≈ 80) – a nearly ideal
+
+scenario for strong signal reflection. Given these relative permittivity values, the power reflection
+
+factor has a value of 0.638 (63.8%), or −1.95 dB. This means well over half the incident power
+
+reflects off the air/water interface to form a strong echo signal, with the remaining 0.362 (36.2%)
+
+of the wave’s power traveling through the air-water interface and propagating into water. If the
+
+liquid in question is gasoline rather than water (having a rather low relative permittivity value of
+
+approximately 2), the power reflection ratio will only be 0.0294 (2.94%) or −15.3 dB, with the vast
+
+majority of the wave’s power successfully penetrating the air-gasoline interface.
+
+
+
+    The longer version of the power reflection factor formula suggests liquid-liquid interfaces should
+
+be detectable using radar, and indeed they are. All that is needed is a sufficiently large difference in
+
+permittivity between the two liquids to create a strong enough echo to reliably detect. Liquid-liquid
+
+interface level measurement with radar works best when the upper liquid has a substantially lesser
+
+permittivity value than the lower liquid29 . A layer of hydrocarbon oil on top of water (or any aqueous
+
+solution such as an acid or a caustic) is a good candidate for guided-wave radar level measurement.
+
+An example of a liquid-liquid interface that would be very difficult for a radar instrument to detect
+
+is water (ǫr ≈ 80) above glycerin (ǫr ≈ 42).
+
+    If the radar instrument uses a digital network protocol to communicate information with a host
+
+system (such as HART or any number of “fieldbus” standards), it may perform as a multi-variable
+
+transmitter, transmitting both the interface level measurement and the total liquid level measurement
+
+simultaneously. This capability is rather unique to guided-wave radar transmitters, and is very useful
+
+in some processes because it eliminates the need for multiple instruments measuring multiple levels.
+
+
+
+  29 Rosemount’s “Replacing Displacers with Guided Wave Radar” technical note states that the difference in dielectric
+
+
+
+constant between the upper and lower liquids must be at least 10.
+
+=== SOURCE_PDF_PAGE 1510 ===
+20.5. ECHO                                                                                                       1483
+
+
+
+    One reason why a lesser-ǫ fluid above a greater-ǫ fluid is easier to detect than the inverse is due
+
+to the necessity of the signal having to travel through a gas-liquid interface above the liquid-liquid
+
+interface. With gases and vapors having such small ǫ values, the signal would have to pass through
+
+the gas-liquid interface first in order to reach the liquid-liquid interface. This gas-liquid interface,
+
+having the greatest difference in ǫ values of any interface within the vessel, will be most reflective
+
+to electromagnetic energy in both directions. Thus, only a small portion of the incident wave will
+
+ever reach the liquid-liquid interface, and a similarly small portion of the wave reflected off the
+
+liquid-liquid interface (which itself is a fraction of the forward wave power that made it through the
+
+gas-liquid interface on its way down) will ever make it through the gas-liquid interface on its way
+
+back up to the instrument. The situation is much improved if the ǫ values of the two liquid layers are
+
+inverted, as shown in this hypothetical comparison (all calculations30 assume no power dissipation
+
+along the way, only reflection at the interfaces):
+
+
+
+                           Signal power strengths en route and
+
+                         reflected off of the liquid-liquid interface
+
+
+
+
+
+
+
+
+
+               100%          0.655%        ε=1                        100%          0.385%       ε=1
+
+
+
+
+
+             47.15%          1.388%        ε = 40                   36.18%          1.065%       ε = 80
+
+
+
+
+
+                                           ε = 80                                                ε = 40
+
+
+
+
+
+    As you can see in the illustration, the difference in power received back at the instrument is
+
+nearly two to one, just from the upper liquid having the lesser of two identical ǫ values. Of course,
+
+in real life you do not have the luxury of choosing which liquid will go on top of the other (this being
+
+determined by fluid density), but you do have the luxury of choosing the appropriate liquid-liquid
+
+interface level measurement technology, and as you can see here certain orientations of ǫ values are
+
+less detectable with radar than others.
+
+    Another factor working against radar as a liquid-liquid interface measurement technology for
+
+interfaces where the upper liquid has a greater dielectric constant is that fact that many high-ǫ
+
+liquids are aqueous in nature, and water readily dissipates microwave energy. This fact is exploited
+
+in microwave ovens, where microwave radiation excites water molecules in the food, dissipating
+
+energy in the form of heat. For a radar-based level measurement system consisting of gas/vapor
+
+over water over some other (heavier) liquid, the echo signal will be extremely weak because the
+
+signal must pass through the “lossy” water layer twice before it returns to the radar instrument.
+
+  30 R = 0.5285 for the 1/40 interface; R = 0.02944 for the 40/80 interface; and R = 0.6382 for the 1/80 interface, all
+
+                            √
+
+                           ( ǫ −1)2
+
+based on the formula R = (√ǫr +1)2 using the pair of permittivity values at each interface.
+
+                               r
+
+=== SOURCE_PDF_PAGE 1511 ===
+1484                                          CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    Electromagnetic energy losses are important to consider in radar level instrumentation, even
+
+when the detected interface is simply gas (or vapor) over liquid. The power reflection factor formula
+
+only predicts the ratio of reflected power to incident power at an interface of substances. Just
+
+because an air-water interface reflects 63.8% of the incident power does not mean 63.8% of the
+
+incident power will actually return to the transceiver antenna! Any dissipative losses between the
+
+transceiver and the interface(s) of concern will weaken the signal, to the point where it may become
+
+difficult to distinguish from noise.
+
+    Another important factor in maximizing reflected power is the degree to which the microwaves
+
+disperse on their way to the liquid interface(s) and back to the transceiver. Guided-wave radar
+
+instruments receive a far greater percentage of their transmitted power than non-contact radar
+
+instruments because the metal probe used to guide the microwave signal pulses help prevent the
+
+waves from spreading (and therefore weakening) throughout the liquids as they propagate. In other
+
+words, the probe functions as a transmission line to direct and focus the microwave energy, ensuring
+
+a straight path from the instrument into the liquid, and a straight echo return path from the liquid
+
+back to the instrument. This is why guided-wave radar is the only practical radar technology for
+
+measuring liquid-liquid interfaces.
+
+
+
+    A critically important factor in accurate level measurement using radar instruments is that the
+
+dielectric permittivity of every substance lying between the radar instrument and the interface of
+
+interest be accurately known. The reason for this is rooted in the dependence of electromagnetic
+
+wave propagation velocity to relative permittivity. Recalling the wave velocity formula shown earlier:
+
+
+
+                                                         c
+
+                                                      v=√
+
+                                                          ǫr
+
+Where,
+
+  v = Velocity of electromagnetic wave through a particular substance
+
+  c = Speed of light in a perfect vacuum (≈ 3 × 108 meters per second)
+
+  ǫr = Relative permittivity (dielectric constant) of the substance
+
+
+
+    In the case of a single-liquid application where nothing but gas or vapor exists above the liquid,
+
+the permittivity of that gas or vapor must be precisely known. In the case of a two-liquid interface
+
+with gas or vapor above, the relative permittivities of both gas and upper liquids must be accurately
+
+known in order to accurately measure the liquid-liquid interface. Changes in dielectric constant
+
+value of the medium or media through which the microwaves must travel and echo will cause the
+
+microwave radiation to propagate at different velocities. Since all radar measurement is based on
+
+time-of-flight through the media separating the radar transceiver from the echo interface, changes
+
+in wave velocity through this media will affect the amount of time required for the wave to travel
+
+from the transceiver to the echo interface, and reflect back to the transceiver. Therefore, changes in
+
+dielectric constant are relevant to the accuracy of any radar level measurement31 .
+
+    Factors influencing the dielectric constant of gases include pressure and temperature, which
+
+means the accuracy of a radar level instrument will vary as gas pressure and/or gas temperature
+
+vary! This is often referred to as the gas phase effect. Whether or not this variation is substantial
+
+  31 It should be noted that the dielectric constant of the lowest medium (the liquid in a simple, non-interface, level
+
+
+
+measurement application) is irrelevant for calibration purposes. All we are concerned with is the propagation time of
+
+the signal to and from the level of interest, nothing below it.
+
+=== SOURCE_PDF_PAGE 1512 ===
+20.5. ECHO                                                                                                          1485
+
+
+
+enough to consider for any application depends on the desired measurement accuracy and the degree
+
+of permittivity change from one pressure/temperature extreme to another. In no case should a
+
+radar instrument be considered for any level measurement application unless the dielectric constant
+
+value(s) of the upper media are precisely known. This is analogous to the dependence on liquid
+
+density that hydrostatic level instruments face. It is futile to attempt level measurement based on
+
+hydrostatic pressure if liquid density is unknown or widely varying, and it is just as futile to attempt
+
+level measurement based on radar if the dielectric constants are unknown32 or varies widely.
+
+    One way to compensate for the gas phase effect in radar level instruments is to equip the
+
+instrument with a reference probe of fixed length oriented in such a way that its entire length is
+
+always above the liquid level (i.e. it only senses gas). If the permittivity of the gas is constant,
+
+the echo time along this reference probe will remain the same. If, however, the gas permittivity
+
+changes, the reference probe’s echo time will correspondingly change, allowing the instrument’s
+
+microprocessor to measure gas permittivity and consequently adjust calculations for liquid level
+
+based on this known change. This concept is analogous to the compensating probe sometimes used
+
+in capacitive level sensors, designed to measure fluid permittivity so as to compensate for any changes
+
+in this critical parameter.
+
+
+
+    As with ultrasonic level instruments, radar level instruments can sense the level of solid substances
+
+in vessels (e.g. powders and granules) and not just liquids. The same caveat of repose angle
+
+applicable to ultrasonic level measurement (see section 20.5.1 beginning on page 1476), however, is a
+
+factor for radar measurement as well. Also, low particulate solid density (i.e. significant amounts of
+
+air between the solid particles) tends to reduce the material’s dielectric constant and thereby weaken
+
+the radar echo.
+
+
+
+
+
+
+
+
+
+  32 For vented-tank level measurement applications where air is the only substance above the point of interest, the
+
+
+
+relative permittivity is so close to a value of 1 that there is little need for further consideration on this point. Where
+
+the permittivity of fluids becomes a problem for radar is in high-pressure (non-air) gas applications and liquid-liquid
+
+interface applications, especially where the upper substance composition is subject to change.
+
+=== SOURCE_PDF_PAGE 1513 ===
+1486                                   CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    Modern radar level instruments provide a wealth of diagnostic information to aid in
+
+troubleshooting. One of the most informative is the echo curve, showing each reflected signal received
+
+by the instrument along the incident signal’s path of travel. The following image is a screen capture
+
+of a computer display, from software used to configure a Rosemount model 3301 guided-wave radar
+
+level transmitter with a coaxial probe:
+
+
+
+
+
+
+
+
+
+    To view a flip-book animation showing how a guided-wave radar (GWR) instrument detects both
+
+liquid surface level and liquid-liquid interface level, turn to Appendix A.5 beginning on page 3059.
+
+
+
+    Pulse P1 is the reference or fiducial pulse, resulting from the change in dielectric permittivity
+
+between the extended “neck” of the probe (connecting the transmitter to the probe tube) and the
+
+coaxial probe itself. This pulse marks the top of the probe, thereby establishing a point of reference
+
+for ullage measurement.
+
+=== SOURCE_PDF_PAGE 1514 ===
+20.5. ECHO                                                                                        1487
+
+
+
+   This next screen capture shows the same level transmitter measuring a water level that is 8 inches
+
+higher than before. Note how pulse P2 is further to the left (indicating an echo received sooner in
+
+time), indicating a lesser ullage (greater level) measurement:
+
+
+
+
+
+
+
+
+
+    Several threshold settings determine how the transmitter categorizes each received pulse.
+
+Threshold T1 for this particular radar instrument defines which pulse is the reference (fiducial).
+
+Thus, the first echo in time to exceed the value of threshold T1 is interpreted by the instrument
+
+to be the reference point. Threshold T2 defines the upper product level, so the first echo in time
+
+to exceed this threshold value is interpreted as the vapor/liquid interface point. Threshold T3 for
+
+this particular transmitter is used to define the echo generated by a liquid-liquid interface. However,
+
+threshold T3 does not appear in this echo plot because the interface measurement option was disabled
+
+during this experiment. The last threshold, T4, defines the end-of-probe detection. Set at a negative
+
+value (just like the reference threshold T1), threshold T4 looks for the first pulse in time to exceed
+
+that value and interprets that pulse as the one resulting from the signal reaching the probe’s end.
+
+    All along the echo curve you can see weak echo signals showing up as bumps. These echoes
+
+may be caused by discontinuities along the probe (solid deposits, vent holes, centering spacers, etc.),
+
+discontinuities in the process liquid (suspended solids, emulsions, etc.), or even discontinuities in
+
+the surrounding process vessel (for non-coaxial probes which exhibit varying degrees of sensitivity
+
+to surrounding objects). A challenge in configuring a radar level transmitter is to set the threshold
+
+values such that “false” echoes are not interpreted as real liquid or interface levels.
+
+    A simple way to eliminate false echoes near the reference point is to set a null zone where
+
+any echoes are ignored. The upper null zone (UNZ) setting on the Rosemount 3301 radar level
+
+transmitter whose screen capture image was shown previously was set to zero, meaning it would
+
+be sensitive to any and all echoes near the reference point. If a false echo from a tank nozzle or
+
+some other discontinuity near the probe’s entry point into the process vessel created a measurement
+
+problem, the upper null zone (UNZ) value could be set just beyond that point so the false echo
+
+would not be interpreted as a liquid level echo, regardless of the threshold value for T2. A “null
+
+zone” is sometimes referred to as a hold-off distance.
+
+    Some radar level instruments allow thresholds to be set as curves themselves rather than straight
+
+lines. Thus, thresholds may be set high during certain periods along the horizontal (time/distance)
+
+=== SOURCE_PDF_PAGE 1515 ===
+1488                                          CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+axis to ignore false echoes, and set low during other periods to capture legitimate echo signals.
+
+
+
+    Regardless of how null zones and thresholds are set for any guided-wave radar level transmitter,
+
+the technician must be aware of transition zones near each end of the probe. Measurements of liquid
+
+level or interface level within these zones may not be accurate or even linearly responsive. Thus, it
+
+is strongly advised to range the instrument in such a way that the lower- and upper-range values
+
+(LRV and URV) lie between the transition zones:
+
+
+
+
+
+
+
+
+
+                                                                          Reference point
+
+
+
+                                       Transition zone
+
+
+
+
+
+
+
+
+
+                                                                       Maximum
+
+                                                                      measurement
+
+                                                                        range
+
+
+
+
+
+
+
+
+
+                                      Transition zone
+
+
+
+
+
+
+
+
+
+   The size of these transition zones depends on both the process substances and the probe type33 .
+
+The instrument manufacturer will provide you with appropriate data for determining transition zone
+
+dimensions.
+
+
+
+
+
+
+
+
+
+  33 Probe mounting style will also influence the lower transition zone, in the case of flexible probes anchored to the
+
+
+
+bottom of the process vessel.
+
+=== SOURCE_PDF_PAGE 1516 ===
+20.5. ECHO                                                                                        1489
+
+
+
+20.5.3     Laser level measurement
+
+The least-common form of echo-based level measurement is laser, which uses pulses of laser light
+
+reflected off the surface of a liquid to detect the liquid level. Perhaps the most limiting factor
+
+with laser measurement is the necessity of having a sufficiently reflective surface for the laser light
+
+to “echo” off of. Many liquids are not reflective enough for this to be a practical measurement
+
+technique, and the presence of dust or thick vapors in the space between the laser and the liquid
+
+will disperse the light, weakening the light signal and making the level more difficult to detect.
+
+    However, lasers have been applied with great success in measuring distances between objects.
+
+Applications of this technology include motion control on large machines, where a laser points at a
+
+moving reflector, the laser’s electronics calculating distance to the reflector based on the amount of
+
+time it takes for the laser “echo” to return. The advent of mass-produced, precision electronics has
+
+made this technology practical and affordable for many applications. At the time of this writing
+
+(2008), it is even possible for the average American consumer to purchase laser “tape measures” for
+
+use in building construction.
+
+=== SOURCE_PDF_PAGE 1517 ===
+1490                                           CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+20.5.4       Magnetostrictive level measurement
+
+A variation on the theme of echo-based level instruments, where the level of some process material
+
+in a vessel is measured by timing the travel of a wave between the instrument and the material
+
+interface, is one applied to float-type instruments: magnetostriction.
+
+    In a magnetostrictive level instrument, liquid level is sensed by a lightweight, donut-shaped
+
+float containing a magnet. This float is centered around a long metal rod called a waveguide,
+
+hung vertically in the process vessel (or hung vertically in a protective cage like the type used for
+
+displacement-style level instruments) so that the float may rise and fall with process liquid level.
+
+The magnetic field from the float’s magnet at that point, combined with the magnetic field produced
+
+by an electric current pulse periodically sent through the rod, generates a torsional stress pulse34
+
+at the precise location of the float. This torsional (twisting) stress travels at the speed of sound
+
+through the rod toward either end. At the bottom end is a dampener device designed to absorb the
+
+mechanical wave35 .
+
+    One might argue that a magnetostrictive instrument is not an “echo” technology in the strictest
+
+sense of the word. Unlike ultrasonic, radar, and laser instruments, we are not reflecting a wave off
+
+a discontinuous interface between materials. Instead, a mechanical wave (pulse) is generated at the
+
+location of a magnetic float in response to an electrical pulse. However, the principle of measuring
+
+distance by the wave’s travel time is the same. At the top end of the rod (above the process liquid
+
+level) is a sensor and electronics package designed to detect the arrival of the mechanical wave.
+
+A precision electronic timing circuit measures the time elapsed between the electric current pulse
+
+(called the interrogation pulse) and the received mechanical pulse. So long as the speed of sound
+
+through the metal waveguide rod remains fixed, the time delay is strictly a function of distance
+
+between the float and the sensor, which we already know is called ullage.
+
+
+
+
+
+
+
+
+
+  34 An approximate analogy for understanding the nature of this pulse may be performed using a length of rope.
+
+
+
+Laying a long piece of rope in a straight line on the ground, pick up one end and quickly move it in a tight circle
+
+using a “flip” motion of your wrist. You should be able to see the torsional pulse travel down the length of the rope
+
+until it either dies out from dissipation or it reaches the rope’s end. As with the torsional pulse in a magnetostrictive
+
+waveguide, this pulse in the rope is mechanical in nature: a movement of the rod’s (rope’s) molecules. As a mechanical
+
+wave, it may be properly understood as a form of sound.
+
+  35 This “dampener” is the mechanical equivalent of a termination resistor in an electrical transmission line: it makes
+
+
+
+the traveling wave “think” the waveguide is infinitely long, preventing any reflected pulses. For more information on
+
+electrical transmission lines and termination resistors, see section 5.10 beginning on page 475.
+
+=== SOURCE_PDF_PAGE 1518 ===
+20.5. ECHO                                                                                                     1491
+
+
+
+    The following photograph (left) and illustration (right) show a magnetostrictive level
+
+transmitter36 propped up against a classroom wall and the same style of transmitter installed in a
+
+liquid-holding vessel, respectively:
+
+
+
+
+
+                                                     Magnetostrictive
+
+                                                     level transmitter
+
+                                                                                             Sensing head
+
+
+
+
+
+
+
+
+
+                                                  The time required for the
+
+                                                  torsional stress wave to
+
+                                                  travel from the float to the
+
+                                                  sensing head is proportional
+
+                                                  to the vessel’s ullage.
+
+
+
+                                                                Magnetic
+
+                                                                 float
+
+
+
+
+
+
+
+
+
+                                                             Dampener
+
+
+
+
+
+
+
+
+
+   The design of this instrument is reminiscent of a guided-wave radar transmitter, where a metal
+
+waveguide hangs vertically into the process liquid, guiding a pulse to the sensor head where the
+
+sensitive electronic components are located. The major difference here is that the pulse is a sonic
+
+vibration traveling through the metal of the waveguide rod, not an electromagnetic pulse as is
+
+the case with radar. Like all sound waves, the torsional pulse in a magnetostriction-based level
+
+transmitter is much slower-traveling37 than electromagnetic waves.
+
+ 36 This particular transmitter happens to be one of the “M-Series” models manufactured by MTS.
+
+ 37 One reference gives the speed of sound in a magnetostrictive level instrument as 2850 meters per second. Rounding
+
+
+
+this up to 3 × 103 m/s, we find that the speed of sound in the magnetostrictive waveguide is at least five orders of
+
+magnitude slower than the speed of light in a vacuum (approximately 3 × 108 m/s). This relative slowness of
+
+=== SOURCE_PDF_PAGE 1519 ===
+1492                                           CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    It is even possible to measure liquid-liquid interfaces with magnetostrictive instruments. If the
+
+waveguide is equipped with a float of such density that it floats on the interface between the
+
+two liquids (i.e. the float is denser than the light liquid and less dense than the heavy liquid),
+
+the sonic pulse generated in the waveguide by that float’s position will represent interface level.
+
+Magnetostrictive instruments may even be equipped with two floats: one to sense a liquid-liquid
+
+interface, and the other to sense the liquid-vapor interface, so that it may measure both the interface
+
+and total levels simultaneously just like a guided-wave radar transmitter:
+
+
+
+
+
+                                                                Sensing head
+
+                                                               (receives two sonic pulses
+
+                                                              for every interrogation pulse)
+
+
+
+
+
+
+
+
+
+                                  Vapor
+
+                                               Light
+
+                                               float
+
+
+
+
+
+
+
+                                 Light liquid
+
+                                              Heavy
+
+                                              float
+
+
+
+
+
+
+
+
+
+                                 Heavy liquid
+
+
+
+
+
+
+
+   With such an instrument, each electrical “interrogation” pulse returns two sonic pulses to the
+
+sensor head: the first pulse representing the total liquid level (upper, light float) and the second pulse
+
+representing the interface level (lower, heavy float). If the instrument has digital communication
+
+capability (e.g. HART, FOUNDATION Fieldbus, Profibus, etc.), both levels may be reported to
+
+the control system over the same wire pair, making it a “multivariable” instrument.
+
+
+
+wave propagation is a good thing for our purposes here, as it gives more time for the electronic timing circuit to
+
+count, yielding a more precise measurement of distance traveled by the wave. This fact grants superior resolution
+
+of measurement to magnetostrictive level sensors over radar-based and laser-based level sensors. Open-air ultrasonic
+
+level instruments deal with propagation speeds even slower than this (principally because the bulk moduli of gases
+
+and vapors is far less than that of a solid metal rod) which at first might seem to give these level sensors the advantage
+
+in precision. However, open-air level sensors experience far greater propagation velocity variations caused by changes
+
+in pressure and temperature than magnetostrictive sensors. Unlike the speed of sound in gases or liquids, the speed
+
+of sound in a solid metal rod is very stable over a large range of process temperatures, and practically constant for
+
+a large range of process pressures. Another factor adding to the calibration stability of magnetostrictive instruments
+
+is that the composition of the medium never changes. With instruments measuring time-of-flight through process
+
+fluids, the chemical composition of those fluids often affects the wave velocity. In a magnetostrictive instrument, the
+
+waves are always traveling through the same material – the metal of the waveguide bar – and thus are not subject to
+
+variation with process changes.
+
+=== SOURCE_PDF_PAGE 1520 ===
+20.5. ECHO                                                                                        1493
+
+
+
+    Perhaps the greatest limitation of magnetostrictive level instruments is mechanical interference
+
+between the float and the rod. In order for the magnetostrictive effect to be strong, the magnet inside
+
+the float must be in close proximity to the rod. This means the inside diameter of the donut-shaped
+
+float must fit closely to the outside diameter of the waveguide. Any fouling of the waveguide’s or
+
+float’s surfaces by suspended solids, sludge, or other semi-solid materials may cause the float to bind
+
+and therefore not respond to changes in liquid level.
+
+=== SOURCE_PDF_PAGE 1521 ===
+1494                                         CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+20.6        Weight
+
+Weight-based level instruments sense process level in a vessel by directly measuring the weight of
+
+the vessel. If the vessel’s empty weight (tare weight) is known, process weight becomes a simple
+
+calculation of total weight minus tare weight. Obviously, weight-based level sensors can measure
+
+both liquid and solid materials, and they have the benefit of providing inherently linear mass storage
+
+measurement38 . Load cells (strain gauges bonded to a steel element of precisely known modulus) are
+
+typically the primary sensing element of choice for detecting vessel weight. As the vessel’s weight
+
+changes, the load cells compress or relax on a microscopic scale, causing the strain gauges inside to
+
+change resistance. These small changes in electrical resistance become a direct indication of vessel
+
+weight.
+
+    The following photograph shows three bins used to store powdered milk, each one supported by
+
+pillars equipped with load cells near their bases:
+
+
+
+
+
+
+
+
+
+  38 Regardless of the vessel’s shape or internal structure, the measurement provided by a weight-sensing system is
+
+
+
+based on the true mass of the stored material. Unlike height-based level measurement technologies (float, ultrasonic,
+
+radar, etc.), no characterization will ever be necessary to convert a measurement of height into a measurement of
+
+mass.
+
+=== SOURCE_PDF_PAGE 1522 ===
+20.6. WEIGHT                                                                                                   1495
+
+
+
+    A close-up photograph shows one of the load cell units in detail, near the base of a pillar:
+
+
+
+
+
+
+
+
+
+    When multiple load cells are used to measure the weight of a storage vessel, the signals from all
+
+load cell units must be added together (“summed”) to produce a signal representative of the vessel’s
+
+total weight. Simply measuring the weight at one suspension point is insufficient39 , because one can
+
+never be sure the vessel’s weight is distributed equally amongst all the supports.
+
+
+
+
+
+
+
+
+
+  39 If we happened to know, somehow, that the vessel’s weight was in fact equally shared by all supports, it would
+
+
+
+be sufficient to simply measure stress at one support to infer total vessel weight. In such an installation, assuming
+
+three supports, the total vessel weight would be the stress at any one support multiplied by three.
+
+=== SOURCE_PDF_PAGE 1523 ===
+1496                                       CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+   This next photograph shows a smaller-scale load cell installation used to measure the quantity
+
+of material fed into a beer-brewing process40 :
+
+
+
+
+
+
+
+
+
+    Weight-based measurements are often employed where the true mass of a quantity must be
+
+ascertained, rather than the level. So long as the material’s density is a known constant, the
+
+relationship between weight and level for a vessel of constant cross-sectional area will be linear
+
+and predictable. Constant density is not always the case, especially for solid materials, and so
+
+weight-based inference of vessel level may be problematic.
+
+    In applications where batch mass is more important than height (level), weight-based
+
+measurement is often the preferred method for portioning batches. You will find weight-based
+
+portion measurements used frequently in the food processing industries (e.g. consistently filling
+
+bags and boxes with product), and also for custody transfer of certain materials (e.g. coal and metal
+
+ore).
+
+
+
+
+
+
+
+
+
+  40 The particular “micro-brewery” process shown here is at the Pike’s Place Market in downtown Seattle,
+
+
+
+Washington. Three load cells measure the weight of a hopper filled with ingredients prior to brewing in the “mash
+
+tun” vessel.
+
+=== SOURCE_PDF_PAGE 1524 ===
+20.6. WEIGHT                                                                                                   1497
+
+
+
+    One very important caveat for weight-based level instruments is to isolate the vessel from any
+
+external mechanical stresses generated by pipes or machinery. The following illustration shows a
+
+typical installation for a weight-based measurement system, where all pipes attaching to the vessel do
+
+so through flexible couplings, and the weight of the pipes themselves is borne by outside structures
+
+through pipe hangers:
+
+
+
+
+
+
+
+
+
+         Support
+
+         structure
+
+
+
+            Hanger
+
+                Pipe
+
+
+
+                 Flexible
+
+                 coupling
+
+                                                    Vessel                                        Support
+
+                                                                                                 structure
+
+
+
+                                                                                                 Hanger
+
+                                                                                              Pipe
+
+
+
+                                                                                          Flexible
+
+                                            Load                   Load
+
+                                                                                         coupling
+
+                                             cell                   cell
+
+
+
+
+
+
+
+
+
+    Stress relief is very important because any forces acting upon the storage vessel will be interpreted
+
+by the load cells as more or less material stored in the vessel. The only way to ensure that the load
+
+cell’s measurement is a direct indication of material held inside the vessel is to ensure that no other
+
+forces act upon the vessel except the gravitational weight of the material.
+
+    A similar concern for weight-based batch measurement is vibration produced by machinery
+
+surrounding (or on) the vessel. Vibration is nothing more than oscillatory acceleration, and the
+
+acceleration of any mass produces a reaction force (F = ma). Any vessel suspended by weight-
+
+sensing elements such as load cells will induce oscillating forces on those load cells if shaken by
+
+vibration. This concern in particular makes it quite difficult to install and operate agitators or other
+
+rotating machinery on a weighed vessel41 .
+
+
+
+   An interesting problem associated with load cell measurement of vessel weight arises if there
+
+are ever electric currents traveling through the load cell(s). This is not a normal state of affairs,
+
+  41 One practical solution to this problem is to shut down the source of vibration (e.g. agitator motor, pump, etc.)
+
+
+
+for a long enough time to take a sample weight measurement, then run the machine again between measurements.
+
+So long as intermittent weight measurement is adequate for the needs of the process, the interference of machine
+
+vibration may be dealt with in this manner.
+
+=== SOURCE_PDF_PAGE 1525 ===
+1498                                    CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+but it can happen if maintenance workers incorrectly attach arc welding equipment to the support
+
+structure of the vessel, or if certain electrical equipment mounted on the vessel such as lights or
+
+motors develop ground faults. The electronic amplifier circuits interpreting a load cell’s resistance
+
+will detect voltage drops created by such currents, interpreting them as changes in load cell resistance
+
+and therefore as changes in material level. Sufficiently large currents may even cause permanent
+
+damage to load cells, as is often the case when the currents in question are generated by arc welding
+
+equipment.
+
+
+
+   A variation on this theme is the so-called hydraulic load cell which is a piston-and-cylinder
+
+mechanism designed to translate vessel weight directly into hydraulic (liquid) pressure. A normal
+
+pressure transmitter then measures the pressure developed by the load cell and reports it as material
+
+weight stored in the vessel. Hydraulic load cells completely bypass the electrical problems associated
+
+with resistive load cells, but are more difficult to network for the calculation of total weight (using
+
+multiple cells to measure the weight of a large vessel).
+
+=== SOURCE_PDF_PAGE 1526 ===
+20.7. CAPACITIVE                                                                                      1499
+
+
+
+20.7       Capacitive
+
+Capacitive level instruments measure electrical capacitance of a conductive rod inserted vertically
+
+into a process vessel. As process level increases, capacitance increases between the rod and the vessel
+
+walls, causing the instrument to output a greater signal.
+
+    The basic principle behind capacitive level instruments is the capacitance equation:
+
+                                                        ǫA
+
+                                                 C=
+
+                                                         d
+
+Where,
+
+  C = Capacitance
+
+  ǫ = Permittivity of dielectric (insulating) material between plates
+
+  A = Overlapping area of plates
+
+  d = Distance separating plates
+
+
+
+    The amount of capacitance exhibited between a metal rod inserted into the vessel and the metal
+
+walls of that vessel will vary only with changes in permittivity (ǫ), area (A), or distance (d). Since
+
+A is constant (the interior surface area of the vessel is fixed, as is the area of the rod once installed),
+
+only changes in ǫ or d can affect the probe’s capacitance.
+
+    Capacitive level probes come in two basic varieties: one for conductive liquids and one for non-
+
+conductive liquids. If the liquid in the vessel is conductive, it cannot be used as the dielectric
+
+(insulating) medium of a capacitor. Consequently, capacitive level probes designed for conductive
+
+liquids are coated with plastic or some other dielectric substance, so the metal probe forms one plate
+
+of the capacitor and the conductive liquid forms the other:
+
+
+
+                                           Probe                             Terminals
+
+
+
+
+
+                                                             Dielectric
+
+                Metal vessel                                  sheath
+
+                                           Vapor
+
+
+
+
+
+
+
+
+
+                                          Liquid
+
+                                         (conductive)
+
+
+
+
+
+
+
+
+
+   In this style of capacitive level probe, the variables are permittivity (ǫ) and distance (d), since
+
+a rising liquid level displaces low-permittivity gas and essentially acts to bring the vessel wall
+
+=== SOURCE_PDF_PAGE 1527 ===
+1500                                     CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+electrically closer to the probe. This means total capacitance will be greatest when the vessel is
+
+full (ǫ is greatest and effective distance d is at a minimum), and least when the vessel is empty (ǫ of
+
+the gas is in effect, and over a much greater distance).
+
+
+
+    If the liquid is non-conductive, it may be used as the dielectric itself, with the metal wall of the
+
+storage vessel forming the second capacitor plate. The probe is just a bare metal cable or rod:
+
+
+
+                                           Probe                             Terminals
+
+
+
+
+
+
+
+                Metal vessel
+
+                                          Vapor
+
+
+
+
+
+
+
+
+
+                                          Liquid
+
+                                         (dielectric)
+
+
+
+
+
+
+
+
+
+    In this style of capacitive level probe, the only variable affecting probe capacitance is permittivity
+
+(ǫ), provided the liquid has a substantially greater permittivity than the vapor space above the liquid.
+
+This means total capacitance will be greatest when the vessel is full (average permittivity ǫ is at
+
+a maximum), and least when the vessel is empty. Distance (d) is constant with a non-conducting
+
+process liquid, being the radius of the vessel (assuming the probe is mounted in the center).
+
+    Permittivity of the process substance is a critical variable in the non-conductive style of
+
+capacitance level probe, and so good accuracy may be obtained with this kind of instrument
+
+only if the process material permittivity is accurately known. A clever way to ensure good level
+
+measurement accuracy when the material’s permittivity is not stable over time is to equip the
+
+instrument with a special compensating probe (sometimes called a composition probe) below the
+
+LRV point in the vessel that will always be submerged. Since this compensating probe is always
+
+immersed, and always experiences the same A and d dimensions, its capacitance is purely a function
+
+of the substance’s permittivity (ǫ). This gives the instrument a way to continuously measure material
+
+permittivity, which it then uses to calculate the level of that material in the vessel based on the
+
+capacitance of the main probe. The inclusion of a compensating probe to measure and compensate for
+
+changes in permittivity is analogous to the inclusion of a third pressure transmitter in a hydrostatic
+
+tank expert system to continuously measure and compensate for density. It is a way to correct for
+
+changes in the one remaining system variable that is not related to changes in level.
+
+
+
+   Capacitive level instruments may be used to measure the level of solids (powders and granules) in
+
+=== SOURCE_PDF_PAGE 1528 ===
+20.8. RADIATION                                                                                                   1501
+
+
+
+addition to liquids. In these applications, the material in question is almost always non-conductive,
+
+and therefore the permittivity of the substance becomes a factor in measurement accuracy. This
+
+can be problematic, as moisture content variations in the solid may greatly affect permittivity, as
+
+can variations in granule size. Compensating probes may not be very useful, either, because their
+
+location (at the bottom of the vessel) may not expose them to the same degree of material granularity
+
+and moisture content experienced by the main probe.
+
+    Capacitive level instruments are generally found in applications where precision is not important.
+
+These instruments tend to suffer from errors arising from changes in process substance permittivity,
+
+changes in process vapor-space permittivity, and errors caused by stray capacitance in probe cables.
+
+
+
+
+
+20.8        Radiation
+
+Certain types of nuclear radiation easily penetrates the walls of industrial vessels, but is attenuated
+
+by traveling through the bulk of material stored within those vessels. By placing a radioactive
+
+source on one side of the vessel and measuring the radiation reaching the other side of the vessel,
+
+an approximate indication of level within that vessel may be obtained. Other types of radiation are
+
+scattered by process material in vessels, which means the level of process material may be sensed by
+
+sending radiation into the vessel through one wall and measuring back-scattered radiation returning
+
+through the same wall.
+
+    The four most common forms of nuclear radiation are alpha particles (α), beta particles (β),
+
+gamma rays (γ), and neutrons (n). Alpha particles are helium nuclei (2 protons bound together
+
+with 2 neutrons) ejected at high velocity from the nuclei of certain decaying atoms. They are easy to
+
+detect, but have very little penetrating power and so are not used for industrial level measurement.
+
+Beta particles are electrons42 ejected at high velocity from the nuclei of certain decaying atoms. Like
+
+alpha particles, though, they have little penetrating power and so are not used for industrial level
+
+measurement. Gamma rays are electromagnetic in nature (like X-rays and light waves) and have
+
+great penetrating power. Neutron radiation also penetrates metal very effectively, but is attenuated
+
+and scattered by any substance containing hydrogen (e.g. water, hydrocarbons, and many other
+
+industrial fluids), which makes it almost ideal for detecting the presence of a great many process
+
+fluids. These latter two forms of radiation (gamma rays and neutrons) are the most common in
+
+industrial measurement, with gamma rays used in through-vessel applications and neutrons typically
+
+used in backscatter applications.
+
+
+
+
+
+
+
+
+
+ 42 Beta particles are not orbital electrons, but rather than product of elementary particle decay in an atom’s nucleus.
+
+
+
+These electrons are spontaneously generated and subsequently ejected from the nucleus of the atom.
+
+=== SOURCE_PDF_PAGE 1529 ===
+1502                                         CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+   Through-vessel and backscatter nuclear level instrument applications appear contrasted in these
+
+two illustrations:
+
+
+
+
+
+         Through-vessel application                                               Backscatter application
+
+
+
+
+
+
+
+
+
+                Process vessel                                         Detector        Process vessel
+
+                                                                                       Backscattered radiation
+
+
+
+   Source                                Detector
+
+                                                                  Source
+
+
+
+
+
+
+
+
+
+    Nuclear radiation sources consist of radioactive samples contained in a shielded box. The sample
+
+itself is a small piece of radioactive substance encased in a double-wall stainless steel cladding,
+
+typically resembling a medicinal pill in size and shape. The specific type and quantity of radioactive
+
+source material depends on the nature and intensity of radiation required for the application. The
+
+basic rule here is that less is better: the smallest source capable of performing the measurement task
+
+is the best one for the application.
+
+    Common source types for gamma-ray applications are Cesium-137 and Cobalt-60. The numbers
+
+represent the atomic mass of each isotope: the sum total of protons and neutrons in the nucleus
+
+of each atom. These isotopes’ nuclei are unstable, decaying over time to become different elements
+
+(Barium-137 and Nickel-60, respectively). Cobalt-60 has a relatively short half-life43 of 5.3 years,
+
+whereas Cesium-137 has a much longer half-life of 30 years. This means radiation-based sensors using
+
+Cesium will be more stable over time (i.e. less calibration drift) than sensors using Cobalt. The
+
+trade-off is that Cobalt emits more powerful gamma rays than Cesium, which makes it better suited
+
+to applications where the radiation must penetrate thick process vessels or travel long distances
+
+(across wide process vessels).
+
+
+
+
+
+
+
+
+
+  43 The half-life of a radioactive substance is the amount of time it takes for one-half of the original quantity to
+
+
+
+experience radioactive decay. To illustrate, a 10-gram quantity consisting of 100% Cobalt-60 atoms will only contain
+
+5 grams of Cobalt-60 after 5.3 years, and then only 2.5 grams of Cobalt-60 after another 5.3 years (10.6 years from
+
+the start), and so on. The actual mass of the sample does not change significantly over this time period because
+
+the Cobalt atoms have decayed into atoms of Nickel, which still have the same atomic mass value. However, the
+
+intensity of the gamma radiation emitted by the sample decreases over time, proportional to the percentage of Cobalt
+
+remaining therein.
+
+=== SOURCE_PDF_PAGE 1530 ===
+20.8. RADIATION                                                                                    1503
+
+
+
+   One of the most effective methods of shielding against gamma ray radiation is with very
+
+dense substances such as lead or concrete. This is why the source boxes holding gamma-emitting
+
+radioactive pellets are lined with lead, so the radiation escapes only in the direction intended:
+
+
+
+
+
+
+
+
+
+                                                 Process vessel
+
+                       Source
+
+                        lead         Radiation                          Detector
+
+                         source
+
+
+
+
+
+
+
+
+
+                                  Shutter
+
+
+
+
+
+
+
+
+
+    Radioactive sources naturally emit radiation, requiring no source of energy such as electricity
+
+to do their job. As such, they are “always-on” devices and may be locked out for testing and
+
+maintenance only by dropping a lead shutter over the “window” of the box. The lever actuating the
+
+shutter typically has provisions for lock-out/tag-out (LOTO) so a maintenance person may place a
+
+padlock on the lever and prevent anyone else from “turning on” the source during maintenance. For
+
+point-level (level switch) applications, the source shutter acts as a simple simulator for either a full
+
+vessel (in the case of a through-vessel installation) or an empty vessel (in the case of a backscatter
+
+installation). A full vessel may be simulated for neutron backscatter instruments by placing a sheet
+
+of plastic (or other hydrogen-rich substance) between the source box and the process vessel wall.
+
+=== SOURCE_PDF_PAGE 1531 ===
+1504                                        CHAPTER 20. CONTINUOUS LEVEL MEASUREMENT
+
+
+
+    The detector for a radiation-based instrument is by far the most complex and expensive
+
+component of the system. Many different detector designs exist, the most common at the time
+
+of this writing being ionization chambers such as the Geiger-Muller (G-M) tube. In such devices,
+
+a thin metal wire centered in a metal cylinder sealed and filled with inert gas is energized with
+
+high voltage DC. Any ionizing radiation such as alpha, beta, or gamma radiation entering the tube
+
+causes gas molecules to ionize, allowing a pulse of electric current to travel between the wire and
+
+tube wall. A sensitive electronic circuit detects and counts these pulses, with a greater pulse rate
+
+corresponding to a greater intensity of detected radiation.
+
+
+
+           Geiger-Muller tube radiation detector                   Incident radiation
+
+                                                                   particle or wave
+
+                              Inert gas                                                 Vdd
+
+
+
+
+
+                                                                Comparator         Counter
+
+                                                               +
+
+                                                                               C
+
+                                                               −
+
+                               Metal tube wall
+
+
+
+                    High-voltage
+
+                    DC source
+
+                                                          +
+
+                                                          − Vbias
+
+
+
+
+
+
+
+   The following photograph shows an aluminum Geiger-Muller tube connected to a portable,
+
+battery-powered counter. This Geiger counter may be used as a piece of test equipment to measure
+
+radiation intensity while diagnosing problems in nuclear level measurement systems:

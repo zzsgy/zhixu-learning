@@ -1,0 +1,30 @@
+31.7. LIMIT, SELECTOR, AND OVERRIDE CONTROLS                                                       2567
+
+31.7        Limit, Selector, and Override controls
+Another category of control strategies involves the use of signal relays or function blocks with the
+ability to switch between different signal values, or re-direct signals to new pathways. Such functions
+are useful when we need a control system to choose between multiple signals of differing value in
+order to make the best control decisions.
+    The “building blocks” of such control strategies are special relays (or function blocks in a digital
+control system) shown here:
+
+
+            High selector                                                 Low selector
+
+        a                    Out                                      a                   Out
+
+                                            Rate limiter
+
+                  b                                                             b
+                                        a                   Out
+             High limit                                                    Low limit
+                                                 dx
+                                                 dt
+        a                    Out                                      a                   Out
+
+                  x                                                             x
+
+   High-select functions output whichever input signal has the greatest value. Low-select functions
+do just the opposite: output whichever input signal has the least value. “Greater-than” and “Less
+than” symbols mark these two selector functions, respectively, and each type may be equipped to
+receive more than two input signals.

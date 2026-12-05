@@ -1,0 +1,2305 @@
+=== SOURCE_PDF_PAGE 2152 ===
+27.6. CONTROL VALVE ACTUATORS                                                                      2125
+
+
+
+    This next pilot-operated valve is used in a liquid (wastewater) service rather than gas. It does
+
+not throttle like a gas pressure regulator, but instead acts in an on/off fashion, controlled by a small
+
+electric solenoid valve. The solenoid valve sends water pressure to the actuating diaphragm of the
+
+large valve, enabling a small electrical signal to exert control over a large mechanism:
+
+
+
+
+
+
+
+
+
+    A consumer-grade application of this concept is lawn irrigation control, where the solenoid valves
+
+used to switch water flow on and off to sprinkler heads use pilot mechanisms rather than operate
+
+the valve mechanism directly with magnetic force. A small solenoid valve opens and closes to send
+
+water pressure to an actuating diaphragm, which then operates the larger valve mechanism to start
+
+and stop the flow of water to the sprinkler. The use of a pilot allows a relatively small amount
+
+of electrical power to control the valve, compared to the amount of electrical power that would be
+
+necessary if the solenoid coil were built large enough to actuate the main water valve directly.
+
+
+
+    A special case of self-operated valve is the Pressure Relief Valve (PRV) or Pressure Safety Valve
+
+(PSV). These valves are normally shut, opening only when sufficient fluid pressure develops across
+
+them to relieve that process fluid pressure and thereby protect the pipes and vessels upstream. Like
+
+the other self-operated valves, these safety valves may directly actuate using process fluid pressure or
+
+they may be triggered by a pilot mechanism sending process fluid pressure to the actuator only above
+
+certain pressures. Pilot-operated valves have the advantage of being widely adjustable, whereas non-
+
+piloted valves usually have limited adjustment ranges.
+
+    For more information on overpressure protection devices (including PRVs and PSVs) refer to
+
+section 32.5 beginning on page 2660.
+
+=== SOURCE_PDF_PAGE 2153 ===
+2126                                                        CHAPTER 27. CONTROL VALVES
+
+
+
+27.6.4    Electric actuators
+
+Electric motors have long been used to actuate large valves, especially valves operated as on/off
+
+(“shutoff”) devices. Advances in motor design and motor control circuitry have brought motor-
+
+operated valve (MOV) technology to the point where it now competes with legacy actuator
+
+technologies such as pneumatic in actuating throttling valves as well.
+
+    Most electric valve actuators use a worm gear set to reduce the high rotational speed of the
+
+electric motor to a slow rotation suitable for moving a large valve mechanism. An illustration of a
+
+worm gear set appears here:
+
+
+
+                              Worm gear mechanism
+
+
+
+                        Worm wheel
+
+
+
+
+
+
+
+                                                           Worm screw
+
+
+
+   The worm screw looks much like a threaded fastener, with its “threads” properly pitched to
+
+engage with the teeth of the worm wheel gear. As the worm screw turns, it slowly pushes or pulls
+
+the circumference of the worm wheel, resulting in a large gear ratio (i.e. many turns of the screw
+
+are required to produce a single turn of the wheel). This slow-turning wheel may then be used to
+
+move a sliding-stem valve by means of a threaded shaft (another screw) or used to directly turn a
+
+rotary valve (e.g. butterfly, ball, plug).
+
+=== SOURCE_PDF_PAGE 2154 ===
+27.6. CONTROL VALVE ACTUATORS                                                                 2127
+
+
+
+   An electric actuator appears in the next photograph, providing on/off rotary actuation to a ball
+
+valve. This particular electric actuator comes with a hand crank for manual operation, in the event
+
+that the electric motor (or the power provided to it) fails:
+
+
+
+
+
+
+
+
+
+   A small lever to the left of the hand crank actuates a clutch mechanism to engage or disengage
+
+the valve mechanism from the electric motor and the hand wheel. This clutch “selects” either the
+
+motor or the hand wheel as the prime mover for the valve, to avoid having the hand wheel spin as
+
+the motor turns. Unless this lever is first moved to the “manual” position, turning the hand wheel
+
+accomplishes nothing.
+
+=== SOURCE_PDF_PAGE 2155 ===
+2128                                                             CHAPTER 27. CONTROL VALVES
+
+
+
+    The next photograph shows an electric valve actuator coupled to a large butterfly valve. Although
+
+nothing visible in this photograph betrays the nature of this actuator’s signaling, it happens to be
+
+digital rather than analog, receiving position commands through a Profibus digital network rather
+
+than an analog 4-20 mA current signal:
+
+
+
+
+
+
+
+
+
+    The shape of the actuator’s metal casing reveals the final gear drive of this actuator as a worm
+
+gear set. Note the round shape of the casing where the open/close indicator is located (at the
+
+centerline of the butterfly valve stem): this contains the worm wheel. Note immediately to the left
+
+of that round casing is a vertically-oriented cylinder shape: this contains the worm screw, which
+
+engages with the teeth of the worm wheel. Above the worm screw is a parallel-shaft spur gear set
+
+which acts to further reduce the speed of the actuator’s electric motor: the motor shaft terminates in
+
+a small gear, which meshes with a larger gear that turns the worm screw shaft. Above the parallel-
+
+shaft gear set is the main casing of the actuator, which actually contains its own internal worm gear
+
+set. This multiple-stage gear reduction means that the motor spins very fast in comparison to the
+
+butterfly element inside the valve, and that the butterfly is capable of exerting a fantastic amount
+
+of torque in comparison to the torque rating of the electric motor.
+
+
+
+    Electric motors require no external fluid power system to function, unlike pneumatic or hydraulic
+
+actuators. All they require is a source of electrical power (often 480 volts AC, three-phase). Some
+
+electric valve actuators even have the capability of operating from the power of an electric battery
+
+pack, for reliable operation in the event of a power system outage.
+
+    Virtually all electric valve actuators require some form of feedback to indicate the valve’s position.
+
+=== SOURCE_PDF_PAGE 2156 ===
+27.6. CONTROL VALVE ACTUATORS                                                                   2129
+
+
+
+At minimum, this consists of limit switches to indicate when the valve is fully shut and fully open.
+
+For throttling services, an electric actuator requires an actual valve position sensor so that it may
+
+precisely adjust the valve to any desired state. This sensor may take the form of a potentiometer,
+
+or a variable differential transformer (LVDT or RVDT), or pulse encoder.
+
+    This Rotork brand MOV has a digital display at one end showing its closed status both in text
+
+(“Closed Limit”) and symbolically (by the vertical line, which is supposed to represent a closed
+
+butterfly element):
+
+
+
+
+
+
+
+
+
+    In addition to visual indicators of status, electric valve actuators commonly provide auxiliary
+
+electrical contacts signaling fully-open and fully-closed positions, which may be used to energize
+
+remote indicator lights or discrete input channels of control systems (e.g. PLC). Throttling-service
+
+MOVs also provide analog (and/or digital) signaling of valve stem position for remote indication or
+
+feedback to an electronic control system.
+
+=== SOURCE_PDF_PAGE 2157 ===
+2130                                                           CHAPTER 27. CONTROL VALVES
+
+
+
+27.6.5     Hand (manual) actuators
+
+Valves may also be actuated by hand power alone. The following valves are all “manual” valves,
+
+requiring the intervention of a human operator to actuate:
+
+
+
+
+
+
+
+
+
+   Note the threaded stem of the lower-left valve. This stem rises and falls with the handle’s turning,
+
+providing visual indication of the valve’s status. Such an actuator is called a rising-stem design.
+
+Also note the chain on the upper-right actuator wheel, allowing operation of the high-mounted valve
+
+from a ground-level position.
+
+=== SOURCE_PDF_PAGE 2158 ===
+27.7. VALVE FAILURE MODE                                                                           2131
+
+
+
+   A hybrid of hand and pneumatic valve actuation is seen on this Valtek brand control valve, where
+
+the control valve assembly is actuated by a pneumatic piston actuator, but is also equipped with a
+
+manually-operated “handwheel”:
+
+
+
+
+
+
+
+
+
+    A handwheel mechanism may be used to override the pneumatic actuator simply by overpowering
+
+it in either direction (i.e. providing a greater force on the valve stem than the piston actuator
+
+provides) or it may be left in a neutral position to allow the pneumatic actuator full control over
+
+valve stem position. Handwheels may be used to override the control valve’s pneumatic actuator to
+
+either the full-open or full-closed positions, or it may simply be used to assert a high- or low-limit
+
+“stop” to the valve stem to prohibit stem motion beyond a certain position.
+
+    Note the “lockout” tab flipped to the horizontal position near the handwheel, located between
+
+two of the handwheel’s spokes. This simple mechanism permits the handwheel to be locked out to
+
+prevent accidental turning.
+
+
+
+
+
+27.7      Valve failure mode
+
+An important design parameter of a control valve is the position it will “fail” to if it loses motive
+
+power. For electrically actuated valves, this is typically the last position the valve was in before
+
+loss of electric power. For pneumatic and hydraulic actuated valves, the option exists of having a
+
+large spring provide a known “fail-safe” position (either open or closed) in the event of fluid pressure
+
+(pneumatic air pressure or hydraulic oil pressure) loss.
+
+=== SOURCE_PDF_PAGE 2159 ===
+2132                                                            CHAPTER 27. CONTROL VALVES
+
+
+
+27.7.1     Direct/reverse actions
+
+The fail-safe mode of a pneumatic/spring valve is a function of both the actuator’s action and the
+
+valve body’s action. For sliding-stem valves, a direct-acting actuator pushes down on the stem with
+
+increasing pressure while a reverse-acting actuator pulls up on the stem with increasing pressure.
+
+Sliding-stem valve bodies are classified as direct-acting if they open up when the stem is lifted, and
+
+classified as reverse-acting if they shut off (close) when the stem is lifted. Thus, a sliding-stem,
+
+pneumatically actuated control valve may be made air-to-open or air-to-close simply by matching
+
+the appropriate actuator and body types.
+
+    The most common combinations mix a direct-acting valve body with either a reverse- or direct-
+
+acting valve actuator, as shown in this illustration:
+
+
+
+
+
+                                                                              Air in
+
+                    (vent)
+
+
+
+
+
+
+
+
+
+                                                                     (vent)
+
+           Air in
+
+                                    Reverse-acting                                            Direct-acting
+
+                                      actuator                                                   actuator
+
+
+
+                                    Air-to-Open (ATO)
+
+                                    Fail-Closed (FC)
+
+                             open                                                      open
+
+
+
+
+
+
+
+
+
+                                                     Air-to-Close (ATC)
+
+                                                         Fail-Open (FO)
+
+
+
+
+
+
+
+
+
+       Direct-acting gate valve body                             Direct-acting gate valve body
+
+=== SOURCE_PDF_PAGE 2160 ===
+27.7. VALVE FAILURE MODE                                                                                       2133
+
+
+
+   Reverse-acting valve bodies may also be used, with opposite results:
+
+
+
+
+
+                                                                              Air in
+
+                    (vent)
+
+
+
+
+
+
+
+
+
+                                                                     (vent)
+
+           Air in
+
+                                     Reverse-acting                                            Direct-acting
+
+                                       actuator                                                   actuator
+
+
+
+                                     Air-to-Close (ATC)
+
+                                     Fail-Open (FO)
+
+                             close                                                     close
+
+
+
+
+
+
+
+
+
+                                                      Air-to-Open (ATO)
+
+                                                       Fail-Closed (FC)
+
+
+
+
+
+
+
+
+
+      Reverse-acting gate valve body                             Reverse-acting gate valve body
+
+
+
+
+
+    The reverse-acting gate valve body shown in the left-hand illustration is open, with fluid flowing
+
+around the stem while the wide plug sits well below the seat area. Reverse-acting valve bodies tend
+
+to be more complex in construction than direct-acting valve bodies, and so they are less common
+
+in control valve applications. An interesting exception to this trend – although not technically a
+
+control valve but rather a self-actuated device – is the Fisher model 1098EGR pilot-operated pressure
+
+regulator which uses a reverse-acting valve body to throttle the flow of gas through it.
+
+=== SOURCE_PDF_PAGE 2161 ===
+2134                                                           CHAPTER 27. CONTROL VALVES
+
+
+
+27.7.2     Available failure modes
+
+Valve fail mode may be shown in instrument diagrams by either an arrow pointing in the direction
+
+of failure (assuming a direct-acting valve body where stem motion toward the body closes and stem
+
+motion away from the body opens the valve trim) and/or the abbreviations “FC” (fail closed) and
+
+“FO” (fail open). Other failure modes are possible, as indicated by this set of valve symbols:
+
+
+
+
+
+
+
+                     Fail open                                        Fail closed
+
+
+
+
+
+                        (or)                                              (or)
+
+
+
+               FO                                                FC
+
+
+
+
+
+                     Fail locked                                 Fail indeterminate
+
+
+
+
+
+                        (or)
+
+
+
+                FL
+
+
+
+
+
+                Fail last/drift open                            Fail last/drift closed
+
+
+
+
+
+                        (or)                                              (or)
+
+
+
+             FL/DO                                             FL/DC
+
+
+
+
+
+    In order for a pneumatic or hydraulic valve to fail in the locked state, an external device must
+
+trap fluid pressure in the actuator’s diaphragm or piston chamber in the event of supply pressure
+
+loss.
+
+    Valves that fail in place and drift in a particular direction are usually actuated by double-acting
+
+pneumatic piston actuators. These actuators do not use a spring to provide a definite fail mode, but
+
+rather use air pressure both to open and to close the valve. In the event of an air pressure loss, the
+
+actuator will neither be able to open nor close the valve, and so it will tend to remain in position.
+
+If the valve is of the globe design with unbalanced trim, forces exerted on the valve plug will move
+
+it in one direction (causing drift).
+
+=== SOURCE_PDF_PAGE 2162 ===
+27.7. VALVE FAILURE MODE                                                                                           2135
+
+
+
+27.7.3       Selecting the proper failure mode
+
+It is important to note how the failure mode of a valve is often linked to its control action (air-
+
+to-open, air-to-close)11 . That is, an air-to-open pneumatic control valve will fail closed on loss of
+
+air pressure, and vice-versa. This is an important fact because good safety engineering demands
+
+that the risk factors of the process determine proper valve failure mode rather than control system
+
+convention or habit. People may find it easier to understand the operation of an air-to-open control
+
+valve than an air-to-close valve (more signal = more process fluid flow), but this should not be a
+
+guiding principle in valve selection. Air-to-open control valves naturally fail closed which means
+
+they are appropriate for a particular process control application only if that process is safer with a
+
+failed-closed valve than with a failed-open valve. If the process is safer with a fail-open valve, then
+
+the pneumatically-actuated control valve specified for that application needs to be air-to-close.
+
+    In fact, this basic principle forms the basis – or at least it should form the basis – of decisions
+
+made for all instrument actions in critical control loops: first determine the safest mode of valve
+
+failure, then select and/or configure instrument actions in such a way that the most probable modes
+
+of signal path failure will result in the control valve consistently moving to that (safest) position.
+
+    For example, consider this automated cooling system for a large power-generating engine:
+
+
+
+                           I
+
+                               /P
+
+                                          TIC
+
+                    TY                                             TT
+
+
+
+                                                                                              Air
+
+
+
+                                                 TV                                           Fuel
+
+                                                 (ATC)
+
+                                                                     Engine                   Exhaust
+
+                                                  Coolant
+
+                                                                                              Power
+
+                       Radiator
+
+                                          Pump
+
+
+
+
+
+
+
+    Clearly, it is more hazardous to the engine for the valve to fail closed than it would be for the
+
+valve to fail open. If the valve fails closed, the engine will surely overheat from lack of cooling. If
+
+it fails open, the engine will merely run cooler than designed, the only negative consequence being
+
+decreased efficiency. With this in mind, the only sensible choice for a control valve is one that fails
+
+open (air-to-close).
+
+    However, our choices in instrument action do not end with the control valve. How should the
+
+temperature transmitter, the controller, and the I/P transducer be configured to act? In each case,
+
+  11 Exceptions exist for valves designed to fail in place, where a valve may be engineered to “lock” in position through
+
+
+
+the action of an external device whether the valve itself is air-to-open or air-to-close.
+
+=== SOURCE_PDF_PAGE 2163 ===
+2136                                                                  CHAPTER 27. CONTROL VALVES
+
+
+
+the answer should be to act in such a way that the valve will default to its fail-safe position (wide
+
+open) in the event of the most likely input signal fault.
+
+    Stepping “backward” through the control system from the valve to the temperature sensor, the
+
+next instrument we encounter is the I/P transducer. Its job, of course, is to convert a 4-20 mA
+
+current signal into a corresponding pneumatic pressure that the valve actuator can use. Since we
+
+know that the valve’s failure mode is based on a loss of actuating air pressure, we want the I/P to
+
+be configured in such a way that it outputs minimum pressure in the event of an electrical fault in
+
+its 4-20 mA input signal wiring. Whether the wiring fails shorted or fails open, the result will be
+
+0 milliamps at the I/P input terminals. Thus, the configuration of the I/P transducer should be
+
+direct, such that a 4 to 20 mA input signal produces a 3 to 15 PSI output pressure, respectively (i.e.
+
+minimum input current yields minimum output pressure).
+
+    The next instrument in the loop is the controller. Here, we want the most likely input signal
+
+failure to result in a minimum output signal, so the valve will (once again) default to its “fail safe”
+
+position. Consequently, we should configure the controller for direct action just like we did with
+
+the I/P transducer (i.e. a decreasing PV signal from a broken wire or loose connection in the input
+
+circuit results in a decreasing output signal).
+
+    Finally, we come to the last instrument in the control loop: the temperature transmitter (TT).
+
+As with most instruments, we have the option of configuring it for direct or reverse action. Should we
+
+choose direct (i.e. hotter engine = more mA output) or reverse (hotter engine = less mA output)?
+
+Here, our choice needs to be made in such a way that the overall effect of the control system is
+
+negative feedback. In other words, we need to configure the transmitter such that a hotter engine
+
+results in increased coolant flow (a wider-open control valve). Since we know the rest of the system
+
+has been designed so a minimum signal anywhere tends to drive the valve to its fail-safe mode
+
+(wide open), we must choose a reverse-acting transmitter, so a hotter engine results in a decreased
+
+milliamp signal from the transmitter. If the transmitter has a sensor “burnout” mode switch, we
+
+should flip this switch into the low-scale burnout position, so a burned-out sensor will result in 4 mA
+
+output (low end of the 4-20 mA scale), thus driving the valve into its safest (wide-open) position.
+
+    Such a configuration – with its air-to-close control valve and a reverse-acting transmitter – may
+
+seem strange and counter-intuitive, but it is the safest design for this engine cooling system. We
+
+arrived at this “odd” configuration of instruments by first choosing the safest control valve failure
+
+mode, then choosing instrument actions in such a way that the most likely signal-path failures
+
+anywhere in the system would result in the same, consistent valve response. Of course it should go
+
+without saying that accurate documentation in the form of a loop diagram with instrument actions
+
+clearly shown is an absolutely essential piece of the whole system. If the safety of a control system
+
+depends on using any “non-standard” instrument configurations, those configurations had better be
+
+documented so those maintaining the system in the future will know what to expect!
+
+
+
+    Another important detail in this system is to configure the controller such that the operator
+
+display for the output signal still registers in an intuitive way: 0% should still represent a shut
+
+control valve, while 100% should still represent a wide-open valve. With the valve being air-to-close
+
+(signal-to-close from the controller’s perspective), this means the controller should be configured
+
+for reverse indication 12 on the output display, so that an output of 4 mA (wide-open valve) reads
+
+100% open, and an output of 20 mA (fully shut valve) reads 0%. As confusing as this might be for
+
+  12 Note that reverse indication is not the same thing as reverse action for a loop controller. Reverse indication
+
+
+
+simply means the output display shows 100% valve position at 4 mA output, and 0% valve position at 20 mA output.
+
+Reverse action means the output decreases when the input (process variable) increases.
+
+=== SOURCE_PDF_PAGE 2164 ===
+27.8. ACTUATOR BENCH-SET                                                                         2137
+
+
+
+the technician who must service the controller, it is more important that the operator using this
+
+controller every working day sees something that makes intuitive sense. “Minor” details such as this
+
+become critically important if an emergency ever occurs, and the operator must make split-second
+
+decisions based on the indications they see!
+
+
+
+
+
+27.8      Actuator bench-set
+
+Valve actuators provide force to move control valve trim. For precise positioning of a control valve,
+
+there must be a calibrated relationship between applied force and valve position. Most pneumatic
+
+actuators exploit Hooke’s Law to translate applied air pressure to valve stem position.
+
+
+
+                                               F = kx
+
+Where,
+
+   F = Force applied to spring in newtons (metric) or pounds (British)
+
+   k = Constant of elasticity, or “spring constant” in newtons per meter (metric) or pounds per
+
+foot (British)
+
+   x = Displacement of spring in meters (metric) or feet (British)
+
+
+
+    Hooke’s Law is a linear function, which means that spring motion will be linearly related to
+
+applied force from the actuator element (piston or diaphragm). Since the working area of a piston
+
+or diaphragm is constant, the relationship between actuating fluid pressure and force will be a simple
+
+proportion (F = P A). By algebraic substitution, we may alter Hooke’s Law to include pressure and
+
+area:
+
+
+
+                                               F = kx
+
+
+
+
+
+                                              P A = kx
+
+=== SOURCE_PDF_PAGE 2165 ===
+2138                                                                     CHAPTER 27. CONTROL VALVES
+
+
+
+    Solving for spring compression as a function of pressure, area, and spring constant:
+
+
+
+                                                            PA
+
+                                                      x=
+
+                                                             k
+
+
+
+                                                     (vent)
+
+
+
+
+
+
+
+
+
+                                                                   Area (A)
+
+
+
+
+
+
+
+
+
+                         Pressure (P)
+
+
+
+                                                                         Spring constant (k)
+
+
+
+
+
+
+
+
+
+                                                                 open
+
+
+
+
+
+
+
+
+
+                                                                        Actuator motion (x)
+
+
+
+
+
+
+
+
+
+   When a control valve is assembled from an actuator and a valve body, the two mechanisms must
+
+be coupled together in such a way that the valve moves between its fully closed and fully open
+
+positions with an expected range of air pressures. A common standard for pneumatic control valve
+
+actuators is 3 to 15 PSI13 .
+
+  13 3 PSI could mean fully closed and 15 PSI fully open, or vice-versa, depending on what form of actuator is coupled
+
+
+
+to what form of valve body. A direct-acting actuator coupled to a direct-acting valve body will be open at low pressure
+
+and closed at high pressure (increasing pressure pushing the valve stem toward the body, closing off the valve trim),
+
+=== SOURCE_PDF_PAGE 2166 ===
+27.8. ACTUATOR BENCH-SET                                                                                       2139
+
+
+
+    There are really only two mechanical adjustments that need to be made when coupling a
+
+pneumatic diaphragm actuator to a sliding-stem valve: the stem connector and the spring adjuster.
+
+The stem connector mechanically joins the sliding stems of both actuator and valve body so they
+
+move together as one stem. This connector must be adjusted so neither the actuator nor the valve
+
+trim prevents full travel of the valve trim:
+
+
+
+
+
+
+
+
+
+           3 PSI                                                              15 PSI
+
+
+
+
+
+
+
+
+
+                                    Fully closed
+
+                                                                Fully open
+
+
+
+
+
+
+
+
+
+   Note how the plug rests fully on the seat when the valve is closed, and how the travel indicator
+
+indicates fully open at the point where the actuator diaphragm nears its fully upward travel limit.
+
+This is how things should be when the stem connector is properly adjusted.
+
+
+
+
+
+
+
+
+
+resulting in air-to-close action. Reversing either actuator or valve type (e.g. reverse actuator with direct valve or
+
+direct actuator with reverse valve) will result in air-to-open action.
+
+=== SOURCE_PDF_PAGE 2167 ===
+2140                                                          CHAPTER 27. CONTROL VALVES
+
+
+
+   If the stem connector is set with the actuator and valve stems spaced too far apart (i.e. the total
+
+stem length is too long), the actuator diaphragm will bind travel at the upper end and the valve
+
+plug will bind travel at the lower end. The result is a valve that cannot ever fully open:
+
+
+
+
+
+
+
+
+
+                                                                       Binding!
+
+
+
+
+
+         3 PSI                                                     15 PSI
+
+
+
+
+
+
+
+
+
+                                                                                          Less than
+
+                                                                                          full travel
+
+                                Less than
+
+                                full travel
+
+
+
+
+
+
+
+
+
+                                              Valve cannot fully open!
+
+
+
+
+
+
+
+
+
+                 Binding!
+
+
+
+
+
+
+
+
+
+  A control valve improperly adjusted in this manner will never achieve full-flow capacity, which
+
+may have an adverse impact on control system performance.
+
+=== SOURCE_PDF_PAGE 2168 ===
+27.8. ACTUATOR BENCH-SET                                                                               2141
+
+
+
+   If the stem connector is set with the actuator and valve stems too closely coupled (i.e. the total
+
+stem length is too short), the actuator diaphragm will bind travel at the lower end and the valve
+
+plug will bind travel at the upper end. The result is a valve that cannot ever fully close:
+
+
+
+
+
+
+
+                        Binding!
+
+
+
+
+
+
+
+
+
+         3 PSI                                                      15 PSI
+
+
+
+
+
+
+
+
+
+                                                                                               Less than
+
+                                                                                               full travel
+
+                                   Less than
+
+                                   full travel
+
+
+
+
+
+
+
+
+
+                               Valve cannot fully close!
+
+
+
+
+
+
+
+
+
+                                                                                    Binding!
+
+
+
+
+
+
+
+
+
+   This is a very dangerous condition: a control valve that lacks the ability to fully shut off. The
+
+process in which this valve is installed may be placed in jeopardy if the valve lacks the ability to
+
+stop the flow of fluid through it!
+
+
+
+    Once the stem length has been properly set by adjusting the stem connector, the spring adjuster
+
+must be set for the proper bench set pressure. This is the pneumatic signal pressure required to lift
+
+the plug off the seat. For an air-to-open control valve with a 3 to 15 PSI signal range, the “bench
+
+set” pressure would be 3 PSI.
+
+    Bench set is a very important parameter for a control valve because it establishes the seating
+
+force (seat load ) of the plug against the seat when the valve is fully closed. Proper seating pressure
+
+is critical for tight shut-off, which carries safety implications in some process services. Consult the
+
+manufacturer’s instructions when adjusting the bench set pressure for any sliding-stem control valve.
+
+=== SOURCE_PDF_PAGE 2169 ===
+2142                                                          CHAPTER 27. CONTROL VALVES
+
+
+
+These instructions will typically guide you through both the stem connector and the spring adjuster
+
+procedures, to ensure both parameters are correctly set.
+
+
+
+
+
+27.9         Pneumatic actuator response
+
+A limitation inherent to pneumatic valve actuators is the amount of air flow required to or from the
+
+actuator to cause rapid valve motion. This is an especially acute problem in all-pneumatic control
+
+systems, where the distance separating a control valve from the controller may be substantial:
+
+
+
+
+
+         A.S.
+
+
+
+                                                                                  Valve
+
+                                                                                  position
+
+
+
+                                                                   Time
+
+                                           Pneumatic signal
+
+             PV
+
+    SP                                     from transmitter
+
+                  Pneumatic                                   Pneumatic actuator
+
+                  controller
+
+           Out
+
+
+
+
+
+
+
+
+
+                                           tube
+
+
+
+
+
+
+
+                            Controller
+
+                           output signal
+
+
+
+             Time
+
+
+
+    The combined effect of air-flow friction in the tube, flow limitations inherent to the controller
+
+mechanism, and volume inside the valve actuator conspire to create a sluggish valve response to
+
+sudden changes in controller output signal, not unlike the response of an RC (resistor-capacitor)
+
+time-delay circuit where a step-change in voltage input results in an inverse exponential output
+
+signal.
+
+=== SOURCE_PDF_PAGE 2170 ===
+27.9. PNEUMATIC ACTUATOR RESPONSE                                                                  2143
+
+
+
+   If the pneumatic valve actuator is driven by an I/P transducer instead of directly by a pneumatic
+
+controller, the problem is lessened by the ability to locate the I/P close to the actuator, thus greatly
+
+minimizing tube friction and thus minimizing the “time constant” (τ ) of the control valve’s response:
+
+
+
+
+
+
+
+
+
+                                                                                        Valve
+
+                                                                                        position
+
+
+
+                                                                            Time
+
+                                             Electronic signal
+
+           PV
+
+    SP                                       from transmitter
+
+                Electronic                                  Air supply
+
+                                                                         Pneumatic actuator
+
+                controller
+
+         Out
+
+
+
+
+
+
+
+
+
+                                             wires
+
+                                                                 I/P
+
+
+
+
+
+                              Controller
+
+                             output signal
+
+
+
+           Time
+
+
+
+   Still, if the pneumatic actuator is particularly large in volume, an I/P transducer may experience
+
+trouble supplying the necessary air flow rate to rapidly actuate the control valve. Certainly the
+
+problem of time delay is reduced, but not eliminated, by the close-coupled location of the I/P
+
+transducer to the actuator.
+
+
+
+    One way to improve valve response in either type of system (full-pneumatic or I/P-driven) is to
+
+use a device known as a volume booster to source and vent compressed air for the valve actuator.
+
+A “volume booster” is a pneumatic device designed to reproduce a pneumatic pressure signal (1:1
+
+ratio), but with far greater output flow capacity. In electrical terms, a volume booster is analogous
+
+to a voltage follower : a circuit designed to boost current to a load, without boosting or diminishing
+
+voltage. A 3 to 15 PSI pneumatic pressure signal applied to the input of a volume booster will result
+
+in an identical output signal (3 to 15 PSI), but with greatly enhanced flow capacity.
+
+=== SOURCE_PDF_PAGE 2171 ===
+2144                                                                CHAPTER 27. CONTROL VALVES
+
+
+
+   A pneumatic control system equipped with a volume booster would look something like this:
+
+
+
+
+
+         A.S.
+
+
+
+                                                                                    Valve
+
+                                                                                    position
+
+
+
+                                                                       Time
+
+                                           Pneumatic signal
+
+             PV
+
+    SP                                     from transmitter
+
+                  Pneumatic                            Air supply
+
+                                                                    Pneumatic actuator
+
+                  controller
+
+           Out
+
+
+
+
+
+
+
+
+
+                                           tube         Volume
+
+                                                        booster
+
+
+
+
+
+
+
+
+
+                            Controller
+
+                           output signal
+
+
+
+             Time
+
+
+
+    Of course, enhanced air flow to and from the actuator does not completely eliminate time delays
+
+in valve response. So long as the flow rate into or out of an actuator is finite, some time will be
+
+required to change pressure inside the actuator and thus change valve position. However, if the
+
+actuator volume cannot be reduced for practical reasons of actuating force (larger diaphragm or
+
+piston area needed for more force, also resulting in more volume for any given stroke length), then
+
+the only variable capable of reducing time lag is increased air flow rate, and a volume booster directly
+
+addresses that deficiency.
+
+=== SOURCE_PDF_PAGE 2172 ===
+27.9. PNEUMATIC ACTUATOR RESPONSE                                                                           2145
+
+
+
+   Internally, a volume booster’s construction is not unlike a manually-adjusted pressure regulator14 :
+
+
+
+
+
+
+
+                  Manual-set pressure                                         Volume booster
+
+                      regulator
+
+                       setpoint adjust                                         Pressure signal
+
+               (turn down for more pressure)                                       input
+
+
+
+                           screw
+
+
+
+
+
+
+
+
+
+                                   spring                                           diaphragm
+
+
+
+      Vent           diaphragm                                  Vent
+
+
+
+
+
+ Regulated                                                Replicated
+
+air pressure                                             air pressure
+
+   output
+
+                                   spring
+
+                                            Air supply      output
+
+                                                                                          spring
+
+                                                                                                      Air supply
+
+                                                         (to actuator)
+
+
+
+    In either mechanism, an internal diaphragm senses output pressure and acts against a restraining
+
+force (either a spring preloaded by a hand adjustment screw or an external pressure signal acting on
+
+another diaphragm) to position an air flow throttling/venting mechanism. If the output pressure is
+
+less than desired, the diaphragm moves down to open the air sourcing plug and supply additional
+
+air volume to the output. If the output pressure is greater than desired, the diaphragm moves up
+
+to shut off the sourcing plug and open up the venting port to relieve air pressure to atmosphere.
+
+
+
+
+
+
+
+
+
+ 14 The volume booster design shown here is loosely based on the Fisher model 2625 volume boosting relay.
+
+=== SOURCE_PDF_PAGE 2173 ===
+2146                                                                      CHAPTER 27. CONTROL VALVES
+
+
+
+27.10         Valve positioners
+
+The reason why a pneumatic control valve’s stem position corresponds linearly to the amount of air
+
+pressure applied to the actuator is because mechanical springs tend to follow Hooke’s Law, where
+
+the amount of spring motion (x) is directly proportional to applied force (F = kx). A pneumatic
+
+actuator applies force as a function of air pressure and piston/diaphragm area (F = P A), and
+
+the spring in turn compresses or stretches to generate an equal and opposite reaction force. The
+
+end-result is that actuator pressure linearly translates into valve stem motion (x = PkA ).
+
+    This linear and repeatable relationship between pneumatic signal pressure and valve stem position
+
+holds true if and only if the actuating diaphragm/piston and spring are the sole forces at work on the
+
+valve stem. If any other force acts upon this mechanism, the relationship between signal pressure
+
+and valve stem position will no longer be ideal.
+
+    Unfortunately, there exist many other forces acting on a valve stem besides the actuator force
+
+and the spring’s reaction force. Friction from the stem packing is one such force, and reaction force
+
+at the valve plug caused by differential pressure across the plug’s area is another15 . These forces
+
+conspire to re-position the valve stem so stem travel does not precisely correlate to actuating fluid
+
+pressure.
+
+    A common solution to this dilemma is to add a positioner to the control valve assembly. A
+
+positioner is a motion-control device designed to actively compare stem position against the control
+
+signal, adjusting pressure to the actuator diaphragm or piston until the correct stem position is
+
+reached:
+
+
+
+
+
+
+
+                                                       Air line to
+
+                                                       diaphragm
+
+                               Control
+
+                                valve                                Air supply
+
+                                                                       Control signal
+
+
+
+                                                          Positioner
+
+
+
+
+
+
+
+    Positioners essentially act as control systems within themselves16 : the valve’s stem position
+
+is the process variable (PV), the command signal to the positioner is the setpoint (SP), and the
+
+positioner’s signal to the valve actuator is the manipulated variable (MV) or output. Thus, when
+
+a process controller sends a command signal to a valve equipped with a positioner, the positioner
+
+receives that command signal and applies as much or as little air pressure to the actuator as needed
+
+  15 One way to minimize dynamic forces on a globe valve plug is to use a double-ported plug design, or to use a
+
+
+
+balanced plug on a cage-guided globe valve. A disadvantage to both these valve plug designs, though, is greater
+
+difficulty achieving tight shut-off.
+
+  16 The technical term for this type of control system is cascade, where one controller’s output becomes the setpoint
+
+
+
+for a different controller. In the case of a valve positioner, the positioner receives a valve stem position setpoint from
+
+the main process controller. We could say that the main process controller in this case is the primary or master
+
+controller, while the valve positioner is the secondary or slave controller.
+
+=== SOURCE_PDF_PAGE 2174 ===
+27.10. VALVE POSITIONERS                                                                       2147
+
+
+
+in order to achieve that desired stem position. Thus, the positioner will “fight” against any other
+
+forces acting on the valve stem to achieve crisp and accurate stem positioning according to the
+
+command signal. A properly functioning positioner ensures the control valve will be “well-behaved”
+
+and obedient to the command signal.
+
+    The following photograph shows a Fisher model 3582 pneumatic positioner mounted to a control
+
+valve. The positioner is the grey-colored box with three pressure gauges on its right-hand side:
+
+
+
+
+
+
+
+
+
+    On the left-hand side of this positioner may be seen part of the feedback mechanism: a metal
+
+bracket bolted to the valve stem connector, linking to an arm coming out of the positioner’s side.
+
+Every control valve positioner must be equipped with some means to sense the position of the valve’s
+
+stem, otherwise the positioner could not compare the valve stem’s position against the command
+
+signal.
+
+=== SOURCE_PDF_PAGE 2175 ===
+2148                                                                   CHAPTER 27. CONTROL VALVES
+
+
+
+   A more modern positioner appears in the next photograph, the Fisher DVC6000 (again, the
+
+grey-colored box with pressure gauges on its right-hand side):
+
+
+
+
+
+
+
+
+
+    Like the older model 3582 positioner, this DVC6000 model uses a feedback linkage on the left-hand
+
+side to sense the valve stem’s position. The even newer model DVC6200 uses a magnetic Hall Effect
+
+sensor to sense the position of a magnet bolted to the valve stem. This non-mechanical position
+
+feedback design eliminates backlash, wear, interference, and other potential problems associated
+
+with mechanical links. Better feedback is essential to better valve positioning.
+
+
+
+   Control valve positioners are typically constructed in such a way to source and vent high air flow
+
+rates, such that the positioner also fulfills the functionality of a volume booster17 . Thus, a positioner
+
+not only ensures more precise valve stem positioning, but also faster stem velocity (and shorter time
+
+delays) than if the valve actuator were directly “powered” by an I/P transducer.
+
+
+
+
+
+
+
+
+
+  17 This is not to say valve positioners have no need for external volume boosters, just that the actuating air flow
+
+
+
+capacity of a typical positioner greatly exceeds the air flow capacity of a typical I/P transducer.
+
+=== SOURCE_PDF_PAGE 2176 ===
+27.10. VALVE POSITIONERS                                                                                                      2149
+
+
+
+    Another advantage of adding a positioner to a pneumatically actuated control valve is superior
+
+valve seating (tight shutoff). This benefit is not obvious at first inspection, and so some explanation
+
+is in order.
+
+    First, one must understand that mere contact between the plug and seat within a sliding-stem
+
+valve is not enough to ensure tight shut-off. Rather, the plug must be forcefully pressed down onto
+
+the seat in order to fully shut off all flow through the valve. Anyone who has ever tightened the
+
+handle on a leaking hose bib (garden spigot) intuitively understands this principle: a certain amount
+
+of contact force between the plug and the seat is necessary in order to slightly deform and thereby
+
+mold those two components to a perfect fluid-tight fit. The technical term for this mechanical
+
+requirement is seat load.
+
+    Imagine if you will a diaphragm-actuated, sliding-stem, air-to-open control valve with a bench set
+
+range of 3 to 15 PSI. At an applied actuator pressure of 3 PSI, the diaphragm generates just enough
+
+force to exactly overcome the actuator spring’s pre-load force, but not enough force to actually move
+
+the plug off the seat. In other words, at 3 PSI diaphragm pressure, the plug is touching the seat
+
+but with little or no force to provide a tight shut-off seal. If this control valve is directly powered by
+
+an I/P transducer with a 3-15 PSI calibrated range, it means the valve will be barely shut at a 0%
+
+signal value (3 PSI) rather than tightly shut off. In order to fully force the valve plug against the
+
+valve seat to achieve a tight seal, all air pressure would have to be vented from the diaphragm to
+
+ensure no diaphragm force opposing the spring. This is impossible with an I/P having a calibrated
+
+range of 3-15 PSI.
+
+    Now imagine that exact same valve equipped with a positioner, taking the 3-15 PSI signal from
+
+the I/P and using it as a command (setpoint) for valve stem position, applying as much or as little
+
+pressure to the diaphragm as necessary to achieve the desired stem position. Proper positioner
+
+calibration is such that the valve stem does not begin to lift until the signal has risen slightly
+
+above 0%, which means at 0% (4 mA) the positioner will be trying to force the valve to a slightly
+
+negative stem position. In attempting to achieve this impossible demand, the positioner’s output
+
+will saturate low, applying no pressure whatsoever to the actuating diaphragm, resulting in full
+
+spring force applied by the plug against the seat. A comparison of the two scenarios is shown here:
+
+
+
+
+
+
+
+                            Air-to-open control valve at 0% signal,
+
+                               positioner versus non-positioner
+
+ Bench set range = 3 to 15 PSI                            Bench set range = 3 to 15 PSI
+
+
+
+
+
+
+
+
+
+ Control                   P = 3 PSI                      Control                        P = 0 PSI
+
+                                                                                    (positioner output saturated low)
+
+  valve                                                    valve
+
+                                        Air supply                                            Air supply
+
+                            I/P
+
+                                                                            Positioner         P = 3 PSI
+
+                                       Control signal
+
+                                        (I = 4 mA)                                              I/P              Air supply
+
+
+
+
+
+  Minimal seating force                                   Maximum seating force                                  Control signal
+
+                                                                                                                  (I = 4 mA)
+
+=== SOURCE_PDF_PAGE 2177 ===
+2150                                                           CHAPTER 27. CONTROL VALVES
+
+
+
+    While positioners are beneficial on spring-equipped valve actuators, they are absolutely essential
+
+for some other styles of actuators. Consider the following double-acting pneumatic piston actuator
+
+which has no spring:
+
+
+
+
+
+
+
+
+
+                                                                    Piston
+
+
+
+
+
+
+
+
+
+                       Compressed
+
+                        air supply
+
+
+
+
+
+                                              Positioner            open
+
+
+
+
+
+
+
+
+
+                         Manipulated
+
+                           variable
+
+                        pneumatic signal
+
+
+
+
+
+
+
+
+
+    Without a spring providing a restraining force to return the valve to a “fail-safe” position, there
+
+exists no Hooke’s Law relationship between applied air pressure and stem position. A positioner
+
+must alternately apply air pressure to both surfaces of the piston to raise and lower the valve stem.
+
+    Electric control valve actuators are another class of actuator design absolutely requiring some
+
+form of positioner system, because an electric motor is not “aware” of its own shaft position in
+
+order that it may precisely move a control valve. Thus, a positioner circuit using a potentiometer
+
+or LVDT/RVDT sensor to detect valve stem position and a set of transistor outputs to drive the
+
+motor is necessary to make an electric actuator responsive to an analog control signal.
+
+=== SOURCE_PDF_PAGE 2178 ===
+27.10. VALVE POSITIONERS                                                                    2151
+
+
+
+27.10.1        Force-balance pneumatic positioners
+
+A simple force-balance pneumatic valve positioner design appears in the following cutaway
+
+illustration:
+
+
+
+                                                                    (vent)
+
+
+
+
+
+
+
+
+
+  100 PSI                                   Output
+
+ compressed
+
+  air supply            Supply Amplifying
+
+                                 relay
+
+                                                                             open
+
+
+
+              Restriction          Input                 Spring
+
+                                                        (tension)
+
+                                       Fulcrum
+
+                  Nozzle
+
+
+
+                     Baffle                    Force beam
+
+                                    Bellows
+
+    Control
+
+     signal
+
+
+
+   (3-15 PSI)
+
+
+
+
+
+
+
+
+
+   The control signal for this valve is a 3 to 15 PSI pneumatic signal, coming from either an I/P
+
+=== SOURCE_PDF_PAGE 2179 ===
+2152                                                                     CHAPTER 27. CONTROL VALVES
+
+
+
+transducer or a pneumatic controller (neither one shown in the illustration). This control signal
+
+pressure applies an upward force on the force beam, such that the baffle tries to approach the
+
+nozzle. Increasing backpressure in the nozzle causes the pneumatic amplifying relay to output a
+
+greater air pressure to the valve actuator, which in turn lifts the valve stem up (opening up the
+
+valve). As the valve stem lifts up, the spring connecting the force beam to the valve stem becomes
+
+further stretched, applying additional force to the right-hand side of the force beam. When this
+
+additional force balances the bellows’ force, the system stabilizes at a new equilibrium.
+
+    Like all force-balance systems, the force beam motion is constrained by the balancing forces,
+
+such that its motion is negligible for all practical purposes. In the end, equilibrium is achieved by
+
+one force balancing another, like two teams of people pulling oppositely on a length of rope18 : so
+
+long as the two teams’ forces remain equal in magnitude and opposite in direction, the rope will not
+
+deviate from its original position.
+
+
+
+
+
+
+
+
+
+   18 In an earlier chapter of this book, force- and motion-balance pneumatic mechanisms were likened to “tug-of-
+
+
+
+war” contestants versus ballroom dancers, respectively. Force-balance mechanisms pit force against force to achieve
+
+mechanical balance, like two teams competing in a tug-of-war where opposing forces are perfectly balanced and
+
+no motion takes place. Motion-balance mechanisms match one motion with another motion to achieve mechanical
+
+balance, like two ballroom dancers moving across a dance floor while maintaining a constant distance between each
+
+other. All valve positioner mechanisms require motion on the part of the valve stem, and so it is natural to assume
+
+all valve positioner mechanisms will be motion-balance because unlike a tug-of-war something is definitely moving.
+
+However, if we examine the simple force-balance positioner mechanism closely we will see that only the valve stem
+
+moves in this mechanism, while nothing else does. To apply the tug-of-war analogy to this application, it is as if one
+
+team of contestants pulls on a stiff rope while the other team pulls on an elastic rope, the two ropes tied together in
+
+a knot at the center. In order to achieve a perfect balance of forces so the knot won’t move to one side or the other,
+
+the team holding the elastic rope must stretch their rope further in order to balance an increased force from the team
+
+holding the stiff rope. The fact that one team is moving does not negate the fact that balance between the two teams
+
+is still a matter of force against force. To illustrate this point more vividly, we may ask the question: if the elastic
+
+rope is replaced by one that is even more elastic than before, will it advantage one team of contestants over the other?
+
+The answer to this question is no, as the two teams will still be equally matched if they were equally matched before.
+
+The only difference now is that the team holding the elastic rope will have to stretch the rope further than before to
+
+apply the same force as before. In a true motion-balance system, a greater motion imparted by one portion of the
+
+mechanism must be matched by a greater motion in the other portion of the mechanism.
+
+=== SOURCE_PDF_PAGE 2180 ===
+27.10. VALVE POSITIONERS                                                                    2153
+
+
+
+   The following photograph shows a PMV model 1500 force-balance positioner used to position a
+
+rotary valve actuator, with the cover on (left) and removed (right):
+
+
+
+
+
+
+
+
+
+    The 3-15 PSI pneumatic control signal enters into the bellows, pushing downward on the
+
+horizontal force beam (colored black). A pneumatic pilot valve assembly at the left-hand side
+
+of the force beam detects any motion, increasing air pressure to the valve actuating diaphragm if
+
+any downward motion is detected and releasing air pressure from the actuator if any upward motion
+
+is detected:
+
+=== SOURCE_PDF_PAGE 2181 ===
+2154                                                           CHAPTER 27. CONTROL VALVES
+
+
+
+    As compressed air is admitted to the valve actuator by this pilot valve assembly, the rotary valve
+
+will begin to rotate in the open direction. The shaft’s rotary motion is converted into a linear motion
+
+inside the positioner by means of a cam: a disk with an irregular radius designed to produce linear
+
+displacement from angular displacement:
+
+
+
+
+
+
+
+
+
+    A roller-tipped follower at the end of a gold-colored beam rides along the cam’s circumference.
+
+Cam motion is translated into linear force by the compression of a coil spring directly against the
+
+force of the pneumatic bellows on the force beam. When the cam moves far enough to compress the
+
+spring enough to balance the additional force generated by the bellows, the force beam return to its
+
+equilibrium position (very nearly where it began) and the valve will stop moving.
+
+    If you closely examine this last photograph, you will see the positioner’s zero screw adjustment:
+
+the threaded rod extending below the gold-colored beam. This screw adjustment biases the amount
+
+of spring compression, making the positioner mechanism “think” the cam is in a different position.
+
+For example, turning this threaded rod clockwise (as viewed from the slotted end where a screwdriver
+
+would engage) further compresses the spring, pushing up with greater force on the dark-colored bar,
+
+achieving the same effect as if the cam had rotated counter-clockwise slightly. This makes the
+
+positioner take action to rotate the cam clockwise to compensate, closer toward the 0% valve stem
+
+position.
+
+    Even though the cam and follower in this positioner mechanism actually do move with valve stem
+
+motion, it is still considered a force-balance mechanism because the beam connected to the pilot valve
+
+does not move appreciably. The pilot valve always comes to rest at its equilibrium position through
+
+a balancing of forces on the beam.
+
+=== SOURCE_PDF_PAGE 2182 ===
+27.10. VALVE POSITIONERS                                                                     2155
+
+
+
+27.10.2     Motion-balance pneumatic positioners
+
+Motion-balance pneumatic valve positioner designs also exist, whereby the motion of the valve stem
+
+counteracts motion (not force) from another element. The following cutaway illustration shows how
+
+a simple motion-balance positioner would work:
+
+
+
+
+
+                                                                 (vent)
+
+
+
+
+
+
+
+
+
+            Control (3-15 PSI)
+
+             signal                            Pivot
+
+
+
+
+
+        Bellows
+
+                                                       Link               open
+
+               Link       Beam
+
+                                    Nozzle
+
+              Pivot                                    Pivot
+
+                                      Input
+
+                      Restriction
+
+
+
+                                          relay
+
+            air supply           Supply Amplifying
+
+           compressed
+
+            100 PSI
+
+                                              Output
+
+=== SOURCE_PDF_PAGE 2183 ===
+2156                                                        CHAPTER 27. CONTROL VALVES
+
+
+
+    In this mechanism, an increasing signal pressure causes the beam to advance toward the nozzle,
+
+generating increased nozzle backpressure which then causes the pneumatic amplifying relay to send
+
+more air pressure to the valve actuator. As the valve stem lifts up, the upward motion imparted
+
+to the right-hand end of the beam counters the beam’s previous advance toward the nozzle. When
+
+equilibrium is reached, the beam will be in an angled position with the bellows’ motion balanced by
+
+valve stem motion.
+
+    The following photograph shows a close view of a Fisher model 3582 pneumatic motion-balance
+
+positioner’s mechanism:
+
+=== SOURCE_PDF_PAGE 2184 ===
+27.10. VALVE POSITIONERS                                                                            2157
+
+
+
+    At the heart of this mechanism is a D-shaped metal ring translating bellows motion and valve
+
+stem motion into flapper (baffle) motion. As the bellows (located underneath the upper-right corner
+
+of the D-ring) expands with increasing pneumatic signal pressure, it rocks the beam along its vertical
+
+axis. With the positioner set for direct-acting operation, this rocking motion drives the flapper closer
+
+to the nozzle, increasing backpressure and sending more compressed air to the valve actuator:
+
+
+
+
+
+
+
+
+
+    As the valve stem moves, a feedback lever rotates a cam underneath the bottom-most portion
+
+of the D-ring. A roller-tipped “follower” riding on that cam translates the valve stem’s motion to
+
+another rocking motion on the beam, this time along the horizontal axis. Depending on how the
+
+cam has been fixed to the feedback shaft, this motion may rock the flapper farther away from the
+
+nozzle or closer toward the nozzle. This selection of cam orientation must match the action of the
+
+actuator: either direct (air to extend the stem) or reverse (air to retract the stem).
+
+    The D-ring mechanism is rather ingenious, as it allows convenient adjustment of span by angling
+
+the flapper (baffle) assembly at different points along the ring’s circumference. If the flapper assembly
+
+is set close to horizontal, it will be maximally sensitive to bellows motion and minimally sensitive
+
+to valve stem motion, forcing the valve to move farther to balance small motions of the bellows
+
+(long stroke length). Conversely, if the flapper assembly is set close to vertical, it will be maximally
+
+sensitive to valve stem motion and minimally sensitive to bellows motion, resulting in little valve
+
+stroke (i.e. the bellows needs to expand greatly in order to balance a small amount of stem motion).
+
+=== SOURCE_PDF_PAGE 2185 ===
+2158                                                                           CHAPTER 27. CONTROL VALVES
+
+
+
+27.10.3     Electronic positioners
+
+Recall that the purpose of a valve positioner is to ensure the mechanical valve’s position matches the
+
+command signal at all times. Thus, a valve positioner is actually a closed-loop control system in its
+
+own right: applying as much or as little pressure to the actuator in order to achieve the commanded
+
+valve stem position at all times. Mechanical valve positioners use levers, cams, and other physical
+
+components to achieve this closed-loop control.
+
+    Electronic valve positioners, such as the Fisher model DVC6000, use an electronic sensor to
+
+detect valve stem position, a microprocessor to compare that sensed stem position against the
+
+control signal by mathematical subtraction (error = position − signal), then a pneumatic signal
+
+converter and relay(s) to send air pressure to the valve actuator. A simplified diagram of a generic
+
+electronic valve positioner is shown here:
+
+
+
+
+
+                                      Air supply                   Pressure
+
+                                                                    sensor
+
+
+
+               Control valve                                                  Electronic positioner
+
+                                                                                         Pressure controller
+
+
+
+                                                                                drive signal                   pressure
+
+                                          Relay
+
+                                                                    I/P                        PID              error
+
+                                                                                               control
+
+
+
+
+
+
+
+                                                                              actuator pressure
+
+                                                                                                               Σ
+
+                                                        Pressure
+
+                                                         sensor
+
+                             Travel
+
+                             sensor
+
+
+
+                                                                                         Travel controller
+
+
+
+                                        stem position                   position error
+
+                                                               Σ                                  PI
+
+                                                                                               control
+
+
+
+
+
+
+
+
+
+                                                    Command signal
+
+
+
+   As you can see from this diagram, there is a lot going on inside an electronic positioner. We have
+
+not just one, but two control algorithms working together to maintain proper valve position: one
+
+monitoring and controlling pressure applied to the actuator (compensating for changes in air supply
+
+pressure that might otherwise affect the valve’s position) and the other monitoring and controlling
+
+stem position itself, sending a cascaded control signal to the pressure control components.
+
+   The command signal (sent from the process loop controller, PLC, or other control system) tells
+
+the positioner where the valve stem should be positioned. The first controller inside the positioner
+
+(PI) calculates how much air pressure at the actuator should be needed to achieve the requested
+
+stem position. The next controller (PID) drives the I/P (current-to-pressure) converter as much as
+
+necessary to achieve that pressure. If anything causes the valve stem to not be at the commanded
+
+position, the two controllers inside the positioner work together to force the valve to its proper
+
+position.

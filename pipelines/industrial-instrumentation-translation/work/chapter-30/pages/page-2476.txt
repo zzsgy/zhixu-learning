@@ -1,0 +1,53 @@
+30.1. PROCESS CHARACTERISTICS                                                                     2449
+
+function’s phase shift grows linearly with frequency (to −180o and beyond!) while its attenuation
+remains unchanged. Clearly, dead time better fulfills the dual criteria of sufficient phase shift and
+sufficient loop gain needed for feedback oscillation than lag time, which is why dead time invites
+oscillation in a control loop more than lag time.
+    Pure dead-time processes are rare. Usually, an industrial process will exhibit at least some degree
+of lag time in addition to dead time. As strange as it may sound, this is a fortunate for the purpose
+of feedback control. The presence of lag(s) in a process guarantees a degradation of loop gain with
+frequency increase, which may help avoid oscillation. The greater the ratio between dead time and
+lag time in a loop, the more unstable it tends to be.
+
+    The appearance of dead time may be created in a process by the cascaded effect of multiple lags.
+As mentioned in an earlier subsection, multiple lags create a process response to step-changes that
+is “S”-shaped, responding gradually at first instead of immediately following the step-change. Given
+enough lags acting in series, the beginning of this “S” curve may be so flat that it appears “dead:”
+
+
+
+                                                    se                                  se
+                                                  on               se                 on
+                                               sp                on                sp
+                                             re                                  re
+                                          er                  sp
+                                        rd                  re                er
+                                    t-o                  er                 rd
+                                   rs                  rd               r-o
+                                 Fi                 -o                 he
+                                                  nd               ig
+                                               co                  H
+                                             Se
+
+
+
+
+                                    Step-change stimulus
+
+
+                                                                   Time
+
+    While dead time may be impossible to eliminate in some processes, it should be minimized
+wherever possible due to its detrimental impact on feedback control. Once an open-loop (manual-
+mode step-change) test on a process confirms the existence of dead time, the source of dead time
+should be identified and eliminated if at all possible.
+    One technique applied to the control of dead-time-dominant processes is a special variation of the
+PID algorithm called sample-and-hold. In this variation of PID, the controller effectively alternates
+between “automatic” and “manual” modes according to a pre-programmed cycle. For a short period
+of time, it switches to “automatic” mode in order to “sample” the error (PV − SP) and calculate a
+new output value, but then switches right back into “manual” mode (“hold”) so as to give time for the
+effects of those corrections to propagate through the process dead time before taking another sample
+and calculating another output value. This sample-and-hold cycle of course slows the controller’s
+response to changes such as setpoint adjustments and load variations, but it does allow for more
+aggressive PID tuning constants than would otherwise work in a continuously sampling controller

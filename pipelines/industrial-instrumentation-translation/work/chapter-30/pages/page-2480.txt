@@ -1,0 +1,38 @@
+30.1. PROCESS CHARACTERISTICS                                                                     2453
+
+error. For an integrating process with proportional action in the controller, the process variable will
+ceaselessly ramp up and down as the valve first sticks too far open, then too far closed to equalize
+process in-flow and out-flow which is necessary to stabilize the process variable. In either case, this
+particular form of instability is called a slip-stick cycle.
+    The following process trend shows a slip-stick cycle in a self-regulating process, controlled by an
+integral-only controller:
+
+               100
+                95
+                90
+                85
+                80
+                75
+                70
+                65
+                             PV
+                60
+                     SP
+                55
+           %    50
+                45
+                40
+                35    Output
+                30
+                25
+                20
+               15
+               10
+                5
+                0
+
+                                                Time
+   Note how the output ceaselessly ramps in a futile attempt to drive the process variable to setpoint.
+Once sufficient pressure change accumulates in the valve actuator to overcome static stem friction,
+the valve “slips to and sticks at” a new stem position where the PV is unequal to setpoint, and the
+controller’s integral action begins to ramp the output in the other direction.

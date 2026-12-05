@@ -1,0 +1,48 @@
+29.11. PNEUMATIC PID CONTROLLERS                                                                             2323
+
+29.11.1      Proportional control action
+Many pneumatic PID controllers use the force-balance principle. One or more input signals (in the
+form of pneumatic pressures) exert a force on a beam by acting through diaphragms, bellows, and/or
+bourdon tubes, which is then counter-acted by the force exerted on the same beam by an output
+air pressure acting through a diaphragm, bellows, or bourdon tube. The self-balancing mechanical
+system “tries” to keep the beam motionless through an exact balancing of forces, the beam’s position
+precisely detected by a nozzle/baffle mechanism:
+
+
+                                                                                        Setpoint signal
+                                                                                         (3-15 PSI)
+                                        Pneumatic proportional
+                                             controller
+                                                  These short diagonal lines
+                                                  represent a fixed anchor point
+
+
+                             Baffle
+
+                Nozzle
+                                                                              Lever
+
+                                                                              Fulcrum
+
+                                                                    Spring
+                                                                (pulls down on lever)
+          Output
+     (to control valve)
+                                        Orifice
+                                                                                   Process variable signal
+                                                                                        (3-15 PSI)
+
+                          Air supply
+
+    The action of this particular controller is direct, since an increase in process variable signal
+(pressure) results in an increase in output signal (pressure). Increasing process variable (PV) pressure
+attempts to push the right-hand end of the beam up, causing the baffle to approach the nozzle. This
+blockage of the nozzle causes the nozzle’s pneumatic backpressure to increase, thus increasing the
+amount of force applied by the output feedback bellows on the left-hand end of the beam and
+returning the flapper (very nearly) to its original position. If we wished to reverse the controller’s
+action, all we would need to do is swap the pneumatic signal connections between the input bellows,
+so that the PV pressure was applied to the upper bellows and the SP pressure to the lower bellows.
+    Any factor influencing the ratio of input pressure(s) to output pressure may be exploited as a
+gain (proportional band) adjustment in this mechanism. Changing bellows area (either both the
+PV and SP bellows equally, or the output bellows by itself) would influence this ratio, as would a
+change in output bellows position (such that it pressed against the beam at some difference distance

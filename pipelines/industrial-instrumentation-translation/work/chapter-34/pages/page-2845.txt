@@ -1,0 +1,51 @@
+2818                   CHAPTER 34. PROBLEM-SOLVING AND DIAGNOSTIC STRATEGIES
+
+   A better strategy would be to assemble and test the system in stages. Consider this sequence of
+steps as a more practical alternative:
+
+  1. Install the I/P transducer, connecting air tubes to supply and valve diaphragm.
+
+  2. Test the I/P and control valve operation using a loop calibrator in “source” mode to drive a
+     4-20 mA signal to the I/P.
+
+  3. Install and wire power to the loop controller, ensuring it powers up properly.
+
+  4. Connect cabling between the I/P and the loop controller’s output.
+
+  5. Test the controller’s ability in manual mode to “stroke” the control valve throughout its entire
+     range.
+
+  6. Connect wires between the loop controller’s input and the 250 ohm resistor on the terminal
+     block.
+
+  7. Test the controller’s ability to properly read an input signal by using a loop calibrator to drive
+     4-20 mA through the 250 ohm resistor.
+
+  8. Install the pressure transmitter, connecting impulse line between it and the process line.
+
+  9. Power the transmitter with a portable DC power supply (or loop calibrator set to the appropriate
+     mode) and check its calibration by applying known pressures to the input tube.
+
+ 10. Connect wires between the permanent DC power supply, the transmitter, and the controller’s
+     input.
+
+ 11. Apply pressure to the transmitter input and check to see that it reads properly on the controller’s
+     digital display.
+
+ 12. Test the controller’s ability to monitor and control process pressure in manual mode.
+
+ 13. Perform manual-mode (open-loop) tests to verify process characteristics and obtain data
+     needed for loop tuning (e.g. lag time, dead time, etc.).
+
+ 14. Enter preliminary PID tuning parameter values.
+
+ 15. Test the controller’s ability to monitor and control process pressure in automatic mode.
+
+ 16. Modify PID tuning parameter values and re-test in automatic mode until robust control is
+     obtained.
+
+   Note how the pressure control instrumentation is constructed and then immediately tested as
+a series of sub-systems, rather than assembling the entire thing and testing only at the very end.
+Although the built-test-build sequence shown here may appear to be more time-intensive at first
+blush, it will actually save a lot of time and confusion over the build-everything-then-test-last method
+favored by novices.

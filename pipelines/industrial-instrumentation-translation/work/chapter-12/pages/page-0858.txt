@@ -1,0 +1,55 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                                               831
+
+    For example, if we wished to add a retentive timer to our conveyor control system to record total
+run time for the conveyor motor, we could do so using an “enabled” IEC 61131-3 timer instruction
+like this:
+
+
+                    OUT_contactor                                                       timer_enabled
+
+                                                                 EN         ENO
+
+                    OUT_contactor
+                                                                      TON
+                                                                 IN             Q
+
+
+
+                                                                 PT            ET     run_time
+
+
+
+
+    When the motor’s contactor bit (OUT contactor) is active, the timer is enabled and allowed to
+time. However, when that bit de-activates (becomes “false”), the timer instruction as a whole is
+disabled, causing it to “freeze” and retain its current time (CT) value25 . This allows the motor to
+be started and stopped, with the timer maintaining a tally of total motor run time.
+    If we wished to give the operator the ability to manually reset the total run time value to zero,
+we could hard-wire an additional switch to the PLC’s discrete input card and add “reset” contacts
+to the program like this:
+
+
+                    OUT_contactor                                                       timer_enabled
+
+                                                                 EN         ENO
+
+                  IN_switch_Reset
+                                                                      TON
+                                                                 IN             Q
+
+                    OUT_contactor     IN_switch_Reset
+
+                                                                 PT            ET     run_time
+
+
+
+
+    Whenever the “Reset” switch is pressed, the timer is enabled (EN) but the timing input (IN) is
+disabled, forcing the timer to (non-retentively) reset its current time (CT) value to zero.
+
+  25 The “enable out” (ENO) signal on the timer instruction serves to indicate the instruction’s status: it activates
+
+when the enable input (EN) activates and de-activates when either the enable input de-activates or the instruction
+generates an error condition (as determined by the PLC manufacturer’s internal programming). The ENO output
+signal serves no useful purpose in this particular program, but it is available if there were any need for other rungs of
+the program to be “aware” of the run-time timer’s status.

@@ -1,0 +1,30 @@
+12.4. LADDER DIAGRAM (LD) PROGRAMMING                                                          849
+
+    Event-based transitions may be implemented in Allen-Bradley PLCs using a complementary
+sequencing instruction called SQC (Sequencer Compare). The SQC instruction is set up very similar
+to the SQO instruction, with an indexed file reference address to read from, a reserved memory
+structure for internal use, a set length, and a position value. The purpose of the SQC instruction
+is to read a data register and compare it against another data register, setting a “found” (FD) bit
+if the two match. Thus, the SQC instruction is ideally suited for detecting when certain conditions
+have been met, and thus may be used to enable an SQO instruction to proceed to the next step in
+its sequence.
+    The following program example shows an Allen-Bradley MicroLogix 1100 PLC programmed with
+both an SQO and an SQC instruction:
+
+
+
+
+    The three-position SQO (Sequencer Output) instruction reads data from B3:1, B3:2, and B3:3,
+writing the four least-significant of those bits to output register O:0.0. The three-position SQC
+(Sequencer Compare) instruction reads data from B3:6, B3:7, and B3:8, comparing the four least-
+significant of those bits against input bits in register I:0.0. When the four input bit conditions
+match the selected bits in the B3 file, the SQC instruction’s FD bit is set, causing both the SQO
+instruction and the SQC instruction to advance to the next step.
+
+    Lastly, Allen-Bradley PLCs offer a third sequencing instruction called Sequencer Load (SQL),
+which performs the opposite function as the Sequencer Output (SQO). An SQL instruction takes
+data from a designated source and writes it into an indexed register according to a position count
+value, rather than reading data from an indexed register and sending it to a designated destination
+as does the SQO instruction. SQL instructions are useful for reading data from a live process and
+storing it in different registers within the PLC’s memory at different times, such as when a PLC is
+used for datalogging (recording process data).

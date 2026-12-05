@@ -1,0 +1,654 @@
+{
+  "formulas": [
+    {
+      "value": "\\(h_{t}\\)",
+      "context": "lly factor computation along the symbol positions of the input and output sequences. Aligning the positions to steps in computation time, they generate a sequence of hidden states \\(h_{t}\\), as a function of the previous hidden state \\(h_{t-1}\\) and the input for position \\(t\\). This inherently sequential nature precludes parallelization within training examples, whi"
+    },
+    {
+      "value": "\\(h_{t-1}\\)",
+      "context": "he input and output sequences. Aligning the positions to steps in computation time, they generate a sequence of hidden states \\(h_{t}\\), as a function of the previous hidden state \\(h_{t-1}\\) and the input for position \\(t\\). This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memor"
+    },
+    {
+      "value": "\\(t\\)",
+      "context": " the positions to steps in computation time, they generate a sequence of hidden states \\(h_{t}\\), as a function of the previous hidden state \\(h_{t-1}\\) and the input for position \\(t\\). This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching acro"
+    },
+    {
+      "value": "\\((x_{1},...,x_{n})\\)",
+      "context": "a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib35\">35</a>]. Here, the encoder maps an input sequence of symbol representations \\((x_{1},...,x_{n})\\) to a sequence of continuous representations \\(\\mathbf{z}=(z_{1},...,z_{n})\\). Given \\(\\mathbf{z}\\), the decoder then generates an output sequence \\((y_{1},...,y_{m})\\) of symbols "
+    },
+    {
+      "value": "\\(\\mathbf{z}=(z_{1},...,z_{n})\\)",
+      "context": "/arxiv.org/html/1706.03762#bib.bib35\">35</a>]. Here, the encoder maps an input sequence of symbol representations \\((x_{1},...,x_{n})\\) to a sequence of continuous representations \\(\\mathbf{z}=(z_{1},...,z_{n})\\). Given \\(\\mathbf{z}\\), the decoder then generates an output sequence \\((y_{1},...,y_{m})\\) of symbols one element at a time. At each step the model is auto-regressive [<a rel=\"noo"
+    },
+    {
+      "value": "\\(\\mathbf{z}\\)",
+      "context": "</a>]. Here, the encoder maps an input sequence of symbol representations \\((x_{1},...,x_{n})\\) to a sequence of continuous representations \\(\\mathbf{z}=(z_{1},...,z_{n})\\). Given \\(\\mathbf{z}\\), the decoder then generates an output sequence \\((y_{1},...,y_{m})\\) of symbols one element at a time. At each step the model is auto-regressive [<a rel=\"noopener noreferrer nofol"
+    },
+    {
+      "value": "\\((y_{1},...,y_{m})\\)",
+      "context": "esentations \\((x_{1},...,x_{n})\\) to a sequence of continuous representations \\(\\mathbf{z}=(z_{1},...,z_{n})\\). Given \\(\\mathbf{z}\\), the decoder then generates an output sequence \\((y_{1},...,y_{m})\\) of symbols one element at a time. At each step the model is auto-regressive [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib1"
+    },
+    {
+      "value": "\\(N=6\\)",
+      "context": "=\"https://arxiv.org/html/1706.03762#S3.F1\">1</a>, respectively.</p>\n<section>\n<h3>3.1 Encoder and Decoder Stacks</h3>\n\n<section>\nEncoder:\n\n<p>The encoder is composed of a stack of \\(N=6\\) identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network"
+    },
+    {
+      "value": "\\(\\mathrm{LayerNorm}(x+\\mathrm{Sublayer}(x))\\)",
+      "context": "ed by layer normalization [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib1\">1</a>]. That is, the output of each sub-layer is \\(\\mathrm{LayerNorm}(x+\\mathrm{Sublayer}(x))\\), where \\(\\mathrm{Sublayer}(x)\\) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embeddin"
+    },
+    {
+      "value": "\\(\\mathrm{Sublayer}(x)\\)",
+      "context": " nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib1\">1</a>]. That is, the output of each sub-layer is \\(\\mathrm{LayerNorm}(x+\\mathrm{Sublayer}(x))\\), where \\(\\mathrm{Sublayer}(x)\\) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dim"
+    },
+    {
+      "value": "\\(d_{\\text{model}}=512\\)",
+      "context": " function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension \\(d_{\\text{model}}=512\\).</p>\n</section>\n<section>\nDecoder:\n\n<p>The decoder is also composed of a stack of \\(N=6\\) identical layers. In addition to the two sub-layers in each encoder layer, the decoder in"
+    },
+    {
+      "value": "\\(N=6\\)",
+      "context": "the model, as well as the embedding layers, produce outputs of dimension \\(d_{\\text{model}}=512\\).</p>\n</section>\n<section>\nDecoder:\n\n<p>The decoder is also composed of a stack of \\(N=6\\) identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encode"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position \\(i\\) can depend only on the known outputs at positions less than \\(i\\).</p>\n</section>\n</section>\n<section>\n<h3>3.2 Attention</h3>\n\n<p>An attention function can be described as mapping"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "mbined with fact that the output embeddings are offset by one position, ensures that the predictions for position \\(i\\) can depend only on the known outputs at positions less than \\(i\\).</p>\n</section>\n</section>\n<section>\n<h3>3.2 Attention</h3>\n\n<p>An attention function can be described as mapping a query and a set of key-value pairs to an output, where the quer"
+    },
+    {
+      "value": "\\(d_{k}\\)",
+      "context": "tion\" (Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S3.F2\">2</a>). The input consists of queries and keys of dimension \\(d_{k}\\), and values of dimension \\(d_{v}\\). We compute the dot products of the query with all keys, divide each by \\(\\sqrt{d_{k}}\\), and apply a softmax function to obtain the weights on "
+    },
+    {
+      "value": "\\(d_{v}\\)",
+      "context": " noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S3.F2\">2</a>). The input consists of queries and keys of dimension \\(d_{k}\\), and values of dimension \\(d_{v}\\). We compute the dot products of the query with all keys, divide each by \\(\\sqrt{d_{k}}\\), and apply a softmax function to obtain the weights on the values.</p>\n<p>In practice, we "
+    },
+    {
+      "value": "\\(\\sqrt{d_{k}}\\)",
+      "context": "2\">2</a>). The input consists of queries and keys of dimension \\(d_{k}\\), and values of dimension \\(d_{v}\\). We compute the dot products of the query with all keys, divide each by \\(\\sqrt{d_{k}}\\), and apply a softmax function to obtain the weights on the values.</p>\n<p>In practice, we compute the attention function on a set of queries simultaneously, packed together into a"
+    },
+    {
+      "value": "\\(Q\\)",
+      "context": "ply a softmax function to obtain the weights on the values.</p>\n<p>In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix \\(Q\\). The keys and values are also packed together into matrices \\(K\\) and \\(V\\). We compute the matrix of outputs as:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathrm{Attention}(Q,K,"
+    },
+    {
+      "value": "\\(K\\)",
+      "context": ">In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix \\(Q\\). The keys and values are also packed together into matrices \\(K\\) and \\(V\\). We compute the matrix of outputs as:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}(\\frac{QK^{T}}{\\sqrt{d_{k}}})V\\]</td>\n<td></td>"
+    },
+    {
+      "value": "\\(V\\)",
+      "context": "ce, we compute the attention function on a set of queries simultaneously, packed together into a matrix \\(Q\\). The keys and values are also packed together into matrices \\(K\\) and \\(V\\). We compute the matrix of outputs as:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}(\\frac{QK^{T}}{\\sqrt{d_{k}}})V\\]</td>\n<td></td>\n<td rowsp"
+    },
+    {
+      "value": "\\[\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}(\\frac{QK^{T}}{\\sqrt{d_{k}}})V\\]",
+      "context": "ether into a matrix \\(Q\\). The keys and values are also packed together into matrices \\(K\\) and \\(V\\). We compute the matrix of outputs as:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}(\\frac{QK^{T}}{\\sqrt{d_{k}}})V\\]</td>\n<td></td>\n<td rowspan=\"1\">(1)</td></tr></tbody>\n</table>\n\n<p>The two most commonly used attention functions are additive attention [<a rel=\"noopener noreferrer nofollow\" targ"
+    },
+    {
+      "value": "\\(\\frac{1}{\\sqrt{d_{k}}}\\)",
+      "context": "tps://arxiv.org/html/1706.03762#bib.bib2\">2</a>], and dot-product (multiplicative) attention. Dot-product attention is identical to our algorithm, except for the scaling factor of \\(\\frac{1}{\\sqrt{d_{k}}}\\). Additive attention computes the compatibility function using a feed-forward network with a single hidden layer. While the two are similar in theoretical complexity, dot-product a"
+    },
+    {
+      "value": "\\(d_{k}\\)",
+      "context": "duct attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.</p>\n<p>While for small values of \\(d_{k}\\) the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of \\(d_{k}\\) [<a rel=\"noopener noreferrer nofollow\" ta"
+    },
+    {
+      "value": "\\(d_{k}\\)",
+      "context": "on code.</p>\n<p>While for small values of \\(d_{k}\\) the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of \\(d_{k}\\) [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib3\">3</a>]. We suspect that for large values of \\(d_{k}\\), the dot products gr"
+    },
+    {
+      "value": "\\(d_{k}\\)",
+      "context": "for larger values of \\(d_{k}\\) [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib3\">3</a>]. We suspect that for large values of \\(d_{k}\\), the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients <sup>1</sup><sup>1</sup>\n                1\n            "
+    },
+    {
+      "value": "\\(q\\)",
+      "context": ">1</sup><sup>1</sup>\n                1\n                \n                \n                \n              To illustrate why the dot products get large, assume that the components of \\(q\\) and \\(k\\) are independent random variables with mean \\(0\\) and variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "up>1</sup>\n                1\n                \n                \n                \n              To illustrate why the dot products get large, assume that the components of \\(q\\) and \\(k\\) are independent random variables with mean \\(0\\) and variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{k}\\).. To "
+    },
+    {
+      "value": "\\(0\\)",
+      "context": "             \n                \n              To illustrate why the dot products get large, assume that the components of \\(q\\) and \\(k\\) are independent random variables with mean \\(0\\) and variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{k}\\).. To counteract this effect, we scale the dot products"
+    },
+    {
+      "value": "\\(1\\)",
+      "context": "           \n              To illustrate why the dot products get large, assume that the components of \\(q\\) and \\(k\\) are independent random variables with mean \\(0\\) and variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{k}\\).. To counteract this effect, we scale the dot products by \\(\\frac{1}{\\sqr"
+    },
+    {
+      "value": "\\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\)",
+      "context": "lustrate why the dot products get large, assume that the components of \\(q\\) and \\(k\\) are independent random variables with mean \\(0\\) and variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{k}\\).. To counteract this effect, we scale the dot products by \\(\\frac{1}{\\sqrt{d_{k}}}\\).</p>\n</section>\n<section>\n<h4>3.2.2 Multi-Head Attentio"
+    },
+    {
+      "value": "\\(0\\)",
+      "context": " the components of \\(q\\) and \\(k\\) are independent random variables with mean \\(0\\) and variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{k}\\).. To counteract this effect, we scale the dot products by \\(\\frac{1}{\\sqrt{d_{k}}}\\).</p>\n</section>\n<section>\n<h4>3.2.2 Multi-Head Attention</h4>\n\n<figure>"
+    },
+    {
+      "value": "\\(d_{k}\\)",
+      "context": "\\(q\\) and \\(k\\) are independent random variables with mean \\(0\\) and variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{k}\\).. To counteract this effect, we scale the dot products by \\(\\frac{1}{\\sqrt{d_{k}}}\\).</p>\n</section>\n<section>\n<h4>3.2.2 Multi-Head Attention</h4>\n\n<figure>\n\n\n<p>Scaled Dot-Produc"
+    },
+    {
+      "value": "\\(\\frac{1}{\\sqrt{d_{k}}}\\)",
+      "context": " variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{k}\\).. To counteract this effect, we scale the dot products by \\(\\frac{1}{\\sqrt{d_{k}}}\\).</p>\n</section>\n<section>\n<h4>3.2.2 Multi-Head Attention</h4>\n\n<figure>\n\n\n<p>Scaled Dot-Product Attention</p><p><img referrerpolicy=\"no-referrer\" loading=\"lazy\" alt=\"Refer to capt"
+    },
+    {
+      "value": "\\(d_{\\text{model}}\\)",
+      "context": " Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.</figcaption>\n</figure>\n<p>Instead of performing a single attention function with \\(d_{\\text{model}}\\)-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values \\(h\\) times with different, learned linear projections to \\(d_{k}\\), "
+    },
+    {
+      "value": "\\(h\\)",
+      "context": "d of performing a single attention function with \\(d_{\\text{model}}\\)-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values \\(h\\) times with different, learned linear projections to \\(d_{k}\\), \\(d_{k}\\) and \\(d_{v}\\) dimensions, respectively.\nOn each of these projected versions of queries, keys and values we"
+    },
+    {
+      "value": "\\(d_{k}\\)",
+      "context": "t{model}}\\)-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values \\(h\\) times with different, learned linear projections to \\(d_{k}\\), \\(d_{k}\\) and \\(d_{v}\\) dimensions, respectively.\nOn each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding \\(d"
+    },
+    {
+      "value": "\\(d_{k}\\)",
+      "context": "-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values \\(h\\) times with different, learned linear projections to \\(d_{k}\\), \\(d_{k}\\) and \\(d_{v}\\) dimensions, respectively.\nOn each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding \\(d_{v}\\)-dime"
+    },
+    {
+      "value": "\\(d_{v}\\)",
+      "context": "eys, values and queries, we found it beneficial to linearly project the queries, keys and values \\(h\\) times with different, learned linear projections to \\(d_{k}\\), \\(d_{k}\\) and \\(d_{v}\\) dimensions, respectively.\nOn each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding \\(d_{v}\\)-dimensional output"
+    },
+    {
+      "value": "\\(d_{v}\\)",
+      "context": "}\\), \\(d_{k}\\) and \\(d_{v}\\) dimensions, respectively.\nOn each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding \\(d_{v}\\)-dimensional output values. These are concatenated and once again projected, resulting in the final values, as depicted in Figure&#160;<a rel=\"noopener noreferrer nofollow\" target="
+    },
+    {
+      "value": "\\(\\displaystyle\\mathrm{MultiHead}(Q,K,V)\\)",
+      "context": "ttend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\mathrm{MultiHead}(Q,K,V)\\)</td>\n<td>\\(\\displaystyle=\\mathrm{Concat}(\\mathrm{head_{1}},...,\\mathrm{head_{h}})W^{O}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\text{where}~\\mathrm{"
+    },
+    {
+      "value": "\\(\\displaystyle=\\mathrm{Concat}(\\mathrm{head_{1}},...,\\mathrm{head_{h}})W^{O}\\)",
+      "context": "ubspaces at different positions. With a single attention head, averaging inhibits this.</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\mathrm{MultiHead}(Q,K,V)\\)</td>\n<td>\\(\\displaystyle=\\mathrm{Concat}(\\mathrm{head_{1}},...,\\mathrm{head_{h}})W^{O}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\text{where}~\\mathrm{head_{i}}\\)</td>\n<td>\\(\\displaystyle=\\mathrm{Attention}(QW^{Q}_{i},KW^{K}_{i},VW^{V}_{i})"
+    },
+    {
+      "value": "\\(\\displaystyle\\text{where}~\\mathrm{head_{i}}\\)",
+      "context": "playstyle\\mathrm{MultiHead}(Q,K,V)\\)</td>\n<td>\\(\\displaystyle=\\mathrm{Concat}(\\mathrm{head_{1}},...,\\mathrm{head_{h}})W^{O}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\text{where}~\\mathrm{head_{i}}\\)</td>\n<td>\\(\\displaystyle=\\mathrm{Attention}(QW^{Q}_{i},KW^{K}_{i},VW^{V}_{i})\\)</td>\n<td></td></tr></tbody>\n</table>\n\n<p>Where the projections are parameter matrices \\(W^{Q}_{i}\\i"
+    },
+    {
+      "value": "\\(\\displaystyle=\\mathrm{Attention}(QW^{Q}_{i},KW^{K}_{i},VW^{V}_{i})\\)",
+      "context": "tyle=\\mathrm{Concat}(\\mathrm{head_{1}},...,\\mathrm{head_{h}})W^{O}\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle\\text{where}~\\mathrm{head_{i}}\\)</td>\n<td>\\(\\displaystyle=\\mathrm{Attention}(QW^{Q}_{i},KW^{K}_{i},VW^{V}_{i})\\)</td>\n<td></td></tr></tbody>\n</table>\n\n<p>Where the projections are parameter matrices \\(W^{Q}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\), \\(W^{K}_{i}\\in\\mathbb{R}^{d_{\\text"
+    },
+    {
+      "value": "\\(W^{Q}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\)",
+      "context": "m{head_{i}}\\)</td>\n<td>\\(\\displaystyle=\\mathrm{Attention}(QW^{Q}_{i},KW^{K}_{i},VW^{V}_{i})\\)</td>\n<td></td></tr></tbody>\n</table>\n\n<p>Where the projections are parameter matrices \\(W^{Q}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\), \\(W^{K}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\), \\(W^{V}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{v}}\\) and \\(W^{O}\\in\\mathbb{R}^{hd_{v}\\times d_{\\text{model}}}\\).</"
+    },
+    {
+      "value": "\\(W^{K}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\)",
+      "context": "W^{Q}_{i},KW^{K}_{i},VW^{V}_{i})\\)</td>\n<td></td></tr></tbody>\n</table>\n\n<p>Where the projections are parameter matrices \\(W^{Q}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\), \\(W^{K}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\), \\(W^{V}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{v}}\\) and \\(W^{O}\\in\\mathbb{R}^{hd_{v}\\times d_{\\text{model}}}\\).</p>\n<p>In this work we employ \\(h=8\\) parallel attention lay"
+    },
+    {
+      "value": "\\(W^{V}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{v}}\\)",
+      "context": "dy>\n</table>\n\n<p>Where the projections are parameter matrices \\(W^{Q}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\), \\(W^{K}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\), \\(W^{V}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{v}}\\) and \\(W^{O}\\in\\mathbb{R}^{hd_{v}\\times d_{\\text{model}}}\\).</p>\n<p>In this work we employ \\(h=8\\) parallel attention layers, or heads. For each of these we use \\(d_{k}=d_{v}=d_{\\t"
+    },
+    {
+      "value": "\\(W^{O}\\in\\mathbb{R}^{hd_{v}\\times d_{\\text{model}}}\\)",
+      "context": "\\(W^{Q}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\), \\(W^{K}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{k}}\\), \\(W^{V}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{v}}\\) and \\(W^{O}\\in\\mathbb{R}^{hd_{v}\\times d_{\\text{model}}}\\).</p>\n<p>In this work we employ \\(h=8\\) parallel attention layers, or heads. For each of these we use \\(d_{k}=d_{v}=d_{\\text{model}}/h=64\\).\nDue to the reduced dimension of each he"
+    },
+    {
+      "value": "\\(h=8\\)",
+      "context": "_{\\text{model}}\\times d_{k}}\\), \\(W^{V}_{i}\\in\\mathbb{R}^{d_{\\text{model}}\\times d_{v}}\\) and \\(W^{O}\\in\\mathbb{R}^{hd_{v}\\times d_{\\text{model}}}\\).</p>\n<p>In this work we employ \\(h=8\\) parallel attention layers, or heads. For each of these we use \\(d_{k}=d_{v}=d_{\\text{model}}/h=64\\).\nDue to the reduced dimension of each head, the total computational cost is sim"
+    },
+    {
+      "value": "\\(d_{k}=d_{v}=d_{\\text{model}}/h=64\\)",
+      "context": "el}}\\times d_{v}}\\) and \\(W^{O}\\in\\mathbb{R}^{hd_{v}\\times d_{\\text{model}}}\\).</p>\n<p>In this work we employ \\(h=8\\) parallel attention layers, or heads. For each of these we use \\(d_{k}=d_{v}=d_{\\text{model}}/h=64\\).\nDue to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.</p>\n</section>\n<section>\n<h4>3.2.3 A"
+    },
+    {
+      "value": "\\(-\\infty\\)",
+      "context": "d to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to \\(-\\infty\\)) all values in the input of the softmax which correspond to illegal connections. See Figure&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html"
+    },
+    {
+      "value": "\\[\\mathrm{FFN}(x)=\\max(0,xW_{1}+b_{1})W_{2}+b_{2}\\]",
+      "context": "hich is applied to each position separately and identically. This consists of two linear transformations with a ReLU activation in between.</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[\\mathrm{FFN}(x)=\\max(0,xW_{1}+b_{1})W_{2}+b_{2}\\]</td>\n<td></td>\n<td rowspan=\"1\">(2)</td></tr></tbody>\n</table>\n\n<p>While the linear transformations are the same across different positions, they use different parameters from laye"
+    },
+    {
+      "value": "\\(d_{\\text{model}}=512\\)",
+      "context": "t positions, they use different parameters from layer to layer. Another way of describing this is as two convolutions with kernel size 1. The dimensionality of input and output is \\(d_{\\text{model}}=512\\), and the inner-layer has dimensionality \\(d_{ff}=2048\\).</p>\n</section>\n<section>\n<h3>3.4 Embeddings and Softmax</h3>\n\n<p>Similarly to other sequence transduction models, we use l"
+    },
+    {
+      "value": "\\(d_{ff}=2048\\)",
+      "context": "nother way of describing this is as two convolutions with kernel size 1. The dimensionality of input and output is \\(d_{\\text{model}}=512\\), and the inner-layer has dimensionality \\(d_{ff}=2048\\).</p>\n</section>\n<section>\n<h3>3.4 Embeddings and Softmax</h3>\n\n<p>Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output"
+    },
+    {
+      "value": "\\(d_{\\text{model}}\\)",
+      "context": ".4 Embeddings and Softmax</h3>\n\n<p>Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension \\(d_{\\text{model}}\\). We also use the usual learned linear transformation and softmax function to convert the decoder output to predicted next-token probabilities. In our model, we share the same weig"
+    },
+    {
+      "value": "\\(\\sqrt{d_{\\text{model}}}\\)",
+      "context": "similar to [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib30\">30</a>]. In the embedding layers, we multiply those weights by \\(\\sqrt{d_{\\text{model}}}\\).</p>\n</section>\n<section>\n<h3>3.5 Positional Encoding</h3>\n\n<p>Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the se"
+    },
+    {
+      "value": "\\(d_{\\text{model}}\\)",
+      "context": "the sequence. To this end, we add \"positional encodings\" to the input embeddings at the bottoms of the encoder and decoder stacks. The positional encodings have the same dimension \\(d_{\\text{model}}\\) as the embeddings, so that the two can be summed. There are many choices of positional encodings, learned and fixed [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"ht"
+    },
+    {
+      "value": "\\(\\displaystyle PE_{(pos,2i)}=sin(pos/10000^{2i/d_{\\text{model}}})\\)",
+      "context": "\" href=\"https://arxiv.org/html/1706.03762#bib.bib9\">9</a>].</p>\n<p>In this work, we use sine and cosine functions of different frequencies:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle PE_{(pos,2i)}=sin(pos/10000^{2i/d_{\\text{model}}})\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle PE_{(pos,2i+1)}=cos(pos/10000^{2i/d_{\\text{model}}})\\)</td>\n<td></td></tr></tbody>\n</table>\n\n<p>where \\(pos\\)"
+    },
+    {
+      "value": "\\(\\displaystyle PE_{(pos,2i+1)}=cos(pos/10000^{2i/d_{\\text{model}}})\\)",
+      "context": "ent frequencies:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle PE_{(pos,2i)}=sin(pos/10000^{2i/d_{\\text{model}}})\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle PE_{(pos,2i+1)}=cos(pos/10000^{2i/d_{\\text{model}}})\\)</td>\n<td></td></tr></tbody>\n</table>\n\n<p>where \\(pos\\) is the position and \\(i\\) is the dimension. That is, each dimension of the positional encoding corresponds to a sinusoid. Th"
+    },
+    {
+      "value": "\\(pos\\)",
+      "context": "l}}})\\)</td>\n<td></td></tr></tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle PE_{(pos,2i+1)}=cos(pos/10000^{2i/d_{\\text{model}}})\\)</td>\n<td></td></tr></tbody>\n</table>\n\n<p>where \\(pos\\) is the position and \\(i\\) is the dimension. That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from \\(2\\pi\\"
+    },
+    {
+      "value": "\\(i\\)",
+      "context": "/tbody>\n<tbody><tr>\n<td></td>\n<td>\\(\\displaystyle PE_{(pos,2i+1)}=cos(pos/10000^{2i/d_{\\text{model}}})\\)</td>\n<td></td></tr></tbody>\n</table>\n\n<p>where \\(pos\\) is the position and \\(i\\) is the dimension. That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from \\(2\\pi\\) to \\(10000\\cdot 2\\pi\\). "
+    },
+    {
+      "value": "\\(2\\pi\\)",
+      "context": "\\(pos\\) is the position and \\(i\\) is the dimension. That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from \\(2\\pi\\) to \\(10000\\cdot 2\\pi\\). We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset \\(k\\), "
+    },
+    {
+      "value": "\\(10000\\cdot 2\\pi\\)",
+      "context": "he position and \\(i\\) is the dimension. That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from \\(2\\pi\\) to \\(10000\\cdot 2\\pi\\). We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset \\(k\\), \\(PE_{pos+k}\\) can be r"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "(2\\pi\\) to \\(10000\\cdot 2\\pi\\). We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset \\(k\\), \\(PE_{pos+k}\\) can be represented as a linear function of \\(PE_{pos}\\).</p>\n<p>We also experimented with using learned positional embeddings [<a rel=\"noopener noreferrer nofollow"
+    },
+    {
+      "value": "\\(PE_{pos+k}\\)",
+      "context": " to \\(10000\\cdot 2\\pi\\). We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset \\(k\\), \\(PE_{pos+k}\\) can be represented as a linear function of \\(PE_{pos}\\).</p>\n<p>We also experimented with using learned positional embeddings [<a rel=\"noopener noreferrer nofollow\" target=\"_blank"
+    },
+    {
+      "value": "\\(PE_{pos}\\)",
+      "context": " hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset \\(k\\), \\(PE_{pos+k}\\) can be represented as a linear function of \\(PE_{pos}\\).</p>\n<p>We also experimented with using learned positional embeddings [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib9\">9</a"
+    },
+    {
+      "value": "\\((x_{1},...,x_{n})\\)",
+      "context": "tion we compare various aspects of self-attention layers to the recurrent and convolutional layers commonly used for mapping one variable-length sequence of symbol representations \\((x_{1},...,x_{n})\\) to another sequence of equal length \\((z_{1},...,z_{n})\\), with \\(x_{i},z_{i}\\in\\mathbb{R}^{d}\\), such as a hidden layer in a typical sequence transduction encoder or decoder. Mot"
+    },
+    {
+      "value": "\\((z_{1},...,z_{n})\\)",
+      "context": "o the recurrent and convolutional layers commonly used for mapping one variable-length sequence of symbol representations \\((x_{1},...,x_{n})\\) to another sequence of equal length \\((z_{1},...,z_{n})\\), with \\(x_{i},z_{i}\\in\\mathbb{R}^{d}\\), such as a hidden layer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we consider three deside"
+    },
+    {
+      "value": "\\(x_{i},z_{i}\\in\\mathbb{R}^{d}\\)",
+      "context": "ional layers commonly used for mapping one variable-length sequence of symbol representations \\((x_{1},...,x_{n})\\) to another sequence of equal length \\((z_{1},...,z_{n})\\), with \\(x_{i},z_{i}\\in\\mathbb{R}^{d}\\), such as a hidden layer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we consider three desiderata.</p>\n<p>One is the total computati"
+    },
+    {
+      "value": "\\(n\\)",
+      "context": " of the different layer types.</p>\n<figure>\n<figcaption>Table 1: \nMaximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. \\(n\\) is the sequence length, \\(d\\) is the representation dimension, \\(k\\) is the kernel size of convolutions and \\(r\\) the size of the neighborhood in restricted self-attention.</figca"
+    },
+    {
+      "value": "\\(d\\)",
+      "context": "</p>\n<figure>\n<figcaption>Table 1: \nMaximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. \\(n\\) is the sequence length, \\(d\\) is the representation dimension, \\(k\\) is the kernel size of convolutions and \\(r\\) the size of the neighborhood in restricted self-attention.</figcaption>\n\n</figure>\n<p>As noted "
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "imum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. \\(n\\) is the sequence length, \\(d\\) is the representation dimension, \\(k\\) is the kernel size of convolutions and \\(r\\) the size of the neighborhood in restricted self-attention.</figcaption>\n\n</figure>\n<p>As noted in Table <a rel=\"noopener noreferrer no"
+    },
+    {
+      "value": "\\(r\\)",
+      "context": "inimum number of sequential operations for different layer types. \\(n\\) is the sequence length, \\(d\\) is the representation dimension, \\(k\\) is the kernel size of convolutions and \\(r\\) the size of the neighborhood in restricted self-attention.</figcaption>\n\n</figure>\n<p>As noted in Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.o"
+    },
+    {
+      "value": "\\(O(n)\\)",
+      "context": "rxiv.org/html/1706.03762#S4.T1\">1</a>, a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires \\(O(n)\\) sequential operations.\nIn terms of computational complexity, self-attention layers are faster than recurrent layers when the sequence length \\(n\\) is smaller than the representati"
+    },
+    {
+      "value": "\\(n\\)",
+      "context": "as a recurrent layer requires \\(O(n)\\) sequential operations.\nIn terms of computational complexity, self-attention layers are faster than recurrent layers when the sequence length \\(n\\) is smaller than the representation dimensionality \\(d\\), which is most often the case with sentence representations used by state-of-the-art models in machine translations, such a"
+    },
+    {
+      "value": "\\(d\\)",
+      "context": "ions.\nIn terms of computational complexity, self-attention layers are faster than recurrent layers when the sequence length \\(n\\) is smaller than the representation dimensionality \\(d\\), which is most often the case with sentence representations used by state-of-the-art models in machine translations, such as word-piece [<a rel=\"noopener noreferrer nofollow\" targ"
+    },
+    {
+      "value": "\\(r\\)",
+      "context": "1</a>] representations.\nTo improve computational performance for tasks involving very long sequences, self-attention could be restricted to considering only a neighborhood of size \\(r\\) in the input sequence centered around the respective output position. This would increase the maximum path length to \\(O(n/r)\\). We plan to investigate this approach further in fu"
+    },
+    {
+      "value": "\\(O(n/r)\\)",
+      "context": "be restricted to considering only a neighborhood of size \\(r\\) in the input sequence centered around the respective output position. This would increase the maximum path length to \\(O(n/r)\\). We plan to investigate this approach further in future work.</p>\n<p>A single convolutional layer with kernel width \\(k&lt;n\\) does not connect all pairs of input and output posit"
+    },
+    {
+      "value": "\\(k&lt;n\\)",
+      "context": "tion. This would increase the maximum path length to \\(O(n/r)\\). We plan to investigate this approach further in future work.</p>\n<p>A single convolutional layer with kernel width \\(k&lt;n\\) does not connect all pairs of input and output positions. Doing so requires a stack of \\(O(n/k)\\) convolutional layers in the case of contiguous kernels, or \\(O(log_{k}(n))\\) in t"
+    },
+    {
+      "value": "\\(O(n/k)\\)",
+      "context": "ach further in future work.</p>\n<p>A single convolutional layer with kernel width \\(k&lt;n\\) does not connect all pairs of input and output positions. Doing so requires a stack of \\(O(n/k)\\) convolutional layers in the case of contiguous kernels, or \\(O(log_{k}(n))\\) in the case of dilated convolutions [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https"
+    },
+    {
+      "value": "\\(O(log_{k}(n))\\)",
+      "context": "ernel width \\(k&lt;n\\) does not connect all pairs of input and output positions. Doing so requires a stack of \\(O(n/k)\\) convolutional layers in the case of contiguous kernels, or \\(O(log_{k}(n))\\) in the case of dilated convolutions [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib18\">18</a>], increasing the length of the"
+    },
+    {
+      "value": "\\(k\\)",
+      "context": "</a>], increasing the length of the longest paths between any two positions in the network.\nConvolutional layers are generally more expensive than recurrent layers, by a factor of \\(k\\). Separable convolutions [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib6\">6</a>], however, decrease the complexity considera"
+    },
+    {
+      "value": "\\(O(k\\cdot n\\cdot d+n\\cdot d^{2})\\)",
+      "context": "ble convolutions [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib6\">6</a>], however, decrease the complexity considerably, to \\(O(k\\cdot n\\cdot d+n\\cdot d^{2})\\). Even with \\(k=n\\), however, the complexity of a separable convolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer, the approach we t"
+    },
+    {
+      "value": "\\(k=n\\)",
+      "context": "ofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib6\">6</a>], however, decrease the complexity considerably, to \\(O(k\\cdot n\\cdot d+n\\cdot d^{2})\\). Even with \\(k=n\\), however, the complexity of a separable convolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer, the approach we take in our model.</"
+    },
+    {
+      "value": "\\(\\beta_{1}=0.9\\)",
+      "context": ">\n<h3>5.3 Optimizer</h3>\n\n<p>We used the Adam optimizer&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib20\">20</a>] with \\(\\beta_{1}=0.9\\), \\(\\beta_{2}=0.98\\) and \\(\\epsilon=10^{-9}\\). We varied the learning rate over the course of training, according to the formula:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[lrate=d_"
+    },
+    {
+      "value": "\\(\\beta_{2}=0.98\\)",
+      "context": "</h3>\n\n<p>We used the Adam optimizer&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib20\">20</a>] with \\(\\beta_{1}=0.9\\), \\(\\beta_{2}=0.98\\) and \\(\\epsilon=10^{-9}\\). We varied the learning rate over the course of training, according to the formula:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[lrate=d_{\\text{model}}^{-0.5"
+    },
+    {
+      "value": "\\(\\epsilon=10^{-9}\\)",
+      "context": "dam optimizer&#160;[<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib20\">20</a>] with \\(\\beta_{1}=0.9\\), \\(\\beta_{2}=0.98\\) and \\(\\epsilon=10^{-9}\\). We varied the learning rate over the course of training, according to the formula:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[lrate=d_{\\text{model}}^{-0.5}\\cdot\\min({step\\_num}^{-"
+    },
+    {
+      "value": "\\[lrate=d_{\\text{model}}^{-0.5}\\cdot\\min({step\\_num}^{-0.5},{step\\_num}\\cdot{warmup\\_steps}^{-1.5})\\]",
+      "context": "_{1}=0.9\\), \\(\\beta_{2}=0.98\\) and \\(\\epsilon=10^{-9}\\). We varied the learning rate over the course of training, according to the formula:</p>\n\n<table>\n\n<tbody><tr>\n<td></td>\n<td>\\[lrate=d_{\\text{model}}^{-0.5}\\cdot\\min({step\\_num}^{-0.5},{step\\_num}\\cdot{warmup\\_steps}^{-1.5})\\]</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n\n<p>This corresponds to increasing the learning rate linearly for the first \\(warmup\\_steps\\) training steps, and dec"
+    },
+    {
+      "value": "\\(warmup\\_steps\\)",
+      "context": "{step\\_num}\\cdot{warmup\\_steps}^{-1.5})\\]</td>\n<td></td>\n<td rowspan=\"1\">(3)</td></tr></tbody>\n</table>\n\n<p>This corresponds to increasing the learning rate linearly for the first \\(warmup\\_steps\\) training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. We used \\(warmup\\_steps=4000\\).</p>\n</section>\n<section>\n<h3>5.4 Regular"
+    },
+    {
+      "value": "\\(warmup\\_steps=4000\\)",
+      "context": "asing the learning rate linearly for the first \\(warmup\\_steps\\) training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. We used \\(warmup\\_steps=4000\\).</p>\n</section>\n<section>\n<h3>5.4 Regularization</h3>\n\n<p>We employ three types of regularization during training:</p>\n<section>\nResidual Dropout\n\n<p>We apply dropout [<a rel=\"noo"
+    },
+    {
+      "value": "\\(P_{drop}=0.1\\)",
+      "context": "d normalized. In addition, we apply dropout to the sums of the embeddings and the positional encodings in both the encoder and decoder stacks. For the base model, we use a rate of \\(P_{drop}=0.1\\).</p>\n</section>\n<section>\nLabel Smoothing\n\n<p>During training, we employed label smoothing of value \\(\\epsilon_{ls}=0.1\\) [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" hr"
+    },
+    {
+      "value": "\\(\\epsilon_{ls}=0.1\\)",
+      "context": "coder and decoder stacks. For the base model, we use a rate of \\(P_{drop}=0.1\\).</p>\n</section>\n<section>\nLabel Smoothing\n\n<p>During training, we employed label smoothing of value \\(\\epsilon_{ls}=0.1\\) [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib36\">36</a>]. This hurts perplexity, as the model learns to be more unsure, bu"
+    },
+    {
+      "value": "\\(2.0\\)",
+      "context": "pener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S6.T2\">2</a>) outperforms the best previously reported models (including ensembles) by more than \\(2.0\\) BLEU, establishing a new state-of-the-art BLEU score of \\(28.4\\). The configuration of this model is listed in the bottom line of Table&#160;<a rel=\"noopener noreferrer nofollow\" "
+    },
+    {
+      "value": "\\(28.4\\)",
+      "context": "rg/html/1706.03762#S6.T2\">2</a>) outperforms the best previously reported models (including ensembles) by more than \\(2.0\\) BLEU, establishing a new state-of-the-art BLEU score of \\(28.4\\). The configuration of this model is listed in the bottom line of Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S6.T3\">3<"
+    },
+    {
+      "value": "\\(3.5\\)",
+      "context": " of this model is listed in the bottom line of Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S6.T3\">3</a>. Training took \\(3.5\\) days on \\(8\\) P100 GPUs. Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models.</p>\n<p>O"
+    },
+    {
+      "value": "\\(8\\)",
+      "context": "s listed in the bottom line of Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S6.T3\">3</a>. Training took \\(3.5\\) days on \\(8\\) P100 GPUs. Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models.</p>\n<p>On the WMT 2014"
+    },
+    {
+      "value": "\\(41.0\\)",
+      "context": "d ensembles, at a fraction of the training cost of any of the competitive models.</p>\n<p>On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of \\(41.0\\), outperforming all of the previously published single models, at less than \\(1/4\\) the training cost of the previous state-of-the-art model. The Transformer (big) model trained fo"
+    },
+    {
+      "value": "\\(1/4\\)",
+      "context": ">\n<p>On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of \\(41.0\\), outperforming all of the previously published single models, at less than \\(1/4\\) the training cost of the previous state-of-the-art model. The Transformer (big) model trained for English-to-French used dropout rate \\(P_{drop}=0.1\\), instead of \\(0.3\\).</p>\n<p>"
+    },
+    {
+      "value": "\\(P_{drop}=0.1\\)",
+      "context": "published single models, at less than \\(1/4\\) the training cost of the previous state-of-the-art model. The Transformer (big) model trained for English-to-French used dropout rate \\(P_{drop}=0.1\\), instead of \\(0.3\\).</p>\n<p>For the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals. For the big models"
+    },
+    {
+      "value": "\\(0.3\\)",
+      "context": "ess than \\(1/4\\) the training cost of the previous state-of-the-art model. The Transformer (big) model trained for English-to-French used dropout rate \\(P_{drop}=0.1\\), instead of \\(0.3\\).</p>\n<p>For the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals. For the big models, we averaged the la"
+    },
+    {
+      "value": "\\(4\\)",
+      "context": "ed by averaging the last 5 checkpoints, which were written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We used beam search with a beam size of \\(4\\) and length penalty \\(\\alpha=0.6\\) [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib38\">38</a>]. These hyperparameters were cho"
+    },
+    {
+      "value": "\\(\\alpha=0.6\\)",
+      "context": "5 checkpoints, which were written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We used beam search with a beam size of \\(4\\) and length penalty \\(\\alpha=0.6\\) [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib38\">38</a>]. These hyperparameters were chosen after experimentation on the d"
+    },
+    {
+      "value": "\\(50\\)",
+      "context": "/1706.03762#bib.bib38\">38</a>]. These hyperparameters were chosen after experimentation on the development set. We set the maximum output length during inference to input length + \\(50\\), but terminate early when possible [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib38\">38</a>].</p>\n<p>Table <a rel=\"noopener"
+    },
+    {
+      "value": "\\(N\\)",
+      "context": "rplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.</figcaption>\n<table>\n<tbody>\n<tr>\n<td></td>\n<td rowspan=\"2\">\\(N\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{model}}\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{ff}}\\)</td>\n<td rowspan=\"2\">\\(h\\)</td>\n<td rowspan=\"2\">\\(d_{k}\\)</td>\n<td rowspan=\"2\">\\(d_{v}\\)</td>\n<td "
+    },
+    {
+      "value": "\\(d_{\\text{model}}\\)",
+      "context": "e, according to our byte-pair encoding, and should not be compared to per-word perplexities.</figcaption>\n<table>\n<tbody>\n<tr>\n<td></td>\n<td rowspan=\"2\">\\(N\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{model}}\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{ff}}\\)</td>\n<td rowspan=\"2\">\\(h\\)</td>\n<td rowspan=\"2\">\\(d_{k}\\)</td>\n<td rowspan=\"2\">\\(d_{v}\\)</td>\n<td rowspan=\"2\">\\(P_{drop}\\)</td>\n<td rowspan="
+    },
+    {
+      "value": "\\(d_{\\text{ff}}\\)",
+      "context": "d should not be compared to per-word perplexities.</figcaption>\n<table>\n<tbody>\n<tr>\n<td></td>\n<td rowspan=\"2\">\\(N\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{model}}\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{ff}}\\)</td>\n<td rowspan=\"2\">\\(h\\)</td>\n<td rowspan=\"2\">\\(d_{k}\\)</td>\n<td rowspan=\"2\">\\(d_{v}\\)</td>\n<td rowspan=\"2\">\\(P_{drop}\\)</td>\n<td rowspan=\"2\">\\(\\epsilon_{ls}\\)</td>\n<td>train</t"
+    },
+    {
+      "value": "\\(h\\)",
+      "context": "rplexities.</figcaption>\n<table>\n<tbody>\n<tr>\n<td></td>\n<td rowspan=\"2\">\\(N\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{model}}\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{ff}}\\)</td>\n<td rowspan=\"2\">\\(h\\)</td>\n<td rowspan=\"2\">\\(d_{k}\\)</td>\n<td rowspan=\"2\">\\(d_{v}\\)</td>\n<td rowspan=\"2\">\\(P_{drop}\\)</td>\n<td rowspan=\"2\">\\(\\epsilon_{ls}\\)</td>\n<td>train</td>\n<td>PPL</td>\n<td>BLEU</t"
+    },
+    {
+      "value": "\\(d_{k}\\)",
+      "context": "able>\n<tbody>\n<tr>\n<td></td>\n<td rowspan=\"2\">\\(N\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{model}}\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{ff}}\\)</td>\n<td rowspan=\"2\">\\(h\\)</td>\n<td rowspan=\"2\">\\(d_{k}\\)</td>\n<td rowspan=\"2\">\\(d_{v}\\)</td>\n<td rowspan=\"2\">\\(P_{drop}\\)</td>\n<td rowspan=\"2\">\\(\\epsilon_{ls}\\)</td>\n<td>train</td>\n<td>PPL</td>\n<td>BLEU</td>\n<td>params</td></tr>\n<tr>\n<t"
+    },
+    {
+      "value": "\\(d_{v}\\)",
+      "context": "d rowspan=\"2\">\\(N\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{model}}\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{ff}}\\)</td>\n<td rowspan=\"2\">\\(h\\)</td>\n<td rowspan=\"2\">\\(d_{k}\\)</td>\n<td rowspan=\"2\">\\(d_{v}\\)</td>\n<td rowspan=\"2\">\\(P_{drop}\\)</td>\n<td rowspan=\"2\">\\(\\epsilon_{ls}\\)</td>\n<td>train</td>\n<td>PPL</td>\n<td>BLEU</td>\n<td>params</td></tr>\n<tr>\n<td></td>\n<td>steps</td>\n<td>(dev"
+    },
+    {
+      "value": "\\(P_{drop}\\)",
+      "context": "wspan=\"2\">\\(d_{\\text{model}}\\)</td>\n<td rowspan=\"2\">\\(d_{\\text{ff}}\\)</td>\n<td rowspan=\"2\">\\(h\\)</td>\n<td rowspan=\"2\">\\(d_{k}\\)</td>\n<td rowspan=\"2\">\\(d_{v}\\)</td>\n<td rowspan=\"2\">\\(P_{drop}\\)</td>\n<td rowspan=\"2\">\\(\\epsilon_{ls}\\)</td>\n<td>train</td>\n<td>PPL</td>\n<td>BLEU</td>\n<td>params</td></tr>\n<tr>\n<td></td>\n<td>steps</td>\n<td>(dev)</td>\n<td>(dev)</td>\n<td>\\(\\times"
+    },
+    {
+      "value": "\\(\\epsilon_{ls}\\)",
+      "context": ">\n<td rowspan=\"2\">\\(d_{\\text{ff}}\\)</td>\n<td rowspan=\"2\">\\(h\\)</td>\n<td rowspan=\"2\">\\(d_{k}\\)</td>\n<td rowspan=\"2\">\\(d_{v}\\)</td>\n<td rowspan=\"2\">\\(P_{drop}\\)</td>\n<td rowspan=\"2\">\\(\\epsilon_{ls}\\)</td>\n<td>train</td>\n<td>PPL</td>\n<td>BLEU</td>\n<td>params</td></tr>\n<tr>\n<td></td>\n<td>steps</td>\n<td>(dev)</td>\n<td>(dev)</td>\n<td>\\(\\times 10^{6}\\)</td></tr>\n<tr>\n<td>\nbase</td>"
+    },
+    {
+      "value": "\\(\\times 10^{6}\\)",
+      "context": "{drop}\\)</td>\n<td rowspan=\"2\">\\(\\epsilon_{ls}\\)</td>\n<td>train</td>\n<td>PPL</td>\n<td>BLEU</td>\n<td>params</td></tr>\n<tr>\n<td></td>\n<td>steps</td>\n<td>(dev)</td>\n<td>(dev)</td>\n<td>\\(\\times 10^{6}\\)</td></tr>\n<tr>\n<td>\nbase</td>\n<td>6</td>\n<td>512</td>\n<td>2048</td>\n<td>8</td>\n<td>64</td>\n<td>64</td>\n<td>0.1</td>\n<td>0.1</td>\n<td>100K</td>\n<td>4.92</td>\n<td>25.8</td>\n<td>65</"
+    },
+    {
+      "value": "\\(d_{k}\\)",
+      "context": ">In Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S6.T3\">3</a> rows (B), we observe that reducing the attention key size \\(d_{k}\\) hurts model quality. This suggests that determining compatibility is not easy and that a more sophisticated compatibility function than dot product may be beneficial. We further o"
+    },
+    {
+      "value": "\\(d_{model}=1024\\)",
+      "context": " small-data regimes [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib37\">37</a>].</p>\n<p>We trained a 4-layer transformer with \\(d_{model}=1024\\) on the Wall Street Journal (WSJ) portion of the Penn Treebank [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib25\">25</a>], ab"
+    },
+    {
+      "value": "\\(300\\)",
+      "context": "elopment set, all other parameters remained unchanged from the English-to-German base translation model. During inference, we increased the maximum output length to input length + \\(300\\). We used a beam size of \\(21\\) and \\(\\alpha=0.3\\) for both WSJ only and the semi-supervised setting.</p>\n<p>Our results in Table&#160;<a rel=\"noopener noreferrer nofollow\" target="
+    },
+    {
+      "value": "\\(21\\)",
+      "context": "rs remained unchanged from the English-to-German base translation model. During inference, we increased the maximum output length to input length + \\(300\\). We used a beam size of \\(21\\) and \\(\\alpha=0.3\\) for both WSJ only and the semi-supervised setting.</p>\n<p>Our results in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.or"
+    },
+    {
+      "value": "\\(\\alpha=0.3\\)",
+      "context": " unchanged from the English-to-German base translation model. During inference, we increased the maximum output length to input length + \\(300\\). We used a beam size of \\(21\\) and \\(\\alpha=0.3\\) for both WSJ only and the semi-supervised setting.</p>\n<p>Our results in Table&#160;<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S"
+    }
+  ],
+  "scripts": [
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "†",
+      "html": "<sup>†</sup>",
+      "context": "<p>\nAshish Vaswani\n<sup>†</sup><sup>†</sup>thanks: Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea.\nAshish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.\n\n  \nNoam Shazeer<sup>1</sup><sup>1</sup>foot"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>While for small values of \\(d_{k}\\) the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of \\(d_{k}\\) [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib3\">3</a>]. We suspect that for large values of \\(d_{k}\\), the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients <sup>1</sup><sup>1</sup>\n                1\n                \n                \n                \n              To illustrate why the dot products get large, assume that the components of \\(q\\) and \\(k\\) are independent random variables with mean \\(0\\) and variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{k}\\).. To counteract this effect, we scale the dot products by \\(\\frac{1}{\\sqrt{d_{k}}}\\).</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "1",
+      "html": "<sup>1</sup>",
+      "context": "<p>While for small values of \\(d_{k}\\) the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of \\(d_{k}\\) [<a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#bib.bib3\">3</a>]. We suspect that for large values of \\(d_{k}\\), the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients <sup>1</sup><sup>1</sup>\n                1\n                \n                \n                \n              To illustrate why the dot products get large, assume that the components of \\(q\\) and \\(k\\) are independent random variables with mean \\(0\\) and variance \\(1\\). Then their dot product, \\(q\\cdot k=\\sum_{i=1}^{d_{k}}q_{i}k_{i}\\), has mean \\(0\\) and variance \\(d_{k}\\).. To counteract this effect, we scale the dot products by \\(\\frac{1}{\\sqrt{d_{k}}}\\).</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S6.T2\">2</a> summarizes our results and compares our translation quality and training costs to other model architectures from the literature. We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used, and an estimate of the sustained single-precision floating-point capacity of each GPU <sup>2</sup><sup>2</sup>\n              2\n              \n              \n              \n            We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively..</p>"
+    },
+    {
+      "tag": "SUP",
+      "value": "2",
+      "html": "<sup>2</sup>",
+      "context": "<p>Table <a rel=\"noopener noreferrer nofollow\" target=\"_blank\" href=\"https://arxiv.org/html/1706.03762#S6.T2\">2</a> summarizes our results and compares our translation quality and training costs to other model architectures from the literature. We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used, and an estimate of the sustained single-precision floating-point capacity of each GPU <sup>2</sup><sup>2</sup>\n              2\n              \n              \n              \n            We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively..</p>"
+    }
+  ],
+  "headings": [
+    "1 Introduction",
+    "2 Background",
+    "3 Model Architecture",
+    "3.1 Encoder and Decoder Stacks",
+    "3.2 Attention",
+    "3.2.1 Scaled Dot-Product Attention",
+    "3.2.2 Multi-Head Attention",
+    "3.2.3 Applications of Attention in our Model",
+    "3.3 Position-wise Feed-Forward Networks",
+    "3.4 Embeddings and Softmax",
+    "3.5 Positional Encoding",
+    "4 Why Self-Attention",
+    "5 Training",
+    "5.1 Training Data and Batching",
+    "5.2 Hardware and Schedule",
+    "5.3 Optimizer",
+    "5.4 Regularization",
+    "6 Results",
+    "6.1 Machine Translation",
+    "6.2 Model Variations",
+    "6.3 English Constituency Parsing",
+    "7 Conclusion",
+    "References",
+    "Attention Visualizations"
+  ],
+  "images": [
+    {
+      "src": "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-21.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-19.png",
+      "alt": "Refer to caption"
+    },
+    {
+      "src": "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-20.png",
+      "alt": "Refer to caption"
+    }
+  ]
+}

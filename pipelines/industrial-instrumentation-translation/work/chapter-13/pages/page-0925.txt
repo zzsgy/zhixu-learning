@@ -1,0 +1,39 @@
+898                               CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+13.7.1     Using a standard milliammeter to measure loop current
+Since the signal of interest is represented by an electric current in an instrumentation current “loop”
+circuit, the obvious tool to use for troubleshooting is a multimeter capable of accurately measuring
+DC milliamperes. Unfortunately, though, there is a major disadvantage to the use of a milliammeter:
+the circuit must be “broken” at some point to connect the meter in series with the current, and
+this means the current will fall to 0 mA until the meter is connected (then fall to 0 mA when
+the meter is removed from the circuit). Interrupting the current means interrupting the flow of
+information conveyed by that current, be it a process measurement or a command signal to a final
+control element. This will have adverse effects on a control system unless certain preparatory steps
+are taken.
+    Before “breaking the loop” to connect your meter, one must first warn all appropriate personnel
+that the signal will be interrupted at least twice, falling to a value of −25% each time. If the signal to
+be interrupted is coming from a process transmitter to a controller, the controller should be placed
+in Manual mode so it will not cause an upset in the process (by moving the final control element in
+response to the sudden loss of PV signal). Also, process alarms should be temporarily disabled so
+they do not cause panic. If this current signal also drives process shutdown alarms, these should be
+temporarily disabled so that nothing shuts down upon interruption of the signal.
+    If the current signal to be interrupted is a command signal from a controller to a final control
+element, the final control element either needs to be manually overridden so as to hold a fixed setting
+while the signal varies, or it needs to be bypasses completely by some other device(s). If the final
+control element is a control valve, this typically takes the form of opening a bypass valve and closing
+at least one block valve:
+
+
+                                            Control valve
+
+                                                                     I/P converter
+                                                                                          two-wire cable
+                                                              air tube
+
+                                                                               air tube
+                              Block valve                    Block valve                      Air supply
+
+
+
+
+                                             Bypass valve

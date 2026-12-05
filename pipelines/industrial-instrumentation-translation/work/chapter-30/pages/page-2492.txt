@@ -1,0 +1,50 @@
+30.3. QUANTITATIVE PID TUNING PROCEDURES                                                                        2465
+
+   If the controller in question has all three control actions present (full PID), Ziegler and Nichols’
+recommendation is to set the controller tuning constants as follows:
+
+                                                   Kp = 0.6Ku
+
+                                                             Pu
+                                                      τi =
+                                                              2
+                                                             Pu
+                                                      τd =
+                                                              8
+Where,
+    Kp = Controller gain value that you should enter into the controller for good performance
+    Ku = “Ultimate” gain determined by increasing controller gain until self-sustaining oscillations
+are achieved
+    τi = Controller integral setting that you should enter into the controller for good performance
+(minutes per repeat)
+    τd = Controller derivative setting that you should enter into the controller for good performance
+(minutes)
+    Pu = “Ultimate” period of self-sustaining oscillations determined when the controller gain was
+set to Ku (minutes)
+
+    An important caveat with any tuning procedure based on ultimate gain is the potential to cause
+trouble in a process while experimentally determining the ultimate gain. Recall that “ultimate”
+gain is the amount of controller gain (proportional action) resulting in self-sustaining oscillations
+of constant amplitude. In order to precisely determine this gain setting, one must spend some
+time provoking the process with sudden setpoint changes (to induce oscillation) and experimenting
+with greater and greater gain settings until constant oscillation amplitude is achieved. Any more
+gain than the “ultimate” value, of course, leads to ever-growing oscillations which may be brought
+under control only by decreasing controller gain or switching to manual mode (thereby stopping all
+feedback in the system). The problem with this is, one never knows for certain when ultimate gain
+is achieved until this critical value has been exceeded, as evidenced by ever-growing oscillations.
+In other words, the system must be brought to the brink of total instability in order to determine
+its ultimate gain value. Not only is this time-consuming to achieve – especially in systems where
+the natural period of oscillation is long, as is the case with many temperature and composition
+control applications – but potentially hazardous to equipment and certainly detrimental to process
+quality28 . In fact, one might argue that any process tolerant of such abuse probably doesn’t need
+to be well-tuned at all!
+    Despite its practical limitations, the rules given by Ziegler and Nichols do shed light on the
+relationship between realistic P, I, and D tuning parameters and the operational characteristics
+of the process. Controller gain should be some fraction of the gain necessary for the process to
+self-oscillate. Integral time constant should be proportional to the process time constant; i.e. the
+  28 Imagine informing the lead operations manager or a unit supervisor in a chemical processing facility you wish
+
+to over-tune the temperature controller in the main reaction furnace or the pressure controller in one of the larger
+distillation columns until it nearly oscillates out of control, and that doing so may necessitate hours of unstable
+operation before you find the perfect gain setting. Consider yourself fortunate if your declaration of intent does not
+result in security personnel escorting you out of the control room.

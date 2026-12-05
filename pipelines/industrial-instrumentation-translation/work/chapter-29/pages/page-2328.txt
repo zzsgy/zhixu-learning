@@ -1,0 +1,40 @@
+29.8. SUMMARY OF PID CONTROL TERMS                                                               2301
+
+29.8      Summary of PID control terms
+PID control can be a confusing concept to understand. Here, a brief summary of each term within
+PID (P. I, and D) is presented for your learning benefit.
+
+29.8.1     Proportional control mode (P)
+Proportional – sometimes called gain or sensitivity – is a control action reproducing changes in
+input as changes in output. Proportional controller action responds to present changes in input
+by generating immediate and commensurate changes in output. When you think of “proportional
+action” (P), think prompt: this control action works immediately (never too soon or too late) to
+match changes in the input signal.
+
+   Mathematically defined, proportional action is the ratio of output change to input change. This
+may be expressed as a quotient of differences, or as a derivative (a rate of change, using calculus
+notation):
+                                                     ∆Output
+                                      Gain value =
+                                                     ∆Input
+                                                  dOutput   dm
+                                   Gain value =           =
+                                                   dInput   de
+    For example, if the PV input of a proportional-only process controller with a gain of 2 suddenly
+changes (“steps”) by 5 percent, and the output will immediately jump by 10 percent (∆Output =
+Gain × ∆Input). The direction of this output jump in relation to the direction of the input jump
+depends on whether the controller is configured for direct or reverse action.
+    A legacy term used to express this same concept is proportional band : the mathematical reciprocal
+of gain. “Proportional band” is defined as the amount of input change necessary to evoke full-
+scale (100%) output change in a proportional controller. Incidentally, it is always expressed as a
+percentage, never as fraction or as a per unit value:
+                                                            ∆Input
+                               Proportional Band value =
+                                                            ∆Output
+                                                          dInput   de
+                            Proportional Band value =            =
+                                                         dOutput   dm
+     Using the same example of a proportional controller exhibiting an output “step” of 10% in
+response to a PV “step” of 5%, the proportional band would be 50%: the reciprocal of its gain
+( 21 = 50%). Another way of saying this is that a 50% input “step” would be required to change the
+output of this controller by a full 100%, since its gain is set to a value of 2.

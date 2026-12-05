@@ -1,0 +1,48 @@
+1522                        CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+21.3.1     Temperature coefficient of resistance (α)
+A Resistive Temperature Detector (RTD) is a special temperature-sensing element made of fine metal
+wire, the electrical resistance of which changes with temperature as approximated by the following
+formula:
+
+                                    RT = Rref [1 + α(T − Tref )]
+Where,
+  RT = Resistance of RTD at given temperature T (ohms)
+  Rref = Resistance of RTD at the reference temperature Tref (ohms)
+  α = Temperature coefficient of resistance (ohms per ohm/degree)
+
+   The following example shows how to use this formula to calculate the resistance of a “100 ohm”
+platinum RTD with a temperature coefficient value of 0.00392 at a temperature of 35 degrees Celsius:
+
+                              RT = 100 Ω[1 + (0.00392)(35o C − 0o C)]
+
+
+                                      RT = 100 Ω[1 + 0.1372]
+
+
+                                        RT = 100 Ω[1.1372]
+
+
+                                          RT = 113.72 Ω
+
+   Due to nonlinearities in the RTD’s behavior, this linear RTD formula is only an approximation.
+A better approximation is the Callendar-van Dusen formula, which introduces second, third, and
+fourth-degree terms for a better fit: RT = Rref (1 + AT + BT 2 − 100CT 3 + CT 4 ) for temperatures
+ranging −200 o C < T < 0 o C and RT = Rref (1 + AT + BT 2 ) for temperatures ranging 0 o C < T <
+661 o C, both assuming Tref = 0 o C. The A, B, and C coefficients vary with the specific type of
+RTD, equivalent in role to α in the linear RTD formula.
+
+   Water’s melting/freezing point is the standard reference temperature for most RTDs. Here are
+some typical values of α for common metals:
+
+   • Nickel = 0.00672 Ω/Ωo C
+
+   • Tungsten = 0.0045 Ω/Ωo C
+
+   • Silver = 0.0041 Ω/Ωo C
+
+   • Gold = 0.0040 Ω/Ωo C
+
+   • Platinum = 0.00392 Ω/Ωo C
+
+   • Copper = 0.0038 Ω/Ωo C

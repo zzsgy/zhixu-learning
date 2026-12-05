@@ -1,0 +1,2334 @@
+=== SOURCE_PDF_PAGE 1569 ===
+1542                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+and temperatures for standardized thermocouple types. While it is possible to mathematically model
+
+a thermocouple junction’s voltage in the same way we may model an RTD’s resistance, the functions
+
+for thermocouples are less linear than for RTDs, and so tables are greatly preferred for practical use.
+
+
+
+    To illustrate, suppose we connected a voltmeter to a type K thermocouple and measured 14.30
+
+millivolts. A thermometer situated near the thermocouple wire / voltmeter junction point shows
+
+an ambient temperature of 73 degrees Fahrenheit. Referencing a table of voltages for type K
+
+thermocouples (in this case, the NIST “ITS-90” reference standard), we see that a type K junction at
+
+73 degrees Fahrenheit corresponds to 0.910 millivolts. Adding this figure to our meter measurement
+
+of 14.30 millivolts, we arrive at a sum of 15.21 millivolts for the measurement (“hot”) junction.
+
+Going back to the same table of values, we see 15.21 millivolts falls between 701 and 702 degrees
+
+Fahrenheit. Linearly interpolating between the table values (15.203 mV at 701 o F and 15.226 mV at
+
+702 o F), we may more precisely determine the measurement junction to be 701.3 degrees Fahrenheit.
+
+
+
+
+
+    The process of manually taking voltage measurements, referencing a table of millivoltage values,
+
+performing addition, then re-referencing the same table is rather tedious. Compensation for the
+
+reference junction’s inevitable presence in the thermocouple circuit is something we must do, but
+
+it is not something that must always be done by a human being. The next subsection discusses
+
+ways to automatically compensate for the effect of the reference junction, which is the only practical
+
+alternative for continuous thermocouple-based temperature instruments.
+
+=== SOURCE_PDF_PAGE 1570 ===
+21.4. THERMOCOUPLES                                                                                                1543
+
+
+
+21.4.5       Reference junction compensation
+
+Multiple techniques exist to deal with the influence of the reference junction’s temperature12 . One
+
+technique is to physically fix the temperature of that junction at some constant value so it is always
+
+stable. This way, any changes in measured voltage must be due to changes in temperature at
+
+the measurement junction, since the reference junction has been rendered incapable of changing
+
+temperature. This may be accomplished by immersing the reference junction in a bath of ice and
+
+water, the ice/water mixture ensuring a stable temperature by means of water’s latent heat of
+
+fusion 13 :
+
+
+
+                                                                        Junction
+
+                                              Iron                         J2
+
+                                                                                         Voltmeter
+
+
+
+                                                                          ice/water
+
+                 Junction                                                    bath
+
+                    J1
+
+                                             Copper                                   Copper
+
+
+
+    In fact, this is how thermocouple temperature/voltage tables are referenced: describing the
+
+amount of voltage produced for given temperatures at the measurement junction with the reference
+
+junction held at the freezing point of water (0 o C = 32 o F). With the reference junction maintained
+
+at the freezing point of water, and thermocouple tables referenced to that specific cold junction
+
+temperature, the voltmeter’s indication will simply and directly correspond to the temperature of
+
+measurement junction J1 at all times.
+
+    However, fixing the reference junction at the temperature of freezing water is impractical for any
+
+real thermocouple application outside of a laboratory. Instead, we need to find some other way to
+
+compensate for changes in reference junction temperature, so that we may accurately interpret the
+
+temperature of the measurement junction despite random changes in reference junction temperature.
+
+
+
+
+
+
+
+
+
+  12 Early texts on thermocouple use describe multiple techniques for automatic compensation of the reference (“cold”)
+
+
+
+junction. One design placed a mercury bulb thermometer at the reference junction, with a loop of thin platinum wire
+
+dipped into the mercury. As junction temperature rose, the mercury column would rise and short past a greater length
+
+of the platinum wire loop, causing its resistance to decrease which in turn would electrically bias the measurement
+
+circuit to offset the effects of the reference junction’s voltage. Another design used a bi-metallic spring to offset the
+
+pointer of the meter movement, so that changes in temperature at the indicating instrument (where the reference
+
+junction was located) would result in the analog meter’s needle becoming offset from its normal “zero” point, thus
+
+compensating for the offset in voltage created by the reference junction.
+
+  13 For any two-phase mixture of any single substance (in this case, H O) the temperature of that mixture will be
+
+                                                                           2
+
+a strict function of pressure, the mixture possessing only one thermodynamic degree of freedom. Any addition or
+
+removal of heat from the ice/water mix results in a phase change (e.g. either more ice melts to become water, or
+
+more water freezes to become ice) rather than a temperature change. If even more precision is desired, a triple point
+
+cell may be used to fix the reference junction’s temperature, since any substance at its triple point will possess zero
+
+degrees of thermodynamic freedom (i.e. neither its pressure nor temperature can change).
+
+=== SOURCE_PDF_PAGE 1571 ===
+1544                             CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+    A practical way to compensate for the reference junction voltage is to include an additional
+
+voltage source within the thermocouple circuit equal in magnitude and opposite in polarity to the
+
+reference junction voltage. If this additional voltage is made continually equal to the reference
+
+junction’s potential, it will precisely counter the reference junction voltage, resulting in the full
+
+(measurement junction) voltage appearing at the measuring instrument terminals. This is called a
+
+reference junction compensation or cold junction14 compensation circuit:
+
+
+
+                                     Compensating for the effects of J2
+
+                                  using a ‘‘reference junction compensation’’
+
+                                   source to generate a counter-voltage
+
+
+
+                                                                     Junction
+
+                                             Iron                       J2
+
+
+
+                                                                                       Voltmeter
+
+                                                                   Vrjc
+
+                 Junction
+
+                    J1
+
+                                            Copper                                  Copper
+
+
+
+    In order for such a compensation strategy to work, the compensating voltage must continuously
+
+track the voltage produced by the reference junction. To do this, the compensating voltage source
+
+(Vrjc in the above schematic) uses some other temperature-sensing device such as a thermistor or
+
+RTD to sense the local temperature at the terminal block where junction J2 is formed and produce a
+
+counter-voltage that is precisely equal and opposite to J2 ’s voltage (Vrjc = VJ2 ) at all times. Having
+
+canceled the effect of the reference junction, the voltmeter now only registers the voltage produced
+
+by the measurement junction J1 :
+
+
+
+                                           Vmeter = VJ1 − VJ2 + Vrjc
+
+
+
+
+
+                                     Vmeter = VJ1 + 0          (If Vrjc = VJ2 )
+
+
+
+
+
+                                                    Vmeter = VJ1
+
+
+
+
+
+
+
+
+
+  14 Please note that “cold junction” is just a synonymous label for “reference junction.” In fact the “cold” reference
+
+
+
+junction may very well be at a warmer temperature than the so-called “hot” measurement junction! Nothing prevents
+
+anyone from using a thermocouple to measure temperatures below the freezing point of water.
+
+=== SOURCE_PDF_PAGE 1572 ===
+21.4. THERMOCOUPLES                                                                                       1545
+
+
+
+    Some instrument manufacturers sell electronic ice point modules designed to provide reference
+
+junction compensation for un-compensated instruments such as standard voltmeters. The “ice point”
+
+circuit performs the function shown by Vrjc in the previous diagram: it inserts a counter-acting
+
+voltage to cancel the voltage generated by the reference junction, so that the voltmeter only “sees”
+
+the measurement junction’s voltage. This compensating voltage is maintained at the proper value
+
+according to the terminal temperature where the thermocouple wires connect to the ice point module,
+
+sensed by a thermistor or RTD:
+
+
+
+
+
+                                                   VJ2
+
+       VJ1                                                 Electronic ice-point               Voltmeter
+
+                            Thermocouple wire            Copper wire    Compensating
+
+                                                                          circuit
+
+
+
+                                                                           Vrjc
+
+             Thermocouple                                  Thermistor                          Vmeter
+
+
+
+                            Thermocouple wire            Copper wire
+
+
+
+
+
+
+
+                  Example values:
+
+
+
+                  TJ1 = 570 oF (type J)               VJ1 = 16.266 mV
+
+                                o
+
+                  TJ2 = 69 F (type J)                 VJ2 = 1.048 mV               Vrjc = 1.048 mV
+
+
+
+                                    Vmeter = VJ1 - VJ2 + Vrjc
+
+
+
+                                    Vmeter = 16.266 mV - 1.048 mV + 1.048 mV
+
+
+
+                                    Vmeter = 16.266 mV (equivalent to 570 oF)
+
+
+
+
+
+    In this example, we see the measurement junction (J1) at a temperature of 570 degrees
+
+Fahrenheit, generating a voltage of 16.266 millivolts. If this thermocouple were directly connected
+
+to the meter, the meter would only register 15.218 millivolts, because the reference junction (J2,
+
+at 69 degrees Fahrenheit) opposes with its own voltage of 1.048 millivolts. With the ice point
+
+compensation circuit installed, however, the 1.048 millivolts of the reference junction is canceled by
+
+the ice point circuit’s equal-and-opposite 1.048 millivolt source. This allows the full 16.266 millivolt
+
+signal from the measurement junction reach the voltmeter where it may be read and correlated to
+
+temperature by a type J thermocouple table.
+
+
+
+    At first it may seem pointless to go through the trouble of building a reference junction
+
+compensation (ice point) circuit, when doing so requires the use of some other temperature-sensing
+
+element such as a thermistor or RTD. After all, why bother to do this just to be able to use a
+
+thermocouple to accurately measure temperature, when we could simply use this “other” device to
+
+directly measure the process temperature? In other words, isn’t the usefulness of a thermocouple
+
+invalidated if we must rely on some other type of electrical temperature sensor just to compensate
+
+=== SOURCE_PDF_PAGE 1573 ===
+1546                      CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+for an idiosyncrasy of the thermocouple?
+
+    The answer to this very good question is that thermocouples enjoy certain advantages over
+
+these other sensor types. Thermocouples are extremely rugged and have far greater temperature-
+
+measurement ranges than thermistors, RTDs, and other primary sensing elements. However, if the
+
+application does not demand extreme ruggedness or large measurement ranges, a thermistor or RTD
+
+is most likely the better choice!
+
+=== SOURCE_PDF_PAGE 1574 ===
+21.4. THERMOCOUPLES                                                                                 1547
+
+
+
+21.4.6     Law of Intermediate Metals
+
+It is crucial to realize that the phenomenon of a “reference junction” is an inevitable effect of having
+
+to close the electric circuit loop in a circuit made of dissimilar metals. This is true regardless of the
+
+number of metals involved. In the last example, only two metals were involved: iron and copper.
+
+This formed one iron-copper junction (J1 ) at the measurement end and one iron-copper junction
+
+(J2 ) at the indicator end. Recall that the copper-copper junction J3 was of no consequence because
+
+its identical metallic composition generates no thermal voltage:
+
+
+
+                                                                Junction
+
+                                          Iron                     J2
+
+
+
+                                                                                  Voltmeter
+
+                                                                       Copper
+
+               Junction
+
+                  J1
+
+                                         Copper                        Copper
+
+                                                                Junction
+
+                                                                   J3
+
+
+
+   But what about more complex thermocouple circuits, involving more than two wire types?
+
+How do we define what a “reference junction” is, or how it behaves, when we have more than
+
+two dissimilar-metal junctions in the same circuit? Take for instance this example of a type J
+
+thermocouple:
+
+
+
+                                                                Junction
+
+                                          Iron                     J2
+
+
+
+                                                                                  Voltmeter
+
+                                                                       Copper
+
+               Junction
+
+                  J1
+
+                                        Constantan                     Copper
+
+
+
+                                                                Junction
+
+                                                                   J3
+
+
+
+    Here we have three voltage-generating junctions: J1 of iron and constantan, J2 of iron and
+
+copper, and J3 of copper and constantan15 . Upon first inspection it would seem we have a much
+
+more complex situation than we did with just two metals (iron and copper), but fortunately the
+
+situation is just as simple as it was before provided the temperatures of J2 and J3 are equal, which
+
+will be true if those two junctions are located very near each other (at the voltmeter).
+
+
+
+ 15 A junction of copper and constantan just happens to be a type T thermocouple junction.
+
+=== SOURCE_PDF_PAGE 1575 ===
+1548                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+    A principle of thermo-electric circuits called the Law of Intermediate Metals helps us see this
+
+clearly. According to this law, intermediate metals in a series of junctions are of no consequence to
+
+the overall (net) voltage so long as those intermediate junctions are all at the same temperature.
+
+Representing this pictorially, the net effect of having four different metals (A, B, C, and D) joined
+
+together in series is the same as just having the first and last metal in that series (A and D) joined
+
+with one junction, if all intermediate junctions are at the same temperature:
+
+
+
+                               A           B            C            D
+
+
+
+
+
+
+
+                                If all junctions are at the same
+
+                               temperature, it is equivalent to . . .
+
+
+
+                                           A            D
+
+
+
+    A simple proof of the Law of Intermediate Metals may be built upon the Law of Energy
+
+Conservation, one of the most fundamental principles in all of physics. Consider what would happen
+
+if we were to join the series of dissimilar metal wires shown above into a continuous loop:
+
+
+
+                                Junctions A-B-C-D
+
+                                                                    Junction D-A
+
+                        A           B            C            D
+
+
+
+
+
+
+
+
+
+    In this diagram we see that the wire made of metal “A” connects to a string of metal junctions
+
+formed by metals “B”, “C”, and “D”. If all these dissimilar metal junctions are at the same
+
+temperature, there will be no difference of temperature anywhere in the circuit to drive a current, and
+
+we would therefore expect the current in this circuit to be zero. This is in accordance with the Law
+
+of Energy Conservation, which forbids the passage of electric current through resistive wire without
+
+some motive power source driving it. Thus, based on the premise that energy must be conserved
+
+(i.e. that an electric current cannot flow through any resistance without a power source), we must
+
+conclude that the net effect of all those series-connected metal junctions at the same temperature
+
+must be zero. In other words, junctions A-B, B-C, C-D, and D-A all at the same temperature and
+
+connected in series must generate zero voltage, as if those junctions were all reduced to a single
+
+A-A junction which of course cannot produce any electromotive force (voltage) because it is not
+
+comprised of dissimilar metals. If the Law of Intermediate Metals were untrue, it would mean that
+
+the junctions A-B-C-D were not equivalent to the single junction A-D, which would mean they would
+
+produce a different voltage than the D-A junction at the right-hand end of this circuit (while at the
+
+same temperature), and therefore this circuit would produce some net voltage to drive a current
+
+continuously through resistive wire in violation of the Law of Energy Conservation. Since we know
+
+the Law of Energy Conservation to be well-founded (and we can also build such dissimilar metal
+
+=== SOURCE_PDF_PAGE 1576 ===
+21.4. THERMOCOUPLES                                                                                   1549
+
+
+
+loop circuits and empirically determine their currents to be zero), we may rest assured that the Law
+
+of Intermediate Metals is true.
+
+    In our type J thermocouple circuit where iron and constantan both join to copper, we see copper
+
+as an intermediate metal between junctions J2 and J3 . Being located next to each other on the
+
+indicating instrument, identical temperature is a reasonable assumption for J2 and J3 , so we may
+
+invoke the Law of Intermediate Metals and simply treat junctions J2 and J3 as a single iron-
+
+constantan reference junction. In other words, the Law of Intermediate Metals tells us we can treat
+
+the following two circuits identically:
+
+
+
+                                                         Junction
+
+                                     Iron                   J2
+
+                                                                            Voltmeter
+
+
+
+             Junction                                               Copper
+
+                J1
+
+                                   Constantan                       Copper
+
+
+
+                                                         Junction
+
+                                                            J3
+
+
+
+
+
+                                                         Junction
+
+                                     Iron                   J2
+
+                                                                            Voltmeter
+
+                                                                          (made of constantan wire)
+
+
+
+
+
+
+
+             Junction                                             Constantan
+
+                J1
+
+                                   Constantan                       Constantan
+
+                                                           (no voltage)
+
+                                                         Junction
+
+                                                            J3
+
+
+
+    The practical importance of this Law is that we can always treat the reference junction(s) as a
+
+single junction made from the same two metal types as the measurement junction, so long as all
+
+dissimilar metal junctions at the reference location are at the same temperature.
+
+=== SOURCE_PDF_PAGE 1577 ===
+1550                          CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+   This fact is extremely important in the age of semiconductor circuitry, where the connection of a
+
+thermocouple to an electronic amplifier involves a long series of dissimilar-material junctions. Here
+
+we see a multitude of reference junctions, formed by the necessary connections from thermocouple
+
+wire to the silicon substrate inside the amplifier chip:
+
+
+
+
+
+                 Iron         brass        copper        lead/tin        kovar         gold
+
+                         J2           J4            J6              J8           J10             silicon +
+
+                                                                                           J12
+
+ J1                                                                                              silicon −
+
+                                                                                           J13
+
+              Constantan      brass        copper        lead/tin        kovar         gold
+
+                         J3           J5            J7              J9           J11
+
+
+
+     Here we see the metals of the thermocouple wire (type J – iron and constantan) joining to a pair
+
+of brass terminal screws, which in turn join to copper traces on a printed circuit board, which join
+
+to lead/tin solder, which join to thin wires made of Kovar, which terminate at gold traces on the
+
+silicon chip, which are bonded to the silicon itself.
+
+     It should be obvious that each complementary junction pair in this series loop cancel each other if
+
+each pair is at the same temperature (e.g. gold-silicon junction J12 cancels with silicon-gold junction
+
+J13 because they generate the exact same amount of voltage with opposing polarities; Kovar-gold
+
+junction J10 cancels with gold-Kovar junction J11 for the same reason; etc.). The Law of Intermediate
+
+Metals goes one step further by telling us junctions J2 through J13 taken together in series are of
+
+the same effect as a single reference junction of iron and constantan. Automatic reference junction
+
+compensation is as simple as counter-acting the voltage produced by this equivalent iron-constantan
+
+junction at whatever temperature junctions J2 through J13 happen to be at.
+
+=== SOURCE_PDF_PAGE 1578 ===
+21.4. THERMOCOUPLES                                                                               1551
+
+
+
+21.4.7     Software compensation
+
+Previously, it was suggested that automatic compensation could be accomplished by intentionally
+
+inserting a temperature-dependent voltage source in series with the circuit, oriented in such a way
+
+as to oppose the reference junction’s voltage:
+
+
+
+                                Compensating for the effects of J2
+
+                             using a ‘‘reference junction compensation’’
+
+                              source to generate a counter-voltage
+
+
+
+                                                              Junction
+
+                                       Iron                      J2
+
+
+
+                                                                           Voltmeter
+
+                                                             Vrjc
+
+              Junction
+
+                 J1
+
+                                      Copper                             Copper
+
+
+
+
+
+                                     Vmeter = VJ1 − VJ2 + Vrjc
+
+    If the series voltage source Vrjc is exactly equal in magnitude to the reference junction’s voltage
+
+(VJ2 ), those two terms cancel out of the equation and lead to the voltmeter measuring only the
+
+voltage of the measurement junction J1 :
+
+
+
+                                          Vmeter = VJ1 + 0
+
+
+
+
+
+                                              Vmeter = VJ1
+
+    This technique is known as hardware compensation, and is employed in analog thermocouple
+
+temperature transmitter designs. Previously we saw an example of this called an ice point, the
+
+purpose of which was to electrically counter the reference junction voltage to render that junction’s
+
+voltage inconsequential as though that junction were immersed in a bath of ice-water.
+
+=== SOURCE_PDF_PAGE 1579 ===
+1552                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+   A modern technique for reference junction compensation more suitable to digital transmitter
+
+designs is called software compensation:
+
+
+
+
+
+                  Compensating for the effects of J2
+
+                 using a second input channel to sense
+
+                  ambient temperature and correcting
+
+                    mathematically in the computer
+
+                                         Junction Copper                                Display
+
+                                            J2
+
+                                                             Vinput    ADC
+
+                                                              Copper
+
+                                                                             µP
+
+                                                         RTD or
+
+ Junction                                              thermistor
+
+
+
+    J1                                                                                       4-20 mA
+
+                                                                       ADC          DAC       output
+
+
+
+
+
+
+
+
+
+    Instead of canceling the effect of the reference junction electrically, we cancel the effect
+
+arithmetically inside the microprocessor-based transmitter. In other words, we let the receiving
+
+analog-digital converter circuit see the difference in voltage between the measurement and reference
+
+junctions (Vinput = VJ1 − VJ2 ), but then after digitizing this voltage measurement we have the
+
+microprocessor add the equivalent voltage value corresponding to the ambient temperature sensed
+
+by the RTD or thermistor (Vrjc ):
+
+
+
+                                 Compensated total = Vinput + Vrjc
+
+
+
+
+
+                              Compensated total = (VJ1 − VJ2 ) + Vrjc
+
+   Since we know the calculated value of Vrjc should be equal to the real reference junction voltage
+
+(VJ2 ), the result of this digital addition should be a compensated total equal only to the measurement
+
+junction voltage VJ1 :
+
+
+
+                               Compensated total = VJ1 − VJ2 + Vrjc
+
+
+
+
+
+                                    Compensated total = VJ1 + 0
+
+
+
+
+
+                                      Compensated total = VJ1
+
+=== SOURCE_PDF_PAGE 1580 ===
+21.4. THERMOCOUPLES                                                                               1553
+
+
+
+   A block diagram of a thermocouple temperature transmitter with software compensation appears
+
+here:
+
+
+
+
+
+                              Digital ("smart") thermocouple
+
+                                temperature transmitter
+
+      ...          Copper                                                             Display
+
+                                  mV
+
+                                          Σ
+
+                                                                                 o
+
+(to thermocouple                                 mV     mV-to-temp               F
+
+       wires)      Vinput   ADC          (sum)          lookup table
+
+      ...
+
+                   Copper           mV
+
+                                                          E,J,K,T,S,N,B, etc.
+
+
+
+                                         temp-to-mV
+
+              RTD or                     lookup table
+
+            thermistor                                                    T/C
+
+                                                          o
+
+                                                           F              type
+
+                                  Ω       Ω-to-temp                                         4-20 mA
+
+                            ADC          lookup table
+
+                                                                                     DAC     output
+
+              Ambient
+
+            temperature
+
+
+
+
+
+    Perhaps the greatest advantage of software compensation is the flexibility to easily switch between
+
+different thermocouple types with no hardware modification. So long as the microprocessor memory
+
+is programmed with look-up tables relating voltage values to temperature values, it may accurately
+
+measure (and compensate for the reference junction of) any thermocouple type. Hardware-based
+
+compensation schemes (e.g. an analog “ice point” circuit) require re-wiring or replacement to
+
+accommodate different thermocouple types, since each ice-point circuit is built to generate a
+
+compensating voltage for a specific type of thermocouple.
+
+
+
+21.4.8        Extension wire
+
+In every thermocouple circuit there must be both a measurement junction and a reference junction:
+
+this is an inevitable consequence of forming a complete circuit (loop) using dissimilar-metal wires.
+
+As we already know, the voltage received by the measuring instrument from a thermocouple will be
+
+the difference between the voltages produced by the measurement and reference junctions. Since
+
+the purpose of most temperature instruments is to accurately measure temperature at a specific
+
+location, the effects of the reference junction’s voltage must be “compensated” for by some means,
+
+either a special circuit designed to add an additional canceling voltage or by a software algorithm
+
+to digitally cancel the reference junction’s effect.
+
+    In order for reference junction compensation to be effective, the compensation mechanism must
+
+“know” the temperature of the reference junction. This fact is so obvious, it hardly requires
+
+mentioning. However, what is not so obvious is how easily this compensation may be unintentionally
+
+defeated simply by installing a different type of wire in a thermocouple circuit.
+
+=== SOURCE_PDF_PAGE 1581 ===
+1554                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+   To illustrate, let us examine a simple type K thermocouple installation, where the thermocouple
+
+connects directly to a panel-mounted temperature indicator by long wires:
+
+
+
+
+
+                                                                    Type K temperature
+
+                                                                          indicator
+
+
+
+
+
+       Yel
+
+
+
+
+
+             Red
+
+                   Type K                           Reference junction
+
+                thermocouple
+
+               (Yellow + Red                               J2
+
+                   wires)
+
+
+
+                                                                 Internal thermistor senses
+
+                                                                 temperature of reference
+
+                                                                 junction (J2) to compensate
+
+                                                                 for that junction’s effect
+
+
+
+
+
+
+
+             Measurement junction
+
+                    J1
+
+
+
+    Like all modern thermocouple instruments, the panel-mounted indicator contains its own internal
+
+reference junction compensation, so that it is able to compensate for the temperature of the reference
+
+junction formed at its connection terminals, where the internal (copper) wires of the indicator join to
+
+the chromel and alumel wires of the thermocouple. The indicator senses this junction temperature
+
+using a small thermistor thermally bonded to the connection terminals.
+
+=== SOURCE_PDF_PAGE 1582 ===
+21.4. THERMOCOUPLES                                                                            1555
+
+
+
+    Now let us consider the same thermocouple installation with a length of copper cable (two wires)
+
+joining the field-mounted thermocouple to the panel-mounted indicator:
+
+
+
+
+
+                                                                        Type K temperature
+
+                                                                              indicator
+
+                            Copper cable (Red + Black wires)
+
+Head        Red
+
+                  Blk
+
+
+
+
+
+          Yel      Red
+
+                           Reference junction
+
+                                  J2                                  Thermistor is measuring
+
+                        Type K                                        temperature at the wrong
+
+                     thermocouple                                     location!
+
+                    (Yellow + Red
+
+                        wires)
+
+
+
+
+
+
+
+
+
+                        Measurement junction
+
+                               J1
+
+
+
+    Even though nothing has changed in the thermocouple circuit except for the type of wires joining
+
+the thermocouple to the indicator, the reference junction has completely shifted position. What
+
+used to be a reference junction (at the indicator’s terminals) is no longer, because now we have
+
+copper wires joining to copper wires. Where there is no dissimilarity of metals, there can be no
+
+thermoelectric potential. At the thermocouple’s connection “head,” however we now have a joining
+
+of chromel and alumel wires to copper wires, thus forming a reference junction in a new location at
+
+the thermocouple head. What is worse, this new location is likely to be at a different temperature
+
+than the panel-mounted indicator, which means the indicator’s reference junction compensation will
+
+be compensating for the wrong temperature.
+
+    The only practical way to avoid this problem is to keep the reference junction where it belongs:
+
+at the terminals of the panel-mounted instrument where the ambient temperature is measured and
+
+the reference junction’s effects accurately compensated. If we must install “extension” wire to join
+
+a thermocouple to a remotely-located instrument, that wire must be of a type that does not form
+
+another dissimilar-metal junction at the thermocouple head, but will form one at the receiving
+
+instrument.
+
+=== SOURCE_PDF_PAGE 1583 ===
+1556                        CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+    An obvious approach is to simply use thermocouple wire of the same type as the installed
+
+thermocouple to join the thermocouple to the indicator. For our hypothetical type K thermocouple,
+
+this means a type K cable installed between the thermocouple head and the panel-mounted indicator:
+
+
+
+
+
+                                                                          Type K temperature
+
+                                                                                indicator
+
+                             Type K thermocouple cable
+
+ Head        Yel
+
+                Red
+
+                                (Yellow + Red wires)
+
+            Yel   Red
+
+
+
+
+
+                                                               Reference junction
+
+                          Type K                                      J2
+
+                       thermocouple
+
+                      (Yellow + Red
+
+                          wires)
+
+
+
+
+
+
+
+
+
+                      Measurement junction
+
+                             J1
+
+
+
+    With chromel joining to chromel and alumel joining to alumel at the head, no dissimilar-metal
+
+junctions are created at the thermocouple. However, with chromel and alumel joining to copper at
+
+the indicator (again), the reference junction has been re-located to its rightful place. This means
+
+the thermocouple head’s temperature will have no effect on the performance of this measurement
+
+system, and the indicator will be able to properly compensate for any ambient temperature changes
+
+at the panel as it was designed to do. The only problem with this approach is the potential expense
+
+of thermocouple-grade cable. This is especially true with some types of thermocouples, where the
+
+metals used are somewhat exotic (e.g. types R, S, and B).
+
+    A more economical alternative, however, is to use something called extension-grade wire to
+
+make the connection between the thermocouple and the receiving instrument. “Extension-grade”
+
+thermocouple wire is made less expensive than full “thermocouple-grade” wire by choosing metal
+
+alloys similar in thermo-electrical characteristics to the real thermocouple wires within modest
+
+temperature ranges. So long as the temperatures at the thermocouple head and receiving instrument
+
+terminals don’t get too hot or too cold, the extension wire metals joining to the thermocouple wires
+
+and joining to the instrument’s copper wires need not be precisely identical to the true thermocouple
+
+wire alloys. This allows for a wider selection of metal types, some of which are substantially less
+
+expensive than the measurement-grade thermocouple alloys. Also, extension-grade wire may use
+
+insulation with a narrower temperature rating than thermocouple-grade wire, reducing cost even
+
+=== SOURCE_PDF_PAGE 1584 ===
+21.4. THERMOCOUPLES                                                                                            1557
+
+
+
+further.
+
+    An interesting historical reference to the use of extension-grade wire appears in Charles Robert
+
+Darling’s 1911 text Pyrometry – A Practical Treatise on the Measurement of High Temperatures. On
+
+page 61, Darling describes “compensating leads” marketed under the brand-name of Peake designed
+
+to be used with platinum-alloy thermocouples. These “compensating” wires were made of two
+
+different copper-nickel alloys, each copper-nickel alloy matched with the respective thermocouple
+
+metal (in this case, pure platinum and a 90%-10% platinum-iridium alloy) to generate an equal and
+
+opposite millivoltage at any reasonable temperature found at the thermocouple head. Thus, the only
+
+reference junction in the thermocouple circuit is where these copper-nickel extension wires joined
+
+with the indicating instrument, rather than being located at the thermocouple head as it would be if
+
+simple copper extension wires were employed. With platinum being such an expensive metal (both
+
+then and now!), the cost savings realized by being able to use cheaper extension wire to connect the
+
+platinum thermocouple to a distant receiving instrument is significant.
+
+    Extension-grade cable is denoted by a letter “X” following the thermocouple letter. For our
+
+hypothetical type K thermocouple system, this would mean type “KX” extension cable:
+
+
+
+
+
+                                                                                     Type K temperature
+
+                                                                                           indicator
+
+                              Type KX "extension" grade cable
+
+ Head          Yel
+
+                  Red
+
+                                     (Yellow + Red wires)
+
+             Yel     Red
+
+
+
+
+
+                                                                         Reference junction
+
+                            Type K                                              J2
+
+                         thermocouple
+
+                        (Yellow + Red
+
+                            wires)
+
+
+
+
+
+
+
+
+
+                        Measurement junction
+
+                               J1
+
+
+
+    Thermocouple extension cable also differs from thermocouple-grade (measurement) cable in the
+
+coloring of its outer jacket. Whereas thermocouple-grade cable is typically16 brown in exterior color,
+
+extension-grade cable is usually colored17 to match the thermocouple plug (yellow for type K, black
+
+for type J, blue for type T, etc.).
+
+ 16 No coloring standard exists in the United States for platinum thermocouple-grade wire (e.g. types R, S, etc.).
+
+ 17 The colors I list here are for thermocouples in the United States.
+
+=== SOURCE_PDF_PAGE 1585 ===
+1558                        CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+21.4.9     Side-effects of reference junction compensation
+
+Reference junction compensation is a necessary part of any precision thermocouple circuit, due to
+
+the inescapable fact of the reference junction’s existence. When you form a complete circuit of
+
+dissimilar metals, you will form both a measurement junction and a reference junction, with those
+
+two junctions’ polarities opposed to one another. This is why reference junction compensation –
+
+whether it takes the form of a hardware circuit or an algorithm in software – must exist within every
+
+precision thermocouple instrument.
+
+    The presence of reference junction compensation in every precision thermocouple instrument
+
+results in an interesting phenomenon: if you directly short-circuit the thermocouple input terminals
+
+of such an instrument, it will always register ambient temperature, regardless of the thermocouple
+
+type the instrument is built or configured for. This behavior may be illustrated by example, first
+
+showing a normal operating temperature measurement system and then with that same system
+
+short-circuited. Here we see a temperature indicator receiving a 4-20 mA current signal from a
+
+temperature transmitter, which is receiving a millivoltage signal from a type “K” thermocouple
+
+sensing a process temperature of 780 degrees Fahrenheit:
+
+
+
+
+
+                                                                  4-20 mA cable
+
+                                                    Transmitter                     Indicator
+
+                                                           Z S
+
+
+
+
+
+                                   Extension wire
+
+         Head
+
+
+
+
+
+                  Yel    Red
+
+                                               Ambient temp. = 68 oF
+
+    Type K
+
+ thermocouple
+
+(Yellow + Red
+
+    wires)
+
+
+
+
+
+
+
+
+
+                   780 oF
+
+
+
+     The transmitter’s internal reference junction compensation feature compensates for the ambient
+
+temperature of 68 degrees Fahrenheit. If the ambient temperature rises or falls, the compensation
+
+will automatically adjust for the change in reference junction potential, such that the output will
+
+still register the process (measurement junction) temperature of 780 degrees F. This is what the
+
+reference junction compensation is designed to do.
+
+=== SOURCE_PDF_PAGE 1586 ===
+21.4. THERMOCOUPLES                                                                                          1559
+
+
+
+   Now, we disconnect the thermocouple from the temperature transmitter and short-circuit the
+
+transmitter’s input:
+
+
+
+
+
+                                                   Jumper             4-20 mA cable
+
+                                                     wire Transmitter               Indicator
+
+                                                                   Z S
+
+
+
+
+
+                                   Extension wire
+
+          Head
+
+
+
+
+
+                     Yel     Red
+
+                                                      Ambient temp. = 68 oF
+
+    Type K
+
+ thermocouple
+
+(Yellow + Red
+
+    wires)
+
+
+
+
+
+
+
+
+
+                      780 oF
+
+
+
+    With the input short-circuited, the transmitter “sees” no voltage at all from the thermocouple
+
+circuit. There is no measurement junction nor a reference junction to compensate for, just a
+
+piece of wire making both input terminals electrically common. This means the reference junction
+
+compensation inside the transmitter no longer performs a useful function. However, the transmitter
+
+does not “know” it is no longer connected to the thermocouple, so the compensation keeps on working
+
+even though it has nothing to compensate for. Recall the voltage equation relating measurement,
+
+reference, and compensation voltages in a hardware-compensated thermocouple instrument:
+
+
+
+                                          Vmeter = VJ1 − VJ2 + Vrjc
+
+    Disconnecting the thermocouple wire and connecting a shorting jumper to the instrument
+
+eliminates the VJ1 and VJ2 terms, leaving only the compensation voltage to be read by the meter18 :
+
+
+
+                                               Vmeter = 0 + Vrjc
+
+
+
+                                                 Vmeter = Vrjc
+
+  18 The effect will be exactly the same for an instrument with software compensation rather than hardware
+
+
+
+compensation. With software compensation, there is no literal Vrjc voltage source, but the equivalent millivolt
+
+value is digitally added to the zero input measured at the thermocouple connection terminals, resulting in the same
+
+effect of measuring ambient temperature.
+
+=== SOURCE_PDF_PAGE 1587 ===
+1560                           CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+   This is why the instrument registers the equivalent temperature created by the reference
+
+junction compensation feature: this is the only signal it “sees” with its input short-circuited. This
+
+phenomenon is true regardless of which thermocouple type the instrument is configured for, which
+
+makes it a convenient “quick test” of instrument function in the field. If a technician short-circuits
+
+the input terminals of any thermocouple instrument, it should respond as though it is sensing
+
+ambient temperature.
+
+
+
+    While this interesting trait is a somewhat useful side-effect of reference junction compensation
+
+in thermocouple instruments, there are other effects that are not quite so useful. The presence of
+
+reference junction compensation becomes quite troublesome, for example, if one tries to simulate
+
+a thermocouple using a precision millivoltage source. Simply setting the millivoltage source to the
+
+value corresponding to the desired (simulation) temperature given in a thermocouple table will yield
+
+an incorrect result for any ambient temperature other than the freezing point of water!
+
+    Suppose, for example, a technician wished to simulate a type K thermocouple at 300 degrees
+
+Fahrenheit by setting a millivolt source to 6.094 millivolts (the voltage corresponding to 300 o F for
+
+type K thermocouples according to the ITS-90 standard). Connecting the millivolt source to the
+
+instrument will not result in an instrument response appropriate for 300 degrees F:
+
+
+
+                                                      4-20 mA cable
+
+                                       Transmitter                    Indicator
+
+                                                Z S
+
+
+
+
+
+
+
+
+
+                                   (Configured for type K)
+
+                                   Ambient temp. = 71 oF
+
+
+
+
+
+
+
+
+
+                                           mV
+
+
+
+                       J    K E T          S
+
+                           7 8 9           mV
+
+
+
+                                       o
+
+                           4   5   6    C
+
+                                       o
+
+                           1   2   3    F
+
+                           0   Enter
+
+
+
+                      Millivolt source
+
+    Instead, the instrument registers 339 degrees because its internal reference junction compensation
+
+feature is still active, compensating for a reference junction voltage that no longer exists. The
+
+millivolt source’s output of 6.094 mV gets added to the compensation voltage (inside the transmitter)
+
+of 0.865 mV – the necessary millivolt value to compensate for a type K reference junction at 71 o F –
+
+with the result being a larger millivoltage (6.959 mV) interpreted by the transmitter as a temperature
+
+of 339 o F.
+
+=== SOURCE_PDF_PAGE 1588 ===
+21.4. THERMOCOUPLES                                                                              1561
+
+
+
+    One way to use a millivoltage source to simulate a desired temperature is for the instrument
+
+technician to “out-think” the transmitter’s compensation feature by specifying a millivolt signal
+
+that is offset by the amount of equivalent voltage generated by the transmitter’s compensation. In
+
+other words, instead of setting the millivolt source to a value of 6.094 mV, the technician should set
+
+the source to only 5.229 mV so the transmitter’s compensation will add 0.865 mV to this value to
+
+arrive at 6.094 mV and properly register as 300 degrees Fahrenheit:
+
+
+
+                                                      4-20 mA cable
+
+                                       Transmitter                    Indicator
+
+                                                Z S
+
+
+
+
+
+
+
+
+
+                                   (Configured for type K)
+
+                                   Ambient temp. = 71 oF
+
+
+
+
+
+
+
+
+
+                                           mV
+
+
+
+                       J    K E T          S
+
+                           7 8 9           mV
+
+
+
+                                       o
+
+                           4   5   6    C
+
+                                       o
+
+                           1   2   3    F
+
+                           0   Enter
+
+
+
+                      Millivolt source
+
+    Years ago, the only suitable piece of test equipment available for generating the precise
+
+millivoltage signals necessary to calibrate thermocouple instruments was a device called a precision
+
+potentiometer. These “potentiometers” used a stable mercury cell battery (sometimes called a
+
+standard cell ) as a voltage reference and a potentiometer with a calibrated knob to output low-
+
+voltage signals. Photographs of two vintage precision potentiometers are shown here:
+
+=== SOURCE_PDF_PAGE 1589 ===
+1562                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+   Of course, modern thermocouple calibrators also provide direct entry of temperature and
+
+automatic compensation to “un-compensate” the transmitter such that any desired temperature
+
+may be easily simulated:
+
+
+
+                                                        4-20 mA cable
+
+                                         Transmitter                    Indicator
+
+                                                  Z S
+
+
+
+
+
+
+
+
+
+                                     (Configured for type K)
+
+                                     Ambient temp. = 71 oF
+
+
+
+
+
+
+
+
+
+                                              o
+
+                                              F
+
+                         J    K E T          S
+
+                             7 8 9           mV
+
+
+
+                                         o
+
+                             4   5   6    C
+
+                                         o
+
+                             1   2   3    F
+
+                             0   Enter
+
+
+
+                  Thermocouple simulator
+
+
+
+    In this example, when the technician sets the calibrator for 300 o F (type K), it measures the
+
+ambient temperature and automatically subtracts 0.865 mV from the output signal, so only 5.229
+
+mV is sent to the transmitter terminals instead of the full 6.094 mV. The transmitter’s internal
+
+reference junction compensation adds the 0.865 mV offset value (thinking it must compensate for
+
+a reference junction that in reality is not there) and “sees” a total signal voltage of 6.094 mV,
+
+interpreting this properly as 300 degrees Fahrenheit.
+
+=== SOURCE_PDF_PAGE 1590 ===
+21.4. THERMOCOUPLES                                                                            1563
+
+
+
+    The following photograph shows the display of a modern thermocouple calibration device (a
+
+Fluke model 744 documenting process calibrator) being used to generate a thermocouple signal. In
+
+this particular example, the thermocouple type is set to type “S” (Platinum-Rhodium/Platinum)
+
+at a temperature of 2650 degrees Fahrenheit:
+
+
+
+
+
+
+
+
+
+    The ITS-90 thermocouple standard declares a millivoltage signal value of 15.032 mV for a type
+
+S thermocouple junction at 2650 degrees F (with a reference junction temperature of 32 degrees
+
+F). Note how the calibrator does not output 15.032 mV even though the simulated temperature
+
+has been set to 2650 degrees F. Instead, it outputs 14.910 mV, which is 0.122 mV less than 15.032
+
+mV. This offset of 0.122 mV corresponds to the calibrator’s local temperature of 70.8 degrees F
+
+(according to the ITS-90 standard for type S thermocouples).
+
+    When the calibrator’s 14.910 mV signal reaches the thermocouple instrument being calibrated
+
+(be it an indicator, transmitter, or even a controller equipped with a type S thermocouple input),
+
+the instrument’s own internal reference junction compensation will add 0.122 mV to the received
+
+signal of 14.910 mV, “thinking” it needs to compensate for a real reference junction. The result
+
+will be a perceived measurement junction signal of 15.032 mV, which is exactly what we want the
+
+instrument to “think” it sees if our goal is to simulate connection to a real type S thermocouple at
+
+a temperature of 2650 degrees F.
+
+=== SOURCE_PDF_PAGE 1591 ===
+1564                              CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+21.4.10        Burnout detection
+
+Another consideration for thermocouples is burnout detection. The most common failure mode
+
+for thermocouples is to fail open, otherwise known as “burning out.” An open thermocouple is
+
+problematic for any voltage-measuring instrument with high input impedance because the lack of a
+
+complete circuit on the input makes it possible for electrical noise from surrounding sources (power
+
+lines, electric motors, variable-frequency motor drives) to be detected by the instrument and falsely
+
+interpreted as a wildly varying temperature.
+
+    For this reason it is prudent to design into the thermocouple instrument some provision for
+
+generating a consistent state in the absence of a complete circuit. This is called the burnout mode
+
+of a thermocouple instrument. A simple thermocouple circuit equipped with burnout detection is
+
+shown in this diagram:
+
+
+
+                                                                                          Burnout
+
+                                                                                           mode
+
+                                                                                          switch Lo
+
+
+
+                                                                              Voltmeter            Hi
+
+
+
+
+
+
+
+                                                                                                  +
+
+                                                                                           mV
+
+                                                                                                  −
+
+
+
+
+
+
+
+    The resistor in this circuit provides a connection to a stable voltage19 in the event of an open
+
+thermocouple. It is sized in the mega-ohm range to minimize its effect during normal operation when
+
+the thermocouple circuit is complete. Only when the thermocouple fails open will the miniscule
+
+current through the resistor have any substantial effect on the voltmeter’s indication. The SPDT
+
+switch provides a selectable burnout mode: in the event of a burnt-out thermocouple, we can
+
+configure the meter to either read high temperature (sourced by the instrument’s internal milli-
+
+voltage source) or low temperature (grounded), depending on what failure mode we deem safest20
+
+for the application.
+
+
+
+
+
+
+
+
+
+   19 For those readers familiar with digital logic gate circuits, this resistor fulfills the same function as a pullup or
+
+
+
+pulldown resistor on the input of a digital gate: providing a stable logic state in the event of a floating input condition.
+
+   20 This is a good application of fail-safe design, where we choose the transmitter’s failure mode based on the safest
+
+
+
+outcome. For example, if our temperature transmitter were being used to sense the temperature of a furnace where
+
+excessive temperature was more dangerous than insufficient temperature, we would want to configure it for “high”
+
+burnout. This way if the thermocouple fails open, the transmitter will report a dangerous (but false) measurement of
+
+furnace temperature to the controller, which in turn will automatically act to decrease the furnace’s actual temperature
+
+(i.e. the safer condition.)
+
+=== SOURCE_PDF_PAGE 1592 ===
+21.5. NON-CONTACT TEMPERATURE SENSORS                                                                       1565
+
+
+
+21.5       Non-contact temperature sensors
+
+Virtually any mass above absolute zero temperature emits electromagnetic radiation (photons,
+
+or light) as a function of that temperature. This basic fact makes possible the measurement of
+
+temperature by analyzing the light emitted by an object. The Stefan-Boltzmann Law of radiated
+
+energy quantifies this fact, declaring that the rate of heat lost by radiant emission from a hot object
+
+is proportional to the fourth power of the absolute temperature:
+
+                                                 dQ
+
+                                                    = eσAT 4
+
+                                                 dt
+
+Where,
+
+  dQ
+
+   dt = Radiant heat loss rate (watts)
+
+  e = Emissivity factor (unitless)
+
+  σ = Stefan-Boltzmann constant (5.67 × 10−8 W / m2 · K4 )
+
+  A = Surface area (square meters)
+
+  T = Absolute temperature (Kelvin)
+
+
+
+    The primary advantage of non-contact thermometry (or pyrometry as high-temperature
+
+measurement is often referred) is rather obvious: with no need to place a sensor in direct contact with
+
+the process, a wide variety of temperature measurements may be made that are either impractical
+
+or impossible to make using any other technology.
+
+    A major disadvantage of non-contact thermometry is that it only reveals the surface temperature
+
+of an object. Sensing the thermal radiation emanated from a pipe, for instance, only tells you the
+
+surface temperature of that pipe and not the true temperature of the fluid within the pipe. Another
+
+example is when doctors use non-contact thermometry to assess irregularities in body temperature:
+
+what they detect is just skin temperature. While it may be true that “hot spots” beneath the
+
+surface of an object may be detectable this way, it is only because the surface temperature of that
+
+object differs as a consequence of the hot spot(s) beneath. If a hotter-than-normal region inside
+
+of an object fails to transfer enough thermal energy to the surface to manifest as a hotter surface
+
+temperature, that region will be invisible to non-contact thermometry.
+
+
+
+   It may surprise some readers to discover that non-contact pyrometry is nearly as old as
+
+thermocouple technology21 , the first non-contact pyrometer being constructed in 1892.
+
+
+
+
+
+
+
+
+
+  21 Although Seebeck discovered thermo-electricity in 1822, the technique of measuring temperature by sensing the
+
+
+
+voltage produced at a dissimilar-metal junction was delayed in practical development until 1886 when rugged and
+
+accurate electrical meters became available for industrial use.
+
+=== SOURCE_PDF_PAGE 1593 ===
+1566                             CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+21.5.1       Concentrating pyrometers
+
+A time-honored design for non-contact pyrometers is to concentrate22 incident light from the surface
+
+of a heated object onto a small temperature-sensing element. A rise in temperature at the sensor
+
+reveals the intensity of the infrared optical energy falling upon it, which as discussed previously is a
+
+function of the target object’s surface temperature (absolute temperature to the fourth power):
+
+
+
+                         Two designs of non-contact pyrometer
+
+
+
+                                                                    Concentrating lens
+
+                    Hot object
+
+                                         Infrared radiation
+
+
+
+
+
+                                                                                         Sensor
+
+
+
+
+
+
+
+                                                                     Concentrating mirror
+
+                    Hot object
+
+                                         Infrared radiation
+
+
+
+
+
+
+
+
+
+                                                                        Sensor
+
+    The fourth-power characteristic of Stefan-Boltzmann’s law means that a doubling of absolute
+
+temperature at the hot object results in sixteen times as much radiant energy falling on the sensor,
+
+and therefore a sixteen-fold increase in the sensor’s temperature rise over ambient. A tripling of
+
+target temperature (absolute) yields eighty one times as much radiant energy, and therefore an 81-
+
+fold increase in sensor temperature rise. This extreme nonlinearity limits the practical application
+
+of non-contact pyrometry to relatively narrow ranges of target temperature wherever good accuracy
+
+is required.
+
+    Thermocouples were the first type of sensor used in non-contact pyrometers, and they still find
+
+application in modern versions of the same technology. Since the sensor does not become nearly
+
+as hot as the target object, the output of any single thermocouple junction at the sensor area will
+
+be quite small. For this reason, instrument manufacturers often employ a series-connected array of
+
+thermocouples called a thermopile to generate a stronger electrical signal.
+
+
+
+
+
+
+
+
+
+   22 Anyone who has ever used a magnifying glass (a concentrating lens) to concentrate sunlight knows how this works.
+
+
+
+If you were to use a magnifying glass to concentrate sunlight onto a thermocouple-type sensor, you could (at least in
+
+principle) infer the temperature of the sun in this manner.
+
+=== SOURCE_PDF_PAGE 1594 ===
+21.5. NON-CONTACT TEMPERATURE SENSORS                                                             1567
+
+
+
+    The basic concept of a thermopile is to connect multiple thermocouple junctions in series so their
+
+voltages will add:
+
+
+
+
+
+
+
+
+
+                   Hot                             Cold
+
+                 junctions                       junctions      Thermopile output
+
+
+
+
+
+
+
+
+
+    Examining the polarity marks of each junction (type E thermocouple wires are assumed in this
+
+example: chromel and constantan), we see that all the “hot” junctions’ voltages aid each other, as do
+
+all the “cold” junctions’ voltages. Like all thermocouple circuits, though, the each “cold” junction
+
+voltage opposes each the “hot” junction voltage. The example thermopile shown in this diagram,
+
+with four hot junctions and four cold junctions, will generate four times the potential difference that
+
+a single type E thermocouple hot/cold junction pair would generate, assuming all the hot junctions
+
+are at the same temperature and all the cold junctions are at the same temperature.
+
+    When used as the detector for a non-contact pyrometer, the thermopile is oriented so all the
+
+concentrated light falls on the hot junctions (the “focal point” where the light focuses to a small
+
+spot), while the cold junctions face away from the focal point to a region of ambient temperature.
+
+Thus, the thermopile acts like a multiplied thermocouple, generating more voltage than a single
+
+thermocouple junction could under the same temperature conditions.
+
+=== SOURCE_PDF_PAGE 1595 ===
+1568                             CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+   A popular design of non-contact pyrometer manufactured for years by Honeywell was the
+
+Radiamatic 23 , using ten thermocouple junction pairs arrayed in a circle. All the “hot” junctions
+
+were placed at the center of this circle where the focal point of the concentrated light fell, while all
+
+the “cold” junctions were situated around the circumference of the circle away from the heat of the
+
+focal point. A table of values showing the approximate relationship between target temperature and
+
+millivolt output for one model of Radiamatic sensing unit reveals the fourth-power function:
+
+
+
+                            Target temperature (K)                Millivolt output
+
+                                    4144 K                            34.8 mV
+
+                                    3866 K                            26.6 mV
+
+                                    3589 K                            19.7 mV
+
+                                    3311 K                            14.0 mV
+
+                                    3033 K                             9.9 mV
+
+                                    2755 K                             6.6 mV
+
+                                    2478 K                             4.2 mV
+
+                                    2200 K                             2.5 mV
+
+                                    1922 K                             1.4 mV
+
+                                    1644 K                             0.7 mV
+
+
+
+    We may test the basic24 validity of the Stefan-Boltzmann law by finding the ratio of temperatures
+
+for any two temperature values in this table, raising that ratio to the fourth power, and seeing if
+
+the millivolt output signals for those same two temperatures match the new ratio. The operating
+
+theory here is that increases in target temperature will produce fourth-power increases in sensor
+
+temperature rise, since the sensor’s temperature rise should be a direct function of radiation power
+
+impinging on it.
+
+    For example, if we were to take 4144 K and 3033 K as our two test temperatures, we find that
+
+the ratio of these two temperature values is 1.3663. Raising this ratio to the fourth power gives us
+
+3.485 for a predicted ratio of millivolt values. Multiplying the 3033 K millivoltage value of 9.9 mV
+
+by 3.485 gives us 34.5 mV, which is quite close to the value of 34.8 mV advertised by Honeywell:
+
+                                               4144 K
+
+                                                      = 1.3663
+
+                                               3033 K
+
+                                                4
+
+                                          4144 K
+
+                                                    = 1.36634 = 3.485
+
+                                          3033 K
+
+
+
+                                          (3.485)(9.9 mV) ≈ 34.8 mV
+
+   If accuracy is not terribly important, and if the range of measured temperatures for the process
+
+is modest, we may take the millivoltage output of such a sensor and interpret it linearly. When
+
+  23 Later versions of the Radiamatic (dubbed the Radiamatic II ) were more than just a bare thermopile and optical
+
+
+
+concentrator, containing electronic circuitry to output a linearized 4-20 mA signal representing target temperature.
+
+  24 Comparing temperature ratios versus thermopile millivoltage ratios assumes linear thermocouple behavior, which
+
+
+
+we know is not exactly true. Even if the thermopile focal point temperatures precisely followed the ratios predicted
+
+by the Stefan-Boltzmann law, we would still expect some inconsistencies due to the non-linearities of thermocouple
+
+voltages. There will also be variations from predicted values due to shifts in radiated light frequencies, changes in
+
+emissivity factor, thermal losses within the sensing head, and other factors that refuse to remain constant over wide
+
+ranges of received radiation intensity. The lesson here is to not expect perfect agreement with theory!
+
+=== SOURCE_PDF_PAGE 1596 ===
+21.5. NON-CONTACT TEMPERATURE SENSORS                                                                            1569
+
+
+
+used in this fashion, a non-contact pyrometer is often referred to as an infrared thermocouple, with
+
+the output voltage intended to connect directly to a thermocouple-input instrument such as an
+
+indicator, transmitter, recorder, or controller. An example of this usage is the OS-36 line of infrared
+
+thermocouples manufactured by Omega.
+
+   Infrared thermocouples are manufactured for a narrow range of temperature (most OS-36 models
+
+limited to a calibration span of 100 o F or less), their thermopiles designed to produce millivolt signals
+
+corresponding to a standard thermocouple type (T, J, K, etc.) over that narrow range.
+
+
+
+21.5.2       Distance considerations
+
+An interesting and useful characteristic of non-contact pyrometers is that their calibration does not
+
+depend on the distance separating the sensor from the target object’s surface25 . This is counter-
+
+intuitive to anyone who has ever stood near an intense radiative heat source: standing in close
+
+proximity to a bonfire, for example, results in much hotter skin temperature than standing far away
+
+from it. Why wouldn’t a non-contact pyrometer register cooler target temperatures when it was far
+
+away, given the fact that infrared radiation from the object spreads out with increased separation
+
+distance? The fact that an infrared pyrometer does not suffer from this limitation is good for our
+
+purposes in measuring temperature, but it doesn’t seem to make sense at first.
+
+    One key to understanding this paradox is to quantify the bonfire experience, where perceived
+
+temperature falls off with increased distance. In physics, this is known as the inverse square law :
+
+the intensity of radiation falling on an object from a point-source decreases with the square of the
+
+distance separating the radiation source from the object. Backing away to twice the distance from
+
+a bonfire results in a four-fold decrease in received infrared radiation; backing way to three times
+
+the distance results in a nine-fold decrease in received radiation.
+
+
+
+
+
+
+
+
+
+ 25 An important caveat to this rule is so long as the target object completely fills the sensor’s field of view (FOV).
+
+
+
+The reason for this caveat will become clear at the conclusion of the explanation.
+
+=== SOURCE_PDF_PAGE 1597 ===
+1570                         CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+
+
+    Placing a sensor at three integer distances (x, 2x, and 3x) from a radiation point-source results
+
+in relative power levels of 100%, 25% (one-quarter), and 11.1% (one-ninth) falling upon the sensor
+
+at those locations, respectively:
+
+
+
+                                         Relative power received at sensors
+
+                   Point-source              100%        25%       11.1%
+
+                   of radiation
+
+                                         x
+
+
+
+                                              2x
+
+
+
+                                                      3x
+
+
+
+    This is a basic physical principle for all kinds of radiation, grounded in simple geometry. If we
+
+examine the radiation flux emanating from a point-source, we find that it must spread out as it
+
+travels in straight lines, and that the spreading-out happens at a rate defined by the square of the
+
+distance. An analogy for this phenomenon is to imagine a spherical latex balloon expanding as air
+
+is blown into it. The surface area of the balloon is proportional to the square of its radius. Likewise,
+
+the radiation flux emanating from a point-source spreads out in straight lines, in all directions,
+
+reaching a total area proportional to the square of the distance from the point (center). The total
+
+flux measured as a sphere will be the same no matter what the distance from the point-source, but
+
+the area it is divided over increases with the square of the distance, and so any object of fixed area
+
+backing away from a point-source of radiation encounters a smaller and smaller fraction of that flux.

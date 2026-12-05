@@ -1,0 +1,50 @@
+2546                                       CHAPTER 31. BASIC PROCESS CONTROL STRATEGIES
+
+screw conveyor changes, the flow rate of powder exiting that screw conveyor will immediately and
+proportionately change. However, the belt conveyor imposes a time delay before the new powder
+feed rate enters the mixing vessel. In other words, the water in the vessel will not “see” the effects of
+a change in flocculant or lime feed rate until after the belt conveyor’s time delay has elapsed. This
+is not a problem if the dead times of both belt conveyors are exactly equal, since this means any
+compensatory change in lime feed rate initiated by the feedforward system will reach the water at
+exactly the same time the new flocculant rate reaches the water. So long as flocculant and lime feed
+rates are precisely balanced with one another at the point in time they reach the mixing vessel, pH
+should remain stable. But what if their arrival times are not coordinated – what will happen to pH
+then?
+    Let us engage in a “thought experiment” to explore the consequences of the flocculant conveyor
+belt moving much slower than, and/or being much longer than, the lime conveyor belt. Suppose
+the flocculant belt imposed a dead time of 60 seconds on flocculant powder making it to the vessel,
+while the lime belt only delayed lime powder transit by 5 seconds from screw conveyor to mixing
+tank. This would mean changes in flocculant flow (set by the hand controller) would compensate
+with changes in lime flow 55 seconds too soon. Now imagine the human operator making a sudden
+increase to the flocculant powder feed rate. The lime feed rate would immediately increase thanks
+to the efforts of the feedforward system. However, since the increased flow rate of lime powder will
+reach the mixing vessel 55 seconds before the increased flow rate of flocculant powder, the effect will
+be a temporary increase in pH value beginning about 5 seconds after the operator’s change, and
+then a settling of pH value back to setpoint20 , as shown in this timing diagram:
+
+
+                HIC setting
+                                                    5 seconds
+
+             Lime feed
+          rate into vessel
+                                                       55 seconds
+
+          Flocculant feed
+          rate into vessel
+
+                   pH value
+                                                           Time
+
+    The obvious solution to this problem is to mechanically alter the belt conveyor systems for equal
+transport times of flocculant and lime powders. If this is impractical, we may achieve a similar
+result by incorporating another signal relay (or digital function block) inserting dead time into the
+feedforward control system. In other words, we can modify the control system in such a way to
+emulate what would be impractical to modify in the process itself.
+  20 This “thought experiment” assumes no compensating action on the part of the feedback pH controller for the sake
+
+of simplicity. However, even if we include the pH controller’s efforts, the problem does not go away. As pH rises due
+to the premature addition of extra lime, the controller will try to reduce the lime feed rate. This will initially reduce
+the degree to which pH deviates from setpoint, but then the reverse problem will occur when the increased flocculant
+enters the vessel 55 seconds later. Now, the pH will drop below setpoint, and the feedback controller will have to
+ramp up lime addition (to the amount it was before the additional lime reached the vessel) to achieve setpoint.

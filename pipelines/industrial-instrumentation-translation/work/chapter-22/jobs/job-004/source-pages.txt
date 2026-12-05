@@ -1,0 +1,1880 @@
+=== SOURCE_PDF_PAGE 1717 ===
+1690                                 CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Perhaps the simplest form of coil excitation is when the coil is energized by 60 Hz AC power
+
+taken from the line power source, such as the case with this Foxboro flowtube. Since motional EMF
+
+is proportional to fluid velocity and to the flux density of the magnetic field, the induced voltage for
+
+such a coil will also be a 60 Hz sine wave whose amplitude varies47 with volumetric flow rate.
+
+    Unfortunately, if there is any stray electric current traveling through the liquid to produce
+
+erroneous voltage drops between the electrodes, chances are it will be 60 Hz AC as well48 . With
+
+the coil energized by 60 Hz AC, any such noise voltage may be falsely interpreted as fluid flow
+
+because the sensor electronics has no way to distinguish between 60 Hz noise in the fluid and a 60
+
+Hz motional EMF caused by fluid flow.
+
+    A more sophisticated solution to this problem uses a pulsed excitation power source for the
+
+flowtube coils. This is called DC excitation by magnetic flowmeter manufacturers, which is a bit
+
+misleading because these “DC” excitation signals often reverse polarity, appearing more like an AC
+
+square wave on an oscilloscope display. The motional EMF for one of these flowmeters will exhibit
+
+the same waveshape, with amplitude once again being the indicator of volumetric flow rate. The
+
+sensor electronics can more easily reject any AC noise voltage because the frequency and waveshape
+
+of the noise (60 Hz, sinusoidal) will not match that of the flow-induced motional EMF signal.
+
+    The most significant disadvantage of pulsed-DC magnetic flowmeters is slower response time to
+
+changing flow rates. In an effort to achieve a “best-of-both-worlds” result, some magnetic flowmeter
+
+manufacturers produce dual-frequency flowmeters which energize their flowtube coils with two mixed
+
+frequencies: one below 60 Hz and one above 60 Hz. The resulting voltage signal intercepted by the
+
+electrodes is demodulated and interpreted as a flow rate.
+
+
+
+
+
+
+
+
+
+  47 For example, in a condition of no liquid flow through the tube, the electrodes will intercept no voltage at all
+
+
+
+when the magnetic excitation is 60 Hz AC. When liquid moves slowly in the forward direction through the tube, a
+
+low-amplitude 60 Hz millivoltage signal will be detected at the electrodes. When liquid moves rapidly in the forward
+
+direction through the tube, the induced 60 Hz AC millivoltage will be greater in amplitude. Any liquid motion in
+
+the reverse direction induces a proportional 60 Hz AC voltage signal whose phase is 180o shifted from the excitation
+
+signal driving the magnetic coils of the flowtube.
+
+  48 We know this because the largest electrical noise sources in industry are electric motors, transformers, and other
+
+
+
+power devices operating on the exact same frequency (60 Hz in the United States, 50 Hz in Europe) as the flowtube
+
+coils.
+
+=== SOURCE_PDF_PAGE 1718 ===
+22.4. VELOCITY-BASED FLOWMETERS                                                                                  1691
+
+
+
+22.4.4       Ultrasonic flowmeters
+
+Ultrasonic flowmeters measure fluid velocity by passing high-frequency sound waves along the fluid
+
+flow path. Fluid motion influences the propagation of these sound waves, which may then be
+
+measured to infer fluid velocity. Two major sub-types of ultrasonic flowmeters exist: Doppler and
+
+transit-time. Both types of ultrasonic flowmeter work by transmitting a high-frequency sound wave
+
+into the fluid stream (the incident pulse) and analyzing the received pulse.
+
+    Doppler flowmeters exploit the Doppler effect, which is the shifting of frequency resulting from
+
+waves emitted by or reflected by a moving object. A common realization of the Doppler effect is the
+
+perceived shift in frequency of a horn’s report from a moving vehicle: as the vehicle approaches the
+
+listener, the pitch of the horn seems higher than normal; when the vehicle passes the listener and
+
+begins to move away, the horn’s pitch appears to suddenly “shift down” to a lower frequency. In
+
+reality, the horn’s frequency never changes, but the velocity of the approaching vehicle relative to
+
+the stationary listener acts to “compress” the sonic vibrations in the air. When the vehicle moves
+
+away, the sound waves are “stretched” from the perspective of the listener.
+
+    The same effect takes place if a sound wave is aimed at a moving object, and the echo’s frequency
+
+is compared to the transmitted (incident) frequency. If the reflected wave returns from a bubble
+
+advancing toward the ultrasonic transducer49 , the reflected frequency will be greater than the
+
+incident frequency. If the flow reverses direction and the reflected wave returns from a bubble
+
+traveling away from the transducer, the reflected frequency will be less than the incident frequency.
+
+This matches the phenomenon of a vehicle’s horn pitch seemingly increasing as the vehicle approaches
+
+a listener and seemingly decreasing as the vehicle moves away from a listener.
+
+    A Doppler flowmeter bounces sound waves off of bubbles or particulate material in the flow
+
+stream, measuring the frequency shift and inferring fluid velocity from the magnitude of that shift.
+
+
+
+
+
+
+
+
+
+                                                                          nt
+
+                                                                     de
+
+                                                                     ci          ed
+
+                                                                    in
+
+                                                                               ct
+
+                                                                           fle
+
+                    Fluid flow                                            re
+
+
+
+
+
+
+
+
+
+    The requirement for there to be objects in the flow stream large enough to reflect sound waves
+
+limits Doppler ultrasonic flowmeters to liquid applications. “Dirty” liquids such as slurries and
+
+wastewater, or liquids carrying a substantial number of gas bubbles (e.g. carbonated beverages)
+
+are good candidate fluids for this technology. It is unrealistic to expect that any gas stream will
+
+be carrying liquid droplets or solid matter large enough to reflect strong echoes, and so Doppler
+
+flowmeters cannot be used to measure gas flow.
+
+
+
+  49 In the industrial instrumentation world, the word “transducer” usually has a very specific meaning: a device
+
+
+
+used to process or convert standardized instrumentation signals, such as 4-20 mA converted into 3-15 PSI, etc. In
+
+the general scientific world, however, the word “transducer” describes any device converting one form of energy into
+
+another. It is this latter definition of the word that I am using when I describe an ultrasonic “transducer” – a device
+
+used to convert electrical energy into ultrasonic sound waves, and vice-versa.
+
+=== SOURCE_PDF_PAGE 1719 ===
+1692                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    The mathematical relationship between fluid velocity (v) and the Doppler frequency shift (∆f )
+
+is as follows, for fluid velocities much less than the speed of sound through that fluid (v << c):
+
+                                                  2vf cos θ
+
+                                           ∆f =
+
+                                                      c
+
+Where,
+
+  ∆f = Doppler frequency shift
+
+  v = Velocity of fluid (actually, of the particle reflecting the sound wave)
+
+  f = Frequency of incident sound wave
+
+  θ = Angle between transducer and pipe centerlines
+
+  c = Speed of sound in the process fluid
+
+
+
+    Note how the Doppler effect yields a direct measurement of fluid velocity from each echo received
+
+by the transducer. This stands in marked contrast to measurements of distance based on time-of-
+
+flight (time domain reflectometry – where the amount of time between the incident pulse and the
+
+returned echo is proportional to distance between the transducer and the reflecting surface), such
+
+as in the application of ultrasonic liquid level measurement. In a Doppler flowmeter, the time delay
+
+between the incident and reflected pulses is irrelevant. Only the frequency shift between the incident
+
+and reflected signals matters. This frequency shift is also directly proportional to the velocity of
+
+flow, making the Doppler ultrasonic flowmeter a linear measurement device.
+
+    Re-arranging the Doppler frequency shift equation to solve for velocity (again, assuming v << c),
+
+                                                   c∆f
+
+                                            v=
+
+                                                  2f cos θ
+
+    Knowing that volumetric flow rate is equal to the product of pipe area and the average velocity
+
+of the fluid (Q = Av), we may re-write the equation to directly solve for calculated flow rate (Q):
+
+                                                   Ac∆f
+
+                                            Q=
+
+                                                  2f cos θ
+
+    A very important consideration for Doppler ultrasonic flow measurement is that the calibration
+
+of the flowmeter varies with the speed of sound through the fluid (c). This is readily apparent by
+
+the presence of c in the above equation: as c increases, ∆f must proportionately decrease for any
+
+fixed volumetric flow rate Q. Since the flowmeter is designed to directly interpret flow rate in terms
+
+of ∆f , an increase in c causing a decrease in ∆f will thus register as a decrease in Q. This means
+
+the speed of sound for a fluid must be precisely known in order for a Doppler ultrasonic flowmeter
+
+to accurately measure flow.
+
+=== SOURCE_PDF_PAGE 1720 ===
+22.4. VELOCITY-BASED FLOWMETERS                                                                  1693
+
+
+
+   The speed of sound through any fluid is a function of that medium’s density and bulk modulus
+
+(how easily it compresses):
+
+                                                s
+
+                                                   B
+
+                                            c=
+
+                                                   ρ
+
+Where,
+
+  c = speed of sound in a material (meters per second)
+
+  B = Bulk modulus (pascals, or newtons per square meter)
+
+  ρ = Mass density of fluid (kilograms per cubic meter)
+
+
+
+    Temperature affects liquid density, and composition (the chemical constituency of the liquid)
+
+affects bulk modulus. Thus, temperature and composition both are influencing factors for Doppler
+
+ultrasonic flowmeter calibration. Pressure is not a concern here, since pressure only affects the
+
+density of gases, and we already know Doppler flowmeters only function with liquids.
+
+    Following on the theme of requiring bubbles or particles of sufficient size, another limitation of
+
+Doppler ultrasonic flowmeters is their inability to measure flow rates of liquids that are too clean
+
+and too homogeneous. In such applications, the sound-wave reflections will be too weak to reliably
+
+measure. Such is also the case when the solid particles have a speed of sound too close to the that of
+
+the liquid, since reflection happens only when a sound wave encounters a material with a markedly
+
+different speed of sound. Doppler-type ultrasonic flowmeters are useless in applications where we
+
+cannot obtain strong sound-wave reflections.
+
+=== SOURCE_PDF_PAGE 1721 ===
+1694                                 CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   Transit-time flowmeters, sometimes called counterpropagation flowmeters, are an alternative to
+
+Doppler ultrasonic flowmeters. A transit-time ultrasonic flowmeter uses a pair of opposed sensors to
+
+measure the time difference between a sound pulse traveling with the fluid flow versus a sound pulse
+
+traveling against the fluid flow. Since the motion of fluid tends to carry a sound wave along, the
+
+sound pulse transmitted downstream will make the journey faster than a sound pulse transmitted
+
+upstream50 :
+
+
+
+
+
+
+
+
+
+                                                                   m
+
+                                                               stre
+
+                    Fluid flow                                up
+
+                                                                    a
+
+                                                                            tre
+
+                                                                               m
+
+                                                                                a
+
+                                                                        ns
+
+                                                                        w
+
+                                                                   do
+
+
+
+
+
+
+
+
+
+   The rate of volumetric flow through a transit-time flowmeter is a simple function of the upstream
+
+and downstream propagation times:
+
+                                                        tup − tdown
+
+                                                Q=k
+
+                                                        (tup )(tdown )
+
+Where,
+
+   Q = Calculated volumetric flow rate
+
+   k = Constant of proportionality
+
+   tup = Time for sound pulse to travel from downstream location to upstream location (upstream,
+
+against the flow)
+
+   tdown = Time for sound pulse to travel from upstream location to downstream location
+
+(downstream, with the flow)
+
+
+
+    An interesting characteristic of transit-time velocity measurement is that the ratio of transit time
+
+difference over transit time product remains constant with changes in the speed of sound through
+
+the fluid51 . When this equation is cast into terms of path length (L), fluid velocity (v), and sound
+
+velocity (c), the equation simplifies to Q = 2kv
+
+                                               L , proving that the transit-time flowmeter is linear just
+
+like the Doppler flowmeter, with the advantage of being immune to changes in the fluid’s speed of
+
+sound. Changes in bulk modulus resulting from changes in fluid composition, or changes in density
+
+resulting from compositional, temperature, or pressure variations therefore have little effect on a
+
+transit-time flowmeter’s accuracy.
+
+
+
+  50 This phenomenon is analogous to paddling a canoe across the width of a river, with the canoe bow angled upstream
+
+
+
+versus angled downstream. Angled upstream, the canoeist must overcome the velocity of the river and therefore takes
+
+longer to reach the other side. Angled downstream, the river’s velocity aids the canoeist’s efforts and therefore the
+
+trip takes less time.
+
+  51 If you would like to prove this to yourself, you may do so by substituting path length (L), fluid velocity (v), and
+
+                                                                     L                  L
+
+sound velocity (c) for the times in the flow formula. Use tup = c−v     and tdown = c+v     as your substitutions, then
+
+algebraically reduce the flow formula until you find that all the c terms cancel. Your final result should be Q = 2kv
+
+                                                                                                                   L
+
+                                                                                                                      .
+
+=== SOURCE_PDF_PAGE 1722 ===
+22.4. VELOCITY-BASED FLOWMETERS                                                                                 1695
+
+
+
+    Not only are transit-time ultrasonic flowmeters immune to changes in the speed of sound, but
+
+they are also able to measure that sonic velocity independent of the flow rate. The equation for
+
+calculating speed of sound based on upstream and downstream propagation times is as follows:
+
+                                                            
+
+                                            L tup + tdown
+
+                                       c=
+
+                                            2 (tup )(tdown )
+
+Where,
+
+   c = Calculated speed of sound in fluid
+
+   L = Path length
+
+   tup = Time for sound pulse to travel from downstream location to upstream location (upstream,
+
+against the flow)
+
+   tdown = Time for sound pulse to travel from upstream location to downstream location
+
+(downstream, with the flow)
+
+
+
+    While not necessary or even particularly relevant for the direct purpose of flow measurement,
+
+this inference of the fluid’s speed of sound is nevertheless useful as a diagnostic tool. If the true
+
+speed of sound for the fluid is known either by direct laboratory measurement of a sample or by
+
+chemical analysis52 of a sample, this speed may be compared against the flowmeter’s reported speed
+
+of sound to check the flowmeter’s absolute transit time measurement accuracy. Certain problems
+
+within the sensors or within the sensor electronics may be detected in this way.
+
+
+
+    A requirement for reliable operation of a transit-time ultrasonic flowmeter is that the process fluid
+
+be free from gas bubbles or solid particles which might scatter or obstruct the sound waves. Note that
+
+this is precisely the opposite requirement of Doppler ultrasonic flowmeters, which require bubbles
+
+or particles to reflect sound waves. These opposing requirements neatly distinguish applications
+
+suitable for transit-time flowmeters from applications suitable for Doppler flowmeters, and also raise
+
+the possibility of using transit-time ultrasonic flowmeters on gas flowstreams as well as on liquid
+
+flowstreams.
+
+
+
+
+
+
+
+
+
+  52 An instrument called a gas chromatograph is able to provide live measurement of gas composition, with a computer
+
+
+
+calculating the average speed of sound for the gas given the known types and percentages of each molecular compound
+
+comprising the gas mixture. It just so happens that gas composition analysis by chromatograph is something typically
+
+done for custody transfer flow measurement of natural gas anyway, for the primary purpose of calculating the gas’s
+
+heating value as a fuel, and therefore no additional investment of instrumentation is necessary to calculate the gas’s
+
+speed of sound in this application.
+
+=== SOURCE_PDF_PAGE 1723 ===
+1696                                        CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    One potential problem with any ultrasonic flowmeter is being able to measure the true average
+
+fluid velocity when the flow profile changes with Reynolds number. If just one ultrasonic “beam” is
+
+used to probe the fluid velocity, the path this beam takes will likely see a different velocity profile
+
+as the flow rate changes (and the Reynolds number changes along with it). Recall the difference
+
+in fluid velocity profiles between low Reynolds number flows (left) and high Reynolds number flows
+
+(right):
+
+
+
+                        Laminar flow (low Re)                                      Turbulent flow (high Re)
+
+                              pipe wall                                                     pipe wall
+
+
+
+
+
+                                                 Velocity                                                     Velocity
+
+           Fluid flow                            "profile"                Fluid flow
+
+                                                                                                              "profile"
+
+                             pipe wall                                                      pipe wall
+
+
+
+
+
+
+
+
+
+    A popular way to mitigate this problem is to use multiple sensor pairs, sending acoustic signals
+
+along multiple paths through the fluid (i.e. a multipath ultrasonic flowmeter), and to average the
+
+resulting velocity measurements. Dual-beam transit-time flowmeters have been in use for well over
+
+a decade at the time of this writing (2009), and one manufacturer even has a five beam ultrasonic
+
+flowmeter model which they claim maintains an accuracy of ± 0.15% through the laminar-to-
+
+turbulent flow regime transition53 . A simplified illustration of a Daniel four-beam (or four “chord”)
+
+ultrasonic flowmeter is shown here:
+
+
+
+                                          Daniel 4-chord ultrasonic flowmeter
+
+
+
+                                                              Chord A
+
+
+
+                                                              Chord B
+
+
+
+
+
+                                                              Chord C
+
+
+
+                                                              Chord D
+
+
+
+
+
+
+
+                                                             (end view)
+
+
+
+
+
+    Multipath ultrasonic flowmeters, by virtue of measuring more than one sound wave path through
+
+the fluid, also have the ability to detect irregular flow profiles. Each sonic path between sensor pairs
+
+in a transit-time ultrasonic flowmeter, called a chord, measures flow velocity. The velocities reported
+
+for each chord may be compared to the flowmeter’s calculated average flow velocity, and expressed
+
+as velocity ratios. A particular chord measuring a velocity greater than the flowmeter’s average will
+
+report a velocity ratio greater than one (> 1), whereas a chord measuring a velocity less than the
+
+meter’s average will report a velocity ratio less than one (< 1). In the Daniel four-chord ultrasonic
+
+flowmeter, two chords (B and C) measure velocity near the center of the pipe while the others (A
+
+and D) measure velocity closer to the pipe walls. In normal operation, the center chord velocity
+
+  53 See page 10 of Friedrich Hofmann’s Fundamentals of Ultrasonic Flow Measurement for industrial applications
+
+
+
+paper.
+
+=== SOURCE_PDF_PAGE 1724 ===
+22.4. VELOCITY-BASED FLOWMETERS                                                                   1697
+
+
+
+ratios should exceed the outer chord velocity ratios by a small amount, since the flow profiles of
+
+laminar and turbulent flow regimes alike exhibit a greater velocity at the center of a pipe than near
+
+the walls of a pipe.
+
+    Another parameter called profile factor expresses the chord velocity factors as a ratio, inner
+
+                                               B+C
+
+velocity factors over outer velocity factors: A+D   , a number which should always exceed one (> 1).
+
+The exact value of this profile factor varies with the flowmeter’s installation, and may shift over
+
+time if the flow profile shifts for some reason (e.g. partial blockage in a flow conditioner, piping
+
+change, accumulation of debris on pipe wall). For example, a pipe accumulating dirt or other solid
+
+material on its walls over time will tend to slow down the velocity of fluid near the walls compared
+
+to the velocity of fluid in the center. This has the effect of decreasing chord A and D velocity ratios
+
+while increasing chord B and C velocity ratios, which in turn increases the profile factor value. In
+
+this regard, the profile factor value for an operating flowmeter may be an important diagnostic tool,
+
+indicating some physical abnormality within the piping.
+
+    As previously mentioned, it is possible for a transit-time ultrasonic flowmeter to measure the
+
+speed of sound through the fluid from the sum of the upstream and downstream transit times.
+
+Multipath transit-time flowmeters may use this feature to cross-check calculated speed of sound
+
+values measured by each chord, as a self-diagnostic tool. Since each chord measures the same gas
+
+composition, each chord’s calculated speed of sound should be exactly equal. Significant differences
+
+in calculated speed of sound between chords suggests a failure in the acoustic sensor(s) or electronics
+
+for the errant chord.
+
+
+
+    Some modern ultrasonic flowmeters have the ability to switch back and forth between Doppler
+
+and transit-time (counterpropagation) modes, automatically adapting to the fluid being sensed. This
+
+capability enhances the suitability of ultrasonic flowmeters to a wider range of process applications.
+
+    Ultrasonic flowmeters are adversely affected by swirl and other large-scale fluid disturbances,
+
+and as such may require substantial lengths of straight pipe upstream and downstream of the
+
+measurement flowtube to stabilize the flow profile.
+
+    Like magnetic flowmeters, ultrasonic flowmeters are completely non-obstructive, which means
+
+they exhibit extremely low permanent pressure loss and will not accumulate debris.
+
+    Advances in ultrasonic flow measurement technology have reached a point where it is now feasible
+
+to consider ultrasonic flowmeters for custody transfer measurement of natural gas. The American
+
+Gas Association has released a report specifying the use of multipath transit-time ultrasonic
+
+flowmeters in this capacity (Report #9). As with the AGA’s #3 (orifice plate) and #7 (turbine)
+
+high-accuracy gas flow measurement standards, the AGA9 standard requires the addition of pressure
+
+and temperature instruments on the gas line to measure gas pressure and temperature in order
+
+to calculate flow either in units of mass or in units of standardized volume (e.g. SCFM). The
+
+measurement of temperature and pressure for a transit-time ultrasonic flowmeter has nothing to do
+
+with correcting errors within the meter itself, since we know transit-time flowmeters are inherently
+
+immune to changes in gas density or composition. Temperature and pressure measurements
+
+are necessary for custody transfer applications simply because ultrasonic flowmeters, like turbine
+
+flowmeters, measure only volumetric flow. The fair sale and purchase of a gas requires measurement
+
+of molecular quantity, not just volume, which is why a flow computer requires measurements of
+
+pressure and temperature in order to convert the ultrasonic flowmeter’s volumetric output to either
+
+mass flow or standardized volumetric flow.
+
+=== SOURCE_PDF_PAGE 1725 ===
+1698                                CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   A unique advantage of ultrasonic flow measurement is the ability to measure flow through
+
+the use of temporary clamp-on sensors rather than a specialized flowtube with built-in ultrasonic
+
+transducers. While clamp-on sensors are not without their share of problems54 , they constitute an
+
+excellent solution for certain flow measurement applications.
+
+   An important criterion for successful application of a clamp-on flowmeter is that the pipe material
+
+be homogeneous in nature, to efficiently conduct sound waves between the process fluid and the
+
+clamp-on transducers. Porous pipe materials such as clay and concrete are therefore unsuitable for
+
+clamp-on ultrasonic flow measurement.
+
+
+
+
+
+
+
+
+
+   54 Most notably, the problem of achieving good acoustic coupling with the pipe wall so signal transmission to the
+
+
+
+fluid and signal reception back to the sensor may be optimized. Also, there is the potential for sound waves to “ring
+
+around the pipe” instead of travel through the fluid with clamp-on ultrasonic flowmeters because the sound waves
+
+must travel through the full thickness of the pipe walls in order to enter and exit the fluid stream.
+
+=== SOURCE_PDF_PAGE 1726 ===
+22.4. VELOCITY-BASED FLOWMETERS                                                                     1699
+
+
+
+22.4.5     Optical flowmeters
+
+A relatively recent development in industrial flow measurement is the use of light to measure the
+
+velocity of a fluid through a pipe. One such technology referred to as Laser-Two-Focus (L2F) uses
+
+two laser beams to detect the passage of any light-scattering particles carried along by the moving
+
+fluid:
+
+
+
+                                   L2F optical flowmeter
+
+                                                                              Pulse signal
+
+                                                                          t
+
+                                                                              Pulse signal
+
+                     Optical sensors
+
+                                     scattered
+
+                                       light
+
+
+
+
+
+
+
+
+
+              particle
+
+                                      scattered
+
+                                        light
+
+
+
+             Fluid velocity
+
+                  (v)                                  Optical window
+
+
+
+
+
+
+
+                                                       d
+
+                         Laser light beams
+
+
+
+
+
+                                     Dual-beam laser
+
+                                       light source
+
+
+
+
+
+                                                       d
+
+                                                  v=
+
+                                                       t
+
+Where,
+
+  v = Velocity of particle
+
+  d = Distance separating laser beams
+
+  t = Time difference between sensor pulses
+
+
+
+    As a particle passes through each laser beam, it redirects the light away from its normal straight-
+
+line path in such a way that an optical sensor (one per beam) detects up the scattered light and
+
+generates a pulse signal. As that same particle passes through the second beam, the scattered light
+
+excites a second optical sensor to generate a corresponding pulse signal. The time delay between two
+
+successive pulses is inversely proportional to the velocity of that particle. This technique is analogous
+
+to the that used by law-enforcement officers to measure the speed of a vehicle on a highway when
+
+=== SOURCE_PDF_PAGE 1727 ===
+1700                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+viewed from an aircraft: measure how much time elapses as the vehicle passes between two marks
+
+on the road spaced a known distance from each other.
+
+    L2F flowmeters of course rely on the continual presence of light-scattering particles within the
+
+fluid. These particles could be either liquid droplets or solids within a gas stream, or they could be
+
+solid particles or bubbles in a liquid stream.
+
+
+
+    An alternative to passing laser beams across the entire width of the pipe is to shrink the assembly
+
+down to the size of a probe which may be inserted into a pipe. While minimizing installation and
+
+maintenance costs, this approach suffers the disadvantage of sensing velocity at only one point within
+
+the flow stream, much like a classic Pitot tube. In order to obtain a measurement of bulk (average)
+
+fluid velocity, the raw velocity measurement provided by the sensor must be corrected based on
+
+the expected Reynolds number for the process fluid, which is why insertion L2F flowmeters are
+
+equipped with pressure and temperature transmitters in addition to the optical probe. When the
+
+three measurements (pressure, temperature, and velocity at the probe) are combined, the Reynolds
+
+number may be calculated which then predicts how “flat” (consistent) the velocity profile is for the
+
+fluid stream:
+
+
+
+                                L2F insertion-style flowmeter
+
+
+
+
+
+                particle
+
+
+
+
+
+                                       Flow
+
+                                      profile
+
+
+
+
+
+
+
+                           Probe                                  PT            TT
+
+
+
+                                       Flow computer
+
+
+
+
+
+                                                                       Corrected gas
+
+                                                                         flow rate
+
+                                   Pipe size = x
+
+                                   Insertion depth = y
+
+
+
+
+
+    For example, if the probe velocity, pressure, temperature, and dimensional parameters indicate a
+
+high Reynolds number, it means the velocity profile will be relatively flat, and thus the single-point
+
+velocity measurement at the probe will be a fair representation of velocity across the entire width of
+
+the pipe. However, if the parameters indicate a low Reynolds number, it means the velocity profile
+
+will have a more pronounced “bullet” shape, and therefore the velocities near the pipe walls will be
+
+substantially less than the velocity at the center. The flow computer uses this predicted velocity
+
+profile to interpret the probe’s single-point velocity measurement and calculate the average velocity
+
+of the entire flowstream.
+
+=== SOURCE_PDF_PAGE 1728 ===
+22.4. VELOCITY-BASED FLOWMETERS                                                                  1701
+
+
+
+    A more sophisticated technique for optical flow measurement relies on the principle of
+
+scintillation, whereby the fluid itself warps the path of light passing through, rather than entrained
+
+particulate matter scattering the light. Scintillation is the same phenomenon responsible for the
+
+“twinkling” of stars and city lights viewed from a long distance: as air passes between the light
+
+and the observer, pockets of air having different density (due to differences in temperature) and/or
+
+sufficient turbulence cause some of the light to be refracted away from an otherwise straight-line
+
+path, making it appear as though the light source is randomly vibrating or oscillating. In fact, the
+
+phenomenon of scintillation has been used for the measurement of air velocity (anemometry) for
+
+many years before its application to industrial flow measurement.
+
+    Velocity measurements are inferred by a scintillation flowmeter much the same as they are by
+
+an L2F optical flowmeter: measuring the time difference between two sensors’ detection of the same
+
+scintillation pattern. Therefore, the scintillation flowmeter applies the same basic formula v = dt to
+
+calculate fluid velocity. A simplified diagram of a scintillation flowmeter is shown here:
+
+
+
+                            Scintillation optical flowmeter
+
+
+
+                                                     Signal-processing
+
+                                                        computer
+
+
+
+                    Optical sensors
+
+                                                                           Fluid velocity
+
+
+
+
+
+
+
+                                        Light
+
+           Fluid velocity
+
+                (v)                                Optical window
+
+
+
+
+
+
+
+
+
+                                                   Lens
+
+
+
+
+
+
+
+                                 LED light source
+
+
+
+   Scintillation-style optical flowmeters require a long optical path in order to maximize the angle
+
+at which light will be refracted. Thus, they function best when used to measure across the full
+
+diameter of a pipe. An interesting feature of this flowmeter technology is that it functions best when
+
+the flow regime is highly turbulent, since increased fluid turbulence leads to greater scintillation.
+
+=== SOURCE_PDF_PAGE 1729 ===
+1702                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    Both L2F and scintillation flowmeters have phenomenal turndown ratios. At the low end of
+
+the velocity measurement range, an L2F meter is limited by the number of particles entrained in
+
+the flow stream and also by the random motions of particles which might be misinterpreted by the
+
+flowmeter as bulk motion of the fluid. Scintillation flowmeters are limited at the low end of their
+
+measurement range by loss of turbulence, which of course is one of the driving mechanisms of the
+
+scintillation effect. However, it should be noted that in both cases the low-velocity measuring limit
+
+is quite low in comparison to other types of flowmeters. With no moving parts and using light as
+
+the sensing medium, the upper limit for an optical flowmeter can extend into supersonic velocities.
+
+This combination of excellent low-velocity and high-velocity sensing yields practical turndown ratios
+
+of 1000:1 or more.
+
+
+
+   Optical flowmeters have been successfully used in one of the more challenging industrial flow
+
+measurement applications in existence: flare gas flow metering. A “flare” is a continually-ignited
+
+burner used as a safety relief point for flammable gases in industries such as petroleum production
+
+and refining where a need exists to occasionally vent these gases to the atmosphere:
+
+
+
+
+
+
+
+
+
+    Ideally, flares operate with no flow of gas to them except during emergency conditions, and then
+
+when there is an emergency the flow rate can be very high. In order to accurately measure the
+
+low “quiescent” flow of gas to a flare during non-emergency operation (due to pressure relief valve
+
+leakage and other inefficiencies) while still being able to register full flow rates during emergencies,
+
+the flowmeter must have an extremely large turndown ratio (rangeability).
+
+    Gas sent to a flare typically varies widely in composition, temperature, and pressure, especially
+
+when multiple processing units share a common flare. The random variability of the gas eliminates
+
+many types of flowmeters from consideration. Pressure-based flowmeters such as orifice plates suffer
+
+from calibration errors due to density changes, as well as poor turndown ratio. Thermal mass
+
+flowmeters suffer from calibration errors due to changes in the specific heat value of the flare gas.
+
+Velocity-based gas flowmeters (e.g. turbine, vortex, ultrasonic) are not affected by compositional
+
+changes to the extent that pressure-based and thermal flowmeters are, but few exhibit the degree of
+
+turndown necessary to accurately measure the full range of flare gas flow. Multi-path transit-time
+
+ultrasonic flowmeters show promise in this challenging application, but their relatively high cost
+
+(especially at the large pipe diameters typical of flare headers) is a limiting factor.
+
+=== SOURCE_PDF_PAGE 1730 ===
+22.5. POSITIVE DISPLACEMENT FLOWMETERS                                                           1703
+
+
+
+22.5      Positive displacement flowmeters
+
+A positive displacement flowmeter is a cyclic mechanism built to pass a fixed volume of fluid through
+
+with every cycle. Every cycle of the meter’s mechanism displaces a precisely defined (“positive”)
+
+quantity of fluid, so that a count of the number of mechanism cycles yields a precise quantity for the
+
+total fluid volume passed through the flowmeter. Many positive displacement flowmeters are rotary
+
+in nature, meaning each shaft revolution represents a certain volume of fluid has passed through the
+
+meter. Some positive displacement flowmeters use pistons, bellows, or expandable bags working on
+
+an alternating fill/dump cycle to measure discrete fluid quantities.
+
+    Positive displacement flowmeters have been the traditional choice for residential and commercial
+
+natural gas flow and water flow measurement in the United States (a simple application of custody
+
+transfer flow measurement, where the fluid being measured is a commodity bought and sold). The
+
+cyclic nature of a positive displacement meter lends itself well to total gas quantity measurement
+
+(and not just flow rate), as the mechanism may be coupled to a mechanical counter which is read by
+
+utility personnel on a monthly basis. A rotary gas flowmeter is shown in the following photograph.
+
+Note the odometer-style numerical display on the left-hand end of the meter, totalizing gas usage
+
+over time:
+
+
+
+
+
+
+
+
+
+   Positive displacement flowmeters rely on moving parts to shuttle quantities of fluid through
+
+them, and these moving parts must effectively seal against each other to prevent leakage past the
+
+mechanism (which will result in the instrument indicating less fluid passing through than there
+
+actually is). In fact, the defining characteristic of any positive displacement device is that fluid
+
+cannot move through without actuating the mechanism, and that the mechanism cannot move
+
+=== SOURCE_PDF_PAGE 1731 ===
+1704                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+without fluid passing through. This stands in contrast to machines such as centrifugal pumps and
+
+turbines, where it is possible for the moving part (the impeller or turbine wheel) to jam in place and
+
+still have fluid pass through the mechanism. If a positive displacement mechanism jams, fluid flow
+
+absolutely halts.
+
+     The finely-machined mechanical components of a positive displacement flowmeter will suffer
+
+damage from grit or other abrasive materials present in the fluid, which means these flowmeters
+
+are applicable only to clean fluid flowstreams. Even with clean fluid flowing through, the sealing
+
+surfaces of the mechanisms are subject to wear and accumulating inaccuracies over time. However,
+
+there is really nothing more definitive for measuring volumetric flow rate than an instrument built
+
+to measure individual volumes of fluid with each mechanical cycle. As one might guess, these
+
+instruments are completely immune to swirl and other large-scale fluid turbulence, and may be
+
+installed nearly anywhere in a piping system (i.e. no need for long sections of straight-length pipe
+
+upstream or downstream). So long as the fluid is clean, high viscosity poses no problem for a positive
+
+displacement flowmeter, which makes them well-suited to the measurement of such fluids as syrups,
+
+gels, and heavy oils. Positive displacement flowmeters are also very linear, since mechanism cycles
+
+are directly proportional to fluid volume.
+
+=== SOURCE_PDF_PAGE 1732 ===
+22.5. POSITIVE DISPLACEMENT FLOWMETERS                                                        1705
+
+
+
+    A large positive displacement flowmeter used to measure the flow of liquid (registering total
+
+accumulated volume in units of gallons) is shown here, having been cut away for use as an
+
+instructional display:
+
+
+
+
+
+
+
+
+
+    The left-hand photograph shows the gear mechanism used to convert rotor motion into a visible
+
+total readout. The right-hand photograph shows a close-up of the interlocking rotors (one with
+
+three lobes, the other with four slots which those lobes mesh with). Both the lobes and slots are
+
+spiral-shaped, such that fluid passing along the spiral pathways must “push” the lobes out of the
+
+slots and cause the rotors to rotate. So long as there is no leakage between rotor lobes and slots,
+
+rotor turns will have a precise relationship to fluid volume passed through the flowmeter.
+
+=== SOURCE_PDF_PAGE 1733 ===
+1706                             CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.6      Standardized volumetric flow
+
+The majority of flowmeter technologies operate on the principle of interpreting fluid flow based on
+
+the velocity of the fluid. Magnetic, ultrasonic, turbine, and vortex flowmeters are prime examples,
+
+where the sensing elements (of each meter type) respond directly to fluid velocity. Translating fluid
+
+velocity into volumetric flow is quite simple, following this equation:
+
+
+
+                                                Q = Av
+
+Where,
+
+  Q = Volumetric flow rate (e.g. cubic feet per minute)
+
+  A = Cross-sectional area of flowmeter throat (e.g. square feet)
+
+  v = Average fluid velocity at throat section (e.g. feet per minute)
+
+
+
+    Positive displacement flowmeters are even more direct than velocity-sensing flowmeters. A
+
+positive displacement flowmeter directly measures volumetric flow, counting discrete volumes of
+
+fluid as it passes through the meter.
+
+    Even pressure-based flowmeters such as orifice plates and venturi tubes are usually calibrated
+
+to measure in units of volume over time (e.g. gallons per minute, barrels per hour, cubic feet per
+
+second, etc.). For a great many industrial fluid flow applications, measurement in volumetric units
+
+makes sense.
+
+    This is especially true if the fluid in question is a liquid. Liquids are essentially incompressible:
+
+that is, they do not easily yield in volume to applied pressure. This makes volumetric flow
+
+measurement relatively simple for liquids: one cubic foot of a liquid at high pressure inside a process
+
+vessel will occupy approximately the same volume (≈ 1 ft3 ) when stored in a barrel at atmospheric
+
+pressure.
+
+    Gases and vapors, however, easily change volume under the influences of both pressure and
+
+temperature. In other words, a gas will yield to an increasing pressure by decreasing in volume
+
+as the gas molecules are forced closer together, and it will yield to a decreasing temperature by
+
+decreasing in volume as the kinetic energy of the individual molecules is reduced. This makes
+
+volumetric flow measurement more complex for gases than for liquids. One cubic foot of gas at
+
+high pressure and temperature inside a process vessel will not occupy one cubic foot under ambient
+
+pressure and temperature conditions.
+
+=== SOURCE_PDF_PAGE 1734 ===
+22.6. STANDARDIZED VOLUMETRIC FLOW                                                                1707
+
+
+
+   The practical difference between volumetric flow measurement for liquids versus gases is easily
+
+seen through an example where we measure the volumetric flow rate before and after a pressure-
+
+reduction valve:
+
+
+
+
+
+
+
+  Liquid flow                   Downstream flowmeter registers the same
+
+                            volumetric flow, because liquids are incompressible.
+
+
+
+    Q = 430 ft3/min                                                             Q = 430 ft3/min
+
+                           P = 250 PSIG                      P = 140 PSIG
+
+
+
+
+
+
+
+        Volumetric                                                                   Volumetric
+
+        flowmeter                                                                    flowmeter
+
+
+
+                              Liquid                            Liquid
+
+                                           Pressure drop
+
+                                           across valve
+
+
+
+
+
+   Gas flow                         Downstream flowmeter registers more
+
+                                volumetric flow, because the gas has expanded!
+
+
+
+    Q = 430 ft3/min                                                             Q = 736 ft3/min
+
+                           P = 250 PSIG                      P = 140 PSIG
+
+
+
+
+
+
+
+        Volumetric                                                                   Volumetric
+
+        flowmeter                                                                    flowmeter
+
+
+
+                                Gas                              Gas
+
+                                           Pressure drop
+
+                                           across valve
+
+
+
+    The volumetric flow rate of liquid before and after the pressure-reducing valve is the same, since
+
+the volume of a liquid does not depend on the pressure applied to it (i.e. liquids are incompressible).
+
+The volumetric flow rate of the gas, however, is significantly greater following the pressure-reducing
+
+valve than before, since the reduction in pressure allows the gas to expand (i.e. less pressure means
+
+the gas occupies a greater volume).
+
+    What this tells us is that volumetric flow measurement for gas is virtually meaningless without
+
+accompanying data on pressure and temperature. A flow rate of “430 ft3 /min” reported by
+
+a flowmeter measuring gas at 250 PSIG means something completely different than the same
+
+volumetric flow rate (430 ft3 /min) reported at a different line pressure.
+
+=== SOURCE_PDF_PAGE 1735 ===
+1708                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+    One solution to this problem is to dispense with volumetric flow measurement altogether in favor
+
+of mass flow measurement, constructing the flowmeter in such a way that the actual mass of the
+
+gas molecules is measured as they pass through the instrument. This approach is explored in more
+
+detail in section 22.7 beginning on page 1712. A more traditional approach to this problem is to
+
+specify gas flow in volume units per time, at some agreed-upon (standardized) set of pressure and
+
+temperature conditions. This is known as standardized volumetric flow measurement.
+
+    Referring to our pictorial example previously shown, imagine if we took a sample of the gas
+
+flowing at a line pressure of 250 PSIG and let that sample expand to atmospheric pressure (0
+
+PSIG), measuring its new volume under those new conditions. For the sake of keeping this example
+
+simple, we will consider only a change in pressure, but not a change in temperature. Obviously,
+
+one cubic foot of gas at 250 PSIG would expand to a far greater volume than 1 ft3 at atmospheric
+
+pressure. This ratio of “standard volume” to “actual volume” (in the pressurized pipe) could then
+
+be used to scale the flowmeter’s measurement, so that the flowmeter registers in standard cubic feet
+
+per minute, or SCFM :
+
+
+
+
+
+                                                      18 cubic feet of gas after expansion
+
+                                                     to atmospheric ("standard") pressure
+
+                                                          and temperature conditions
+
+                                                    P = 0 PSIG
+
+
+
+
+
+
+
+
+
+       Q = 430 ACFM
+
+                             P = 250 PSIG
+
+
+
+
+
+
+
+         Volumetric
+
+         flowmeter                                            Q = 7743 SCFM
+
+
+
+
+
+                                    One cubic foot
+
+                                     of gas in pipe
+
+                                  ("actual" conditions)
+
+
+
+    Assuming the same temperature inside the pipe as outside, the expansion ratio for this gas will be
+
+approximately 18:1, meaning the “actual” flowing rate of 430 ft3 /min is equivalent to approximately
+
+7743 ft3 /min of gas flow at “standard” atmospheric conditions. In order to unambiguously
+
+distinguish “actual” volumetric flow rate from “standardized” volumetric flow rate, we commonly
+
+preface each unit with a letter “A” or letter “S” (e.g. ACFM and SCFM).
+
+=== SOURCE_PDF_PAGE 1736 ===
+22.6. STANDARDIZED VOLUMETRIC FLOW                                                                                  1709
+
+
+
+    If a volumetric-registering flowmeter is equipped with pressure and temperature sensors, it may
+
+automatically scale its own output signal to measure gas flow rate in standard volumetric units. All
+
+we need to determine is the mathematical procedure to scale actual conditions to standard conditions
+
+for a gas. To do this, we will refer to the Ideal Gas Law (P V = nRT ), which is a fair approximation
+
+for most real gases at conditions far from their critical phase-change points. First, we shall write
+
+two versions of the Ideal Gas Law, one for the gas under “standard” atmospheric conditions, and
+
+one for the gas under “actual” flowing conditions (using the subscripts “S” and “A” to distinguish
+
+one set of variables from the other):
+
+
+
+                                                    PS VS = nRTS
+
+
+
+
+
+                                                   PA VA = nRTA
+
+    What we need to do is determine the ratio of standard volume to actual volume ( VVAS ). To do
+
+this, we may divide one equation by the other55 :
+
+                                                   PS V S   nRTS
+
+                                                          =
+
+                                                   PA V A   nRTA
+
+   Seeing that both the n variables are identical and R is a constant, we may cancel them both
+
+from the right-hand side of the equation:
+
+                                                     PS V S   TS
+
+                                                            =
+
+                                                     PA V A   TA
+
+    Solving for the ratio VVAS :
+
+                                                     VS   PA T S
+
+                                                        =
+
+                                                     VA   PS T A
+
+   Since we know the definition of volumetric flow (Q) is volume over time ( Vt ), we may divide each
+
+V variable by t to convert this into a volumetric flow rate correction ratio56 :
+
+                                                     VS
+
+                                                      t       PA T S
+
+                                                     VA
+
+                                                          =
+
+                                                      t
+
+                                                              PS T A
+
+   This leaves us with a ratio of “standardized” volumetric flow (QS ) to “actual” volumetric flow
+
+(QA ), for any known pressures and temperatures, standard to actual:
+
+                                                     QS   PA T S
+
+                                                        =
+
+                                                     QA   PS T A
+
+
+
+
+
+  55 Recall from algebra that we may perform any arithmetic operation we wish to any equation, so long as we apply
+
+
+
+that operation equally to both sides of the equation. Dividing one equation by another equation obeys this principle,
+
+because both sides of the second equation are equal. In other words, we could divide both sides of the first equation
+
+by PA VA (although that would not give us the solution we are looking for), but dividing the left side by PA VA and
+
+the right side by nRTA is really doing the same thing, since nRTA is identical in value to PA VA .
+
+   56 Division by t does not alter the equation at all, since we are essentially multiplying the left-hand side by t which
+
+                                                                                                                   t
+
+is multiplication by 1. This is why we did not have to apply t to the right-hand side of the equation.
+
+=== SOURCE_PDF_PAGE 1737 ===
+1710                            CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+   We may apply this to a practical example, assuming flowing conditions of 250 PSIG and 90
+
+degrees Fahrenheit, and “standard” conditions of 0 PSIG and 60 degrees Fahrenheit. It is very
+
+important to ensure all values for pressure and temperature are expressed in absolute units (e.g.
+
+PSIA and degrees Rankine), which is what the Ideal Gas Law assumes:
+
+
+
+
+
+  QA = 430 ACFM
+
+                      PA = 250 PSIG = 264.7 PSIA
+
+                                                                      (Expansion to "standard"
+
+                                                                             conditions)
+
+                                                                      PS = 0 PSIG = 14.7 PSIA
+
+       Volumetric
+
+       flowmeter                                                       TS = 60 oF = 519.67 oR
+
+
+
+                                                                       QS = 7320 SCFM
+
+
+
+                    TA = 90 oF = 549.67 oR
+
+
+
+
+
+                                        QS   PA T S
+
+                                           =
+
+                                        QA   PS T A
+
+                                                     
+
+                                               PA T S
+
+                                     QS = QA
+
+                                               PS T A
+
+                                               (264.7 PSIA)(519.67o R)
+
+                                                                      
+
+                      7320 SCFM = (430 ACFM)
+
+                                                (14.7 PSIA)(549.67o R)
+
+    This figure of 7320 SCFM indicates the volumetric flow rate of the gas through the pipe had
+
+it been allowed to expand to atmospheric pressure and cool to ambient temperature. Although we
+
+know these are definitely not the same conditions inside the gas pipe, the correction of actual
+
+volumetric flow measurement to these imagined conditions allows us to express gas flow rates in an
+
+equitable fashion regardless of the process line pressure or temperature. To phrase this in colloquial
+
+terms, standardized volumetric flow figures allow us to compare different process gas flow rates
+
+on an “apples to apples” basis, instead of the “apples to oranges” problem we faced earlier where
+
+flowmeters would register different volumetric flow values because their line pressures and/or flowing
+
+temperatures differed.
+
+=== SOURCE_PDF_PAGE 1738 ===
+22.6. STANDARDIZED VOLUMETRIC FLOW                                                                   1711
+
+
+
+   With pressure and temperature compensation integrated into volumetric flowmeters, we should
+
+be able to measure the exact same standardized flow rate at any point in a series gas piping system
+
+regardless of pressure or temperature changes:
+
+
+
+
+
+                                 Both flowmeters register the same standardized
+
+                                 flow rate, because both are pressure- and
+
+                                 temperature-compensated.
+
+    QS = 7320 SCFM                                                                  QS = 7320 SCFM
+
+                             PA = 250 PSIG                        PA = 140 PSIG
+
+        P         T                                                                    P        T
+
+
+
+
+
+       Compensated                                                                     Compensated
+
+        volumetric                                                                      volumetric
+
+        flowmeter                                                                       flowmeter
+
+                                  Gas                                  Gas
+
+                               TA = 90 oF Pressure drop              TA = 78 oR
+
+                                          across valve
+
+
+
+
+
+    An unfortunate state of affairs is the existence of multiple57 “standard” conditions of pressure
+
+and temperature defined by different organizations. In the previous example, 14.7 PSIA was assumed
+
+to be the “standard” atmospheric pressure, and 60 degrees Fahrenheit (519.67 degrees Rankine) was
+
+assumed to be the “standard” ambient temperature. This conforms to the API (American Petroleum
+
+Institute) standards in the United States of America, but it does not conform to other standards
+
+in America or in Europe. The ASME (American Society of Mechanical Engineers) uses 14.7 PSIA
+
+and 68 degrees Fahrenheit (527.67 degrees Rankine) as their “standard” conditions for calculating
+
+SCFM. In Europe, the PNEUROP agency has standardized with the American CAGI (Compressed
+
+Air and Gas Institute) organization on 14.5 PSIA and 68 degrees Fahrenheit being the “standard”
+
+conditions.
+
+    For gas flows containing condensible vapors, the partial pressures of the vapors must be subtracted
+
+from the absolute pressures (PA and PS ) in order that the correction factor accurately reflects
+
+gas behavior alone. A common application of standardized gas flow involving partial pressure
+
+correction is found in compressed air systems, where water vapor (relative humidity) is a factor.
+
+Here too, standards differ as to the humidity conditions of “standard” cubic feet. The API and
+
+PNEUROP/CAGI standards call for 0% humidity (perfectly dry air) as the “standard,” while the
+
+ASME defines 35% relative humidity as “standard” for compressed air calculations.
+
+
+
+
+
+
+
+
+
+ 57 The wonderful thing about standards is that there are so many to choose from!
+
+=== SOURCE_PDF_PAGE 1739 ===
+1712                                CHAPTER 22. CONTINUOUS FLUID FLOW MEASUREMENT
+
+
+
+22.7       True mass flowmeters
+
+Many traditional flowmeter technologies respond to the volumetric flow rate of the moving fluid.
+
+Velocity-based flowmeters such as magnetic, vortex, turbine, ultrasonic, and optical generate output
+
+signals proportional to the speed of fluid molecules and nothing else. This means that if the fluid
+
+flowing through one of these flowmeter types were to suddenly become denser (while still flowing by
+
+at the same number of volumetric units per minute), the flowmeter’s response would not change at
+
+all.
+
+     The information provided by a volumetric flowmeter may not be what is actually best for the
+
+process being measured, however. If the flowmeter in question happens to be measuring the flow rate
+
+of feed into a chemical reactor vessel, for example, what we’re really concerned with is how many
+
+molecules per unit time of feed is entering that reactor, not how many cubic meters or how many
+
+gallons. We know that changes in temperature will cause gases and liquids alike to change density,
+
+which means each volumetric unit will contain a different number of molecules after a temperature
+
+change than before. Pressure has a similar influence on gases: increased pressure means more gas
+
+molecules occupying each cubic foot (or other volumetric unit), all other factors being equal. If
+
+a process requires an accounting of molecular flow rate, a volumetric flowmeter will not provide
+
+relevant information.
+
+     In steam boiler control systems, the flow rate of water into the boiler and the flow rate of steam
+
+coming out of the boiler must be matched in order to maintain a constant quantity of water within
+
+the boiler tubes and drums. However, water is a liquid and steam is a vapor, so flow measurements
+
+based on volume are meaningless: a cubic foot of steam will never contain the same number of
+
+molecules as a cubic foot of water. The only reasonable way for the control system to balance both
+
+flow rates is to measure them as mass flows rather than volumetric flows. No matter what form
+
+(phase) the H2 O molecules take, every kilogram going into the boiler must be matched by a kilogram
+
+coming out of the boiler in accordance with the Law of Mass Conservation: every H2 O molecule
+
+entering the boiler must be matched by one H2 O molecule exiting the boiler in order to maintain
+
+an unchanging quantity of H2 O molecules within the boiler. This is why boiler feedwater and steam
+
+flowmeters alike are typically calibrated to measure in units of lbm (pounds mass) per unit time.
+
+     A similar problem arises in instances where the flowmeter is used for custody transfer. This term
+
+denotes scenarios where a particular material is being bought and sold, and where accuracy of flow
+
+measurement is a matter of monetary importance. Again, in such instances, it is usually the number
+
+of molecules being bought and sold that really matters, not how many cubic meters or gallons those
+
+molecules occupy58 . Here, as with the chemical reactor feed flow application, a volumetric flowmeter
+
+does not provide the most relevant information.
+
+     We know from the study of chemistry that all elements have fixed mass values: one mole 59 of
+
+any element in monatomic form (single, unbound atoms) will have a mass equal to the atomic mass
+
+of that element. For example, one mole of carbon (C) atoms has a mass of 12 grams because the
+
+element carbon has an atomic mass of 12. Similarly, one mole of oxygen (O) atoms is guaranteed to
+
+have a mass of 16 grams60 because 16 is the atomic mass for the element oxygen. Consequently, one
+
+  58 In some applications, such as the custody transfer of natural gas, we are interested in something even more
+
+
+
+abstract: heating value. However, in order to calculate the gross heating value of a fuel gas stream, we must begin
+
+with an accurate mass flow measurement – volumetric flow is not really helpful.
+
+  59 A “mole” is equal to a value of 6.022 × 1023 entities.            Therefore, one mole of carbon atoms is
+
+602,200,000,000,000,000,000,000 carbon atoms. For a more detailed examination of this subject, refer to section
+
+3.7 beginning on page 262.
+
+  60 I am purposely ignoring the fact that naturally occurring carbon has an average atomic mass of 12.011, and

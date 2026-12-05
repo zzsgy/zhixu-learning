@@ -1,0 +1,58 @@
+29.9. P, I, AND D RESPONSES GRAPHED                                                            2307
+
+29.9.3     Responses to two momentary steps-and-returns
+              100
+               95
+               90
+               85                Derivative response
+               80
+               75
+               70
+               65                Integral response
+               60
+               55
+           % 50
+               45
+               40                Proportional response
+               35
+               30
+               25
+               20          PV
+               15                    SP
+               10
+               5
+               0
+
+                                             Time
+
+    Proportional action directly mimics the shape of all input changes. Integral action ramps at a
+rate proportional to the magnitude of the input step, for as long as the PV is unequal to the SP.
+Once PV = SP again, integral action stops ramping and simply holds the last value. Derivative
+action interprets each step as an infinite rate of change, and so generates a “spike” at the leading
+and at the trailing edges of each step. Note how a leading (rising) edge causes derivative action to
+saturate high, while a trailing (falling) edge causes it to saturate low.
+    When combined into one PID output, the three actions produce this response:
+
+              100
+               95
+               90
+               85
+               80
+               75
+               70               PID response
+               65
+               60
+               55
+           % 50
+               45
+               40
+               35
+               30
+               25
+               20          PV
+               15                    SP
+               10
+               5
+               0
+
+                                             Time

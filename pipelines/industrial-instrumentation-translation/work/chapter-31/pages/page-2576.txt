@@ -1,0 +1,49 @@
+31.6. FEEDFORWARD WITH DYNAMIC COMPENSATION                                                                                     2549
+
+   This diagram shows the proper placement of the dead time function:
+
+
+
+                            Flocculant                                                           Lime
+                        Screw conveyor                                                          Screw conveyor
+         Motor                           τ0 = 5 seconds                     τ0 = 60 seconds                         Motor
+
+
+
+                   Motor                  Belt conveyor                         Belt conveyor               Motor
+
+
+                                                                  Motor                                                     Σ
+                 Raw water
+                  influent                                                                        AIC                AY
+
+            55 seconds
+                 dead
+                 time
+
+
+
+        HY
+
+                                                                                                pH
+
+                                                                                       AT
+                                                          Mixing agitator
+        HIC
+                                         Gain+Bias                                   Pre-treated
+                                                                                       effluent
+                              HY
+
+
+   With this dead time relay in place, any change in flocculation feed rate initiated by a human
+operator will immediately adjust the feed rate of lime powder, but delay an adjustment to flocculant
+powder feed rate by 55 seconds, so the two powders’ feed rate changes arrive at the mixing vessel
+simultaneously.
+
+    Bear in mind that this solution will really only work in a system like this where the major load
+happens to be controlled by the human operator. In most processes the load variable is not under
+anyone’s control, making it difficult if not impossible to purposely delay its action. If the load has a
+shorter dead time than the compensation, there is usually little we can do within the control strategy
+to equalize those effects for better dynamic stability. Typically, the best solution is to physically alter
+the process (e.g. slow down the flocculant belt conveyor’s speed) so that the load and compensation
+dead times are closer to being equal.

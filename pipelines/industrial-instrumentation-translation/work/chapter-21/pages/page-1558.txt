@@ -1,0 +1,42 @@
+21.3. THERMISTORS AND RESISTANCE TEMPERATURE DETECTORS (RTDS)                                                     1531
+
+   A similar problem occurs when someone tries to connect a 3-wire RTD to a 3-wire transmitter
+using a conveniently available 4-wire cable:
+
+                                           Incorrect way to use a 3-wire
+                                            transmitter on a 3-wire RTD
+
+
+                                                          Loop pwr
+
+                                                 1
+
+                                                 2
+
+                                                     3
+                                                           4
+
+                                                         4-wire cable
+
+                                                          Paralleled wires cause
+                                                          unequal resistance in
+                                                          excitation current path
+
+
+
+
+   3-wire RTD measurement is based on the assumption that both current-carrying wires have
+exactly the same electrical resistance. By paralleling two of the four wires in the 4-wire cable,
+you will create unequal resistances in the current path, thus leading to measurement errors at the
+transmitter5 .
+
+
+
+
+   5 These errors will result only if the paralleled wires carry current. If the two wires you paralleled happen to join
+
+the transmitter’s sensing terminal to the RTD (the one carrying no current), no errors will result. However, many
+RTD transmitters do not document which of the terminals sense (carry no current) versus which of them excite (carry
+current to the RTD), and so there is a probability of getting it wrong if you simply guess. Given that there is no real
+benefit to having paralleled wires connecting the transmitter’s sensing terminal to the RTD, my advice is to either
+use all four wires and configure the transmitter for 4-wire mode, or don’t use the fourth wire at all.

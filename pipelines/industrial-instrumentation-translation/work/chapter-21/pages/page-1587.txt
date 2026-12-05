@@ -1,0 +1,51 @@
+1560                           CHAPTER 21. CONTINUOUS TEMPERATURE MEASUREMENT
+
+   This is why the instrument registers the equivalent temperature created by the reference
+junction compensation feature: this is the only signal it “sees” with its input short-circuited. This
+phenomenon is true regardless of which thermocouple type the instrument is configured for, which
+makes it a convenient “quick test” of instrument function in the field. If a technician short-circuits
+the input terminals of any thermocouple instrument, it should respond as though it is sensing
+ambient temperature.
+
+    While this interesting trait is a somewhat useful side-effect of reference junction compensation
+in thermocouple instruments, there are other effects that are not quite so useful. The presence of
+reference junction compensation becomes quite troublesome, for example, if one tries to simulate
+a thermocouple using a precision millivoltage source. Simply setting the millivoltage source to the
+value corresponding to the desired (simulation) temperature given in a thermocouple table will yield
+an incorrect result for any ambient temperature other than the freezing point of water!
+    Suppose, for example, a technician wished to simulate a type K thermocouple at 300 degrees
+Fahrenheit by setting a millivolt source to 6.094 millivolts (the voltage corresponding to 300 o F for
+type K thermocouples according to the ITS-90 standard). Connecting the millivolt source to the
+instrument will not result in an instrument response appropriate for 300 degrees F:
+
+                                                      4-20 mA cable
+                                       Transmitter                    Indicator
+                                                Z S
+
+
+
+
+                                   (Configured for type K)
+                                   Ambient temp. = 71 oF
+
+
+
+
+                                           mV
+
+                       J    K E T          S
+                           7 8 9           mV
+
+                                       o
+                           4   5   6    C
+                                       o
+                           1   2   3    F
+                           0   Enter
+
+                      Millivolt source
+    Instead, the instrument registers 339 degrees because its internal reference junction compensation
+feature is still active, compensating for a reference junction voltage that no longer exists. The
+millivolt source’s output of 6.094 mV gets added to the compensation voltage (inside the transmitter)
+of 0.865 mV – the necessary millivolt value to compensate for a type K reference junction at 71 o F –
+with the result being a larger millivoltage (6.959 mV) interpreted by the transmitter as a temperature
+of 339 o F.

@@ -1,0 +1,50 @@
+30.1. PROCESS CHARACTERISTICS                                                                                  2447
+
+    Dead time is also referred to as transport delay, because the mechanism of dead time is often
+a time delay caused by the transportation of material at finite speed across some distance. The
+following cookie-baking process has dead time by virtue of the time delay inherent to the cookies’
+journey from the oven to the temperature sensor:
+
+                    Fuel
+                   supply
+                                          TY                  TC
+
+                                                                                     Infrared
+                                                                           TT       pyrometer
+
+
+
+                           Baking oven
+                                                        Cookie motion
+
+
+                                          Conveyor belt
+
+                                                                            Baked cookies
+
+     Dead time is a far worse problem for feedback control systems than lag time. The reason
+why is best understood from the perspective of phase shift: the delay (measured in degrees of
+angular displacement) between input and output for a system driven by a sinusoidal stimulus.
+Excessive phase shift in a feedback system makes possible self-sustaining oscillations, turning what
+is supposed to be negative feedback into positive feedback. Systems with lag produce phase shift that
+is frequency-dependent (the greater the frequency, the more the output “lags” behind the input), but
+this phase shift has a natural limit. For a first-order lag function, the phase shift has an absolute
+maximum value of −90o ; second-order lag functions have a theoretical maximum phase shift of
+−180o ; and so on. Dead time functions also produce phase shift that increases with frequency, but
+there is no ultimate limit to the amount of phase shift. This means a single dead-time element in a
+feedback control loop is capable of producing any amount of phase shift given the right frequency20 .
+What is more, the gain of a dead time function usually does not diminish with frequency, unlike the
+gain of a lag function.
+     Recall that a feedback system will self-oscillate if two conditions are met: a total phase shift of
+360o (or −360o : the same thing) and a total loop gain of at least one. Any feedback system meeting
+these criteria21 will oscillate, be it an electronic amplifier circuit or a process control loop. In the
+interest of achieving robust process control, we need to prevent these conditions from ever occurring
+simultaneously.
+
+
+
+
+   20 A sophisticated way of saying this is that a dead-time function has no phase margin, only gain margin. All that
+
+is needed in a feedback system with dead time is sufficient gain to make the system oscillate.
+   21 Sometimes referred to as the Barkhausen criterion.

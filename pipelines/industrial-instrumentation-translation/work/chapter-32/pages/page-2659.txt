@@ -1,0 +1,42 @@
+2632                            CHAPTER 32. PROCESS SAFETY AND INSTRUMENTATION
+
+such a way that it had zero security, meaning there was no chance at all it would remain shut when
+no overpressure condition existed (i.e. a security rating of S = 0 means it is guaranteed to vent
+when it shouldn’t). Would one PSV in this state guarantee a certain system security state? We see
+here that this is true: any one PSV with an S rating of zero means the system as a whole has a
+zero S rating as well, because all it takes is one PSV to unnecessarily vent to make the system as a
+whole unnecessarily vent. Since we know the Boolean AND function guarantees a zero output for any
+zero input, this is the function we should use when calculating system security. Calculating system
+security using both valves’ S ratings::
+
+                      SPSV11 = 0.995
+                                                         Ssystem = 0.990025
+                      SPSV12 = 0.995
+
+
+
+    These numerical results should make sense as well: in an overpressure protection system where
+a leak in one valve is enough to constitute a problem, the presence of multiple valves is a liability
+and therefore reduces the over-all security.
+
+    It is worth noting that a simple change in parameters may strongly impact our reliability
+calculations. In this scenario we were told each pressure safety valve was sized large enough to
+adequately vent the vessel on its own, without the help of the other PSV, in the event of an
+overpressure condition. What if the PSVs were undersized, and both of them would be required
+to vent in order to protect the vessel from overpressure damage? How would this alteration impact
+our reliability calculations?
+    It should be obvious that this change will have no effect whatsoever on the system’s security,
+because it still takes just one PSV to leak in order to make the whole system unsecure. However,
+dependability will definitely be affected by this change because now a single PSV with a D = 1
+rating is not enough to guarantee a protected system. With undersized PSVs, both valves must
+be dependable in order to guarantee dependable overpressure protection. Conversely, if only one
+of the PSVs fails in such a way as to be completely undependable (D = 0, meaning the valve is
+guaranteed to fail in the shut condition when faced with high pressure), it makes the whole system
+undependable because the other valve on its own is not enough to adequately vent the excess gas.
+From this analysis we can see that the proper Boolean function for dependability will now be AND,
+because any zero into an AND function guarantees a 0 output. Re-calculating dependability for
+undersized PSVs:
+
+                    DPSV11 = 0.9992
+                                                       Dsystem = 0.99840064
+                    DPSV12 = 0.9992

@@ -1,0 +1,63 @@
+32.6. SAFETY INSTRUMENTED FUNCTIONS AND SYSTEMS                                                                 2683
+
+    The median select criterion is very useful in safety systems because it effectively ignores any
+measurements deviating substantially from the others. Median selector functions may be constructed
+of high- and low-select function blocks in either of the following43 manners:
+
+                                          Analog (median select)
+                                           voter
+
+
+
+                         H   L
+
+
+
+
+                                                                             Output to control/
+                                                                             shutdown system
+                         H   L
+
+
+
+
+                         H   L
+
+
+
+
+                                          Analog (median select)
+                                           voter
+
+
+
+                         H   L
+
+
+
+
+                                                                             Output to control/
+                                                                             shutdown system
+                         H   L
+
+
+
+
+                         H   L
+
+
+
+
+    Three transmitters filtered through a median select function effectively provide a 2oo3 safety
+redundancy, since just a single transmitter registering a value beyond the safety trip point would
+be ignored by the voting function. Two or more transmitters would have to register values past the
+trip point in order to initiate a shutdown.
+
+   It should be stressed that redundant transmitter strategies are only effective if the transmitters all
+sense the exact same process variable, and if their failure modes are independent (i.e. no common-
+cause failure modes exist). If, for example, a set of redundant transmitters are attached to the
+  43 The best way to prove to yourself the median-selecting abilities of both function block networks is to perform a
+
+series of “thought experiments” where you declare three arbitrary transmitter signal values, then follow through the
+selection functions until you reach the output. For any three signal values you might choose, the result should always
+be the same: the median signal value is the one chosen by the voter.

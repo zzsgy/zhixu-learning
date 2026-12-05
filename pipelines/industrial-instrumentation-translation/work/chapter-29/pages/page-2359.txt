@@ -1,0 +1,55 @@
+2332                                                            CHAPTER 29. CLOSED-LOOP CONTROL
+
+    The result of these two bellows’ opposing forces (one instantaneous, one time-delayed) is that
+the lower bellows’ pressure must always lead 3 PSI ahead of the upper bellows’ pressure in order
+to maintain a pressure difference of 3 PSI necessary to balance force with the PV and SP bellows
+(whose pressures differ by 3 PSI). This creates a constant 3 PSI differential pressure across the reset
+restriction valve, resulting in a constant flow of air into the reset bellows at a rate determined by
+that pressure drop and the opening of the restrictor valve. Eventually this will cause the output
+pressure to saturate at maximum, but until then the practical importance of this rising pressure
+action is that the mechanism now exhibits integral control response to the constant error between
+PV and SP:
+
+                                                                                              4 PSI
+                                       Slightly open
+
+                                                          Bellows pressure
+                                                           rises over time
+                                         3 PSI              0.3 PSI
+                                                            0.2 PSI
+                                         diff.              0.1 PSI
+                                                            0 PSI
+
+
+                                                                                 Lever
+                Output pressure
+                rises over time
+                                                            3.3 PSI
+                   3.3 PSI                                  3.2 PSI
+                   3.2 PSI                                  3.1 PSI
+                   3.1 PSI                                  3 PSI
+                                                            Bellows pressure
+                   3 PSI                                     rises over time
+
+
+
+
+                                                                                                7 PSI
+
+
+                                     Air supply
+
+    The greater the difference in pressures between PV and SP (i.e. the greater the error ), the
+more pressure drop will develop across the reset restriction valve, causing the reset bellows to fill
+(or empty, depending on the sign of the error) with compressed air at a faster rate19 , causing the
+output pressure to change at a faster rate. Thus, we see in this mechanism the defining nature of
+integral control action: that the magnitude of the error determines the velocity of the output signal
+(its rate of change over time, or dmdt ). The rate of integration may be finely adjusted by changing
+the opening of the restrictor valve, or adjusted in large steps by connecting capacity tanks to the
+reset bellows to greatly increase its effective volume.
+   19 These restrictor valves are designed to encourage laminar air flow, making the relationship between volumetric
+
+flow rate and differential pressure drop linear rather than quadratic as it is for large control valves. Thus, a doubling
+of pressure drop across the restrictor valve results in a doubling of flow rate into (or out of) the reset bellows, and a
+consequent doubling of integration rate. This is precisely what we desire and expect from a controller with integral
+action.

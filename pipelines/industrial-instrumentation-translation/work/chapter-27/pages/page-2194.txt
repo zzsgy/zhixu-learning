@@ -1,0 +1,46 @@
+27.11. SPLIT-RANGING                                                                                2167
+
+27.11.2           Exclusive valve sequencing
+Other applications for split-ranged control valves call for a form of valve sequencing where both
+valves are fully closed at a 50% controller output signal, with one valve opening fully as the controller
+output drives toward 100% and the other valve opening fully as the controller output goes to 0%.
+The nature of this valve sequencing is to have an “either-or” throttled path for process fluid. That
+is, either process fluid flows through one valve or through the other, but never through both at the
+same time.
+    A practical example of this form of split-ranging is reagent feed for a pH neutralization process,
+where the pH value of process liquid is brought closer to neutral by the addition of either acid or
+caustic reagent liquids:
+
+
+
+                                           ATO
+
+
+
+                      Acid
+
+
+                                           ATC                                       Incoming water
+                                                                                      to be treated
+         I
+             /P
+                   Caustic                                  Motor
+   AY
+                                                                                    Treated water
+        I/P transducer                                                                   out
+
+
+                        pH controller
+                         (indicating)
+
+                             AIC          AT
+                                                          Mixer
+                                    pH analyzer
+
+    Here, a pH analyzer monitors the pH value of the liquid solution and a single pH controller
+commands two reagent valves to open when needed. If the process pH begins to increase, the
+controller output signal increases as well (direct action) to open up the acid valve. The addition of
+acid to the mixture will have the effect of lowering the mixture’s pH value. Conversely, if the process
+pH begins to decrease, the controller output signal will decrease as well, closing the acid valve and
+then opening the caustic valve. The addition of caustic to the mixture will have the effect of raising
+the mixture’s pH value.

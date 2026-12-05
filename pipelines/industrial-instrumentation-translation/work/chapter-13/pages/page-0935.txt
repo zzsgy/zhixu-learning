@@ -1,0 +1,68 @@
+908                                  CHAPTER 13. ANALOG ELECTRONIC INSTRUMENTATION
+
+13.7.6      Using loop calibrators
+Special-purpose electronic test instruments called loop calibrators exist for the express purpose of
+4-20 mA current loop circuit troubleshooting. These versatile instruments are generally capable
+of not only measuring current, but also sourcing current to unpowered devices in a loop, and also
+simulating loop-powered 4-20 mA transmitters.
+    A very popular loop calibrator unit is the Altek model 334A, a battery-powered, hand-held unit
+with a rotary knob for current adjustment and toggle switches for mode setting. The following
+illustration shows how this calibrator would be used to measure current in a functioning input signal
+loop8 :
+
+
+                                                                                                            Controller
+
+                                                                                                                                    PV
+
+                                                                                                                                    SP
+                                                                                                                                    Out
+                     2-wire, loop-powered
+                      pressure transmitter                                                              A
+                                                                                                          /M
+
+                                                                                                                24 VDC
+                                                                                                     +V
+                                                                2-wire cable
+                                                                                                                Voltage-sensing
+                                                                                             250 Ω   PV input   analog-to-digital
+                                                                                                                    converter
+
+
+         Applied pressure =
+         392.3 inches W.C.
+                                                                             mA
+                                                                            READ
+
+
+                                                         mA              OFF
+                                                  READ VDC                % 4 to 20 mA
+
+
+
+                                                  LOOP CALIBRATOR
+                                                                                         Loop calibrator
+                                                  POWER 2-WIRE
+                                                  TRANSMITTERS
+                                                                                 100%     acting as an
+                    Toggle switch                SOURCE                          20 mA
+
+
+                                                                 READ   ADJUST
+                                                                                         electrical load
+                    set to "READ"                 2-WIRE                         4 mA
+                                                  TRANSMITTER
+                                                                                  0%
+                                                   SIMULATOR
+
+
+
+
+    Here, the loop wiring is broken at the negative terminal of the loop-powered transmitter, and
+the calibrator connected in series to measure current. If this loop had a test diode installed, the
+calibrator could be connected in parallel with the diode to achieve the same function. Note the
+polarity of the calibrator’s test leads in relation to the circuit being tested: the calibrator is acting
+   8 In the following illustrated examples, the transmitter is assumed to be a pressure transmitter with a calibrated
+
+range of 0 to 750 inches of water column, 4-20 mA. The controller’s PV (process variable) display is appropriately
+ranged to display 0 to 750 as well.

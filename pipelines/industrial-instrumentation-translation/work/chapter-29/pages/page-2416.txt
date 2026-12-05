@@ -1,0 +1,53 @@
+29.14. PRACTICAL PID CONTROLLER FEATURES                                                                         2389
+
+level43 .
+
+    A similar feature to output tracking – also designed for the convenience of a human operator
+switching a PID controller between automatic and manual modes – is called setpoint tracking. The
+purpose of setpoint tracking is to equalize SP and PV while the controller is in manual mode, so that
+when the controller gets switched back into automatic mode, it will begin its automatic operation
+with no error (PV = SP).
+    This feature is most useful during system start-ups, where the controller may have difficulty
+controlling the process in automatic mode under unusual conditions. Operators often prefer to run
+certain control loops in manual mode from the time of initial start-up until such time that the process
+is near normal operating conditions. At that point, when the operator is content with the stability
+of the process, the controller is assigned the responsibility of maintaining the process at setpoint.
+With setpoint tracking present in the controller, the controller’s SP value will be held equal to the
+PV value (whatever that value happens to be) for the entire time the controller is in manual mode.
+Once the operator decides it is proper to switch the controller into automatic mode, the SP value
+freezes at that last manual-mode PV value, and the controller will continue to control the PV at
+that SP value. Of course, the operator is free to adjust the SP value to any new value while the
+controller is in automatic mode, but this is at the operator’s discretion.
+    Without setpoint tracking, the operator would have to make a setpoint adjustment either before
+or after switching the controller from manual mode to automatic mode, in order to ensure the
+controller was properly set up to maintain the process variable at the desired value. With setpoint
+tracking, the setpoint value will default to the process variable value when the controller was last in
+manual mode, which (it is assumed) will be close enough to the desired value to suffice for continued
+operation.
+    Unlike output tracking, for which there is virtually no reason not to have the feature present in a
+PID controller, there may very well be applications where we do not wish to have setpoint tracking.
+For some processes44 , the setpoint value should remain fixed at all times, and as such it would be
+undesirable to have the setpoint value drift around with the process variable value every time the
+controller was placed into manual mode.
+
+
+
+
+  43 I once had the misfortune of working on an analog PID controller for a chlorine-based wastewater disinfection
+
+system that lacked output tracking. The chlorine sensor on this system would occasionally fail due to sample system
+plugging by algae in the wastewater. When this happened, the PV signal would fail low (indicating abnormally low
+levels of chlorine gas dissolved in the wastewater) even though the actual dissolved chlorine gas concentration was
+adequate. The controller, thinking the PV was well below SP, would ramp the chlorine gas control valve further and
+further open over time, as integral action attempted to reduce the error between PV and SP. The error never went
+away, of course, because the chlorine sensor was plugged with algae and simply could not detect the actual chlorine
+gas concentration in the wastewater. By the time I arrived to address the “low chlorine” alarm, the controller output
+was already wound up to 100%. After cleaning the sensor, and seeing the PV value jump up to some outrageously
+high level, the controller would take a long time to “wind down” its output because its integral action was very slow.
+I could not use manual mode to “unwind” the output signal, because this controller lacked the feature of output
+tracking. My “work-around” solution to this problem was to re-tune the integral term of the controller to some really
+fast time constant, watch the output “wind down” in fast-motion until it reached a reasonable value, then adjust the
+integral time constant back to its previous value for continued automatic operation.
+  44 Boiler steam drum water level control, for example, is a process where the setpoint really should be left at a 50%
+
+value at all times, even if there maybe legitimate reasons for occasionally switching the controller into manual mode.

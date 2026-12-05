@@ -1,0 +1,53 @@
+2462                 CHAPTER 30. PROCESS DYNAMICS AND PID CONTROLLER TUNING
+
+30.3.1     Ziegler-Nichols closed-loop (“Ultimate Gain”)
+Closed-loop refers to the operation of a control system with the controlling device in “automatic”
+mode, where the flow of the information from sensing element to transmitter to controller to control
+element to process and back to sensor represents a continuous (“closed”) feedback loop. If the
+total amount of signal amplification provided by the instruments is too much, the feedback loop
+will self-oscillate at the system’s natural (resonant) frequency. While oscillation is almost always
+considered undesirable in a control system, it may be used as an exploratory test of process dynamics
+if the controller acts purely on proportional action (no integral or derivative action): providing data
+useful for calculating effective PID controller settings. Thus, a “closed-loop” PID tuning procedure
+entails disabling any integral or derivative actions in the controller, then raising the gain value of the
+controller just far enough that self-sustaining oscillations ensue. The minimum amount of controller
+gain necessary to sustain sinusoidal oscillations is called the ultimate sensitivity (Su ) or ultimate
+gain (Ku ) of the process, while the time (period) between successive oscillation peaks is called the
+ultimate period (Pu ) of the process. We may then use the measured values of Ku and Pu to calculate
+reasonable controller tuning parameter values (Kp , τi , and/or τd ).
+    When performing such a test on a process loop, it is important to ensure the oscillation peaks
+do not reach the limits of the instrumentation, either measurement or final control element. In
+other words, in order for the oscillation to accurately reveal the process characteristics of ultimate
+sensitivity and ultimate period, the oscillations must be naturally limited and not artificially limited
+by either the transmitter or the control valve saturating. Oscillations characterized by either the
+transmitter or the final control element reaching their range limits should be avoided in order to
+obtain the best closed-loop oscillatory test results. An illustration is shown here as a model of what
+to avoid:
+
+                                 Output saturates, or "limits," at positive peaks
+               100
+                95
+                90            Output                      A "limit cycle" oscillation
+                85
+                80
+                75
+                70
+                65                 PV
+                60
+                55     SP
+           %    50
+                45
+                40
+                35
+                30
+                25
+                20
+                15
+                10
+                 5
+                 0
+
+                                                 Time
+
+   Here the controller gain is set too high, the result being saturation at the positive peaks of
+the output waveform. The controller gain should be decreased until symmetrical, sinusoidal waves

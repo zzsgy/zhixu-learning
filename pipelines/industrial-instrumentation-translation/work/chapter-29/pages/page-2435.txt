@@ -1,0 +1,39 @@
+2408                                                   CHAPTER 29. CLOSED-LOOP CONTROL
+
+29.16.5     Full PID control action
+  1. Set the controller PV input to 50% (3 volts) and the output value to 50% in manual mode.
+
+  2. Configure the controller for reverse action (this is typically the default setting).
+
+  3. Configure the PID settings with a proportional (gain) value of 1 (P.B. = 100%), an integral
+     value of 1 repeat per minute (or 1 minute per repeat), and a derivative action of 1 minute.
+
+  4. Switch the controller mode to “automatic.”
+
+  5. Adjust the PV signal to 75% (4 volts) and observe the output. Which way does the output
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+     the PV signal? How does magnitude of the output signal compare while you are changing the
+     input voltage, versus when the input signal is steady?
+
+  6. Adjust the PV signal to 25% (2 volts) and observe the output. Which way does the output
+     signal move? Does the output signal drift or does it remain the same when you stop changing
+     the PV signal? How does magnitude of the output signal compare while you are changing the
+     input voltage, versus when the input signal is steady?
+
+  7. Change the controller’s gain setting to some different value and repeat the previous two steps.
+     Can you tell which aspect of the output signal’s response is due to proportional action, which
+     aspect is due to integral action, and which aspect is due to derivative action?
+  8. Change the controller’s integral setting to some different value and repeat the same two steps.
+     Can you tell which aspect of the output signal’s response is due to proportional action, which
+     aspect is due to integral action, and which aspect is due to derivative action?
+
+  9. Change the controller’s derivative setting to some different value and repeat the same two
+     steps. Can you tell which aspect of the output signal’s response is due to proportional action,
+     which aspect is due to integral action, and which aspect is due to derivative action?
+
+ 10. Smoothly vary the input signal back and forth between 0% and 100% (1 and 5 volts). How
+     does the output respond when you do this? Try changing the gain, integral, and/or derivative
+     settings again and re-checking.
+
+ 11. Switch the controller’s action from reverse to direct, then repeat the previous two steps. How
+     does the output respond now?

@@ -1,0 +1,48 @@
+31.5. FEEDFORWARD CONTROL                                                                                    2535
+
+   An example of energy-balance feedforward control appears in this heat exchanger temperature
+control system:
+
+
+
+
+                  Σ
+                                                   Energy demand signal
+                      TY              FY
+                                               Hot steam in
+
+
+                                                                                    Σ
+                                                                               FY             TIC          SP
+
+
+
+                                      FT
+                      TT                                                  TT
+
+    Cold oil in                                                                     Warm oil out
+
+
+
+
+                                              Condensate out
+
+    The two transmitters on the incoming (cold oil) line measure oil temperature and oil flow rate,
+respectively. The first “summing” function subtracts the incoming oil temperature from the setpoint
+(desired) temperature, and then the difference of these two temperatures is then multiplied by the
+flow rate signal to produce a signal representing the energy demand 16 of the incoming oil (i.e.
+how much energy will be required to elevate the oil flow’s temperature to setpoint). The “energy
+demand” signal is summed with the temperature controller’s output signal to set the steam valve
+position (adding energy to the process).
+    There do exist other loads in this process, such as ambient air temperature and chemical
+composition of the oil, but these variables are generally less influential on discharge temperature
+than feed temperature and flow rate. This illustrates a practical facet of feedforward control:
+although there may be a great many loads affecting our process variable, we must generally limit
+our application of feedforward to only the most dominant loads in order to limit control system cost.
+Simply put, we usually cannot justify the expense and complexity of a feedforward control system
+compensating for every single load in a system.
+
+
+  16 Energy demand is an example of what is called an inferred variable: a physical quantity that we cannot measure
+
+directly but instead calculate from measurements made of other variables.

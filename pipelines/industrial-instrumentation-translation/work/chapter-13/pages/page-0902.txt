@@ -1,0 +1,36 @@
+13.2. RELATING 4 TO 20 MA SIGNALS TO INSTRUMENT VARIABLES                                        875
+
+    We may apply the same alternative method of solution to this problem as we did for the flowmeter
+example: first converting the process variable into a simple “per unit” ratio or percentage of
+measurement range, then using that percentage to calculate current in milliamps. The “tricky”
+aspect of this example is the fact the temperature measurement range does not begin at zero.
+    Converting 79 o F into a percentage of a 50-to-140 o F range requires that we first subtract the
+live-zero value, then divide by the span:
+                                                   79 − 50
+                                Per unit ratio =            = 0.3222
+                                                   140 − 50
+
+                          Percentage = 0.3222 per unit × 100% = 32.22%
+   Next, plugging this percentage value into our standard linear equation for 4-20 mA signals:
+                                                
+                                              16
+                                      y=           32.22 + 4
+                                             100
+
+                                           y = 5.16 + 4
+
+
+                                             y = 9.16
+  Again, we arrive at the exact same figure for transmitter output current: 9.16 milliamps at a
+measured temperature of 79 o F.
+
+    The choice to calculate transmitter current by first setting up a “customized” linear equation
+for the transmitter in question or by converting the measured value into a percentage and using
+a “standard” linear equation for current is arbitrary. Either method will produce accurate results,
+although it could be argued that the “customized equation” approach may save time if many different
+current values must be calculated.
+    Certainly, if you are programming a computer to convert a received milliamp signal value into a
+measurement range (such as degrees Fahrenheit), it makes more sense to have the computer evaluate
+a single equation rather than perform multiple steps of calculations as we do when using percentage
+values as an intermediate step between the input and output value calculations. Evaluating one
+equation rather than two saves processing time.

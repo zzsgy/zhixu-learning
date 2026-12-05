@@ -1,0 +1,54 @@
+812                                        CHAPTER 12. PROGRAMMABLE LOGIC CONTROLLERS
+
+An overload contact is wired directly in series with the contactor coil to provide motor overcurrent
+protection, even in the event of a PLC failure where the discrete output channel remains energized20 .
+
+      The ladder program for this motor control system would look like this:
+
+
+                    IN_switch_Start     IN_switch_Stop                              OUT_contactor
+
+
+
+
+                    OUT_contactor
+
+
+
+
+    Pressing the “Start” pushbutton energizes discrete input channel 6 on the PLC, which “closes”
+the virtual contact in the PLC program labeled IN switch Start. The normally-closed virtual
+contact for input channel 7 (the “Stop” pushbutton) is already closed by default when the “Stop”
+button is not being pressed, and so the virtual coil will receive “power” when the “Start” pushbutton
+is pressed and the “Stop” pushbutton is not.
+    Note the seal-in contact bearing the exact same label as the coil: OUT contactor. At first it
+may seem strange to have both a contact and a coil in a PLC program labeled identically21 , since
+contacts are most commonly associated with inputs and coils with outputs, but this makes perfect
+sense if you realize the true meaning of contacts and coils in a PLC program: as read and write
+operations on bits in the PLC’s memory. The coil labeled OUT contactor writes the status of that
+bit, while the contact labeled OUT contactor reads the status of that same bit. The purpose of this
+contact, of course, is to latch the motor in the “on” state after a human operator has released his
+or her finger from the “Start” pushbutton.
+    This programming technique is known as feedback, where an output variable of a function (in this
+case, the feedback variable is OUT contactor) is also an input to that same function. The path of
+feedback is implicit rather than explicit in Ladder Diagram programming, with the only indication
+of feedback being the common name shared by coil and contact. Other graphical programming
+languages (such as Function Block) have the ability to show feedback paths as connecting lines
+between function outputs and inputs, but this capacity does not exist in Ladder Diagram.
+
+
+
+
+reason to choose input channels 6 and 7, or output channel 2, as I have shown in the wiring diagram. Any available
+I/O channels will suffice.
+  20 While it is possible to wire the overload contact to one of the PLC’s discrete input channels and then program a
+
+virtual overload contact in series with the output coil to stop the motor in the event of a thermal overload, this strategy
+would rely on the PLC to perform a safety function which is probably better performed by hard-wired circuitry.
+  21 A very common misconception among students first learning PLC Ladder Diagram programming is to always
+
+associate contacts with PLC inputs and coils with PLC outputs, thus it seems weird to have a contact bear the same
+label as an output. However, this is a false association. In reality, contacts and coils are read and write instructions,
+and thus it is possible to have the PLC read one of its own output bits as a part of some logic function. What would
+be truly strange is to label a coil with an input bit address or tag name, since the PLC is not electrically capable of
+setting the real-world energization status of any input channels.
